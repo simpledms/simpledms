@@ -22,6 +22,24 @@ func TestNewPublicHandlerDeniesCrossOriginFramingAndSniffing(t *testing.T) {
 	}
 }
 
+// The app, including its sign-in, legal, and maintenance pages, must stay out of search results.
+func TestNewPublicHandlerMarksEveryResponseNoIndex(t *testing.T) {
+	statuses := []int{http.StatusOK, http.StatusNotFound, http.StatusServiceUnavailable}
+	for _, status := range statuses {
+		t.Run(http.StatusText(status), func(t *testing.T) {
+			handler := newPublicHandler(http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
+				rw.WriteHeader(status)
+			}))
+			rr := httptest.NewRecorder()
+			handler.ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/", nil))
+
+			if got := rr.Header().Get("X-Robots-Tag"); got != "noindex" {
+				t.Fatalf("X-Robots-Tag = %q, want noindex", got)
+			}
+		})
+	}
+}
+
 func TestNewPublicHandlerAbortsStartedResponseOnErrAbortHandler(t *testing.T) {
 	server := httptest.NewServer(newPublicHandler(http.HandlerFunc(
 		func(rw http.ResponseWriter, _ *http.Request) {

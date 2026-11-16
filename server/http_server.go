@@ -66,6 +66,9 @@ func securityHeadersHandler(next http.Handler) http.Handler {
 		// The app embeds its own previews only; deny framing by other origins (clickjacking).
 		rw.Header().Set("X-Frame-Options", "SAMEORIGIN")
 		rw.Header().Set("X-Content-Type-Options", "nosniff")
+		// The app is not public content; keep every page out of search results. A robots.txt
+		// disallow would hide this header from crawlers and still let linked URLs be indexed.
+		setNoIndexHeader(rw)
 		next.ServeHTTP(rw, req)
 	})
 }
