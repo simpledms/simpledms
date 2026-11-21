@@ -4,6 +4,7 @@ import (
 	"github.com/simpledms/simpledms/action/admin"
 	"github.com/simpledms/simpledms/action/auth"
 	acommon "github.com/simpledms/simpledms/action/common"
+	"github.com/simpledms/simpledms/action/spaces"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	"github.com/simpledms/simpledms/model/main/systemstatus"
@@ -14,6 +15,7 @@ type Actions struct {
 	Common       *acommon.Actions
 	AuthActions  *auth.Actions
 	AdminActions *admin.Actions
+	Spaces       *spaces.Actions
 
 	DashboardPage                     *DashboardPage
 	DashboardCardsPartial             *DashboardCardsPartial
@@ -45,6 +47,7 @@ func NewActions(
 	commonActions *acommon.Actions,
 	authActions *auth.Actions,
 	adminActions *admin.Actions,
+	spacesActions *spaces.Actions,
 	systemStatusChecker *systemstatus.SystemStatusChecker,
 ) *Actions {
 	actions := new(Actions)
@@ -52,6 +55,7 @@ func NewActions(
 		Common:       commonActions,
 		AuthActions:  authActions,
 		AdminActions: adminActions,
+		Spaces:       spacesActions,
 
 		DashboardPage:                     NewDashboardPage(infra, actions),
 		DashboardCardsPartial:             NewDashboardCardsPartial(infra, actions),

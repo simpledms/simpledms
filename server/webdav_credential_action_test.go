@@ -96,7 +96,7 @@ func exerciseWebDAVCredentialActions(
 		mainTx *entmain.Tx,
 		mainCtx *ctxx.MainContext,
 	) error {
-		if err := assertWebDAVCredentialForm(t, harness, mainCtx, tenantx.Name); err != nil {
+		if err := assertWebDAVCredentialForm(t, harness, mainCtx); err != nil {
 			return err
 		}
 
@@ -153,7 +153,6 @@ func assertWebDAVCredentialForm(
 	t *testing.T,
 	harness *actionTestHarness,
 	mainCtx *ctxx.MainContext,
-	initialSpaceName string,
 ) error {
 	t.Helper()
 	createAttrs := harness.actions.Dashboard.CreateWebDAVCredentialCmd.ModalLinkAttrs(
@@ -177,12 +176,11 @@ func assertWebDAVCredentialForm(
 		return err
 	}
 	body := formRR.Body.String()
-	if count := strings.Count(body, `name="Destination"`); count != 3 {
-		t.Fatalf("expected three Space selector options including initialized Space, got %d", count)
+	if count := strings.Count(body, `name="Destination"`); count != 2 {
+		t.Fatalf("expected two Space selector options, got %d", count)
 	}
-	if !strings.Contains(body, initialSpaceName) || !strings.Contains(body, "Scanner Inbox") ||
-		!strings.Contains(body, "Archive") {
-		t.Fatalf("expected initialized Space, Scanner Inbox, and Archive options: %s", body)
+	if !strings.Contains(body, "Scanner Inbox") || !strings.Contains(body, "Archive") {
+		t.Fatalf("expected Scanner Inbox and Archive options: %s", body)
 	}
 	if !strings.Contains(body, `name="SecretLength"`) ||
 		!strings.Contains(body, `min="12"`) ||

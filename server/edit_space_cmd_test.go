@@ -224,7 +224,7 @@ func createSpaceViaCmd(t testing.TB, actions *action.Actions, tenantCtx *ctxx.Te
 	form.Set("Description", "Initial description")
 	form.Set("AddMeAsSpaceOwner", "true")
 
-	req := httptest.NewRequest(http.MethodPost, "/-/spaces/create-space-cmd", strings.NewReader(form.Encode()))
+	req := httptest.NewRequest(http.MethodPost, "/-/org/"+tenantCtx.TenantID+"/spaces/create-space-cmd", strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 
 	rr := httptest.NewRecorder()

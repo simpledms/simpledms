@@ -33,7 +33,7 @@ func TestTenantProductionMigrationsRestoreViews(t *testing.T) {
 		}
 	})
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
-	space := tenantDB.ReadWriteConn.Space.Query().OnlyX(ctx)
+	space := tenantDB.ReadWriteConn.Space.Create().SetName("Migrations").SetIsFolderMode(true).SaveX(ctx)
 	doc := tenantDB.ReadWriteConn.File.Create().SetSpaceID(space.ID).SetName("regression.pdf").
 		SetIsDirectory(false).SetIndexedAt(time.Now()).SetOcrContent("originalword").SaveX(ctx)
 	if _, err := tenantDB.ReadWriteConn.ExecContext(ctx,
@@ -167,8 +167,7 @@ func TestFileSearchUpdatesOnlyForChangedIndexedContent(t *testing.T) {
 	_, tenantx := signUpAccount(t, harness, "search-triggers@example.com")
 	tenantDB := initTenantDB(t, harness, tenantx)
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
-	spaces := tenantDB.ReadWriteConn.Space.Query().AllX(ctx)
-	space := spaces[0]
+	space := tenantDB.ReadWriteConn.Space.Create().SetName("Source").SetIsFolderMode(true).SaveX(ctx)
 	destination := tenantDB.ReadWriteConn.Space.Create().SetName("Destination").SaveX(ctx)
 	doc := tenantDB.ReadWriteConn.File.Create().SetSpaceID(space.ID).SetName("oldfilename.pdf").
 		SetIsDirectory(false).SetIndexedAt(time.Now()).SetOcrContent("oldcontentword").SaveX(ctx)
@@ -232,7 +231,7 @@ func TestTenantMigrationsPreserveSearchUnlessFilesAreRebuilt(t *testing.T) {
 		}
 	})
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
-	space := tenantDB.ReadWriteConn.Space.Query().OnlyX(ctx)
+	space := tenantDB.ReadWriteConn.Space.Create().SetName("Migrations").SetIsFolderMode(true).SaveX(ctx)
 	tenantDB.ReadWriteConn.File.Create().SetSpaceID(space.ID).SetName("migrationword.pdf").
 		SetIsDirectory(false).SetIndexedAt(time.Now()).SaveX(ctx)
 	if _, err := tenantDB.ReadWriteConn.ExecContext(ctx,

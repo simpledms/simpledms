@@ -56,7 +56,7 @@ func TestSpaceCreatePermissions(t *testing.T) {
 				form.Set("Description", "Test description")
 				form.Set("AddMeAsSpaceOwner", "true")
 
-				req := httptest.NewRequest(http.MethodPost, "/-/spaces/create-space-cmd", strings.NewReader(form.Encode()))
+				req := httptest.NewRequest(http.MethodPost, "/-/org/"+tenantCtx.TenantID+"/spaces/create-space-cmd", strings.NewReader(form.Encode()))
 				req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 
 				rr := httptest.NewRecorder()

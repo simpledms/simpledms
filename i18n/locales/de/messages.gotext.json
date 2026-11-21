@@ -10025,6 +10025,34 @@
             "translation": "Falls du dich nicht angemeldet hast, generiere sofort deine Backup-Codes neu und lösche Passkeys, die du nicht erkennst.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": "Erstelle deinen ersten Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "translation": "Ein Space hält die Dokumente eines Bereichs zusammen, zum Beispiel deiner Firma, einer Abteilung oder deiner privaten Dokumente. Wähle einen vorgeschlagenen Namen oder gib einen eigenen ein.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Private",
+            "message": "Private",
+            "translation": "Privat",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Default",
+            "message": "Default",
+            "translation": "Standard",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

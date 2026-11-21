@@ -142,15 +142,14 @@ func (qq *DashboardCardsPartial) DashboardGrids(ctx ctxx.Context) ([]*widget.Gri
 	for tenantx, spaces := range spacesByTenant {
 		var tenantCards []*widget.Card
 
+		if manageSpacesCard, ok := qq.manageSpacesCard(ctx, tenantx, len(spaces)); ok {
+			tenantCards = append(tenantCards, manageSpacesCard)
+		}
 		if tenantCard := qq.nilableTenantCard(ctx, tenantx); tenantCard != nil {
 			tenantCards = append(tenantCards, tenantCard)
 		}
 		if quotaUsageCard := qq.nilableQuotaUsageCard(ctx, tenantx); quotaUsageCard != nil {
 			tenantCards = append(tenantCards, quotaUsageCard)
-		}
-
-		if manageSpacesCard, ok := qq.manageSpacesCard(ctx, tenantx, len(spaces)); ok {
-			tenantCards = append(tenantCards, manageSpacesCard)
 		}
 		for _, spacex := range spaces {
 			tenantCards = append(tenantCards, qq.spaceCard(ctx, spacex, tenantx))
@@ -627,19 +626,7 @@ func (qq *DashboardCardsPartial) manageSpacesCard(ctx ctxx.Context, tenantx *ent
 		}, true
 	}
 
-	return &widget.Card{
-		Style:          widget.CardStyleFilled,
-		Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("No Space available yet")),
-		Subhead:        widget.T("Space"),
-		SupportingText: widget.Tf("Please create one to get started."),
-		Actions: []*widget.Button{{
-			Label:     widget.T("Manage Spaces"),
-			StyleType: widget.ButtonStyleTypeTonal,
-			HTMXAttrs: widget.HTMXAttrs{
-				HxGet: route2.SpacesRoot(tenantx.PublicID.String()),
-			},
-		}},
-	}, true
+	return qq.firstSpaceCard(ctx, tenantx), true
 }
 
 func (qq *DashboardCardsPartial) appStatusCard(ctx ctxx.Context) *widget.Card {

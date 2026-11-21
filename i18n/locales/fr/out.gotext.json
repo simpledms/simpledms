@@ -2689,20 +2689,6 @@
             "fuzzy": true
         },
         {
-            "id": "Please create one to get started.",
-            "message": "Please create one to get started.",
-            "translation": "Veuillez en créer un pour commencer.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Manage Spaces",
-            "message": "Manage Spaces",
-            "translation": "Gérer les Spaces",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "The app is unlocked and not protected by a passphrase.",
             "message": "The app is unlocked and not protected by a passphrase.",
             "translation": "L'application est déverrouillée et n'est pas protégée par une phrase secrète.",
@@ -2793,6 +2779,41 @@
             "id": "Edit WebDAV credential",
             "message": "Edit WebDAV credential",
             "translation": "Modifier l'identifiant WebDAV",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": "Crée ton premier Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "translation": "Un Space regroupe les documents d’un domaine, par exemple ton entreprise, un service ou tes documents privés. Choisis un nom proposé ou saisis le tien.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create Space",
+            "message": "Create Space",
+            "translation": "Créer un Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Private",
+            "message": "Private",
+            "translation": "Privé",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Default",
+            "message": "Default",
+            "translation": "Par défaut",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4190,20 +4211,6 @@
                     "expr": "data.Name"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "Create Space",
-            "message": "Create Space",
-            "translation": "Créer un Space",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Select document types to add to this Space:",
-            "message": "Select document types to add to this Space:",
-            "translation": "Sélectionnez les types de documents à ajouter à ce Space :",
-            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {

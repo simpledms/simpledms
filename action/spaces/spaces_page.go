@@ -53,8 +53,8 @@ func (qq *SpacesPage) Widget(ctx ctxx.Context, state *SpacesPageState) renderabl
 					widget.T("Create Space"),
 				},
 				HTMXAttrs: qq.actions.CreateSpaceDialog.ModalLinkAttrs(
+					ctx.TenantCtx().TenantID,
 					qq.actions.CreateSpaceDialog.Data("", ""),
-					"",
 				),
 			},
 		)

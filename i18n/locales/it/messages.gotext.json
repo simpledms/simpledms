@@ -10304,6 +10304,34 @@
             "translation": "Se non hai effettuato l'accesso, rigenera immediatamente i tuoi codici Backup ed elimina i Passkey che non riconosci.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": "Crea il tuo primo Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "translation": "Uno Space raccoglie i documenti di un ambito, ad esempio la tua azienda, un reparto o i tuoi documenti privati. Scegli un nome suggerito o inseriscine uno tuo.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Private",
+            "message": "Private",
+            "translation": "Privato",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Default",
+            "message": "Default",
+            "translation": "Predefinito",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

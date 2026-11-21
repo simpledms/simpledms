@@ -2025,16 +2025,6 @@
             "translation": ""
         },
         {
-            "id": "Please create one to get started.",
-            "message": "Please create one to get started.",
-            "translation": ""
-        },
-        {
-            "id": "Manage Spaces",
-            "message": "Manage Spaces",
-            "translation": ""
-        },
-        {
             "id": "The app is unlocked and not protected by a passphrase.",
             "message": "The app is unlocked and not protected by a passphrase.",
             "translation": ""
@@ -2102,6 +2092,31 @@
         {
             "id": "Edit WebDAV credential",
             "message": "Edit WebDAV credential",
+            "translation": ""
+        },
+        {
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": ""
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "translation": ""
+        },
+        {
+            "id": "Create Space",
+            "message": "Create Space",
+            "translation": ""
+        },
+        {
+            "id": "Private",
+            "message": "Private",
+            "translation": ""
+        },
+        {
+            "id": "Default",
+            "message": "Default",
             "translation": ""
         },
         {
@@ -3163,16 +3178,6 @@
                     "expr": "data.Name"
                 }
             ]
-        },
-        {
-            "id": "Create Space",
-            "message": "Create Space",
-            "translation": ""
-        },
-        {
-            "id": "Select document types to add to this Space:",
-            "message": "Select document types to add to this Space:",
-            "translation": ""
         },
         {
             "id": "Space deleted.",

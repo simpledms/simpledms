@@ -173,6 +173,7 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 	tenantDB := initTenantDB(t, harness, tenantx)
 
 	mainTx, tenantTx, tenantCtx := newTenantContext(t, harness, ownerAccount, tenantx, tenantDB)
+	createSpaceViaCmd(t, harness.actions, tenantCtx, "Archive")
 	createSpaceViaCmd(t, harness.actions, tenantCtx, "Docs")
 	createSpaceViaCmd(t, harness.actions, tenantCtx, "Projects")
 	if err := mainTx.Commit(); err != nil {
@@ -237,7 +238,7 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 	assertNavigationRailItemActiveRecursive(t, tenantRail.TopItems, "Spaces")
 
 	spacex := tenantCtx.TTx.Space.Query().Where(space.Name("Docs")).OnlyX(tenantCtx)
-	initialSpacex := tenantCtx.TTx.Space.Query().Where(space.Name(tenantx.Name)).OnlyX(tenantCtx)
+	archive := tenantCtx.TTx.Space.Query().Where(space.Name("Archive")).OnlyX(tenantCtx)
 	spaceCtx := ctxx.NewSpaceContext(tenantCtx, spacex)
 	rail := partial2.NewNavigationRail(spaceCtx, harness.infra, "tags", nil)
 
@@ -262,7 +263,7 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 		t.Fatalf("expected expanded selector for Docs with three spaces, got %#v", rail.ExpandedSelector)
 	}
 	selectorLabels := make([]string, 0, len(selector.Menu.Items))
-	hasInitialSpace, hasDocsSpace, hasProjectsSpace := false, false, false
+	hasArchiveSpace, hasDocsSpace, hasProjectsSpace := false, false, false
 	projects := tenantCtx.TTx.Space.Query().Where(space.Name("Projects")).OnlyX(tenantCtx)
 	for _, item := range selector.Menu.Items {
 		label := item.Label.String(spaceCtx)
@@ -271,9 +272,9 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 			continue
 		}
 		switch label {
-		case tenantx.Name:
-			hasInitialSpace = hasInitialSpace || item.HxGet ==
-				route2.BrowseRoot(tenantx.PublicID.String(), initialSpacex.PublicID.String())
+		case "Archive":
+			hasArchiveSpace = hasArchiveSpace || item.HxGet ==
+				route2.BrowseRoot(tenantx.PublicID.String(), archive.PublicID.String())
 		case "Docs":
 			hasDocsSpace = hasDocsSpace || item.HxGet ==
 				route2.BrowseRoot(tenantx.PublicID.String(), spacex.PublicID.String())
@@ -282,12 +283,8 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 				route2.BrowseRoot(tenantx.PublicID.String(), projects.PublicID.String())
 		}
 	}
-	if !hasInitialSpace || !hasDocsSpace || !hasProjectsSpace {
-		t.Fatalf(
-			"expected selector links for %q, Docs, and Projects, got %v",
-			tenantx.Name,
-			selectorLabels,
-		)
+	if !hasArchiveSpace || !hasDocsSpace || !hasProjectsSpace {
+		t.Fatalf("expected selector links for Archive, Docs, and Projects, got %v", selectorLabels)
 	}
 	assertNavigationRailLabelsExcludeRecursive(t, rail.TopItems, "Users", "Settings")
 

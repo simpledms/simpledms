@@ -1,45 +1,55 @@
 package spaces
 
 import (
+	"net/url"
+
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/tenant/library"
 	"github.com/simpledms/simpledms/ui/renderable"
+	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
+// CreateSpaceDialog is reached through the organization in its path, so the dashboard can
+// open it for each of the user's organizations.
 type CreateSpaceDialog struct {
 	infra   *common.Infra
 	actions *Actions
 	*actionx.Config
-	*autil.FormHelper[CreateSpaceCmdData]
 }
 
 func NewCreateSpaceDialog(infra *common.Infra, actions *Actions) *CreateSpaceDialog {
 	config := actionx.NewConfig(
-		actions.Route("create-space-dialog"),
+		actions.tenantRoute("create-space-dialog"),
 		true,
 	).SetUsesSeparatedCmd(true)
 	return &CreateSpaceDialog{
 		infra:   infra,
 		actions: actions,
 		Config:  config,
-		FormHelper: autil.NewFormHelperX[CreateSpaceCmdData](
-			infra,
-			config,
-			widget.T("Create Space"),
-			widget.T("Create"),
-		),
 	}
 }
 
+// Data adds the creator as owner by default, so the new Space is theirs to work in.
 func (qq *CreateSpaceDialog) Data(name, description string) *CreateSpaceCmdData {
 	return &CreateSpaceCmdData{
-		Name:        name,
-		Description: description,
+		Name:              name,
+		Description:       description,
+		AddMeAsSpaceOwner: true,
+	}
+}
+
+func (qq *CreateSpaceDialog) ModalLinkAttrs(tenantID string, data *CreateSpaceCmdData) widget.HTMXAttrs {
+	return widget.HTMXAttrs{
+		HxPost: tenantEndpoint(qq.FormEndpoint(), tenantID) + "?" + url.Values{
+			"wrapper": {actionx.ResponseWrapperDialog.String()},
+		}.Encode(),
+		HxVals:        util.JSON(data),
+		LoadInPopover: true,
 	}
 }
 
@@ -76,7 +86,7 @@ func (qq *CreateSpaceDialog) Form(
 
 	form := &widget.Form{
 		HTMXAttrs: widget.HTMXAttrs{
-			HxPost: qq.actions.CreateSpaceCmd.Endpoint(),
+			HxPost: qq.actions.CreateSpaceCmd.TenantEndpoint(ctx.TenantCtx().TenantID),
 			HxSwap: "none",
 		},
 		Children: []widget.IWidget{
@@ -107,7 +117,7 @@ func libraryTemplateSection(ctx ctxx.Context, templates []library.BuiltinTemplat
 	}
 
 	var items []widget.IWidget
-	items = append(items, widget.P("Select document types to add to this Space:"))
+	items = append(items, widget.H(widget.HeadingTypeTitleMd, widget.T("Document types")))
 
 	for _, template := range templates {
 		label := widget.T(template.Name).String(ctx)

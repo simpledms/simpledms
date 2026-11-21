@@ -24,6 +24,7 @@ type CreateSpaceCmdFormData struct {
 	LibraryTemplateKeys []string `form:"library_template_keys"`
 }
 
+// CreateSpaceCmd is reached through the organization in its path; see TenantEndpoint.
 type CreateSpaceCmd struct {
 	infra   *common.Infra
 	actions *Actions
@@ -32,7 +33,7 @@ type CreateSpaceCmd struct {
 
 func NewCreateSpaceCmd(infra *common.Infra, actions *Actions) *CreateSpaceCmd {
 	config := actionx.NewConfig(
-		actions.Route("create-space-cmd"),
+		actions.tenantRoute("create-space-cmd"),
 		false,
 	)
 	return &CreateSpaceCmd{
@@ -40,6 +41,10 @@ func NewCreateSpaceCmd(infra *common.Infra, actions *Actions) *CreateSpaceCmd {
 		actions: actions,
 		Config:  config,
 	}
+}
+
+func (qq *CreateSpaceCmd) TenantEndpoint(tenantID string) string {
+	return tenantEndpoint(qq.Endpoint(), tenantID)
 }
 
 func (qq *CreateSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {

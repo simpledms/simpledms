@@ -95,16 +95,18 @@ func (qq *SpaceCardsPartial) Widget(
 
 		if ctx.TenantCtx().User.Role == tenantrole.Owner {
 			actions = append(actions,
-				qq.actions.CreateSpaceDialog.ModalLink(
-					qq.actions.CreateSpaceDialog.Data("", ""),
-					[]widget.IWidget{
+				&widget.Link{
+					HTMXAttrs: qq.actions.CreateSpaceDialog.ModalLinkAttrs(
+						ctx.TenantCtx().TenantID,
+						qq.actions.CreateSpaceDialog.Data("", ""),
+					),
+					Child: []widget.IWidget{
 						&widget.Button{
 							Icon:  widget.NewIcon("add"),
 							Label: widget.T("Create Space"),
 						},
 					},
-					"",
-				),
+				},
 			)
 		}
 

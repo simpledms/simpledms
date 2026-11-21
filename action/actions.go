@@ -67,6 +67,7 @@ func NewActions(
 			commonActions,
 			authActions,
 			adminActions,
+			spacesActions,
 			systemStatusChecker,
 		),
 		Browse:            browseActions,
