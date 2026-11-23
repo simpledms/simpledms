@@ -7,6 +7,7 @@ import (
 
 	"golang.org/x/crypto/acme/autocert"
 
+	"github.com/simpledms/simpledms/action"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	"github.com/simpledms/simpledms/db/sqlx"
@@ -18,6 +19,7 @@ type PreparedServer struct {
 	mainDB               *sqlx.MainDB
 	tenantDBs            *tenantdbs.TenantDBs
 	router               *Router
+	actions              *action.Actions
 	handler              http.Handler
 	systemConfig         *systemconfigmodel.SystemConfig
 	autocertManager      *autocert.Manager
@@ -55,6 +57,12 @@ func (qq *PreparedServer) Router() *Router {
 // that depend on renderer, config, and other runtime services.
 func (qq *PreparedServer) Infra() *common.Infra {
 	return qq.router.infra
+}
+
+// Actions returns the core action set registered on Router so wrappers can reuse
+// its pages and commands instead of building second copies.
+func (qq *PreparedServer) Actions() *action.Actions {
+	return qq.actions
 }
 
 // Start activates application requests, reusing the maintenance listener when locked.

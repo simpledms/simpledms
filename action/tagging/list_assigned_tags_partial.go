@@ -178,22 +178,6 @@ func (qq *ListAssignedTagsPartial) Chips(
 			}).Small(),
 		})
 	}
-	/* TODO
-	bottomSheetChildren = append(
-		bottomSheetChildren,
-		qq.actions.EditAssignedTagsPartial.ModalLink(
-			&EditAssignedTagsPartialData{
-				FileID: data.FileID,
-			},
-			&Button{
-				Label:   NewText("Assign tags"),
-				Icon:    NewIcon("new_label"),
-				IsSmall: true,
-			},
-			"",
-		))
-
-	*/
 
 	id := "assignedTagsList-" + data.FileID
 	return &widget.Container{

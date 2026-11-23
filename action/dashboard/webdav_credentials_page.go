@@ -37,6 +37,7 @@ func (qq *WebDAVCredentialsPage) Handler(
 		log.Println(err)
 		return err
 	}
+	rw.Header().Set("Cache-Control", "no-store")
 	return qq.Render(rw, req, ctx, qq.infra, "WebDAV credentials", page)
 }
 

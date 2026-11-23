@@ -28,7 +28,6 @@ func NewInfra(
 	renderer *ui.Renderer,
 	metaPath string,
 	fileSystem *filesystem.S3FileSystem,
-	_ *Factory, // deprecated, see Factory
 	fileRepo *FileRepository,
 	pluginRegistry *pluginx.Registry,
 	systemConfig *systemconfigmodel.SystemConfig,

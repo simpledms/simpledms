@@ -173,7 +173,11 @@ func (qq *Preview) source(
 		return filex, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Folders cannot be previewed.")
 	}
 	if versionNumber == "" {
-		return filex, filex.CurrentVersion(ctx).Data, nil
+		currentVersion, err := filex.CurrentVersion(ctx)
+		if err != nil {
+			return filex, nil, err
+		}
+		return filex, currentVersion.Data, nil
 	}
 
 	versionInt, err := strconv.Atoi(versionNumber)

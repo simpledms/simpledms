@@ -4,20 +4,18 @@ import (
 	"fmt"
 	"log"
 	"strings"
-	"time"
 
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
-	mainaccount "github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
-	maintenant "github.com/simpledms/simpledms/db/entmain/tenant"
-	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/tenant"
+	"github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	route2 "github.com/simpledms/simpledms/ui/uix/route"
@@ -422,7 +420,19 @@ func (qq *DashboardCardsPartial) tenantStorageUsageLabel(ctx ctxx.Context, tenan
 		return widget.T("Unavailable").String(ctx)
 	}
 
-	tenantCtx := ctxx.NewTenantContext(ctx.MainCtx(), tenantTx, tenantx, true)
+	// the user may have been deleted since the tenant was listed, this is a fresh transaction
+	userx, err := tenantTx.User.Query().
+		Where(user.AccountID(ctx.MainCtx().Account.ID), user.DeletedAtIsNil()).
+		Only(ctx)
+	if err != nil {
+		log.Println("failed to query user for tenant", tenantx.ID, err)
+		if rollbackErr := tenantTx.Rollback(); rollbackErr != nil {
+			log.Println("failed to rollback transaction for tenant", tenantx.ID, rollbackErr)
+		}
+		return widget.T("Unavailable").String(ctx)
+	}
+
+	tenantCtx := ctxx.NewTenantContextWithUser(ctx.MainCtx(), tenantTx, tenantx, userx, true)
 	usedBytes, limitBytes, err := qq.infra.FileSystem().TenantUsageBytes(tenantCtx)
 	if err != nil {
 		log.Println("failed to query storage usage for tenant", tenantx.ID, err)
@@ -485,33 +495,13 @@ func (qq *DashboardCardsPartial) changePasswordBtn(ctx ctxx.Context) *widget.But
 }
 
 func (qq *DashboardCardsPartial) owningTenantName(ctx ctxx.Context) (string, bool) {
-	now := time.Now()
-
-	owningAssignment, err := ctx.MainCtx().MainTx.TenantAccountAssignment.Query().
-		Where(
-			tenantaccountassignment.AccountID(ctx.MainCtx().Account.ID),
-			tenantaccountassignment.IsOwningTenant(true),
-			tenantaccountassignment.Or(
-				tenantaccountassignment.ExpiresAtIsNil(),
-				tenantaccountassignment.ExpiresAtGT(now),
-			),
-			tenantaccountassignment.HasAccountWith(mainaccount.DeletedAtIsNil()),
-			tenantaccountassignment.HasTenantWith(maintenant.DeletedAtIsNil()),
-		).
-		Only(ctx)
+	owningTenantx, err := tenantaccess.NewTenantAccessService().ActiveOwningTenant(
+		ctx,
+		ctx.MainCtx().MainTx,
+		ctx.MainCtx().Account.ID,
+	)
 	if err != nil {
-		log.Println("failed to query owning tenant assignment", ctx.MainCtx().Account.ID, err)
-		return "", false
-	}
-
-	owningTenantx, err := ctx.MainCtx().MainTx.Tenant.Query().
-		Where(
-			maintenant.ID(owningAssignment.TenantID),
-			maintenant.DeletedAtIsNil(),
-		).
-		Only(ctx)
-	if err != nil {
-		log.Println("failed to query owning tenant", owningAssignment.TenantID, err)
+		log.Println("failed to query owning tenant", ctx.MainCtx().Account.ID, err)
 		return "", false
 	}
 
@@ -632,40 +622,29 @@ func (qq *DashboardCardsPartial) manageSpacesCard(ctx ctxx.Context, tenantx *ent
 func (qq *DashboardCardsPartial) appStatusCard(ctx ctxx.Context) *widget.Card {
 	var actions []*widget.Button
 	supportingText := widget.T("The app is unlocked and not protected by a passphrase.")
+	label := widget.T("Set passphrase")
+	styleType := widget.ButtonStyleTypeTonal
 
-	if qq.infra.SystemConfig().IsAppLocked() {
+	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
+		supportingText = widget.T("The app is unlocked and protected by a passphrase.")
+		label = widget.T("Change passphrase")
+		styleType = widget.ButtonStyleTypeOutlined
+	}
+
+	actions = append(actions, &widget.Button{
+		Label:     label,
+		StyleType: styleType,
+		HTMXAttrs: qq.actions.AdminActions.ChangePassphraseCmd.ModalLinkAttrs(
+			qq.actions.AdminActions.ChangePassphraseCmd.Data(), ""),
+	})
+
+	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
 		actions = append(actions, &widget.Button{
-			Label:     widget.T("Unlock app"),
-			StyleType: widget.ButtonStyleTypeTonal,
-			HTMXAttrs: qq.actions.AdminActions.UnlockAppCmd.ModalLinkAttrs(
-				qq.actions.AdminActions.UnlockAppCmd.Data(), ""),
+			Label:     widget.T("Remove passphrase"),
+			StyleType: widget.ButtonStyleTypeOutlined,
+			HTMXAttrs: qq.actions.AdminActions.RemovePassphraseCmd.ModalLinkAttrs(
+				qq.actions.AdminActions.RemovePassphraseCmd.Data(), ""),
 		})
-		supportingText = widget.T("The app is locked.")
-	} else {
-		label := widget.T("Set passphrase")
-		styleType := widget.ButtonStyleTypeTonal
-
-		if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
-			supportingText = widget.T("The app is unlocked and protected by a passphrase.")
-			label = widget.T("Change passphrase")
-			styleType = widget.ButtonStyleTypeOutlined
-		}
-
-		actions = append(actions, &widget.Button{
-			Label:     label,
-			StyleType: styleType,
-			HTMXAttrs: qq.actions.AdminActions.ChangePassphraseCmd.ModalLinkAttrs(
-				qq.actions.AdminActions.ChangePassphraseCmd.Data(), ""),
-		})
-
-		if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
-			actions = append(actions, &widget.Button{
-				Label:     widget.T("Remove passphrase"),
-				StyleType: widget.ButtonStyleTypeOutlined,
-				HTMXAttrs: qq.actions.AdminActions.RemovePassphraseCmd.ModalLinkAttrs(
-					qq.actions.AdminActions.RemovePassphraseCmd.Data(), ""),
-			})
-		}
 	}
 
 	return &widget.Card{

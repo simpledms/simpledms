@@ -8,10 +8,6 @@ import (
 	"github.com/simpledms/simpledms/ui/util"
 )
 
-type AttributeContextMenuWidgetData struct {
-	AttributeID int64
-}
-
 type AttributeContextMenuWidget struct {
 	actions *Actions
 }

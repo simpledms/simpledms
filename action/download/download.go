@@ -61,6 +61,9 @@ func (qq *Download) Handler(
 		return commonaction.StreamDownload(qq.infra, ctx, rw, req, filex, storedfilemodel.NewStoredFile(storedFile))
 	}
 
-	currentVersion := filex.CurrentVersion(ctx)
+	currentVersion, err := filex.CurrentVersion(ctx)
+	if err != nil {
+		return err
+	}
 	return commonaction.StreamDownload(qq.infra, ctx, rw, req, filex, currentVersion)
 }

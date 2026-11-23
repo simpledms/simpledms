@@ -20,11 +20,11 @@ import (
 func TestIdleSchedulerPassesDoNotLoadTenant(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(1, tenantDB)
-	scheduler := &Scheduler{tenantDBs: tenantDBs}
-
 	// These passes have no eligible rows. A nil main DB makes any eager tenant lookup fail.
+	scheduler := NewScheduler(nil, nil, tenantDBs, nil, "", nil, nil, nil)
+
 	scheduler.applyOCRx(ctx)
 	scheduler.applyOCRMarkdownx(ctx)
 	scheduler.copyTempFilesToFinalDest(ctx)

@@ -7,11 +7,11 @@ import (
 	"time"
 
 	entsql "entgo.io/ent/dialect/sql"
-	"entgo.io/ent/privacy"
 	"filippo.io/age"
 
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
+	"github.com/simpledms/simpledms/db/enttenant/predicate"
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/internal/xberg"
@@ -23,61 +23,24 @@ import (
 // applyOCRMarkdown stores Xberg markdown, which keeps tables, for LLMs (MCP). It runs
 // independently of the Tika OCR in applyOCR, which provides the full-text search content.
 func (qq *Scheduler) applyOCRMarkdown() {
-	for {
-		ctx := context.Background()
-		ctx = privacy.DecisionContext(ctx, privacy.Allow)
-
-		qq.applyOCRMarkdownx(ctx)
-
-		time.Sleep(5 * time.Second)
-	}
+	qq.runPeriodically(5*time.Second, qq.applyOCRMarkdownx)
 }
 
 func (qq *Scheduler) applyOCRMarkdownx(ctx context.Context) {
 	dateThreshold := time.Now().Add(-12 * time.Hour)
 
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-		qq.applyOCRMarkdownForTenant(ctx, tenantID, tenantDB, dateThreshold)
-		return true
-	})
-}
-
-func (qq *Scheduler) applyOCRMarkdownForTenant(
-	ctx context.Context,
-	tenantID int64,
-	tenantDB *sqlx.TenantDB,
-	dateThreshold time.Time,
-) {
-	// see applyOCRForTenant for why the pending condition is written verbatim
-	filesToProcess := tenantDB.ReadOnlyConn.File.
-		Query().
-		Where(
-			func(selector *entsql.Selector) {
-				selector.Where(entsql.ExprP(schema.FileOCRMarkdownPendingCondition))
-			},
-			file.Or(
-				file.OcrMarkdownLastTriedAtIsNil(),
-				file.OcrMarkdownLastTriedAtLT(dateThreshold),
-			),
-			hasVersionAtFinalDestination,
-		).
-		Order(file.ByID(entsql.OrderAsc())).
-		Limit(defaultSchedulerBatchSize).
-		AllX(ctx)
-
-	if len(filesToProcess) == 0 {
-		return
+	// see applyOCRx for why the pending condition is written verbatim
+	pending := []predicate.File{
+		func(selector *entsql.Selector) {
+			selector.Where(entsql.ExprP(schema.FileOCRMarkdownPendingCondition))
+		},
+		file.Or(
+			file.OcrMarkdownLastTriedAtIsNil(),
+			file.OcrMarkdownLastTriedAtLT(dateThreshold),
+		),
+		hasVersionAtFinalDestination,
 	}
-	tenantIdentity, found := qq.ocrTenantIdentity(ctx, tenantID)
-	if !found {
-		return
-	}
-
-	for _, fileToProcess := range filesToProcess {
-		if !qq.applyOCRMarkdownPendingFile(ctx, tenantDB, tenantIdentity, fileToProcess) {
-			return
-		}
-	}
+	qq.processOCRPendingFiles(ctx, pending, qq.applyOCRMarkdownPendingFile)
 }
 
 // The result indicates whether processing can continue with the next pending file.
@@ -87,7 +50,11 @@ func (qq *Scheduler) applyOCRMarkdownPendingFile(
 	tenantIdentity *age.X25519Identity,
 	fileToProcess *enttenant.File,
 ) bool {
-	currentVersion := filemodel.NewFile(fileToProcess).CurrentVersion(ctx)
+	currentVersion, err := filemodel.NewFile(fileToProcess).CurrentVersion(ctx)
+	if err != nil {
+		log.Println(err)
+		return true
+	}
 	if ocrutil.IsFileTooLarge(currentVersion.Data.Size) {
 		qq.saveOCRMarkdownTooLarge(ctx, tenantDB, fileToProcess)
 		return true

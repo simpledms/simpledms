@@ -76,7 +76,7 @@ func TestApplyOCRxContinuesAfterNotReadyCurrentVersion(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	mainDB := newTestMainDB(t)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 
 	now := time.Now()
 	tenantID := int64(1)

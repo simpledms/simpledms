@@ -250,7 +250,7 @@ func uploadFileVersion(
 		t.Fatalf("upload file version: %v", err)
 	}
 
-	err = harness.infra.FileSystem().FinalizePreparedUpload(
+	err = harness.infra.FileSystem().FinalizePreparedUploadWithoutMime(
 		spaceCtx,
 		prepared,
 		uploadResult,

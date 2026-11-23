@@ -36,14 +36,6 @@ type ProgressIndicator struct {
 	IsFixedLayout bool
 }
 
-// NewProgressIndicator creates a new progress indicator with default values
-func NewProgressIndicator() *ProgressIndicator {
-	return &ProgressIndicator{
-		Type: ProgressIndicatorTypeLinear,
-		Size: ProgressIndicatorSizeMedium,
-	}
-}
-
 // Linear sets the progress indicator type to linear
 func (qq *ProgressIndicator) Linear() *ProgressIndicator {
 	qq.Type = ProgressIndicatorTypeLinear

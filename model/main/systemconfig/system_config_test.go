@@ -9,7 +9,6 @@ import (
 	"filippo.io/age"
 
 	"github.com/simpledms/simpledms/db/entmain"
-	"github.com/simpledms/simpledms/encryptor"
 )
 
 func TestDecryptMainIdentityRejectsMalformedDecryptedIdentity(t *testing.T) {
@@ -22,31 +21,6 @@ func TestDecryptMainIdentityRejectsMalformedDecryptedIdentity(t *testing.T) {
 	}
 	if identity != nil {
 		t.Fatal("expected malformed decrypted identity to return no identity")
-	}
-
-	previousIdentity := encryptor.NilableX25519MainIdentity
-	encryptor.NilableX25519MainIdentity = nil
-	t.Cleanup(func() {
-		encryptor.NilableX25519MainIdentity = previousIdentity
-	})
-
-	systemConfig := NewSystemConfig(
-		&entmain.SystemConfig{
-			X25519Identity:                    encryptedIdentity,
-			IsIdentityEncryptedWithPassphrase: true,
-		},
-		false,
-		false,
-		false,
-		"",
-		"",
-		"",
-	)
-	if err := systemConfig.Unlock(passphrase); err == nil {
-		t.Fatal("expected unlock with malformed decrypted identity to return an error")
-	}
-	if encryptor.NilableX25519MainIdentity != nil {
-		t.Fatal("expected malformed decrypted identity to leave the identity unset")
 	}
 }
 

@@ -20,6 +20,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/migrate"
 	_ "github.com/simpledms/simpledms/db/enttenant/runtime"
 	"github.com/simpledms/simpledms/db/enttenant/space"
+	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/model/main/common/country"
@@ -211,9 +212,29 @@ func newTenantContext(
 		t.Fatalf("start tenant tx: %v", err)
 	}
 
-	tenantCtx := ctxx.NewTenantContext(mainCtx, tenantTx, tenantx, false)
+	tenantCtx := loadTenantContext(t, mainCtx, tenantTx, tenantx, false)
 
 	return mainTx, tenantTx, tenantCtx
+}
+
+// loadTenantContext loads the account's active tenant user the way execution.ScopeResolver
+// does and builds the tenant context with it.
+func loadTenantContext(
+	t testing.TB,
+	mainCtx *ctxx.MainContext,
+	tenantTx *enttenant.Tx,
+	tenantx *entmain.Tenant,
+	isReadOnly bool,
+) *ctxx.TenantContext {
+	t.Helper()
+
+	userx, err := tenantTx.User.Query().
+		Where(user.AccountID(mainCtx.Account.ID), user.DeletedAtIsNil()).
+		Only(mainCtx)
+	if err != nil {
+		t.Fatalf("load tenant user: %v", err)
+	}
+	return ctxx.NewTenantContextWithUser(mainCtx, tenantTx, tenantx, userx, isReadOnly)
 }
 
 func createSpaceViaCmd(t testing.TB, actions *action.Actions, tenantCtx *ctxx.TenantContext, name string) {

@@ -42,12 +42,16 @@ func (qq *Scheduler) initializePendingTenants(
 	metaPath string,
 	migrationsTenantFS fs.FS,
 ) int {
-	tenants := qq.mainDB.ReadOnlyConn.Tenant.
+	tenants, err := qq.mainDB.ReadOnlyConn.Tenant.
 		Query().
 		Where(tenant.InitializedAtIsNil()).
 		Order(tenant.ByCreatedAt(sql.OrderDesc())).
 		Limit(defaultSchedulerBatchSize).
-		AllX(ctx)
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return 0
+	}
 
 	initialized := 0
 	for _, tenantCandidate := range tenants {

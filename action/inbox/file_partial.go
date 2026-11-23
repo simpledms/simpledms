@@ -74,16 +74,6 @@ func (qq *FilePartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx 
 	)
 }
 
-func (qq *FilePartial) WidgetHandler(
-	rw httpx.ResponseWriter,
-	req *httpx.Request,
-	ctx ctxx.Context,
-	filex *filemodel.File,
-) (*widget.DetailsWithSheet, error) {
-	state := autil.StateX[InboxPageState](rw, req)
-	return qq.Widget(ctx, state, filex)
-}
-
 func (qq *FilePartial) Widget(
 	ctx ctxx.Context,
 	state *InboxPageState,
@@ -95,10 +85,14 @@ func (qq *FilePartial) Widget(
 		filex.Data.PublicID.String(),
 		filex,
 	)
+	currentVersion, err := filex.CurrentVersion(ctx)
+	if err != nil {
+		return nil, err
+	}
 	preview, hasPreviewTabs, err := qq.actions.Browse.FilePreviewPartial.PreviewWidget(
 		ctx,
 		filex,
-		filex.CurrentVersion(ctx).Data,
+		currentVersion.Data,
 		"",
 		"",
 		state.PreviewTab,

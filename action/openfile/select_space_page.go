@@ -3,6 +3,9 @@ package openfile
 import (
 	"fmt"
 	"log"
+	"maps"
+	"slices"
+	"strings"
 
 	acommon "github.com/simpledms/simpledms/action/common"
 	autil "github.com/simpledms/simpledms/action/util"
@@ -10,6 +13,8 @@ import (
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/entmain"
+	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/ui/renderable"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
 	"github.com/simpledms/simpledms/ui/util"
@@ -96,29 +101,36 @@ func (qq *SelectSpacePage) Widget(
 		return nil, err
 	}
 
-	// TODO ordner?
-	for tenantx, spaces := range spacesByTenant {
-		if len(spaces) == 0 {
+	// same order as the Space selector in the navigation rail
+	tenants := slices.SortedFunc(maps.Keys(spacesByTenant), func(a, b *entmain.Tenant) int {
+		return strings.Compare(a.Name, b.Name)
+	})
+	for _, tenantx := range tenants {
+		spaces := slices.SortedFunc(
+			slices.Values(spacesByTenant[tenantx]),
+			func(a, b *enttenant.Space) int { return strings.Compare(a.Name, b.Name) },
+		)
+		for _, spacex := range spaces {
 			spaceItems = append(spaceItems, &widget.ListItem{
-				Type:           widget.ListItemTypeHelper,
-				Headline:       widget.T("No Spaces available yet."),
-				SupportingText: widget.T("Please try again once you created a Space or were invited to join one."),
+				Headline:       widget.Tu(spacex.Name),
+				SupportingText: widget.Tu(tenantx.Name),
+				HTMXAttrs: widget.HTMXAttrs{
+					// Explicit route context uses the router's ordinary tenant/Space authorization.
+					HxPost: fmt.Sprintf("/-/org/%s/space/%s/inbox/consume-uploads",
+						tenantx.PublicID, spacex.PublicID),
+					HxVals: util.JSON(map[string]string{"UploadToken": uploadToken}),
+					HxSwap: "none",
+				},
 			})
-		} else {
-			for _, spacex := range spaces {
-				spaceItems = append(spaceItems, &widget.ListItem{
-					Headline:       widget.Tu(spacex.Name),
-					SupportingText: widget.Tu(tenantx.Name),
-					HTMXAttrs: widget.HTMXAttrs{
-						// Explicit route context uses the router's ordinary tenant/Space authorization.
-						HxPost: fmt.Sprintf("/-/org/%s/space/%s/inbox/consume-uploads",
-							tenantx.PublicID, spacex.PublicID),
-						HxVals: util.JSON(map[string]string{"UploadToken": uploadToken}),
-						HxSwap: "none",
-					},
-				})
-			}
 		}
+	}
+	// organizations are named only beside their Spaces, so the message is shown once
+	if len(spaceItems) == 0 {
+		spaceItems = append(spaceItems, &widget.ListItem{
+			Type:           widget.ListItemTypeHelper,
+			Headline:       widget.T("No Spaces available yet."),
+			SupportingText: widget.T("Please try again once you created a Space or were invited to join one."),
+		})
 	}
 
 	var fabs []*widget.FloatingActionButton

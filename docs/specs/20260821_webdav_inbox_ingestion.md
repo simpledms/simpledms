@@ -264,6 +264,7 @@ Allow: OPTIONS, PROPFIND, GET, HEAD, PUT, LOCK, UNLOCK, MOVE
 | Missing, malformed, wrong, or revoked Basic credential | `401 Unauthorized` with challenge |
 | Cleartext HTTP outside development | `403 Forbidden` before credential verification |
 | Active credential but current tenant or Space access is gone | `403 Forbidden` |
+| Organization in maintenance mode | `503 Service Unavailable` |
 | Credential does not match endpoint tenant or Space | `404 Not Found` |
 | Unsupported method | `405 Method Not Allowed` with narrow `Allow` |
 | Invalid write path, active alias conflict, or invalid MOVE | `409 Conflict` |
@@ -276,6 +277,7 @@ Allow: OPTIONS, PROPFIND, GET, HEAD, PUT, LOCK, UNLOCK, MOVE
 | Successful MOVE to a new alias | `201 Created` |
 | Successful UNLOCK | `204 No Content` |
 | Transform, S3, or integrity verification failure | `500 Internal Server Error` |
+| Database or transaction failure during reservation, finalization, or `MOVE` | `500 Internal Server Error` |
 
 Response bodies must use protocol-safe generic text and must not expose internal
 errors, object names, database IDs, or authorization details.

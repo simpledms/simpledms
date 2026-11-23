@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/i18n"
 	"github.com/simpledms/simpledms/util/e"
 )
 
@@ -89,10 +90,17 @@ func TestGenericURLRedirectFailureRedactsURLFromErrorsAndLogs(t *testing.T) {
 		t.Fatalf("download error reflected sensitive URL: %v", err)
 	}
 
-	service.SetDownloadFileForTesting(func(_ context.Context, rawURL string) (string, io.ReadCloser, error) {
-		return service.downloadFile(context.Background(), rawURL, "")
-	})
-	_, err = service.UploadFromURL(ctxx.Context(nil), rawURL, "")
+	visitorCtx := ctxx.NewVisitorContext(
+		context.Background(),
+		nil,
+		i18n.NewI18n(),
+		"",
+		"",
+		false,
+		false,
+		false,
+	)
+	_, err = service.UploadFromURL(visitorCtx, rawURL, "")
 	if !errors.As(err, &httpErr) {
 		t.Fatalf("upload flow error = %T %v, want sanitized HTTPError", err, err)
 	}

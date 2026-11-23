@@ -56,7 +56,8 @@ func (qq *FileInfoPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *widget.ScrollableContent {
 	ctxWithDeleted := schema.SkipSoftDelete(ctx)
 	filem := qq.infra.FileRepo.GetWithDeletedX(ctx, data.FileID)
-	currentVersion := filem.CurrentVersion(ctxWithDeleted)
+	//nolint:staticcheck // Widget has no error result.
+	currentVersion := filem.CurrentVersionX(ctxWithDeleted)
 
 	ocrSucceededAt := widget.Tu("-")
 	hasOCRSuccess := filem.HasOCRSuccess(ctx)

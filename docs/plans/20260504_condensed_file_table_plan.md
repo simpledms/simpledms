@@ -1,5 +1,7 @@
 # Condensed File Table Plan
 
+Status: implemented (`action/browse/file_table.go`, `action/inbox/file_table.go`).
+
 ## Outcome
 
 Add an optional condensed table experience for the Files view and Inbox while keeping the

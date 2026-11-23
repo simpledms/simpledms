@@ -17,7 +17,6 @@ type Config struct {
 	TenantDBs      *tenantdbs.TenantDBs
 	Infra          *common.Infra
 	DevMode        bool
-	MetaPath       string
 	I18n           *i18n.I18n
 	TrustedProxies []netip.Prefix
 }

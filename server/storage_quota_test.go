@@ -16,6 +16,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/country"
+	"github.com/simpledms/simpledms/model/main/common/filesource"
 	"github.com/simpledms/simpledms/model/main/common/language"
 	"github.com/simpledms/simpledms/model/main/common/plan"
 	signupmodel "github.com/simpledms/simpledms/model/main/signup"
@@ -337,11 +338,12 @@ func seedTenantStorageUsage(
 	rootDirID int64,
 	usedSize int64,
 ) error {
-	prepared, err := harness.infra.FileSystem().PrepareFileUpload(
+	prepared, err := harness.infra.FileSystem().PrepareFileUploadWithSource(
 		spaceCtx,
 		"seed.txt",
 		rootDirID,
 		false,
+		filesource.WebInterface,
 	)
 	if err != nil {
 		return fmt.Errorf("prepare seed upload: %w", err)
@@ -358,7 +360,11 @@ func seedTenantStorageUsage(
 		return fmt.Errorf("upload seed file: %w", err)
 	}
 
-	err = harness.infra.FileSystem().FinalizePreparedUpload(spaceCtx, prepared, uploadResult)
+	err = harness.infra.FileSystem().FinalizePreparedUploadWithoutMime(
+		spaceCtx,
+		prepared,
+		uploadResult,
+	)
 	if err != nil {
 		return fmt.Errorf("finalize seed file: %w", err)
 	}

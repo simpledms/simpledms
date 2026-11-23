@@ -3,6 +3,7 @@ package webdav
 import (
 	"context"
 	"io"
+	"log"
 	"net/http"
 
 	"golang.org/x/net/webdav"
@@ -116,7 +117,22 @@ func (qq *webDAVRequestContext) reserveUpload(
 		return 0, nil, nil, err
 	}
 	committed = true
-	return resourcex.ID, prepared, spaceCtx, nil
+	return resourcex.ID, prepared, uploadPhaseContext(spaceCtx), nil
+}
+
+// uploadPhaseContext returns the reservation's identity for streaming and finalization
+// preparation after both of its transactions have committed. Both report read-only, so
+// transaction helpers open fresh transactions from the DB handles instead of reusing the
+// closed ones.
+func uploadPhaseContext(reservationCtx *ctxx.SpaceContext) *ctxx.SpaceContext {
+	tenantCtx := ctxx.NewTenantContextWithUser(
+		reservationCtx.MainCtx(),
+		reservationCtx.TTx,
+		reservationCtx.TenantCtx().Tenant,
+		reservationCtx.TenantCtx().User,
+		true,
+	)
+	return ctxx.NewSpaceContext(tenantCtx, reservationCtx.Space)
 }
 
 func (qq *webDAVRequestContext) renameActiveResource(oldPath webDAVPath, newPath webDAVPath) error {
@@ -157,9 +173,7 @@ func (qq *webDAVRequestContext) renameActiveResource(oldPath webDAVPath, newPath
 		return err
 	}
 	if resourcex.FileID == nil {
-		_ = tenantTx.WebDAVResource.DeleteOneID(resourcex.ID).Exec(spaceCtx)
-		_ = tenantTx.Commit()
-		committed = true
+		committed = releaseInactiveAlias(spaceCtx, tenantTx, resourcex.ID)
 		return webDAVStatusError{status: http.StatusConflict, msg: "source missing file"}
 	}
 	filex, err := tenantTx.File.Query().
@@ -172,9 +186,7 @@ func (qq *webDAVRequestContext) renameActiveResource(oldPath webDAVPath, newPath
 		Only(spaceCtx)
 	if err != nil {
 		if enttenant.IsNotFound(err) {
-			_ = tenantTx.WebDAVResource.DeleteOneID(resourcex.ID).Exec(spaceCtx)
-			_ = tenantTx.Commit()
-			committed = true
+			committed = releaseInactiveAlias(spaceCtx, tenantTx, resourcex.ID)
 			return webDAVStatusError{status: http.StatusConflict, msg: "source left inbox"}
 		}
 		return err
@@ -196,6 +208,25 @@ func (qq *webDAVRequestContext) renameActiveResource(oldPath webDAVPath, newPath
 	return nil
 }
 
+// releaseInactiveAlias deletes an alias whose file can no longer be renamed and reports whether
+// the transaction committed. The MOVE is rejected either way; after a failure the alias stays
+// until a later MOVE releases it, or a PUT to its path if the file is gone or left the Inbox.
+func releaseInactiveAlias(
+	spaceCtx *ctxx.SpaceContext,
+	tenantTx *enttenant.Tx,
+	resourceID int64,
+) bool {
+	if err := tenantTx.WebDAVResource.DeleteOneID(resourceID).Exec(spaceCtx); err != nil {
+		log.Println(err)
+		return false
+	}
+	if err := tenantTx.Commit(); err != nil {
+		log.Println(err)
+		return false
+	}
+	return true
+}
+
 func (qq *webDAVRequestContext) tenantWriteSpaceContext() (*enttenant.Tx, *ctxx.SpaceContext, error) {
 	mainTx, err := qq.handler.mainDB.Tx(qq, true)
 	if err != nil {
@@ -206,6 +237,7 @@ func (qq *webDAVRequestContext) tenantWriteSpaceContext() (*enttenant.Tx, *ctxx.
 	spaceCtx, tenantTx, err := qq.handler.webDAVSpaceContext(
 		qq,
 		mainTx,
+		true,
 		qq.credential,
 		qq.tenantPublicID,
 		qq.spacePublicID,

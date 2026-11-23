@@ -43,17 +43,15 @@ type MoveFileState struct {
 }
 
 type MoveFile struct {
-	infra   *common.Infra
-	actions *Actions
+	infra *common.Infra
 	*actionx.Config
 	*autil.FormHelper[MoveFileData]
 }
 
-func NewMoveFile(infra *common.Infra, actions *Actions, config *actionx.Config) *MoveFile {
+func NewMoveFile(infra *common.Infra, config *actionx.Config) *MoveFile {
 	return &MoveFile{
-		infra:   infra,
-		actions: actions,
-		Config:  config,
+		infra:  infra,
+		Config: config,
 		FormHelper: autil.NewFormHelperX[MoveFileData](
 			infra,
 			config,

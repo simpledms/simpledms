@@ -7,10 +7,6 @@ import (
 	"github.com/simpledms/simpledms/ui/util"
 )
 
-type ContextMenuWidgetData struct {
-	DocumentTypeID int64
-}
-
 // TODO name?
 type ContextMenuWidget struct {
 	actions *Actions

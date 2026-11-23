@@ -377,15 +377,6 @@ func NewServer(
 	}
 }
 
-func (qq *Server) Start() error {
-	preparedServer, err := qq.Prepare()
-	if err != nil {
-		return err
-	}
-
-	return preparedServer.Start()
-}
-
 // Prepare initializes runtime dependencies and routes. When locked, it serves
 // maintenance responses until Start activates the application handler.
 // Wrapping applications can use the returned PreparedServer to register additional
@@ -443,7 +434,10 @@ func (qq *Server) Prepare() (*PreparedServer, error) {
 	rawSystemConfig, systemConfig := qq.loadRuntimeSystemConfig(ctx, mainDB)
 	tenantDBs = dbMigrationsTenantDBs(mainDB, qq.devMode, qq.metaPath)
 
-	infra, minioClient := qq.newInfra(renderer, systemConfig)
+	infra, minioClient, err := qq.newInfra(renderer, systemConfig)
+	if err != nil {
+		return nil, err
+	}
 	tlsConfig := systemConfig.TLS()
 	runtimeStatus := systemstatus.NewRuntimeStatus(
 		qq.port(
@@ -467,7 +461,6 @@ func (qq *Server) Prepare() (*PreparedServer, error) {
 		tenantDBs,
 		infra,
 		qq.devMode,
-		qq.metaPath,
 		i18nx,
 		trustedProxies,
 	)
@@ -477,12 +470,6 @@ func (qq *Server) Prepare() (*PreparedServer, error) {
 	trashDownloadHandler := trashaction.NewDownload(infra)
 
 	qq.registerCoreRoutes(router, actions, downloadHandler, previewDownloadHandler, trashDownloadHandler)
-
-	err = infra.PluginRegistry().RegisterActions(router)
-	if err != nil {
-		log.Println(err)
-		return nil, err
-	}
 
 	pwaManifestHandler := NewPWAManifestHandler(qq.assetsFS, qq.devMode)
 	router.HandleFunc("GET /assets/manifest.json", pwaManifestHandler.Handler)
@@ -505,6 +492,7 @@ func (qq *Server) Prepare() (*PreparedServer, error) {
 		mainDB:               mainDB,
 		tenantDBs:            tenantDBs,
 		router:               router,
+		actions:              actions,
 		handler:              handlerChain,
 		systemConfig:         systemConfig,
 		autocertManager:      manager,
@@ -528,14 +516,15 @@ func validateTrustedProxyPublicOrigin(hasTrustedProxies bool, publicOrigin strin
 func (qq *Server) initializeMainConfig(ctx context.Context, mainDB *sqlx.MainDB, overrideDBConfig bool) {
 	configCount := mainDB.ReadOnlyConn.SystemConfig.Query().CountX(ctx)
 	if configCount == 0 {
-		mailerPort := 25
-		mailerPortStr := os.Getenv("SIMPLEDMS_MAILER_PORT")
-		if mailerPortStr != "" {
-			mailerPortx, err := strconv.Atoi(mailerPortStr)
-			if err != nil {
-				log.Fatalln(err)
-			}
-			mailerPort = mailerPortx
+		mailerPort, err := parseMailerPort(os.Getenv("SIMPLEDMS_MAILER_PORT"))
+		if err != nil {
+			log.Fatalln(err)
+		}
+
+		maxUploadSizeMibStr := os.Getenv("SIMPLEDMS_UPLOAD_MAX_FILE_SIZE_MIB")
+		maxUploadSizeMib, err := parseMaxUploadSizeMib(maxUploadSizeMibStr)
+		if err != nil {
+			log.Fatalln(err)
 		}
 
 		initAppTx, err := mainDB.Tx(ctx, false)
@@ -561,7 +550,7 @@ func (qq *Server) initializeMainConfig(ctx context.Context, mainDB *sqlx.MainDB,
 				TLSCertFilepath:       os.Getenv("SIMPLEDMS_TLS_CERT_FILEPATH"),
 				TLSPrivateKeyFilepath: os.Getenv("SIMPLEDMS_TLS_PRIVATE_KEY_FILEPATH"),
 				TLSAutocertEmail:      os.Getenv("SIMPLEDMS_TLS_AUTOCERT_EMAIL"),
-				TLSAutocertHosts:      strings.Split(os.Getenv("SIMPLEDMS_TLS_AUTOCERT_HOSTS"), ","),
+				TLSAutocertHosts:      splitAutocertHosts(os.Getenv("SIMPLEDMS_TLS_AUTOCERT_HOSTS")),
 			},
 			appmodel.MailerConfig{
 				MailerHost:               os.Getenv("SIMPLEDMS_MAILER_HOST"),
@@ -583,6 +572,11 @@ func (qq *Server) initializeMainConfig(ctx context.Context, mainDB *sqlx.MainDB,
 				TurnstileSecret:  os.Getenv("SIMPLEDMS_TURNSTILE_SECRET"),
 			},
 		)
+		if err == nil {
+			// stored here, in the same transaction, because InitAppWithoutCustomContext, which
+			// many tests also call, has no upload limit parameter
+			err = initAppTx.SystemConfig.Update().SetMaxUploadSizeMib(maxUploadSizeMib).Exec(ctx)
+		}
 		if err != nil {
 			erry := initAppTx.Rollback()
 			if erry != nil {
@@ -600,6 +594,53 @@ func (qq *Server) initializeMainConfig(ctx context.Context, mainDB *sqlx.MainDB,
 	}
 
 	qq.initializeInitialUserIfRequired(ctx, mainDB)
+}
+
+// defaultMailerPort is stored when SIMPLEDMS_MAILER_PORT is unset or blank.
+const defaultMailerPort = 25
+
+// parseMailerPort parses SIMPLEDMS_MAILER_PORT. A blank value means the default port, on first
+// boot as well as on override, where a blank variable clears the stored value.
+func parseMailerPort(value string) (int, error) {
+	if value == "" {
+		return defaultMailerPort, nil
+	}
+	return strconv.Atoi(value)
+}
+
+// defaultMaxUploadSizeMib (unlimited) is stored when SIMPLEDMS_UPLOAD_MAX_FILE_SIZE_MIB is unset
+// or blank.
+const defaultMaxUploadSizeMib = 0
+
+// parseMaxUploadSizeMib parses SIMPLEDMS_UPLOAD_MAX_FILE_SIZE_MIB, where 0 means unlimited. A
+// blank value means the default, on first boot as well as on override, where a blank variable
+// clears the stored value.
+func parseMaxUploadSizeMib(value string) (int64, error) {
+	if value == "" {
+		return defaultMaxUploadSizeMib, nil
+	}
+	maxUploadSizeMib, err := strconv.ParseInt(value, 10, 64)
+	if err != nil {
+		return 0, err
+	}
+	if maxUploadSizeMib < 0 {
+		return 0, errors.New(
+			"SIMPLEDMS_UPLOAD_MAX_FILE_SIZE_MIB must be greater than or equal to 0",
+		)
+	}
+	return maxUploadSizeMib, nil
+}
+
+// splitAutocertHosts splits SIMPLEDMS_TLS_AUTOCERT_HOSTS at commas and drops empty entries, so
+// that an unset or blank variable yields an empty list. Other entries are kept as given.
+func splitAutocertHosts(value string) []string {
+	hosts := make([]string, 0)
+	for host := range strings.SplitSeq(value, ",") {
+		if host != "" {
+			hosts = append(hosts, host)
+		}
+	}
+	return hosts
 }
 
 func (qq *Server) overrideTLSConfig(ctx context.Context, mainDB *sqlx.MainDB) {
@@ -629,7 +670,7 @@ func (qq *Server) overrideTLSConfig(ctx context.Context, mainDB *sqlx.MainDB) {
 		updateQuery.SetTLSAutocertEmail(val)
 	}
 	if val, set := os.LookupEnv("SIMPLEDMS_TLS_AUTOCERT_HOSTS"); set {
-		updateQuery.SetTLSAutocertHosts(strings.Split(val, ","))
+		updateQuery.SetTLSAutocertHosts(splitAutocertHosts(val))
 	}
 	updateQuery.SaveX(ctx)
 }
@@ -820,7 +861,7 @@ func (qq *Server) applyOverrideDBConfigAfterIdentity(ctx context.Context, mainDB
 		updateQuery.SetMailerHost(val)
 	}
 	if val, set := os.LookupEnv("SIMPLEDMS_MAILER_PORT"); set {
-		mailerPort, err := strconv.Atoi(val)
+		mailerPort, err := parseMailerPort(val)
 		if err != nil {
 			log.Fatalln(err)
 		}
@@ -860,12 +901,9 @@ func (qq *Server) applyOverrideDBConfigAfterIdentity(ctx context.Context, mainDB
 	}
 
 	if val, set := os.LookupEnv("SIMPLEDMS_UPLOAD_MAX_FILE_SIZE_MIB"); set {
-		maxUploadSizeMib, err := strconv.ParseInt(val, 10, 64)
+		maxUploadSizeMib, err := parseMaxUploadSizeMib(val)
 		if err != nil {
 			log.Fatalln(err)
-		}
-		if maxUploadSizeMib < 0 {
-			log.Fatalln("SIMPLEDMS_UPLOAD_MAX_FILE_SIZE_MIB must be greater than or equal to 0")
 		}
 
 		updateQuery.SetMaxUploadSizeMib(maxUploadSizeMib)
@@ -917,15 +955,16 @@ func (qq *Server) loadRuntimeSystemConfig(ctx context.Context, mainDB *sqlx.Main
 	return systemConfigx, systemConfig
 }
 
-func (qq *Server) newInfra(renderer *ui.Renderer, systemConfig *systemconfigmodel.SystemConfig) (*common.Infra, *minio.Client) {
-	factory := common.NewFactory(
-	// client.FileInfo.Query().Where(fileinfo.FullPath(common.InboxPath(metaPath))).OnlyX(context.Background()),
-	// client.FileInfo.Query().Where(fileinfo.FullPath(common.StoragePath(metaPath))).OnlyX(context.Background()),
-	)
-	// storagePath := common.StoragePath(metaPath)
+func (qq *Server) newInfra(
+	renderer *ui.Renderer,
+	systemConfig *systemconfigmodel.SystemConfig,
+) (*common.Infra, *minio.Client, error) {
 	fileRepo := common.NewFileRepository()
-	minioClient := qq.initNilableMinioClient(systemConfig.S3())
-	fileSystem := filesystem.NewFileSystem(qq.metaPath) //nolint:staticcheck // S3FileSystem requires the folder adapter.
+	minioClient, err := qq.newMinioClient(systemConfig.S3())
+	if err != nil {
+		return nil, nil, err
+	}
+	fileSystem := filesystem.NewFileSystem() //nolint:staticcheck // S3FileSystem requires the folder adapter.
 
 	/*
 		indexer := internal.NewFileIndexer(client, infra)
@@ -958,13 +997,12 @@ func (qq *Server) newInfra(renderer *ui.Renderer, systemConfig *systemconfigmode
 			disableFileEncryption,
 			filesystem.NewStorageQuota(qq.isSaaSModeEnabled),
 		),
-		factory,
 		fileRepo,
 		pluginx.NewRegistry(),
 		systemConfig,
 	)
 
-	return infra, minioClient
+	return infra, minioClient, nil
 }
 
 func (qq *Server) registerCoreRoutes(
@@ -1138,10 +1176,14 @@ func (qq *Server) startScheduler(
 	schedulerx.Run(qq.devMode, qq.metaPath, qq.migrationsTenantFS)
 }
 
-func (qq *Server) initNilableMinioClient(config *appmodel.S3Config) *minio.Client {
+// newMinioClient connects to the S3 storage, the only storage backend, and creates the
+// bucket if it does not exist yet.
+func (qq *Server) newMinioClient(config *appmodel.S3Config) (*minio.Client, error) {
 	if config.S3Endpoint == "" {
-		log.Println("No storage endpoint configured")
-		return nil
+		// the endpoint is copied from SIMPLEDMS_S3_ENDPOINT on first boot and later read
+		// from the database
+		return nil, errors.New("no storage endpoint configured: S3 storage is required, " +
+			"set SIMPLEDMS_S3_ENDPOINT (with SIMPLEDMS_OVERRIDE_DB_CONFIG=true after first boot)")
 	}
 
 	client, err := minio.New(
@@ -1156,27 +1198,27 @@ func (qq *Server) initNilableMinioClient(config *appmodel.S3Config) *minio.Clien
 			// TODO add region?
 		})
 	if err != nil {
-		log.Fatalln(err)
+		return nil, fmt.Errorf("create storage client: %w", err)
 	}
 
 	if config.S3BucketName == "" {
-		log.Fatalln("No storage bucket configured")
+		return nil, errors.New("no storage bucket configured")
 	}
 
 	exists, err := client.BucketExists(context.Background(), config.S3BucketName)
 	if err != nil {
-		log.Fatalln(err)
+		return nil, fmt.Errorf("check storage bucket: %w", err)
 	}
 	if exists {
-		return client
+		return client, nil
 	}
 
 	err = client.MakeBucket(context.Background(), config.S3BucketName, minio.MakeBucketOptions{})
 	if err != nil {
-		log.Fatalln(err)
+		return nil, fmt.Errorf("create storage bucket: %w", err)
 	}
 
-	return client
+	return client, nil
 }
 
 func (qq *Server) initInitialUser(

@@ -141,33 +141,10 @@ func withNewTenantWriteSpaceTx[T any](
 		}
 	}()
 
-	userx, err := writeTx.User.Query().Where(
-		user.AccountID(ctx.MainCtx().Account.ID),
-		user.DeletedAtIsNil(),
-	).Only(ctx)
+	writeSpaceCtx, err := reloadSpaceContext(ctx, writeTx, false)
 	if err != nil {
-		if enttenant.IsNotFound(err) {
-			return zero, e.NewHTTPErrorf(http.StatusForbidden, "You are not allowed to access this organization.")
-		}
-		log.Println(err)
 		return zero, err
 	}
-	writeTenantCtx := ctxx.NewTenantContextWithUser(
-		ctx.MainCtx(),
-		writeTx,
-		ctx.TenantCtx().Tenant,
-		userx,
-		false,
-	)
-	writeSpace, err := writeTx.Space.Get(writeTenantCtx, ctx.SpaceCtx().Space.ID)
-	if err != nil {
-		if enttenant.IsNotFound(err) {
-			return zero, e.NewHTTPErrorf(http.StatusForbidden, "You are not allowed to access this Space.")
-		}
-		log.Println(err)
-		return zero, err
-	}
-	writeSpaceCtx := ctxx.NewSpaceContext(writeTenantCtx, writeSpace)
 
 	result, err := fn(writeSpaceCtx)
 	if err != nil {
@@ -210,9 +187,10 @@ func WithTenantReadSpaceTx[T any](ctx *ctxx.SpaceContext, fn func(*ctxx.SpaceCon
 		}
 	}()
 
-	readTenantCtx := ctxx.NewTenantContext(ctx.MainCtx(), readTx, ctx.TenantCtx().Tenant, true)
-	readSpace := readTx.Space.GetX(readTenantCtx, ctx.SpaceCtx().Space.ID)
-	readSpaceCtx := ctxx.NewSpaceContext(readTenantCtx, readSpace)
+	readSpaceCtx, err := reloadSpaceContext(ctx, readTx, true)
+	if err != nil {
+		return zero, err
+	}
 
 	result, err := fn(readSpaceCtx)
 	if err != nil {
@@ -226,6 +204,48 @@ func WithTenantReadSpaceTx[T any](ctx *ctxx.SpaceContext, fn func(*ctxx.SpaceCon
 	committed = true
 
 	return result, nil
+}
+
+// reloadSpaceContext rebuilds ctx in the fresh tenantTx. The tenant user or the Space may have
+// been deleted since the request's transaction loaded them; that is refused, not assumed away.
+func reloadSpaceContext(
+	ctx *ctxx.SpaceContext,
+	tenantTx *enttenant.Tx,
+	isReadOnly bool,
+) (*ctxx.SpaceContext, error) {
+	userx, err := tenantTx.User.Query().Where(
+		user.AccountID(ctx.MainCtx().Account.ID),
+		user.DeletedAtIsNil(),
+	).Only(ctx)
+	if err != nil {
+		if enttenant.IsNotFound(err) {
+			return nil, e.NewHTTPErrorf(
+				http.StatusForbidden,
+				"You are not allowed to access this organization.",
+			)
+		}
+		log.Println(err)
+		return nil, err
+	}
+	tenantCtx := ctxx.NewTenantContextWithUser(
+		ctx.MainCtx(),
+		tenantTx,
+		ctx.TenantCtx().Tenant,
+		userx,
+		isReadOnly,
+	)
+	spacex, err := tenantTx.Space.Get(tenantCtx, ctx.SpaceCtx().Space.ID)
+	if err != nil {
+		if enttenant.IsNotFound(err) {
+			return nil, e.NewHTTPErrorf(
+				http.StatusForbidden,
+				"You are not allowed to access this Space.",
+			)
+		}
+		log.Println(err)
+		return nil, err
+	}
+	return ctxx.NewSpaceContext(tenantCtx, spacex), nil
 }
 
 func WithMainWriteTx[T any](ctx ctxx.Context, fn func(*entmain.Tx) (T, error)) (T, error) {

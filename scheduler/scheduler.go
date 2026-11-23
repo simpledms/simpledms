@@ -13,6 +13,8 @@ import (
 
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
+	"github.com/simpledms/simpledms/db/entmain"
+	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/internal/gotenberg"
 	"github.com/simpledms/simpledms/internal/xberg"
@@ -85,8 +87,8 @@ func (qq *Scheduler) Run(devMode bool, metaPath string, migrationsTenantFS fs.FS
 		qq.initializeTenants(devMode, metaPath, migrationsTenantFS)
 	})
 	go qq.runRecovering("send mails", time.Minute, qq.sendMails)
-	// runs once per start; only retried if it panics
-	go qq.runRecovering("cleanup sessions", 5*time.Minute, qq.cleanupSessions)
+	// runs once per start; retries itself until it succeeds
+	go qq.runRecovering("cleanup sessions", cleanupSessionsRetryDelay, qq.cleanupSessions)
 	go qq.runRecovering("process files", time.Minute, qq.processFiles)
 	go qq.runRecovering("apply OCR", time.Minute, qq.applyOCR)
 	if qq.xbergClientNilable != nil {
@@ -107,6 +109,36 @@ func (qq *Scheduler) runRecovering(name string, recoverDelay time.Duration, job 
 	for runUntilPanic(name, job) {
 		time.Sleep(recoverDelay)
 	}
+}
+
+// runPeriodically runs pass with a privacy-allowed context, pauses for interval after each run,
+// and never returns.
+func (qq *Scheduler) runPeriodically(interval time.Duration, pass func(ctx context.Context)) {
+	for {
+		ctx := context.Background()
+		ctx = privacy.DecisionContext(ctx, privacy.Allow)
+
+		pass(ctx)
+
+		time.Sleep(interval)
+	}
+}
+
+// tenantByID loads the main-DB row of a tenant whose DB is open. The bool is false if the tenant
+// cannot be loaded; the reason is logged.
+func (qq *Scheduler) tenantByID(ctx context.Context, tenantID int64) (*entmain.Tenant, bool) {
+	// TODO is tx necessary on mainDB?
+	tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Query().Where(tenant.ID(tenantID)).Only(ctx)
+	if err != nil {
+		if entmain.IsNotFound(err) {
+			// can happen if tenant was deleted and not removed from tenantDBs yet
+			log.Println("tenant not found", tenantID)
+			return nil, false
+		}
+		log.Println(err)
+		return nil, false
+	}
+	return tenantx, true
 }
 
 func runUntilPanic(name string, job func()) (hasPanicked bool) {

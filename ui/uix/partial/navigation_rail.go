@@ -51,7 +51,7 @@ func NewNavigationRail(
 		return rail
 	}
 
-	rail.Items = primaryNavigationRailItems(ctx, infra, active)
+	rail.Items = primaryNavigationRailItems(ctx, active)
 	if ctx.IsSpaceCtx() {
 		rail.CompactItems = spaceCompactNavigationRailItems(ctx, active)
 	}
@@ -84,11 +84,7 @@ func TenantSettingsNavigationRailValue(tenantID string) string {
 	return "tenant-settings-" + tenantID
 }
 
-func primaryNavigationRailItems(
-	ctx ctxx.Context,
-	infra *common.Infra,
-	active string,
-) []*widget.NavigationRailItem {
+func primaryNavigationRailItems(ctx ctxx.Context, active string) []*widget.NavigationRailItem {
 	if !ctx.IsMainCtx() {
 		return []*widget.NavigationRailItem{signInNavigationRailItem(ctx)}
 	}
@@ -97,22 +93,11 @@ func primaryNavigationRailItems(
 		return spaceNavigationRailItems(ctx)
 	}
 
-	items := mainNavigationRailItems(ctx, active)
-	items = appendNavigationDestinationItems(ctx, infra, items)
-	return infra.PluginRegistry().ExtendNavigationRailItems(ctx, items)
+	return mainNavigationRailItems(ctx, active)
 }
 
 func expandedNavigationRailItems(ctx ctxx.Context, infra *common.Infra) []*widget.NavigationRailItem {
 	var items []*widget.NavigationRailItem
-
-	if ctx.IsMainCtx() && ctx.IsSpaceCtx() {
-		homeItems := appendNavigationDestinationItems(ctx, infra, nil)
-		homeItems = infra.PluginRegistry().ExtendNavigationRailItems(ctx, homeItems)
-		if len(homeItems) > 0 {
-			items = append(items, navigationRailSubheader("home", widget.T("Home").String(ctx)))
-			items = append(items, homeItems...)
-		}
-	}
 
 	if ctx.IsMainCtx() {
 		if ctx.IsSpaceCtx() {
@@ -457,17 +442,6 @@ func canManageTenantUsers(ctx ctxx.Context, tenantx *entmain.Tenant) bool {
 	tenantm := tenantmodel.NewTenant(tenantx)
 	accountm := account.NewAccount(ctx.MainCtx().Account)
 	return tenantm.IsOwner(accountm) && tenantm.IsInitialized()
-}
-
-func appendNavigationDestinationItems(
-	ctx ctxx.Context,
-	infra *common.Infra,
-	items []*widget.NavigationRailItem,
-) []*widget.NavigationRailItem {
-	for _, destination := range infra.PluginRegistry().ExtendNavigationDestinations(ctx, nil) {
-		items = append(items, widget.NewNavigationRailItemFromDestination(destination))
-	}
-	return items
 }
 
 func pluginMenuNavigationRailItems(

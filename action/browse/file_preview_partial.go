@@ -345,7 +345,11 @@ func (qq *FilePreviewPartial) originalPreviewMIME(mimeType string, family previe
 
 func (qq *FilePreviewPartial) versionSource(ctx ctxx.Context, filex *filemodel.File, versionNumber string) (*enttenant.StoredFile, error) {
 	if versionNumber == "" {
-		return filex.CurrentVersion(ctx).Data, nil
+		currentVersion, err := filex.CurrentVersion(ctx)
+		if err != nil {
+			return nil, err
+		}
+		return currentVersion.Data, nil
 	}
 	versionInt, err := strconv.Atoi(versionNumber)
 	if err != nil {
@@ -419,7 +423,10 @@ func (qq *FilePreviewPartial) Widget(
 		state,
 	)
 
-	currentVersion := filex.CurrentVersion(ctx)
+	currentVersion, err := filex.CurrentVersion(ctx)
+	if err != nil {
+		return nil, err
+	}
 	preview, hasPreviewTabs, err := qq.PreviewWidget(
 		ctx,
 		filex,

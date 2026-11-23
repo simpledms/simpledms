@@ -3,7 +3,6 @@ package dashboard
 import (
 	"github.com/simpledms/simpledms/action/admin"
 	"github.com/simpledms/simpledms/action/auth"
-	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/action/spaces"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
@@ -12,7 +11,6 @@ import (
 )
 
 type Actions struct {
-	Common       *acommon.Actions
 	AuthActions  *auth.Actions
 	AdminActions *admin.Actions
 	Spaces       *spaces.Actions
@@ -44,7 +42,6 @@ type Actions struct {
 func NewActions(
 	infra *common.Infra,
 	tenantDBs *tenantdbs.TenantDBs,
-	commonActions *acommon.Actions,
 	authActions *auth.Actions,
 	adminActions *admin.Actions,
 	spacesActions *spaces.Actions,
@@ -52,7 +49,6 @@ func NewActions(
 ) *Actions {
 	actions := new(Actions)
 	*actions = Actions{
-		Common:       commonActions,
 		AuthActions:  authActions,
 		AdminActions: adminActions,
 		Spaces:       spacesActions,

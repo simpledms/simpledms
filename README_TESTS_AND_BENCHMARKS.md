@@ -4,7 +4,7 @@ Command reference for this repository.
 
 ## Prerequisites
 
-- Go version from `go.mod` (currently Go 1.25)
+- Go version from `go.mod`
 - `CGO_ENABLED=1` (required for sqlite3 builds)
 
 ## Go tests

@@ -1,14 +1,12 @@
 package managetags
 
 import (
-	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/action/tagging"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ui/uix/route"
 )
 
 type Actions struct {
-	Common  *acommon.Actions
 	Tagging *tagging.Actions
 
 	ManageTagsPage    *ManageTagsPage
@@ -17,11 +15,10 @@ type Actions struct {
 	// TagDetails     *TagDetails
 }
 
-func NewActions(infra *common.Infra, commonActions *acommon.Actions, taggingActions *tagging.Actions) *Actions {
+func NewActions(infra *common.Infra, taggingActions *tagging.Actions) *Actions {
 	actions := new(Actions)
 
 	*actions = Actions{
-		Common:  commonActions,
 		Tagging: taggingActions,
 
 		ManageTagsPage:    NewManageTagsPage(infra, actions),

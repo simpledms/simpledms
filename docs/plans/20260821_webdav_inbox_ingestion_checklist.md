@@ -1,5 +1,8 @@
 # WebDAV Inbox Ingestion Checklist
 
+Status: implemented. This checklist was not kept current after delivery: unticked
+boxes are not a to-do list, and they were not re-verified.
+
 Specification: `docs/specs/20260821_webdav_inbox_ingestion.md`
 
 Plan: `docs/plans/20260821_webdav_inbox_ingestion_plan.md`

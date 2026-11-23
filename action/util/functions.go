@@ -42,18 +42,6 @@ func RefreshPageHeader() template.JS {
 }
 */
 
-// as of 28.01.2026, reset state is the default, use PreserveState
-// headers if state should be preserved
-//
-// TODO where is a ood location for this? bind to HTMXAttrs?
-func ResetStateHeader() template.JS {
-	return util.JSON(struct {
-		ResetState bool `json:"Reset-State"`
-	}{
-		ResetState: true,
-	})
-}
-
 // DefaultSideSheetTrigger loads a side sheet dialog by default where side sheets fit beside the
 // content (lg, 1200px, see widget.Dialog). dialogAttrs must load the dialog like the control that
 // normally opens it (HxPost and optional HxVals). Render the trigger only as part of a page, never
@@ -72,6 +60,9 @@ func DefaultSideSheetTrigger(idPrefix string, dialogAttrs widget.HTMXAttrs) *wid
 	}
 }
 
+// as of 28.01.2026, reset state is the default, use PreserveState
+// headers if state should be preserved
+//
 // can be used to preserve state and GET requests, for example when
 // switching between list items
 func PreserveStateHeader() template.JS {
@@ -235,7 +226,7 @@ func FormDataX[T any](
 				// return nil, e.NewHTTPErrorf(http.StatusBadRequest, errMessage)
 			}
 
-			return nil, e.NewHTTPErrorf(http.StatusBadRequest, widget.T("Form validation failed.").String(ctx))
+			return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Form validation failed.")
 		}
 	}
 

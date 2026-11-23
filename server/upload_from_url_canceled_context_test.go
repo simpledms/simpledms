@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -259,18 +258,14 @@ func stageURLUploadForTest(
 	filename string,
 ) string {
 	t.Helper()
-	harness.actions.OpenFile.UploadFromURLCmd.SetDownloadFileForTesting(
-		func(_ context.Context, _ string) (string, io.ReadCloser, error) {
-			return filename, io.NopCloser(strings.NewReader("hello from url")), nil
-		},
-	)
+	fileURL := serveURLDownloadForTest(t, filename)
 
 	var uploadToken string
 	err := withMainContext(t, harness, accountx, func(
 		_ *entmain.Tx,
 		mainCtx *ctxx.MainContext,
 	) error {
-		data := url.Values{"url": {"https://example.com/" + filename}}
+		data := url.Values{"url": {fileURL}}
 		req := httptest.NewRequest(
 			http.MethodPost,
 			"/-/open-file/upload-from-url-cmd",

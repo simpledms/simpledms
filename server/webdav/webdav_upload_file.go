@@ -3,12 +3,12 @@ package webdav
 import (
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"time"
@@ -46,9 +46,16 @@ type webDAVUploadFile struct {
 
 func (qq *webDAVUploadFile) upload() {
 	var err error
+	isFinalized := false
 	defer func() {
 		if r := recover(); r != nil {
-			err = fmt.Errorf("webdav upload failed: %v", r)
+			// Log only the type and stack; the recovered value may contain request or file data.
+			log.Printf("webdav upload panic; panic_type=%T stack=%s", r, debug.Stack())
+			// Once finalized, the temporary object is the only copy of the file until the
+			// scheduler copies it, so a later panic must neither fail nor clean up the upload.
+			if !isFinalized {
+				err = errors.New("webdav upload failed")
+			}
 		}
 		if err != nil {
 			qq.setUploadError(err)
@@ -63,6 +70,10 @@ func (qq *webDAVUploadFile) upload() {
 	}
 	if err == nil {
 		err = qq.finalize(result)
+	}
+	if err == nil {
+		isFinalized = true
+		qq.refineMimeType()
 	}
 }
 
@@ -117,6 +128,12 @@ func (qq *webDAVUploadFile) finalize(result *filesystem.PreparedUploadResult) er
 	if err != nil {
 		return err
 	}
+	return nil
+}
+
+// refineMimeType runs after the finalization commit; like the browser and MCP ingestion, a
+// failure leaves the upload successful.
+func (qq *webDAVUploadFile) refineMimeType() {
 	if _, err := qq.requestCtx.handler.infra.FileSystem().UpdateMimeTypeAfterFinalization(
 		qq.uploadCtx,
 		true,
@@ -124,11 +141,27 @@ func (qq *webDAVUploadFile) finalize(result *filesystem.PreparedUploadResult) er
 	); err != nil {
 		log.Println(err)
 	}
-	return nil
 }
 
 func (qq *webDAVUploadFile) cleanupFailedUpload() {
 	if qq.requestCtx == nil || qq.requestCtx.handler == nil || qq.prepared == nil {
+		return
+	}
+	// Mark the reservation before removing bytes. A failed finalization commit may still have
+	// committed; the reservation is then finalized, cannot be marked, and its temporary object is
+	// the only copy of the file. A marked reservation is retried by the scheduler.
+	marked, err := qq.requestCtx.handler.markWebDAVUploadCleanupPending(
+		qq.requestCtx,
+		qq.requestCtx.credential,
+		qq.requestCtx.spacePublicID,
+		qq.resourceID,
+		qq.prepared.StoredFileID,
+	)
+	if err != nil {
+		log.Println(err)
+		return
+	}
+	if !marked {
 		return
 	}
 	if err := qq.requestCtx.handler.infra.FileSystem().RemoveTemporaryObject(
@@ -137,26 +170,10 @@ func (qq *webDAVUploadFile) cleanupFailedUpload() {
 		qq.prepared.TemporaryStorageFilename,
 	); err != nil {
 		log.Println(err)
-		qq.markCleanupPending()
 		return
 	}
 
 	if err := qq.requestCtx.handler.cleanupFailedWebDAVUpload(
-		qq.requestCtx,
-		qq.requestCtx.credential,
-		qq.requestCtx.spacePublicID,
-		qq.resourceID,
-		qq.prepared.StoredFileID,
-	); err != nil {
-		log.Println(err)
-	}
-}
-
-func (qq *webDAVUploadFile) markCleanupPending() {
-	if qq.requestCtx == nil || qq.requestCtx.handler == nil || qq.prepared == nil {
-		return
-	}
-	if err := qq.requestCtx.handler.markWebDAVUploadCleanupPending(
 		qq.requestCtx,
 		qq.requestCtx.credential,
 		qq.requestCtx.spacePublicID,

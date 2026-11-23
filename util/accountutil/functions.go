@@ -5,7 +5,6 @@ import (
 	"crypto/sha512"
 	"fmt"
 	"log"
-	"math/big"
 
 	"golang.org/x/crypto/pbkdf2"
 )
@@ -43,29 +42,4 @@ func randomStringAsHex(length int64) (string, error) {
 	}
 
 	return fmt.Sprintf("%x", bytes), nil
-}
-
-// NOTE this is not a complete list of all ascii chars
-var asciiRunes = []rune("1234567890QWERTYUIOPASDFGHJKLZXCVBNMqwertyuiopasdfghjklzxcvbnm`!@#$%^*()-_+=[]{}';:|?,./<>&")
-
-func RandomASCIIPassword(length int) (string, bool) {
-	return randomPassword(length, asciiRunes)
-}
-
-func randomPassword(length int, runes []rune) (string, bool) {
-	password := make([]rune, length)
-
-	for i := range password {
-		max := big.NewInt(int64(len(runes) - 1))
-
-		bigint, err := rand.Int(rand.Reader, max)
-		if err != nil {
-			log.Println(err)
-			return "", false
-		}
-
-		password[i] = runes[bigint.Int64()]
-	}
-
-	return string(password), true
 }

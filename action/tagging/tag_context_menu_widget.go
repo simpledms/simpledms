@@ -76,23 +76,6 @@ func (qq *TagContextMenuWidget) Widget(ctx ctxx.Context, fileID string, tagx *en
 			menuItems,
 			assignSubTagsLink,
 		)
-		/* TODO
-		isDisabled := len(tagx.Edges.SubTags) > 0
-		/* FIXME as tooltip
-		supportingText := ""
-		if isDisabled {
-			supportingText = "Only available without sub-tags"
-		}
-		/
-		menuItems = append(
-			menuItems,
-			&wx.MenuItem{
-				Label: wx.T("Convert to simple tag"),
-				// SupportingText: supportingText, // TODO as tooltip
-				IsDisabled: isDisabled,
-			},
-		)
-		*/
 	}
 
 	if tagx.Type != tagtype.Group {

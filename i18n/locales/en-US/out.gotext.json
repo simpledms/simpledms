@@ -9,16 +9,16 @@
             "fuzzy": true
         },
         {
-            "id": "You must be signed in to unlock the app.",
-            "message": "You must be signed in to unlock the app.",
-            "translation": "You must be signed in to unlock the app.",
+            "id": "You must be signed in to change the passphrase.",
+            "message": "You must be signed in to change the passphrase.",
+            "translation": "You must be signed in to change the passphrase.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "You must be an admin to unlock the app.",
-            "message": "You must be an admin to unlock the app.",
-            "translation": "You must be an admin to unlock the app.",
+            "id": "You must be an admin to change the passphrase.",
+            "message": "You must be an admin to change the passphrase.",
+            "translation": "You must be an admin to change the passphrase.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -26,34 +26,6 @@
             "id": "Passphrase changed.",
             "message": "Passphrase changed.",
             "translation": "Passphrase changed.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Initialize app",
-            "message": "Initialize app",
-            "translation": "Initialize app",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Initialize",
-            "message": "Initialize",
-            "translation": "Initialize",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Passphrases do not match.",
-            "message": "Passphrases do not match.",
-            "translation": "Passphrases do not match.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "App initialized.",
-            "message": "App initialized.",
-            "translation": "App initialized.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -68,6 +40,20 @@
             "id": "Remove",
             "message": "Remove",
             "translation": "Remove",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be signed in to remove the passphrase.",
+            "message": "You must be signed in to remove the passphrase.",
+            "translation": "You must be signed in to remove the passphrase.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to remove the passphrase.",
+            "message": "You must be an admin to remove the passphrase.",
+            "translation": "You must be an admin to remove the passphrase.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -165,27 +151,6 @@
             "id": "Set organization upload limit",
             "message": "Set organization upload limit",
             "translation": "Set organization upload limit",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Unlock app",
-            "message": "Unlock app",
-            "translation": "Unlock app",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Unlock",
-            "message": "Unlock",
-            "translation": "Unlock",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "App unlocked.",
-            "message": "App unlocked.",
-            "translation": "App unlocked.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1144,13 +1109,6 @@
             "fuzzy": true
         },
         {
-            "id": "File not found.",
-            "message": "File not found.",
-            "translation": "File not found.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Move",
             "message": "Move",
             "translation": "Move",
@@ -1378,20 +1336,6 @@
             "fuzzy": true
         },
         {
-            "id": "Name",
-            "message": "Name",
-            "translation": "Name",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Type",
-            "message": "Type",
-            "translation": "Type",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Metadata",
             "message": "Metadata",
             "translation": "Metadata",
@@ -1399,44 +1343,9 @@
             "fuzzy": true
         },
         {
-            "id": "Date",
-            "message": "Date",
-            "translation": "Date",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Size",
-            "message": "Size",
-            "translation": "Size",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Tags",
             "message": "Tags",
             "translation": "Tags",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "No data available.",
-            "message": "No data available.",
-            "translation": "No data available.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Yes",
-            "message": "Yes",
-            "translation": "Yes",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "No",
-            "message": "No",
-            "translation": "No",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1692,6 +1601,34 @@
             "id": "Table",
             "message": "Table",
             "translation": "Table",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Name",
+            "message": "Name",
+            "translation": "Name",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Type",
+            "message": "Type",
+            "translation": "Type",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Date",
+            "message": "Date",
+            "translation": "Date",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Size",
+            "message": "Size",
+            "translation": "Size",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1952,34 +1889,6 @@
             "fuzzy": true
         },
         {
-            "id": "Best match",
-            "message": "Best match",
-            "translation": "Best match",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Newest first",
-            "message": "Newest first",
-            "translation": "Newest first",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Oldest first",
-            "message": "Oldest first",
-            "translation": "Oldest first",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Sort by name",
-            "message": "Sort by name",
-            "translation": "Sort by name",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Unzip",
             "message": "Unzip",
             "translation": "Unzip",
@@ -2140,6 +2049,34 @@
             "fuzzy": true
         },
         {
+            "id": "File not found.",
+            "message": "File not found.",
+            "translation": "File not found.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Yes",
+            "message": "Yes",
+            "translation": "Yes",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No",
+            "message": "No",
+            "translation": "No",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No data available.",
+            "message": "No data available.",
+            "translation": "No data available.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Move file",
             "message": "Move file",
             "translation": "Move file",
@@ -2174,6 +2111,34 @@
             "id": "Home",
             "message": "Home",
             "translation": "Home",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Best match",
+            "message": "Best match",
+            "translation": "Best match",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Newest first",
+            "message": "Newest first",
+            "translation": "Newest first",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Oldest first",
+            "message": "Oldest first",
+            "translation": "Oldest first",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Sort by name",
+            "message": "Sort by name",
+            "translation": "Sort by name",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2694,13 +2659,6 @@
             "id": "The app is unlocked and not protected by a passphrase.",
             "message": "The app is unlocked and not protected by a passphrase.",
             "translation": "The app is unlocked and not protected by a passphrase.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "The app is locked.",
-            "message": "The app is locked.",
-            "translation": "The app is locked.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4889,6 +4847,13 @@
             "fuzzy": true
         },
         {
+            "id": "Unlock app",
+            "message": "Unlock app",
+            "translation": "Unlock app",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Passphrase is required.",
             "message": "Passphrase is required.",
             "translation": "Passphrase is required.",
@@ -5165,13 +5130,6 @@
             "id": "Confirm new passphrase",
             "message": "Confirm new passphrase",
             "translation": "Confirm new passphrase",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Confirm passphrase",
-            "message": "Confirm passphrase",
-            "translation": "Confirm passphrase",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5659,13 +5617,6 @@
             "fuzzy": true
         },
         {
-            "id": "Passphrase",
-            "message": "Passphrase",
-            "translation": "Passphrase",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Password",
             "message": "Password",
             "translation": "Password",
@@ -6047,20 +5998,6 @@
             "id": "Registration successful, please check your emails for your password.",
             "message": "Registration successful, please check your emails for your password.",
             "translation": "Registration successful, please check your emails for your password.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Turnstile site key",
-            "message": "Turnstile site key",
-            "translation": "Turnstile site key",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Turnstile secret",
-            "message": "Turnstile secret",
-            "translation": "Turnstile secret",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -6627,13 +6564,6 @@
             "fuzzy": true
         },
         {
-            "id": "App is already unlocked.",
-            "message": "App is already unlocked.",
-            "translation": "App is already unlocked.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "App is not encrypted with passphrase.",
             "message": "App is not encrypted with passphrase.",
             "translation": "App is not encrypted with passphrase.",
@@ -7022,13 +6952,6 @@
             "id": "SSL/TLS",
             "message": "SSL/TLS",
             "translation": "SSL/TLS",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "No storage is configured. Files cannot be uploaded.",
-            "message": "No storage is configured. Files cannot be uploaded.",
-            "translation": "No storage is configured. Files cannot be uploaded.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8283,19 +8206,19 @@
             "fuzzy": true
         },
         {
+            "id": "Filename already exists.",
+            "message": "Filename already exists.",
+            "translation": "Filename already exists.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": [
                 "couldNotSaveFileMessage",
                 "Could not save file."
             ],
             "message": "Could not save file.",
             "translation": "Could not save file.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Filename already exists.",
-            "message": "Filename already exists.",
-            "translation": "Filename already exists.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9063,23 +8986,9 @@
             "fuzzy": true
         },
         {
-            "id": "You are not signed in. Please sign in to continue.",
-            "message": "You are not signed in. Please sign in to continue.",
-            "translation": "You are not signed in. Please sign in to continue.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Could not parse url.",
             "message": "Could not parse url.",
             "translation": "Could not parse url.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Please register a passkey to continue.",
-            "message": "Please register a passkey to continue.",
-            "translation": "Please register a passkey to continue.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9492,13 +9401,6 @@
             "id": "Could not generate session id.",
             "message": "Could not generate session id.",
             "translation": "Could not generate session id.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "You are not allowed to access the requested resource.",
-            "message": "You are not allowed to access the requested resource.",
-            "translation": "You are not allowed to access the requested resource.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/simpledms/simpledms/action/browse"
+	acommon "github.com/simpledms/simpledms/action/common"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -37,10 +38,10 @@ type FilesListPartialData struct {
 const (
 	htmxInputDelay         = "delay:100ms"
 	inboxListInputSelector = "#search,#sortBy,#inboxSourceFilter"
-	sortByNewestFirst      = "newestFirst"
-	sortByOldestFirst      = "oldestFirst"
-	sortByName             = "name"
-	sortByRank             = "rank"
+	sortByNewestFirst      = acommon.SortByNewestFirst
+	sortByOldestFirst      = acommon.SortByOldestFirst
+	sortByName             = acommon.SortByName
+	sortByRank             = acommon.SortByRank
 )
 
 type FilesListPartialState struct {
@@ -223,21 +224,6 @@ func offsetFromRequest(req *httpx.Request) (int, error) {
 		return 0, nil
 	}
 	return strconv.Atoi(offsetStr)
-}
-
-func (qq *FilesListPartial) WidgetHandler(
-	rw httpx.ResponseWriter,
-	req *httpx.Request,
-	ctx ctxx.Context,
-	selectedFileID string,
-) *widget.ListDetailLayout {
-	state := autil.StateX[InboxPageState](rw, req)
-
-	return qq.Widget(
-		ctx,
-		state,
-		selectedFileID,
-	)
 }
 
 // TODO return error?
@@ -515,9 +501,13 @@ func (qq *FilesListPartial) sortMenuButton(
 			HxSwapOOB: swapOOB,
 		},
 		Child: &widget.IconButton{
-			Icon:     "sort",
-			Tooltip:  widget.T("Sort files"),
-			Children: NewSortListContextMenuWidget(qq.actions).Widget(ctx, state),
+			Icon:    "sort",
+			Tooltip: widget.T("Sort files"),
+			Children: acommon.NewSortListContextMenuWidget().Widget(
+				state.SortBy,
+				sortByNewestFirst,
+				state.hasActiveSearch(),
+			),
 		},
 	}
 }

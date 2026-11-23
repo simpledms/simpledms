@@ -8,7 +8,6 @@ import (
 )
 
 type Actions struct {
-	Common *acommon.Actions
 	Browse *browse.Actions // TODO get rid of?
 
 	InboxRootPage          *InboxRootPage
@@ -31,7 +30,7 @@ type Actions struct {
 	TransferFileCmd    *TransferFileCmd
 	TransferFileDialog *TransferFileDialog
 	// FileContextMenuPartial is separate from Browse's because Inbox files have other actions.
-	FileContextMenuPartial *FileContextMenuPartial
+	FileContextMenuPartial *acommon.FileContextMenuPartial
 	UploadFileCmd          *UploadFileCmd
 	MarkAsDoneCmd          *MarkAsDoneCmd
 	ConsumeUploadsCmd      *ConsumeUploadsCmd
@@ -39,7 +38,6 @@ type Actions struct {
 
 func NewActions(
 	infra *common.Infra,
-	commonActions *acommon.Actions,
 	browseActions *browse.Actions,
 ) *Actions {
 	actions := new(Actions)
@@ -48,7 +46,6 @@ func NewActions(
 	ctx := context.Background()*/
 
 	*actions = Actions{
-		Common: commonActions,
 		Browse: browseActions,
 
 		InboxRootPage:          NewInboxRootPage(infra, actions),
@@ -69,8 +66,12 @@ func NewActions(
 		TransferFileCmd:    NewTransferFileCmd(actions),
 		TransferFileDialog: NewTransferFileDialog(infra, actions),
 
-		FileContextMenuPartial: NewFileContextMenuPartial(infra, actions),
-		UploadFileCmd:          NewUploadFileCmd(infra, actions),
+		FileContextMenuPartial: acommon.NewFileContextMenuPartial(
+			infra,
+			actions.Route("file-context-menu-partial"),
+			NewFileContextMenuWidget(actions).Widget,
+		),
+		UploadFileCmd: NewUploadFileCmd(infra, actions),
 
 		MarkAsDoneCmd:     NewMarkAsDoneCmd(infra, actions),
 		ConsumeUploadsCmd: NewConsumeUploadsCmd(infra),

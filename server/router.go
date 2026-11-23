@@ -31,7 +31,6 @@ import (
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
-	tenant2 "github.com/simpledms/simpledms/model/main/tenant"
 	tenantaccessmodel "github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/server/mcp"
 	"github.com/simpledms/simpledms/server/webdav"
@@ -83,8 +82,6 @@ type Router struct {
 	publicPaths map[string]bool
 	// public paths for visitors only; signed-in users are redirected to the dashboard
 	visitorOnlyPaths map[string]bool
-	devMode          bool
-	metaPath         string
 	i18n             *i18n.I18n
 	trustedProxies   []netip.Prefix
 }
@@ -94,7 +91,6 @@ func NewRouter(
 	tenantDBs *tenantdbs.TenantDBs,
 	infra *common.Infra,
 	devMode bool,
-	metaPath string,
 	i18n *i18n.I18n,
 	trustedProxies []netip.Prefix,
 ) *Router {
@@ -106,8 +102,6 @@ func NewRouter(
 		setupSessionAllowedPaths: map[string]bool{},
 		publicPaths:              map[string]bool{},
 		visitorOnlyPaths:         map[string]bool{},
-		devMode:                  devMode,
-		metaPath:                 metaPath,
 		i18n:                     i18n,
 		trustedProxies:           trustedProxies,
 	}
@@ -126,7 +120,6 @@ func NewRouter(
 		TenantDBs:      tenantDBs,
 		Infra:          infra,
 		DevMode:        devMode,
-		MetaPath:       metaPath,
 		I18n:           i18n,
 		TrustedProxies: trustedProxies,
 	}))
@@ -204,12 +197,6 @@ func (qq *Router) RegisterPublicPage(pattern string, handlerFn handlerFn) {
 func (qq *Router) RegisterVisitorOnlyPage(pattern string, handlerFn handlerFn) {
 	qq.allowVisitorOnlyPath(pathFromPattern(pattern))
 	qq.RegisterPage(pattern, handlerFn)
-}
-
-// RegisterManualTxPage closes authorization transactions before invoking a page
-// that performs storage I/O and opens its own fresh rendering transaction.
-func (qq *Router) RegisterManualTxPage(pattern string, handlerFn handlerFn) {
-	qq.HandleFunc(pattern, qq.wrapManualTx(handlerFn))
 }
 
 func (qq *Router) RegisterActions(actions any) {
@@ -540,7 +527,9 @@ func (qq *Router) handleManualError(
 	var httpErr *e.HTTPError
 	if errors.As(err, &httpErr) {
 		rw.WriteHeader(httpErr.StatusCode())
-		rw.AddRenderables(httpErr.Snackbar())
+		rw.AddRenderables(
+			wx.NewSnackbarf(httpErr.MessageFormat(), httpErr.MessageArgs()...).SetIsError(true),
+		)
 	} else {
 		log.Printf("request failed: %T", err)
 		rw.WriteHeader(http.StatusInternalServerError)
@@ -694,7 +683,9 @@ func (qq *Router) handleError(
 		shouldRenderError = false
 	} else if isHTTPErr {
 		rw.WriteHeader(httpErr.StatusCode())
-		rw.AddRenderables(httpErr.Snackbar())
+		rw.AddRenderables(
+			wx.NewSnackbarf(httpErr.MessageFormat(), httpErr.MessageArgs()...).SetIsError(true),
+		)
 	} else {
 		log.Printf("request failed: %T", err)
 		rw.WriteHeader(http.StatusInternalServerError)
@@ -745,10 +736,6 @@ func (qq *Router) context(
 			return visitorCtx, nil, false, nil
 		} else {
 			// no cookie set
-
-			// FIXME message is not shown...
-			rw.AddRenderables(wx.NewSnackbarf("You are not signed in. Please sign in to continue."))
-
 			http.Redirect(rw, req.Request, "/", http.StatusSeeOther)
 			return visitorCtx, nil, true, nil
 		}
@@ -802,7 +789,6 @@ func (qq *Router) context(
 				return mainCtx, nil, true, nil
 			}
 
-			rw.AddRenderables(wx.NewSnackbarf("Please register a passkey to continue."))
 			http.Redirect(rw, req.Request, route2.Dashboard(), http.StatusSeeOther)
 			return mainCtx, nil, true, nil
 		}
@@ -825,9 +811,7 @@ func (qq *Router) context(
 		return mainCtx, nil, false, err
 	}
 	// IMPORTANT only open, don't initialize here because this could trigger concurrency issues...
-	tenantClient, err := qq.tenantDBs.LoadOrOpen(tenantx.ID, func() (*sqlx.TenantDB, error) {
-		return tenant2.NewTenant(tenantx).OpenDB(qq.devMode, qq.metaPath)
-	})
+	tenantClient, err := qq.tenantDBs.LoadOrOpen(tenantx)
 	if err != nil {
 		log.Println(err)
 		return mainCtx, nil, false, err

@@ -59,47 +59,6 @@ func (qq *DeleteTagCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx
 		return err
 	}
 
-	/*
-		tagx := qq.infra.Client().
-			Tag.
-			Query().
-			Where(tag.ID(data.TagID)).
-			WithFiles().
-			OnlyX(ctx)
-
-
-		hardDelete := false
-
-		// hardDelete if not assigned or just assigned to file in which
-		// context deletion was triggered
-		assignmentCount := len(tagx.Edges.Files)
-		if assignmentCount == 0 {
-			hardDelete = true
-		} else if assignmentCount == 1 && tagx.Edges.Files[0].ID == data.FileID {
-			hardDelete = true
-		}
-
-		if hardDelete {
-			qq.infra.Client().
-				Tag.
-				DeleteOneID(data.TagID).
-				ExecX(ctx)
-		} else {
-			// TODO mark as deleted
-			// TODO hide via hook?
-
-			// add UUID or change Index
-		}
-
-		if len(tagx.Edges.TagAssignment)
-
-		qq.infra.Client().
-			TagAssignment.
-			Delete().
-			Where(tagassignment.TagID(data.TagID))
-
-	*/
-
 	// not necessarily, can be tested, but is not worth it
 	rw.Header().Set("HX-Trigger", event.TagDeleted.String())
 	rw.Header().Set("HX-Reswap", "none")

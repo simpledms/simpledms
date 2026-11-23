@@ -126,7 +126,8 @@ func (qq *TrashWithSelectionPage) filePreview(
 				&widget.FilePreview{
 					FileURL:  route.TrashDownloadInline(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.Data.PublicID.String()),
 					Filename: filex.Filename(ctx),
-					MimeType: filex.CurrentVersion(ctxWithDeleted).Data.MimeType,
+					//nolint:staticcheck // Page widget has no error result.
+					MimeType: filex.CurrentVersionX(ctxWithDeleted).Data.MimeType,
 				},
 			},
 		},

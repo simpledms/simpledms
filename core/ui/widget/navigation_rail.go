@@ -17,21 +17,12 @@ type NavigationRail struct {
 	TopItems         []*NavigationRailItem
 	Items            []*NavigationRailItem
 	FooterItems      []*NavigationRailItem
-	Destinations     []*NavigationDestination
 
 	activeValue string
 }
 
 func (qq *NavigationRail) GetItems() []*NavigationRailItem {
-	if len(qq.Items) > 0 {
-		return qq.Items
-	}
-
-	items := make([]*NavigationRailItem, 0, len(qq.Destinations))
-	for _, destination := range qq.Destinations {
-		items = append(items, NewNavigationRailItemFromDestination(destination))
-	}
-	return items
+	return qq.Items
 }
 
 func (qq *NavigationRail) CollapsedItems() []*NavigationRailItem {

@@ -22,25 +22,9 @@ func NewLabel(typex LabelType, text *Text) *Label {
 	}
 }
 
-// forx as second param to be more consistent with NewLabelForf
 func NewLabelFor(typex LabelType, forx string, text *Text) *Label {
 	return &Label{
 		Text: text,
-		Type: typex,
-		For:  forx,
-	}
-}
-
-func NewLabelf(typex LabelType, format string, a ...any) *Label {
-	return &Label{
-		Text: Tf(format, a...),
-		Type: typex,
-	}
-}
-
-func NewLabelForf(typex LabelType, forx string, format string, a ...any) *Label {
-	return &Label{
-		Text: Tf(format, a...),
 		Type: typex,
 		For:  forx,
 	}

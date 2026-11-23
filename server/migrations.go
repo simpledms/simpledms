@@ -12,6 +12,7 @@ import (
 	migratex "github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/source/iofs"
 	"github.com/simpledms/simpledms/common/tenantdbs"
+	"github.com/simpledms/simpledms/db/entmain"
 	migratemain "github.com/simpledms/simpledms/db/entmain/migrate"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entx"
@@ -200,18 +201,23 @@ func dbMigrationsTenantDBs(mainDB *sqlx.MainDB, isDevMode bool, metaPath string)
 		tenant.DeletedAtIsNil(),
 		tenant.InitializedAtNotNil(),
 	).AllX(context.Background())
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := newTenantDBs(isDevMode, metaPath)
 
 	for _, tenant := range tenants {
-		tenantm := tenant2.NewTenant(tenant)
-		tenantClient, err := tenantm.OpenDB(isDevMode, metaPath)
-		if err != nil {
+		if _, err := tenantDBs.LoadOrOpen(tenant); err != nil {
 			log.Println(err)
 			// TODO continue or fail?
 			continue
 		}
-		tenantDBs.Store(tenant.ID, tenantClient)
 	}
 
 	return tenantDBs
+}
+
+// newTenantDBs returns the registry of open tenant DBs; its LoadOrOpen opens a DB that is not
+// registered yet.
+func newTenantDBs(isDevMode bool, metaPath string) *tenantdbs.TenantDBs {
+	return tenantdbs.NewTenantDBs(func(tenantx *entmain.Tenant) (*sqlx.TenantDB, error) {
+		return tenant2.NewTenant(tenantx).OpenDB(isDevMode, metaPath)
+	})
 }

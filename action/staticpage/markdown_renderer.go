@@ -38,12 +38,6 @@ func NewMarkdownRenderer(contentFS embed.FS) *MarkdownRenderer {
 	}
 }
 
-var defaultMarkdownRenderer = NewMarkdownRenderer(contentFS)
-
-func RenderMarkdown(path string) (template.HTML, error) {
-	return defaultMarkdownRenderer.Render(path)
-}
-
 func (qq *MarkdownRenderer) Render(path string) (template.HTML, error) {
 	markdownContent, err := fs.ReadFile(qq.contentFS, path)
 	if err != nil {

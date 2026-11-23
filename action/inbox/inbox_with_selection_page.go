@@ -72,29 +72,6 @@ func (qq *InboxWithSelectionPage) render(
 		return e.NewHTTPErrorf(http.StatusBadRequest, "File is not in the Inbox.")
 	}
 
-	/* disabled on 26.06.2025 because done in WidgetHandler
-	// necessary to preserve activeTab in ShowFile when switching file from list
-	// duplicate in Browse.Handler
-	if !filex.IsDirectory && req.Header.Get("HX-Request") != "" {
-		activeTab := ""
-		currentURL := req.Header.Get("HX-Current-URL")
-		if currentURL != "" {
-			currentURLx, err := url.Parse(currentURL)
-			if err != nil {
-				log.Println(err)
-			} else {
-				activeTab = currentURLx.Query().Get("tab")
-				reqQuery := req.URL.Query()
-				if activeTab != "" {
-					reqQuery.Set("tab", activeTab)
-					req.URL.RawQuery = reqQuery.Encode()
-					rw.Header().Set("HX-Push-Url", req.URL.String())
-				}
-			}
-		}
-	}
-	*/
-
 	content, err := qq.actions.InboxPage.Widget(ctx, state, filex.PublicID.String())
 	if err != nil {
 		return err

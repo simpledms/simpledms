@@ -2,7 +2,7 @@
 
 Source specification: `docs/specs/20260814_gotenberg_pdf_previews.md`
 
-Status: Proposed
+Status: Implemented (`internal/gotenberg/`, `scheduler/convert_previews.go`).
 
 Date: 2026-08-14
 

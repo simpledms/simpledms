@@ -154,22 +154,35 @@ func (qq *File) identifyingTagGroups(ctx ctxx.Context) []*enttenant.Tag {
 	return tags
 }
 
-func (qq *File) CurrentVersion(ctx context.Context) *storedfilemodel.StoredFile {
+func (qq *File) CurrentVersion(ctx context.Context) (*storedfilemodel.StoredFile, error) {
 	// TODO is this okay or use a cache in ctx?
 	if qq.nilableCurrentVersion != nil {
-		return qq.nilableCurrentVersion
+		return qq.nilableCurrentVersion, nil
 	}
 
 	// TODO handle if File is Directory
 
-	version := qq.Data.QueryFileVersions().
+	version, err := qq.Data.QueryFileVersions().
 		Order(fileversion.ByVersionNumber(sql.OrderDesc())).
 		WithStoredFile().
-		FirstX(ctx)
+		First(ctx)
+	if err != nil {
+		return nil, err
+	}
 
 	qq.nilableCurrentVersion = storedfilemodel.NewStoredFile(version.Edges.StoredFile) // TODO inject factory into ctx?
 
-	return qq.nilableCurrentVersion
+	return qq.nilableCurrentVersion, nil
+}
+
+// Deprecated: panics on error; only kept for widget builders and helpers without an error
+// result. Use CurrentVersion.
+func (qq *File) CurrentVersionX(ctx context.Context) *storedfilemodel.StoredFile {
+	currentVersion, err := qq.CurrentVersion(ctx)
+	if err != nil {
+		panic(err)
+	}
+	return currentVersion
 }
 
 func (qq *File) Parent(ctx ctxx.Context) (*File, error) {
@@ -198,11 +211,11 @@ func (qq *File) IsZIPArchive(ctx ctxx.Context) bool {
 	if qq.Data.IsDirectory {
 		return false
 	}
-	return qq.CurrentVersion(ctx).IsZIPArchive()
+	return qq.CurrentVersionX(ctx).IsZIPArchive()
 }
 
 func (qq *File) IsMovedToFinalDestination(ctx ctxx.Context) bool {
-	return qq.CurrentVersion(ctx).IsMovedToFinalDestination()
+	return qq.CurrentVersionX(ctx).IsMovedToFinalDestination()
 }
 
 func (qq *File) HasOCRSuccess(ctx ctxx.Context) bool {
@@ -237,5 +250,5 @@ func (qq *File) Size(ctx ctxx.Context) int64 {
 		//		or -1 or size for dir on disk?
 		return 0
 	}
-	return qq.CurrentVersion(ctx).Data.Size
+	return qq.CurrentVersionX(ctx).Data.Size
 }

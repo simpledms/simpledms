@@ -1,8 +1,8 @@
 # MCP server and shared HTMX commands
 
 Date: 2026-09-18  
-Status: proposed  
-Scope: supporting architecture; slice 01 implementation present, verification pending.
+Status: implemented  
+Scope: supporting architecture; the feature specification records the status of the slices.
 
 The [feature specification](../features/2026.09-mcp_server/spec.md) defines the revised first
 release: upload, classify with Tags/properties/document types, and file documents. Notes and
@@ -420,7 +420,8 @@ Slice 01 implementation, 2026-09-18:
   maintenance listener returns 503 for this endpoint.
 - Shared `execution.ScopeResolver` and `file.InboxQuery` with browser code; added scoped
   `FileReader` lookup and character-window projection. Protocol reads own short read-only
-  transactions in `CredentialService.Read`; the existing browser wrappers retain ownership.
+  transactions in `CredentialService.Read` (since renamed to `Execute`; writes use
+  `ExecuteWrite`); the existing browser wrappers retain ownership.
 - Added Account → MCP credentials, create/list/revoke, translations, and one-time token display.
   New credential writes opt into commit-buffered responses. A small native `SelectField` supplies
   keyboard-accessible dynamic Space options without changing existing list-radio consumers.

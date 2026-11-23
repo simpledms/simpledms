@@ -59,7 +59,7 @@ func (qq *FileInfoPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 
 func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *widget.ScrollableContent {
 	filem := qq.infra.FileRepo.GetX(ctx, data.FileID) // TODO inject?
-	currentVersion := filem.CurrentVersion(ctx)
+	currentVersion := filem.CurrentVersionX(ctx)      //nolint:staticcheck // Widget has no error result.
 
 	ocrSucceededAt := widget.Tu("-")
 	hasOCRSuccess := filem.HasOCRSuccess(ctx)

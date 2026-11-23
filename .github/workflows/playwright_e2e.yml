@@ -32,7 +32,26 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
+      # S3 is the only storage backend; SimpleDMS does not start without it
+      - name: Start S3 storage
+        run: |
+          docker compose up -d versitygw
+          for i in {1..30}; do
+            if curl -s -o /dev/null http://localhost:3900/; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "S3 storage did not become ready in time"
+          exit 1
+
       - name: Start SimpleDMS
+        env:
+          SIMPLEDMS_S3_ENDPOINT: localhost:3900
+          SIMPLEDMS_S3_ACCESS_KEY_ID: unsafe-placeholder-access-key-id
+          SIMPLEDMS_S3_SECRET_ACCESS_KEY: unsafe-placeholder-secret-access-key
+          SIMPLEDMS_S3_BUCKET_NAME: simpledms
+          SIMPLEDMS_S3_USE_SSL: 'false'
         run: |
           mkdir -p .tmp/e2e-meta
           CGO_ENABLED=1 go run . -meta .tmp/e2e-meta > /tmp/simpledms-e2e.log 2>&1 &

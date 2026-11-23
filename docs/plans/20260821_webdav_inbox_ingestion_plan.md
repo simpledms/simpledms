@@ -7,7 +7,7 @@ Implementation checklist:
 
 Invariant reference: `docs/invariants/webdav_inbox_ingestion.md`
 
-Status: Proposed
+Status: Implemented (`server/webdav/`).
 
 Date: 2026-08-21
 

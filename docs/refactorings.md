@@ -1,5 +1,9 @@
 # DDD Tactical Refactoring Findings
 
+Status (2026-11-22): Phase 1 has landed (see "Phase 1 delivery" below). Items 7
+(repository interfaces) and 8 (domain events) are not pursued, by the owner's decision of
+2026-11-22. The other items remain open findings.
+
 ## Scope and method
 
 This review focused on tactical DDD patterns in the current Go codebase:
@@ -12,14 +16,18 @@ This review focused on tactical DDD patterns in the current Go codebase:
 
 I reviewed `action/`, `model/`, `common/file_repository.go`, and `ctxx/` with emphasis on high-change and high-complexity files.
 
-Quick baseline signals from the current code:
+Baseline signals, measured on 2026-11-22 while the tree was mid-refactor (counts are
+approximate; non-test `.go` files only, with `grep -rn --include=*.go --exclude=*_test.go`):
 
-- `action/` currently contains many persistence-level operations (approximately 89 `.Query(...)` call sites and 62 direct `ctx.*Tx` usages in action handlers/partials).
-- Several action files are very large and mix HTTP, UI composition, domain decisions, and persistence logic:
-  - `action/browse/list_filter_properties_partial.go`
-  - `action/browse/list_dir_partial.go`
-  - `action/dashboard/dashboard_cards_partial.go`
-  - `action/common/move_file.go`
+- `action/` contains many persistence-level operations: 107 `.Query(` call sites in 62
+  files, and 76 transaction handle accesses (`.TTx`, `.MainTx`) in 47 files.
+- `model/` returns HTTP errors directly: 262 `e.NewHTTPErrorf` call sites in 35 files.
+- Several action files are large and mix HTTP, UI composition, domain decisions, and
+  persistence logic (line counts with `wc -l`):
+  - `action/browse/list_dir_partial.go` (1095)
+  - `action/dashboard/dashboard_cards_partial.go` (704)
+  - `action/browse/list_filter_properties_partial.go` (492)
+  - `action/common/move_file.go` (407)
 
 ## Strengths already present
 
@@ -56,6 +64,8 @@ Many action handlers are currently transaction scripts with business rules and p
 
 Start with `file_version_from_inbox_cmd` because the file already contains `// TODO should be from model` and has a clear business operation boundary.
 
+Done: `model/tenant/file/file_version_from_inbox_service.go`. The service still returns `e.NewHTTPErrorf` errors.
+
 ## 2) High: Create a stronger File aggregate boundary
 
 ### Problem
@@ -86,6 +96,8 @@ File-related invariants are spread across many action files. The same aggregate 
 ### First slice
 
 Unify add/set/remove property commands behind one domain method and one repository save path.
+
+Done: the add, set and remove property commands in `action/browse/` call `model/tenant/property/file_property_assignment_service.go`.
 
 ## 3) High: Extract query logic from UI partials into query services/specifications
 
@@ -137,6 +149,8 @@ Many model/domain methods return HTTP-specific errors (`e.NewHTTPErrorf(...)`). 
 
 Apply this to one bounded area first (for example `model/tenant/space`) and add an adapter mapper in action handlers.
 
+Done: `model/tenant/space/space_error.go`, mapped in `action/managespaceusers/map_space_error.go`; `model/tenant/space` no longer calls `e.NewHTTPErrorf`.
+
 ## 5) Medium: Strengthen Tag aggregate invariants and consistency rules
 
 ### Problem
@@ -183,48 +197,18 @@ Harden `MoveToGroup` with full invariant checks and route all move operations th
 
 Extract `ExecuteDBMigrations` into a separate infrastructure service called from the current flow.
 
-## 7) Medium: Introduce repository interfaces beyond `FileRepository`
+## 7) Not pursued: Introduce repository interfaces beyond `FileRepository`
 
-### Problem
+Decision (2026-11-22): not pursued. The five repository interfaces that existed in `model/`
+(`TenantUserRepository`, `AccountLifecycleRepository`, `TagRepository`, `SpaceRepository`,
+`file.FileRepository`) had one implementation each and no test double, and were removed.
+The concrete `Ent...Repository` structs and `common.FileRepository` remain.
 
-Only one explicit repository exists, and many areas rely directly on ent queries in actions and models.
+## 8) Not pursued: Use domain events for cross-aggregate side effects
 
-### Evidence
-
-- `common/file_repository.go:12`
-- `common/file_repository.go:21` (panic usage)
-- direct ent access spread across actions and model services.
-
-### DDD-oriented refactoring
-
-- Define repository interfaces per aggregate boundary (File, Tag, Space, Account/TenantMembership where needed).
-- Use repositories to encapsulate loading graph details and prevent controller-level persistence leakage.
-- Replace panic-based paths with explicit error returns.
-
-### First slice
-
-Introduce a `FileRepository` interface and one concrete ent implementation; update file commands to depend on the interface.
-
-## 8) Medium: Use domain events for cross-aggregate side effects
-
-### Problem
-
-Cross-aggregate side effects (mail, session invalidation) are currently invoked inline in services, coupling flows and making retries/idempotency harder.
-
-### Evidence
-
-- `model/main/tenantuser/tenant_user_service.go:73`
-- `model/main/signup/sign_up_service.go:85`
-- `model/main/tenantmembership/tenant_account_lifecycle_service.go:55`
-
-### DDD-oriented refactoring
-
-- Emit domain events from use cases (`UserCreated`, `AccountRemovedFromTenant`, `SignUpCompleted`).
-- Handle side effects in event handlers (mailer/session invalidation), optionally with an outbox pattern.
-
-### First slice
-
-Start with user creation mail delivery (`tenant_user_service`) and keep synchronous dispatch initially.
+Decision (2026-11-22): not pursued, including an outbox. The one plugin event that existed
+(the sign-up event) had no listener outside tests and was removed
+(`docs/adrs/2026.11-saas_extension_seam.md`). Side effects stay inline in the services.
 
 ## 9) Medium: Centralize authorization policies
 
@@ -270,9 +254,11 @@ Only a small set of model tests currently exist (mainly account rate limiting/up
 
 Create tests for `FileVersionFromInbox` behavior before moving logic out of action handlers.
 
+Done: `server/file_version_from_inbox_cmd_test.go`.
+
 ## Suggested implementation roadmap
 
-### Phase 1 (low risk, high return)
+### Phase 1 (low risk, high return) - done
 
 - Extract one file workflow use case (`merge from inbox`).
 - Introduce domain error mapping in one aggregate (`Space`).
@@ -287,8 +273,7 @@ Create tests for `FileVersionFromInbox` behavior before moving logic out of acti
 ### Phase 3
 
 - Split tenant provisioning/migration from tenant entity.
-- Add domain event dispatch for mail/session side effects.
-- Broaden repository interfaces and remove panic paths.
+- Remove the remaining panic paths (`GetX`, `GetWithDeletedX` in `common/file_repository.go`).
 
 ## Notes
 
@@ -296,187 +281,18 @@ Create tests for `FileVersionFromInbox` behavior before moving logic out of acti
 - Keep current UI behavior/HTMX event contracts stable while moving business logic inward.
 - Prefer introducing adapters around existing ent queries first, then tightening aggregate boundaries.
 
-## Phase 1 concrete delivery plan (PR slices)
+## Phase 1 delivery
 
-This section turns Phase 1 into executable PRs with exact files and interfaces.
+Done. The PR-by-PR delivery plan that stood here was removed once the work had landed:
 
-### PR 1 - Characterization tests for merge-from-inbox
+- Merge from inbox: `model/tenant/file/file_version_from_inbox_service.go`, called from
+  `action/browse/file_version_from_inbox_cmd.go`; characterization tests in
+  `server/file_version_from_inbox_cmd_test.go`.
+- `Space` domain errors: `model/tenant/space/space_error.go`, mapped to HTTP errors in
+  `action/managespaceusers/map_space_error.go`; tests in `server/space_user_assignment_test.go`.
+- Property commands: add, set and remove call
+  `model/tenant/property/file_property_assignment_service.go`.
 
-Goal: lock current behavior before moving logic.
-
-Files to add:
-
-- `server/file_version_from_inbox_cmd_test.go`
-
-Files to reuse (helpers):
-
-- `server/edit_space_cmd_test.go`
-- `server/space_permissions_test.go`
-
-Test cases to implement:
-
-- `TestFileVersionFromInboxCmd_MergesVersionAndDeletesSource`
-- `TestFileVersionFromInboxCmd_RejectsSameSourceAndTarget`
-- `TestFileVersionFromInboxCmd_RejectsSourceOutsideInbox`
-- `TestFileVersionFromInboxCmd_RejectsSourceWithoutVersion`
-
-Acceptance criteria:
-
-- No production code changes.
-- Existing behavior is codified and green under `go test ./server -run FileVersionFromInbox`.
-
-### PR 2 - Extract merge-from-inbox use case service
-
-Goal: move business workflow out of `action/browse/file_version_from_inbox_cmd.go`.
-
-Files to add:
-
-- `model/tenant/file/file_version_from_inbox_service.go`
-- `model/tenant/file/file_version_from_inbox_result.go`
-- `model/tenant/file/file_domain_error.go`
-
-Files to update:
-
-- `action/browse/file_version_from_inbox_cmd.go`
-- `action/browse/actions.go`
-
-Interfaces and types:
-
-```go
-// model/tenant/file/file_version_from_inbox_service.go
-type FileVersionFromInboxService interface {
-	MergeFromInbox(ctx ctxx.Context, sourceFilePublicID string, targetFilePublicID string) (*FileVersionFromInboxResult, error)
-}
-
-type FileVersionFromInboxResult struct {
-	TargetFileID   int64
-	TargetPublicID string
-	TargetName     string
-	SourceFileID   int64
-	SourcePublicID string
-}
-```
-
-```go
-// model/tenant/file/file_domain_error.go
-var (
-	ErrSourceFileRequired       = errors.New("source file is required")
-	ErrTargetFileRequired       = errors.New("target file is required")
-	ErrSourceAndTargetMustDiffer = errors.New("source and target must differ")
-	ErrSourceMustBeInboxFile    = errors.New("source file must be in inbox")
-	ErrFileHasNoVersions        = errors.New("file has no versions")
-)
-```
-
-Implementation notes:
-
-- Move method body currently in `mergeFromInbox(...)` from action to service.
-- Keep action-level UX unchanged (same snackbar, same HX trigger values).
-- Keep hard-delete behavior unchanged in this slice.
-
-Acceptance criteria:
-
-- PR 1 tests stay green.
-- No API/route changes.
-
-### PR 3 - Introduce domain errors for `Space` aggregate and map in actions
-
-Goal: decouple `model/tenant/space` from HTTP error construction.
-
-Files to add:
-
-- `model/tenant/space/space_error.go`
-- `action/managespaceusers/map_space_error.go`
-
-Files to update:
-
-- `model/tenant/space/space.go`
-- `action/managespaceusers/assign_user_to_space_cmd.go`
-- `action/managespaceusers/unassign_user_from_space_cmd.go`
-
-Interfaces and types:
-
-```go
-// model/tenant/space/space_error.go
-var (
-	ErrUserAlreadyAssigned = errors.New("user already assigned to space")
-	ErrCannotUnassignSelf  = errors.New("cannot unassign yourself from space")
-)
-```
-
-```go
-// action/managespaceusers/map_space_error.go
-func mapSpaceError(err error) error
-```
-
-Implementation notes:
-
-- `space.AssignUser(...)` and `space.UnassignUser(...)` return domain errors.
-- Command handlers translate domain errors to `e.NewHTTPErrorf(...)`.
-- Keep HTTP status/messages identical to current behavior.
-
-Acceptance criteria:
-
-- Existing manage-space-users flows continue working unchanged.
-- New mapping has tests (see PR 4).
-
-### PR 4 - Add invariant and permission tests for space user management
-
-Goal: make refactor of `Space` safe and regression-proof.
-
-Files to add:
-
-- `server/space_user_assignment_test.go`
-
-Test cases to implement:
-
-- `TestAssignUserToSpaceCmd_RejectsDuplicateAssignment`
-- `TestUnassignUserFromSpaceCmd_RejectsSelfUnassignment`
-- `TestAssignUserToSpaceCmd_RequiresOwnerRole`
-
-Acceptance criteria:
-
-- `go test ./server -run SpaceUser` is green.
-- Behavior before and after PR 3 is equivalent from HTTP perspective.
-
-### Optional PR 5 - Lightweight repository seam for file use case
-
-Goal: prepare for broader repository pattern adoption without changing behavior.
-
-Files to add:
-
-- `model/tenant/file/file_repository.go`
-
-Files to update:
-
-- `common/file_repository.go`
-- `action/browse/file_version_from_inbox_cmd.go`
-
-Interface:
-
-```go
-type FileRepository interface {
-	GetX(ctx ctxx.Context, publicID string) *File
-	GetWithParentX(ctx ctxx.Context, publicID string) *FileWithParent
-}
-```
-
-Implementation notes:
-
-- Keep methods compatible with current `common.FileRepository` implementation.
-- Do not broaden scope to all actions yet.
-
-## Suggested execution order
-
-1. PR 1 (tests first).
-2. PR 2 (extract merge use case, no behavior change).
-3. PR 3 (space domain errors + action mapping).
-4. PR 4 (space user assignment tests).
-5. Optional PR 5 (repository seam).
-
-## Validation commands per PR
-
-- `go test ./server -run FileVersionFromInbox`
-- `go test ./server -run SpaceUser`
-- `go test ./server -run 'SpaceCreatePermissions|SpaceDeletePermissions'`
-- `go test ./...`
+Deviations from that plan: the merge service still returns `e.NewHTTPErrorf` errors instead
+of file domain errors, and the optional `model/tenant/file/file_repository.go` interface was
+later removed (item 7).

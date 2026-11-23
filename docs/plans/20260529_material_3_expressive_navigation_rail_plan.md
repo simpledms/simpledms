@@ -1,5 +1,9 @@
 # Material 3 Expressive Navigation Rail Plan
 
+Status: implemented (`ui/uix/partial/navigation_rail.go`). The rail item and navigation
+destination plugin hooks described below were removed later; only `ExtendMenuItems` and
+`ExtendNavigationRailFooterItems` remain (see `docs/adrs/2026.11-saas_extension_seam.md`).
+
 ## Outcome
 
 Replace the current baseline-style navigation rail and popup main menu split with a

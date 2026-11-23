@@ -157,6 +157,21 @@ checks must use the shared active-assignment predicates, including expiry.
 Minimum regression tests: assignment expiry, account/tenant/user deletion, and
 Space removal return controlled denial without panic.
 
+### Maintenance Mode Refuses The Tenant
+
+Rule: Every authenticated request at the endpoint of a tenant in maintenance mode, including
+OPTIONS and the empty PUT probe, returns `503 Service Unavailable` without reading or writing the tenant
+database or object storage. Failure cleanup does not write to such a tenant either. The
+credential works again once maintenance mode ends.
+
+Why: A tenant stays in maintenance mode when its database migration failed, so its database
+may be half-migrated. The condition is temporary, so clients should retry.
+
+Enforced in: the tenant lookups of the WebDAV Space context and the cleanup transaction.
+
+Minimum regression tests: `TestWebDAVTenantInMaintenanceModeIsUnavailable` and
+`TestCleanupFailedWebDAVUploadLeavesTenantInMaintenanceUntouched`.
+
 ### Finalization Rechecks And Serializes Permission
 
 Rule: After body/S3 streaming, authorization is rechecked under short write locks

@@ -1,5 +1,8 @@
 # Material 3 Expressive Navigation Rail Checklist
 
+Status: implemented. This checklist was not kept current after delivery: unticked
+boxes are not a to-do list, and they were not re-verified.
+
 ## Material And Current-State Audit
 
 - [x] Read M3 navigation rail specs.

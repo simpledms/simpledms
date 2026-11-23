@@ -37,6 +37,9 @@ func (qq *Download) Handler(
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Folders cannot be downloaded.")
 	}
 
-	currentVersion := filex.CurrentVersion(ctxWithDeleted)
+	currentVersion, err := filex.CurrentVersion(ctxWithDeleted)
+	if err != nil {
+		return err
+	}
 	return commonaction.StreamDownload(qq.infra, ctx, rw, req, filex, currentVersion)
 }

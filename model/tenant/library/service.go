@@ -36,13 +36,9 @@ func (qq *Service) SpaceHasMetadata(ctx ctxx.Context) bool {
 	return fieldCount > 0
 }
 
-func (qq *Service) ImportBuiltinDocumentTypes(ctx ctxx.Context, templateKeys []string, requireEmpty bool) error {
+func (qq *Service) ImportBuiltinDocumentTypes(ctx ctxx.Context, templateKeys []string) error {
 	if len(templateKeys) == 0 {
 		return nil
-	}
-
-	if requireEmpty && qq.SpaceHasMetadata(ctx) {
-		return e.NewHTTPErrorf(http.StatusBadRequest, wx.T("Import is only available for empty Spaces.").String(ctx))
 	}
 
 	keys := qq.SortTemplateKeys(templateKeys)

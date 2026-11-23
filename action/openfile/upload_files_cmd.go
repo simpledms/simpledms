@@ -25,10 +25,6 @@ import (
 
 const maxSharedUploadFiles = 16
 
-type UploadFilesCmdState struct {
-	// Cmd string `validate:"required"`
-}
-
 type UploadFilesCmdData struct {
 	// File []byte `schema:"-"`
 }
@@ -58,8 +54,6 @@ func (qq *UploadFilesCmd) Data() *UploadFilesCmdData {
 func (qq *UploadFilesCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	// don't use autil.FormData to parse form, would load all files into memory, we use
 	// multipart reader instead
-
-	// state := autil.StateX[UploadFilesCmdState](rw, req)
 
 	nilableUploadLimitBytes, err := qq.infra.FileSystem().NilableEffectiveUploadSizeLimitBytes(ctx)
 	if err != nil {

@@ -12,8 +12,6 @@ import (
 
 type EntTagRepository struct{}
 
-var _ TagRepository = (*EntTagRepository)(nil)
-
 func NewEntTagRepository() *EntTagRepository {
 	return &EntTagRepository{}
 }
@@ -24,14 +22,6 @@ func (qq *EntTagRepository) AssignTagToFile(ctx ctxx.Context, fileID int64, tagI
 		SetTagID(tagID).
 		SetSpaceID(spaceID).
 		Save(ctx)
-
-	return err
-}
-
-func (qq *EntTagRepository) UnassignTagFromFile(ctx ctxx.Context, fileID int64, tagID int64) error {
-	_, err := ctx.TenantCtx().TTx.TagAssignment.Delete().
-		Where(tagassignment.FileID(fileID), tagassignment.TagID(tagID)).
-		Exec(ctx)
 
 	return err
 }

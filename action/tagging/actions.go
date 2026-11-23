@@ -1,7 +1,6 @@
 package tagging
 
 import (
-	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ui/uix/route"
 )
@@ -29,8 +28,6 @@ type SubTagActions struct {
 }
 
 type Actions struct {
-	Common *acommon.Actions
-
 	CreateTagCmd      *CreateTagCmd
 	EditTagCmd        *EditTagCmd
 	DeleteTagCmd      *DeleteTagCmd
@@ -42,12 +39,10 @@ type Actions struct {
 	SubTags      *SubTagActions      `actions:"sub-tags"`
 }
 
-func NewActions(infra *common.Infra, commonActions *acommon.Actions) *Actions {
+func NewActions(infra *common.Infra) *Actions {
 	actions := new(Actions)
 
 	*actions = Actions{
-		Common: commonActions,
-
 		CreateTagCmd:      NewCreateTagCmd(infra, actions),
 		EditTagCmd:        NewEditTagCmd(infra, actions),
 		DeleteTagCmd:      NewDeleteTagCmd(infra, actions),

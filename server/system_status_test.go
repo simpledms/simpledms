@@ -26,10 +26,28 @@ func TestSystemStatusPageAndRefreshRenderForAdmin(t *testing.T) {
 	t.Setenv("SIMPLEDMS_TURNSTILE_SITE_KEY", "environment-site-secret")
 	t.Setenv("SIMPLEDMS_TURNSTILE_SECRET", "environment-turnstile-secret")
 	harness := newActionTestHarness(t)
-	harness.router.RegisterPage(
-		route.SystemStatusRoute(),
-		harness.actions.Dashboard.SystemStatusPage.Handler,
+	stubS3Client := newStubS3Client(t, http.StatusOK)
+	storedConfig := harness.mainDB.ReadOnlyConn.SystemConfig.Query().FirstX(context.Background())
+	storedConfig.S3Endpoint = stubS3Client.EndpointURL().Host
+	storedConfig.S3BucketName = "simpledms"
+	harnessConfig := harness.infra.SystemConfig()
+	checker := systemstatus.NewSystemStatusChecker(
+		systemconfigmodel.NewSystemConfig(
+			storedConfig,
+			harnessConfig.IsSaaSModeEnabled(),
+			harnessConfig.CommercialLicenseEnabled(),
+			harnessConfig.AllowInsecureCookies(),
+			harnessConfig.PublicOrigin(),
+			harnessConfig.WebAuthnRPID(),
+			harnessConfig.WebAuthnRPName(),
+		),
+		stubS3Client,
+		true,
+		false,
+		false,
+		systemstatus.NewRuntimeStatus(80, harness.metaPath, nil),
 	)
+	useSystemStatusChecker(harness, checker, nil)
 
 	email := "system-status-admin@example.com"
 	password := "supersecret"
@@ -48,10 +66,9 @@ func TestSystemStatusPageAndRefreshRenderForAdmin(t *testing.T) {
 		strings.Contains(pageRR.Body.String(), "environment-site-secret") {
 		t.Fatal("system status exposed Turnstile values from environment rather than stored configuration")
 	}
-	// the harness has no storage and no mail server configured
+	// storage is a reachable stub; the harness has no mail server configured
 	for _, want := range []string{
 		"System status",
-		"No storage is configured. Files cannot be uploaded.",
 		"No mail server is configured.",
 		"Listen port",
 		"Data directory",
@@ -65,6 +82,12 @@ func TestSystemStatusPageAndRefreshRenderForAdmin(t *testing.T) {
 		if !strings.Contains(pageRR.Body.String(), want) {
 			t.Fatalf("expected page to contain %q, body was: %s", want, pageRR.Body.String())
 		}
+	}
+	assertSystemStatusRenderedSetting(t, pageRR.Body.String(), "Endpoint", storedConfig.S3Endpoint)
+	assertSystemStatusRenderedSetting(t, pageRR.Body.String(), "Bucket", "simpledms")
+	assertSystemStatusRenderedSetting(t, pageRR.Body.String(), "Connection", "Connected")
+	if strings.Contains(pageRR.Body.String(), "S3 is not reachable") {
+		t.Fatalf("expected reachable storage, body was: %s", pageRR.Body.String())
 	}
 
 	partialReq := httptest.NewRequest(
@@ -94,24 +117,14 @@ func TestSystemStatusReportsProxyResolutionForEachRequest(t *testing.T) {
 	trustedProxies := []netip.Prefix{netip.MustParsePrefix("10.0.0.0/8")}
 	runtimeStatus := systemstatus.NewRuntimeStatus(8080, harness.metaPath, trustedProxies)
 	checker := systemstatus.NewSystemStatusChecker(
-		harness.infra.SystemConfig(), nil, false, false, false, runtimeStatus,
+		harness.infra.SystemConfig(),
+		newStubS3Client(t, http.StatusOK),
+		false,
+		false,
+		false,
+		runtimeStatus,
 	)
-	harness.actions = action.NewActions(harness.infra, harness.tenantDBs, true, checker)
-	harness.router = NewRouter(
-		harness.mainDB,
-		harness.tenantDBs,
-		harness.infra,
-		true,
-		harness.metaPath,
-		harness.i18n,
-		trustedProxies,
-	)
-	harness.router.RegisterActions(harness.actions)
-	harness.router.registerSignInPage(harness.actions.Auth.SignInPage.Handler)
-	harness.router.RegisterPage(
-		route.SystemStatusRoute(),
-		harness.actions.Dashboard.SystemStatusPage.Handler,
-	)
+	useSystemStatusChecker(harness, checker, trustedProxies)
 
 	email := "system-status-proxy-admin@example.com"
 	password := "supersecret"
@@ -232,6 +245,29 @@ func TestSystemStatusReportsProxyResolutionForEachRequest(t *testing.T) {
 	}
 }
 
+// useSystemStatusChecker rebuilds the harness actions and router around checker.
+func useSystemStatusChecker(
+	harness *actionTestHarness,
+	checker *systemstatus.SystemStatusChecker,
+	trustedProxies []netip.Prefix,
+) {
+	harness.actions = action.NewActions(harness.infra, harness.tenantDBs, true, checker)
+	harness.router = NewRouter(
+		harness.mainDB,
+		harness.tenantDBs,
+		harness.infra,
+		true,
+		harness.i18n,
+		trustedProxies,
+	)
+	harness.router.RegisterActions(harness.actions)
+	harness.router.registerSignInPage(harness.actions.Auth.SignInPage.Handler)
+	harness.router.RegisterPage(
+		route.SystemStatusRoute(),
+		harness.actions.Dashboard.SystemStatusPage.Handler,
+	)
+}
+
 func assertSystemStatusRenderedSetting(t *testing.T, body, label, want string) {
 	t.Helper()
 	pattern := regexp.MustCompile(
@@ -258,7 +294,12 @@ func TestSystemStatusSnapshotsAllowlistedEnvironment(t *testing.T) {
 		netip.MustParsePrefix("10.0.0.0/8"),
 	})
 	checker := systemstatus.NewSystemStatusChecker(
-		harness.infra.SystemConfig(), nil, false, false, false, runtimeStatus,
+		harness.infra.SystemConfig(),
+		newStubS3Client(t, http.StatusOK),
+		false,
+		false,
+		false,
+		runtimeStatus,
 	)
 	t.Setenv("SIMPLEDMS_OPENCLOUD_ORIGIN", "https://changed.example.test")
 	t.Setenv("SIMPLEDMS_OPENCLOUD_PUBLIC_LINK_PASSWORD", "changed-password-secret")
@@ -370,7 +411,7 @@ func TestSystemStatusReportsServiceConnectionsAndHidesSecrets(t *testing.T) {
 			"example.org",
 			"",
 		),
-		nil,
+		newStubS3Client(t, http.StatusOK),
 		false,
 		false,
 		false,
@@ -424,7 +465,7 @@ func TestSystemStatusReportsMailsThatCouldNotBeSent(t *testing.T) {
 
 	checker := systemstatus.NewSystemStatusChecker(
 		harness.infra.SystemConfig(),
-		nil,
+		newStubS3Client(t, http.StatusOK),
 		false,
 		false,
 		false,
@@ -456,7 +497,7 @@ func TestSystemStatusWarnsBeforeCertificateExpires(t *testing.T) {
 			"",
 			"",
 		),
-		nil,
+		newStubS3Client(t, http.StatusOK),
 		false,
 		false,
 		false,

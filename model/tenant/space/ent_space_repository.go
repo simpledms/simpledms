@@ -11,8 +11,6 @@ import (
 
 type EntSpaceRepository struct{}
 
-var _ SpaceRepository = (*EntSpaceRepository)(nil)
-
 func NewEntSpaceRepository() *EntSpaceRepository {
 	return &EntSpaceRepository{}
 }

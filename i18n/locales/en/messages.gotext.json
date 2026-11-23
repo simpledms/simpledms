@@ -44,13 +44,6 @@
 			"fuzzy": true
 		},
 		{
-			"id": "You are not signed in. Please sign in to continue.",
-			"message": "You are not signed in. Please sign in to continue.",
-			"translation": "You are not signed in. Please sign in to continue.",
-			"translatorComment": "",
-			"fuzzy": true
-		},
-		{
 			"id": "Could not parse url.",
 			"message": "Could not parse url.",
 			"translation": "Could not parse url.",
@@ -114,13 +107,6 @@
 			"fuzzy": true
 		},
 		{
-			"id": "You must be an admin to unlock the app.",
-			"message": "You must be an admin to unlock the app.",
-			"translation": "You must be an admin to unlock the app.",
-			"translatorComment": "",
-			"fuzzy": true
-		},
-		{
 			"id": "Passphrase changed.",
 			"message": "Passphrase changed.",
 			"translation": "Passphrase changed.",
@@ -131,20 +117,6 @@
 			"id": "Init app",
 			"message": "Init app",
 			"translation": "Init app",
-			"translatorComment": "",
-			"fuzzy": true
-		},
-		{
-			"id": "Passphrases do not match.",
-			"message": "Passphrases do not match.",
-			"translation": "Passphrases do not match.",
-			"translatorComment": "",
-			"fuzzy": true
-		},
-		{
-			"id": "App initialized.",
-			"message": "App initialized.",
-			"translation": "App initialized.",
 			"translatorComment": "",
 			"fuzzy": true
 		},
@@ -166,13 +138,6 @@
 			"id": "Unlock app",
 			"message": "Unlock app",
 			"translation": "Unlock app",
-			"translatorComment": "",
-			"fuzzy": true
-		},
-		{
-			"id": "App unlocked.",
-			"message": "App unlocked.",
-			"translation": "App unlocked.",
 			"translatorComment": "",
 			"fuzzy": true
 		},

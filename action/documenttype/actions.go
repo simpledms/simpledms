@@ -1,13 +1,11 @@
 package documenttype
 
 import (
-	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ui/uix/route"
 )
 
 type Actions struct {
-	Common                  *acommon.Actions
 	DocumentTypePage        *DocumentTypePage
 	ManageDocumentTypesPage *ManageDocumentTypesPage
 
@@ -27,11 +25,10 @@ type Actions struct {
 	EditPropertyAttributeCmd *EditPropertyAttributeCmd
 }
 
-func NewActions(infra *common.Infra, commonActions *acommon.Actions) *Actions {
+func NewActions(infra *common.Infra) *Actions {
 	actions := new(Actions)
 
 	*actions = Actions{
-		Common:                  commonActions,
 		DocumentTypePage:        NewDocumentTypePage(infra, actions),
 		ManageDocumentTypesPage: NewManageDocumentTypesPage(infra, actions),
 

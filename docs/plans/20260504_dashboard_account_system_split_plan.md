@@ -1,5 +1,9 @@
 # Dashboard, Account, And System Split Plan
 
+Status: implemented (`action/dashboard/account_page.go`, `action/dashboard/system_page.go`).
+The navigation destination plugin hook mentioned below was removed later; see
+`docs/adrs/2026.11-saas_extension_seam.md`.
+
 ## Business Domain And Outcome
 
 SimpleDMS currently uses the Dashboard as a mixed landing page for work reminders,

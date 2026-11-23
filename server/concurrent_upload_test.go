@@ -15,6 +15,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/enttenant/space"
+	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/cookiex"
@@ -146,7 +147,16 @@ func newTenantContextForUpload(
 		return nil, nil, nil, err
 	}
 
-	tenantCtx := ctxx.NewTenantContext(mainCtx, tenantTx, tenantx, true)
+	userx, err := tenantTx.User.Query().
+		Where(user.AccountID(accountx.ID), user.DeletedAtIsNil()).
+		Only(mainCtx)
+	if err != nil {
+		_ = tenantTx.Rollback()
+		_ = mainTx.Rollback()
+		return nil, nil, nil, err
+	}
+
+	tenantCtx := ctxx.NewTenantContextWithUser(mainCtx, tenantTx, tenantx, userx, true)
 	return mainTx, tenantTx, tenantCtx, nil
 }
 

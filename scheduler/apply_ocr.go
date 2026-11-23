@@ -8,15 +8,13 @@ import (
 	"time"
 
 	entsql "entgo.io/ent/dialect/sql"
-	"entgo.io/ent/privacy"
 	"filippo.io/age"
 	"github.com/marcobeierer/go-tika"
 
-	"github.com/simpledms/simpledms/db/entmain"
-	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/enttenant/fileversion"
+	"github.com/simpledms/simpledms/db/enttenant/predicate"
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/enttenant/storedfile"
 	"github.com/simpledms/simpledms/db/sqlx"
@@ -31,33 +29,13 @@ func (qq *Scheduler) applyOCR() {
 		return
 	}
 
-	for {
-		ctx := context.Background()
-		ctx = privacy.DecisionContext(ctx, privacy.Allow)
-
-		qq.applyOCRx(ctx)
-
-		// TODO is this to short? how expensive is this in larger instances?
-		time.Sleep(5 * time.Second)
-	}
+	// TODO is this to short? how expensive is this in larger instances?
+	qq.runPeriodically(5*time.Second, qq.applyOCRx)
 }
 
 func (qq *Scheduler) applyOCRx(ctx context.Context) {
 	dateThreshold := time.Now().Add(-12 * time.Hour)
 
-	// iterate over all tenantDBs (or create one scheduler per tenant?)
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-		qq.applyOCRForTenant(ctx, tenantID, tenantDB, dateThreshold)
-		return true
-	})
-}
-
-func (qq *Scheduler) applyOCRForTenant(
-	ctx context.Context,
-	tenantID int64,
-	tenantDB *sqlx.TenantDB,
-	dateThreshold time.Time,
-) {
 	// TODO transaction? if so, make sure OCRRetryCount gets increased
 	// TODO ensure that only files at final destination get processed;
 	//		are inbox files at final destination?
@@ -65,53 +43,60 @@ func (qq *Scheduler) applyOCRForTenant(
 	// is written verbatim so the partial index stays usable, and EXISTS lets SQLite start
 	// from the files instead of reading all file versions; generated predicates prevented
 	// both.
-	filesToProcess := tenantDB.ReadOnlyConn.File.
-		Query().
-		Where(
-			func(selector *entsql.Selector) {
-				selector.Where(entsql.ExprP(schema.FileOCRPendingCondition))
-			},
-			file.OcrLastTriedAtLT(dateThreshold), // TODO is this correct? what is value?
-			// has to be rechecked later because current version has to be
-			// at final destination. This query checks only for any version
-			hasVersionAtFinalDestination,
-		).
-		Order(file.ByID(entsql.OrderAsc())).
-		Limit(defaultSchedulerBatchSize).
-		AllX(ctx)
-
-	if len(filesToProcess) == 0 {
-		return
+	pending := []predicate.File{
+		func(selector *entsql.Selector) {
+			selector.Where(entsql.ExprP(schema.FileOCRPendingCondition))
+		},
+		file.OcrLastTriedAtLT(dateThreshold), // TODO is this correct? what is value?
+		// has to be rechecked later because current version has to be
+		// at final destination. This query checks only for any version
+		hasVersionAtFinalDestination,
 	}
-	tenantIdentity, found := qq.ocrTenantIdentity(ctx, tenantID)
-	if !found {
-		return
-	}
-
-	for _, fileToProcess := range filesToProcess {
-		if !qq.applyOCRPendingFile(ctx, tenantDB, tenantIdentity, fileToProcess) {
-			return
-		}
-	}
+	qq.processOCRPendingFiles(ctx, pending, qq.applyOCRPendingFile)
 }
 
-// The bool is false if the tenant cannot be loaded; the reason is logged.
-func (qq *Scheduler) ocrTenantIdentity(
+// processOCRPendingFiles passes one batch of each tenant's files that match pending to
+// processFile, in ID order, until processFile returns false. The tenant is only loaded if
+// files are pending. Shared by applyOCRx and applyOCRMarkdownx.
+func (qq *Scheduler) processOCRPendingFiles(
 	ctx context.Context,
-	tenantID int64,
-) (*age.X25519Identity, bool) {
-	// TODO is tx necessary on mainDB?
-	tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Query().Where(tenant.ID(tenantID)).Only(ctx)
-	if err != nil {
-		if entmain.IsNotFound(err) {
-			// can happen if tenant was deleted and not removed from tenantDBs yet
-			log.Println("tenant not found", tenantID)
-			return nil, false
+	pending []predicate.File,
+	processFile func(
+		ctx context.Context,
+		tenantDB *sqlx.TenantDB,
+		tenantIdentity *age.X25519Identity,
+		fileToProcess *enttenant.File,
+	) bool,
+) {
+	// iterate over all tenantDBs (or create one scheduler per tenant?)
+	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+		filesToProcess, err := tenantDB.ReadOnlyConn.File.
+			Query().
+			Where(pending...).
+			Order(file.ByID(entsql.OrderAsc())).
+			Limit(defaultSchedulerBatchSize).
+			All(ctx)
+		if err != nil {
+			log.Println(err)
+			return true
 		}
-		log.Println(err)
-		return nil, false
-	}
-	return tenantx.X25519IdentityEncrypted.Identity(), true
+
+		if len(filesToProcess) == 0 {
+			return true
+		}
+		tenantx, found := qq.tenantByID(ctx, tenantID)
+		if !found {
+			return true
+		}
+		tenantIdentity := tenantx.X25519IdentityEncrypted.Identity()
+
+		for _, fileToProcess := range filesToProcess {
+			if !processFile(ctx, tenantDB, tenantIdentity, fileToProcess) {
+				return true
+			}
+		}
+		return true
+	})
 }
 
 // The result indicates whether processing can continue with the next pending file.
@@ -121,7 +106,11 @@ func (qq *Scheduler) applyOCRPendingFile(
 	tenantIdentity *age.X25519Identity,
 	fileToProcess *enttenant.File,
 ) bool {
-	currentVersion := filemodel.NewFile(fileToProcess).CurrentVersion(ctx)
+	currentVersion, err := filemodel.NewFile(fileToProcess).CurrentVersion(ctx)
+	if err != nil {
+		log.Println(err)
+		return true
+	}
 	content, fileNotReady, fileTooLarge, err := qq.applyOCROneFile(ctx, tenantIdentity, currentVersion)
 	if err != nil {
 		log.Println(err)

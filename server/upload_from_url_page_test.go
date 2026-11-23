@@ -32,16 +32,12 @@ func TestUploadFromURLCmdCreatesTemporaryFileAndRedirects(t *testing.T) {
 			Where(account.EmailEQ(entx.NewCIText(email))).
 			OnlyX(context.Background())
 
-		harness.actions.OpenFile.UploadFromURLCmd.SetDownloadFileForTesting(
-			func(_ context.Context, _ string) (string, io.ReadCloser, error) {
-				return "from-url.txt", io.NopCloser(strings.NewReader("hello from url")), nil
-			},
-		)
+		fileURL := serveURLDownloadForTest(t, "from-url.txt")
 
 		var location string
 		err := withMainContext(t, harness, accountx, func(_ *entmain.Tx, mainCtx *ctxx.MainContext) error {
 			data := url.Values{}
-			data.Set("url", "https://example.com/from-url.txt")
+			data.Set("url", fileURL)
 
 			req := httptest.NewRequest(http.MethodPost, "/-/open-file/upload-from-url-cmd", strings.NewReader(data.Encode()))
 			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
@@ -101,11 +97,7 @@ func TestUploadFromURLCmdNavigatesOnlyInnerContentForHTMXRequests(t *testing.T) 
 			Where(account.EmailEQ(entx.NewCIText(email))).
 			OnlyX(context.Background())
 
-		harness.actions.OpenFile.UploadFromURLCmd.SetDownloadFileForTesting(
-			func(_ context.Context, _ string) (string, io.ReadCloser, error) {
-				return "from-url.txt", io.NopCloser(strings.NewReader("hello from url")), nil
-			},
-		)
+		fileURL := serveURLDownloadForTest(t, "from-url.txt")
 
 		var hxLocation struct {
 			Path   string `json:"path"`
@@ -116,7 +108,7 @@ func TestUploadFromURLCmdNavigatesOnlyInnerContentForHTMXRequests(t *testing.T) 
 
 		err := withMainContext(t, harness, accountx, func(_ *entmain.Tx, mainCtx *ctxx.MainContext) error {
 			data := url.Values{}
-			data.Set("url", "https://example.com/from-url.txt")
+			data.Set("url", fileURL)
 
 			req := httptest.NewRequest(http.MethodPost, "/-/open-file/upload-from-url-cmd", strings.NewReader(data.Encode()))
 			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
@@ -280,4 +272,15 @@ func TestUploadFromURLCmdAllowsLocalhostURLInDevMode(t *testing.T) {
 			t.Fatalf("expected 1 temporary file, got %d", len(temporaryFiles))
 		}
 	})
+}
+
+// serveURLDownloadForTest serves a file under the returned URL. The action test harness runs
+// in dev mode, which allows the URL import to reach loopback addresses.
+func serveURLDownloadForTest(t testing.TB, filename string) string {
+	t.Helper()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, "hello from url")
+	}))
+	t.Cleanup(server.Close)
+	return server.URL + "/" + url.PathEscape(filename)
 }

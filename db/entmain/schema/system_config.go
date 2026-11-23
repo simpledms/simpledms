@@ -38,8 +38,8 @@ func (SystemConfig) Fields() []ent.Field {
 		field.String("mailer_host").Default(""),
 		field.Int("mailer_port").Default(25),
 		field.String("mailer_username").Default(""),
-		field.Bytes("mailer_password").Optional().Sensitive().GoType(entx.EncryptedString("")), // FIXME encrypt; also not encrypted in config file
-		field.String("mailer_from").Default(""),                                                // TODO name okay?
+		field.Bytes("mailer_password").Optional().Sensitive().GoType(entx.EncryptedString("")),
+		field.String("mailer_from").Default(""), // TODO name okay?
 		field.Bool("mailer_insecure_skip_verify").Default(false),
 		// true would be recommended as default, but set to false because this was the default
 		// before implicit SSL/TLS support was implemented

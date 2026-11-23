@@ -80,39 +80,6 @@ func (qq *ListFilterTagsPartial) Widget(
 	currentDirID string,
 	checkedTagIDs []int,
 ) renderable.Renderable {
-	/* deactivated on 26.02.25 because it also comes with some problems, for example if
-	folder is changed, a selected tag might get out of scope and is no longer deselectable;
-	also did not play nicely with document type filters
-
-	// TODO is this faster than old solution?
-	// TODO can be simplified when edges work on resolvedTagAssignment
-	fileInfoView := sql.Table(fileinfo.Table)
-	tagsInScope := ctx.TenantCtx().TTx.Tag.Query().
-		Where(func(qss *sql.Selector) {
-			resolvedTagAssignmentView := sql.Table(resolvedtagassignment.Table)
-			qss.Where(
-				sql.In(
-					qss.C(tag.FieldID),
-					sql.Select(resolvedTagAssignmentView.C(resolvedtagassignment.FieldTagID)).
-						From(resolvedTagAssignmentView).
-						Where(sql.In(
-							resolvedTagAssignmentView.C(resolvedtagassignment.FieldFileID),
-							// subquery to select all tags of files in search scope
-							sql.Select(fileInfoView.C(fileinfo.FieldFileID)).
-								From(fileInfoView).
-								Where(sql.And(
-									sqljson.ValueContains(fileInfoView.C(fileinfo.FieldPath), currentDirID),
-									sql.NEQ(fileInfoView.C(fileinfo.FieldFileID), currentDirID),
-								)),
-						)),
-				))
-		}).
-		WithGroup().
-		Order(tag.ByName()).
-		Unique(true).
-		AllX(ctx)
-	*/
-
 	tagsInScope := ctx.SpaceCtx().Space.QueryTags().
 		WithGroup().
 		Order(tag.ByName()).

@@ -8,7 +8,6 @@ type Base struct {
 	Children IWidget // TODO naming?
 
 	ShouldRefreshEvery60Seconds bool
-	// Scaffold *Scaffold
 
 	ProgressIndicator *ProgressIndicator
 }

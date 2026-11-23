@@ -73,8 +73,6 @@ const (
 	// CollapseListItem Event = "collapseListItem"
 	CloseAllSnackbars Event = "closeAllSnackbars" // used in JS
 
-	AppUnlocked          Event = "appUnlocked"
-	AppInitialized       Event = "appInitialized"
 	AppPassphraseChanged Event = "appPassphraseChanged"
 	UploadLimitUpdated   Event = "uploadLimitUpdated"
 

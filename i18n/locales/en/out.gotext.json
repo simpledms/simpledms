@@ -7,39 +7,19 @@
             "translation": "Change passphrase"
         },
         {
-            "id": "You must be signed in to unlock the app.",
-            "message": "You must be signed in to unlock the app.",
+            "id": "You must be signed in to change the passphrase.",
+            "message": "You must be signed in to change the passphrase.",
             "translation": ""
         },
         {
-            "id": "You must be an admin to unlock the app.",
-            "message": "You must be an admin to unlock the app.",
-            "translation": "You must be an admin to unlock the app."
+            "id": "You must be an admin to change the passphrase.",
+            "message": "You must be an admin to change the passphrase.",
+            "translation": ""
         },
         {
             "id": "Passphrase changed.",
             "message": "Passphrase changed.",
             "translation": "Passphrase changed."
-        },
-        {
-            "id": "Initialize app",
-            "message": "Initialize app",
-            "translation": ""
-        },
-        {
-            "id": "Initialize",
-            "message": "Initialize",
-            "translation": ""
-        },
-        {
-            "id": "Passphrases do not match.",
-            "message": "Passphrases do not match.",
-            "translation": "Passphrases do not match."
-        },
-        {
-            "id": "App initialized.",
-            "message": "App initialized.",
-            "translation": "App initialized."
         },
         {
             "id": "Remove passphrase",
@@ -49,6 +29,16 @@
         {
             "id": "Remove",
             "message": "Remove",
+            "translation": ""
+        },
+        {
+            "id": "You must be signed in to remove the passphrase.",
+            "message": "You must be signed in to remove the passphrase.",
+            "translation": ""
+        },
+        {
+            "id": "You must be an admin to remove the passphrase.",
+            "message": "You must be an admin to remove the passphrase.",
             "translation": ""
         },
         {
@@ -125,21 +115,6 @@
             "id": "Set organization upload limit",
             "message": "Set organization upload limit",
             "translation": ""
-        },
-        {
-            "id": "Unlock app",
-            "message": "Unlock app",
-            "translation": "Unlock app"
-        },
-        {
-            "id": "Unlock",
-            "message": "Unlock",
-            "translation": ""
-        },
-        {
-            "id": "App unlocked.",
-            "message": "App unlocked.",
-            "translation": "App unlocked."
         },
         {
             "id": "You must be signed in to perform this action.",
@@ -860,11 +835,6 @@
             ]
         },
         {
-            "id": "File not found.",
-            "message": "File not found.",
-            "translation": ""
-        },
-        {
             "id": "Move",
             "message": "Move",
             "translation": ""
@@ -1030,48 +1000,13 @@
             "translation": ""
         },
         {
-            "id": "Name",
-            "message": "Name",
-            "translation": ""
-        },
-        {
-            "id": "Type",
-            "message": "Type",
-            "translation": ""
-        },
-        {
             "id": "Metadata",
             "message": "Metadata",
             "translation": ""
         },
         {
-            "id": "Date",
-            "message": "Date",
-            "translation": ""
-        },
-        {
-            "id": "Size",
-            "message": "Size",
-            "translation": ""
-        },
-        {
             "id": "Tags",
             "message": "Tags",
-            "translation": ""
-        },
-        {
-            "id": "No data available.",
-            "message": "No data available.",
-            "translation": ""
-        },
-        {
-            "id": "Yes",
-            "message": "Yes",
-            "translation": ""
-        },
-        {
-            "id": "No",
-            "message": "No",
             "translation": ""
         },
         {
@@ -1263,6 +1198,26 @@
         {
             "id": "Table",
             "message": "Table",
+            "translation": ""
+        },
+        {
+            "id": "Name",
+            "message": "Name",
+            "translation": ""
+        },
+        {
+            "id": "Type",
+            "message": "Type",
+            "translation": ""
+        },
+        {
+            "id": "Date",
+            "message": "Date",
+            "translation": ""
+        },
+        {
+            "id": "Size",
+            "message": "Size",
             "translation": ""
         },
         {
@@ -1466,26 +1421,6 @@
             "translation": ""
         },
         {
-            "id": "Best match",
-            "message": "Best match",
-            "translation": ""
-        },
-        {
-            "id": "Newest first",
-            "message": "Newest first",
-            "translation": ""
-        },
-        {
-            "id": "Oldest first",
-            "message": "Oldest first",
-            "translation": ""
-        },
-        {
-            "id": "Sort by name",
-            "message": "Sort by name",
-            "translation": ""
-        },
-        {
             "id": "Unzip",
             "message": "Unzip",
             "translation": ""
@@ -1606,6 +1541,26 @@
             "translation": ""
         },
         {
+            "id": "File not found.",
+            "message": "File not found.",
+            "translation": ""
+        },
+        {
+            "id": "Yes",
+            "message": "Yes",
+            "translation": ""
+        },
+        {
+            "id": "No",
+            "message": "No",
+            "translation": ""
+        },
+        {
+            "id": "No data available.",
+            "message": "No data available.",
+            "translation": ""
+        },
+        {
             "id": "Move file",
             "message": "Move file",
             "translation": ""
@@ -1633,6 +1588,26 @@
         {
             "id": "Home",
             "message": "Home",
+            "translation": ""
+        },
+        {
+            "id": "Best match",
+            "message": "Best match",
+            "translation": ""
+        },
+        {
+            "id": "Newest first",
+            "message": "Newest first",
+            "translation": ""
+        },
+        {
+            "id": "Oldest first",
+            "message": "Oldest first",
+            "translation": ""
+        },
+        {
+            "id": "Sort by name",
+            "message": "Sort by name",
             "translation": ""
         },
         {
@@ -2027,11 +2002,6 @@
         {
             "id": "The app is unlocked and not protected by a passphrase.",
             "message": "The app is unlocked and not protected by a passphrase.",
-            "translation": ""
-        },
-        {
-            "id": "The app is locked.",
-            "message": "The app is locked.",
             "translation": ""
         },
         {
@@ -3707,6 +3677,11 @@
             "translation": ""
         },
         {
+            "id": "Unlock app",
+            "message": "Unlock app",
+            "translation": "Unlock app"
+        },
+        {
             "id": "Passphrase is required.",
             "message": "Passphrase is required.",
             "translation": ""
@@ -3904,11 +3879,6 @@
         {
             "id": "Confirm new passphrase",
             "message": "Confirm new passphrase",
-            "translation": ""
-        },
-        {
-            "id": "Confirm passphrase",
-            "message": "Confirm passphrase",
             "translation": ""
         },
         {
@@ -4257,11 +4227,6 @@
             "translation": ""
         },
         {
-            "id": "Passphrase",
-            "message": "Passphrase",
-            "translation": ""
-        },
-        {
             "id": "Password",
             "message": "Password",
             "translation": ""
@@ -4535,16 +4500,6 @@
             "id": "Registration successful, please check your emails for your password.",
             "message": "Registration successful, please check your emails for your password.",
             "translation": "Registration successful, please check your emails for your password."
-        },
-        {
-            "id": "Turnstile site key",
-            "message": "Turnstile site key",
-            "translation": ""
-        },
-        {
-            "id": "Turnstile secret",
-            "message": "Turnstile secret",
-            "translation": ""
         },
         {
             "id": "Legal",
@@ -4975,11 +4930,6 @@
             "translation": ""
         },
         {
-            "id": "App is already unlocked.",
-            "message": "App is already unlocked.",
-            "translation": ""
-        },
-        {
             "id": "App is not encrypted with passphrase.",
             "message": "App is not encrypted with passphrase.",
             "translation": ""
@@ -5257,11 +5207,6 @@
         {
             "id": "SSL/TLS",
             "message": "SSL/TLS",
-            "translation": ""
-        },
-        {
-            "id": "No storage is configured. Files cannot be uploaded.",
-            "message": "No storage is configured. Files cannot be uploaded.",
             "translation": ""
         },
         {
@@ -6193,16 +6138,16 @@
             "translation": ""
         },
         {
+            "id": "Filename already exists.",
+            "message": "Filename already exists.",
+            "translation": ""
+        },
+        {
             "id": [
                 "couldNotSaveFileMessage",
                 "Could not save file."
             ],
             "message": "Could not save file.",
-            "translation": ""
-        },
-        {
-            "id": "Filename already exists.",
-            "message": "Filename already exists.",
             "translation": ""
         },
         {
@@ -6759,19 +6704,9 @@
             "translation": ""
         },
         {
-            "id": "You are not signed in. Please sign in to continue.",
-            "message": "You are not signed in. Please sign in to continue.",
-            "translation": "You are not signed in. Please sign in to continue."
-        },
-        {
             "id": "Could not parse url.",
             "message": "Could not parse url.",
             "translation": "Could not parse url."
-        },
-        {
-            "id": "Please register a passkey to continue.",
-            "message": "Please register a passkey to continue.",
-            "translation": ""
         },
         {
             "id": "Could not read cookie.",
@@ -7071,11 +7006,6 @@
         {
             "id": "Could not generate session id.",
             "message": "Could not generate session id.",
-            "translation": ""
-        },
-        {
-            "id": "You are not allowed to access the requested resource.",
-            "message": "You are not allowed to access the requested resource.",
             "translation": ""
         },
         {

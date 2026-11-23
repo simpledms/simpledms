@@ -222,7 +222,7 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 	defer func() {
 		_ = tenantTx.Rollback()
 	}()
-	tenantCtx = ctxx.NewTenantContext(mainCtx, tenantTx, tenantInTx, true)
+	tenantCtx = loadTenantContext(t, mainCtx, tenantTx, tenantInTx, true)
 	tenantRail := partial2.NewNavigationRail(
 		tenantCtx,
 		harness.infra,
@@ -360,7 +360,7 @@ func TestNavigationRailShowsOnlySetupEntriesWhenPasskeyEnrollmentRequired(t *tes
 	}
 }
 
-func TestNavigationRailPluginHooksAndLegacyDestinations(t *testing.T) {
+func TestNavigationRailPluginHooks(t *testing.T) {
 	harness := newActionTestHarness(t)
 	harness.infra.PluginRegistry().SetPlugins(navigationRailTestPlugin{})
 
@@ -369,7 +369,6 @@ func TestNavigationRailPluginHooksAndLegacyDestinations(t *testing.T) {
 	defer rollback()
 
 	rail := partial2.NewNavigationRail(mainCtx, harness.infra, "menu-plugin", nil)
-	assertNavigationRailLabelsContain(t, rail.GetItems(), "Legacy Plugin", "Rail Plugin")
 	topItemsWant := []string{"Organizations", "Menu Plugin"}
 	if got := navigationRailLabels(rail.TopItems); !reflect.DeepEqual(got, topItemsWant) {
 		t.Fatalf("expected top item labels %v, got %v", topItemsWant, got)
@@ -385,31 +384,6 @@ type navigationRailTestPlugin struct{}
 
 func (navigationRailTestPlugin) Name() string {
 	return "navigation-rail-test"
-}
-
-func (navigationRailTestPlugin) ExtendNavigationDestinations(
-	ctx ctxx.Context,
-	destinations []*widget.NavigationDestination,
-) []*widget.NavigationDestination {
-	return append(destinations, &widget.NavigationDestination{
-		Value: "legacy-plugin",
-		Label: "Legacy Plugin",
-		Icon:  "extension",
-		Href:  "/legacy-plugin/",
-	})
-}
-
-func (navigationRailTestPlugin) ExtendNavigationRailItems(
-	ctx ctxx.Context,
-	items []*widget.NavigationRailItem,
-) []*widget.NavigationRailItem {
-	return append(items, &widget.NavigationRailItem{
-		Key:   "rail-plugin",
-		Value: "rail-plugin",
-		Label: "Rail Plugin",
-		Icon:  "extension",
-		Href:  "/rail-plugin/",
-	})
 }
 
 func (navigationRailTestPlugin) ExtendMenuItems(

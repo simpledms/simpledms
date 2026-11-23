@@ -43,7 +43,7 @@ func TestMCPConnectionLegacyRevocationSurvivesTransportRestart(t *testing.T) {
 	if _, err := client.ListTools(context.Background(), nil); err == nil {
 		t.Fatal("existing legacy client retained access after revocation")
 	}
-	restartedRouter := NewRouter(h.mainDB, h.tenantDBs, h.infra, true, h.metaPath, h.i18n, nil)
+	restartedRouter := NewRouter(h.mainDB, h.tenantDBs, h.infra, true, h.i18n, nil)
 	restartedServer := httptest.NewServer(restartedRouter)
 	t.Cleanup(restartedServer.Close)
 	if session, err := connectLegacyMCPResult(f, restartedServer.URL+"/mcp"); err == nil {

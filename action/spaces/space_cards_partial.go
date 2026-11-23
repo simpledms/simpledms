@@ -19,8 +19,6 @@ import (
 
 type SpaceCardsPartialData struct{}
 
-type SpaceCardsPartialState struct{}
-
 // TODO SpacesCards or SpaceCardsPartial
 type SpaceCardsPartial struct {
 	infra   *common.Infra
@@ -45,15 +43,6 @@ func (qq *SpaceCardsPartial) Data() *SpaceCardsPartialData {
 }
 
 func (qq *SpaceCardsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	/*
-		data, err := autil.FormData[SpacesCardsData](rw, req, ctx)
-		if err != nil {
-			return err
-		}
-		state := autil.StateX[SpaceCardsPartialState](rw, req)
-
-	*/
-
 	return qq.infra.Renderer().Render(
 		rw,
 		ctx,
@@ -61,11 +50,7 @@ func (qq *SpaceCardsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request
 	)
 }
 
-func (qq *SpaceCardsPartial) Widget(
-	ctx ctxx.Context,
-	// data *SpacesCardsData,
-	// state *SpaceCardsPartialState,
-) renderable.Renderable {
+func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context) renderable.Renderable {
 	spaces := ctx.TenantCtx().TTx.Space.Query().
 		/*WithSpaceAssignment(func(query *ent.SpaceAssignmentQuery) {
 			query.Where(spaceassignment.IsRootDir(true))

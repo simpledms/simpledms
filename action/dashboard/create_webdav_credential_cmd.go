@@ -8,13 +8,12 @@ import (
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/common/execution"
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
-	"github.com/simpledms/simpledms/db/enttenant/space"
-	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/model/main/webdavcredential"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/util"
@@ -206,6 +205,7 @@ func (qq *CreateWebDAVCredentialCmd) FormHandler(
 	if len(destinations) == 0 {
 		submitLabel = nil
 	}
+	rw.Header().Set("Cache-Control", "no-store")
 	return qq.infra.Renderer().Render(rw, ctx, autil.WrapWidget(
 		widget.T("Create WebDAV credential"),
 		submitLabel,
@@ -265,22 +265,21 @@ func (qq *CreateWebDAVCredentialCmd) spaceContext(
 	if err != nil {
 		return nil, err
 	}
-	userx, err := tenantTx.User.Query().
-		Where(user.AccountID(mainCtx.Account.ID)).
-		Only(mainCtx)
+	// Same tenant assignment, user, and Space checks as WebDAV and MCP access.
+	resolvedCtx, err := execution.NewScopeResolver().Resolve(
+		mainCtx,
+		tenantTx,
+		tenantx,
+		spacex.PublicID.String(),
+		true,
+	)
 	if err != nil {
-		_ = tenantTx.Rollback()
+		if rollbackErr := tenantTx.Rollback(); rollbackErr != nil {
+			log.Println(rollbackErr)
+		}
 		return nil, err
 	}
-	tenantCtx := ctxx.NewTenantContextWithUser(mainCtx, tenantTx, tenantx, userx, true)
-	currentSpace, err := tenantTx.Space.Query().
-		Where(space.ID(spacex.ID)).
-		Only(tenantCtx)
-	if err != nil {
-		_ = tenantTx.Rollback()
-		return nil, err
-	}
-	return ctxx.NewSpaceContext(tenantCtx, currentSpace), nil
+	return resolvedCtx.SpaceCtx(), nil
 }
 
 func findWebDAVCredentialDestination(

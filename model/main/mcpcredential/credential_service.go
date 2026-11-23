@@ -155,7 +155,7 @@ func (qq *CredentialService) scope(
 	).Only(ctx)
 	if err != nil {
 		log.Println(err)
-		return nil, nil, e.NewHTTPErrorf(http.StatusForbidden, "Destination unavailable.")
+		return nil, nil, destinationLookupError(err)
 	}
 	if tenantx.InitializedAt == nil || tenantx.MaintenanceModeEnabledAt != nil {
 		return nil, nil, e.NewHTTPErrorf(http.StatusServiceUnavailable, "Destination unavailable.")
@@ -238,14 +238,14 @@ func (qq *CredentialService) execute(
 	).Only(bootstrap)
 	if err != nil {
 		log.Println(err)
-		return false, e.NewHTTPErrorf(http.StatusForbidden, "Destination unavailable.")
+		return false, destinationLookupError(err)
 	}
 	visitor := ctxx.NewVisitorContext(ctx, mainTx, i18nx, "", "UTC", false, false, commercial)
 	mainCtx := ctxx.NewMainContext(visitor, actor, i18nx, mainDB, dbs, true)
 	tenantx, err := mainTx.Tenant.Get(mainCtx, credential.TenantID)
 	if err != nil {
 		log.Println(err)
-		return false, e.NewHTTPErrorf(http.StatusForbidden, "Destination unavailable.")
+		return false, destinationLookupError(err)
 	}
 	sc, tenantTx, err := qq.scope(
 		mainCtx,
@@ -328,6 +328,15 @@ func rollback(tx interface{ Rollback() error }) {
 	if err := tx.Rollback(); err != nil && !errors.Is(err, sql.ErrTxDone) {
 		log.Println(err)
 	}
+}
+
+// destinationLookupError hides a missing account or tenant behind the same denial as any other
+// unavailable destination, but keeps database failures internal errors.
+func destinationLookupError(err error) error {
+	if entmain.IsNotFound(err) {
+		return e.NewHTTPErrorf(http.StatusForbidden, "Destination unavailable.")
+	}
+	return err
 }
 
 func isValidLabel(label string) bool {

@@ -8,7 +8,6 @@ import (
 )
 
 type Actions struct {
-	Common  *acommon.Actions
 	Tagging *tagging.Actions
 
 	BrowsePage              *BrowsePage
@@ -21,11 +20,10 @@ type Actions struct {
 
 	FilePreviewPartial          *FilePreviewPartial
 	FilePreviewStatusPartial    *FilePreviewStatusPartial
-	FileContextMenuPartial      *FileContextMenuPartial
+	FileContextMenuPartial      *acommon.FileContextMenuPartial
 	RetryPDFPreviewCmd          *RetryPDFPreviewCmd
 	FileDetailsSideSheetPartial *FileDetailsSideSheetPartial
 	FileTabsPartial             *FileTabsPartial
-	FileSheetPartial            *FileSheetPartial
 	UploadFileCmd               *UploadFileCmd
 	UploadFileVersionCmd        *UploadFileVersionCmd
 	// UploadFileInFolderMode *UploadFileInFolderMode
@@ -77,11 +75,10 @@ type Actions struct {
 	UnzipArchiveCmd                 *UnzipArchiveCmd
 }
 
-func NewActions(infra *common.Infra, commonActions *acommon.Actions, taggingActions *tagging.Actions) *Actions {
+func NewActions(infra *common.Infra, taggingActions *tagging.Actions) *Actions {
 	actions := new(Actions)
 
 	*actions = Actions{
-		Common:  commonActions,
 		Tagging: taggingActions,
 
 		BrowsePage:              NewBrowsePage(infra, actions),
@@ -92,13 +89,16 @@ func NewActions(infra *common.Infra, commonActions *acommon.Actions, taggingActi
 		MakeDirCmd:       NewMakeDirCmd(infra, actions),
 		DeleteFileCmd:    NewDeleteFileCmd(infra, actions),
 
-		FilePreviewPartial:          NewFilePreviewPartial(infra, actions),
-		FilePreviewStatusPartial:    NewFilePreviewStatusPartial(infra, actions),
-		FileContextMenuPartial:      NewFileContextMenuPartial(infra, actions),
+		FilePreviewPartial:       NewFilePreviewPartial(infra, actions),
+		FilePreviewStatusPartial: NewFilePreviewStatusPartial(infra, actions),
+		FileContextMenuPartial: acommon.NewFileContextMenuPartial(
+			infra,
+			actions.Route("file-context-menu-partial"),
+			NewFileContextMenuWidget(actions).Widget,
+		),
 		RetryPDFPreviewCmd:          NewRetryPDFPreviewCmd(infra, actions),
 		FileDetailsSideSheetPartial: NewFileDetailsSideSheetPartial(infra, actions),
 		FileTabsPartial:             NewFileTabsPartial(infra, actions),
-		FileSheetPartial:            NewFileSheetPartial(infra, actions),
 		UploadFileCmd:               NewUploadFileCmd(infra, actions),
 		UploadFileVersionCmd:        NewUploadFileVersionCmd(infra, actions),
 		// UploadFileInFolderMode: NewUploadFileInFolderMode(infra, actions),

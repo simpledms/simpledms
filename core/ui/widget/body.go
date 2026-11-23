@@ -20,10 +20,3 @@ func NewBody(typex BodyType, text *Text) *Body {
 		Type: typex,
 	}
 }
-
-func NewBodyf(typex BodyType, format string, a ...any) *Body {
-	return &Body{
-		Text: Tf(format, a...),
-		Type: typex,
-	}
-}

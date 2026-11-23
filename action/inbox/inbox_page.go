@@ -108,23 +108,6 @@ func (qq *InboxPage) render(
 	)
 }
 
-// TODO with and without selection together?
-// TODO not nice that url params are already read from URL and passed in in addition to req, could be confusing
-func (qq *InboxPage) WidgetHandler(
-	rw httpx.ResponseWriter,
-	req *httpx.Request,
-	ctx ctxx.Context,
-	selectedFileID string,
-) (*widget.ListDetailLayout, error) {
-	// TODO handle selection
-	// TODO use in MoveFileCmd / AssignFileCmd, initial render
-	state, err := qq.prepareState(rw, req, ctx)
-	if err != nil {
-		return nil, err
-	}
-	return qq.Widget(ctx, state, selectedFileID)
-}
-
 // Staged uploads are consumed by ConsumeUploadsCmd, never while rendering a query.
 func (qq *InboxPage) prepareState(
 	rw httpx.ResponseWriter,

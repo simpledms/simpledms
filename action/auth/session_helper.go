@@ -4,7 +4,6 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/model/main/account"
@@ -76,9 +75,9 @@ func ensureActiveOrganizationForSignIn(
 		return e.NewHTTPErrorf(http.StatusInternalServerError, "Could not verify organization access.")
 	}
 	if !hasActiveTenantAssignment {
-		return e.NewHTTPErrorWithSnackbar(
+		return e.NewHTTPErrorf(
 			http.StatusForbidden,
-			widget.NewSnackbarf("Your organization is no longer active. Please contact support."),
+			"Your organization is no longer active. Please contact support.",
 		)
 	}
 

@@ -36,7 +36,6 @@ func TestRouterTrustsForwardedHTTPSOnlyFromConfiguredProxy(t *testing.T) {
 		nil,
 		nil,
 		false,
-		"",
 		nil,
 		[]netip.Prefix{netip.MustParsePrefix("192.0.2.10/32")},
 	)
@@ -94,7 +93,6 @@ func TestRouterResolvesClientIPOnlyThroughConfiguredProxies(t *testing.T) {
 		nil,
 		nil,
 		false,
-		"",
 		nil,
 		[]netip.Prefix{netip.MustParsePrefix("192.0.2.0/24")},
 	)
@@ -194,7 +192,6 @@ func TestAuthRateLimitsArePerClientBehindTrustedProxy(t *testing.T) {
 				harness.tenantDBs,
 				harness.infra,
 				true,
-				harness.metaPath,
 				harness.i18n,
 				[]netip.Prefix{netip.MustParsePrefix("192.0.2.10/32")},
 			)
@@ -232,7 +229,6 @@ func TestRouterSendsHSTSOnlyForHTTPSConnections(t *testing.T) {
 		nil,
 		nil,
 		false,
-		"",
 		nil,
 		[]netip.Prefix{netip.MustParsePrefix("192.0.2.10/32")},
 	)

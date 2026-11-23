@@ -4,7 +4,6 @@ import (
 	"context"
 	"time"
 
-	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/entmain/predicate"
@@ -72,13 +71,14 @@ func (qq *TenantAccessService) HasActiveTenantAssignmentForTenant(
 }
 
 func (qq *TenantAccessService) IsActiveTenantOwner(
-	ctx *ctxx.MainContext,
+	ctx context.Context,
+	mainTx *entmain.Tx,
 	accountID int64,
 	tenantID int64,
 ) (bool, error) {
 	now := qq.now()
 
-	return ctx.MainCtx().MainTx.TenantAccountAssignment.Query().
+	return mainTx.TenantAccountAssignment.Query().
 		Where(qq.activeTenantAssignmentPredicates(
 			now,
 			tenantaccountassignment.AccountID(accountID),
@@ -86,4 +86,23 @@ func (qq *TenantAccessService) IsActiveTenantOwner(
 			tenantaccountassignment.RoleEQ(tenantrole.Owner),
 		)...).
 		Exist(ctx)
+}
+
+// ActiveOwningTenant returns the tenant of the account's active owning assignment. It fails
+// with a not-found or not-singular error if there is no such assignment or more than one.
+func (qq *TenantAccessService) ActiveOwningTenant(
+	ctx context.Context,
+	mainTx *entmain.Tx,
+	accountID int64,
+) (*entmain.Tenant, error) {
+	now := qq.now()
+
+	return mainTx.TenantAccountAssignment.Query().
+		Where(qq.activeTenantAssignmentPredicates(
+			now,
+			tenantaccountassignment.AccountID(accountID),
+			tenantaccountassignment.IsOwningTenant(true),
+		)...).
+		QueryTenant().
+		Only(ctx)
 }

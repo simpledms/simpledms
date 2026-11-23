@@ -3,7 +3,6 @@ package openfile
 import (
 	"os"
 
-	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	temporaryfilemodel "github.com/simpledms/simpledms/model/main/temporaryfile"
@@ -11,7 +10,6 @@ import (
 )
 
 type Actions struct {
-	Common            *acommon.Actions
 	SelectSpacePage   *SelectSpacePage
 	UploadFromURLPage *UploadFromURLPage
 	UploadFromURLCmd  *UploadFromURLCmd
@@ -21,7 +19,6 @@ type Actions struct {
 
 func NewActions(
 	infra *common.Infra,
-	commonActions *acommon.Actions,
 	tenantDBs *tenantdbs.TenantDBs,
 	isDevMode bool,
 ) *Actions {
@@ -36,7 +33,6 @@ func NewActions(
 	// cachex := NewFileUploadCache()
 
 	*actions = Actions{
-		Common:            commonActions,
 		SelectSpacePage:   NewSelectSpacePage(infra, actions, tenantDBs),
 		UploadFromURLCmd:  NewUploadFromURLCmd(actions, uploadFromURLService),
 		UploadFromURLPage: NewUploadFromURLPage(infra, actions, uploadFromURLService),

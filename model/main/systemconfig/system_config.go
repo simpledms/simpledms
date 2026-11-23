@@ -12,7 +12,6 @@ import (
 	"filippo.io/age"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
-	"github.com/simpledms/simpledms/encryptor"
 	appmodel "github.com/simpledms/simpledms/model/main/app"
 	"github.com/simpledms/simpledms/util/e"
 )
@@ -25,11 +24,10 @@ type SystemConfig struct {
 	isSaaSModeEnabled bool
 	// also stored in VisitorContext
 	commercialLicenseEnabled bool
-	// nilableX25519Identity *age.X25519Identity
-	allowInsecureCookies bool
-	publicOrigin         string
-	webauthnRPID         string
-	webauthnRPName       string
+	allowInsecureCookies     bool
+	publicOrigin             string
+	webauthnRPID             string
+	webauthnRPName           string
 }
 
 func NewSystemConfig(
@@ -56,22 +54,6 @@ func (qq *SystemConfig) IsDevMode() bool {
 
 func (qq *SystemConfig) IsIdentityEncryptedWithPassphrase() bool {
 	return qq.data.IsIdentityEncryptedWithPassphrase
-}
-
-func (qq *SystemConfig) Unlock(passphrase string) error {
-	if !qq.IsAppLocked() {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "App is already unlocked.")
-	}
-
-	x25519Identity, err := qq.decryptMainIdentity(passphrase)
-	if err != nil {
-		log.Println(err)
-		return err
-	}
-
-	encryptor.NilableX25519MainIdentity = x25519Identity
-	// qq.nilableX25519Identity = x25519Identity
-	return nil
 }
 
 // identity is not set at encryptor.X25519MainIdentity
@@ -128,7 +110,6 @@ func (qq *SystemConfig) RemovePassphrase(ctx ctxx.Context, currentPassphrase str
 
 	// oldPassphrase is technically not required, because we could also reencrypt encryptor.X25519MainIdentity
 	// but is safer against accidental change...
-	// this way it will also work if app is still locked...
 	mainX25519Identity, err := qq.decryptMainIdentity(currentPassphrase)
 	if err != nil {
 		log.Println(err)
@@ -165,7 +146,6 @@ func (qq *SystemConfig) ChangePassphrase(
 	if qq.data.IsIdentityEncryptedWithPassphrase {
 		// oldPassphrase is technically not required, because we could also reencrypt encryptor.X25519MainIdentity
 		// but is safer against accidental change...
-		// this way it will also work if app is still locked...
 		mainX25519Identity, err = qq.decryptMainIdentity(currentPassphrase)
 		if err != nil {
 			log.Println(err)
@@ -217,37 +197,6 @@ func (qq *SystemConfig) ChangePassphrase(
 	// got encrypted in database
 
 	return nil
-}
-
-// TODO best location? App struct might be better
-func (qq *SystemConfig) IsAppLocked() bool {
-	return qq.NilableX25519Identity() == nil
-}
-
-func (qq *SystemConfig) NilableX25519Identity() *age.X25519Identity {
-	if encryptor.NilableX25519MainIdentity != nil {
-		return encryptor.NilableX25519MainIdentity
-	}
-
-	if qq.data.IsIdentityEncryptedWithPassphrase {
-		log.Println("identity is encrypted with passphrase") // TODO infoln
-		return nil
-	}
-
-	identityBytes := qq.data.X25519Identity
-	if len(identityBytes) == 0 {
-		log.Println("no identity")
-		return nil
-	}
-	x25519Identity, err := age.ParseX25519Identity(string(identityBytes))
-	if err != nil {
-		log.Println(err, "could not parse identity")
-		return nil
-	}
-
-	// qq.nilableX25519Identity = x25519Identity
-	encryptor.NilableX25519MainIdentity = x25519Identity
-	return encryptor.NilableX25519MainIdentity
 }
 
 func (qq *SystemConfig) IsSaaSModeEnabled() bool {

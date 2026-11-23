@@ -85,6 +85,7 @@ func (qq *ToggleTenantPasskeyEnforcementCmd) Handler(
 
 	isActiveOwner, err := tenantaccess.NewTenantAccessService().IsActiveTenantOwner(
 		mainCtx,
+		mainCtx.MainTx,
 		mainCtx.Account.ID,
 		tenantx.ID,
 	)

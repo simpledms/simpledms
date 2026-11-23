@@ -201,7 +201,6 @@ func TestWebDAVRejectsCleartextOutsideDevBeforeAuth(t *testing.T) {
 		harness.tenantDBs,
 		harness.infra,
 		false,
-		harness.metaPath,
 		harness.i18n,
 		[]netip.Prefix{netip.MustParsePrefix("192.0.2.10/32")},
 	)

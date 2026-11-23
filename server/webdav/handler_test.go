@@ -19,6 +19,8 @@ import (
 	enttenantwebdavresource "github.com/simpledms/simpledms/db/enttenant/webdavresource"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/db/sqlx"
+	"github.com/simpledms/simpledms/model/main/common/country"
+	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/storagetype"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
@@ -91,7 +93,7 @@ func TestWebDAVRateLimitRemoteAddrUsesOnlyTrustedForwardedChain(t *testing.T) {
 
 func TestWebDAVUploadWriteRefreshesResourceHeartbeat(t *testing.T) {
 	tenantDB := newWebDAVCleanupTenantDB(t)
-	dbs := tenantdbs.NewTenantDBs()
+	dbs := tenantdbs.NewTenantDBs(nil)
 	dbs.Store(7, tenantDB)
 	handler := &Handler{tenantDBs: dbs}
 	credentialx := &credentialmodel.AuthRecord{
@@ -159,13 +161,10 @@ func TestWebDAVUploadWriteRefreshesResourceHeartbeat(t *testing.T) {
 }
 
 func TestCleanupFailedWebDAVUploadBypassesRevokedAuthorizationButStaysScoped(t *testing.T) {
-	tenantDB := newWebDAVCleanupTenantDB(t)
-	dbs := tenantdbs.NewTenantDBs()
-	dbs.Store(7, tenantDB)
-	handler := &Handler{tenantDBs: dbs}
+	handler, tenantID, tenantDB := newWebDAVCleanupHandler(t, false)
 	revokedAt := time.Now()
 	credentialx := &credentialmodel.AuthRecord{
-		TenantID:  7,
+		TenantID:  tenantID,
 		PublicID:  "cred-public-id",
 		RevokedAt: &revokedAt,
 	}
@@ -216,6 +215,82 @@ func TestCleanupFailedWebDAVUploadBypassesRevokedAuthorizationButStaysScoped(t *
 	if _, err := tenantDB.ReadOnlyConn.StoredFile.Get(ctx, storedFile.ID); err == nil {
 		t.Fatal("stored file was not deleted")
 	}
+}
+
+// A tenant in maintenance mode may have a half-migrated database, so failure cleanup leaves the
+// reservation and its object to the scheduler's stale-upload recovery.
+func TestCleanupFailedWebDAVUploadLeavesTenantInMaintenanceUntouched(t *testing.T) {
+	handler, tenantID, tenantDB := newWebDAVCleanupHandler(t, true)
+	credentialx := &credentialmodel.AuthRecord{
+		TenantID: tenantID,
+		PublicID: "cred-public-id",
+	}
+	ctx := webDAVCleanupTestContext()
+	spacex := tenantDB.ReadWriteConn.Space.Create().SetName("A").SaveX(ctx)
+	storedFile := tenantDB.ReadWriteConn.StoredFile.Create().
+		SetFilename("scan.pdf").
+		SetSizeInStorage(1).
+		SetStorageType(storagetype.Local).
+		SetStoragePath("final").
+		SetStorageFilename("scan.pdf").
+		SetTemporaryStoragePath("tmp").
+		SetTemporaryStorageFilename("scan.tmp").
+		SaveX(ctx)
+	resource := tenantDB.ReadWriteConn.WebDAVResource.Create().
+		SetCredentialPublicID(entx.NewCIText(credentialx.PublicID)).
+		SetSpaceID(spacex.ID).
+		SetDavPath("/Inbox/scan.pdf").
+		SetStoredFileID(storedFile.ID).
+		SaveX(ctx)
+
+	if _, err := handler.markWebDAVUploadCleanupPending(
+		context.Background(),
+		credentialx,
+		spacex.PublicID.String(),
+		resource.ID,
+		storedFile.ID,
+	); err == nil {
+		t.Error("cleanup marked a reservation of a tenant in maintenance")
+	}
+	if err := handler.cleanupFailedWebDAVUpload(
+		context.Background(),
+		credentialx,
+		spacex.PublicID.String(),
+		resource.ID,
+		storedFile.ID,
+	); err == nil {
+		t.Error("cleanup ran for a tenant in maintenance")
+	}
+	got := tenantDB.ReadOnlyConn.WebDAVResource.GetX(ctx, resource.ID)
+	if got.State != webdavresourcemodel.Uploading {
+		t.Errorf("reservation state changed to %v", got.State)
+	}
+	if _, err := tenantDB.ReadOnlyConn.StoredFile.Get(ctx, storedFile.ID); err != nil {
+		t.Errorf("stored file was removed: %v", err)
+	}
+}
+
+func newWebDAVCleanupHandler(
+	t *testing.T,
+	isInMaintenance bool,
+) (*Handler, int64, *sqlx.TenantDB) {
+	t.Helper()
+	mainDB := newWebDAVTestMainDB(t)
+	now := time.Now()
+	create := mainDB.ReadWriteConn.Tenant.Create().
+		SetName("Tenant").
+		SetCountry(country.Switzerland).
+		SetPlan(plan.Trial).
+		SetTermsOfServiceAccepted(now).
+		SetPrivacyPolicyAccepted(now)
+	if isInMaintenance {
+		create.SetMaintenanceModeEnabledAt(now)
+	}
+	tenantx := create.SaveX(webDAVTestMainContext())
+	tenantDB := newWebDAVCleanupTenantDB(t)
+	dbs := tenantdbs.NewTenantDBs(nil)
+	dbs.Store(tenantx.ID, tenantDB)
+	return &Handler{mainDB: mainDB, tenantDBs: dbs}, tenantx.ID, tenantDB
 }
 
 func newWebDAVCleanupTenantDB(t *testing.T) *sqlx.TenantDB {

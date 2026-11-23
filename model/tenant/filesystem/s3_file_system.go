@@ -399,21 +399,6 @@ func (qq *S3FileSystem) UnsafeUploadBlobToStorageLocation(
 	return err
 }
 
-func (qq *S3FileSystem) PrepareFileUpload(
-	ctx ctxx.Context,
-	originalFilename string,
-	parentDirFileID int64,
-	isInInbox bool,
-) (*PreparedUpload, error) {
-	return qq.PrepareFileUploadWithSource(
-		ctx,
-		originalFilename,
-		parentDirFileID,
-		isInInbox,
-		filesource.WebInterface,
-	)
-}
-
 func (qq *S3FileSystem) PrepareFileUploadWithSource(
 	ctx ctxx.Context,
 	originalFilename string,
@@ -741,21 +726,13 @@ func (qq *S3FileSystem) UploadPreparedFile(
 	}, nil
 }
 
-func (qq *S3FileSystem) FinalizePreparedUpload(
-	ctx ctxx.Context,
-	prepared *PreparedUpload,
-	result *PreparedUploadResult,
-) error {
-	return qq.finalizePreparedUploadAs(ctx, prepared, result, prepared.OriginalFilename, true)
-}
-
 func (qq *S3FileSystem) FinalizePreparedUploadAsWithoutMime(
 	ctx ctxx.Context,
 	prepared *PreparedUpload,
 	result *PreparedUploadResult,
 	filename string,
 ) error {
-	return qq.finalizePreparedUploadAs(ctx, prepared, result, filename, false)
+	return qq.finalizePreparedUploadAs(ctx, prepared, result, filename)
 }
 
 func (qq *S3FileSystem) FinalizePreparedUploadWithoutMime(
@@ -763,7 +740,7 @@ func (qq *S3FileSystem) FinalizePreparedUploadWithoutMime(
 	prepared *PreparedUpload,
 	result *PreparedUploadResult,
 ) error {
-	return qq.finalizePreparedUploadAs(ctx, prepared, result, prepared.OriginalFilename, false)
+	return qq.finalizePreparedUploadAs(ctx, prepared, result, prepared.OriginalFilename)
 }
 
 func (qq *S3FileSystem) finalizePreparedUploadAs(
@@ -771,7 +748,6 @@ func (qq *S3FileSystem) finalizePreparedUploadAs(
 	prepared *PreparedUpload,
 	result *PreparedUploadResult,
 	filename string,
-	updateMimeType bool,
 ) error {
 	err := qq.EnsureTenantStorageLimit(ctx, result.FileSize)
 	if err != nil {
@@ -844,25 +820,8 @@ func (qq *S3FileSystem) finalizePreparedUploadAs(
 		log.Println(err)
 		return err
 	}
-	if updateMimeType {
-		qq.updateMimeTypeAfterCommit(ctx, prepared.StoredFileID)
-	}
 
 	return nil
-}
-
-func (qq *S3FileSystem) updateMimeTypeAfterCommit(ctx ctxx.Context, storedFileID int64) {
-	ctx.TenantCtx().TTx.OnCommit(func(next enttenant.Committer) enttenant.Committer {
-		return enttenant.CommitFunc(func(commitCtx context.Context, tx *enttenant.Tx) error {
-			if err := next.Commit(commitCtx, tx); err != nil {
-				return err
-			}
-			if _, err := qq.UpdateMimeTypeAfterFinalization(ctx, true, storedFileID); err != nil {
-				log.Println(err)
-			}
-			return nil
-		})
-	})
 }
 
 func (qq *S3FileSystem) RemoveTemporaryObject(ctx context.Context, storagePath string, storageFilename string) error {
@@ -1188,9 +1147,6 @@ func (qq *S3FileSystem) saveFile(
 	if !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
 		return nil, "", savedFileResult{}, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
-	}
-	if qq.client == nil || qq.bucketName == "" {
-		return nil, "", savedFileResult{}, e.NewHTTPErrorf(http.StatusInternalServerError, couldNotSaveFileMessage)
 	}
 
 	fileExtension := filepath.Ext(originalFilename)

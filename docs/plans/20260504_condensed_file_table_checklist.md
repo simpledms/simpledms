@@ -1,5 +1,8 @@
 # Condensed File Table Checklist
 
+Status: implemented. This checklist was not kept current after delivery: unticked
+boxes are not a to-do list, and they were not re-verified.
+
 ## Preferences
 
 - [x] Add typed `FileListPreferences` model with defaults.

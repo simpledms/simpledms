@@ -31,11 +31,3 @@ func TestRandomSalt(t *testing.T) {
 		t.Fatalf("length was %d, expected 64", len(salt))
 	}
 }
-
-func TestRandomASCIIPassword(t *testing.T) {
-	for i := 0; i < 10; i++ {
-		pass, ok := RandomASCIIPassword(10)
-		log.Println(pass)
-		log.Println(ok)
-	}
-}

@@ -1,11 +1,11 @@
 # Useful MCP tools from existing SimpleDMS commands
 
 Date: 2026-09-18  
-Status: proposed
+Status: partly implemented
 
-This catalog maps useful MCP operations to current code. Slices 01–03 now register the connection,
-Inbox, upload, and classification tools through `clear_document_type`; those implementations are
-awaiting verification. Filing and later entries remain proposed. Read operations are included
+This catalog maps useful MCP operations to current code. The feature specification records all
+nine first-release slices as implemented and verified. Entries marked "Not implemented" have no
+registration in `server/mcp/handler.go` (checked 2026-11-22). Read operations are included
 because an agent needs to discover files and metadata before issuing commands.
 
 See the [architecture proposal](20260918_mcp_server.md) for shared execution, authentication,
@@ -220,12 +220,14 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `list_trash` — read; extract
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current basis: [`TrashListPartial`][trash-list].
 - Input: pagination. Result: recoverable deleted file summaries and deletion information.
 - Purpose: discover IDs for restoration without including Trash in ordinary file search.
 
 ### `trash_file`, `restore_file` — write; extract
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current commands: [`DeleteFileCmd`][trash], [`RestoreFileCmd`][restore].
 - Input: `file_id`. Result: final deletion/Inbox state and parent public ID.
 - Purpose: remove documents from active work and recover them later.
@@ -237,12 +239,14 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `list_file_versions` — read; extract
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current basis: [`FileVersionsPartial`][versions].
 - Input: `file_id`, pagination. Result: version numbers, timestamps, original filenames, MIME
   types, sizes, and available hashes. Select by file public ID plus version number.
 
 ### `find_duplicates` — read; adapt
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current basis: [`DuplicateMatchesPartial`][duplicates-partial] and
   [`DuplicateDetectionService.FindDuplicates`][duplicates].
 - Input: `file_id`, pagination. Result: hash availability and matching file/version references.
@@ -252,6 +256,7 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `merge_inbox_file_as_version` — write; reuse plus command preconditions
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current command: [`FileVersionFromInboxCmd`][merge-cmd].
 - Shared operation: [`FileVersionFromInboxService.MergeFromInbox`][merge].
 - Input: `source_file_id`, `target_file_id`, and the existing metadata-loss acknowledgement.
@@ -264,6 +269,7 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `retry_pdf_preview` — write; extract
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current command: [`RetryPDFPreviewCmd`][retry-preview].
 - Input: `file_id`, `version_number?`. Result: queued/pending preview state.
 - Purpose: retry a failed preview conversion. Current code requires configured Gotenberg and an
@@ -271,6 +277,7 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `unzip_archive` — write; extract manual workflow
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current command: [`UnzipArchiveCmd`][unzip].
 - Input: `file_id`, `delete_on_success?`. Result: created file references and archive state.
 - Purpose: ingest a document batch already stored as a ZIP. Preserve extraction location/folder
@@ -280,6 +287,7 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `import_file_from_url` — write; adapt staged import
 
+- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current basis: [`UploadFromURLCmd`][url-import] and the [`openfile` flow][openfile].
 - Proposed input: `url`; target is the bound Space's Inbox. Result: durable file public ID after
   completed persistence, not a temporary upload token or browser redirect.

@@ -18,9 +18,6 @@ type CreatePropertyCmdData struct {
 	Unit string              // TODO show only for Types where it makes sense
 }
 
-type CreatePropertyCmdState struct {
-}
-
 // TODO AddProperty or CreatePropertyCmd?
 type CreatePropertyCmd struct {
 	infra   *common.Infra

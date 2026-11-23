@@ -55,19 +55,11 @@ type HTMXAttrs struct {
 	// https://htmx.org/attributes/hx-preserve/
 	HxPreserve bool
 
-	// Action        Actionable
 	LoadInPopover bool
 	// PopoverTargetID string // not in use as of 24.11.2024
 	DialogID string
 	// LoadInDialog  bool
 }
-
-/*
-type Actionable interface {
-	EndpointWithParams(wrapper actionx.ResponseWrapper, hxTarget string)
-	Data()
-}
-*/
 
 // used to apply `role=""` or cursor-pointer class
 func (qq HTMXAttrs) IsLink() bool {

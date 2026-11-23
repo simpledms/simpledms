@@ -40,7 +40,7 @@ const (
 type SystemStatusChecker struct {
 	systemConfig              *systemconfigmodel.SystemConfig
 	runtimeStatus             *RuntimeStatus
-	s3ClientNilable           *minio.Client
+	s3Client                  *minio.Client
 	isDevMode                 bool
 	isFileEncryptionDisabled  bool
 	isDBConfigOverrideEnabled bool
@@ -48,7 +48,7 @@ type SystemStatusChecker struct {
 
 func NewSystemStatusChecker(
 	systemConfig *systemconfigmodel.SystemConfig,
-	s3ClientNilable *minio.Client,
+	s3Client *minio.Client,
 	isDevMode bool,
 	isFileEncryptionDisabled bool,
 	isDBConfigOverrideEnabled bool,
@@ -57,7 +57,7 @@ func NewSystemStatusChecker(
 	return &SystemStatusChecker{
 		systemConfig:              systemConfig,
 		runtimeStatus:             runtimeStatus,
-		s3ClientNilable:           s3ClientNilable,
+		s3Client:                  s3Client,
 		isDevMode:                 isDevMode,
 		isFileEncryptionDisabled:  isFileEncryptionDisabled,
 		isDBConfigOverrideEnabled: isDBConfigOverrideEnabled,
@@ -74,7 +74,7 @@ func (qq *SystemStatusChecker) Check(
 	defer cancel()
 
 	// started before the database queries so that all checks run in parallel
-	storageProbe := qq.nilableStartStorageProbe(probeCtx)
+	storageProbe := qq.startStorageProbe(probeCtx)
 	tikaProbe := qq.nilableStartTikaProbe(probeCtx)
 	xbergProbe := qq.nilableStartXbergProbe(probeCtx)
 	gotenbergProbe := qq.nilableStartGotenbergProbe(probeCtx)
@@ -260,14 +260,10 @@ func (qq *SystemStatusChecker) turnstileStatus() *ComponentStatus {
 	return status
 }
 
-func (qq *SystemStatusChecker) nilableStartStorageProbe(ctx context.Context) *probe {
-	if qq.s3ClientNilable == nil {
-		return nil
-	}
-
+func (qq *SystemStatusChecker) startStorageProbe(ctx context.Context) *probe {
 	bucketName := qq.systemConfig.S3().S3BucketName
 	return startProbe(ctx, func(ctx context.Context) (string, error) {
-		exists, err := qq.s3ClientNilable.BucketExists(ctx, bucketName)
+		exists, err := qq.s3Client.BucketExists(ctx, bucketName)
 		if err != nil {
 			return "", err
 		}
@@ -278,7 +274,7 @@ func (qq *SystemStatusChecker) nilableStartStorageProbe(ctx context.Context) *pr
 	})
 }
 
-func (qq *SystemStatusChecker) storageStatus(storageProbeNilable *probe) *ComponentStatus {
+func (qq *SystemStatusChecker) storageStatus(storageProbe *probe) *ComponentStatus {
 	status := NewComponentStatus(widget.T("Storage"))
 	config := qq.systemConfig.S3()
 
@@ -288,15 +284,7 @@ func (qq *SystemStatusChecker) storageStatus(storageProbeNilable *probe) *Compon
 	status.AddSetting(widget.T("Secret access key"), setOrNotSet(config.S3SecretAccessKey))
 	status.AddSetting(widget.T("SSL/TLS"), enabledOrDisabled(config.S3UseSSL))
 
-	if storageProbeNilable == nil {
-		status.AddFinding(
-			StatusLevelError,
-			widget.T("No storage is configured. Files cannot be uploaded."),
-		)
-		return status
-	}
-
-	qq.addConnection(status, widget.T("Connection"), storageProbeNilable, "S3")
+	qq.addConnection(status, widget.T("Connection"), storageProbe, "S3")
 
 	if !config.S3UseSSL && !isLocalHost(hostWithoutPort(config.S3Endpoint)) {
 		status.AddFinding(

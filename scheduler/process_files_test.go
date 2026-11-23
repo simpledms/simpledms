@@ -2,17 +2,20 @@ package scheduler
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
-	"sync/atomic"
 	"testing"
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
+	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	"github.com/simpledms/simpledms/db/entmain"
 	entmaintest "github.com/simpledms/simpledms/db/entmain/enttest"
@@ -28,6 +31,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/storagetype"
+	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	previewmodel "github.com/simpledms/simpledms/model/tenant/previewconversion"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 	"github.com/simpledms/simpledms/pathx"
@@ -37,7 +41,7 @@ import (
 func TestDeleteProcessedTempFilesDeletesOnlyAfterGracePeriod(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(1, tenantDB)
 
 	now := time.Now()
@@ -87,12 +91,15 @@ func TestDeleteProcessedTempFilesDeletesOnlyAfterGracePeriod(t *testing.T) {
 	}
 
 	deletionThreshold := time.Now().Add(-5 * time.Minute)
-	filesToDelete := qq.processedTempFilesToDelete(
+	filesToDelete, err := qq.processedTempFilesToDelete(
 		ctx,
 		tenantDB,
 		deletionThreshold,
 		defaultSchedulerBatchSize,
 	)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	if len(filesToDelete) != 1 {
 		t.Fatalf("expected 1 stored file to be eligible for temp deletion, got %d", len(filesToDelete))
@@ -115,7 +122,7 @@ func TestDeleteProcessedTempFilesDeletesOnlyAfterGracePeriod(t *testing.T) {
 func TestDeleteProcessedTempFilesMarksMissingObjectsAndAdvancesQueue(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(1, tenantDB)
 	now := time.Now()
 	prefix := pathx.S3TemporaryStoragePrefix("tenant-public")
@@ -135,29 +142,34 @@ func TestDeleteProcessedTempFilesMarksMissingObjectsAndAdvancesQueue(t *testing.
 	}
 
 	scheduler := &Scheduler{
-		tenantDBs:  tenantDBs,
-		s3Client:   newMissingObjectS3Client(t),
-		bucketName: "bucket",
+		tenantDBs: tenantDBs,
+		infra:     newEmptyTestObjectStoreInfra(t),
 	}
 	scheduler.deleteProcessedTempFiles(ctx)
 
-	remaining := scheduler.processedTempFilesToDelete(
+	remaining, err := scheduler.processedTempFilesToDelete(
 		ctx,
 		tenantDB,
 		now.Add(-5*time.Minute),
 		defaultSchedulerBatchSize+1,
 	)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(remaining) != 1 {
 		t.Fatalf("remaining files after first batch = %d, want 1", len(remaining))
 	}
 
 	scheduler.deleteProcessedTempFiles(ctx)
-	remaining = scheduler.processedTempFilesToDelete(
+	remaining, err = scheduler.processedTempFilesToDelete(
 		ctx,
 		tenantDB,
 		now.Add(-5*time.Minute),
 		defaultSchedulerBatchSize+1,
 	)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(remaining) != 0 {
 		t.Fatalf("remaining files after second batch = %d, want 0", len(remaining))
 	}
@@ -209,7 +221,8 @@ func TestDiscoverPreviewConversionsIncludesLegacyFinalFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	(&Scheduler{}).discoverPreviewConversions(ctx, tenantDB)
+	newTestScheduler(t, newTestMainDB(t), newTestTenantDBs(tenantDB)).
+		discoverPreviewConversions(ctx, tenantDB)
 
 	conversion, err := tenantDB.ReadOnlyConn.PreviewConversion.Query().Only(ctx)
 	if err != nil {
@@ -246,7 +259,7 @@ func TestDiscoverPreviewConversionsSkipsPastIneligibleBatch(t *testing.T) {
 	if _, isEligible := previewmodel.Classify(eligible.MimeType, eligible.Filename, false); !isEligible {
 		t.Fatal("test source should be eligible")
 	}
-	scheduler := &Scheduler{}
+	scheduler := newTestScheduler(t, newTestMainDB(t), newTestTenantDBs(tenantDB))
 	scheduler.discoverPreviewConversions(ctx, tenantDB)
 	scheduler.discoverPreviewConversions(ctx, tenantDB)
 
@@ -413,7 +426,10 @@ func TestDeleteTempAccountFilesDeletesOnlyExpiredUnconvertedFiles(t *testing.T) 
 		mainDB: mainDB,
 	}
 
-	filesToDelete := qq.tempAccountFilesToDelete(ctx, time.Now(), defaultSchedulerBatchSize)
+	filesToDelete, err := qq.tempAccountFilesToDelete(ctx, time.Now(), defaultSchedulerBatchSize)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(filesToDelete) != 1 {
 		t.Fatalf("expected 1 temporary file to be eligible for deletion, got %d", len(filesToDelete))
 	}
@@ -452,11 +468,13 @@ func TestDeleteTempAccountFilesMarksMissingFailedUploadDeleted(t *testing.T) {
 		SaveX(ctx)
 
 	scheduler := &Scheduler{
-		mainDB:     mainDB,
-		s3Client:   newMissingObjectS3Client(t),
-		bucketName: "bucket",
+		mainDB: mainDB,
+		infra:  newEmptyTestObjectStoreInfra(t),
 	}
-	files := scheduler.tempAccountFilesToDelete(ctx, now, defaultSchedulerBatchSize)
+	files, err := scheduler.tempAccountFilesToDelete(ctx, now, defaultSchedulerBatchSize)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(files) != 1 || files[0].ID != failedFile.ID {
 		t.Fatalf("expired failed upload was not selected: %#v", files)
 	}
@@ -480,7 +498,11 @@ func TestStaleAccountConversionsOnlySelectsNoProgressForOneHour(t *testing.T) {
 	stale := createClaimedTemporaryFile(t, ctx, mainDB, owner.ID, "stale-token", now.Add(-2*time.Hour))
 	createClaimedTemporaryFile(t, ctx, mainDB, owner.ID, "recent-token", now.Add(-30*time.Minute))
 
-	files := (&Scheduler{mainDB: mainDB}).staleAccountConversions(ctx, now, defaultSchedulerBatchSize)
+	scheduler := &Scheduler{mainDB: mainDB}
+	files, err := scheduler.staleAccountConversions(ctx, now, defaultSchedulerBatchSize)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(files) != 1 || files[0].ID != stale.ID {
 		t.Fatalf("expected only stale conversion %d, got %#v", stale.ID, files)
 	}
@@ -490,7 +512,7 @@ func TestLiveTemporaryObjectNamesProtectsKnownWorkflows(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	mainDB := newTestMainDB(t)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(42, tenantDB)
 	owner := createTestAccount(t, mainDB)
 	now := time.Now()
@@ -532,7 +554,10 @@ func TestLiveTemporaryObjectNamesProtectsKnownWorkflows(t *testing.T) {
 	deletedTenant := createStoredFileWithTempObject(t, ctx, tenantDB, tenantPrefix, "deleted.pdf")
 	deletedTenant.Update().SetDeletedTemporaryFileAt(now).ExecX(ctx)
 
-	live := (&Scheduler{mainDB: mainDB, tenantDBs: tenantDBs}).liveTemporaryObjectNames(ctx)
+	live, ok := (&Scheduler{mainDB: mainDB, tenantDBs: tenantDBs}).liveTemporaryObjectNames(ctx)
+	if !ok {
+		t.Fatal("live temporary objects could not be loaded")
+	}
 	assertLiveObject(t, live, accountPrefix+"/"+activeAccount.StorageFilename, true)
 	assertLiveObject(t, live, accountPrefix+"/"+convertedAccount.StorageFilename, false)
 	assertLiveObject(t, live, accountPrefix+"/"+deletedAccount.StorageFilename, false)
@@ -546,7 +571,7 @@ func TestKnownTemporaryObjectPrefixesAreTemporaryOnly(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	mainDB := newTestMainDB(t)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	owner := createTestAccount(t, mainDB)
 	now := time.Now()
 	tenantx := mainDB.ReadWriteConn.Tenant.Create().
@@ -559,7 +584,11 @@ func TestKnownTemporaryObjectPrefixesAreTemporaryOnly(t *testing.T) {
 		SaveX(ctx)
 	tenantDBs.Store(tenantx.ID, tenantDB)
 
-	prefixes := (&Scheduler{mainDB: mainDB, tenantDBs: tenantDBs}).knownTemporaryObjectPrefixes(ctx)
+	scheduler := &Scheduler{mainDB: mainDB, tenantDBs: tenantDBs}
+	prefixes, ok := scheduler.knownTemporaryObjectPrefixes(ctx)
+	if !ok {
+		t.Fatal("temporary object prefixes could not be loaded")
+	}
 	assertStringSliceContains(t, prefixes, pathx.S3TemporaryAccountStoragePrefix(owner.PublicID.String()))
 	assertStringSliceContains(t, prefixes, pathx.S3TemporaryStoragePrefix(tenantx.PublicID.String()))
 	for _, prefix := range prefixes {
@@ -580,7 +609,7 @@ func TestRecoverStaleAccountConversionMarksMainWhenTenantSucceeded(t *testing.T)
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	mainDB := newTestMainDB(t)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(42, tenantDB)
 	owner := createTestAccount(t, mainDB)
 	now := time.Now()
@@ -627,7 +656,7 @@ func TestRecoverStaleAccountConversionDoesNotCleanReplacementToken(t *testing.T)
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	mainDB := newTestMainDB(t)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(42, tenantDB)
 	owner := createTestAccount(t, mainDB)
 	now := time.Now()
@@ -670,7 +699,7 @@ func TestRecoverStaleAccountConversionKeepsClaimWhenTenantDBUnavailable(t *testi
 		time.Now().Add(-2*time.Hour),
 	)
 
-	(&Scheduler{mainDB: mainDB, tenantDBs: tenantdbs.NewTenantDBs()}).
+	(&Scheduler{mainDB: mainDB, tenantDBs: tenantdbs.NewTenantDBs(nil)}).
 		recoverStaleAccountConversions(ctx)
 
 	tmpFile = mainDB.ReadOnlyConn.TemporaryFile.GetX(ctx, tmpFile.ID)
@@ -686,7 +715,7 @@ func TestRecoverStaleAccountConversionRemovesUnfinishedStoredFile(t *testing.T) 
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	mainDB := newTestMainDB(t)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(42, tenantDB)
 	owner := createTestAccount(t, mainDB)
 	now := time.Now()
@@ -706,7 +735,12 @@ func TestRecoverStaleAccountConversionRemovesUnfinishedStoredFile(t *testing.T) 
 		SetUploadLastProgressAt(now.Add(-2 * time.Hour)).
 		SaveX(ctx)
 
-	(&Scheduler{mainDB: mainDB, tenantDBs: tenantDBs}).recoverStaleAccountConversions(ctx)
+	scheduler := &Scheduler{
+		mainDB:    mainDB,
+		tenantDBs: tenantDBs,
+		infra:     newEmptyTestObjectStoreInfra(t),
+	}
+	scheduler.recoverStaleAccountConversions(ctx)
 
 	ctxWithIncomplete := enttenantschema.WithUnfinishedUploads(ctx)
 	if _, err := tenantDB.ReadOnlyConn.StoredFile.Get(ctxWithIncomplete, storedFilex.ID); !enttenant.IsNotFound(err) {
@@ -721,7 +755,7 @@ func TestRecoverStaleAccountConversionRemovesUnfinishedStoredFile(t *testing.T) 
 func TestRecoverStaleTenantUploadsFindsUnfinishedStoredFile(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(1, tenantDB)
 	old := time.Now().Add(-2 * time.Hour)
 	storedFilex := createStoredFileWithTempObject(t, ctx, tenantDB, "tenant/tmp", "unfinished.pdf")
@@ -729,7 +763,11 @@ func TestRecoverStaleTenantUploadsFindsUnfinishedStoredFile(t *testing.T) {
 		enttenantschema.WithUnfinishedUploads(ctx),
 	)
 
-	(&Scheduler{tenantDBs: tenantDBs}).recoverStaleTenantUploads(ctx)
+	scheduler := &Scheduler{
+		tenantDBs: tenantDBs,
+		infra:     newEmptyTestObjectStoreInfra(t),
+	}
+	scheduler.recoverStaleTenantUploads(ctx)
 
 	storedFilex = tenantDB.ReadOnlyConn.StoredFile.GetX(
 		enttenantschema.WithUnfinishedUploads(ctx),
@@ -744,7 +782,7 @@ func TestRecoverStaleTenantUploadsDeletesTemporaryObjectOnce(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	ctxWithIncomplete := enttenantschema.WithUnfinishedUploads(ctx)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(1, tenantDB)
 	old := time.Now().Add(-2 * time.Hour)
 	storedFilex := createStoredFileWithTempObject(t, ctx, tenantDB, "tenant/tmp", "failed.pdf")
@@ -753,22 +791,16 @@ func TestRecoverStaleTenantUploadsDeletesTemporaryObjectOnce(t *testing.T) {
 		SetUploadLastProgressAt(old).
 		ExecX(ctxWithIncomplete)
 
-	var deleteRequests atomic.Int64
+	store, client := newTestObjectStore(t)
 	scheduler := &Scheduler{
 		tenantDBs: tenantDBs,
-		s3Client: newTestS3Client(t, func(rw http.ResponseWriter, req *http.Request) {
-			if req.Method == http.MethodDelete {
-				deleteRequests.Add(1)
-			}
-			rw.WriteHeader(http.StatusNoContent)
-		}),
-		bucketName: "bucket",
+		infra:     newTestInfra(t, client),
 	}
 	scheduler.recoverStaleTenantUploads(ctx)
 	scheduler.recoverStaleTenantUploads(ctx)
 
-	if got := deleteRequests.Load(); got != 1 {
-		t.Fatalf("temporary object delete requests = %d, want 1", got)
+	if deleted := store.deleted(); len(deleted) != 1 {
+		t.Fatalf("temporary object delete requests = %v, want one", deleted)
 	}
 	storedFilex = tenantDB.ReadOnlyConn.StoredFile.GetX(ctxWithIncomplete, storedFilex.ID)
 	if storedFilex.DeletedTemporaryFileAt == nil {
@@ -789,15 +821,137 @@ func TestTempFilesToCopySkipsFailedCopyUntilRetryDelayPassed(t *testing.T) {
 	scheduler.delayCopyRetry(1, failed.ID, now)
 
 	duringDelay := now.Add(failedCopyRetryDelay - time.Second)
-	filesToCopy := scheduler.tempFilesToCopy(ctx, 1, tenantDB, duringDelay)
+	filesToCopy, err := scheduler.tempFilesToCopy(ctx, 1, tenantDB, duringDelay)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(filesToCopy) != 1 || filesToCopy[0].ID != pending.ID {
 		t.Fatalf("files to copy during retry delay = %v, want only %d",
 			storedFileIDs(filesToCopy), pending.ID)
 	}
-	filesToCopy = scheduler.tempFilesToCopy(ctx, 1, tenantDB, now.Add(failedCopyRetryDelay))
+	filesToCopy, err = scheduler.tempFilesToCopy(ctx, 1, tenantDB, now.Add(failedCopyRetryDelay))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(filesToCopy) != 2 {
 		t.Fatalf("files to copy after retry delay = %v, want %d and %d",
 			storedFileIDs(filesToCopy), failed.ID, pending.ID)
+	}
+}
+
+func TestCopyTempFilesToFinalDestSkipsTenantWithoutMainRowAndCopiesOthers(t *testing.T) {
+	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
+	mainDB := newTestMainDB(t)
+	now := time.Now()
+	tenantx := mainDB.ReadWriteConn.Tenant.Create().
+		SetID(42).
+		SetName("Tenant").
+		SetCountry(country.Unknown).
+		SetPlan(plan.Unknown).
+		SetTermsOfServiceAccepted(now).
+		SetPrivacyPolicyAccepted(now).
+		SaveX(ctx)
+	tenantDB := newTestTenantDB(t)
+	// a deleted tenant whose DB is still registered
+	deletedTenantDB := newNamedTestTenantDB(t, "scheduler-deleted-tenant-test")
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
+	tenantDBs.Store(tenantx.ID, tenantDB)
+	tenantDBs.Store(43, deletedTenantDB)
+
+	content := []byte("0123456789")
+	contentSHA256 := sha256.Sum256(content)
+	createUploadedFile := func(db *sqlx.TenantDB) *enttenant.StoredFile {
+		return createStoredFileWithTempObject(t, ctx, db, "tenants/tenant/tmp", "file.pdf").
+			Update().
+			SetStoragePath("tenants/tenant/files").
+			SetSizeInStorage(int64(len(content))).
+			SetSha256(hex.EncodeToString(contentSHA256[:])).
+			SetUploadSucceededAt(now).
+			SaveX(ctx)
+	}
+	storedFilex := createUploadedFile(tenantDB)
+	deletedTenantFile := createUploadedFile(deletedTenantDB)
+
+	// every object, including the final one, exists with the expected content, so the copy
+	// only has to mark the file as copied
+	s3Client := newTestS3Client(t, func(rw http.ResponseWriter, _ *http.Request) {
+		rw.Header().Set("Content-Length", strconv.Itoa(len(content)))
+		rw.Header().Set("Last-Modified", now.UTC().Format(http.TimeFormat))
+		rw.Header().Set("ETag", `"etag"`)
+		_, _ = rw.Write(content)
+	})
+	fileSystem := filesystem.NewS3FileSystem(
+		s3Client,
+		"bucket",
+		filesystem.NewFileSystem(), //nolint:staticcheck // S3FileSystem requires it.
+		false,
+		nil,
+	)
+	scheduler := &Scheduler{
+		infra:      common.NewInfra(nil, t.TempDir(), fileSystem, nil, nil, nil),
+		mainDB:     mainDB,
+		tenantDBs:  tenantDBs,
+		s3Client:   s3Client,
+		bucketName: "bucket",
+	}
+
+	func() {
+		defer func() {
+			if r := recover(); r != nil {
+				t.Fatalf("copy pass panicked: %v", r)
+			}
+		}()
+		scheduler.copyTempFilesToFinalDest(ctx)
+	}()
+
+	storedFilex = tenantDB.ReadOnlyConn.StoredFile.GetX(ctx, storedFilex.ID)
+	if storedFilex.CopiedToFinalDestinationAt == nil {
+		t.Fatal("file of existing tenant was not copied")
+	}
+	deletedTenantFile = deletedTenantDB.ReadOnlyConn.StoredFile.GetX(ctx, deletedTenantFile.ID)
+	if deletedTenantFile.CopiedToFinalDestinationAt != nil {
+		t.Fatal("file of deleted tenant was copied")
+	}
+}
+
+func TestDeleteProcessedTempFilesContinuesAfterFailedFile(t *testing.T) {
+	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
+	tenantDB := newTestTenantDB(t)
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
+	tenantDBs.Store(1, tenantDB)
+	now := time.Now()
+
+	createCopiedFile := func(filename string, copiedAt time.Time) *enttenant.StoredFile {
+		return createStoredFileWithTempObject(t, ctx, tenantDB, "tenants/tenant/tmp", filename).
+			Update().
+			SetUploadSucceededAt(now).
+			SetCopiedToFinalDestinationAt(copiedAt).
+			SaveX(ctx)
+	}
+	// the failing file is processed first
+	failing := createCopiedFile("failing.pdf", now.Add(-8*time.Minute))
+	others := []*enttenant.StoredFile{
+		createCopiedFile("second.pdf", now.Add(-7*time.Minute)),
+		createCopiedFile("third.pdf", now.Add(-6*time.Minute)),
+	}
+
+	store, client := newTestObjectStore(t)
+	store.failDelete = func(key string) bool { return strings.HasSuffix(key, "/failing.pdf") }
+	scheduler := &Scheduler{
+		tenantDBs: tenantDBs,
+		infra:     newTestInfra(t, client),
+	}
+	scheduler.deleteProcessedTempFiles(ctx)
+
+	failing = tenantDB.ReadOnlyConn.StoredFile.GetX(ctx, failing.ID)
+	if failing.DeletedTemporaryFileAt != nil {
+		t.Fatal("temporary object of failing file was marked as deleted")
+	}
+	for _, filex := range others {
+		filex = tenantDB.ReadOnlyConn.StoredFile.GetX(ctx, filex.ID)
+		if filex.DeletedTemporaryFileAt == nil {
+			t.Fatalf("temporary object of %s was not deleted after a failed file", filex.Filename)
+		}
 	}
 }
 
@@ -927,7 +1081,7 @@ func createClaimedTemporaryFile(
 func TestReleaseStaleWebDAVAliasesDeletesOnlyInactiveAliases(t *testing.T) {
 	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
 	tenantDB := newTestTenantDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	tenantDBs.Store(1, tenantDB)
 	space := tenantDB.ReadWriteConn.Space.Create().SetID(1).SetName("Test Space").SaveX(ctx)
 	activeFile := tenantDB.ReadWriteConn.File.Create().
@@ -1005,8 +1159,14 @@ func newTestMainDB(t *testing.T) *sqlx.MainDB {
 
 func newTestTenantDB(t *testing.T) *sqlx.TenantDB {
 	t.Helper()
+	return newNamedTestTenantDB(t, "scheduler-tenant-test")
+}
 
-	client := enttenanttest.Open(t, "sqlite3", "file:scheduler-tenant-test?mode=memory&cache=shared&_fk=1")
+// newNamedTestTenantDB opens an in-memory tenant DB; DBs with the same name share their data.
+func newNamedTestTenantDB(t *testing.T, name string) *sqlx.TenantDB {
+	t.Helper()
+
+	client := enttenanttest.Open(t, "sqlite3", "file:"+name+"?mode=memory&cache=shared&_fk=1")
 	t.Cleanup(func() {
 		if err := client.Close(); err != nil {
 			t.Fatalf("close tenant db: %v", err)
@@ -1019,14 +1179,6 @@ func newTestTenantDB(t *testing.T) *sqlx.TenantDB {
 			ReadWriteConn: client,
 		},
 	}
-}
-
-func newMissingObjectS3Client(t *testing.T) *minio.Client {
-	t.Helper()
-
-	return newTestS3Client(t, func(rw http.ResponseWriter, _ *http.Request) {
-		rw.WriteHeader(http.StatusNotFound)
-	})
 }
 
 func newTestS3Client(t *testing.T, handler http.HandlerFunc) *minio.Client {
@@ -1047,6 +1199,11 @@ func newTestS3Client(t *testing.T, handler http.HandlerFunc) *minio.Client {
 
 func createTestAccount(t *testing.T, mainDB *sqlx.MainDB) *entmain.Account {
 	t.Helper()
+	return createTestAccountWithEmail(t, mainDB, "scheduler@example.com")
+}
+
+func createTestAccountWithEmail(t *testing.T, mainDB *sqlx.MainDB, email string) *entmain.Account {
+	t.Helper()
 
 	salt, ok := accountutil.RandomSalt()
 	if !ok {
@@ -1054,7 +1211,7 @@ func createTestAccount(t *testing.T, mainDB *sqlx.MainDB) *entmain.Account {
 	}
 
 	return mainDB.ReadWriteConn.Account.Create().
-		SetEmail(entx.NewCIText("scheduler@example.com")).
+		SetEmail(entx.NewCIText(email)).
 		SetFirstName("Scheduler").
 		SetLastName("Test").
 		SetLanguage(language.Unknown).

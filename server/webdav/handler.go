@@ -32,7 +32,6 @@ import (
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/i18n"
-	tenant2 "github.com/simpledms/simpledms/model/main/tenant"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 	"github.com/simpledms/simpledms/util/e"
@@ -54,7 +53,6 @@ type Handler struct {
 	tenantDBs         *tenantdbs.TenantDBs
 	infra             *common.Infra
 	devMode           bool
-	metaPath          string
 	i18n              *i18n.I18n
 	credentialService *credentialmodel.CredentialService
 	limiter           *webDAVRateLimiter
@@ -69,7 +67,6 @@ func NewHandler(config Config) *Handler {
 		tenantDBs:         config.TenantDBs,
 		infra:             config.Infra,
 		devMode:           config.DevMode,
-		metaPath:          config.MetaPath,
 		i18n:              config.I18n,
 		credentialService: credentialmodel.NewCredentialService(),
 		limiter:           newWebDAVRateLimiter(4096),
@@ -141,8 +138,8 @@ func (qq *Handler) authorizeWebDAVEndpoint(
 	}
 	if err := qq.authorizeWebDAVRequest(req.Context(), credentialx, tenantPublicID, spacePublicID); err != nil {
 		status := http.StatusForbidden
-		if errors.Is(err, sql.ErrNoRows) || entmain.IsNotFound(err) || enttenant.IsNotFound(err) {
-			status = http.StatusForbidden
+		if errors.Is(err, errWebDAVTenantInMaintenance) {
+			status = http.StatusServiceUnavailable
 		}
 		writeWebDAVText(rw, status, http.StatusText(status))
 		return false
@@ -250,7 +247,16 @@ func (qq *Handler) authorizeWebDAVRequest(
 	committedMain := false
 	defer rollbackMainTx(mainTx, &committedMain)
 
-	spaceCtx, tenantTx, err := qq.webDAVSpaceContext(ctx, mainTx, credentialx, tenantPublicID, spacePublicID, true, nil)
+	spaceCtx, tenantTx, err := qq.webDAVSpaceContext(
+		ctx,
+		mainTx,
+		true,
+		credentialx,
+		tenantPublicID,
+		spacePublicID,
+		true,
+		nil,
+	)
 	if err != nil {
 		return err
 	}
@@ -260,8 +266,6 @@ func (qq *Handler) authorizeWebDAVRequest(
 	if _, err := tenantTx.Space.Query().Where(space.ID(spaceCtx.Space.ID)).Only(spaceCtx); err != nil {
 		return err
 	}
-	// Commit the independent credential update first so a main DB failure cannot
-	// leave a finalized tenant row whose temporary object is then cleaned up.
 	if err := mainTx.Commit(); err != nil {
 		return err
 	}
@@ -276,10 +280,11 @@ func (qq *Handler) authorizeWebDAVRequest(
 func (qq *Handler) webDAVSpaceContext(
 	ctx context.Context,
 	mainTx *entmain.Tx,
+	isMainReadOnly bool,
 	credentialx *credentialmodel.AuthRecord,
 	tenantPublicID string,
 	spacePublicID string,
-	isReadOnly bool,
+	isTenantReadOnly bool,
 	beforeTenantAuth func(context.Context, *enttenant.Tx) error,
 ) (*ctxx.SpaceContext, *enttenant.Tx, error) {
 	// Keep the bypass on bootstrap lookups only; see docs/invariants/privacy_bypass_scope.md.
@@ -300,11 +305,14 @@ func (qq *Handler) webDAVSpaceContext(
 	if err != nil {
 		return nil, nil, err
 	}
-	tenantDB, err := qq.webDAVTenantDB(bootstrapCtx, tenantx)
+	if err := webDAVTenantAvailability(tenantx); err != nil {
+		return nil, nil, err
+	}
+	tenantDB, err := qq.tenantDBs.LoadOrOpen(tenantx)
 	if err != nil {
 		return nil, nil, err
 	}
-	tenantTx, err := tenantDB.Tx(ctx, isReadOnly)
+	tenantTx, err := tenantDB.Tx(ctx, isTenantReadOnly)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -325,7 +333,14 @@ func (qq *Handler) webDAVSpaceContext(
 		false,
 		qq.infra.SystemConfig().CommercialLicenseEnabled(),
 	)
-	mainCtx := ctxx.NewMainContext(visitorCtx, accountx, qq.i18n, qq.mainDB, qq.tenantDBs, isReadOnly)
+	mainCtx := ctxx.NewMainContext(
+		visitorCtx,
+		accountx,
+		qq.i18n,
+		qq.mainDB,
+		qq.tenantDBs,
+		isMainReadOnly,
+	)
 	// Same tenant assignment, user, and Space checks as browser and MCP requests. beforeTenantAuth
 	// still runs first; a failed check rolls back the tenant transaction including its writes.
 	resolvedCtx, err := execution.NewScopeResolver().Resolve(
@@ -333,7 +348,7 @@ func (qq *Handler) webDAVSpaceContext(
 		tenantTx,
 		tenantx,
 		spacePublicID,
-		isReadOnly,
+		isTenantReadOnly,
 	)
 	if err != nil {
 		_ = tenantTx.Rollback()
@@ -341,12 +356,6 @@ func (qq *Handler) webDAVSpaceContext(
 	}
 
 	return resolvedCtx.SpaceCtx(), tenantTx, nil
-}
-
-func (qq *Handler) webDAVTenantDB(ctx context.Context, tenantx *entmain.Tenant) (*sqlx.TenantDB, error) {
-	return qq.tenantDBs.LoadOrOpen(tenantx.ID, func() (*sqlx.TenantDB, error) {
-		return tenant2.NewTenant(tenantx).OpenDB(qq.devMode, qq.metaPath)
-	})
 }
 
 func (qq *Handler) withFinalizationContexts(
@@ -381,6 +390,7 @@ func (qq *Handler) withFinalizationContexts(
 	spaceCtx, tenantTx, err := qq.webDAVSpaceContext(
 		ctx,
 		mainTx,
+		false,
 		credentialx,
 		tenantPublicID,
 		spacePublicID,
@@ -435,16 +445,19 @@ func (qq *Handler) withFinalizationContexts(
 	if err := fn(spaceCtx); err != nil {
 		return err
 	}
-	// Commit the independent credential update first so a main DB failure cannot
-	// leave a finalized tenant row whose temporary object is then cleaned up.
-	if err := mainTx.Commit(); err != nil {
-		return err
-	}
-	committedMain = true
+	// The main write transaction is the lock that serializes revocation and assignment changes
+	// against finalization, so it is released only after the tenant finalization commit.
 	if err := tenantTx.Commit(); err != nil {
 		return err
 	}
 	committedTenant = true
+	// The upload is final now and the main transaction only carries the credential's last-used
+	// touch, so a failure must neither fail the request nor clean up the finalized upload.
+	if err := mainTx.Commit(); err != nil {
+		log.Println(err)
+		return nil
+	}
+	committedMain = true
 	return nil
 }
 
@@ -480,33 +493,35 @@ func (qq *Handler) cleanupFailedWebDAVUpload(
 	return nil
 }
 
+// markWebDAVUploadCleanupPending reports whether the reservation was still unfinished and is now
+// marked for cleanup. A finalized reservation is never marked.
 func (qq *Handler) markWebDAVUploadCleanupPending(
 	ctx context.Context,
 	credentialx *credentialmodel.AuthRecord,
 	spacePublicID string,
 	resourceID int64,
 	storedFileID int64,
-) error {
+) (bool, error) {
 	tenantTx, cleanupCtx, err := qq.webDAVCleanupTenantTx(ctx, credentialx)
 	if err != nil {
-		return err
+		return false, err
 	}
 	committed := false
 	defer rollbackTenantTx(tenantTx, &committed)
 
-	_, err = tenantTx.WebDAVResource.Update().
+	marked, err := tenantTx.WebDAVResource.Update().
 		Where(webDAVUploadResourceScope(credentialx, spacePublicID, resourceID, storedFileID)...).
 		SetState(webdavresourcemodel.CleanupPending).
 		SetLastProgressAt(time.Now()).
 		Save(cleanupCtx)
 	if err != nil {
-		return err
+		return false, err
 	}
 	if err := tenantTx.Commit(); err != nil {
-		return err
+		return false, err
 	}
 	committed = true
-	return nil
+	return marked == 1, nil
 }
 
 func (qq *Handler) webDAVCleanupTenantTx(
@@ -516,20 +531,19 @@ func (qq *Handler) webDAVCleanupTenantTx(
 	if credentialx == nil {
 		return nil, nil, errors.New("missing WebDAV credential")
 	}
-	tenantDB, ok := qq.tenantDBs.Load(credentialx.TenantID)
-	if !ok {
-		if qq.mainDB == nil {
-			return nil, nil, errors.New("tenant db missing")
-		}
-		mainCtx := mainprivacy.DecisionContext(ctx, mainprivacy.Allow)
-		tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Get(mainCtx, credentialx.TenantID)
-		if err != nil {
-			return nil, nil, err
-		}
-		tenantDB, err = qq.webDAVTenantDB(mainCtx, tenantx)
-		if err != nil {
-			return nil, nil, err
-		}
+	mainCtx := mainprivacy.DecisionContext(ctx, mainprivacy.Allow)
+	tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Get(mainCtx, credentialx.TenantID)
+	if err != nil {
+		return nil, nil, err
+	}
+	// Cleanup does not write to a possibly half-migrated database either; the scheduler's
+	// stale-upload recovery handles the reservation later.
+	if err := webDAVTenantAvailability(tenantx); err != nil {
+		return nil, nil, err
+	}
+	tenantDB, err := qq.tenantDBs.LoadOrOpen(tenantx)
+	if err != nil {
+		return nil, nil, err
 	}
 	cleanupCtx := tenantprivacy.DecisionContext(
 		enttenantschema.WithUnfinishedUploads(ctx),
@@ -540,6 +554,20 @@ func (qq *Handler) webDAVCleanupTenantTx(
 		return nil, nil, err
 	}
 	return tenantTx, cleanupCtx, nil
+}
+
+// errWebDAVTenantInMaintenance refuses a tenant whose database may be half-migrated (see
+// Server.migrateTenantDatabases). The condition is temporary, so clients get a retryable 503.
+var errWebDAVTenantInMaintenance = webDAVStatusError{
+	status: http.StatusServiceUnavailable,
+	msg:    "tenant in maintenance mode",
+}
+
+func webDAVTenantAvailability(tenantx *entmain.Tenant) error {
+	if tenantx.MaintenanceModeEnabledAt != nil {
+		return errWebDAVTenantInMaintenance
+	}
+	return nil
 }
 
 func webDAVUploadResourceScope(
@@ -708,16 +736,4 @@ func rollbackTenantTx(tx *enttenant.Tx, committed *bool) {
 			log.Println(err)
 		}
 	}
-}
-
-func webDAVMappedHTTPStatus(err error) (int, bool) {
-	var statusErr webDAVStatusError
-	if errors.As(err, &statusErr) {
-		return statusErr.status, true
-	}
-	var httpErr *e.HTTPError
-	if errors.As(err, &httpErr) {
-		return webDAVHTTPStatus(err), true
-	}
-	return 0, false
 }

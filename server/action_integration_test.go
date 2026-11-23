@@ -156,7 +156,7 @@ func newActionTestHarnessWithSaaSAndS3Config(t testing.TB, isSaaSModeEnabled boo
 	renderer := ui.NewRenderer(templates)
 	i18nx := i18n.NewI18n()
 
-	fileSystem := filesystem.NewFileSystem(metaPath) //nolint:staticcheck // S3FileSystem requires the folder adapter.
+	fileSystem := filesystem.NewFileSystem() //nolint:staticcheck // S3FileSystem requires the folder adapter.
 	s3FileSystem := filesystem.NewS3FileSystem(
 		nil,
 		"",
@@ -178,17 +178,22 @@ func newActionTestHarnessWithSaaSAndS3Config(t testing.TB, isSaaSModeEnabled boo
 		renderer,
 		metaPath,
 		s3FileSystem,
-		common.NewFactory(),
 		common.NewFileRepository(),
 		pluginx.NewRegistry(),
 		systemConfig,
 	)
 
-	tenantDBs := tenantdbs.NewTenantDBs()
-	router := NewRouter(mainDB, tenantDBs, infra, true, metaPath, i18nx, nil)
+	tenantDBs := newTenantDBs(true, metaPath)
+	router := NewRouter(mainDB, tenantDBs, infra, true, i18nx, nil)
+	var statusS3Client *minio.Client
+	if s3Config != nil {
+		statusS3Client = s3Config.client
+	} else {
+		statusS3Client = newStubS3Client(t, http.StatusOK)
+	}
 	systemStatusChecker := systemstatus.NewSystemStatusChecker(
 		systemConfig,
-		nil,
+		statusS3Client,
 		true,
 		s3FileSystem.IsFileEncryptionDisabled(),
 		false,
@@ -197,11 +202,6 @@ func newActionTestHarnessWithSaaSAndS3Config(t testing.TB, isSaaSModeEnabled boo
 	actions := action.NewActions(infra, tenantDBs, true, systemStatusChecker)
 	router.RegisterActions(actions)
 	router.registerSignInPage(actions.Auth.SignInPage.Handler)
-
-	err = infra.PluginRegistry().RegisterActions(router)
-	if err != nil {
-		t.Fatal(err)
-	}
 
 	return &actionTestHarness{
 		tb:        t,
@@ -264,6 +264,27 @@ func cleanupS3Prefix(t testing.TB, client *minio.Client, bucketName, prefix stri
 			t.Logf("remove object %s: %v", object.Key, err)
 		}
 	}
+}
+
+// newStubS3Client returns a client for a local S3 stub that answers every request with
+// status, for example to stage a reachable or failing bucket check.
+func newStubS3Client(t testing.TB, status int) *minio.Client {
+	t.Helper()
+
+	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
+		rw.WriteHeader(status)
+	}))
+	t.Cleanup(server.Close)
+
+	client, err := minio.New(strings.TrimPrefix(server.URL, "http://"), &minio.Options{
+		Creds: credentials.NewStaticV4("stub-access-key", "stub-secret-key", ""),
+		// avoids the bucket location lookup
+		Region: "us-east-1",
+	})
+	if err != nil {
+		t.Fatalf("init stub s3 client: %v", err)
+	}
+	return client
 }
 
 func newTestS3Config(t testing.TB) *testS3Config {
@@ -2622,14 +2643,13 @@ func (qq *testTenantsNavigationPlugin) Name() string {
 	return "test-tenants-navigation"
 }
 
-func (qq *testTenantsNavigationPlugin) ExtendNavigationDestinations(
+func (qq *testTenantsNavigationPlugin) ExtendMenuItems(
 	_ ctxx.Context,
-	destinations []*widget.NavigationDestination,
-) []*widget.NavigationDestination {
-	return append(destinations, &widget.NavigationDestination{
-		Label: "Tenants",
-		Icon:  "apartment",
-		Href:  "/tenants/",
+	items []*widget.MenuItem,
+) []*widget.MenuItem {
+	return append(items, &widget.MenuItem{
+		Label:       widget.T("Tenants"),
+		LeadingIcon: "apartment",
 		HTMXAttrs: widget.HTMXAttrs{
 			HxGet: "/tenants/",
 		},
@@ -2637,9 +2657,9 @@ func (qq *testTenantsNavigationPlugin) ExtendNavigationDestinations(
 }
 
 var _ pluginx.Plugin = (*testTenantsNavigationPlugin)(nil)
-var _ pluginx.ExtendNavigationDestinationsHook = (*testTenantsNavigationPlugin)(nil)
+var _ pluginx.ExtendMenuItemsHook = (*testTenantsNavigationPlugin)(nil)
 
-func TestTenantsNavigationDestinationRendersForAdminPlugin(t *testing.T) {
+func TestPluginMenuItemRendersInDashboardNavigationForAdmin(t *testing.T) {
 	harness := newActionTestHarness(t)
 	registerDashboardSplitPageRoutes(harness)
 	plugin := &testTenantsNavigationPlugin{}

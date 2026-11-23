@@ -7,7 +7,6 @@ import (
 
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
-	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/sqlx"
 )
 
@@ -24,19 +23,6 @@ type TenantContext struct {
 	// to dangerous because of newly introduced tmpStoragePrefix
 	// StoragePath     string // TODO belongs to context?
 	// S3StoragePrefix string
-}
-
-func NewTenantContext(
-	mainContext *MainContext,
-	tenantTx *enttenant.Tx,
-	tenant *entmain.Tenant,
-	isReadOnly bool,
-) *TenantContext {
-	userx := tenantTx.User.Query().
-		Where(user.AccountID(mainContext.Account.ID)).
-		OnlyX(mainContext)
-
-	return NewTenantContextWithUser(mainContext, tenantTx, tenant, userx, isReadOnly)
 }
 
 func NewTenantContextWithUser(

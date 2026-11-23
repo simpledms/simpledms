@@ -11,7 +11,6 @@ import (
 
 	"filippo.io/age"
 
-	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/encryptor"
@@ -52,34 +51,6 @@ type OCRConfig struct {
 	XbergURL       string // optional, preferred over Tika if both are configured
 	GotenbergURL   string // optional, disables PDF preview conversion when empty
 	MaxFileSizeMiB int64
-}
-
-// used for reconfiguration, thus no initial account email and tenant name
-func InitApp(
-	ctx ctxx.Context,
-	// isDevMode bool,
-	passphrase string,
-	acceptEmptyPassphrase bool, // just for safety
-	s3Config S3Config,
-	tlsConfig TLSConfig,
-	mailerConfig MailerConfig,
-	ocrConfig OCRConfig,
-	turnstileConfig TurnstileConfig,
-) error {
-	return InitAppWithoutCustomContext(
-		ctx,
-		// TODO still within current Tx?
-		//  comment can be interpreted this way...
-		ctx.MainCtx().MainTx,
-		// isDevMode,
-		passphrase,
-		acceptEmptyPassphrase,
-		s3Config,
-		tlsConfig,
-		mailerConfig,
-		ocrConfig,
-		turnstileConfig,
-	)
 }
 
 func InitAppWithoutCustomContext(

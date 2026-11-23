@@ -10,6 +10,7 @@ import (
 
 	_ "github.com/mattn/go-sqlite3"
 
+	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/sqlx"
 )
 
@@ -33,9 +34,12 @@ func isClosed(tenantDB *sqlx.TenantDB) bool {
 }
 
 func TestLoadOrOpenOpensTenantDBOnceForConcurrentFirstRequests(t *testing.T) {
-	tenantDBs := NewTenantDBs()
 	opened := newTestTenantDB(t)
 	var openCalls atomic.Int32
+	tenantDBs := NewTenantDBs(func(*entmain.Tenant) (*sqlx.TenantDB, error) {
+		openCalls.Add(1)
+		return opened, nil
+	})
 
 	const requests = 32
 	results := make([]*sqlx.TenantDB, requests)
@@ -44,10 +48,7 @@ func TestLoadOrOpenOpensTenantDBOnceForConcurrentFirstRequests(t *testing.T) {
 	for i := range requests {
 		wg.Go(func() {
 			<-start
-			tenantDB, err := tenantDBs.LoadOrOpen(1, func() (*sqlx.TenantDB, error) {
-				openCalls.Add(1)
-				return opened, nil
-			})
+			tenantDB, err := tenantDBs.LoadOrOpen(&entmain.Tenant{ID: 1})
 			if err != nil {
 				t.Errorf("LoadOrOpen: %v", err)
 			}
@@ -68,12 +69,18 @@ func TestLoadOrOpenOpensTenantDBOnceForConcurrentFirstRequests(t *testing.T) {
 }
 
 func TestLoadOrOpenDoesNotStoreFailedOpenAndRetries(t *testing.T) {
-	tenantDBs := NewTenantDBs()
 	openErr := errors.New("open failed")
-
-	tenantDB, err := tenantDBs.LoadOrOpen(1, func() (*sqlx.TenantDB, error) {
-		return nil, openErr
+	opened := newTestTenantDB(t)
+	var openCalls atomic.Int32
+	tenantDBs := NewTenantDBs(func(*entmain.Tenant) (*sqlx.TenantDB, error) {
+		if openCalls.Add(1) == 1 {
+			return nil, openErr
+		}
+		return opened, nil
 	})
+	tenantx := &entmain.Tenant{ID: 1}
+
+	tenantDB, err := tenantDBs.LoadOrOpen(tenantx)
 	if !errors.Is(err, openErr) || tenantDB != nil {
 		t.Fatalf("LoadOrOpen = (%v, %v), want (nil, %v)", tenantDB, err, openErr)
 	}
@@ -81,17 +88,14 @@ func TestLoadOrOpenDoesNotStoreFailedOpenAndRetries(t *testing.T) {
 		t.Fatal("failed open must not be stored")
 	}
 
-	opened := newTestTenantDB(t)
-	tenantDB, err = tenantDBs.LoadOrOpen(1, func() (*sqlx.TenantDB, error) {
-		return opened, nil
-	})
+	tenantDB, err = tenantDBs.LoadOrOpen(tenantx)
 	if err != nil || tenantDB != opened {
 		t.Fatalf("retry LoadOrOpen = (%v, %v), want opened DB", tenantDB, err)
 	}
 }
 
 func TestStoreOrCloseKeepsRegisteredTenantDBAndClosesDuplicate(t *testing.T) {
-	tenantDBs := NewTenantDBs()
+	tenantDBs := NewTenantDBs(nil)
 	registered := newTestTenantDB(t)
 	duplicate := newTestTenantDB(t)
 
@@ -106,5 +110,23 @@ func TestStoreOrCloseKeepsRegisteredTenantDBAndClosesDuplicate(t *testing.T) {
 	}
 	if isClosed(registered) {
 		t.Fatal("registered DB must stay open")
+	}
+}
+
+func TestLoadOrOpenWithoutOpenerReturnsRegisteredDBOnly(t *testing.T) {
+	tenantDBs := NewTenantDBs(nil)
+	registered := newTestTenantDB(t)
+	tenantDBs.Store(1, registered)
+
+	tenantDB, err := tenantDBs.LoadOrOpen(&entmain.Tenant{ID: 1})
+	if err != nil || tenantDB != registered {
+		t.Fatalf("LoadOrOpen registered = (%v, %v), want registered DB", tenantDB, err)
+	}
+	tenantDB, err = tenantDBs.LoadOrOpen(&entmain.Tenant{ID: 2})
+	if err == nil || tenantDB != nil {
+		t.Fatalf("LoadOrOpen unregistered = (%v, %v), want error", tenantDB, err)
+	}
+	if _, found := tenantDBs.Load(2); found {
+		t.Fatal("failed open must not be stored")
 	}
 }

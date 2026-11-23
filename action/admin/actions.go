@@ -6,10 +6,6 @@ import (
 )
 
 type Actions struct {
-	InitAppCmd   *InitAppCmd
-	UnlockAppCmd *UnlockAppCmd
-	// must also be possible per tenant
-	ToggleMaintenanceModeCmd         *ToggleMaintenanceModeCmd
 	ChangePassphraseCmd              *ChangePassphraseCmd
 	RemovePassphraseCmd              *RemovePassphraseCmd
 	SetGlobalUploadLimitForm         *SetGlobalUploadLimitForm
@@ -22,9 +18,6 @@ func NewActions(infra *common.Infra) *Actions {
 	actions := new(Actions)
 
 	*actions = Actions{
-		InitAppCmd:                       NewInitAppCmd(infra, actions),
-		UnlockAppCmd:                     NewUnlockAppCmd(infra, actions),
-		ToggleMaintenanceModeCmd:         NewToggleMaintenanceModeCmd(infra, actions),
 		ChangePassphraseCmd:              NewChangePassphraseCmd(infra, actions),
 		RemovePassphraseCmd:              NewRemovePassphraseCmd(infra, actions),
 		SetGlobalUploadLimitForm:         NewSetGlobalUploadLimitForm(infra, actions),

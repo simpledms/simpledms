@@ -34,11 +34,7 @@ const (
 )
 
 func (qq *Scheduler) convertPreviews() {
-	for {
-		ctx := tenantprivacy.DecisionContext(context.Background(), tenantprivacy.Allow)
-		qq.convertPreviewsOnce(ctx)
-		time.Sleep(previewSchedulerInterval)
-	}
+	qq.runPeriodically(previewSchedulerInterval, qq.convertPreviewsOnce)
 }
 
 func (qq *Scheduler) convertPreviewsOnce(ctx context.Context) {
@@ -62,9 +58,6 @@ func (qq *Scheduler) convertPreviewsOnce(ctx context.Context) {
 }
 
 func (qq *Scheduler) discoverPreviewConversions(ctx context.Context, tenantDB *sqlx.TenantDB) {
-	if qq.previewDiscoveryCursor == nil {
-		qq.previewDiscoveryCursor = make(map[*sqlx.TenantDB]int64)
-	}
 	// Final storage is the readiness marker; legacy files have no upload status timestamps.
 	sourceQuery := tenantDB.ReadOnlyConn.StoredFile.Query().
 		Where(
@@ -86,10 +79,14 @@ func (qq *Scheduler) discoverPreviewConversions(ctx context.Context, tenantDB *s
 	if cursor := qq.previewDiscoveryCursor[tenantDB]; cursor != 0 {
 		sourceQuery.Where(storedfile.IDGT(cursor))
 	}
-	sources := sourceQuery.
+	sources, err := sourceQuery.
 		Order(storedfile.ByID(entsql.OrderAsc())).
 		Limit(defaultSchedulerBatchSize).
-		AllX(ctx)
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return
+	}
 	if len(sources) == 0 {
 		delete(qq.previewDiscoveryCursor, tenantDB)
 		return
@@ -100,13 +97,18 @@ func (qq *Scheduler) discoverPreviewConversions(ctx context.Context, tenantDB *s
 		if _, eligible := previewmodel.Classify(source.MimeType, source.Filename, false); !eligible {
 			continue
 		}
-		if tenantDB.ReadOnlyConn.PreviewConversion.Query().
+		hasConversion, err := tenantDB.ReadOnlyConn.PreviewConversion.Query().
 			Where(previewconversion.SourceStoredFileID(source.ID)).
-			ExistX(ctx) {
+			Exist(ctx)
+		if err != nil {
+			log.Println(err)
+			continue
+		}
+		if hasConversion {
 			continue
 		}
 
-		_, err := tenantDB.ReadWriteConn.PreviewConversion.Create().
+		_, err = tenantDB.ReadWriteConn.PreviewConversion.Create().
 			SetSourceID(source.ID).
 			SetStatus(previewmodel.Pending).
 			Save(ctx)
@@ -121,13 +123,17 @@ func (qq *Scheduler) reconcilePreviewConversions(
 	tenantDB *sqlx.TenantDB,
 	loadTenant func() (*entmain.Tenant, error),
 ) {
-	conversions := tenantDB.ReadOnlyConn.PreviewConversion.Query().
+	conversions, err := tenantDB.ReadOnlyConn.PreviewConversion.Query().
 		Where(
 			previewconversion.StatusEQ(previewmodel.Processing),
 			previewconversion.PreviewStoredFileIDNotNil(),
 		).
 		WithPreview().
-		AllX(ctx)
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return
+	}
 
 	for _, conversion := range conversions {
 		preview := conversion.Edges.Preview
@@ -157,7 +163,7 @@ func (qq *Scheduler) reconcilePreviewConversions(
 }
 
 func (qq *Scheduler) recoverInvalidReadyPreviewConversions(ctx context.Context, tenantDB *sqlx.TenantDB) {
-	conversions := tenantDB.ReadOnlyConn.PreviewConversion.Query().
+	conversions, err := tenantDB.ReadOnlyConn.PreviewConversion.Query().
 		Where(
 			previewconversion.StatusEQ(previewmodel.Ready),
 			previewconversion.Or(
@@ -167,7 +173,11 @@ func (qq *Scheduler) recoverInvalidReadyPreviewConversions(ctx context.Context, 
 			),
 		).
 		Limit(defaultSchedulerBatchSize).
-		AllX(ctx)
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return
+	}
 
 	for _, conversion := range conversions {
 		var preview *enttenant.StoredFile
@@ -205,13 +215,17 @@ func (qq *Scheduler) recoverInvalidReadyPreviewConversions(ctx context.Context, 
 
 func (qq *Scheduler) recoverStalePreviewClaims(ctx context.Context, tenantDB *sqlx.TenantDB) {
 	threshold := time.Now().Add(-previewClaimTimeout)
-	conversions := tenantDB.ReadOnlyConn.PreviewConversion.Query().
+	conversions, err := tenantDB.ReadOnlyConn.PreviewConversion.Query().
 		Where(
 			previewconversion.StatusEQ(previewmodel.Processing),
 			previewconversion.ProcessingStartedAtLT(threshold),
 		).
 		WithPreview().
-		AllX(ctx)
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return
+	}
 
 	for _, conversion := range conversions {
 		if conversion.Edges.Preview != nil {
@@ -231,14 +245,23 @@ func (qq *Scheduler) recoverStalePreviewClaims(ctx context.Context, tenantDB *sq
 }
 
 func (qq *Scheduler) cleanupOrphanedPreviewConversions(ctx context.Context, tenantDB *sqlx.TenantDB) {
-	conversions := tenantDB.ReadOnlyConn.PreviewConversion.Query().
+	conversions, err := tenantDB.ReadOnlyConn.PreviewConversion.Query().
 		WithPreview().
 		Limit(defaultSchedulerBatchSize).
-		AllX(ctx)
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return
+	}
 	for _, conversion := range conversions {
-		if tenantDB.ReadOnlyConn.FileVersion.Query().
+		hasSourceVersion, err := tenantDB.ReadOnlyConn.FileVersion.Query().
 			Where(fileversion.StoredFileID(conversion.SourceStoredFileID)).
-			ExistX(ctx) {
+			Exist(ctx)
+		if err != nil {
+			log.Println(err)
+			continue
+		}
+		if hasSourceVersion {
 			continue
 		}
 		if conversion.Edges.Preview != nil {
@@ -258,7 +281,7 @@ func (qq *Scheduler) processDuePreviewConversions(
 	tenantDB *sqlx.TenantDB,
 	loadTenant func() (*entmain.Tenant, error),
 ) {
-	conversions := tenantDB.ReadOnlyConn.PreviewConversion.Query().
+	conversions, err := tenantDB.ReadOnlyConn.PreviewConversion.Query().
 		Where(
 			previewconversion.StatusEQ(previewmodel.Pending),
 			previewconversion.Or(
@@ -269,7 +292,11 @@ func (qq *Scheduler) processDuePreviewConversions(
 		Order(previewconversion.ByID(entsql.OrderAsc())).
 		Limit(previewBatchSize).
 		WithSource().
-		AllX(ctx)
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return
+	}
 
 	for _, conversion := range conversions {
 		tenantx, err := loadTenant()

@@ -41,7 +41,6 @@ type UploadFromURLService struct {
 	openCloudOrigin         string
 	openCloudLinkPassword   string
 	blockedDownloadPrefixes []netip.Prefix
-	downloadFileFromURL     func(context.Context, string, string) (string, io.ReadCloser, error)
 }
 
 // OpenCloudURLSource selects the restricted OpenCloud public-link downloader.
@@ -55,7 +54,7 @@ func NewUploadFromURLService(
 	openCloudOrigin string,
 	openCloudLinkPassword string,
 ) *UploadFromURLService {
-	service := &UploadFromURLService{
+	return &UploadFromURLService{
 		fileSystem:            fileSystem,
 		allowLocalURLs:        allowLocalURLs,
 		openCloudOrigin:       strings.TrimSpace(openCloudOrigin),
@@ -89,18 +88,6 @@ func NewUploadFromURLService(
 			netip.MustParsePrefix("ff00::/8"),
 		},
 	}
-
-	service.downloadFileFromURL = service.downloadFile
-
-	return service
-}
-
-func (qq *UploadFromURLService) SetDownloadFileForTesting(
-	downloadFile func(context.Context, string) (string, io.ReadCloser, error),
-) {
-	qq.downloadFileFromURL = func(ctx context.Context, rawURL string, _ string) (string, io.ReadCloser, error) {
-		return downloadFile(ctx, rawURL)
-	}
 }
 
 func (qq *UploadFromURLService) ValidateURLForSource(rawURL string, source string) (string, error) {
@@ -122,7 +109,7 @@ func (qq *UploadFromURLService) ValidateURLForSource(rawURL string, source strin
 }
 
 func (qq *UploadFromURLService) UploadFromURL(ctx ctxx.Context, rawURL string, source string) (string, error) {
-	filename, body, err := qq.downloadFileFromURL(ctx, rawURL, source)
+	filename, body, err := qq.downloadFile(ctx, rawURL, source)
 	if err != nil {
 		if source != OpenCloudURLSource {
 			log.Printf("URL download failed: %T", err)

@@ -18,6 +18,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/filesource"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -63,11 +64,12 @@ func unzipArchiveAndVerifyFiles(
 	rootDir := spaceCtx.SpaceRootDir()
 
 	zipData := createZipArchive(t)
-	prepared, err := harness.infra.FileSystem().PrepareFileUpload(
+	prepared, err := harness.infra.FileSystem().PrepareFileUploadWithSource(
 		spaceCtx,
 		"archive.zip",
 		rootDir.ID,
 		false,
+		filesource.WebInterface,
 	)
 	if err != nil {
 		return fmt.Errorf("prepare zip file: %w", err)
@@ -83,7 +85,11 @@ func unzipArchiveAndVerifyFiles(
 		return fmt.Errorf("upload zip file: %w", err)
 	}
 
-	err = harness.infra.FileSystem().FinalizePreparedUpload(spaceCtx, prepared, uploadResult)
+	err = harness.infra.FileSystem().FinalizePreparedUploadWithoutMime(
+		spaceCtx,
+		prepared,
+		uploadResult,
+	)
 	if err != nil {
 		return fmt.Errorf("finalize zip file: %w", err)
 	}
@@ -158,11 +164,12 @@ func TestUnzipArchiveCmdRejectsNonZipFile(t *testing.T) {
 			spaceCtx := ctxx.NewSpaceContext(tenantCtx, spacex)
 			rootDir := spaceCtx.SpaceRootDir()
 
-			prepared, err := harness.infra.FileSystem().PrepareFileUpload(
+			prepared, err := harness.infra.FileSystem().PrepareFileUploadWithSource(
 				spaceCtx,
 				"notes.txt",
 				rootDir.ID,
 				false,
+				filesource.WebInterface,
 			)
 			if err != nil {
 				return fmt.Errorf("prepare file: %w", err)
@@ -179,7 +186,11 @@ func TestUnzipArchiveCmdRejectsNonZipFile(t *testing.T) {
 				return fmt.Errorf("upload file: %w", err)
 			}
 
-			err = harness.infra.FileSystem().FinalizePreparedUpload(spaceCtx, prepared, uploadResult)
+			err = harness.infra.FileSystem().FinalizePreparedUploadWithoutMime(
+				spaceCtx,
+				prepared,
+				uploadResult,
+			)
 			if err != nil {
 				return fmt.Errorf("finalize file: %w", err)
 			}
@@ -259,11 +270,12 @@ func rejectUnzipArchiveOverStorageLimit(
 	rootDir := spaceCtx.SpaceRootDir()
 
 	zipData := createZipArchive(t)
-	prepared, err := harness.infra.FileSystem().PrepareFileUpload(
+	prepared, err := harness.infra.FileSystem().PrepareFileUploadWithSource(
 		spaceCtx,
 		"archive.zip",
 		rootDir.ID,
 		false,
+		filesource.WebInterface,
 	)
 	if err != nil {
 		return fmt.Errorf("prepare zip file: %w", err)
@@ -279,7 +291,11 @@ func rejectUnzipArchiveOverStorageLimit(
 		return fmt.Errorf("upload zip file: %w", err)
 	}
 
-	err = harness.infra.FileSystem().FinalizePreparedUpload(spaceCtx, prepared, uploadResult)
+	err = harness.infra.FileSystem().FinalizePreparedUploadWithoutMime(
+		spaceCtx,
+		prepared,
+		uploadResult,
+	)
 	if err != nil {
 		return fmt.Errorf("finalize zip file: %w", err)
 	}

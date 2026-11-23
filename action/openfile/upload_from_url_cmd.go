@@ -1,9 +1,7 @@
 package openfile
 
 import (
-	"context"
 	"encoding/json"
-	"io"
 	"log"
 	"net/http"
 	"strings"
@@ -38,12 +36,6 @@ func NewUploadFromURLCmd(actions *Actions, uploadFromURLService *temporaryfilemo
 		uploadFromURLService: uploadFromURLService,
 		Config:               config,
 	}
-}
-
-func (qq *UploadFromURLCmd) SetDownloadFileForTesting(
-	downloadFile func(context.Context, string) (string, io.ReadCloser, error),
-) {
-	qq.uploadFromURLService.SetDownloadFileForTesting(downloadFile)
 }
 
 func (qq *UploadFromURLCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {

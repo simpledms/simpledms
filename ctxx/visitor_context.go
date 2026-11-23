@@ -23,9 +23,8 @@ type VisitorContext struct {
 	IsTWA         bool
 	// IsTemporarySession is true for setup sessions that have restricted navigation.
 	IsTemporarySession bool
-	// IsAppLocked   bool
-	LanguageBCP47 string // used in widgets
-	Location      *time.Location
+	LanguageBCP47      string // used in widgets
+	Location           *time.Location
 	// also stored in system config
 	CommercialLicenseEnabled bool
 }
@@ -68,12 +67,11 @@ func NewVisitorContext(
 	}
 
 	visitorCtx := &VisitorContext{
-		Context:       ctx,
-		MainTx:        mainTx,
-		Printer:       printer,
-		IsHTMXRequest: isHTMXRequest,
-		IsTWA:         isTWARequest,
-		// IsAppLocked:   isAppLocked,
+		Context:                  ctx,
+		MainTx:                   mainTx,
+		Printer:                  printer,
+		IsHTMXRequest:            isHTMXRequest,
+		IsTWA:                    isTWARequest,
 		LanguageBCP47:            langTagBase.String(),
 		Location:                 location,
 		CommercialLicenseEnabled: commercialLicenseEnabled,

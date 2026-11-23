@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/minio/minio-go/v7"
+
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entx"
 	appmodel "github.com/simpledms/simpledms/model/main/app"
@@ -13,7 +15,9 @@ import (
 func TestTurnstileStatusStoredConfigurationIsEffectiveAndRedacted(t *testing.T) {
 	t.Setenv("SIMPLEDMS_TURNSTILE_SITE_KEY", "environment-site-key")
 	t.Setenv("SIMPLEDMS_TURNSTILE_SECRET", "environment-secret")
-	checker := turnstileChecker(true, false, "site-key-stored", "secret-stored", "https://signup.example.test")
+	checker := turnstileChecker(
+		t, true, false, "site-key-stored", "secret-stored", "https://signup.example.test",
+	)
 	status := checker.turnstileStatus()
 
 	if status.Level() != StatusLevelOK {
@@ -31,7 +35,9 @@ func TestTurnstileStatusStoredConfigurationIsEffectiveAndRedacted(t *testing.T) 
 }
 
 func TestTurnstileStatusDevelopmentUsesPublicTestKeysWithoutClaimingProtection(t *testing.T) {
-	checker := turnstileChecker(true, true, "production-site-key", "production-secret", "https://signup.example.test")
+	checker := turnstileChecker(
+		t, true, true, "production-site-key", "production-secret", "https://signup.example.test",
+	)
 	status := checker.turnstileStatus()
 
 	if status.Level() != StatusLevelWarning {
@@ -60,7 +66,9 @@ func TestTurnstileStatusMissingAndPartialConfiguration(t *testing.T) {
 		{name: "secret only", secret: "secret", level: StatusLevelWarning, setting: "Disabled"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			status := turnstileChecker(true, false, tc.site, tc.secret, "https://signup.example.test").turnstileStatus()
+			status := turnstileChecker(
+				t, true, false, tc.site, tc.secret, "https://signup.example.test",
+			).turnstileStatus()
 			if status.Level() != tc.level {
 				t.Fatalf("expected %v, got %v", tc.level, status.Level())
 			}
@@ -82,7 +90,7 @@ func TestTurnstileStatusRejectsProductionTestKeysAndLocalHostname(t *testing.T) 
 		{name: "local origin", site: "real-site", secret: "real-secret", origin: "http://localhost"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			status := turnstileChecker(true, false, tc.site, tc.secret, tc.origin).turnstileStatus()
+			status := turnstileChecker(t, true, false, tc.site, tc.secret, tc.origin).turnstileStatus()
 			if status.Level() != StatusLevelError {
 				t.Fatalf("expected error, got %v", status.Level())
 			}
@@ -91,14 +99,22 @@ func TestTurnstileStatusRejectsProductionTestKeysAndLocalHostname(t *testing.T) 
 }
 
 func TestTurnstileStatusDisabledOutsideSaaS(t *testing.T) {
-	status := turnstileChecker(false, false, "site", "secret", "https://signup.example.test").turnstileStatus()
+	status := turnstileChecker(
+		t, false, false, "site", "secret", "https://signup.example.test",
+	).turnstileStatus()
 	if status.Level() != StatusLevelDisabled {
 		t.Fatalf("expected disabled, got %v", status.Level())
 	}
 	assertTurnstileSetting(t, status, "Signup bot protection", "Disabled")
 }
 
-func turnstileChecker(isSaaS, isDev bool, site, secret, origin string) *SystemStatusChecker {
+func turnstileChecker(
+	t *testing.T,
+	isSaaS, isDev bool,
+	site, secret, origin string,
+) *SystemStatusChecker {
+	t.Helper()
+
 	config := systemconfigmodel.NewSystemConfig(
 		&entmain.SystemConfig{
 			TurnstileSiteKey: site,
@@ -111,7 +127,12 @@ func turnstileChecker(isSaaS, isDev bool, site, secret, origin string) *SystemSt
 		"example.test",
 		"",
 	)
-	return NewSystemStatusChecker(config, nil, isDev, false, false, nil)
+	// minio.New does not connect, and turnstileStatus never contacts the storage
+	s3Client, err := minio.New("127.0.0.1:1", &minio.Options{Region: "us-east-1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return NewSystemStatusChecker(config, s3Client, isDev, false, false, nil)
 }
 
 func assertTurnstileSetting(t *testing.T, status *ComponentStatus, label, want string) {

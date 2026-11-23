@@ -86,7 +86,10 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 	}
 
 	// Get the current version of the file
-	storedFile := filem.CurrentVersion(ctx)
+	storedFile, err := filem.CurrentVersion(ctx)
+	if err != nil {
+		return err
+	}
 
 	// Open the ZIP file using S3FileSystem
 	zipFileReader, err := qq.infra.FileSystem().OpenFile(ctx, storedFile)

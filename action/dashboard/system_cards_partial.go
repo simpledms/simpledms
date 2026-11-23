@@ -64,8 +64,6 @@ func (qq *SystemCardsPartial) Widget(ctx ctxx.Context) (renderable.Renderable, e
 		GapY: true,
 		HTMXAttrs: widget.HTMXAttrs{
 			HxTrigger: event.HxTrigger(
-				event.AppInitialized,
-				event.AppUnlocked,
 				event.AppPassphraseChanged,
 				event.UploadLimitUpdated,
 			),

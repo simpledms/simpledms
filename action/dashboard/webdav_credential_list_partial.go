@@ -69,6 +69,7 @@ func (qq *WebDAVCredentialListPartial) Handler(
 		log.Println(err)
 		return err
 	}
+	rw.Header().Set("Cache-Control", "no-store")
 	return qq.infra.Renderer().Render(rw, ctx, &widget.View{
 		Children: []widget.IWidget{
 			overview,

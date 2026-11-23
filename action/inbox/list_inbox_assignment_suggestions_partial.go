@@ -43,20 +43,6 @@ func (qq *ListInboxAssignmentSuggestionsPartial) Data(fileID int64) *ListInboxAs
 	}
 }
 
-/*
-func (qq *ListInboxAssignmentSuggestionsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx *ctxx.Context) error {
-	data, err := autil.FormData[ListInboxAssignmentSuggestionsPartialData](rw, req, ctx)
-	if err != nil {
-		return err
-	}
-	return qq.infra.Renderer().Render(
-		rw,
-		qq.Widget(ctx),
-	)
-
-}
-*/
-
 // https://www.lawlessfrench.com/pronunciation/accents/
 // https://en.wikipedia.org/wiki/Diacritic
 // https://www.ut.edu/academics/college-of-arts-and-letters/department-of-languages-and-linguistics/typing-accented-characters
@@ -98,46 +84,6 @@ func (qq *ListInboxAssignmentSuggestionsPartial) Widget(ctx ctxx.Context, fileID
 
 	// select *, rank from file_search where filename match 'module* OR go* OR simpledms*' and is_directory and rank < -5 order by rank limit 10;
 	// is not case-sensitive
-	/*
-		problem with this approach is that I could not figure out quickly how to access `rank`
-		and matching against database also seemed not to work; also seemed noticabily slow...
-		maybe because file_searches.file_id is not indexed...
-		files := ctx.TenantCtx().TTx.File.Query().
-			Where(
-				file.IsDirectory(true),
-				func(qs *sql.Selector) {
-					fileSearchTable := sql.Table(filesearch.Table)
-
-					qs.LeftJoin(fileSearchTable).On(fileSearchTable.C(filesearch.FieldFileID), qs.C(file.FieldID)).
-						Where(
-							sql.And(
-								sql.EQ(fileSearchTable.C(filesearch.FieldFileSearches), searchQuery),
-								sql.LT(fileSearchTable.C(filesearch.FieldRank), -5),
-							),
-						).
-						OrderBy(fileSearchTable.C(filesearch.FieldRank))
-				},
-			).
-			Limit(10).
-			AllX(ctx)
-	*/
-
-	/*
-		fileIDs := []int64{}
-
-		res := ctx.TenantCtx().TTx.FileSearch.Query().
-			Select(filesearch.FieldFileID).
-			Where(
-				filesearch.IsDirectory(true),
-				filesearch.FileSearches(searchQuery), // TODO is this safe against sqli?
-				filesearch.RankLT(-5),
-			).
-			Limit(10).
-			Order(filesearch.ByRank()).
-			AllX(ctx)
-
-	*/
-
 	destDirs := ctx.TenantCtx().TTx.File.Query().
 		Where(
 			file.SpaceID(ctx.SpaceCtx().Space.ID),

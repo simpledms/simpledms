@@ -1,5 +1,9 @@
 # Gotenberg PDF Preview Conversion Checklist
 
+Status: implemented. This checklist was not kept current after delivery: unticked
+boxes are not a to-do list, and they were not re-verified.
+Still open: the production image pin; both Compose files use `gotenberg/gotenberg:8`.
+
 Specification: `docs/specs/20260814_gotenberg_pdf_previews.md`
 
 ## Preparation And Decisions

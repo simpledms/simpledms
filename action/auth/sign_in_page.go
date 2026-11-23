@@ -28,7 +28,14 @@ func NewSignInPage(infra *common.Infra, actions *Actions) *SignInPage {
 }
 
 func (qq *SignInPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	// duplicate in simpledms-saas.SignInPage
+	qq.AddInsecureConnectionWarning(rw, req)
+
+	return qq.Render(rw, req, ctx, qq.infra, "Sign in", qq.Widget(ctx))
+}
+
+// AddInsecureConnectionWarning warns that signing in fails without HTTPS, except on localhost
+// or when insecure cookies are allowed. simpledms-saas calls it from its own sign-in page.
+func (qq *SignInPage) AddInsecureConnectionWarning(rw httpx.ResponseWriter, req *httpx.Request) {
 	hostname := req.Host
 	if host, _, err := net.SplitHostPort(req.Host); err == nil {
 		// err check is necessary because net.SplitHostPort returns an error
@@ -43,8 +50,6 @@ func (qq *SignInPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx c
 			SetCustomAutoDismissTimeoutInMs(100000),
 		)
 	}
-
-	return qq.Render(rw, req, ctx, qq.infra, "Sign in", qq.Widget(ctx))
 }
 
 func (qq *SignInPage) Widget(ctx ctxx.Context) *widget.NarrowLayout {

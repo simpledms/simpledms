@@ -33,7 +33,7 @@ import (
 )
 
 func TestRenderMarkdownAbout(t *testing.T) {
-	htmlContent, err := RenderMarkdown("content/about.md")
+	htmlContent, err := NewMarkdownRenderer(contentFS).Render("content/about.md")
 	if err != nil {
 		t.Fatalf("render markdown: %v", err)
 	}
@@ -62,14 +62,14 @@ func TestRenderMarkdownAbout(t *testing.T) {
 }
 
 func TestRenderMarkdownMissingFile(t *testing.T) {
-	_, err := RenderMarkdown("content/does-not-exist.md")
+	_, err := NewMarkdownRenderer(contentFS).Render("content/does-not-exist.md")
 	if err == nil {
 		t.Fatal("expected error for missing markdown file")
 	}
 }
 
 func TestRenderMarkdownAllowsInlineHTML(t *testing.T) {
-	htmlContent, err := RenderMarkdown("content/html_support_test.md")
+	htmlContent, err := NewMarkdownRenderer(contentFS).Render("content/html_support_test.md")
 	if err != nil {
 		t.Fatalf("render markdown: %v", err)
 	}
@@ -202,7 +202,7 @@ func newStaticPageTestSetup(t *testing.T) (*StaticPage, *ctxx.MainContext) {
 	fileSystem := filesystem.NewS3FileSystem(
 		nil,
 		"",
-		filesystem.NewFileSystem(metaPath), //nolint:staticcheck // S3FileSystem requires the folder adapter.
+		filesystem.NewFileSystem(), //nolint:staticcheck // S3FileSystem requires the folder adapter.
 		false,
 		filesystem.NewStorageQuota(false),
 	)
@@ -210,7 +210,6 @@ func newStaticPageTestSetup(t *testing.T) (*StaticPage, *ctxx.MainContext) {
 		renderer,
 		metaPath,
 		fileSystem,
-		common.NewFactory(),
 		common.NewFileRepository(),
 		pluginx.NewRegistry(),
 		systemConfig,
@@ -246,7 +245,7 @@ func newStaticPageTestSetup(t *testing.T) (*StaticPage, *ctxx.MainContext) {
 
 	i18nx := i18n.NewI18n()
 	visitorCtx := ctxx.NewVisitorContext(ctx, mainTx, i18nx, "", "UTC", true, false, false)
-	mainCtx := ctxx.NewMainContext(visitorCtx, account, i18nx, nil, tenantdbs.NewTenantDBs(), true)
+	mainCtx := ctxx.NewMainContext(visitorCtx, account, i18nx, nil, tenantdbs.NewTenantDBs(nil), true)
 
 	return page, mainCtx
 }

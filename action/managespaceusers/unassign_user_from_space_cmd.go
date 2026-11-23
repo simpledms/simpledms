@@ -21,9 +21,8 @@ type UnassignUserFromSpaceCmdData struct {
 }
 
 type UnassignUserFromSpaceCmd struct {
-	infra           *common.Infra
-	actions         *Actions
-	spaceRepository spacemodel.SpaceRepository
+	infra   *common.Infra
+	actions *Actions
 	*actionx.Config
 	*autil.FormHelper[UnassignUserFromSpaceCmdData]
 }
@@ -31,10 +30,9 @@ type UnassignUserFromSpaceCmd struct {
 func NewUnassignUserFromSpaceCmd(infra *common.Infra, actions *Actions) *UnassignUserFromSpaceCmd {
 	config := actionx.NewConfig(actions.Route("unassign-user-from-space-cmd"), false)
 	return &UnassignUserFromSpaceCmd{
-		infra:           infra,
-		actions:         actions,
-		spaceRepository: spacemodel.NewEntSpaceRepository(),
-		Config:          config,
+		infra:   infra,
+		actions: actions,
+		Config:  config,
 		FormHelper: autil.NewFormHelperX[UnassignUserFromSpaceCmdData](
 			infra,
 			config,
@@ -69,7 +67,7 @@ func (qq *UnassignUserFromSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 		)
 	}
 
-	err = spacemodel.NewSpaceWithRepository(ctx.SpaceCtx().Space, qq.spaceRepository).UnassignUser(
+	err = spacemodel.NewSpace(ctx.SpaceCtx().Space).UnassignUser(
 		ctx,
 		data.UserAssignmentID,
 		ctx.SpaceCtx().User.ID,

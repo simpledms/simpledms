@@ -56,7 +56,7 @@ func Create(
 
 	if len(libraryTemplateKeys) > 0 {
 		service := library.NewService()
-		err = service.ImportBuiltinDocumentTypes(spaceCtx, libraryTemplateKeys, false)
+		err = service.ImportBuiltinDocumentTypes(spaceCtx, libraryTemplateKeys)
 		if err != nil {
 			return nil, err
 		}

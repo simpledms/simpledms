@@ -7,13 +7,11 @@ import (
 	"time"
 
 	"entgo.io/ent/dialect/sql"
-	"entgo.io/ent/privacy"
 	"github.com/minio/minio-go/v7"
 
 	"github.com/simpledms/simpledms/db/entmain"
 	entmainschema "github.com/simpledms/simpledms/db/entmain/schema"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
-	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/enttenant"
 	enttenantschema "github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/enttenant/storedfile"
@@ -37,10 +35,8 @@ const (
 )
 
 func (qq *Scheduler) processFiles() {
-	for {
-		ctx := context.Background()
-		ctx = privacy.DecisionContext(ctx, privacy.Allow)
-
+	// TODO is this to short? how expensive is this in larger instances?
+	qq.runPeriodically(5*time.Second, func(ctx context.Context) {
 		qq.copyTempFilesToFinalDest(ctx)
 		qq.deleteProcessedTempFiles(ctx)
 		qq.deleteTempAccountFiles(ctx)
@@ -50,17 +46,14 @@ func (qq *Scheduler) processFiles() {
 		if qq.shouldScanOrphanTemporaryObjects(time.Now()) {
 			qq.deleteOrphanTemporaryObjects(ctx)
 		}
-
-		// TODO is this to short? how expensive is this in larger instances?
-		time.Sleep(5 * time.Second)
-	}
+	})
 }
 
 func (qq *Scheduler) recoverStaleTenantUploads(ctx context.Context) {
 	ctxWithIncomplete := enttenantschema.WithUnfinishedUploads(ctx)
 	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		threshold := time.Now().Add(-time.Hour)
-		resources := tenantDB.ReadOnlyConn.WebDAVResource.Query().
+		resources, err := tenantDB.ReadOnlyConn.WebDAVResource.Query().
 			Where(
 				enttenantwebdavresource.StateIn(
 					webdavresourcemodel.Uploading,
@@ -70,14 +63,18 @@ func (qq *Scheduler) recoverStaleTenantUploads(ctx context.Context) {
 			).
 			Order(enttenantwebdavresource.ByLastProgressAt(sql.OrderAsc()), enttenantwebdavresource.ByID()).
 			Limit(defaultSchedulerBatchSize).
-			AllX(ctx)
+			All(ctx)
+		if err != nil {
+			log.Println(err)
+			return true
+		}
 		for _, resource := range resources {
 			qq.cleanupStaleWebDAVResource(ctx, tenantDB, resource)
 		}
 
 		// Unfinished uploads are never copied, but the redundant condition lets SQLite use the
 		// partial index storedfile_copy_pending instead of scanning all stored files.
-		files := tenantDB.ReadOnlyConn.StoredFile.Query().
+		files, err := tenantDB.ReadOnlyConn.StoredFile.Query().
 			Where(
 				storedfile.UploadSucceededAtIsNil(),
 				storedfile.UploadLastProgressAtLT(threshold),
@@ -86,7 +83,11 @@ func (qq *Scheduler) recoverStaleTenantUploads(ctx context.Context) {
 			).
 			Order(storedfile.ByUploadLastProgressAt(sql.OrderAsc()), storedfile.ByID()).
 			Limit(defaultSchedulerBatchSize).
-			AllX(ctxWithIncomplete)
+			All(ctxWithIncomplete)
+		if err != nil {
+			log.Println(err)
+			return true
+		}
 		for _, filex := range files {
 			qq.cleanupStaleStoredFile(ctxWithIncomplete, tenantDB, filex, threshold)
 		}
@@ -122,9 +123,12 @@ func (qq *Scheduler) cleanupStaleWebDAVResource(
 		storedFilex, err := tenantDB.ReadOnlyConn.StoredFile.Get(ctxWithIncomplete, *resource.StoredFileID)
 		if err == nil && storedFilex.UploadSucceededAt == nil {
 			if !qq.cleanupStaleStoredFile(ctxWithIncomplete, tenantDB, storedFilex, time.Now().Add(-time.Hour)) {
-				_ = tenantDB.ReadWriteConn.WebDAVResource.UpdateOneID(resource.ID).
+				err = tenantDB.ReadWriteConn.WebDAVResource.UpdateOneID(resource.ID).
 					SetState(webdavresourcemodel.CleanupPending).
 					Exec(ctx)
+				if err != nil {
+					log.Println(err)
+				}
 				return
 			}
 		} else if err != nil && !enttenant.IsNotFound(err) {
@@ -169,7 +173,7 @@ func (qq *Scheduler) cleanupStaleStoredFile(
 		log.Println(err)
 		return false
 	}
-	if qq.s3Client != nil && objectName != "" {
+	if objectName != "" {
 		if !qq.deleteTemporaryObject(ctx, objectName) {
 			return false
 		}
@@ -186,11 +190,15 @@ func (qq *Scheduler) cleanupStaleStoredFile(
 
 func (qq *Scheduler) releaseStaleWebDAVAliases(ctx context.Context) {
 	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-		resources := tenantDB.ReadOnlyConn.WebDAVResource.Query().
+		resources, err := tenantDB.ReadOnlyConn.WebDAVResource.Query().
 			Where(enttenantwebdavresource.StateEQ(webdavresourcemodel.Active)).
 			Order(enttenantwebdavresource.ByID()).
 			Limit(defaultSchedulerBatchSize).
-			AllX(ctx)
+			All(ctx)
+		if err != nil {
+			log.Println(err)
+			return true
+		}
 		for _, resource := range resources {
 			if resource.FileID == nil {
 				qq.deleteWebDAVResource(ctx, tenantDB, resource.ID)
@@ -214,12 +222,16 @@ func (qq *Scheduler) releaseStaleWebDAVAliases(ctx context.Context) {
 }
 
 func (qq *Scheduler) deleteOrphanTemporaryObjects(ctx context.Context) {
-	if qq.s3Client == nil || qq.mainDB == nil || qq.tenantDBs == nil || qq.bucketName == "" {
+	// An incomplete set of live objects would let the scan delete live objects, so the scan is
+	// skipped if any of them cannot be loaded.
+	liveObjects, ok := qq.liveTemporaryObjectNames(ctx)
+	if !ok {
 		return
 	}
-
-	liveObjects := qq.liveTemporaryObjectNames(ctx)
-	prefixes := qq.knownTemporaryObjectPrefixes(ctx)
+	prefixes, ok := qq.knownTemporaryObjectPrefixes(ctx)
+	if !ok {
+		return
+	}
 	now := time.Now()
 	remaining := defaultSchedulerBatchSize
 	for _, prefix := range prefixes {
@@ -239,9 +251,15 @@ func (qq *Scheduler) shouldScanOrphanTemporaryObjects(now time.Time) bool {
 	return false
 }
 
-func (qq *Scheduler) knownTemporaryObjectPrefixes(ctx context.Context) []string {
+// knownTemporaryObjectPrefixes returns the temporary prefixes of all accounts and of the tenants
+// whose DB is open. The bool is false if the accounts cannot be loaded; the reason is logged.
+func (qq *Scheduler) knownTemporaryObjectPrefixes(ctx context.Context) ([]string, bool) {
 	prefixes := make([]string, 0)
-	accounts := qq.mainDB.ReadOnlyConn.Account.Query().AllX(ctx)
+	accounts, err := qq.mainDB.ReadOnlyConn.Account.Query().All(ctx)
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
 	for _, accountx := range accounts {
 		prefixes = append(prefixes, pathx.S3TemporaryAccountStoragePrefix(accountx.PublicID.String()))
 	}
@@ -258,44 +276,55 @@ func (qq *Scheduler) knownTemporaryObjectPrefixes(ctx context.Context) []string 
 		return true
 	})
 
-	return prefixes
+	return prefixes, true
 }
 
-func (qq *Scheduler) liveTemporaryObjectNames(ctx context.Context) map[string]struct{} {
+// liveTemporaryObjectNames returns the temporary objects still referenced by an account or a
+// tenant. The bool is false if any of them cannot be loaded; the reason is logged.
+func (qq *Scheduler) liveTemporaryObjectNames(ctx context.Context) (map[string]struct{}, bool) {
 	liveObjects := make(map[string]struct{})
-	if qq.mainDB != nil {
-		files := qq.mainDB.ReadOnlyConn.TemporaryFile.Query().
-			Where(temporaryfile.DeletedAtIsNil(), temporaryfile.ConvertedToStoredFileAtIsNil()).
-			AllX(ctx)
-		for _, tmpFile := range files {
-			objectName, err := temporaryfilemodel.NewTemporaryFile(tmpFile).ObjectNameWithPrefix()
+	files, err := qq.mainDB.ReadOnlyConn.TemporaryFile.Query().
+		Where(temporaryfile.DeletedAtIsNil(), temporaryfile.ConvertedToStoredFileAtIsNil()).
+		All(ctx)
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+	for _, tmpFile := range files {
+		objectName, err := temporaryfilemodel.NewTemporaryFile(tmpFile).ObjectNameWithPrefix()
+		if err != nil {
+			log.Println(err)
+			continue
+		}
+		liveObjects[objectName] = struct{}{}
+	}
+
+	isComplete := true
+	ctxWithIncomplete := enttenantschema.WithUnfinishedUploads(ctx)
+	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+		files, err := tenantDB.ReadOnlyConn.StoredFile.Query().
+			Where(storedfile.DeletedTemporaryFileAtIsNil()).
+			All(ctxWithIncomplete)
+		if err != nil {
+			log.Println(err)
+			isComplete = false
+			return false
+		}
+		for _, filex := range files {
+			objectName, err := storedfilemodel.NewStoredFile(filex).UnsafeTempObjectNameWithPrefix()
 			if err != nil {
 				log.Println(err)
 				continue
 			}
 			liveObjects[objectName] = struct{}{}
 		}
+		return true
+	})
+	if !isComplete {
+		return nil, false
 	}
 
-	if qq.tenantDBs != nil {
-		ctxWithIncomplete := enttenantschema.WithUnfinishedUploads(ctx)
-		qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-			files := tenantDB.ReadOnlyConn.StoredFile.Query().
-				Where(storedfile.DeletedTemporaryFileAtIsNil()).
-				AllX(ctxWithIncomplete)
-			for _, filex := range files {
-				objectName, err := storedfilemodel.NewStoredFile(filex).UnsafeTempObjectNameWithPrefix()
-				if err != nil {
-					log.Println(err)
-					continue
-				}
-				liveObjects[objectName] = struct{}{}
-			}
-			return true
-		})
-	}
-
-	return liveObjects
+	return liveObjects, true
 }
 
 func (qq *Scheduler) scanOrphanTemporaryPrefix(
@@ -370,12 +399,13 @@ func (qq *Scheduler) deleteWebDAVResource(ctx context.Context, tenantDB *sqlx.Te
 }
 
 func (qq *Scheduler) recoverStaleAccountConversions(ctx context.Context) {
-	if qq.mainDB == nil || qq.tenantDBs == nil {
+	now := time.Now()
+	tmpFiles, err := qq.staleAccountConversions(ctx, now, defaultSchedulerBatchSize)
+	if err != nil {
+		log.Println(err)
 		return
 	}
-
-	now := time.Now()
-	for _, tmpFile := range qq.staleAccountConversions(ctx, now, defaultSchedulerBatchSize) {
+	for _, tmpFile := range tmpFiles {
 		oldToken := ""
 		if tmpFile.PersistenceClaimToken != nil {
 			oldToken = *tmpFile.PersistenceClaimToken
@@ -414,7 +444,7 @@ func (qq *Scheduler) staleAccountConversions(
 	ctx context.Context,
 	now time.Time,
 	maxFilesPerRun int,
-) []*entmain.TemporaryFile {
+) ([]*entmain.TemporaryFile, error) {
 	return qq.mainDB.ReadOnlyConn.TemporaryFile.Query().
 		Where(
 			temporaryfile.ConvertedToStoredFileAtIsNil(),
@@ -424,7 +454,7 @@ func (qq *Scheduler) staleAccountConversions(
 		).
 		Order(temporaryfile.ByPersistenceLastProgressAt(sql.OrderAsc()), temporaryfile.ByID(sql.OrderAsc())).
 		Limit(maxFilesPerRun).
-		AllX(ctx)
+		All(ctx)
 }
 
 func (qq *Scheduler) recoverStaleAccountConversion(
@@ -440,7 +470,16 @@ func (qq *Scheduler) recoverStaleAccountConversion(
 	}
 
 	ctxWithIncomplete := enttenantschema.WithUnfinishedUploads(ctx)
-	if storedFilex.UploadSucceededAt != nil || storedFilex.QueryFileVersions().ExistX(ctxWithIncomplete) {
+	if storedFilex.UploadSucceededAt != nil {
+		qq.completeRecoveredAccountConversion(ctx, tmpFile.ID, cleanupToken)
+		return
+	}
+	hasVersions, err := storedFilex.QueryFileVersions().Exist(ctxWithIncomplete)
+	if err != nil {
+		log.Println(err)
+		return
+	}
+	if hasVersions {
 		qq.completeRecoveredAccountConversion(ctx, tmpFile.ID, cleanupToken)
 		return
 	}
@@ -495,10 +534,8 @@ func (qq *Scheduler) cleanupIncompleteAccountConversion(
 		log.Println(err)
 		return
 	}
-	if qq.s3Client != nil {
-		if !qq.deleteTemporaryObject(ctx, objectName) {
-			return
-		}
+	if !qq.deleteTemporaryObject(ctx, objectName) {
+		return
 	}
 
 	if err := tenantDB.ReadWriteConn.StoredFile.DeleteOneID(storedFilex.ID).Exec(ctxWithIncomplete); err != nil {
@@ -550,12 +587,19 @@ func (qq *Scheduler) copyTempFilesToFinalDest(ctx context.Context) {
 		// these columns... a transaction (especially if all are read at once) could block the
 		// database to long and the user might not be able to write to the db...
 
-		filesToCopy := qq.tempFilesToCopy(ctx, tenantID, tenantDB, time.Now())
+		filesToCopy, err := qq.tempFilesToCopy(ctx, tenantID, tenantDB, time.Now())
+		if err != nil {
+			log.Println(err)
+			return true
+		}
 		if len(filesToCopy) == 0 {
 			return true
 		}
 
-		tenantx := qq.mainDB.ReadOnlyConn.Tenant.Query().Where(tenant.ID(tenantID)).OnlyX(ctx)
+		tenantx, ok := qq.tenantByID(ctx, tenantID)
+		if !ok {
+			return true
+		}
 
 		for _, fileToCopyCandidate := range filesToCopy {
 			fileToCopy, err := tenantDB.ReadWriteConn.StoredFile.Get(ctx, fileToCopyCandidate.ID)
@@ -588,7 +632,7 @@ func (qq *Scheduler) tempFilesToCopy(
 	tenantID int64,
 	tenantDB *sqlx.TenantDB,
 	now time.Time,
-) []*enttenant.StoredFile {
+) ([]*enttenant.StoredFile, error) {
 	// Prioritize recent uploads so stale or orphaned rows cannot delay current work.
 	return tenantDB.ReadOnlyConn.StoredFile.Query().
 		Where(
@@ -600,7 +644,7 @@ func (qq *Scheduler) tempFilesToCopy(
 		).
 		Order(storedfile.ByID(sql.OrderAsc())).
 		Limit(defaultSchedulerBatchSize).
-		AllX(ctx)
+		All(ctx)
 }
 
 func (qq *Scheduler) delayCopyRetry(tenantID int64, storedFileID int64, now time.Time) {
@@ -637,12 +681,16 @@ func (qq *Scheduler) deleteProcessedTempFiles(ctx context.Context) {
 	deletionThreshold := time.Now().Add(-5 * time.Minute)
 
 	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-		filesToDelete := qq.processedTempFilesToDelete(
+		filesToDelete, err := qq.processedTempFilesToDelete(
 			ctx,
 			tenantDB,
 			deletionThreshold,
 			defaultSchedulerBatchSize,
 		)
+		if err != nil {
+			log.Println(err)
+			return true
+		}
 
 		for _, fileToDelete := range filesToDelete {
 			filem := storedfilemodel.NewStoredFile(fileToDelete)
@@ -650,11 +698,11 @@ func (qq *Scheduler) deleteProcessedTempFiles(ctx context.Context) {
 			tmpObjectName, err := filem.UnsafeTempObjectNameWithPrefix()
 			if err != nil {
 				log.Println(err)
-				return true // continue
+				continue
 			}
 
 			if !qq.deleteTemporaryObject(ctx, tmpObjectName) {
-				return true // continue
+				continue
 			}
 
 			err = tenantDB.ReadWriteConn.StoredFile.UpdateOneID(fileToDelete.ID).
@@ -662,7 +710,7 @@ func (qq *Scheduler) deleteProcessedTempFiles(ctx context.Context) {
 				Exec(ctx)
 			if err != nil {
 				log.Println(err, "we have an orphan db entry now")
-				return true // continue
+				continue
 			}
 		}
 
@@ -675,7 +723,7 @@ func (qq *Scheduler) processedTempFilesToDelete(
 	tenantDB *sqlx.TenantDB,
 	deletionThreshold time.Time,
 	maxFilesPerRun int,
-) []*enttenant.StoredFile {
+) ([]*enttenant.StoredFile, error) {
 	return tenantDB.ReadOnlyConn.StoredFile.Query().
 		Where(
 			storedfile.CopiedToFinalDestinationAtLT(deletionThreshold), // already copied with safety margin
@@ -686,11 +734,15 @@ func (qq *Scheduler) processedTempFilesToDelete(
 			storedfile.ByID(sql.OrderAsc()),
 		).
 		Limit(maxFilesPerRun).
-		AllX(ctx)
+		All(ctx)
 }
 
 func (qq *Scheduler) deleteTempAccountFiles(ctx context.Context) {
-	expiredTmpFiles := qq.tempAccountFilesToDelete(ctx, time.Now(), defaultSchedulerBatchSize)
+	expiredTmpFiles, err := qq.tempAccountFilesToDelete(ctx, time.Now(), defaultSchedulerBatchSize)
+	if err != nil {
+		log.Println(err)
+		return
+	}
 
 	for _, tmpFile := range expiredTmpFiles {
 		tmpFilem := temporaryfilemodel.NewTemporaryFile(tmpFile)
@@ -717,20 +769,7 @@ func (qq *Scheduler) deleteTempAccountFiles(ctx context.Context) {
 }
 
 func (qq *Scheduler) deleteTemporaryObject(ctx context.Context, objectName string) bool {
-	if qq.infra != nil && qq.infra.FileSystem() != nil {
-		if err := qq.infra.FileSystem().RemoveObjectCompletely(ctx, objectName); err != nil {
-			log.Println(err)
-			return false
-		}
-		return true
-	}
-	if qq.s3Client == nil {
-		log.Println("S3 client not found")
-		return false
-	}
-
-	err := qq.s3Client.RemoveObject(ctx, qq.bucketName, objectName, minio.RemoveObjectOptions{})
-	if err != nil && minio.ToErrorResponse(err).Code != minio.NoSuchKey {
+	if err := qq.infra.FileSystem().RemoveObjectCompletely(ctx, objectName); err != nil {
 		log.Println(err)
 		return false
 	}
@@ -741,7 +780,7 @@ func (qq *Scheduler) tempAccountFilesToDelete(
 	ctx context.Context,
 	now time.Time,
 	maxFilesPerRun int,
-) []*entmain.TemporaryFile {
+) ([]*entmain.TemporaryFile, error) {
 	return qq.mainDB.ReadOnlyConn.TemporaryFile.
 		Query().
 		Where(
@@ -752,5 +791,5 @@ func (qq *Scheduler) tempAccountFilesToDelete(
 		).
 		Order(temporaryfile.ByCreatedAt(sql.OrderDesc())).
 		Limit(maxFilesPerRun).
-		AllX(entmainschema.WithUnfinishedUploads(ctx))
+		All(entmainschema.WithUnfinishedUploads(ctx))
 }

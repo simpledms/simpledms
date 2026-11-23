@@ -31,7 +31,7 @@ func NewMoveFileCmd(infra *common.Infra, actions *Actions) *MoveFileCmd {
 		false,
 	)
 	return &MoveFileCmd{
-		MoveFile: acommon.NewMoveFile(infra, actions.Common, config),
+		MoveFile: acommon.NewMoveFile(infra, config),
 		infra:    infra,
 		actions:  actions,
 	}

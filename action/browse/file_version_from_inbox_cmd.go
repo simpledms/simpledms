@@ -27,7 +27,7 @@ type FileVersionFromInboxCmdData struct {
 
 type FileVersionFromInboxCmd struct {
 	actions  *Actions
-	fileRepo filemodel.FileRepository
+	fileRepo *common.FileRepository
 	service  *filemodel.FileVersionFromInboxService
 	*actionx.Config
 }

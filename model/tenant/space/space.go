@@ -12,17 +12,13 @@ import (
 
 type Space struct {
 	Data       *enttenant.Space
-	repository SpaceRepository
+	repository *EntSpaceRepository
 }
 
 func NewSpace(space *enttenant.Space) *Space {
-	return NewSpaceWithRepository(space, NewEntSpaceRepository())
-}
-
-func NewSpaceWithRepository(space *enttenant.Space, repository SpaceRepository) *Space {
 	return &Space{
 		Data:       space,
-		repository: repository,
+		repository: NewEntSpaceRepository(),
 	}
 }
 

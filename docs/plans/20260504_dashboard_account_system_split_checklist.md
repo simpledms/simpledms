@@ -1,5 +1,8 @@
 # Dashboard, Account, And System Split Checklist
 
+Status: implemented. This checklist was not kept current after delivery: unticked
+boxes are not a to-do list, and they were not re-verified.
+
 ## Preparation
 
 - [ ] Locate the existing Tenants page/menu contribution that currently appears on the dashboard.

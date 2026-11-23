@@ -15,11 +15,6 @@ func InboxPath(metaPath string) string {
 }
 */
 
-// publicID is more robust against programming mistakes
-func StoragePath(metaPath string, tenantID string) string {
-	return filepath.Clean(fmt.Sprintf("%s/tenants/%s/storage", metaPath, tenantID))
-}
-
 // used for selecting encryption key
 func S3TenantPrefix() string {
 	return filepath.Clean("tenants")

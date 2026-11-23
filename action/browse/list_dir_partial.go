@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	acommon "github.com/simpledms/simpledms/action/common"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -38,10 +39,10 @@ type ListDirPartialData struct {
 }
 
 const (
-	sortByNewestFirst = "newestFirst"
-	sortByOldestFirst = "oldestFirst"
-	sortByName        = "name"
-	sortByRank        = "rank"
+	sortByNewestFirst = acommon.SortByNewestFirst
+	sortByOldestFirst = acommon.SortByOldestFirst
+	sortByName        = acommon.SortByName
+	sortByRank        = acommon.SortByRank
 )
 
 type ListDirPartialState struct {
@@ -734,9 +735,13 @@ func (qq *ListDirPartial) sortMenuButton(
 			HxSwapOOB: swapOOB,
 		},
 		Child: &widget.IconButton{
-			Icon:     "sort",
-			Tooltip:  widget.T("Sort files"),
-			Children: NewSortListContextMenuWidget().Widget(ctx, state),
+			Icon:    "sort",
+			Tooltip: widget.T("Sort files"),
+			Children: acommon.NewSortListContextMenuWidget().Widget(
+				state.SortBy,
+				sortByName,
+				state.hasActiveSearch(),
+			),
 		},
 	}
 }

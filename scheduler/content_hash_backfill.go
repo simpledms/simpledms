@@ -8,7 +8,6 @@ import (
 	"strings"
 	"time"
 
-	"entgo.io/ent/privacy"
 	"filippo.io/age"
 
 	"github.com/simpledms/simpledms/db/entmain/tenant"
@@ -37,14 +36,9 @@ func (qq *Scheduler) backfillContentHashes() {
 		return
 	}
 
-	for {
-		ctx := context.Background()
-		ctx = privacy.DecisionContext(ctx, privacy.Allow)
-
+	qq.runPeriodically(config.Interval, func(ctx context.Context) {
 		qq.backfillContentHashesOnce(ctx, config.Backfill)
-
-		time.Sleep(config.Interval)
-	}
+	})
 }
 
 func (qq *Scheduler) backfillContentHashesOnce(

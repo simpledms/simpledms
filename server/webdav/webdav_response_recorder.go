@@ -44,9 +44,9 @@ func (qq *webDAVResponseRecorder) flush(op *webDAVOperation) {
 		status = http.StatusOK
 	}
 	if op.err != nil {
-		if mapped, ok := webDAVMappedHTTPStatus(op.err); ok {
-			status = mapped
-		}
+		// x/net/webdav answers failed operations with 405, 404, or 403; an unmapped failure is
+		// the server's fault and is reported as 500.
+		status = webDAVHTTPStatus(op.err)
 	}
 	for key, values := range qq.head {
 		if strings.EqualFold(key, "ETag") && op.method == "PUT" {

@@ -5,7 +5,6 @@ import (
 	"log"
 
 	"github.com/simpledms/simpledms/db/entmain"
-	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	"github.com/simpledms/simpledms/model/tenant/tenantdatamigration"
@@ -16,13 +15,8 @@ func (qq *Scheduler) runTenantDataMigrationsOnce(
 	runner *tenantdatamigration.Runner,
 ) {
 	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-		tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Query().Where(tenant.ID(tenantID)).Only(ctx)
-		if err != nil {
-			if entmain.IsNotFound(err) {
-				log.Println("tenant not found", tenantID)
-				return true
-			}
-			log.Println(err)
+		tenantx, found := qq.tenantByID(ctx, tenantID)
+		if !found {
 			return true
 		}
 

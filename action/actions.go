@@ -4,7 +4,6 @@ import (
 	"github.com/simpledms/simpledms/action/admin"
 	"github.com/simpledms/simpledms/action/auth"
 	"github.com/simpledms/simpledms/action/browse"
-	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/action/dashboard"
 	"github.com/simpledms/simpledms/action/documenttype"
 	"github.com/simpledms/simpledms/action/inbox"
@@ -30,7 +29,6 @@ type Actions struct {
 	Browse    *browse.Actions    `actions:"browse"`
 	Tagging   *tagging.Actions   `actions:"tagging"`
 	Inbox     *inbox.Actions     `actions:"inbox"`
-	Common    *acommon.Actions   `actions:"common"`
 	// Find         *findq.Actions        `actions:"find"`
 	DocumentType      *documenttype.Actions      `actions:"documentType"`
 	Spaces            *spaces.Actions            `actions:"spaces"`
@@ -51,10 +49,9 @@ func NewActions(
 	isDevMode bool,
 	systemStatusChecker *systemstatus.SystemStatusChecker,
 ) *Actions {
-	commonActions := acommon.NewActions(infra)
-	taggingActions := tagging.NewActions(infra, commonActions)
-	browseActions := browse.NewActions(infra, commonActions, taggingActions)
-	documentTypeActions := documenttype.NewActions(infra, commonActions)
+	taggingActions := tagging.NewActions(infra)
+	browseActions := browse.NewActions(infra, taggingActions)
+	documentTypeActions := documenttype.NewActions(infra)
 	spacesActions := spaces.NewActions(infra)
 	authActions := auth.NewActions(infra)
 	adminActions := admin.NewActions(infra)
@@ -64,7 +61,6 @@ func NewActions(
 		Dashboard: dashboard.NewActions(
 			infra,
 			tenantDBs,
-			commonActions,
 			authActions,
 			adminActions,
 			spacesActions,
@@ -72,15 +68,14 @@ func NewActions(
 		),
 		Browse:            browseActions,
 		Tagging:           taggingActions,
-		Inbox:             inbox.NewActions(infra, commonActions, browseActions),
-		Common:            commonActions,
+		Inbox:             inbox.NewActions(infra, browseActions),
 		DocumentType:      documentTypeActions,
 		Spaces:            spacesActions,
 		Auth:              authActions,
 		Property:          property.NewActions(infra),
-		OpenFile:          openfile.NewActions(infra, commonActions, tenantDBs, isDevMode),
+		OpenFile:          openfile.NewActions(infra, tenantDBs, isDevMode),
 		Admin:             adminActions,
-		ManageTags:        managetags.NewActions(infra, commonActions, taggingActions),
+		ManageTags:        managetags.NewActions(infra, taggingActions),
 		ManageTenantUsers: managetenantusers.NewActions(infra),
 		ManageSpaceUsers:  managespaceusers.NewActions(infra),
 		StaticPage:        staticpage.NewActions(infra),

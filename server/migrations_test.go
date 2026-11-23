@@ -169,7 +169,7 @@ func TestMigrateTenantDatabasesDoesNotLeaveMissingTenantDBsInMaintenanceMode(t *
 	)
 
 	serverx := &Server{}
-	serverx.migrateTenantDatabases(context.Background(), mainDB, tenantdbs.NewTenantDBs())
+	serverx.migrateTenantDatabases(context.Background(), mainDB, tenantdbs.NewTenantDBs(nil))
 
 	initializedTenant = mainDB.ReadWriteConn.Tenant.GetX(context.Background(), initializedTenant.ID)
 	if initializedTenant.MaintenanceModeEnabledAt != nil {

@@ -19,6 +19,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/fileversion"
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/enttenant/space"
+	"github.com/simpledms/simpledms/model/main/common/filesource"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -385,11 +386,12 @@ func uploadSpaceFile(
 ) *enttenant.File {
 	t.Helper()
 
-	prepared, err := harness.infra.FileSystem().PrepareFileUpload(
+	prepared, err := harness.infra.FileSystem().PrepareFileUploadWithSource(
 		spaceCtx,
 		filename,
 		parentDirID,
 		isInInbox,
+		filesource.WebInterface,
 	)
 	if err != nil {
 		t.Fatalf("prepare file upload: %v", err)
@@ -405,7 +407,11 @@ func uploadSpaceFile(
 		t.Fatalf("upload file: %v", err)
 	}
 
-	err = harness.infra.FileSystem().FinalizePreparedUpload(spaceCtx, prepared, uploadResult)
+	err = harness.infra.FileSystem().FinalizePreparedUploadWithoutMime(
+		spaceCtx,
+		prepared,
+		uploadResult,
+	)
 	if err != nil {
 		t.Fatalf("finalize file upload: %v", err)
 	}

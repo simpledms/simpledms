@@ -9,51 +9,23 @@
             "fuzzy": true
         },
         {
-            "id": "You must be signed in to unlock the app.",
-            "message": "You must be signed in to unlock the app.",
-            "translation": "Vous devez être connecté pour déverrouiller l'app.",
+            "id": "You must be signed in to change the passphrase.",
+            "message": "You must be signed in to change the passphrase.",
+            "translation": "Vous devez être connecté pour changer la phrase secrète.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
-            "id": "You must be an admin to unlock the app.",
-            "message": "You must be an admin to unlock the app.",
-            "translation": "Vous devez être administrateur pour déverrouiller l'application.",
-            "translatorComment": "Translated from English by Junie",
+            "id": "You must be an admin to change the passphrase.",
+            "message": "You must be an admin to change the passphrase.",
+            "translation": "Vous devez être administrateur pour changer la phrase secrète.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
             "id": "Passphrase changed.",
             "message": "Passphrase changed.",
             "translation": "Phrase secrète modifiée.",
-            "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
-            "id": "Initialize app",
-            "message": "Initialize app",
-            "translation": "Initialiser l'app",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Initialize",
-            "message": "Initialize",
-            "translation": "Initialiser",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Passphrases do not match.",
-            "message": "Passphrases do not match.",
-            "translation": "Les phrases secrètes ne correspondent pas.",
-            "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
-            "id": "App initialized.",
-            "message": "App initialized.",
-            "translation": "Application initialisée.",
             "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
@@ -69,6 +41,20 @@
             "message": "Remove",
             "translation": "Supprimer",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be signed in to remove the passphrase.",
+            "message": "You must be signed in to remove the passphrase.",
+            "translation": "Vous devez être connecté pour supprimer la phrase secrète.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to remove the passphrase.",
+            "message": "You must be an admin to remove the passphrase.",
+            "translation": "Vous devez être administrateur pour supprimer la phrase secrète.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -166,27 +152,6 @@
             "message": "Set organization upload limit",
             "translation": "Définir la limite d'envoi de l'organisation",
             "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Unlock app",
-            "message": "Unlock app",
-            "translation": "Déverrouiller l'application",
-            "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
-            "id": "Unlock",
-            "message": "Unlock",
-            "translation": "Déverrouiller",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "App unlocked.",
-            "message": "App unlocked.",
-            "translation": "Application déverrouillée.",
-            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -318,7 +283,9 @@
         {
             "id": "Request payload is too large.",
             "message": "Request payload is too large.",
-            "translation": ""
+            "translation": "La charge utile de la requête est trop volumineuse.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid request payload.",
@@ -1142,13 +1109,6 @@
             "fuzzy": true
         },
         {
-            "id": "File not found.",
-            "message": "File not found.",
-            "translation": "Fichier introuvable.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "Move",
             "message": "Move",
             "translation": "Déplacer",
@@ -1376,20 +1336,6 @@
             "fuzzy": true
         },
         {
-            "id": "Name",
-            "message": "Name",
-            "translation": "Nom",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Type",
-            "message": "Type",
-            "translation": "Type",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "Metadata",
             "message": "Metadata",
             "translation": "Métadonnées",
@@ -1397,44 +1343,9 @@
             "fuzzy": true
         },
         {
-            "id": "Date",
-            "message": "Date",
-            "translation": "Date",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Size",
-            "message": "Size",
-            "translation": "Taille",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "Tags",
             "message": "Tags",
             "translation": "Tags",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "No data available.",
-            "message": "No data available.",
-            "translation": "Aucune donnée disponible.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Yes",
-            "message": "Yes",
-            "translation": "Oui",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "No",
-            "message": "No",
-            "translation": "Non",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -1690,6 +1601,34 @@
             "id": "Table",
             "message": "Table",
             "translation": "Tableau",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Name",
+            "message": "Name",
+            "translation": "Nom",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Type",
+            "message": "Type",
+            "translation": "Type",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Date",
+            "message": "Date",
+            "translation": "Date",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Size",
+            "message": "Size",
+            "translation": "Taille",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -1950,34 +1889,6 @@
             "fuzzy": true
         },
         {
-            "id": "Best match",
-            "message": "Best match",
-            "translation": "Meilleure correspondance",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Newest first",
-            "message": "Newest first",
-            "translation": "Le plus récent d'abord",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Oldest first",
-            "message": "Oldest first",
-            "translation": "Le plus ancien d'abord",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Sort by name",
-            "message": "Sort by name",
-            "translation": "Trier par nom",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "Unzip",
             "message": "Unzip",
             "translation": "Décompresser",
@@ -2138,6 +2049,34 @@
             "fuzzy": true
         },
         {
+            "id": "File not found.",
+            "message": "File not found.",
+            "translation": "Fichier introuvable.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Yes",
+            "message": "Yes",
+            "translation": "Oui",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "No",
+            "message": "No",
+            "translation": "Non",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "No data available.",
+            "message": "No data available.",
+            "translation": "Aucune donnée disponible.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "Move file",
             "message": "Move file",
             "translation": "Déplacer le fichier",
@@ -2173,6 +2112,34 @@
             "message": "Home",
             "translation": "Accueil",
             "translatorComment": "Translated from English by Junie",
+            "fuzzy": true
+        },
+        {
+            "id": "Best match",
+            "message": "Best match",
+            "translation": "Meilleure correspondance",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Newest first",
+            "message": "Newest first",
+            "translation": "Le plus récent d'abord",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Oldest first",
+            "message": "Oldest first",
+            "translation": "Le plus ancien d'abord",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Sort by name",
+            "message": "Sort by name",
+            "translation": "Trier par nom",
+            "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {
@@ -2692,13 +2659,6 @@
             "id": "The app is unlocked and not protected by a passphrase.",
             "message": "The app is unlocked and not protected by a passphrase.",
             "translation": "L'application est déverrouillée et n'est pas protégée par une phrase secrète.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "The app is locked.",
-            "message": "The app is locked.",
-            "translation": "L'application est verrouillée.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -4108,12 +4068,16 @@
         {
             "id": "Invalid OpenCloud permission ID.",
             "message": "Invalid OpenCloud permission ID.",
-            "translation": ""
+            "translation": "Identifiant d'autorisation OpenCloud invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid OpenCloud public link.",
             "message": "Invalid OpenCloud public link.",
-            "translation": ""
+            "translation": "Lien public OpenCloud invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": [
@@ -4135,7 +4099,9 @@
         {
             "id": "A file shared from OpenCloud is ready to import.",
             "message": "A file shared from OpenCloud is ready to import.",
-            "translation": ""
+            "translation": "Un fichier partagé depuis OpenCloud est prêt à être importé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Download and continue",
@@ -4742,7 +4708,9 @@
         {
             "id": "Form is too large.",
             "message": "Form is too large.",
-            "translation": ""
+            "translation": "Le formulaire est trop volumineux.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Cannot parse form.",
@@ -4876,6 +4844,13 @@
             "message": "Application passphrase",
             "translation": "Phrase secrète de l’application",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Unlock app",
+            "message": "Unlock app",
+            "translation": "Déverrouiller l'application",
+            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -5147,19 +5122,14 @@
         {
             "id": "Cleanup pending",
             "message": "Cleanup pending",
-            "translation": ""
+            "translation": "Nettoyage en attente",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Confirm new passphrase",
             "message": "Confirm new passphrase",
             "translation": "Confirmer la nouvelle phrase secrète",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Confirm passphrase",
-            "message": "Confirm passphrase",
-            "translation": "Confirmer la phrase secrète",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -5180,7 +5150,9 @@
         {
             "id": "Created destination",
             "message": "Created destination",
-            "translation": ""
+            "translation": "Destination créée",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Credential status values",
@@ -5283,7 +5255,9 @@
         {
             "id": "Failed",
             "message": "Failed",
-            "translation": ""
+            "translation": "Échec",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Field",
@@ -5302,7 +5276,9 @@
         {
             "id": "File type",
             "message": "File type",
-            "translation": ""
+            "translation": "Type de fichier",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Filename",
@@ -5496,7 +5472,9 @@
         {
             "id": "Mcp",
             "message": "Mcp",
-            "translation": ""
+            "translation": "MCP",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Malta",
@@ -5634,13 +5612,8 @@
         {
             "id": "Pwaos open",
             "message": "Pwaos open",
-            "translation": ""
-        },
-        {
-            "id": "Passphrase",
-            "message": "Passphrase",
-            "translation": "Phrase secrète",
-            "translatorComment": "Translated from English by Codex",
+            "translation": "Ouvrir avec",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -5688,7 +5661,9 @@
         {
             "id": "Processing",
             "message": "Processing",
-            "translation": ""
+            "translation": "En cours de traitement",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Push url",
@@ -5700,7 +5675,9 @@
         {
             "id": "Ready",
             "message": "Ready",
-            "translation": ""
+            "translation": "Prêt",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Role",
@@ -5859,7 +5836,9 @@
         {
             "id": "Url import",
             "message": "Url import",
-            "translation": ""
+            "translation": "Import URL",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Unit",
@@ -5871,17 +5850,23 @@
         {
             "id": "Unknown legacy",
             "message": "Unknown legacy",
-            "translation": ""
+            "translation": "Inconnu",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Upload token",
             "message": "Upload token",
-            "translation": ""
+            "translation": "Jeton de téléversement",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Uploading",
             "message": "Uploading",
-            "translation": ""
+            "translation": "Téléversement en cours",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "User",
@@ -5928,12 +5913,16 @@
         {
             "id": "Web dav",
             "message": "Web dav",
-            "translation": ""
+            "translation": "WebDAV",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Web interface",
             "message": "Web interface",
-            "translation": ""
+            "translation": "Interface web",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Properties",
@@ -6009,20 +5998,6 @@
             "id": "Registration successful, please check your emails for your password.",
             "message": "Registration successful, please check your emails for your password.",
             "translation": "Inscription réussie, veuillez vérifier vos e-mails pour votre mot de passe.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Turnstile site key",
-            "message": "Turnstile site key",
-            "translation": "Clé de site Turnstile",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Turnstile secret",
-            "message": "Turnstile secret",
-            "translation": "Clé secrète Turnstile",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -6570,7 +6545,9 @@
         {
             "id": "MCP credential cannot write.",
             "message": "MCP credential cannot write.",
-            "translation": ""
+            "translation": "L'identifiant MCP n'a pas d'accès en écriture.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid MCP credential.",
@@ -6583,13 +6560,6 @@
             "id": "An account with this email address already exists. Please sign in or reset your password.",
             "message": "An account with this email address already exists. Please sign in or reset your password.",
             "translation": "Un compte avec cette adresse e-mail existe déjà. Connecte-toi ou réinitialise ton mot de passe.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "App is already unlocked.",
-            "message": "App is already unlocked.",
-            "translation": "L'application est déjà déverrouillée.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -6638,32 +6608,44 @@
         {
             "id": "Runtime",
             "message": "Runtime",
-            "translation": ""
+            "translation": "Environnement d'exécution",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Listen port",
             "message": "Listen port",
-            "translation": ""
+            "translation": "Port d'écoute",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Data directory",
             "message": "Data directory",
-            "translation": ""
+            "translation": "Répertoire de données",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Trusted proxy CIDRs",
             "message": "Trusted proxy CIDRs",
-            "translation": ""
+            "translation": "CIDR des proxys de confiance",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Startup environment overrides",
             "message": "Startup environment overrides",
-            "translation": ""
+            "translation": "Remplacements par variables d'environnement au démarrage",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "These additional environment values were captured at startup. Unset values use component defaults; invalid overrides may fall back to defaults. Development settings apply only in development mode. Passwords and the profiling path are shown only as set or not set.",
             "message": "These additional environment values were captured at startup. Unset values use component defaults; invalid overrides may fall back to defaults. Development settings apply only in development mode. Passwords and the profiling path are shown only as set or not set.",
-            "translation": ""
+            "translation": "Ces valeurs d'environnement supplémentaires ont été relevées au démarrage. Les valeurs non définies utilisent les valeurs par défaut des composants ; les remplacements invalides peuvent revenir aux valeurs par défaut. Les paramètres de développement ne s'appliquent qu'en mode développement. Les mots de passe et le chemin de profilage sont uniquement affichés comme définis ou non définis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "General",
@@ -6689,7 +6671,9 @@
         {
             "id": "WebAuthn relying party name",
             "message": "WebAuthn relying party name",
-            "translation": ""
+            "translation": "Nom de la partie de confiance WebAuthn",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Passphrase protection",
@@ -6778,42 +6762,58 @@
         {
             "id": "Current request",
             "message": "Current request",
-            "translation": ""
+            "translation": "Requête actuelle",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Open this page through your reverse proxy. The direct peer should be your proxy, the resolved client IP should be your client address, and the detected protocol should be HTTPS when you access the site over HTTPS. Received forwarded headers alone do not prove that the proxy is trusted.",
             "message": "Open this page through your reverse proxy. The direct peer should be your proxy, the resolved client IP should be your client address, and the detected protocol should be HTTPS when you access the site over HTTPS. Received forwarded headers alone do not prove that the proxy is trusted.",
-            "translation": ""
+            "translation": "Ouvrez cette page via votre reverse proxy. Le pair direct doit être votre proxy, l'IP client résolue doit être votre adresse client et le protocole détecté doit être HTTPS lorsque vous accédez au site en HTTPS. Les en-têtes forwarded reçus ne prouvent pas à eux seuls que le proxy est de confiance.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Direct peer",
             "message": "Direct peer",
-            "translation": ""
+            "translation": "Pair direct",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Resolved client IP",
             "message": "Resolved client IP",
-            "translation": ""
+            "translation": "IP client résolue",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Detected protocol",
             "message": "Detected protocol",
-            "translation": ""
+            "translation": "Protocole détecté",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Direct TLS connection",
             "message": "Direct TLS connection",
-            "translation": ""
+            "translation": "Connexion TLS directe",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Received X-Forwarded-For",
             "message": "Received X-Forwarded-For",
-            "translation": ""
+            "translation": "X-Forwarded-For reçu",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Received X-Forwarded-Proto",
             "message": "Received X-Forwarded-Proto",
-            "translation": ""
+            "translation": "X-Forwarded-Proto reçu",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Turnstile",
@@ -6952,13 +6952,6 @@
             "id": "SSL/TLS",
             "message": "SSL/TLS",
             "translation": "SSL/TLS",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "No storage is configured. Files cannot be uploaded.",
-            "message": "No storage is configured. Files cannot be uploaded.",
-            "translation": "Aucun stockage n’est configuré. Les fichiers ne peuvent pas être téléversés.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -7398,7 +7391,9 @@
         {
             "id": "Unsupported URL source.",
             "message": "Unsupported URL source.",
-            "translation": ""
+            "translation": "Source d'URL non prise en charge.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Could not download file from URL.",
@@ -7550,27 +7545,37 @@
         {
             "id": "OpenCloud import is not configured.",
             "message": "OpenCloud import is not configured.",
-            "translation": ""
+            "translation": "L'import OpenCloud n'est pas configuré.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "OpenCloud import is not configured correctly.",
             "message": "OpenCloud import is not configured correctly.",
-            "translation": ""
+            "translation": "L'import OpenCloud n'est pas correctement configuré.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "OpenCloud import requires HTTPS.",
             "message": "OpenCloud import requires HTTPS.",
-            "translation": ""
+            "translation": "L'import OpenCloud nécessite HTTPS.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "OpenCloud callback origin is required.",
             "message": "OpenCloud callback origin is required.",
-            "translation": ""
+            "translation": "L'origine de callback OpenCloud est requise.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid OpenCloud callback origin.",
             "message": "Invalid OpenCloud callback origin.",
-            "translation": ""
+            "translation": "Origine de callback OpenCloud invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Too many redirects.",
@@ -7994,27 +7999,35 @@
         {
             "id": "Invalid download range.",
             "message": "Invalid download range.",
-            "translation": ""
+            "translation": "Plage de téléchargement invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "A version number is required for download continuation.",
             "message": "A version number is required for download continuation.",
-            "translation": ""
+            "translation": "Un numéro de version est requis pour reprendre le téléchargement.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "File version not found.",
             "message": "File version not found.",
-            "translation": ""
+            "translation": "Version du fichier introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "File must be filed before organization.",
             "message": "File must be filed before organization.",
-            "translation": ""
+            "translation": "Le fichier doit être classé avant de pouvoir être organisé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Cannot organize the Space root folder.",
             "message": "Cannot organize the Space root folder.",
-            "translation": "Impossible de classer le dossier racine du Space.",
+            "translation": "Impossible d'organiser le dossier racine du Space.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -8136,12 +8149,16 @@
         {
             "id": "Invalid file recovery location.",
             "message": "Invalid file recovery location.",
-            "translation": ""
+            "translation": "Emplacement de récupération du fichier invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid storage filename.",
             "message": "Invalid storage filename.",
-            "translation": ""
+            "translation": "Nom de fichier de stockage invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Storage path is empty.",
@@ -8189,19 +8206,19 @@
             "fuzzy": true
         },
         {
+            "id": "Filename already exists.",
+            "message": "Filename already exists.",
+            "translation": "Le nom de fichier existe déjà.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": [
                 "couldNotSaveFileMessage",
                 "Could not save file."
             ],
             "message": "Could not save file.",
             "translation": "Impossible d'enregistrer le fichier.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Filename already exists.",
-            "message": "Filename already exists.",
-            "translation": "Le nom de fichier existe déjà.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -8285,7 +8302,9 @@
         {
             "id": "A file with this name already exists in the destination.",
             "message": "A file with this name already exists in the destination.",
-            "translation": ""
+            "translation": "Un fichier portant ce nom existe déjà dans la destination.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invoice",
@@ -8857,32 +8876,44 @@
         {
             "id": "Value does not match the field type.",
             "message": "Value does not match the field type.",
-            "translation": ""
+            "translation": "La valeur ne correspond pas au type de champ.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid field filter.",
             "message": "Invalid field filter.",
-            "translation": ""
+            "translation": "Filtre de champ invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid field filter range.",
             "message": "Invalid field filter range.",
-            "translation": ""
+            "translation": "Plage du filtre de champ invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Date value is required.",
             "message": "Date value is required.",
-            "translation": ""
+            "translation": "Une valeur de date est requise.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Money value is out of range.",
             "message": "Money value is out of range.",
-            "translation": ""
+            "translation": "La valeur monétaire est hors limites.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Number value is out of range.",
             "message": "Number value is out of range.",
-            "translation": ""
+            "translation": "La valeur numérique est hors limites.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Cannot add a tag group as child.",
@@ -8894,17 +8925,23 @@
         {
             "id": "Tag groups cannot be assigned.",
             "message": "Tag groups cannot be assigned.",
-            "translation": ""
+            "translation": "Les groupes de Tags ne peuvent pas être attribués.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Tag is still assigned to files.",
             "message": "Tag is still assigned to files.",
-            "translation": ""
+            "translation": "Le Tag est encore attribué à des fichiers.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "File or Tag not found.",
             "message": "File or Tag not found.",
-            "translation": ""
+            "translation": "Fichier ou Tag introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Destination must be a Tag group.",
@@ -8923,7 +8960,9 @@
         {
             "id": "System administrator sign-in is required.",
             "message": "System administrator sign-in is required.",
-            "translation": ""
+            "translation": "Une connexion en tant qu'administrateur système est requise.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Cannot delete an entity still in use.",
@@ -8947,24 +8986,10 @@
             "fuzzy": true
         },
         {
-            "id": "You are not signed in. Please sign in to continue.",
-            "message": "You are not signed in. Please sign in to continue.",
-            "translation": "Vous n'êtes pas connecté. Veuillez vous connecter pour continuer.",
-            "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
             "id": "Could not parse url.",
             "message": "Could not parse url.",
             "translation": "Impossible d'analyser l'URL.",
             "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
-            "id": "Please register a passkey to continue.",
-            "message": "Please register a passkey to continue.",
-            "translation": "Veuillez enregistrer un Passkey pour continuer.",
-            "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {
@@ -9012,32 +9037,44 @@
         {
             "id": "File ID and Tag ID are required.",
             "message": "File ID and Tag ID are required.",
-            "translation": ""
+            "translation": "L'identifiant du fichier et l'identifiant du Tag sont requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Tag not found.",
             "message": "Tag not found.",
-            "translation": ""
+            "translation": "Tag introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "File ID and field ID are required.",
             "message": "File ID and field ID are required.",
-            "translation": ""
+            "translation": "L'identifiant du fichier et l'identifiant du champ sont requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Field not found.",
             "message": "Field not found.",
-            "translation": ""
+            "translation": "Champ introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Exactly one typed value is required.",
             "message": "Exactly one typed value is required.",
-            "translation": ""
+            "translation": "Exactement une valeur typée est requise.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Date must use YYYY-MM-DD.",
             "message": "Date must use YYYY-MM-DD.",
-            "translation": ""
+            "translation": "La date doit utiliser le format YYYY-MM-DD.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "File ID is required.",
@@ -9049,12 +9086,16 @@
         {
             "id": "File ID and document type ID are required.",
             "message": "File ID and document type ID are required.",
-            "translation": ""
+            "translation": "L'identifiant du fichier et l'identifiant du type de document sont requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Document type not found.",
             "message": "Document type not found.",
-            "translation": ""
+            "translation": "Type de document introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid page or search range.",
@@ -9073,122 +9114,170 @@
         {
             "id": "Parent directory ID and name are required.",
             "message": "Parent directory ID and name are required.",
-            "translation": ""
+            "translation": "L'identifiant du répertoire parent et le nom sont requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid filing input.",
             "message": "Invalid filing input.",
-            "translation": ""
+            "translation": "Saisie de classement invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid search input.",
             "message": "Invalid search input.",
-            "translation": ""
+            "translation": "Saisie de recherche invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Field filter text is too long.",
             "message": "Field filter text is too long.",
-            "translation": ""
+            "translation": "Le texte du filtre de champ est trop long.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid page range.",
             "message": "Invalid page range.",
-            "translation": ""
+            "translation": "Plage de pagination invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid Tag filter.",
             "message": "Invalid Tag filter.",
-            "translation": ""
+            "translation": "Filtre de Tag invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid base64 content.",
             "message": "Invalid base64 content.",
-            "translation": ""
+            "translation": "Contenu base64 invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "A file with this name already exists.",
             "message": "A file with this name already exists.",
-            "translation": ""
+            "translation": "Un fichier portant ce nom existe déjà.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Metadata already exists or is still in use.",
             "message": "Metadata already exists or is still in use.",
-            "translation": ""
+            "translation": "Les métadonnées existent déjà ou sont encore utilisées.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Metadata upgrade is still in progress.",
             "message": "Metadata upgrade is still in progress.",
-            "translation": ""
+            "translation": "La mise à niveau des métadonnées est encore en cours.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Tag group not found.",
             "message": "Tag group not found.",
-            "translation": ""
+            "translation": "Groupe de Tags introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Document type ID is required.",
             "message": "Document type ID is required.",
-            "translation": ""
+            "translation": "L'identifiant du type de document est requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Metadata identifiers are unavailable.",
             "message": "Metadata identifiers are unavailable.",
-            "translation": ""
+            "translation": "Les identifiants des métadonnées ne sont pas disponibles.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Name must contain 1 to 300 characters.",
             "message": "Name must contain 1 to 300 characters.",
-            "translation": ""
+            "translation": "Le nom doit contenir entre 1 et 300 caractères.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "A public metadata ID is required.",
             "message": "A public metadata ID is required.",
-            "translation": ""
+            "translation": "Un identifiant public de métadonnées est requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid Tag type.",
             "message": "Invalid Tag type.",
-            "translation": ""
+            "translation": "Type de Tag invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Field unit is too long.",
             "message": "Field unit is too long.",
-            "translation": ""
+            "translation": "L'unité du champ est trop longue.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid field type.",
             "message": "Invalid field type.",
-            "translation": ""
+            "translation": "Type de champ invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Exactly one Tag ID or field ID is required.",
             "message": "Exactly one Tag ID or field ID is required.",
-            "translation": ""
+            "translation": "Exactement un identifiant de Tag ou un identifiant de champ est requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Document type attribute not found.",
             "message": "Document type attribute not found.",
-            "translation": ""
+            "translation": "Attribut du type de document introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Select between 1 and 64 document type templates.",
             "message": "Select between 1 and 64 document type templates.",
-            "translation": ""
+            "translation": "Sélectionnez entre 1 et 64 modèles de type de document.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Invalid note text range.",
             "message": "Invalid note text range.",
-            "translation": ""
+            "translation": "Plage de texte de la note invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Document and note IDs are required.",
             "message": "Document and note IDs are required.",
-            "translation": ""
+            "translation": "Les identifiants du document et de la note sont requis.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Note title or body is too long.",
             "message": "Note title or body is too long.",
-            "translation": ""
+            "translation": "Le titre ou le corps de la note est trop long.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Manage Space",
@@ -9316,21 +9405,18 @@
             "fuzzy": true
         },
         {
-            "id": "You are not allowed to access the requested resource.",
-            "message": "You are not allowed to access the requested resource.",
-            "translation": "Vous n'êtes pas autorisé à accéder à la ressource demandée.",
-            "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
             "id": "Space context not found.",
             "message": "Space context not found.",
-            "translation": ""
+            "translation": "Contexte du Space introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Could not verify access.",
             "message": "Could not verify access.",
-            "translation": ""
+            "translation": "Impossible de vérifier l'accès.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Could not start transaction.",

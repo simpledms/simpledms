@@ -108,7 +108,7 @@ func TestApplyOCRMarkdownxProcessesFilesCreatedBeforeMarkdownColumns(t *testing.
 
 	ctx, tenantDB := newOCRMarkdownTestDB(t)
 	mainDB := newTestMainDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	createTestTenant(t, mainDB, 1, time.Now())
 	tenantDBs.Store(1, tenantDB)
 	// the markdown columns are NULL, as for files created before they were added
@@ -127,7 +127,7 @@ func TestApplyOCRxReprocessesSearchContentDerivedFromMarkdown(t *testing.T) {
 
 	ctx, tenantDB := newOCRMarkdownTestDB(t)
 	mainDB := newTestMainDB(t)
-	tenantDBs := tenantdbs.NewTenantDBs()
+	tenantDBs := tenantdbs.NewTenantDBs(nil)
 	createTestTenant(t, mainDB, 1, time.Now())
 	tenantDBs.Store(1, tenantDB)
 	// too large, so that processing a selected file only marks it as done

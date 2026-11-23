@@ -64,7 +64,7 @@ func RemoveAccountFromTenant(
 
 func softDeleteOwningAccount(
 	ctx ctxx.Context,
-	repository AccountLifecycleRepository,
+	repository *EntAccountLifecycleRepository,
 	accountID int64,
 ) error {
 	accountx, err := repository.ActiveAccountByID(ctx, accountID)
@@ -89,7 +89,7 @@ func softDeleteOwningAccount(
 
 func invalidateSessionsIfNoActiveTenantAssignment(
 	ctx ctxx.Context,
-	repository AccountLifecycleRepository,
+	repository *EntAccountLifecycleRepository,
 	accountID int64,
 ) error {
 	accountx, err := repository.ActiveAccountByID(ctx, accountID)

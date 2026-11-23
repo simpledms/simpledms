@@ -11,16 +11,12 @@ import (
 )
 
 type TagService struct {
-	repository TagRepository
+	repository *EntTagRepository
 }
 
 func NewTagService() *TagService {
-	return NewTagServiceWithRepository(NewEntTagRepository())
-}
-
-func NewTagServiceWithRepository(repository TagRepository) *TagService {
 	return &TagService{
-		repository: repository,
+		repository: NewEntTagRepository(),
 	}
 }
 

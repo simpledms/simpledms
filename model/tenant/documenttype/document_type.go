@@ -92,7 +92,7 @@ func ImportFromLibrary(ctx ctxx.Context, templateKeys []string) error {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Please select at least one document type.")
 	}
 
-	return service.ImportBuiltinDocumentTypes(ctx, templateKeys, true)
+	return service.ImportBuiltinDocumentTypes(ctx, templateKeys)
 }
 
 func (qq *DocumentType) CreateTagAttribute(

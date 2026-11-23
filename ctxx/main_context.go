@@ -10,8 +10,10 @@ import (
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/i18n"
+	"github.com/simpledms/simpledms/model/main/tenantaccess"
 )
 
 type MainContext struct {
@@ -77,8 +79,22 @@ func (qq *MainContext) ReadOnlyAccountSpacesByTenant(
 		return nil, fmt.Errorf("failed to query tenants for account %d: %w", qq.Account.ID, err)
 	}
 
+	tenantAccessService := tenantaccess.NewTenantAccessService()
 	currentTenantCtx, hasCurrentTenant := TenantCtx(requestCtx)
 	for _, tenantx := range tenants {
+		// QueryTenants ignores expiry and deletion; list only tenants the router lets the
+		// account enter, see execution.ScopeResolver
+		hasAccess, err := tenantAccessService.HasActiveTenantAssignmentForTenant(
+			qq, qq.MainTx, qq.Account.ID, tenantx.ID,
+		)
+		if err != nil {
+			log.Println(err)
+			return nil, fmt.Errorf("failed to check access to tenant %d: %w", tenantx.ID, err)
+		}
+		if !hasAccess {
+			continue
+		}
+
 		if hasCurrentTenant && currentTenantCtx.Tenant.ID == tenantx.ID {
 			spaces, err := currentTenantCtx.TTx.Space.Query().All(currentTenantCtx)
 			if err != nil && !enttenant.IsNotFound(err) {
@@ -111,8 +127,18 @@ func (qq *MainContext) readOnlySpacesForTenant(tenantx *entmain.Tenant) ([]*entt
 		return nil, fmt.Errorf("failed to start transaction for tenant %d: %w", tenantx.ID, err)
 	}
 
+	// same tenant user lookup as execution.ScopeResolver; an account without an active tenant
+	// user cannot enter the tenant, so its Spaces are not listed
+	userx, err := tenantTx.User.Query().
+		Where(user.AccountID(qq.Account.ID), user.DeletedAtIsNil()).
+		Only(qq)
+	if err != nil {
+		qq.rollbackTenantTx(tenantTx, tenantx.ID)
+		return nil, fmt.Errorf("failed to query user for tenant %d: %w", tenantx.ID, err)
+	}
+
 	// necessary for permissions
-	tenantCtx := NewTenantContext(qq, tenantTx, tenantx, true)
+	tenantCtx := NewTenantContextWithUser(qq, tenantTx, tenantx, userx, true)
 
 	// spaces = append(spaces, tenantDB.Space.Query().AllX(ctx)...)
 	spaces, err := tenantTx.Space.Query().All(tenantCtx)

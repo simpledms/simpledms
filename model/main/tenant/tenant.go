@@ -58,14 +58,6 @@ func (qq *Tenant) Init(
 	metaPath string,
 	migrationsTenantFS fs.FS,
 ) (*sqlx.TenantDB, error) {
-	// create directories
-	storagePath := pathx.StoragePath(metaPath, qq.Data.PublicID.String())
-	err := os.MkdirAll(storagePath, 0777)
-	if err != nil {
-		log.Println(err)
-		return nil, err
-	}
-
 	if encryptor.NilableX25519MainIdentity == nil {
 		return nil, e.NewHTTPErrorf(http.StatusInternalServerError, "App not unlocked yet. Please try again later.")
 	}
@@ -181,7 +173,7 @@ func (qq *Tenant) ExecuteDBMigrations(
 		// if auto migration fails because of foreign key constraint violation,
 		// just create migration scripts and execute them manually
 		if err := addMetadataPublicIDColumns(ctx, tenantDB); err != nil {
-			log.Fatalf("failed creating schema columns: %v", err)
+			log.Printf("failed creating schema columns: %v", err)
 			return err
 		}
 		if err := tenantDB.ReadWriteConn.Schema.Create(
@@ -191,8 +183,7 @@ func (qq *Tenant) ExecuteDBMigrations(
 			entx.WithFileSourceDefault(),
 			entx.WithInboxTransferDefault(),
 		); err != nil {
-			// fatal only in dev mode
-			log.Fatalf("failed creating schema resources: %v", err)
+			log.Printf("failed creating schema resources: %v", err)
 			return err
 		}
 	} else {
@@ -359,39 +350,74 @@ func (qq *Tenant) initDB(
 	err = qq.ExecuteDBMigrations(devMode, metaPath, migrationsTenantFS, tenantClient)
 	if err != nil {
 		log.Println(err)
-		return nil, err
+		return nil, errors.Join(err, tenantClient.Close())
 	}
 
 	// create users in tenant db before the tenant is marked as initialized, because users of an
 	// initialized tenant are allowed to access it; users created by an interrupted earlier
 	// attempt are kept
-	accounts := qq.Data.QueryAccounts().WithTenantAssignment().AllX(ctx)
+	if err := qq.createUsers(ctx, tenantClient); err != nil {
+		log.Println(err)
+		return nil, errors.Join(err, tenantClient.Close())
+	}
+
+	_, err = qq.Data.Update().
+		SetInitializedAt(time.Now()).
+		SetX25519IdentityEncrypted(entx.NewEncryptedX25519Identity(tenantIdentity)).
+		ClearMaintenanceModeEnabledAt().
+		Save(ctx)
+	if err != nil {
+		log.Println(err)
+		return nil, errors.Join(err, tenantClient.Close())
+	}
+
+	return tenantClient, nil
+}
+
+// createUsers creates the tenant DB users of the tenant's accounts that have none yet.
+func (qq *Tenant) createUsers(ctx context.Context, tenantClient *sqlx.TenantDB) error {
+	// only the assignment to this tenant; the account may belong to other tenants too
+	accounts, err := qq.Data.QueryAccounts().
+		WithTenantAssignment(func(query *entmain.TenantAccountAssignmentQuery) {
+			query.Where(tenantaccountassignment.TenantID(qq.Data.ID))
+		}).
+		All(ctx)
+	if err != nil {
+		return err
+	}
 	for _, accountx := range accounts {
-		if len(accountx.Edges.TenantAssignment) == 0 || len(accountx.Edges.TenantAssignment) > 1 {
-			// should never happen, should always be one
-			log.Printf("account %d has %d tenant assignments", accountx.ID, len(accountx.Edges.TenantAssignment))
+		if len(accountx.Edges.TenantAssignment) != 1 {
+			// should never happen, an account is assigned to a tenant once
+			log.Printf(
+				"account %d has %d assignments to tenant %d",
+				accountx.ID,
+				len(accountx.Edges.TenantAssignment),
+				qq.Data.ID,
+			)
 			continue
 		}
-		if tenantClient.ReadWriteConn.User.Query().Where(user.AccountID(accountx.ID)).ExistX(ctx) {
+		userExists, err := tenantClient.ReadWriteConn.User.Query().
+			Where(user.AccountID(accountx.ID)).
+			Exist(ctx)
+		if err != nil {
+			return err
+		}
+		if userExists {
 			continue
 		}
 
-		tenantClient.ReadWriteConn.User.Create().
+		_, err = tenantClient.ReadWriteConn.User.Create().
 			SetAccountID(accountx.ID).
 			SetRole(accountx.Edges.TenantAssignment[0].Role).
 			SetEmail(accountx.Email).
 			SetFirstName(accountx.FirstName).
 			SetLastName(accountx.LastName).
-			SaveX(ctx)
+			Save(ctx)
+		if err != nil {
+			return err
+		}
 	}
-
-	qq.Data.Update().
-		SetInitializedAt(time.Now()).
-		SetX25519IdentityEncrypted(entx.NewEncryptedX25519Identity(tenantIdentity)).
-		ClearMaintenanceModeEnabledAt().
-		SaveX(ctx)
-
-	return tenantClient, nil
+	return nil
 }
 
 func (qq *Tenant) Name() string {

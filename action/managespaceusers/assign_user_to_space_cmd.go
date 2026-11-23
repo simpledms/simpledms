@@ -31,7 +31,7 @@ type AssignUserToSpaceCmdFormData struct {
 type AssignUserToSpaceCmd struct {
 	infra           *common.Infra
 	actions         *Actions
-	spaceRepository spacemodel.SpaceRepository
+	spaceRepository *spacemodel.EntSpaceRepository
 	*actionx.Config
 	*autil.FormHelper[AssignUserToSpaceCmdData]
 }
@@ -69,8 +69,7 @@ func (qq *AssignUserToSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Requ
 		return e.NewHTTPErrorf(http.StatusForbidden, "You are not allowed to assign users to Spaces because you aren't the owner.")
 	}
 
-	err = spacemodel.NewSpaceWithRepository(ctx.SpaceCtx().Space, qq.spaceRepository).
-		AssignUser(ctx, data.UserID, data.Role)
+	err = spacemodel.NewSpace(ctx.SpaceCtx().Space).AssignUser(ctx, data.UserID, data.Role)
 	if err != nil {
 		return mapSpaceError(err)
 	}

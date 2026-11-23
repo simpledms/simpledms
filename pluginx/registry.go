@@ -28,19 +28,6 @@ func (qq *Registry) Plugins() []Plugin {
 	return append([]Plugin(nil), qq.plugins...)
 }
 
-func (qq *Registry) RegisterActions(reg Registrar) error {
-	for _, plugin := range qq.Plugins() {
-		hook, ok := plugin.(RegisterActionsHook)
-		if !ok {
-			continue
-		}
-		if err := hook.RegisterActions(reg); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
 // TODO add Position argument and call multiple times for different positions?
 func (qq *Registry) ExtendMenuItems(ctx ctxx.Context, items []*widget.MenuItem) []*widget.MenuItem {
 	for _, plugin := range qq.Plugins() {
@@ -50,34 +37,6 @@ func (qq *Registry) ExtendMenuItems(ctx ctxx.Context, items []*widget.MenuItem) 
 		}
 		// TODO does this work correctly if multiple plugins are registered?
 		items = hook.ExtendMenuItems(ctx, items)
-	}
-	return items
-}
-
-func (qq *Registry) ExtendNavigationDestinations(
-	ctx ctxx.Context,
-	destinations []*widget.NavigationDestination,
-) []*widget.NavigationDestination {
-	for _, plugin := range qq.Plugins() {
-		hook, ok := plugin.(ExtendNavigationDestinationsHook)
-		if !ok {
-			continue
-		}
-		destinations = hook.ExtendNavigationDestinations(ctx, destinations)
-	}
-	return destinations
-}
-
-func (qq *Registry) ExtendNavigationRailItems(
-	ctx ctxx.Context,
-	items []*widget.NavigationRailItem,
-) []*widget.NavigationRailItem {
-	for _, plugin := range qq.Plugins() {
-		hook, ok := plugin.(ExtendNavigationRailItemsHook)
-		if !ok {
-			continue
-		}
-		items = hook.ExtendNavigationRailItems(ctx, items)
 	}
 	return items
 }
@@ -95,17 +54,4 @@ func (qq *Registry) ExtendNavigationRailFooterItems(
 		items = hook.ExtendNavigationRailFooterItems(ctx, items, active)
 	}
 	return items
-}
-
-func (qq *Registry) EmitSignUp(ctx ctxx.Context, event SignUpEvent) error {
-	for _, plugin := range qq.Plugins() {
-		hook, ok := plugin.(OnSignUpHook)
-		if !ok {
-			continue
-		}
-		if err := hook.OnSignUp(ctx, event); err != nil {
-			return err
-		}
-	}
-	return nil
 }

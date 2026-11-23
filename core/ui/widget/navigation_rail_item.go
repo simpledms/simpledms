@@ -37,21 +37,6 @@ func NewNavigationRailLabel(key string, label string) *NavigationRailItem {
 	}
 }
 
-func NewNavigationRailItemFromDestination(destination *NavigationDestination) *NavigationRailItem {
-	if destination == nil {
-		return nil
-	}
-	return &NavigationRailItem{
-		HTMXAttrs: destination.HTMXAttrs,
-		Key:       firstNonEmpty(destination.Value, destination.Href, destination.Label),
-		Href:      destination.Href,
-		Label:     destination.Label,
-		Icon:      destination.Icon,
-		Value:     destination.Value,
-		IsActive:  destination.IsActive,
-	}
-}
-
 func (qq *NavigationRailItem) IsGroup() bool {
 	return len(qq.Children) > 0
 }
