@@ -42,32 +42,47 @@
 			"launch_type": "single-client",
 			"action": "/open-file/select-space/",
 			"accept": {
-				"image/*": [
-					".gif",
-					".png",
+				"image/gif": [
+					".gif"
+				],
+				"image/png": [
+					".png"
+				],
+				"image/jpeg": [
 					".jpeg",
 					".jpg"
 				],
-				"application/*": [
-					".zip",
-					".pdf",
-					".7z",
-					".json",
-					".odt",
-					".odf",
+				"application/zip": [
+					".zip"
+				],
+				"application/pdf": [
+					".pdf"
+				],
+				"application/x-7z-compressed": [
+					".7z"
+				],
+				"application/json": [
+					".json"
+				],
+				"application/vnd.oasis.opendocument.text": [
+					".odt"
+				],
+				"application/vnd.oasis.opendocument.spreadsheet": [
+					".ods"
+				],
+				"application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
 					".docx"
 				],
-				"text/*": [
-					".js",
-					".go"
+				"text/javascript": [
+					".js"
 				],
-				"audio/*": [
+				"audio/mpeg": [
 					".mp3"
 				],
-				"video/*": [
+				"video/mp4": [
 					".mp4"
 				],
-				"font/*": [
+				"font/woff": [
 					".woff"
 				]
 			}

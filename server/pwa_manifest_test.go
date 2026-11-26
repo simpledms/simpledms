@@ -4,8 +4,11 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"testing/fstest"
+
+	"github.com/simpledms/simpledms/ui/uix"
 )
 
 func TestPWAManifestHandlerMarksManifestNoIndex(t *testing.T) {
@@ -118,6 +121,47 @@ func TestPWAManifestBytesCachesResult(t *testing.T) {
 	manifestData = parseManifestData(t, manifestBytes)
 	if manifestData.Name != "First Name" {
 		t.Fatalf("expected cached name %q, got %q", "First Name", manifestData.Name)
+	}
+}
+
+// Chrome on Linux writes file handler MIME types into the user's shared MIME
+// database, so a wildcard such as "application/*" would become the system-wide
+// type of every listed extension.
+func TestPWAManifestFileHandlersDeclareOnlyConcreteMIMETypes(t *testing.T) {
+	assetsFS, err := uix.NewAssetsFS()
+	if err != nil {
+		t.Fatalf("assets fs: %v", err)
+	}
+
+	rw := httptest.NewRecorder()
+	NewPWAManifestHandler(assetsFS, false).Handler(
+		rw,
+		httptest.NewRequest(http.MethodGet, "/assets/manifest.json", nil),
+	)
+	if rw.Code != http.StatusOK {
+		t.Fatalf("status %d", rw.Code)
+	}
+
+	manifest := struct {
+		FileHandlers []struct {
+			Accept map[string][]string `json:"accept"`
+		} `json:"file_handlers"`
+	}{}
+	err = json.Unmarshal(rw.Body.Bytes(), &manifest)
+	if err != nil {
+		t.Fatalf("unmarshal manifest: %v", err)
+	}
+	if len(manifest.FileHandlers) == 0 {
+		t.Fatal("expected file handlers in manifest")
+	}
+
+	for _, fileHandler := range manifest.FileHandlers {
+		for mimeType := range fileHandler.Accept {
+			mediaType, subtype, found := strings.Cut(mimeType, "/")
+			if !found || mediaType == "" || subtype == "" || strings.Contains(mimeType, "*") {
+				t.Errorf("file handler accepts %q, want a concrete MIME type", mimeType)
+			}
+		}
 	}
 }
 
