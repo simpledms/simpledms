@@ -450,6 +450,18 @@ func init() {
 	webdavcredentialDescLabel := webdavcredentialFields[4].Descriptor()
 	// webdavcredential.LabelValidator is a validator for the "label" field. It is called by the builders before save.
 	webdavcredential.LabelValidator = webdavcredentialDescLabel.Validators[0].(func(string) error)
+	// webdavcredentialDescCanUploadToInbox is the schema descriptor for can_upload_to_inbox field.
+	webdavcredentialDescCanUploadToInbox := webdavcredentialFields[8].Descriptor()
+	// webdavcredential.DefaultCanUploadToInbox holds the default value on creation for the can_upload_to_inbox field.
+	webdavcredential.DefaultCanUploadToInbox = webdavcredentialDescCanUploadToInbox.Default.(bool)
+	// webdavcredentialDescCanReadInbox is the schema descriptor for can_read_inbox field.
+	webdavcredentialDescCanReadInbox := webdavcredentialFields[9].Descriptor()
+	// webdavcredential.DefaultCanReadInbox holds the default value on creation for the can_read_inbox field.
+	webdavcredential.DefaultCanReadInbox = webdavcredentialDescCanReadInbox.Default.(bool)
+	// webdavcredentialDescCanReadFiles is the schema descriptor for can_read_files field.
+	webdavcredentialDescCanReadFiles := webdavcredentialFields[10].Descriptor()
+	// webdavcredential.DefaultCanReadFiles holds the default value on creation for the can_read_files field.
+	webdavcredential.DefaultCanReadFiles = webdavcredentialDescCanReadFiles.Default.(bool)
 }
 
 const (

@@ -349,6 +349,9 @@ var schemaGraph = func() *sqlgraph.Schema {
 			webdavcredential.FieldUsername:           {Type: field.TypeString, Column: webdavcredential.FieldUsername},
 			webdavcredential.FieldSecretSalt:         {Type: field.TypeString, Column: webdavcredential.FieldSecretSalt},
 			webdavcredential.FieldSecretHash:         {Type: field.TypeString, Column: webdavcredential.FieldSecretHash},
+			webdavcredential.FieldCanUploadToInbox:   {Type: field.TypeBool, Column: webdavcredential.FieldCanUploadToInbox},
+			webdavcredential.FieldCanReadInbox:       {Type: field.TypeBool, Column: webdavcredential.FieldCanReadInbox},
+			webdavcredential.FieldCanReadFiles:       {Type: field.TypeBool, Column: webdavcredential.FieldCanReadFiles},
 			webdavcredential.FieldLastUsedAt:         {Type: field.TypeTime, Column: webdavcredential.FieldLastUsedAt},
 			webdavcredential.FieldRevokedAt:          {Type: field.TypeTime, Column: webdavcredential.FieldRevokedAt},
 			webdavcredential.FieldRevokedByAccountID: {Type: field.TypeInt64, Column: webdavcredential.FieldRevokedByAccountID},
@@ -2582,6 +2585,21 @@ func (f *WebDAVCredentialFilter) WhereSecretSalt(p entql.StringP) {
 // WhereSecretHash applies the entql string predicate on the secret_hash field.
 func (f *WebDAVCredentialFilter) WhereSecretHash(p entql.StringP) {
 	f.Where(p.Field(webdavcredential.FieldSecretHash))
+}
+
+// WhereCanUploadToInbox applies the entql bool predicate on the can_upload_to_inbox field.
+func (f *WebDAVCredentialFilter) WhereCanUploadToInbox(p entql.BoolP) {
+	f.Where(p.Field(webdavcredential.FieldCanUploadToInbox))
+}
+
+// WhereCanReadInbox applies the entql bool predicate on the can_read_inbox field.
+func (f *WebDAVCredentialFilter) WhereCanReadInbox(p entql.BoolP) {
+	f.Where(p.Field(webdavcredential.FieldCanReadInbox))
+}
+
+// WhereCanReadFiles applies the entql bool predicate on the can_read_files field.
+func (f *WebDAVCredentialFilter) WhereCanReadFiles(p entql.BoolP) {
+	f.Where(p.Field(webdavcredential.FieldCanReadFiles))
 }
 
 // WhereLastUsedAt applies the entql time.Time predicate on the last_used_at field.

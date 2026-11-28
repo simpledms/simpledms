@@ -12,8 +12,8 @@ The storage and recovery rules are specializations of the general
 [File Storage Safety Invariants](file_storage_safety.md), which apply to every file
 ingestion and storage path.
 
-WebDAV is an intake boundary. It is not a remotely browsable or editable view of
-the SimpleDMS document model.
+WebDAV is an intake boundary with optional read access. It is never a remotely editable view
+of the SimpleDMS document model.
 
 ## Credential Identity And Scope
 
@@ -197,14 +197,29 @@ and never expose partial files.
 
 ## DAV Namespace And Capabilities
 
-### Structural Namespace Only
+### Permissions Define The Namespace
 
-Rule: The endpoint exposes exactly `/` and `/Inbox/` as structural collections.
-Authenticated GET and HEAD probes of either collection return an empty `200`.
+Rule: A credential has immutable permissions chosen at creation: upload to Inbox, read Inbox,
+and read files, at least one of them. Upload or read Inbox adds `/Inbox/`; read files adds the
+read-only Files folder. Paths outside the credential's namespace return `404`. Credentials from
+before permissions existed are upload-only.
+
+Why: One account hands out upload-only keys to scanners and read keys to desktops; a key must
+never gain access its creator did not choose. See
+[ADR](../adrs/2026.11-webdav_read_access_permissions.md).
+
+Enforced in: immutable credential fields, `NewPermissions`, and the outer path visibility gate.
+
+Minimum regression tests: `TestCreateWebDAVCredentialCmdStoresChosenPermissions`,
+`TestWebDAVReadOnlyCredentialAcceptsOnlyReads`, and the upload-only protocol tests.
+
+### Structural Namespace Without Read Permission
+
+Rule: Without read permission, the endpoint exposes exactly `/` and `/Inbox/` as structural
+collections. Authenticated GET and HEAD probes of either collection return an empty `200`.
 PROPFIND of Inbox never lists DMS files, newly uploaded files, or active aliases.
 
-Why: WebDAV clients need a mountable structure, but the product capability is
-consume-only.
+Why: Upload-only clients need a mountable structure, but nothing to read.
 
 Enforced in: custom synthetic filesystem and structural PROPFIND behavior.
 
@@ -215,6 +230,46 @@ Minimum regression tests:
 - Inbox at every depth returns Inbox only;
 - structural GET/HEAD returns an empty `200`;
 - file PROPFIND returns no resource after successful PUT.
+
+### Read Access Shows Current Versions Only
+
+Rule: With read Inbox, `/Inbox/` lists the Space's Inbox files and serves their current version;
+the oldest file keeps a duplicate name and later ones are listed as `name.<public ID>.ext`. With
+read files, the Files folder mirrors the Space's non-Inbox folder tree and is listed in the
+credential owner's account language; every translation is accepted in paths. Reads use the
+privacy-filtered Space context, so deleted and unfinished files stay hidden. Listings take
+content type, size, and ETag from the stored version and never open storage.
+
+Why: A listed file that cannot be opened breaks file managers, and a listing must not decrypt
+every file.
+
+Enforced in: `webDAVSpaceReader`, `webDAVFileInfo`, and `Handler.serveWebDAVRead`.
+
+Minimum regression tests: `TestWebDAVReadInboxCredentialListsAndDownloadsInboxFiles` and
+`TestWebDAVReadFilesCredentialMirrorsFolderTreeInAccountLanguage`.
+
+### Read Access Never Enables Writes
+
+Rule: The Files folder is read-only: PUT, LOCK, UNLOCK, and MOVE on it return `403`, and a MOVE
+into it returns `409`. Write methods never see existing files, so PUT always creates a new Inbox
+file and MOVE with `Overwrite: T` never replaces a listed file.
+
+Why: Read access serves file managers; it must not turn WebDAV into remote document editing.
+
+Enforced in: preflight method checks and write-method-blind `Stat` and `OpenFile`.
+
+Minimum regression tests: the rejected-write cases of the read tests above.
+
+### Bounded Tree Walks
+
+Rule: PROPFIND with `Depth: infinity`, or without Depth, on the Files folder or on the root of a
+credential that reads files returns `403` with `propfind-finite-depth`.
+
+Why: One request must not walk a Space's whole folder tree.
+
+Enforced in: PROPFIND preflight.
+
+Minimum regression tests: the finite-depth cases of the read tests above.
 
 ### Flat Safe Write Path
 
@@ -233,13 +288,14 @@ with/without extensions.
 
 ### Narrow Method Set
 
-Rule: The only accepted methods are OPTIONS, structural PROPFIND, structural GET
-and HEAD, PUT, LOCK, UNLOCK, and narrow MOVE. File GET/HEAD, DELETE, COPY, MKCOL,
-PROPPATCH, POST, and unknown methods cannot reach file mutations or content.
+Rule: The only accepted methods are OPTIONS, PROPFIND, GET, HEAD, and, with upload permission,
+PUT, LOCK, UNLOCK, and narrow MOVE. DELETE, COPY, MKCOL, PROPPATCH, POST, and unknown methods
+cannot reach file mutations or content.
 
-Authenticated OPTIONS returns `DAV: 1, 2`, `MS-Author-Via: DAV`, and exactly
-`Allow: OPTIONS, PROPFIND, GET, HEAD, PUT, LOCK, UNLOCK, MOVE`. Unauthenticated
-OPTIONS returns the Basic challenge. Every blocked method is omitted from Allow.
+Authenticated OPTIONS of an upload credential returns `DAV: 1, 2`, `MS-Author-Via: DAV`, and
+exactly `Allow: OPTIONS, PROPFIND, GET, HEAD, PUT, LOCK, UNLOCK, MOVE`. A credential without
+upload permission returns `DAV: 1` and `Allow: OPTIONS, PROPFIND, GET, HEAD`, and answers other
+methods with `405` and the same Allow. Unauthenticated OPTIONS returns the Basic challenge.
 
 Why: Unfiltered `x/net/webdav` behavior is broader than the product contract.
 
@@ -247,18 +303,20 @@ Enforced in: outer method gate, direct OPTIONS response, custom filesystem, and
 status mapper.
 
 Minimum regression tests verify all three OPTIONS headers, rejected methods, and
-that RemoveAll/Mkdir/read OpenFile are never used successfully.
+that RemoveAll/Mkdir are never used successfully.
 
-### No File Metadata Resource
+### Uploaded Paths Are Not Stable Resources
 
-Rule: An uploaded DAV path is never a stable readable resource. File HEAD, GET,
-and PROPFIND reveal no content, size, ETag, hash, or DMS metadata.
+Rule: An uploaded DAV path is never a stable readable resource. Without read Inbox, file HEAD,
+GET, and PROPFIND reveal no content, size, ETag, hash, or DMS metadata. With read Inbox, files
+are listed under their DMS names, which may differ from the uploaded DAV path.
 
 Why: The DMS Inbox, not DAV, is the source of truth after ingestion.
 
 Enforced in: context-gated Stat/OpenFile and PUT response ETag filtering.
 
-Minimum regression tests: PUT followed by HEAD/GET/PROPFIND reveals no file.
+Minimum regression tests: PUT followed by HEAD/GET/PROPFIND reveals no file for an upload-only
+credential.
 
 ## Logical File Visibility
 
@@ -738,7 +796,7 @@ state under repeated invalid input.
 An implementation review must confirm:
 
 - credentials never outlive current authorization;
-- DAV never reveals a DMS file resource;
+- DAV reveals DMS files only to credentials with read permission, and never for writing;
 - no visible file/version exists before verified finalization;
 - every new upload has verified plaintext and stored identity;
 - main-to-tenant conversion is idempotent across every commit boundary;

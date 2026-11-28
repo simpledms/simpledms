@@ -111,6 +111,21 @@ func SecretHash(v string) predicate.WebDAVCredential {
 	return predicate.WebDAVCredential(sql.FieldEQ(FieldSecretHash, v))
 }
 
+// CanUploadToInbox applies equality check predicate on the "can_upload_to_inbox" field. It's identical to CanUploadToInboxEQ.
+func CanUploadToInbox(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldEQ(FieldCanUploadToInbox, v))
+}
+
+// CanReadInbox applies equality check predicate on the "can_read_inbox" field. It's identical to CanReadInboxEQ.
+func CanReadInbox(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldEQ(FieldCanReadInbox, v))
+}
+
+// CanReadFiles applies equality check predicate on the "can_read_files" field. It's identical to CanReadFilesEQ.
+func CanReadFiles(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldEQ(FieldCanReadFiles, v))
+}
+
 // LastUsedAt applies equality check predicate on the "last_used_at" field. It's identical to LastUsedAtEQ.
 func LastUsedAt(v time.Time) predicate.WebDAVCredential {
 	return predicate.WebDAVCredential(sql.FieldEQ(FieldLastUsedAt, v))
@@ -704,6 +719,36 @@ func SecretHashEqualFold(v string) predicate.WebDAVCredential {
 // SecretHashContainsFold applies the ContainsFold predicate on the "secret_hash" field.
 func SecretHashContainsFold(v string) predicate.WebDAVCredential {
 	return predicate.WebDAVCredential(sql.FieldContainsFold(FieldSecretHash, v))
+}
+
+// CanUploadToInboxEQ applies the EQ predicate on the "can_upload_to_inbox" field.
+func CanUploadToInboxEQ(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldEQ(FieldCanUploadToInbox, v))
+}
+
+// CanUploadToInboxNEQ applies the NEQ predicate on the "can_upload_to_inbox" field.
+func CanUploadToInboxNEQ(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldNEQ(FieldCanUploadToInbox, v))
+}
+
+// CanReadInboxEQ applies the EQ predicate on the "can_read_inbox" field.
+func CanReadInboxEQ(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldEQ(FieldCanReadInbox, v))
+}
+
+// CanReadInboxNEQ applies the NEQ predicate on the "can_read_inbox" field.
+func CanReadInboxNEQ(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldNEQ(FieldCanReadInbox, v))
+}
+
+// CanReadFilesEQ applies the EQ predicate on the "can_read_files" field.
+func CanReadFilesEQ(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldEQ(FieldCanReadFiles, v))
+}
+
+// CanReadFilesNEQ applies the NEQ predicate on the "can_read_files" field.
+func CanReadFilesNEQ(v bool) predicate.WebDAVCredential {
+	return predicate.WebDAVCredential(sql.FieldNEQ(FieldCanReadFiles, v))
 }
 
 // LastUsedAtEQ applies the EQ predicate on the "last_used_at" field.

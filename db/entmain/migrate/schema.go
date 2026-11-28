@@ -553,6 +553,9 @@ var (
 		{Name: "username", Type: field.TypeString, Unique: true},
 		{Name: "secret_salt", Type: field.TypeString},
 		{Name: "secret_hash", Type: field.TypeString},
+		{Name: "can_upload_to_inbox", Type: field.TypeBool, Default: true},
+		{Name: "can_read_inbox", Type: field.TypeBool, Default: false},
+		{Name: "can_read_files", Type: field.TypeBool, Default: false},
 		{Name: "last_used_at", Type: field.TypeTime, Nullable: true},
 		{Name: "revoked_at", Type: field.TypeTime, Nullable: true},
 		{Name: "created_by", Type: field.TypeInt64, Nullable: true},
@@ -569,31 +572,31 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "web_dav_credentials_accounts_creator",
-				Columns:    []*schema.Column{WebDavCredentialsColumns[11]},
+				Columns:    []*schema.Column{WebDavCredentialsColumns[14]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
 				Symbol:     "web_dav_credentials_accounts_updater",
-				Columns:    []*schema.Column{WebDavCredentialsColumns[12]},
+				Columns:    []*schema.Column{WebDavCredentialsColumns[15]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
 				Symbol:     "web_dav_credentials_accounts_account",
-				Columns:    []*schema.Column{WebDavCredentialsColumns[13]},
+				Columns:    []*schema.Column{WebDavCredentialsColumns[16]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
 				Symbol:     "web_dav_credentials_tenants_tenant",
-				Columns:    []*schema.Column{WebDavCredentialsColumns[14]},
+				Columns:    []*schema.Column{WebDavCredentialsColumns[17]},
 				RefColumns: []*schema.Column{TenantsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
 				Symbol:     "web_dav_credentials_accounts_revoked_by_account",
-				Columns:    []*schema.Column{WebDavCredentialsColumns[15]},
+				Columns:    []*schema.Column{WebDavCredentialsColumns[18]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
@@ -602,17 +605,17 @@ var (
 			{
 				Name:    "webdavcredential_account_id_tenant_id_space_public_id_revoked_at",
 				Unique:  false,
-				Columns: []*schema.Column{WebDavCredentialsColumns[13], WebDavCredentialsColumns[14], WebDavCredentialsColumns[4], WebDavCredentialsColumns[10]},
+				Columns: []*schema.Column{WebDavCredentialsColumns[16], WebDavCredentialsColumns[17], WebDavCredentialsColumns[4], WebDavCredentialsColumns[13]},
 			},
 			{
 				Name:    "webdavcredential_tenant_id_account_id_revoked_at",
 				Unique:  false,
-				Columns: []*schema.Column{WebDavCredentialsColumns[14], WebDavCredentialsColumns[13], WebDavCredentialsColumns[10]},
+				Columns: []*schema.Column{WebDavCredentialsColumns[17], WebDavCredentialsColumns[16], WebDavCredentialsColumns[13]},
 			},
 			{
 				Name:    "webdavcredential_tenant_id_space_public_id_label",
 				Unique:  true,
-				Columns: []*schema.Column{WebDavCredentialsColumns[14], WebDavCredentialsColumns[4], WebDavCredentialsColumns[5]},
+				Columns: []*schema.Column{WebDavCredentialsColumns[17], WebDavCredentialsColumns[4], WebDavCredentialsColumns[5]},
 			},
 		},
 	}

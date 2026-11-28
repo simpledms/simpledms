@@ -112,7 +112,7 @@ func (qq *WebDAVCredentialListPartial) Widget(
 		Children: &widget.EmptyState{
 			Icon:        widget.NewIcon("vpn_key"),
 			Headline:    widget.T("No WebDAV credentials yet."),
-			Description: widget.T("Create a device credential to upload files to an Inbox over WebDAV."),
+			Description: widget.T("Create a device credential to upload or read files over WebDAV."),
 			Actions: []widget.IWidget{
 				&widget.Button{
 					Icon:  widget.NewIcon("add"),
@@ -302,11 +302,27 @@ func (qq *WebDAVCredentialListPartial) credentialListItem(
 	}
 
 	return &widget.ListItem{
-		Leading:        widget.NewIcon("vpn_key"),
-		Headline:       widget.Tu(credentialx.Label),
-		SupportingText: supportingText,
-		ContextMenu:    contextMenu,
+		Leading:  widget.NewIcon("vpn_key"),
+		Headline: widget.Tu(credentialx.Label),
+		SupportingText: widget.Tu(
+			supportingText.String(ctx) + " · " + webDAVCredentialPermissionsText(ctx, credentialx),
+		),
+		ContextMenu: contextMenu,
 	}
+}
+
+func webDAVCredentialPermissionsText(ctx ctxx.Context, credentialx *entmain.WebDAVCredential) string {
+	var permissions []string
+	if credentialx.CanUploadToInbox {
+		permissions = append(permissions, widget.T("Upload to Inbox").String(ctx))
+	}
+	if credentialx.CanReadInbox {
+		permissions = append(permissions, widget.T("Read Inbox").String(ctx))
+	}
+	if credentialx.CanReadFiles {
+		permissions = append(permissions, widget.T("Read files").String(ctx))
+	}
+	return strings.Join(permissions, ", ")
 }
 
 func (qq *WebDAVCredentialListPartial) id() string {

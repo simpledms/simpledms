@@ -233,6 +233,7 @@ func createWebDAVCredential(
 	form := url.Values{}
 	form.Set("Destination", tenantx.PublicID.String()+":"+spacePublicID)
 	form.Set("Label", "Office scanner")
+	form.Set("CanUploadToInbox", "true")
 	for _, invalidLength := range []string{"0", "11", "44", "invalid"} {
 		form.Set("SecretLength", invalidLength)
 		invalidErr := harness.actions.Dashboard.CreateWebDAVCredentialCmd.Handler(

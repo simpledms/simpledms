@@ -44,6 +44,12 @@ type WebDAVCredential struct {
 	SecretSalt string `json:"-"`
 	// SecretHash holds the value of the "secret_hash" field.
 	SecretHash string `json:"-"`
+	// CanUploadToInbox holds the value of the "can_upload_to_inbox" field.
+	CanUploadToInbox bool `json:"can_upload_to_inbox,omitempty"`
+	// CanReadInbox holds the value of the "can_read_inbox" field.
+	CanReadInbox bool `json:"can_read_inbox,omitempty"`
+	// CanReadFiles holds the value of the "can_read_files" field.
+	CanReadFiles bool `json:"can_read_files,omitempty"`
 	// LastUsedAt holds the value of the "last_used_at" field.
 	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
 	// RevokedAt holds the value of the "revoked_at" field.
@@ -135,6 +141,8 @@ func (*WebDAVCredential) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case webdavcredential.FieldPublicID, webdavcredential.FieldSpacePublicID:
 			values[i] = new(entx.CIText)
+		case webdavcredential.FieldCanUploadToInbox, webdavcredential.FieldCanReadInbox, webdavcredential.FieldCanReadFiles:
+			values[i] = new(sql.NullBool)
 		case webdavcredential.FieldID, webdavcredential.FieldCreatedBy, webdavcredential.FieldUpdatedBy, webdavcredential.FieldAccountID, webdavcredential.FieldTenantID, webdavcredential.FieldRevokedByAccountID:
 			values[i] = new(sql.NullInt64)
 		case webdavcredential.FieldLabel, webdavcredential.FieldUsername, webdavcredential.FieldSecretSalt, webdavcredential.FieldSecretHash:
@@ -233,6 +241,24 @@ func (_m *WebDAVCredential) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field secret_hash", values[i])
 			} else if value.Valid {
 				_m.SecretHash = value.String
+			}
+		case webdavcredential.FieldCanUploadToInbox:
+			if value, ok := values[i].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field can_upload_to_inbox", values[i])
+			} else if value.Valid {
+				_m.CanUploadToInbox = value.Bool
+			}
+		case webdavcredential.FieldCanReadInbox:
+			if value, ok := values[i].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field can_read_inbox", values[i])
+			} else if value.Valid {
+				_m.CanReadInbox = value.Bool
+			}
+		case webdavcredential.FieldCanReadFiles:
+			if value, ok := values[i].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field can_read_files", values[i])
+			} else if value.Valid {
+				_m.CanReadFiles = value.Bool
 			}
 		case webdavcredential.FieldLastUsedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -349,6 +375,15 @@ func (_m *WebDAVCredential) String() string {
 	builder.WriteString("secret_salt=<sensitive>")
 	builder.WriteString(", ")
 	builder.WriteString("secret_hash=<sensitive>")
+	builder.WriteString(", ")
+	builder.WriteString("can_upload_to_inbox=")
+	builder.WriteString(fmt.Sprintf("%v", _m.CanUploadToInbox))
+	builder.WriteString(", ")
+	builder.WriteString("can_read_inbox=")
+	builder.WriteString(fmt.Sprintf("%v", _m.CanReadInbox))
+	builder.WriteString(", ")
+	builder.WriteString("can_read_files=")
+	builder.WriteString(fmt.Sprintf("%v", _m.CanReadFiles))
 	builder.WriteString(", ")
 	if v := _m.LastUsedAt; v != nil {
 		builder.WriteString("last_used_at=")

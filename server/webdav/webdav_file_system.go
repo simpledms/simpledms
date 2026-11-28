@@ -19,14 +19,14 @@ func (qq *webDAVFileSystem) RemoveAll(_ context.Context, _ string) error {
 
 func (qq *webDAVFileSystem) Rename(ctx context.Context, oldName string, newName string) error {
 	requestCtx, ok := webDAVFromContext(ctx)
-	if !ok || requestCtx.op.method != "MOVE" {
+	if !ok || requestCtx.op.method != "MOVE" || !requestCtx.credential.Permissions.CanUploadToInbox {
 		return os.ErrPermission
 	}
-	oldPath, ok := parseWebDAVSuffix(oldName)
+	oldPath, ok := requestCtx.parsePath(oldName)
 	if !ok || !oldPath.isFile {
 		return os.ErrPermission
 	}
-	newPath, ok := parseWebDAVSuffix(newName)
+	newPath, ok := requestCtx.parsePath(newName)
 	if !ok || !newPath.isFile {
 		return os.ErrPermission
 	}
@@ -47,12 +47,12 @@ func (qq *webDAVFileSystem) OpenFile(
 	if !ok {
 		return nil, os.ErrNotExist
 	}
-	pathx, ok := parseWebDAVSuffix(name)
-	if !ok {
+	pathx, ok := requestCtx.parsePath(name)
+	if !ok || !requestCtx.isVisible(pathx) {
 		return nil, os.ErrNotExist
 	}
-	if pathx.isRoot || pathx.isInbox {
-		return newWebDAVDirectory(pathx), nil
+	if pathx.isRoot || pathx.isInbox || (pathx.isFiles && len(pathx.segments) == 0) {
+		return requestCtx.directory(pathx), nil
 	}
 	if requestCtx.op.method == "LOCK" {
 		return &webDAVSyntheticFile{info: webDAVFileInfo{name: pathx.filename}}, nil
@@ -60,12 +60,28 @@ func (qq *webDAVFileSystem) OpenFile(
 	if requestCtx.op.method == "PUT" && flag&os.O_CREATE != 0 && pathx.isFile {
 		return requestCtx.openUploadFile(pathx)
 	}
-	return nil, os.ErrNotExist
+	if !requestCtx.op.isRead() {
+		return nil, os.ErrNotExist
+	}
+	entry, err := requestCtx.reader.entry(pathx)
+	if err != nil {
+		return nil, err
+	}
+	if entry.info.isDir {
+		return requestCtx.directory(pathx), nil
+	}
+	return requestCtx.reader.openFile(entry), nil
 }
 
+// Stat reveals existing files only to read methods. Writes never see them, so MOVE cannot
+// overwrite a listed file and PUT always creates a new Inbox file.
 func (qq *webDAVFileSystem) Stat(ctx context.Context, name string) (os.FileInfo, error) {
-	pathx, ok := parseWebDAVSuffix(name)
+	requestCtx, ok := webDAVFromContext(ctx)
 	if !ok {
+		return nil, os.ErrNotExist
+	}
+	pathx, ok := requestCtx.parsePath(name)
+	if !ok || !requestCtx.isVisible(pathx) {
 		return nil, os.ErrNotExist
 	}
 	if pathx.isRoot {
@@ -74,5 +90,12 @@ func (qq *webDAVFileSystem) Stat(ctx context.Context, name string) (os.FileInfo,
 	if pathx.isInbox {
 		return webDAVFileInfo{name: webDAVInbox, isDir: true}, nil
 	}
-	return nil, os.ErrNotExist
+	if !requestCtx.op.isRead() {
+		return nil, os.ErrNotExist
+	}
+	entry, err := requestCtx.reader.entry(pathx)
+	if err != nil {
+		return nil, err
+	}
+	return entry.info, nil
 }

@@ -94,8 +94,9 @@ func TestCreateWebDAVCredentialInvalidatesAndQueriesSelectedDestination(t *testi
 	session := createSessionForAccountForRulesTest(t, h, accountx.ID)
 	commandPath := h.actions.Dashboard.CreateWebDAVCredentialCmd.Endpoint()
 	command := newWebDAVCredentialRequest(commandPath, url.Values{
-		"Destination": {tenantx.PublicID.String() + ":" + destinationSpaceID},
-		"Label":       {"Archive scanner"},
+		"Destination":      {tenantx.PublicID.String() + ":" + destinationSpaceID},
+		"Label":            {"Archive scanner"},
+		"CanUploadToInbox": {"true"},
 	})
 	command.Header.Set("HX-Request", "true")
 	command.Header.Set("HX-Current-URL", "/dashboard/webdav-credentials/")

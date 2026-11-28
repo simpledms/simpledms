@@ -1711,13 +1711,33 @@
             "translation": ""
         },
         {
-            "id": "Create WebDAV credential",
-            "message": "Create WebDAV credential",
+            "id": "Permissions",
+            "message": "Permissions",
             "translation": ""
         },
         {
-            "id": "WebDAV credential created",
-            "message": "WebDAV credential created",
+            "id": "Upload to Inbox",
+            "message": "Upload to Inbox",
+            "translation": ""
+        },
+        {
+            "id": "Read Inbox",
+            "message": "Read Inbox",
+            "translation": ""
+        },
+        {
+            "id": "Read files",
+            "message": "Read files",
+            "translation": ""
+        },
+        {
+            "id": "Read-only access to all files in a separate Files folder.",
+            "message": "Read-only access to all files in a separate Files folder.",
+            "translation": ""
+        },
+        {
+            "id": "Create WebDAV credential",
+            "message": "Create WebDAV credential",
             "translation": ""
         },
         {
@@ -1731,6 +1751,11 @@
             "translation": ""
         },
         {
+            "id": "WebDAV Files URL",
+            "message": "WebDAV Files URL",
+            "translation": ""
+        },
+        {
             "id": "Username",
             "message": "Username",
             "translation": ""
@@ -1738,6 +1763,11 @@
         {
             "id": "Secret",
             "message": "Secret",
+            "translation": ""
+        },
+        {
+            "id": "WebDAV credential created",
+            "message": "WebDAV credential created",
             "translation": ""
         },
         {
@@ -2341,8 +2371,8 @@
             "translation": ""
         },
         {
-            "id": "Create a device credential to upload files to an Inbox over WebDAV.",
-            "message": "Create a device credential to upload files to an Inbox over WebDAV.",
+            "id": "Create a device credential to upload or read files over WebDAV.",
+            "message": "Create a device credential to upload or read files over WebDAV.",
             "translation": ""
         },
         {
@@ -3864,6 +3894,21 @@
         {
             "id": "Bulgaria",
             "message": "Bulgaria",
+            "translation": ""
+        },
+        {
+            "id": "Can read files",
+            "message": "Can read files",
+            "translation": ""
+        },
+        {
+            "id": "Can read inbox",
+            "message": "Can read inbox",
+            "translation": ""
+        },
+        {
+            "id": "Can upload to inbox",
+            "message": "Can upload to inbox",
             "translation": ""
         },
         {
@@ -5782,6 +5827,11 @@
                     "expr": "DefaultSecretLength"
                 }
             ]
+        },
+        {
+            "id": "Select at least one permission.",
+            "message": "Select at least one permission.",
+            "translation": ""
         },
         {
             "id": "File is a folder.",

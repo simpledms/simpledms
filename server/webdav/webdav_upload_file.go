@@ -273,14 +273,18 @@ func uniqueInboxFilename(ctx *ctxx.SpaceContext, desired string) (string, error)
 	if _, ok := used[desired]; !ok {
 		return desired, nil
 	}
-	ext := filepath.Ext(desired)
-	base := strings.TrimSuffix(desired, ext)
 	for i := 2; ; i++ {
-		candidate := base + " (" + strconv.Itoa(i) + ")" + ext
+		candidate := numberedFilename(desired, i)
 		if _, ok := used[candidate]; !ok {
 			return candidate, nil
 		}
 	}
+}
+
+// numberedFilename adds the number before the extension: scan.pdf becomes scan (2).pdf.
+func numberedFilename(filename string, number int) string {
+	ext := filepath.Ext(filename)
+	return strings.TrimSuffix(filename, ext) + " (" + strconv.Itoa(number) + ")" + ext
 }
 
 var _ webdav.File = (*webDAVUploadFile)(nil)

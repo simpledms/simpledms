@@ -214,6 +214,7 @@ func newWebDAVRaceFixture(t *testing.T) *webDAVRaceFixture {
 		webDAVTestURL(tenantx, spacex, "/"),
 		0,
 		false,
+		credentialmodel.Permissions{CanUploadToInbox: true},
 	)
 	if err != nil {
 		t.Fatalf("create credential: %v", err)

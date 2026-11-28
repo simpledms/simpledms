@@ -64,6 +64,7 @@ func TestWebDAVCredentialStopsWorkingAfterUserIsRemovedFromSpace(t *testing.T) {
 		webDAVTestURL(tenantx, spacex, "/"),
 		0,
 		false,
+		credentialmodel.Permissions{CanUploadToInbox: true},
 	)
 	if err != nil {
 		t.Fatalf("create credential: %v", err)
@@ -146,6 +147,7 @@ func TestWebDAVCredentialStopsWorkingAfterTenantAssignmentExpires(t *testing.T) 
 		webDAVTestURL(tenantx, spacex, "/"),
 		0,
 		false,
+		credentialmodel.Permissions{CanUploadToInbox: true},
 	)
 	if err != nil {
 		t.Fatalf("create credential: %v", err)

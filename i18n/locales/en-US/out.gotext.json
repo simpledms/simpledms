@@ -2283,16 +2283,44 @@
             "fuzzy": true
         },
         {
-            "id": "Create WebDAV credential",
-            "message": "Create WebDAV credential",
-            "translation": "Create WebDAV credential",
+            "id": "Permissions",
+            "message": "Permissions",
+            "translation": "Permissions",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "WebDAV credential created",
-            "message": "WebDAV credential created",
-            "translation": "WebDAV credential created",
+            "id": "Upload to Inbox",
+            "message": "Upload to Inbox",
+            "translation": "Upload to Inbox",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Read Inbox",
+            "message": "Read Inbox",
+            "translation": "Read Inbox",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Read files",
+            "message": "Read files",
+            "translation": "Read files",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Read-only access to all files in a separate Files folder.",
+            "message": "Read-only access to all files in a separate Files folder.",
+            "translation": "Read-only access to all files in a separate Files folder.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Create WebDAV credential",
+            "message": "Create WebDAV credential",
+            "translation": "Create WebDAV credential",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2311,6 +2339,13 @@
             "fuzzy": true
         },
         {
+            "id": "WebDAV Files URL",
+            "message": "WebDAV Files URL",
+            "translation": "WebDAV Files URL",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Username",
             "message": "Username",
             "translation": "Username",
@@ -2321,6 +2356,13 @@
             "id": "Secret",
             "message": "Secret",
             "translation": "Secret",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "WebDAV credential created",
+            "message": "WebDAV credential created",
+            "translation": "WebDAV credential created",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3115,9 +3157,9 @@
             "fuzzy": true
         },
         {
-            "id": "Create a device credential to upload files to an Inbox over WebDAV.",
-            "message": "Create a device credential to upload files to an Inbox over WebDAV.",
-            "translation": "Create a device credential to upload files to an Inbox over WebDAV.",
+            "id": "Create a device credential to upload or read files over WebDAV.",
+            "message": "Create a device credential to upload or read files over WebDAV.",
+            "translation": "Create a device credential to upload or read files over WebDAV.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5109,6 +5151,27 @@
             "id": "Bulgaria",
             "message": "Bulgaria",
             "translation": "Bulgaria",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Can read files",
+            "message": "Can read files",
+            "translation": "Can read files",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Can read inbox",
+            "message": "Can read inbox",
+            "translation": "Can read inbox",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Can upload to inbox",
+            "message": "Can upload to inbox",
+            "translation": "Can upload to inbox",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -7719,6 +7782,13 @@
                     "expr": "DefaultSecretLength"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Select at least one permission.",
+            "message": "Select at least one permission.",
+            "translation": "Select at least one permission.",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {

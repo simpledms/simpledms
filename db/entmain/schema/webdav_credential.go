@@ -32,6 +32,11 @@ func (WebDAVCredential) Fields() []ent.Field {
 		field.String("username").Unique().Immutable(),
 		field.String("secret_salt").Sensitive().Immutable(),
 		field.String("secret_hash").Sensitive().Immutable(),
+		// Permissions are chosen at creation. Credentials created before they existed are
+		// upload-only, so read access defaults to off.
+		field.Bool("can_upload_to_inbox").Default(true).Immutable(),
+		field.Bool("can_read_inbox").Default(false).Immutable(),
+		field.Bool("can_read_files").Default(false).Immutable(),
 		field.Time("last_used_at").Optional().Nillable(),
 		field.Time("revoked_at").Optional().Nillable(),
 		field.Int64("revoked_by_account_id").Optional().Nillable(),

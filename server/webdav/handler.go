@@ -9,11 +9,14 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"os"
+	"slices"
 	"strings"
 	"time"
 
 	"golang.org/x/net/webdav"
 
+	actioncommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/execution"
 	"github.com/simpledms/simpledms/common/tenantdbs"
@@ -32,6 +35,7 @@ import (
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/i18n"
+	"github.com/simpledms/simpledms/model/main/common/language"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 	"github.com/simpledms/simpledms/util/e"
@@ -42,6 +46,7 @@ const (
 	// Pattern is the WebDAV endpoint route registered on the server mux.
 	Pattern             = "/webdav/{tenant_public_id}/{space_public_id}/"
 	webDAVAllow         = "OPTIONS, PROPFIND, GET, HEAD, PUT, LOCK, UNLOCK, MOVE"
+	webDAVReadOnlyAllow = "OPTIONS, PROPFIND, GET, HEAD"
 	webDAVRealm         = `Basic realm="SimpleDMS WebDAV", charset="UTF-8"`
 	webDAVMaxXMLBytes   = 64 * 1024
 	webDAVMaxStatusBody = 64 * 1024
@@ -58,6 +63,8 @@ type Handler struct {
 	limiter           *webDAVRateLimiter
 	locks             *webDAVLockSystem
 	trustedProxies    []netip.Prefix
+	// filesFolderNames holds the Files folder name in every supported language.
+	filesFolderNames []string
 }
 
 // NewHandler creates a WebDAV endpoint handler with bounded auth and lock state.
@@ -72,7 +79,25 @@ func NewHandler(config Config) *Handler {
 		limiter:           newWebDAVRateLimiter(4096),
 		locks:             newWebDAVLockSystem(),
 		trustedProxies:    config.TrustedProxies,
+		filesFolderNames:  webDAVFilesFolderNames(config.I18n),
 	}
+}
+
+func webDAVFilesFolderNames(i18nx *i18n.I18n) []string {
+	var names []string
+	for _, languagex := range []language.Language{
+		language.English,
+		language.German,
+		language.French,
+		language.Italian,
+	} {
+		// A literal, because gotext would use a constant's name as message ID.
+		name := i18nx.Printer(languagex.Tag()).Sprintf("Files")
+		if !slices.Contains(names, name) {
+			names = append(names, name)
+		}
+	}
+	return names
 }
 
 // ServeHTTP handles authenticated WebDAV protocol requests.
@@ -90,25 +115,28 @@ func (qq *Handler) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	if !ok {
 		return
 	}
-	if !qq.authorizeWebDAVEndpoint(rw, req, credentialx, tenantPublicID, spacePublicID) {
-		return
-	}
-
-	if !qq.prepareWebDAVRequest(rw, req, endpointPrefix) {
+	filesFolderName, ok := qq.authorizeWebDAVEndpoint(rw, req, credentialx, tenantPublicID, spacePublicID)
+	if !ok {
 		return
 	}
 
 	op := &webDAVOperation{method: req.Method}
 	ctx := &webDAVRequestContext{
-		Context:        req.Context(),
-		handler:        qq,
-		credential:     credentialx,
-		tenantPublicID: tenantPublicID,
-		spacePublicID:  spacePublicID,
-		contentLength:  req.ContentLength,
-		op:             op,
+		Context:         req.Context(),
+		handler:         qq,
+		credential:      credentialx,
+		tenantPublicID:  tenantPublicID,
+		spacePublicID:   spacePublicID,
+		contentLength:   req.ContentLength,
+		op:              op,
+		filesFolderName: filesFolderName,
 	}
+	ctx.reader = newWebDAVSpaceReader(ctx)
 	req = req.WithContext(context.WithValue(ctx, webDAVContextKey{}, ctx))
+
+	if !qq.prepareWebDAVRequest(rw, req, endpointPrefix, ctx) {
+		return
+	}
 
 	handler := &webdav.Handler{
 		Prefix:     endpointPrefix,
@@ -119,6 +147,12 @@ func (qq *Handler) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 				log.Println("webdav request failed:", err)
 			}
 		},
+	}
+	if req.Method == "PROPFIND" {
+		// Listings can exceed the recorder's status-body buffer. Their target was resolved
+		// in preflight, so failures already have their status.
+		handler.ServeHTTP(rw, req)
+		return
 	}
 	recorder := newWebDAVResponseRecorder(rw)
 	handler.ServeHTTP(recorder, req)
@@ -131,18 +165,24 @@ func (qq *Handler) authorizeWebDAVEndpoint(
 	credentialx *credentialmodel.AuthRecord,
 	tenantPublicID string,
 	spacePublicID string,
-) bool {
+) (string, bool) {
 	if credentialx.TenantPublicID != tenantPublicID || credentialx.SpacePublicID != spacePublicID {
 		writeWebDAVText(rw, http.StatusNotFound, "Not found")
-		return false
+		return "", false
 	}
-	if err := qq.authorizeWebDAVRequest(req.Context(), credentialx, tenantPublicID, spacePublicID); err != nil {
+	filesFolderName, err := qq.authorizeWebDAVRequest(
+		req.Context(),
+		credentialx,
+		tenantPublicID,
+		spacePublicID,
+	)
+	if err != nil {
 		status := http.StatusForbidden
 		if errors.Is(err, errWebDAVTenantInMaintenance) {
 			status = http.StatusServiceUnavailable
 		}
 		writeWebDAVText(rw, status, http.StatusText(status))
-		return false
+		return "", false
 	}
 	qq.credentialService.TouchLastUsed(
 		req.Context(),
@@ -150,39 +190,44 @@ func (qq *Handler) authorizeWebDAVEndpoint(
 		credentialx.ID,
 		credentialx.LastUsedAt,
 	)
-	return true
+	return filesFolderName, true
 }
 
 func (qq *Handler) prepareWebDAVRequest(
 	rw http.ResponseWriter,
 	req *http.Request,
 	endpointPrefix string,
+	requestCtx *webDAVRequestContext,
 ) bool {
-	pathx, ok := parseWebDAVPath(req, endpointPrefix)
+	permissions := requestCtx.credential.Permissions
+	pathx, ok := parseWebDAVPath(req, endpointPrefix, qq.filesFolderNames)
 	if !ok {
 		writeWebDAVText(rw, webDAVInvalidPathStatus(req.Method), http.StatusText(webDAVInvalidPathStatus(req.Method)))
 		return false
 	}
 	if req.Method == http.MethodOptions {
-		writeWebDAVOptions(rw)
+		writeWebDAVOptions(rw, permissions)
 		return false
 	}
-	if (req.Method == http.MethodGet || req.Method == http.MethodHead) && pathx.isFile {
+	if !webDAVMethodAllowed(req.Method, permissions) {
+		writeWebDAVMethodNotAllowed(rw, permissions)
+		return false
+	}
+	if !requestCtx.isVisible(pathx) {
 		writeWebDAVText(rw, http.StatusNotFound, "Not found")
 		return false
 	}
-	// Extend this explicit allowlist when adding structural or dynamic DAV directories.
-	if (req.Method == http.MethodGet || req.Method == http.MethodHead) &&
-		(pathx.isRoot || pathx.isInbox) {
-		rw.WriteHeader(http.StatusOK)
+	if req.Method == http.MethodGet || req.Method == http.MethodHead {
+		qq.serveWebDAVRead(rw, req, requestCtx, pathx)
 		return false
 	}
-	if !webDAVMethodAllowed(req.Method) {
-		writeWebDAVMethodNotAllowed(rw)
-		return false
-	}
-	if err := qq.preflightWebDAVRequest(req, endpointPrefix, pathx); err != nil {
-		writeWebDAVText(rw, webDAVHTTPStatus(err), http.StatusText(webDAVHTTPStatus(err)))
+	if err := qq.preflightWebDAVRequest(req, endpointPrefix, pathx, requestCtx); err != nil {
+		status := webDAVHTTPStatus(err)
+		if errors.Is(err, errWebDAVInfiniteDepth) {
+			writeWebDAVFiniteDepthRequired(rw)
+			return false
+		}
+		writeWebDAVText(rw, status, http.StatusText(status))
 		return false
 	}
 	if req.Method == http.MethodPut && pathx.isFile && req.ContentLength == 0 {
@@ -234,15 +279,16 @@ func (qq *Handler) authenticateWebDAVCredential(
 	return record, true, nil
 }
 
+// authorizeWebDAVRequest returns the Files folder name in the credential owner's language.
 func (qq *Handler) authorizeWebDAVRequest(
 	ctx context.Context,
 	credentialx *credentialmodel.AuthRecord,
 	tenantPublicID string,
 	spacePublicID string,
-) error {
+) (string, error) {
 	mainTx, err := qq.mainDB.Tx(ctx, true)
 	if err != nil {
-		return err
+		return "", err
 	}
 	committedMain := false
 	defer rollbackMainTx(mainTx, &committedMain)
@@ -258,23 +304,24 @@ func (qq *Handler) authorizeWebDAVRequest(
 		nil,
 	)
 	if err != nil {
-		return err
+		return "", err
 	}
 	committedTenant := false
 	defer rollbackTenantTx(tenantTx, &committedTenant)
 
 	if _, err := tenantTx.Space.Query().Where(space.ID(spaceCtx.Space.ID)).Only(spaceCtx); err != nil {
-		return err
+		return "", err
 	}
+	filesFolderName := spaceCtx.MainCtx().Printer.Sprintf("Files")
 	if err := mainTx.Commit(); err != nil {
-		return err
+		return "", err
 	}
 	committedMain = true
 	if err := tenantTx.Commit(); err != nil {
-		return err
+		return "", err
 	}
 	committedTenant = true
-	return nil
+	return filesFolderName, nil
 }
 
 func (qq *Handler) webDAVSpaceContext(
@@ -585,9 +632,50 @@ func webDAVUploadResourceScope(
 	}
 }
 
-func (qq *Handler) preflightWebDAVRequest(req *http.Request, endpointPrefix string, pathx webDAVPath) error {
+// errWebDAVInfiniteDepth refuses walking the unbounded Files tree in one PROPFIND.
+var errWebDAVInfiniteDepth = webDAVStatusError{status: http.StatusForbidden, msg: "infinite depth"}
+
+func (qq *Handler) preflightWebDAVRequest(
+	req *http.Request,
+	endpointPrefix string,
+	pathx webDAVPath,
+	requestCtx *webDAVRequestContext,
+) error {
+	if pathx.isFiles && !isWebDAVReadMethod(req.Method) {
+		return webDAVStatusError{status: http.StatusForbidden, msg: "files folder is read-only"}
+	}
 	switch req.Method {
-	case "PROPFIND", "LOCK":
+	case "PROPFIND":
+		req.Body = http.MaxBytesReader(nil, req.Body, webDAVMaxXMLBytes)
+		// x/net/webdav treats a missing Depth header as infinity.
+		depth := req.Header.Get("Depth")
+		isInfinite := depth == "" || strings.EqualFold(depth, "infinity")
+		if isInfinite && (pathx.isFiles ||
+			(pathx.isRoot && requestCtx.credential.Permissions.CanReadFiles)) {
+			return errWebDAVInfiniteDepth
+		}
+		// Resolve the target and a Depth 1 listing before x/net/webdav writes a multistatus
+		// response, which can no longer report a lookup failure.
+		permissions := requestCtx.credential.Permissions
+		if pathx.isFile && !permissions.CanReadInbox {
+			return webDAVStatusError{status: http.StatusNotFound, msg: "not found"}
+		}
+		isListing := depth == "1"
+		if pathx.isFile || (pathx.isFiles && len(pathx.segments) > 0) {
+			entry, err := requestCtx.reader.entry(pathx)
+			if err != nil {
+				return webDAVReadError(err)
+			}
+			isListing = isListing && entry.info.isDir
+		} else {
+			isListing = isListing && (pathx.isFiles || (pathx.isInbox && permissions.CanReadInbox))
+		}
+		if isListing {
+			if _, err := requestCtx.reader.children(pathx); err != nil {
+				return webDAVReadError(err)
+			}
+		}
+	case "LOCK":
 		req.Body = http.MaxBytesReader(nil, req.Body, webDAVMaxXMLBytes)
 	case "PUT":
 		if !pathx.isFile {
@@ -600,7 +688,7 @@ func (qq *Handler) preflightWebDAVRequest(req *http.Request, endpointPrefix stri
 		if !pathx.isFile {
 			return webDAVStatusError{status: http.StatusMethodNotAllowed, msg: "move requires file"}
 		}
-		destinationPath, ok := parseWebDAVDestination(req, endpointPrefix)
+		destinationPath, ok := parseWebDAVDestination(req, endpointPrefix, qq.filesFolderNames)
 		if !ok || !destinationPath.isFile {
 			return webDAVStatusError{status: http.StatusConflict, msg: "invalid destination"}
 		}
@@ -618,20 +706,109 @@ func writeWebDAVChallenge(rw http.ResponseWriter) {
 	writeWebDAVText(rw, http.StatusUnauthorized, "Unauthorized")
 }
 
-func writeWebDAVOptions(rw http.ResponseWriter) {
-	rw.Header().Set("DAV", "1, 2")
+// serveWebDAVRead answers GET and HEAD. Collections return an empty 200 for client probes;
+// files are streamed without a DB transaction and support ranges and conditional requests.
+func (qq *Handler) serveWebDAVRead(
+	rw http.ResponseWriter,
+	req *http.Request,
+	requestCtx *webDAVRequestContext,
+	pathx webDAVPath,
+) {
+	if pathx.isRoot || pathx.isInbox {
+		rw.WriteHeader(http.StatusOK)
+		return
+	}
+	if pathx.isFile && !requestCtx.credential.Permissions.CanReadInbox {
+		writeWebDAVText(rw, http.StatusNotFound, "Not found")
+		return
+	}
+	if pathx.isFiles && len(pathx.segments) == 0 {
+		rw.WriteHeader(http.StatusOK)
+		return
+	}
+	entry, err := requestCtx.reader.entry(pathx)
+	if err != nil {
+		status := webDAVHTTPStatus(webDAVReadError(err))
+		writeWebDAVText(rw, status, http.StatusText(status))
+		return
+	}
+	if entry.info.isDir {
+		rw.WriteHeader(http.StatusOK)
+		return
+	}
+	readFile := requestCtx.reader.openFile(entry)
+	defer func() {
+		if err := readFile.Close(); err != nil {
+			log.Println(err)
+		}
+	}()
+	rw.Header().Set("Content-Type", entry.info.contentType)
+	// Same sandbox as browser downloads: a browser that cached the Basic credentials must not
+	// run uploaded HTML or SVG on the application origin.
+	actioncommon.SetDownloadSecurityHeaders(rw.Header(), entry.info.contentType, false)
+	rw.Header().Set("ETag", entry.info.etag)
+	http.ServeContent(rw, req, entry.info.name, entry.info.ModTime(), readFile)
+}
+
+func webDAVReadError(err error) error {
+	if errors.Is(err, os.ErrNotExist) || errors.Is(err, os.ErrInvalid) {
+		return webDAVStatusError{status: http.StatusNotFound, msg: "not found"}
+	}
+	log.Println(err)
+	return err
+}
+
+// isWebDAVPathVisible reports whether the credential's permissions include pathx. Upload and
+// Inbox reading each bring the Inbox collection; only Files reading brings the Files folder.
+func isWebDAVPathVisible(pathx webDAVPath, permissions credentialmodel.Permissions) bool {
+	switch {
+	case pathx.isInbox || pathx.isFile:
+		return permissions.HasInbox()
+	case pathx.isFiles:
+		return permissions.CanReadFiles
+	default:
+		return true
+	}
+}
+
+func webDAVAllowFor(permissions credentialmodel.Permissions) string {
+	if permissions.IsReadOnly() {
+		return webDAVReadOnlyAllow
+	}
+	return webDAVAllow
+}
+
+func writeWebDAVOptions(rw http.ResponseWriter, permissions credentialmodel.Permissions) {
+	// Class 2 announces locking, which only uploads use. Without it, clients such as file
+	// managers mount the share read-only.
+	davClass := "1, 2"
+	if permissions.IsReadOnly() {
+		davClass = "1"
+	}
+	rw.Header().Set("DAV", davClass)
 	rw.Header().Set("MS-Author-Via", "DAV")
-	rw.Header().Set("Allow", webDAVAllow)
+	rw.Header().Set("Allow", webDAVAllowFor(permissions))
 	rw.WriteHeader(http.StatusOK)
 }
 
-func writeWebDAVMethodNotAllowed(rw http.ResponseWriter) {
-	rw.Header().Set("Allow", webDAVAllow)
+func writeWebDAVMethodNotAllowed(rw http.ResponseWriter, permissions credentialmodel.Permissions) {
+	rw.Header().Set("Allow", webDAVAllowFor(permissions))
 	writeWebDAVText(rw, http.StatusMethodNotAllowed, "Method not allowed")
 }
 
+// writeWebDAVFiniteDepthRequired uses the RFC 4918 precondition element so clients can retry
+// with Depth 1.
+func writeWebDAVFiniteDepthRequired(rw http.ResponseWriter) {
+	rw.Header().Set("Content-Type", "application/xml; charset=utf-8")
+	rw.WriteHeader(http.StatusForbidden)
+	_, _ = io.WriteString(
+		rw,
+		`<?xml version="1.0" encoding="utf-8"?><D:error xmlns:D="DAV:"><D:propfind-finite-depth/></D:error>`,
+	)
+}
+
 func writeWebDAVText(rw http.ResponseWriter, status int, msg string) {
-	if status == http.StatusMethodNotAllowed {
+	if status == http.StatusMethodNotAllowed && rw.Header().Get("Allow") == "" {
 		rw.Header().Set("Allow", webDAVAllow)
 	}
 	rw.Header().Set("Content-Type", "text/plain; charset=utf-8")
@@ -674,10 +851,12 @@ func webDAVInvalidPathStatus(method string) int {
 	return http.StatusNotFound
 }
 
-func webDAVMethodAllowed(method string) bool {
+func webDAVMethodAllowed(method string, permissions credentialmodel.Permissions) bool {
 	switch method {
-	case http.MethodOptions, http.MethodGet, http.MethodHead, "PROPFIND", "PUT", "LOCK", "UNLOCK", "MOVE":
+	case http.MethodOptions, http.MethodGet, http.MethodHead, "PROPFIND":
 		return true
+	case "PUT", "LOCK", "UNLOCK", "MOVE":
+		return permissions.CanUploadToInbox
 	default:
 		return false
 	}

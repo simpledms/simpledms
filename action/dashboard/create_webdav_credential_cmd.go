@@ -3,6 +3,7 @@ package dashboard
 import (
 	"log"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 
@@ -50,9 +51,12 @@ func (qq *CreateWebDAVCredentialCmd) Data(
 	destination string,
 	label string,
 ) *CreateWebDAVCredentialCmdData {
+	// Upload stays the preselected permission, matching credentials created before
+	// permissions existed.
 	return &CreateWebDAVCredentialCmdData{
-		Destination: destination,
-		Label:       label,
+		Destination:      destination,
+		Label:            label,
+		CanUploadToInbox: true,
 	}
 }
 
@@ -88,6 +92,14 @@ func (qq *CreateWebDAVCredentialCmd) Handler(
 			log.Println(err)
 		}
 	}()
+	permissions, err := webdavcredential.NewPermissions(
+		data.CanUploadToInbox,
+		data.CanReadInbox,
+		data.CanReadFiles,
+	)
+	if err != nil {
+		return err
+	}
 
 	endpointURL := webDAVCredentialURL(
 		qq.infra.SystemConfig(),
@@ -105,6 +117,7 @@ func (qq *CreateWebDAVCredentialCmd) Handler(
 		endpointURL,
 		secretLength,
 		data.CompatibilityMode,
+		permissions,
 	)
 	if err != nil {
 		return err
@@ -191,6 +204,29 @@ func (qq *CreateWebDAVCredentialCmd) FormHandler(
 				IsChecked:      data.CompatibilityMode,
 				CheckedIcon:    widget.NewIcon("check"),
 			},
+			&widget.Label{Text: widget.T("Permissions"), Type: widget.LabelTypeLg},
+			&widget.Switch{
+				Label:       widget.T("Upload to Inbox"),
+				Name:        "CanUploadToInbox",
+				Value:       "true",
+				IsChecked:   data.CanUploadToInbox,
+				CheckedIcon: widget.NewIcon("check"),
+			},
+			&widget.Switch{
+				Label:       widget.T("Read Inbox"),
+				Name:        "CanReadInbox",
+				Value:       "true",
+				IsChecked:   data.CanReadInbox,
+				CheckedIcon: widget.NewIcon("check"),
+			},
+			&widget.Switch{
+				Label:          widget.T("Read files"),
+				SupportingText: widget.T("Read-only access to all files in a separate Files folder."),
+				Name:           "CanReadFiles",
+				Value:          "true",
+				IsChecked:      data.CanReadFiles,
+				CheckedIcon:    widget.NewIcon("check"),
+			},
 			&widget.Label{Text: widget.T("Space"), Type: widget.LabelTypeLg},
 			&widget.ScrollableContent{
 				Children: &widget.List{Children: destinationItems},
@@ -219,6 +255,23 @@ func (qq *CreateWebDAVCredentialCmd) secretDialog(
 	ctx ctxx.Context,
 	result *webdavcredential.CreateResult,
 ) *widget.Dialog {
+	children := []widget.IWidget{
+		widget.T("Copy the secret now. It will not be shown again.").SetWrap(),
+		credentialValue(ctx, "WebDAV URL", result.URL),
+	}
+	if result.Permissions.HasInbox() {
+		children = append(children, credentialValue(ctx, "WebDAV Inbox URL", result.URL+"Inbox/"))
+	}
+	if result.Permissions.CanReadFiles {
+		// The WebDAV endpoint lists the Files folder in the account language, like this page.
+		filesFolder := url.PathEscape(widget.T("Files").String(ctx))
+		children = append(children, credentialValue(ctx, "WebDAV Files URL", result.URL+filesFolder+"/"))
+	}
+	children = append(
+		children,
+		credentialValue(ctx, "Username", result.Username),
+		credentialValue(ctx, "Secret", result.Secret),
+	)
 	return &widget.Dialog{
 		Headline:     widget.T("WebDAV credential created"),
 		SubmitLabel:  nil,
@@ -228,13 +281,7 @@ func (qq *CreateWebDAVCredentialCmd) secretDialog(
 			GapYSize:         widget.Gap3,
 			NoOverflowHidden: true,
 			AutoHeight:       true,
-			Children: []widget.IWidget{
-				widget.T("Copy the secret now. It will not be shown again.").SetWrap(),
-				credentialValue(ctx, "WebDAV URL", result.URL),
-				credentialValue(ctx, "WebDAV Inbox URL", result.URL+"Inbox/"),
-				credentialValue(ctx, "Username", result.Username),
-				credentialValue(ctx, "Secret", result.Secret),
-			},
+			Children:         children,
 		},
 	}
 }

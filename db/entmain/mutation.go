@@ -15610,6 +15610,9 @@ type WebDAVCredentialMutation struct {
 	username                  *string
 	secret_salt               *string
 	secret_hash               *string
+	can_upload_to_inbox       *bool
+	can_read_inbox            *bool
+	can_read_files            *bool
 	last_used_at              *time.Time
 	revoked_at                *time.Time
 	clearedFields             map[string]struct{}
@@ -16190,6 +16193,114 @@ func (m *WebDAVCredentialMutation) ResetSecretHash() {
 	m.secret_hash = nil
 }
 
+// SetCanUploadToInbox sets the "can_upload_to_inbox" field.
+func (m *WebDAVCredentialMutation) SetCanUploadToInbox(b bool) {
+	m.can_upload_to_inbox = &b
+}
+
+// CanUploadToInbox returns the value of the "can_upload_to_inbox" field in the mutation.
+func (m *WebDAVCredentialMutation) CanUploadToInbox() (r bool, exists bool) {
+	v := m.can_upload_to_inbox
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCanUploadToInbox returns the old "can_upload_to_inbox" field's value of the WebDAVCredential entity.
+// If the WebDAVCredential object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *WebDAVCredentialMutation) OldCanUploadToInbox(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCanUploadToInbox is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCanUploadToInbox requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCanUploadToInbox: %w", err)
+	}
+	return oldValue.CanUploadToInbox, nil
+}
+
+// ResetCanUploadToInbox resets all changes to the "can_upload_to_inbox" field.
+func (m *WebDAVCredentialMutation) ResetCanUploadToInbox() {
+	m.can_upload_to_inbox = nil
+}
+
+// SetCanReadInbox sets the "can_read_inbox" field.
+func (m *WebDAVCredentialMutation) SetCanReadInbox(b bool) {
+	m.can_read_inbox = &b
+}
+
+// CanReadInbox returns the value of the "can_read_inbox" field in the mutation.
+func (m *WebDAVCredentialMutation) CanReadInbox() (r bool, exists bool) {
+	v := m.can_read_inbox
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCanReadInbox returns the old "can_read_inbox" field's value of the WebDAVCredential entity.
+// If the WebDAVCredential object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *WebDAVCredentialMutation) OldCanReadInbox(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCanReadInbox is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCanReadInbox requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCanReadInbox: %w", err)
+	}
+	return oldValue.CanReadInbox, nil
+}
+
+// ResetCanReadInbox resets all changes to the "can_read_inbox" field.
+func (m *WebDAVCredentialMutation) ResetCanReadInbox() {
+	m.can_read_inbox = nil
+}
+
+// SetCanReadFiles sets the "can_read_files" field.
+func (m *WebDAVCredentialMutation) SetCanReadFiles(b bool) {
+	m.can_read_files = &b
+}
+
+// CanReadFiles returns the value of the "can_read_files" field in the mutation.
+func (m *WebDAVCredentialMutation) CanReadFiles() (r bool, exists bool) {
+	v := m.can_read_files
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCanReadFiles returns the old "can_read_files" field's value of the WebDAVCredential entity.
+// If the WebDAVCredential object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *WebDAVCredentialMutation) OldCanReadFiles(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCanReadFiles is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCanReadFiles requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCanReadFiles: %w", err)
+	}
+	return oldValue.CanReadFiles, nil
+}
+
+// ResetCanReadFiles resets all changes to the "can_read_files" field.
+func (m *WebDAVCredentialMutation) ResetCanReadFiles() {
+	m.can_read_files = nil
+}
+
 // SetLastUsedAt sets the "last_used_at" field.
 func (m *WebDAVCredentialMutation) SetLastUsedAt(t time.Time) {
 	m.last_used_at = &t
@@ -16532,7 +16643,7 @@ func (m *WebDAVCredentialMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *WebDAVCredentialMutation) Fields() []string {
-	fields := make([]string, 0, 15)
+	fields := make([]string, 0, 18)
 	if m.created_at != nil {
 		fields = append(fields, webdavcredential.FieldCreatedAt)
 	}
@@ -16568,6 +16679,15 @@ func (m *WebDAVCredentialMutation) Fields() []string {
 	}
 	if m.secret_hash != nil {
 		fields = append(fields, webdavcredential.FieldSecretHash)
+	}
+	if m.can_upload_to_inbox != nil {
+		fields = append(fields, webdavcredential.FieldCanUploadToInbox)
+	}
+	if m.can_read_inbox != nil {
+		fields = append(fields, webdavcredential.FieldCanReadInbox)
+	}
+	if m.can_read_files != nil {
+		fields = append(fields, webdavcredential.FieldCanReadFiles)
 	}
 	if m.last_used_at != nil {
 		fields = append(fields, webdavcredential.FieldLastUsedAt)
@@ -16610,6 +16730,12 @@ func (m *WebDAVCredentialMutation) Field(name string) (ent.Value, bool) {
 		return m.SecretSalt()
 	case webdavcredential.FieldSecretHash:
 		return m.SecretHash()
+	case webdavcredential.FieldCanUploadToInbox:
+		return m.CanUploadToInbox()
+	case webdavcredential.FieldCanReadInbox:
+		return m.CanReadInbox()
+	case webdavcredential.FieldCanReadFiles:
+		return m.CanReadFiles()
 	case webdavcredential.FieldLastUsedAt:
 		return m.LastUsedAt()
 	case webdavcredential.FieldRevokedAt:
@@ -16649,6 +16775,12 @@ func (m *WebDAVCredentialMutation) OldField(ctx context.Context, name string) (e
 		return m.OldSecretSalt(ctx)
 	case webdavcredential.FieldSecretHash:
 		return m.OldSecretHash(ctx)
+	case webdavcredential.FieldCanUploadToInbox:
+		return m.OldCanUploadToInbox(ctx)
+	case webdavcredential.FieldCanReadInbox:
+		return m.OldCanReadInbox(ctx)
+	case webdavcredential.FieldCanReadFiles:
+		return m.OldCanReadFiles(ctx)
 	case webdavcredential.FieldLastUsedAt:
 		return m.OldLastUsedAt(ctx)
 	case webdavcredential.FieldRevokedAt:
@@ -16747,6 +16879,27 @@ func (m *WebDAVCredentialMutation) SetField(name string, value ent.Value) error 
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetSecretHash(v)
+		return nil
+	case webdavcredential.FieldCanUploadToInbox:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCanUploadToInbox(v)
+		return nil
+	case webdavcredential.FieldCanReadInbox:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCanReadInbox(v)
+		return nil
+	case webdavcredential.FieldCanReadFiles:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCanReadFiles(v)
 		return nil
 	case webdavcredential.FieldLastUsedAt:
 		v, ok := value.(time.Time)
@@ -16889,6 +17042,15 @@ func (m *WebDAVCredentialMutation) ResetField(name string) error {
 		return nil
 	case webdavcredential.FieldSecretHash:
 		m.ResetSecretHash()
+		return nil
+	case webdavcredential.FieldCanUploadToInbox:
+		m.ResetCanUploadToInbox()
+		return nil
+	case webdavcredential.FieldCanReadInbox:
+		m.ResetCanReadInbox()
+		return nil
+	case webdavcredential.FieldCanReadFiles:
+		m.ResetCanReadFiles()
 		return nil
 	case webdavcredential.FieldLastUsedAt:
 		m.ResetLastUsedAt()

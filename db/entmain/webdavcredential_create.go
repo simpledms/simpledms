@@ -135,6 +135,48 @@ func (_c *WebDAVCredentialCreate) SetSecretHash(v string) *WebDAVCredentialCreat
 	return _c
 }
 
+// SetCanUploadToInbox sets the "can_upload_to_inbox" field.
+func (_c *WebDAVCredentialCreate) SetCanUploadToInbox(v bool) *WebDAVCredentialCreate {
+	_c.mutation.SetCanUploadToInbox(v)
+	return _c
+}
+
+// SetNillableCanUploadToInbox sets the "can_upload_to_inbox" field if the given value is not nil.
+func (_c *WebDAVCredentialCreate) SetNillableCanUploadToInbox(v *bool) *WebDAVCredentialCreate {
+	if v != nil {
+		_c.SetCanUploadToInbox(*v)
+	}
+	return _c
+}
+
+// SetCanReadInbox sets the "can_read_inbox" field.
+func (_c *WebDAVCredentialCreate) SetCanReadInbox(v bool) *WebDAVCredentialCreate {
+	_c.mutation.SetCanReadInbox(v)
+	return _c
+}
+
+// SetNillableCanReadInbox sets the "can_read_inbox" field if the given value is not nil.
+func (_c *WebDAVCredentialCreate) SetNillableCanReadInbox(v *bool) *WebDAVCredentialCreate {
+	if v != nil {
+		_c.SetCanReadInbox(*v)
+	}
+	return _c
+}
+
+// SetCanReadFiles sets the "can_read_files" field.
+func (_c *WebDAVCredentialCreate) SetCanReadFiles(v bool) *WebDAVCredentialCreate {
+	_c.mutation.SetCanReadFiles(v)
+	return _c
+}
+
+// SetNillableCanReadFiles sets the "can_read_files" field if the given value is not nil.
+func (_c *WebDAVCredentialCreate) SetNillableCanReadFiles(v *bool) *WebDAVCredentialCreate {
+	if v != nil {
+		_c.SetCanReadFiles(*v)
+	}
+	return _c
+}
+
 // SetLastUsedAt sets the "last_used_at" field.
 func (_c *WebDAVCredentialCreate) SetLastUsedAt(v time.Time) *WebDAVCredentialCreate {
 	_c.mutation.SetLastUsedAt(v)
@@ -294,6 +336,18 @@ func (_c *WebDAVCredentialCreate) defaults() error {
 		v := webdavcredential.DefaultPublicID()
 		_c.mutation.SetPublicID(v)
 	}
+	if _, ok := _c.mutation.CanUploadToInbox(); !ok {
+		v := webdavcredential.DefaultCanUploadToInbox
+		_c.mutation.SetCanUploadToInbox(v)
+	}
+	if _, ok := _c.mutation.CanReadInbox(); !ok {
+		v := webdavcredential.DefaultCanReadInbox
+		_c.mutation.SetCanReadInbox(v)
+	}
+	if _, ok := _c.mutation.CanReadFiles(); !ok {
+		v := webdavcredential.DefaultCanReadFiles
+		_c.mutation.SetCanReadFiles(v)
+	}
 	return nil
 }
 
@@ -333,6 +387,15 @@ func (_c *WebDAVCredentialCreate) check() error {
 	}
 	if _, ok := _c.mutation.SecretHash(); !ok {
 		return &ValidationError{Name: "secret_hash", err: errors.New(`entmain: missing required field "WebDAVCredential.secret_hash"`)}
+	}
+	if _, ok := _c.mutation.CanUploadToInbox(); !ok {
+		return &ValidationError{Name: "can_upload_to_inbox", err: errors.New(`entmain: missing required field "WebDAVCredential.can_upload_to_inbox"`)}
+	}
+	if _, ok := _c.mutation.CanReadInbox(); !ok {
+		return &ValidationError{Name: "can_read_inbox", err: errors.New(`entmain: missing required field "WebDAVCredential.can_read_inbox"`)}
+	}
+	if _, ok := _c.mutation.CanReadFiles(); !ok {
+		return &ValidationError{Name: "can_read_files", err: errors.New(`entmain: missing required field "WebDAVCredential.can_read_files"`)}
 	}
 	if len(_c.mutation.AccountIDs()) == 0 {
 		return &ValidationError{Name: "account", err: errors.New(`entmain: missing required edge "WebDAVCredential.account"`)}
@@ -403,6 +466,18 @@ func (_c *WebDAVCredentialCreate) createSpec() (*WebDAVCredential, *sqlgraph.Cre
 	if value, ok := _c.mutation.SecretHash(); ok {
 		_spec.SetField(webdavcredential.FieldSecretHash, field.TypeString, value)
 		_node.SecretHash = value
+	}
+	if value, ok := _c.mutation.CanUploadToInbox(); ok {
+		_spec.SetField(webdavcredential.FieldCanUploadToInbox, field.TypeBool, value)
+		_node.CanUploadToInbox = value
+	}
+	if value, ok := _c.mutation.CanReadInbox(); ok {
+		_spec.SetField(webdavcredential.FieldCanReadInbox, field.TypeBool, value)
+		_node.CanReadInbox = value
+	}
+	if value, ok := _c.mutation.CanReadFiles(); ok {
+		_spec.SetField(webdavcredential.FieldCanReadFiles, field.TypeBool, value)
+		_node.CanReadFiles = value
 	}
 	if value, ok := _c.mutation.LastUsedAt(); ok {
 		_spec.SetField(webdavcredential.FieldLastUsedAt, field.TypeTime, value)

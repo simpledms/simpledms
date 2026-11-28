@@ -4,6 +4,10 @@ Status: Proposed
 
 Date: 2026-08-21
 
+Credentials later gained optional Inbox and Files read access; see
+[ADR](../adrs/2026.11-webdav_read_access_permissions.md). The read-related out-of-scope items below
+apply to upload-only credentials.
+
 ## Business Outcome
 
 SimpleDMS must let users connect scanners, desktop file managers, mobile clients,

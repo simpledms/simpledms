@@ -48,6 +48,7 @@ func (qq *CredentialService) CreateOwnerCredential(
 	endpointURL string,
 	secretLength int,
 	compatibilityMode bool,
+	permissions Permissions,
 ) (*CreateResult, error) {
 	label = strings.TrimSpace(label)
 	if label == "" {
@@ -75,6 +76,9 @@ func (qq *CredentialService) CreateOwnerCredential(
 		SetUsername(username).
 		SetSecretSalt(salt).
 		SetSecretHash(accountutil.PasswordHash(secret, salt)).
+		SetCanUploadToInbox(permissions.CanUploadToInbox).
+		SetCanReadInbox(permissions.CanReadInbox).
+		SetCanReadFiles(permissions.CanReadFiles).
 		Save(ctx)
 	if err != nil {
 		return nil, credentialConstraintError(err)
@@ -89,9 +93,10 @@ func (qq *CredentialService) CreateOwnerCredential(
 	)
 
 	return &CreateResult{
-		URL:      endpointURL,
-		Username: username,
-		Secret:   secret,
+		URL:         endpointURL,
+		Username:    username,
+		Secret:      secret,
+		Permissions: permissions,
 	}, nil
 }
 
@@ -185,6 +190,11 @@ func (qq *CredentialService) AuthRecordByUsername(
 		SecretHash:     credentialx.SecretHash,
 		RevokedAt:      credentialx.RevokedAt,
 		LastUsedAt:     credentialx.LastUsedAt,
+		Permissions: Permissions{
+			CanUploadToInbox: credentialx.CanUploadToInbox,
+			CanReadInbox:     credentialx.CanReadInbox,
+			CanReadFiles:     credentialx.CanReadFiles,
+		},
 	}, true, nil
 }
 

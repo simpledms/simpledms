@@ -40,6 +40,12 @@ const (
 	FieldSecretSalt = "secret_salt"
 	// FieldSecretHash holds the string denoting the secret_hash field in the database.
 	FieldSecretHash = "secret_hash"
+	// FieldCanUploadToInbox holds the string denoting the can_upload_to_inbox field in the database.
+	FieldCanUploadToInbox = "can_upload_to_inbox"
+	// FieldCanReadInbox holds the string denoting the can_read_inbox field in the database.
+	FieldCanReadInbox = "can_read_inbox"
+	// FieldCanReadFiles holds the string denoting the can_read_files field in the database.
+	FieldCanReadFiles = "can_read_files"
 	// FieldLastUsedAt holds the string denoting the last_used_at field in the database.
 	FieldLastUsedAt = "last_used_at"
 	// FieldRevokedAt holds the string denoting the revoked_at field in the database.
@@ -110,6 +116,9 @@ var Columns = []string{
 	FieldUsername,
 	FieldSecretSalt,
 	FieldSecretHash,
+	FieldCanUploadToInbox,
+	FieldCanReadInbox,
+	FieldCanReadFiles,
 	FieldLastUsedAt,
 	FieldRevokedAt,
 	FieldRevokedByAccountID,
@@ -143,6 +152,12 @@ var (
 	DefaultPublicID func() entx.CIText
 	// LabelValidator is a validator for the "label" field. It is called by the builders before save.
 	LabelValidator func(string) error
+	// DefaultCanUploadToInbox holds the default value on creation for the "can_upload_to_inbox" field.
+	DefaultCanUploadToInbox bool
+	// DefaultCanReadInbox holds the default value on creation for the "can_read_inbox" field.
+	DefaultCanReadInbox bool
+	// DefaultCanReadFiles holds the default value on creation for the "can_read_files" field.
+	DefaultCanReadFiles bool
 )
 
 // OrderOption defines the ordering options for the WebDAVCredential queries.
@@ -211,6 +226,21 @@ func BySecretSalt(opts ...sql.OrderTermOption) OrderOption {
 // BySecretHash orders the results by the secret_hash field.
 func BySecretHash(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldSecretHash, opts...).ToFunc()
+}
+
+// ByCanUploadToInbox orders the results by the can_upload_to_inbox field.
+func ByCanUploadToInbox(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCanUploadToInbox, opts...).ToFunc()
+}
+
+// ByCanReadInbox orders the results by the can_read_inbox field.
+func ByCanReadInbox(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCanReadInbox, opts...).ToFunc()
+}
+
+// ByCanReadFiles orders the results by the can_read_files field.
+func ByCanReadFiles(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCanReadFiles, opts...).ToFunc()
 }
 
 // ByLastUsedAt orders the results by the last_used_at field.

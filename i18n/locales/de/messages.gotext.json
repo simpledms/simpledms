@@ -10602,6 +10602,83 @@
             "translation": "Standard",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "Permissions",
+            "message": "Permissions",
+            "translation": "Berechtigungen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Upload to Inbox",
+            "message": "Upload to Inbox",
+            "translation": "In Inbox hochladen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Read Inbox",
+            "message": "Read Inbox",
+            "translation": "Inbox lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Read files",
+            "message": "Read files",
+            "translation": "Dateien lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Read-only access to all files in a separate Files folder.",
+            "message": "Read-only access to all files in a separate Files folder.",
+            "translation": "Nur Lesezugriff auf alle Dateien in einem separaten Ordner «Dateien».",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Select at least one permission.",
+            "message": "Select at least one permission.",
+            "translation": "Wähle mindestens eine Berechtigung aus.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "WebDAV Files URL",
+            "message": "WebDAV Files URL",
+            "translation": "WebDAV-Dateien-URL",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create a device credential to upload or read files over WebDAV.",
+            "message": "Create a device credential to upload or read files over WebDAV.",
+            "translation": "Erstelle Zugangsdaten für ein Gerät, um Dateien per WebDAV hochzuladen oder zu lesen.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can upload to inbox",
+            "message": "Can upload to inbox",
+            "translation": "In Inbox hochladen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can read inbox",
+            "message": "Can read inbox",
+            "translation": "Inbox lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can read files",
+            "message": "Can read files",
+            "translation": "Dateien lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

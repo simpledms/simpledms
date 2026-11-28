@@ -507,6 +507,19 @@ func newWebDAVS3ProtocolFixture(t *testing.T) (*actionTestHarness, *entmain.Tena
 
 func newWebDAVProtocolFixtureWithHarness(t *testing.T, harness *actionTestHarness) (*actionTestHarness, *entmain.Tenant, *enttenant.Space, string, string) {
 	t.Helper()
+	return newWebDAVProtocolFixtureWithPermissions(
+		t,
+		harness,
+		credentialmodel.Permissions{CanUploadToInbox: true},
+	)
+}
+
+func newWebDAVProtocolFixtureWithPermissions(
+	t *testing.T,
+	harness *actionTestHarness,
+	permissions credentialmodel.Permissions,
+) (*actionTestHarness, *entmain.Tenant, *enttenant.Space, string, string) {
+	t.Helper()
 	accountx, tenantx := signUpAccount(t, harness, "webdav-owner@example.com")
 	tenantDB := initTenantDB(t, harness, tenantx)
 	mainTx, tenantTx, tenantCtx := newTenantContext(t, harness, accountx, tenantx, tenantDB)
@@ -519,6 +532,7 @@ func newWebDAVProtocolFixtureWithHarness(t *testing.T, harness *actionTestHarnes
 		webDAVTestURL(tenantx, spacex, "/"),
 		0,
 		false,
+		permissions,
 	)
 	if err != nil {
 		t.Fatalf("create credential: %v", err)

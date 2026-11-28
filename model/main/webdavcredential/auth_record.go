@@ -13,4 +13,5 @@ type AuthRecord struct {
 	SecretHash     string
 	RevokedAt      *time.Time
 	LastUsedAt     *time.Time
+	Permissions    Permissions
 }

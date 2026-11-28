@@ -5,6 +5,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 
 	"golang.org/x/net/webdav"
 
@@ -27,6 +28,58 @@ type webDAVRequestContext struct {
 	spacePublicID  string
 	contentLength  int64
 	op             *webDAVOperation
+	// filesFolderName is the Files folder in the credential owner's account language.
+	filesFolderName string
+	reader          *webDAVSpaceReader
+}
+
+func (qq *webDAVRequestContext) parsePath(name string) (webDAVPath, bool) {
+	return parseWebDAVSuffix(name, qq.handler.filesFolderNames)
+}
+
+// isVisible reports whether the credential's permissions include pathx in its namespace.
+func (qq *webDAVRequestContext) isVisible(pathx webDAVPath) bool {
+	return isWebDAVPathVisible(pathx, qq.credential.Permissions)
+}
+
+func (qq *webDAVRequestContext) directory(pathx webDAVPath) *webDAVDirectory {
+	permissions := qq.credential.Permissions
+	switch {
+	case pathx.isRoot:
+		return &webDAVDirectory{
+			info: webDAVFileInfo{name: "/", isDir: true},
+			list: func() ([]os.FileInfo, error) {
+				var entries []os.FileInfo
+				if permissions.HasInbox() {
+					entries = append(entries, webDAVFileInfo{name: webDAVInbox, isDir: true})
+				}
+				if permissions.CanReadFiles {
+					entries = append(entries, webDAVFileInfo{name: qq.filesFolderName, isDir: true})
+				}
+				return entries, nil
+			},
+		}
+	case pathx.isInbox:
+		return &webDAVDirectory{
+			info: webDAVFileInfo{name: webDAVInbox, isDir: true},
+			list: func() ([]os.FileInfo, error) {
+				if !permissions.CanReadInbox {
+					return nil, nil
+				}
+				return qq.reader.children(pathx)
+			},
+		}
+	}
+	name := qq.filesFolderName
+	if len(pathx.segments) > 0 {
+		name = pathx.filename
+	}
+	return &webDAVDirectory{
+		info: webDAVFileInfo{name: name, isDir: true},
+		list: func() ([]os.FileInfo, error) {
+			return qq.reader.children(pathx)
+		},
+	}
 }
 
 func (qq *webDAVRequestContext) openUploadFile(pathx webDAVPath) (webdav.File, error) {

@@ -55,7 +55,7 @@ func TestTenantWriteSpaceContextReportsReadOnlyMainTransaction(t *testing.T) {
 // must make transaction helpers open fresh transactions instead of reusing the closed ones.
 func TestReserveUploadReturnsContextThatOpensFreshTransactions(t *testing.T) {
 	requestCtx := newWebDAVTestRequestContext(t)
-	pathx, ok := parseWebDAVSuffix("/Inbox/scan.pdf")
+	pathx, ok := parseWebDAVSuffix("/Inbox/scan.pdf", nil)
 	if !ok {
 		t.Fatal("invalid test path")
 	}

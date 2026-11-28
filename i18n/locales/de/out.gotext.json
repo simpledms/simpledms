@@ -2257,17 +2257,45 @@
             "fuzzy": true
         },
         {
+            "id": "Permissions",
+            "message": "Permissions",
+            "translation": "Berechtigungen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Upload to Inbox",
+            "message": "Upload to Inbox",
+            "translation": "In Inbox hochladen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Read Inbox",
+            "message": "Read Inbox",
+            "translation": "Inbox lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Read files",
+            "message": "Read files",
+            "translation": "Dateien lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Read-only access to all files in a separate Files folder.",
+            "message": "Read-only access to all files in a separate Files folder.",
+            "translation": "Nur Lesezugriff auf alle Dateien in einem separaten Ordner «Dateien».",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Create WebDAV credential",
             "message": "Create WebDAV credential",
             "translation": "WebDAV-Zugangsdaten erstellen",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "WebDAV credential created",
-            "message": "WebDAV credential created",
-            "translation": "WebDAV-Zugangsdaten erstellt",
-            "translatorComment": "Translated from English by Codex.",
             "fuzzy": true
         },
         {
@@ -2285,6 +2313,13 @@
             "fuzzy": true
         },
         {
+            "id": "WebDAV Files URL",
+            "message": "WebDAV Files URL",
+            "translation": "WebDAV-Dateien-URL",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Username",
             "message": "Username",
             "translation": "Benutzername",
@@ -2296,6 +2331,13 @@
             "message": "Secret",
             "translation": "Secret",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "WebDAV credential created",
+            "message": "WebDAV credential created",
+            "translation": "WebDAV-Zugangsdaten erstellt",
+            "translatorComment": "Translated from English by Codex.",
             "fuzzy": true
         },
         {
@@ -3089,10 +3131,10 @@
             "fuzzy": true
         },
         {
-            "id": "Create a device credential to upload files to an Inbox over WebDAV.",
-            "message": "Create a device credential to upload files to an Inbox over WebDAV.",
-            "translation": "Erstelle Zugangsdaten für ein Gerät, um Dateien per WebDAV in eine Inbox hochzuladen.",
-            "translatorComment": "Translated from English by Codex",
+            "id": "Create a device credential to upload or read files over WebDAV.",
+            "message": "Create a device credential to upload or read files over WebDAV.",
+            "translation": "Erstelle Zugangsdaten für ein Gerät, um Dateien per WebDAV hochzuladen oder zu lesen.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -5083,6 +5125,27 @@
             "message": "Bulgaria",
             "translation": "Bulgarien",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Can read files",
+            "message": "Can read files",
+            "translation": "Dateien lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can read inbox",
+            "message": "Can read inbox",
+            "translation": "Inbox lesen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can upload to inbox",
+            "message": "Can upload to inbox",
+            "translation": "In Inbox hochladen",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -7681,6 +7744,13 @@
                     "expr": "DefaultSecretLength"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Select at least one permission.",
+            "message": "Select at least one permission.",
+            "translation": "Wähle mindestens eine Berechtigung aus.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
