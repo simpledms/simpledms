@@ -1188,6 +1188,16 @@
             "fuzzy": true
         },
         {
+            "id": "OCR succeeded at",
+            "message": "OCR succeeded at",
+            "translation": "OCR erfolgreich um"
+        },
+        {
+            "id": "Markdown extracted at",
+            "message": "Markdown extracted at",
+            "translation": "Markdown extrahiert um"
+        },
+        {
             "id": "Deleted at",
             "message": "Deleted at",
             "translation": "Gelöscht um"
@@ -4732,11 +4742,6 @@
             "fuzzy": true
         },
         {
-            "id": "OCR succeeded at",
-            "message": "OCR succeeded at",
-            "translation": "OCR erfolgreich um"
-        },
-        {
             "id": "You are not allowed to access this organization.",
             "message": "You are not allowed to access this organization.",
             "translation": "Du hast keine Berechtigung, auf diese Organisation zuzugreifen.",
@@ -5342,6 +5347,11 @@
             "translation": "Irland",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
+        },
+        {
+            "id": "Is markdown",
+            "message": "Is markdown",
+            "translation": "Ist Markdown"
         },
         {
             "id": "Is name giving",

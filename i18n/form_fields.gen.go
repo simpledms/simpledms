@@ -68,6 +68,7 @@ func formFieldsGotextHelper() {
 	pp.Sprintf("Hungary")
 	pp.Sprintf("Iceland")
 	pp.Sprintf("Ireland")
+	pp.Sprintf("Is markdown")
 	pp.Sprintf("Is name giving")
 	pp.Sprintf("Is unlimited")
 	pp.Sprintf("Italian")

@@ -11,7 +11,7 @@ func TestOCRInfoListItemOpensDialogAfterOCRSuccess(t *testing.T) {
 		HxPost:        "/-/browse/ocr-content-dialog",
 		LoadInPopover: true,
 	}
-	item := OCRInfoListItem(true, widget.Tu("today"), dialogAttrs)
+	item := OCRInfoListItem(widget.T("OCR succeeded at"), true, widget.Tu("today"), dialogAttrs)
 	if item.HxPost != dialogAttrs.HxPost || !item.LoadInPopover {
 		t.Fatalf("expected OCR dialog link, got %#v", item.HTMXAttrs)
 	}
@@ -21,7 +21,12 @@ func TestOCRInfoListItemOpensDialogAfterOCRSuccess(t *testing.T) {
 }
 
 func TestOCRInfoListItemDoesNotOpenDialogBeforeOCRSuccess(t *testing.T) {
-	item := OCRInfoListItem(false, widget.Tu("-"), widget.HTMXAttrs{HxPost: "/dialog"})
+	item := OCRInfoListItem(
+		widget.T("OCR succeeded at"),
+		false,
+		widget.Tu("-"),
+		widget.HTMXAttrs{HxPost: "/dialog"},
+	)
 	if item.HxPost != "" || item.Trailing != nil {
 		t.Fatalf("expected pending OCR item without interaction, got %#v", item)
 	}

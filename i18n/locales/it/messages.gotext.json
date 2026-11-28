@@ -3995,6 +3995,11 @@
             "fuzzy": true
         },
         {
+            "id": "Is markdown",
+            "message": "Is markdown",
+            "translation": "È Markdown"
+        },
+        {
             "id": "Is name giving",
             "message": "Is name giving",
             "translation": "È attribuzione del nome",
@@ -4645,6 +4650,11 @@
             "translation": "OCR completato alle",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
+        },
+        {
+            "id": "Markdown extracted at",
+            "message": "Markdown extracted at",
+            "translation": "Markdown estratto alle"
         },
         {
             "id": "Office",

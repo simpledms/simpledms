@@ -2,17 +2,18 @@ package util
 
 import "github.com/simpledms/simpledms/core/ui/widget"
 
-// OCRInfoListItem returns a dialog link after OCR succeeds.
+// OCRInfoListItem returns a dialog link after the text extraction named by headline succeeds.
 func OCRInfoListItem(
-	hasOCRSuccess bool,
-	ocrSucceededAt *widget.Text,
+	headline *widget.Text,
+	hasSuccess bool,
+	succeededAt *widget.Text,
 	dialogAttrs widget.HTMXAttrs,
 ) *widget.ListItem {
 	item := &widget.ListItem{
-		Headline:       widget.T("OCR succeeded at"),
-		SupportingText: ocrSucceededAt,
+		Headline:       headline,
+		SupportingText: succeededAt,
 	}
-	if !hasOCRSuccess {
+	if !hasSuccess {
 		return item
 	}
 

@@ -1200,6 +1200,18 @@
             "fuzzy": true
         },
         {
+            "id": "OCR succeeded at",
+            "message": "OCR succeeded at",
+            "translation": "OCR completato alle",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Markdown extracted at",
+            "message": "Markdown extracted at",
+            "translation": "Markdown estratto alle"
+        },
+        {
             "id": "Deleted at",
             "message": "Deleted at",
             "translation": "Eliminato il",
@@ -4755,13 +4767,6 @@
             "fuzzy": true
         },
         {
-            "id": "OCR succeeded at",
-            "message": "OCR succeeded at",
-            "translation": "OCR completato alle",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "You are not allowed to access this organization.",
             "message": "You are not allowed to access this organization.",
             "translation": "Non sei autorizzato ad accedere a questa organizzazione.",
@@ -5370,6 +5375,11 @@
             "translation": "Irlanda",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
+        },
+        {
+            "id": "Is markdown",
+            "message": "Is markdown",
+            "translation": "È Markdown"
         },
         {
             "id": "Is name giving",

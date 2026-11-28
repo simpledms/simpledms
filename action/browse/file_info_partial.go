@@ -2,6 +2,7 @@ package browse
 
 import (
 	"fmt"
+	"strings"
 
 	"entgo.io/ent/dialect/sql"
 
@@ -67,6 +68,14 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 		ocrSucceededAt = widget.Tu(timex.NewDateTime(*filem.Data.OcrSuccessAt).String(ctx.MainCtx().LanguageBCP47))
 	}
 
+	markdownExtractedAt := widget.Tu("-")
+	hasMarkdownSuccess := filem.HasOCRMarkdownSuccess(ctx)
+	if hasMarkdownSuccess {
+		markdownExtractedAt = widget.Tu(
+			timex.NewDateTime(*filem.Data.OcrMarkdownSuccessAt).String(ctx.MainCtx().LanguageBCP47),
+		)
+	}
+
 	contentSHA256 := widget.Tu("-")
 	if currentVersion.Data.ContentSha256 != "" {
 		contentSHA256 = widget.Tu(currentVersion.Data.ContentSha256)
@@ -112,12 +121,23 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 			},
 		*/
 		autil.OCRInfoListItem(
+			widget.T("OCR succeeded at"),
 			hasOCRSuccess,
 			ocrSucceededAt,
 			qq.actions.OCRContentDialog.ModalLinkAttrs(data.FileID),
 		),
 		// TODO last editied at/by (based on version)
 		// TODO copied to final location?
+	}
+
+	// without Xberg, the row would always be empty
+	if hasMarkdownSuccess || strings.TrimSpace(qq.infra.SystemConfig().OCR().XbergURL) != "" {
+		items = append(items, autil.OCRInfoListItem(
+			widget.T("Markdown extracted at"),
+			hasMarkdownSuccess,
+			markdownExtractedAt,
+			qq.actions.OCRContentDialog.MarkdownModalLinkAttrs(data.FileID),
+		))
 	}
 
 	if !filem.Data.DeletedAt.IsZero() {

@@ -4189,6 +4189,11 @@
             "fuzzy": true
         },
         {
+            "id": "Is markdown",
+            "message": "Is markdown",
+            "translation": "Ist Markdown"
+        },
+        {
             "id": "Is name giving",
             "message": "Is name giving",
             "translation": "Ist namensgebend",
@@ -4849,6 +4854,11 @@
             "message": "OCR succeeded at",
             "translation": "OCR erfolgreich um",
             "comment": "TODO naming"
+        },
+        {
+            "id": "Markdown extracted at",
+            "message": "Markdown extracted at",
+            "translation": "Markdown extrahiert um"
         },
         {
             "id": "Office",

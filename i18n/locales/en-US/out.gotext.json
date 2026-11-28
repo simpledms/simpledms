@@ -1200,6 +1200,20 @@
             "fuzzy": true
         },
         {
+            "id": "OCR succeeded at",
+            "message": "OCR succeeded at",
+            "translation": "OCR succeeded at",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Markdown extracted at",
+            "message": "Markdown extracted at",
+            "translation": "Markdown extracted at",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Deleted at",
             "message": "Deleted at",
             "translation": "Deleted at",
@@ -4755,13 +4769,6 @@
             "fuzzy": true
         },
         {
-            "id": "OCR succeeded at",
-            "message": "OCR succeeded at",
-            "translation": "OCR succeeded at",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "You are not allowed to access this organization.",
             "message": "You are not allowed to access this organization.",
             "translation": "You are not allowed to access this organization.",
@@ -5368,6 +5375,13 @@
             "id": "Ireland",
             "message": "Ireland",
             "translation": "Ireland",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Is markdown",
+            "message": "Is markdown",
+            "translation": "Is markdown",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },

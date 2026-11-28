@@ -1,6 +1,8 @@
 package trash
 
 import (
+	"strings"
+
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -65,6 +67,14 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 		ocrSucceededAt = widget.Tu(timex.NewDateTime(*filem.Data.OcrSuccessAt).String(ctx.MainCtx().LanguageBCP47))
 	}
 
+	markdownExtractedAt := widget.Tu("-")
+	hasMarkdownSuccess := filem.HasOCRMarkdownSuccess(ctx)
+	if hasMarkdownSuccess {
+		markdownExtractedAt = widget.Tu(
+			timex.NewDateTime(*filem.Data.OcrMarkdownSuccessAt).String(ctx.MainCtx().LanguageBCP47),
+		)
+	}
+
 	sha256 := widget.Tu("-")
 	if currentVersion.Data.Sha256 != "" {
 		sha256 = widget.Tu(currentVersion.Data.Sha256)
@@ -101,10 +111,20 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 		SupportingText: widget.Tu(timex.NewDateTime(filem.Data.CreatedAt).String(ctx.MainCtx().LanguageBCP47)),
 	})
 	items = append(items, autil.OCRInfoListItem(
+		widget.T("OCR succeeded at"),
 		hasOCRSuccess,
 		ocrSucceededAt,
 		qq.actions.Browse.OCRContentDialog.ModalLinkAttrs(data.FileID),
 	))
+	// without Xberg, the row would always be empty
+	if hasMarkdownSuccess || strings.TrimSpace(qq.infra.SystemConfig().OCR().XbergURL) != "" {
+		items = append(items, autil.OCRInfoListItem(
+			widget.T("Markdown extracted at"),
+			hasMarkdownSuccess,
+			markdownExtractedAt,
+			qq.actions.Browse.OCRContentDialog.MarkdownModalLinkAttrs(data.FileID),
+		))
+	}
 
 	if !filem.Data.DeletedAt.IsZero() {
 		items = append(items, &widget.ListItem{

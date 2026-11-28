@@ -10,12 +10,14 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// OCRContentDialogData identifies the file whose OCR content is shown.
+// OCRContentDialogData identifies the file whose OCR content is shown. IsMarkdown selects the
+// Xberg markdown instead of the search content.
 type OCRContentDialogData struct {
-	FileID string
+	FileID     string
+	IsMarkdown bool
 }
 
-// OCRContentDialog renders raw OCR content in a read-only dialog.
+// OCRContentDialog renders raw OCR content or Xberg markdown in a read-only dialog.
 type OCRContentDialog struct {
 	infra *common.Infra
 	*actionx.Config
@@ -30,17 +32,27 @@ func NewOCRContentDialog(infra *common.Infra, actions *Actions) *OCRContentDialo
 }
 
 // Data returns request data for the given file.
-func (qq *OCRContentDialog) Data(fileID string) *OCRContentDialogData {
+func (qq *OCRContentDialog) Data(fileID string, isMarkdown bool) *OCRContentDialogData {
 	return &OCRContentDialogData{
-		FileID: fileID,
+		FileID:     fileID,
+		IsMarkdown: isMarkdown,
 	}
 }
 
-// ModalLinkAttrs returns attributes that load the dialog for the given file.
+// ModalLinkAttrs returns attributes that load the OCR content dialog for the given file.
 func (qq *OCRContentDialog) ModalLinkAttrs(fileID string) widget.HTMXAttrs {
+	return qq.modalLinkAttrs(fileID, false)
+}
+
+// MarkdownModalLinkAttrs returns attributes that load the Xberg markdown dialog for the file.
+func (qq *OCRContentDialog) MarkdownModalLinkAttrs(fileID string) widget.HTMXAttrs {
+	return qq.modalLinkAttrs(fileID, true)
+}
+
+func (qq *OCRContentDialog) modalLinkAttrs(fileID string, isMarkdown bool) widget.HTMXAttrs {
 	return widget.HTMXAttrs{
 		HxPost:        qq.Endpoint(),
-		HxVals:        util.JSON(qq.Data(fileID)),
+		HxVals:        util.JSON(qq.Data(fileID, isMarkdown)),
 		LoadInPopover: true,
 	}
 }
@@ -60,16 +72,23 @@ func (qq *OCRContentDialog) Handler(
 	if err != nil {
 		return err
 	}
+
+	headline := widget.Tu("OCR")
+	content := filex.Data.OcrContent
+	if data.IsMarkdown {
+		headline = widget.Tu("Markdown")
+		content = filex.Data.OcrMarkdown
+	}
 	return qq.infra.Renderer().Render(
 		rw,
 		ctx,
 		&widget.Dialog{
 			Layout:       widget.DialogLayoutStable,
 			Width:        widget.DialogWidthWide,
-			Headline:     widget.Tu("OCR"),
+			Headline:     headline,
 			IsOpenOnLoad: true,
 			Child: &widget.TextArea{
-				Value:      filex.Data.OcrContent,
+				Value:      content,
 				Rows:       20,
 				StyleType:  widget.TextAreaStyleTypeFullHeight,
 				IsReadonly: true,
