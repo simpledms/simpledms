@@ -13,6 +13,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/model/main/systemstatus"
 	tenantmodel "github.com/simpledms/simpledms/model/main/tenant"
 	"github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/ui/uix/event"
@@ -64,7 +65,8 @@ func NewNavigationRail(
 	pluginItems := systemPluginNavigationRailItems(ctx, infra)
 	section := navigationRailSectionOf(ctx, active, pluginItems)
 	defaultTenant := defaultNavigationRailTenant(ctx)
-	rail.ExpandedSelector = sectionCombobox(ctx, section, defaultTenant)
+	selector := sectionCombobox(ctx, infra, section, defaultTenant)
+	rail.ExpandedSelector = selector
 	switch section {
 	case spaceNavigationRailSection:
 		rail.Items = spaceNavigationRailItems(ctx)
@@ -80,6 +82,9 @@ func NewNavigationRail(
 			[]*widget.NavigationRailItem{systemSettingsNavigationRailItem(ctx)},
 			pluginItems...,
 		)
+		// the selector stands for the status page, thus it carries the badge of the collapsed
+		// rail's System item
+		selector.BadgeLabel, selector.HasSmallBadge = systemStatusBadgeLabel(ctx, infra)
 	default:
 		rail.Items = sectionChoiceNavigationRailItems(ctx, infra, defaultTenant, section, active)
 	}
@@ -434,6 +439,7 @@ func defaultNavigationRailTenant(ctx ctxx.Context) *entmain.Tenant {
 // opens the section's own page.
 func sectionCombobox(
 	ctx ctxx.Context,
+	infra *common.Infra,
 	section navigationRailSection,
 	defaultTenant *entmain.Tenant,
 ) *widget.Combobox {
@@ -461,8 +467,11 @@ func sectionCombobox(
 	sections = append(sections, sectionMenuItem("account_circle", "Account", route2.Account(),
 		section == accountNavigationRailSection))
 	if ctx.MainCtx().Account.Role == mainrole.Admin {
-		sections = append(sections, sectionMenuItem("settings", "System", route2.System(),
-			section == systemNavigationRailSection))
+		system := sectionMenuItem("settings", "System", route2.System(),
+			section == systemNavigationRailSection)
+		// the entry opens the status page, thus it carries the badge in every section
+		system.BadgeLabel, system.HasSmallBadge = systemStatusBadgeLabel(ctx, infra)
+		sections = append(sections, system)
 	}
 
 	var items []*widget.MenuItem
@@ -719,11 +728,21 @@ func systemNavigationRailItem(
 	if section == systemNavigationRailSection {
 		item.Value = active
 	}
-	if infra.SystemStatusHasError() {
-		item.HasSmallBadge = true
-		item.BadgeLabel = widget.T("Error").String(ctx)
-	}
+	item.BadgeLabel, item.HasSmallBadge = systemStatusBadgeLabel(ctx, infra)
 	return item
+}
+
+// systemStatusBadgeLabel names the most severe problem of the latest status check, if any.
+// Warnings count as problems like on the status page, which reports both.
+func systemStatusBadgeLabel(ctx ctxx.Context, infra *common.Infra) (string, bool) {
+	switch infra.SystemStatusLevel() {
+	case systemstatus.StatusLevelError:
+		return widget.T("Error").String(ctx), true
+	case systemstatus.StatusLevelWarning:
+		return widget.T("Warning").String(ctx), true
+	default:
+		return "", false
+	}
 }
 
 func systemSettingsNavigationRailItem(ctx ctxx.Context) *widget.NavigationRailItem {

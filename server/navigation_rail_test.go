@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"net/http"
 	"net/http/httptest"
 	"reflect"
 	"strings"
@@ -19,6 +20,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/model/main/systemstatus"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
 	route2 "github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -126,6 +128,71 @@ func TestNavigationRailSystemSectionListsSettingsOnlyInExpandedRail(t *testing.T
 	assertNavigationRailItemActive(t, settingsRail.CollapsedItems(), "System")
 	if requireSectionSelector(t, settingsRail, "System").IsActive {
 		t.Fatal("expected the System selector to be inactive on Settings")
+	}
+}
+
+// The System selector stands for the status page, thus it carries the status badge in the
+// expanded rail, like System in the collapsed rail. Warnings are problems like on the status
+// page.
+func TestNavigationRailSystemDestinationsCarryStatusProblemBadge(t *testing.T) {
+	harness := newActionTestHarness(t)
+	registerDashboardSplitPageRoutes(harness)
+
+	email := "rail-status-badge@example.com"
+	password := "supersecret"
+	createAccountWithRole(t, harness.mainDB, email, password, mainrole.Admin)
+	_, adminCtx, adminRollback := newNavigationRailMainContext(t, harness, email)
+	defer adminRollback()
+
+	rail := partial2.NewNavigationRail(adminCtx, harness.infra, "system", nil)
+	if requireSectionSelector(t, rail, "System").HasSmallBadge {
+		t.Fatal("expected no System selector badge without a status problem")
+	}
+
+	for _, level := range []systemstatus.StatusLevel{
+		systemstatus.StatusLevelWarning,
+		systemstatus.StatusLevelError,
+	} {
+		harness.infra.SetSystemStatusLevel(level)
+		for _, active := range []string{"system", "system-settings"} {
+			rail := partial2.NewNavigationRail(adminCtx, harness.infra, active, nil)
+			if !requireSectionSelector(t, rail, "System").HasSmallBadge {
+				t.Fatalf("expected a System selector badge on %q at level %d", active, level)
+			}
+			for _, item := range rail.CollapsedItems() {
+				if item.Label == "System" && !item.HasSmallBadge {
+					t.Fatalf("expected a collapsed System badge on %q at level %d", active, level)
+				}
+			}
+		}
+		// the dropdown's System entry carries it in other sections too
+		for _, active := range []string{"system", "account"} {
+			rail := partial2.NewNavigationRail(adminCtx, harness.infra, active, nil)
+			if !requireSectionMenuItem(t, rail, adminCtx, "System").HasSmallBadge {
+				t.Fatalf("expected a System dropdown badge on %q at level %d", active, level)
+			}
+			if requireSectionMenuItem(t, rail, adminCtx, "Account").HasSmallBadge {
+				t.Fatalf("expected no Account dropdown badge on %q", active)
+			}
+		}
+	}
+
+	harness.infra.SetSystemStatusLevel(systemstatus.StatusLevelWarning)
+
+	// the status page itself would check again, thus the settings page shows the rendering
+	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
+	req := httptest.NewRequest(http.MethodGet, route2.SystemSettings(), nil)
+	req.AddCookie(sessionCookie)
+	rr := httptest.NewRecorder()
+	harness.router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d", http.StatusOK, rr.Code)
+	}
+	if !strings.Contains(rr.Body.String(), `aria-label="System, Warning"`) {
+		t.Fatalf("expected the System selector to name its warning badge, body was: %s", rr.Body.String())
+	}
+	if !strings.Contains(rr.Body.String(), `role="img" aria-label="Warning"`) {
+		t.Fatalf("expected the System dropdown entry to name its warning badge, body was: %s", rr.Body.String())
 	}
 }
 
@@ -633,6 +700,26 @@ func assertSectionSelectorOptions(
 }
 
 // assertSectionSelectorEntries also lists the labels, prefixed with "# ".
+func requireSectionMenuItem(
+	t testing.TB,
+	rail *widget.NavigationRail,
+	ctx ctxx.Context,
+	label string,
+) *widget.MenuItem {
+	t.Helper()
+	selector, ok := rail.ExpandedSelector.(*widget.Combobox)
+	if !ok || selector == nil {
+		t.Fatalf("expected a section selector, got %#v", rail.ExpandedSelector)
+	}
+	for _, item := range selector.Menu.Items {
+		if !item.IsSubheader && item.Label.String(ctx) == label {
+			return item
+		}
+	}
+	t.Fatalf("expected section selector entry %q", label)
+	return nil
+}
+
 func assertSectionSelectorEntries(
 	t testing.TB,
 	rail *widget.NavigationRail,

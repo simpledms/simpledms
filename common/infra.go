@@ -4,6 +4,7 @@ import (
 	"sync/atomic"
 
 	systemconfigmodel "github.com/simpledms/simpledms/model/main/systemconfig"
+	"github.com/simpledms/simpledms/model/main/systemstatus"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	"github.com/simpledms/simpledms/pluginx"
 	"github.com/simpledms/simpledms/ui"
@@ -19,7 +20,7 @@ type Infra struct {
 	manageTenantsDeleteTenantCmdEndpoint string
 	manageTenantsDownloadBackupEndpoint  string
 	systemConfig                         *systemconfigmodel.SystemConfig
-	systemStatusHasError                 atomic.Bool
+	systemStatusLevel                    atomic.Int64
 	// no minio.Client, seems to risky for misuse; inject on demand
 	// same is true for db clients
 }
@@ -60,13 +61,14 @@ func (qq *Infra) SystemConfig() *systemconfigmodel.SystemConfig {
 	return qq.systemConfig
 }
 
-// SystemStatusHasError reports whether the latest system status check found an error.
-func (qq *Infra) SystemStatusHasError() bool {
-	return qq.systemStatusHasError.Load()
+// SystemStatusLevel reports the level of the latest system status check. It is OK until the
+// status page is opened, because the check inspects the request to that page.
+func (qq *Infra) SystemStatusLevel() systemstatus.StatusLevel {
+	return systemstatus.StatusLevel(qq.systemStatusLevel.Load())
 }
 
-func (qq *Infra) SetSystemStatusHasError(hasError bool) {
-	qq.systemStatusHasError.Store(hasError)
+func (qq *Infra) SetSystemStatusLevel(level systemstatus.StatusLevel) {
+	qq.systemStatusLevel.Store(int64(level))
 }
 
 func (qq *Infra) PluginRegistry() *pluginx.Registry {

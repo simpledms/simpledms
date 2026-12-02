@@ -9,6 +9,9 @@ type MenuItem struct {
 	Label        *Text // TODO Text or Label?
 	TrailingIcon string
 	TrailingText string
+	// HasSmallBadge marks the leading icon, like NavigationRailItem; BadgeLabel names it.
+	HasSmallBadge bool
+	BadgeLabel    string
 
 	// just for convienience, items on Menu can be of type []*MenuItem
 	// TODO can also be implicit if everything else is empty

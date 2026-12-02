@@ -85,7 +85,7 @@ func (qq *SystemStatusPartial) Widget(
 		return nil, err
 	}
 	// Remember the latest result so navigation does not run service probes on every page.
-	qq.infra.SetSystemStatusHasError(status.Level() == systemstatus.StatusLevelError)
+	qq.infra.SetSystemStatusLevel(status.Level())
 
 	return &widget.Container{
 		Widget: widget.Widget[widget.Container]{

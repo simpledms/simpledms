@@ -10,6 +10,17 @@ type Combobox struct {
 	NavigationAttrs *HTMXAttrs
 	// Value is the navigation value of the NavigationAttrs destination, if it has a fixed one.
 	Value string
+	// HasSmallBadge marks the leading icon of a navigation selector, like NavigationRailItem.
+	HasSmallBadge bool
+	BadgeLabel    string
+}
+
+// GetNavigationAriaLabel names the badge of a navigation selector; it is empty without one.
+func (qq *Combobox) GetNavigationAriaLabel() string {
+	if !qq.HasSmallBadge || qq.BadgeLabel == "" {
+		return ""
+	}
+	return qq.Input.Placeholder + ", " + qq.BadgeLabel
 }
 
 // HasMenuAlternatives reports whether the menu offers more than one enabled option.

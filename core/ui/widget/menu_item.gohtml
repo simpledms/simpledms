@@ -20,7 +20,14 @@
             {{ end }}
 			<div class="state-layer-on-surface flex items-center px-3 gap-x-3">
                 {{- with .LeadingIcon }}
+					{{ if $.HasSmallBadge }}
+					<span class="relative flex size-6 shrink-0">
+						<i class="material-symbols-outlined size-6 text-on-surface-variant {{ if $.IsSelected }}fill{{ end }}">{{ . }}</i>
+						<span role="img" aria-label="{{ $.BadgeLabel }}" class="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-error"></span>
+					</span>
+					{{ else }}
 					<i class="material-symbols-outlined size-6 text-on-surface-variant {{ if $.IsSelected }}fill{{ end }}">{{ . }}</i>
+					{{ end }}
                 {{ end }}
 				<span class="label-lg grow text-left hover:text-on-surface">{{ render .GetContext .Label }}</span>
                 {{ with .GetTrailingIcon }}

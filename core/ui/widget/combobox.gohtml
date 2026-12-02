@@ -4,9 +4,12 @@
 		{{ if .HasMenuAlternatives }}pr-15{{ else }}pr-4{{ end }}
 		{{ if .IsActive }}state-layer-on-secondary-container{{ else }}state-layer-on-surface{{ end }}">
 		{{ with .Input.LeadingIcon }}
-			<span class="flex size-6 shrink-0 center-aligned
+			<span class="relative flex size-6 shrink-0 center-aligned
 				{{ if $.IsActive }}text-on-secondary-container [&_i]:fill{{ else }}text-on-surface-variant{{ end }}">
 				{{ render $.GetContext . }}
+				{{ if $.HasSmallBadge }}
+					<span class="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-error" aria-hidden="true"></span>
+				{{ end }}
 			</span>
 		{{ end }}
 		<span class="js-combobox-label min-w-0 truncate label-lg">{{ .Input.Placeholder }}</span>
@@ -25,6 +28,7 @@
 				text-left focus-visible:outline-solid focus-visible:outline-3
 				focus-visible:-outline-offset-3 focus-visible:outline-secondary"
 				popovertarget="{{ .GetPopoverTarget }}" {{ if .IsActive }}aria-current="page"{{ end }} aria-haspopup="menu"
+				{{ with .GetNavigationAriaLabel }}aria-label="{{ . }}"{{ end }}
 				aria-expanded="false" aria-controls="{{ .GetPopoverTarget }}">
 				{{ template "ComboboxNavigationContent" . }}
 			</button>
@@ -32,6 +36,7 @@
 			<a href="{{ .NavigationAttrs.GetHxGet }}" class="min-w-0 grow rounded-full
 				focus-visible:outline-solid focus-visible:outline-3 focus-visible:-outline-offset-3
 				focus-visible:outline-secondary" {{ if .IsActive }}aria-current="page"{{ end }}
+				{{ with .GetNavigationAriaLabel }}aria-label="{{ . }}"{{ end }}
 				{{ template "HTMXAttrs" .NavigationAttrs }}>
 				{{ template "ComboboxNavigationContent" . }}
 			</a>

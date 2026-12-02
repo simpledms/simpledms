@@ -174,7 +174,10 @@ organization: Organization, Account, System (administrators), then the Spaces un
 Organization and its Spaces. Organizations without Spaces are listed. Dashboard is
 listed only for accounts without an organization page. Its label opens the section's
 own page and is active there; the destination it stands for is listed only in the
-collapsed rail. In a Space, Files remains a destination, so the Space has no page of
+collapsed rail. In the System section, it stands for the status page and carries the
+status badge of the collapsed rail's System destination, shown for warnings and errors;
+its System entry carries the badge in every section.
+In a Space, Files remains a destination, so the Space has no page of
 its own and the whole selector opens the menu. The collapsed rail has no selector and
 lists the default organization (or Dashboard), Account, and System as destinations
 instead, except in a Space, whose seven destinations fill it.
