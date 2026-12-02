@@ -60,10 +60,10 @@ func (qq *SystemStatusPartial) Handler(
 	}
 
 	rw.Header().Set("Cache-Control", "no-store")
-	statusItem := partial.NewSystemStatusNavigationRailItem(ctx, qq.infra.SystemStatusHasError())
-	statusItem.IsActive = true
-	statusItem.HxSwapOOB = "true"
-	return qq.infra.Renderer().Render(rw, ctx, widget, statusItem)
+	// The check may change the error badge of the rail's System destination.
+	rail := partial.NewNavigationRail(ctx.MainCtx(), qq.infra, "system", nil)
+	rail.HxSwapOOB = "true"
+	return qq.infra.Renderer().Render(rw, ctx, widget, rail)
 }
 
 // Widget checks the connections to all services on each request, thus it is not subscribed to

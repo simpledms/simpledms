@@ -172,6 +172,37 @@ func (qq *Mailer) RecoveryCodeSignIn(
 	qq.queueMail(ctx, accountx, subject, template)
 }
 
+// OrganizationPlanChanged tells an owner and the system administrator that the plan, and with
+// it the storage quota, of an organization changed.
+func (qq *Mailer) OrganizationPlanChanged(
+	ctx ctxx.Context,
+	receiver *entmain.Account,
+	tenantName string,
+	previousPlan string,
+	plan string,
+	changedBy string,
+) {
+	ctx = qq.recipientLanguageCtx(ctx, receiver)
+
+	subject := wx.T("Organization plan changed").String(ctx)
+	template := EmailTemplate{
+		Title:   subject,
+		Heading: subject,
+		Content: []ContentBlock{
+			TextBlock{Text: wx.Tf(
+				"The plan of the organization «%s» was changed from %s to %s by %s.",
+				tenantName,
+				previousPlan,
+				plan,
+				changedBy,
+			).String(ctx)},
+		},
+		Footer: wx.T("This is an automated message, please do not reply.").String(ctx),
+	}
+
+	qq.queueMail(ctx, receiver, subject, template)
+}
+
 // recipientLanguageCtx returns ctx with the recipient's selected language, leaving the request's language unchanged.
 func (qq *Mailer) recipientLanguageCtx(ctx ctxx.Context, accountx *entmain.Account) ctxx.Context {
 	mailCtx := *ctx.VisitorCtx()

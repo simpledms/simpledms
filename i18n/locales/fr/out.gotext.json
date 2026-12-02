@@ -2162,6 +2162,44 @@
             "fuzzy": true
         },
         {
+            "id": "Invalid plan.",
+            "message": "Invalid plan.",
+            "translation": "Plan non valide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Plan changed to {PlanName}.",
+            "message": "Plan changed to {PlanName}.",
+            "translation": "Plan changé en {PlanName}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "PlanName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "planName"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The requested page was not found.",
+            "message": "The requested page was not found.",
+            "translation": "La page demandée est introuvable.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Change plan",
+            "message": "Change plan",
+            "translation": "Changer de plan",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "A full Session is required.",
             "message": "A full Session is required.",
             "translation": "Une Session complète est nécessaire.",
@@ -2612,13 +2650,6 @@
             "fuzzy": true
         },
         {
-            "id": "Subscription",
-            "message": "Subscription",
-            "translation": "Abonnement",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "Not initialized",
             "message": "Not initialized",
             "translation": "Non initialisé",
@@ -2643,20 +2674,6 @@
             "id": "Refresh",
             "message": "Refresh",
             "translation": "Actualiser",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Quota usage",
-            "message": "Quota usage",
-            "translation": "Utilisation du quota",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Unavailable",
-            "message": "Unavailable",
-            "translation": "Indisponible",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -2693,20 +2710,6 @@
             "message": "Your account has an active temporary password. Please change your password or clear the temporary password as soon as possible to secure your account.",
             "translation": "Votre compte a un mot de passe temporaire actif. Veuillez changer votre mot de passe ou supprimer le mot de passe temporaire dès que possible pour sécuriser votre compte.",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "No Space available yet",
-            "message": "No Space available yet",
-            "translation": "Aucun Space disponible pour le moment",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "You have no permission to access any Space of this organization.",
-            "message": "You have no permission to access any Space of this organization.",
-            "translation": "Vous n'avez pas l'autorisation d'accéder à un Space de cette organisation.",
-            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -2793,41 +2796,6 @@
             "id": "Edit WebDAV credential",
             "message": "Edit WebDAV credential",
             "translation": "Modifier l'identifiant WebDAV",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Create your first Space",
-            "message": "Create your first Space",
-            "translation": "Crée ton premier Space",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "translation": "Un Space regroupe les documents d’un domaine, par exemple ton entreprise, un service ou tes documents privés. Choisis un nom proposé ou saisis le tien.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Create Space",
-            "message": "Create Space",
-            "translation": "Créer un Space",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Private",
-            "message": "Private",
-            "translation": "Privé",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Default",
-            "message": "Default",
-            "translation": "Par défaut",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -2959,6 +2927,20 @@
             "fuzzy": true
         },
         {
+            "id": "Create Space",
+            "message": "Create Space",
+            "translation": "Créer un Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Search Spaces",
+            "message": "Search Spaces",
+            "translation": "Rechercher des Spaces",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Settings",
             "message": "Settings",
             "translation": "Paramètres",
@@ -2969,6 +2951,20 @@
             "id": "Organization",
             "message": "Organization",
             "translation": "Organisation",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Subscription",
+            "message": "Subscription",
+            "translation": "Abonnement",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Plan",
+            "message": "Plan",
+            "translation": "Plan",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -3022,6 +3018,48 @@
             "fuzzy": true
         },
         {
+            "id": "Usage",
+            "message": "Usage",
+            "translation": "Utilisation",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage remaining",
+            "message": "Storage remaining",
+            "translation": "Stockage restant",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage quota reached. Uploads are not possible.",
+            "message": "Storage quota reached. Uploads are not possible.",
+            "translation": "Quota de stockage atteint. Les téléversements ne sont pas possibles.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage",
+            "message": "Storage",
+            "translation": "Stockage",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage used",
+            "message": "Storage used",
+            "translation": "Stockage utilisé",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage quota",
+            "message": "Storage quota",
+            "translation": "Quota de stockage",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Delete this passkey?",
             "message": "Delete this passkey?",
             "translation": "Supprimer ce Passkey ?",
@@ -3047,27 +3085,6 @@
             "message": "WebDAV credential revoked.",
             "translation": "Identifiants WebDAV révoqués.",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Edit in «Spaces» view",
-            "message": "Edit in «Spaces» view",
-            "translation": "Modifier dans la vue «Spaces»",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Document types",
-            "message": "Document types",
-            "translation": "Types de document",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Users",
-            "message": "Users",
-            "translation": "Utilisateurs",
-            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -3391,6 +3408,13 @@
             "id": "Close details",
             "message": "Close details",
             "translation": "Fermer les détails",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Document types",
+            "message": "Document types",
+            "translation": "Types de document",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -3790,6 +3814,13 @@
             "translation": "Veuillez d'abord créer un utilisateur dans la gestion des utilisateurs de l'organisation.",
             "comment": "TODO link",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Users",
+            "message": "Users",
+            "translation": "Utilisateurs",
+            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -4248,6 +4279,34 @@
             "fuzzy": true
         },
         {
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": "Crée ton premier Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "translation": "Un Space regroupe les documents d’un domaine, par exemple ton entreprise, un service ou tes documents privés. Choisis un nom proposé ou saisis le tien.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Private",
+            "message": "Private",
+            "translation": "Privé",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Default",
+            "message": "Default",
+            "translation": "Par défaut",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "{Stringctx} ({Stringctx_1})",
             "message": "{Stringctx} ({Stringctx_1})",
             "translation": "{Stringctx} ({Stringctx_1})",
@@ -4284,20 +4343,6 @@
             "message": "Delete this Space?",
             "translation": "Supprimer ce Space ?",
             "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Spaces",
-            "message": "Spaces",
-            "translation": "Spaces",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "The requested page was not found.",
-            "message": "The requested page was not found.",
-            "translation": "La page demandée est introuvable.",
-            "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {
@@ -6522,6 +6567,54 @@
             "fuzzy": true
         },
         {
+            "id": "Organization plan changed",
+            "message": "Organization plan changed",
+            "translation": "Plan de l'organisation modifié",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "message": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "translation": "Le plan de l'organisation «{TenantName}» a été changé de {PreviousPlan} à {Plan} par {ChangedBy}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "PreviousPlan",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "previousPlan"
+                },
+                {
+                    "id": "Plan",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "plan"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[4]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 4,
+                    "expr": "changedBy"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "02-01-2006 at 15:04 o'clock",
             "message": "02-01-2006 at 15:04 o'clock",
             "translation": "02-01-2006 à 15:04",
@@ -6984,13 +7077,6 @@
             "message": "Turnstile is enabled. Tokens and credentials are validated during signup.",
             "translation": "Turnstile est activé. Les jetons et les identifiants sont vérifiés lors de l'inscription.",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Storage",
-            "message": "Storage",
-            "translation": "Stockage",
-            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -8800,13 +8886,6 @@
             "fuzzy": true
         },
         {
-            "id": "Plan",
-            "message": "Plan",
-            "translation": "Plan",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "Report",
             "message": "Report",
             "translation": "Rapport",
@@ -9367,9 +9446,9 @@
             "fuzzy": true
         },
         {
-            "id": "Organizations",
-            "message": "Organizations",
-            "translation": "Organisations",
+            "id": "Spaces",
+            "message": "Spaces",
+            "translation": "Spaces",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },

@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"log"
 	"runtime/debug"
+	"sync"
 	"time"
 
 	"entgo.io/ent/privacy"
@@ -38,6 +39,13 @@ type Scheduler struct {
 	// tenant ID -> stored file ID -> earliest retry of a failed copy to the final destination;
 	// kept in memory, so a restart retries all files once
 	copyRetryNotBefore map[int64]map[int64]time.Time
+	// zero until Run starts leasing idle tenants; see rangeDueTenants
+	firstPassesStartedAt  time.Time
+	idleTenantLeasesMutex sync.Mutex
+	// tenant ID -> end of lease
+	idleTenantLeases map[int64]time.Time
+	// last leased tenant ID; only used by leaseNextIdleTenants
+	idleTenantCursor int64
 }
 
 func NewScheduler(
@@ -82,6 +90,9 @@ func (qq *Scheduler) Run(devMode bool, metaPath string, migrationsTenantFS fs.FS
 		privacy.DecisionContext(context.Background(), privacy.Allow),
 		tenantdatamigration.NewRunner(),
 	)
+
+	qq.firstPassesStartedAt = time.Now()
+	go qq.runRecovering("lease idle tenants", time.Minute, qq.leaseIdleTenants)
 
 	go qq.runRecovering("initialize tenants", time.Minute, func() {
 		qq.initializeTenants(devMode, metaPath, migrationsTenantFS)

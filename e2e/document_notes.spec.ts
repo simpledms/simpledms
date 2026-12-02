@@ -2,6 +2,7 @@ import { test as base, expect, type Locator, type Page } from "@playwright/test"
 
 import {
 	fixturePath,
+	goToSpaces,
 	loginEmail,
 	uniqueSuffix,
 } from "./helpers";
@@ -25,13 +26,7 @@ async function expandNavigation(page: Page) {
 }
 
 async function createSpaceAndSelect(page: Page, name: string) {
-	await page.goto("/dashboard/");
-	await expandNavigation(page);
-	const organization = page.getByRole("button", { name: /^business / });
-	if (!(await page.getByRole("link", { name: "Spaces", exact: true }).isVisible())) {
-		await organization.click();
-	}
-	await page.getByRole("link", { name: "Spaces", exact: true }).click();
+	await goToSpaces(page);
 	await page.getByRole("link", { name: /Create Space/ }).first().click();
 	await page.getByRole("textbox", { name: "Name", exact: true }).fill(name);
 	const owner = page.getByRole("checkbox", { name: "Add me as space owner" });
@@ -84,12 +79,9 @@ const test = base.extend<{}, { author: string }>({
 		});
 		const page = await context.newPage();
 		// Read the authenticated user's actual tenant display name through the existing UI.
-		await page.goto("/dashboard/");
+		await goToSpaces(page);
 		await expandNavigation(page);
-		if (!(await page.getByRole("link", { name: "Users", exact: true }).isVisible())) {
-			await page.getByRole("button", { name: /^business / }).click();
-		}
-		await page.getByRole("link", { name: /Users/ }).click();
+		await page.getByRole("link", { name: "Users", exact: true }).click();
 		const user = page.locator("#userListPartial").getByRole("listitem")
 			.filter({ hasText: loginEmail });
 		const author = (await user.getByRole("heading").innerText()).trim();

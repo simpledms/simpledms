@@ -2,14 +2,18 @@ package dashboard
 
 import (
 	"log"
+	"net/http"
 
 	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
+	route2 "github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -26,7 +30,33 @@ func NewDashboardPage(infra *common.Infra, actions *Actions) *DashboardPage {
 	}
 }
 
+// Handler leads to the default organization's page, which is the dashboard of accounts in an
+// organization. Accounts without an initialized organization, and accounts that must set up
+// a passkey first, see DashboardCardsPartial here.
 func (qq *DashboardPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	isEnrollmentRequired, err := account.NewAccount(ctx.MainCtx().Account).IsTenantPasskeyEnrollmentRequired(ctx)
+	if err != nil {
+		return err
+	}
+	if !isEnrollmentRequired {
+		tenantx, ok, err := tenantaccess.NewTenantAccessService().DefaultInitializedTenant(
+			ctx, ctx.MainCtx().MainTx, ctx.MainCtx().Account.ID,
+		)
+		if err != nil {
+			log.Println(err)
+			return err
+		}
+		if ok {
+			organizationPage := route2.SpacesRoot(tenantx.PublicID.String())
+			if req.Header.Get("HX-Request") != "" {
+				rw.Header().Set("HX-Redirect", organizationPage)
+				return nil
+			}
+			http.Redirect(rw, req.Request, organizationPage, http.StatusSeeOther)
+			return nil
+		}
+	}
+
 	widget, err := qq.Widget(ctx)
 	if err != nil {
 		return err

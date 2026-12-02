@@ -44,7 +44,7 @@ func TestTenantMaintenanceWarningIsScopedToCurrentTenant(t *testing.T) {
 					req.Header.Set("HX-Boosted", "true")
 				}
 				rr := httptest.NewRecorder()
-				if err := harness.actions.Spaces.SpacesPage.Handler(
+				if err := harness.actions.Dashboard.OrganizationPage.Handler(
 					httpx.NewResponseWriter(rr), httpx.NewRequest(req), tenantCtx,
 				); err != nil {
 					return err

@@ -3,6 +3,7 @@ package spaces
 import (
 	"strings"
 
+	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
@@ -18,6 +19,12 @@ import (
 )
 
 type SpaceCardsPartialData struct{}
+
+// SpaceCardsPartialState filters the Spaces by name. The search field keeps the query in the
+// page URL, so a refresh after a Space change keeps the filter.
+type SpaceCardsPartialState struct {
+	SearchQuery string `url:"q,omitempty"`
+}
 
 // TODO SpacesCards or SpaceCardsPartial
 type SpaceCardsPartial struct {
@@ -43,23 +50,23 @@ func (qq *SpaceCardsPartial) Data() *SpaceCardsPartialData {
 }
 
 func (qq *SpaceCardsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	state := autil.StateX[SpaceCardsPartialState](rw, req)
 	return qq.infra.Renderer().Render(
 		rw,
 		ctx,
-		qq.Widget(ctx),
+		qq.Widget(ctx, state),
 	)
 }
 
-func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context) renderable.Renderable {
-	spaces := ctx.TenantCtx().TTx.Space.Query().
-		/*WithSpaceAssignment(func(query *ent.SpaceAssignmentQuery) {
-			query.Where(spaceassignment.IsRootDir(true))
-		}).*/
-		Order(space.ByName()).
-		AllX(ctx)
+func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context, state *SpaceCardsPartialState) renderable.Renderable {
+	searchQuery := strings.TrimSpace(state.SearchQuery)
+	query := ctx.TenantCtx().TTx.Space.Query()
+	if searchQuery != "" {
+		query = query.Where(space.NameContainsFold(searchQuery))
+	}
+	spaces := query.Order(space.ByName()).AllX(ctx)
 
 	var cards []*widget.Card
-
 	for _, spacex := range spaces {
 		cards = append(cards, qq.card(ctx, spacex, ctx.TenantCtx().Tenant.PublicID.String()))
 	}
@@ -69,6 +76,7 @@ func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context) renderable.Renderable {
 			event.SpaceCreated.Handler(),
 			event.SpaceUpdated.Handler(),
 			event.SpaceDeleted.Handler(),
+			event.SearchQueryUpdated.HandlerWithModifier("delay:100ms"),
 		}, ", "),
 		HxPost:   qq.Endpoint(),
 		HxTarget: "#" + qq.ID(),
@@ -76,35 +84,24 @@ func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context) renderable.Renderable {
 	}
 
 	if len(spaces) == 0 {
-		var actions []widget.IWidget
-
-		if ctx.TenantCtx().User.Role == tenantrole.Owner {
-			actions = append(actions,
-				&widget.Link{
-					HTMXAttrs: qq.actions.CreateSpaceDialog.ModalLinkAttrs(
-						ctx.TenantCtx().TenantID,
-						qq.actions.CreateSpaceDialog.Data("", ""),
-					),
-					Child: []widget.IWidget{
-						&widget.Button{
-							Icon:  widget.NewIcon("add"),
-							Label: widget.T("Create Space"),
-						},
-					},
+		// Organizations start without Spaces, see ADR organizations_start_without_spaces.
+		if searchQuery == "" && ctx.TenantCtx().User.Role == tenantrole.Owner {
+			cards = append(cards, qq.firstSpaceCard(ctx, ctx.TenantCtx().Tenant))
+		} else {
+			headline := widget.T("No Spaces available yet.")
+			if searchQuery != "" {
+				headline = widget.T("No matches found.")
+			}
+			return &widget.Container{
+				Widget: widget.Widget[widget.Container]{
+					ID: qq.ID(),
 				},
-			)
-		}
-
-		return &widget.Container{
-			Widget: widget.Widget[widget.Container]{
-				ID: qq.ID(),
-			},
-			Child: &widget.EmptyState{
-				Icon:     widget.NewIcon("hub"),
-				Headline: widget.T("No Spaces available yet."),
-				Actions:  actions,
-			},
-			HTMXAttrs: htmxAttrs,
+				Child: &widget.EmptyState{
+					Icon:     widget.NewIcon("hub"),
+					Headline: headline,
+				},
+				HTMXAttrs: htmxAttrs,
+			}
 		}
 	}
 
@@ -112,6 +109,7 @@ func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context) renderable.Renderable {
 		Widget: widget.Widget[widget.Grid]{
 			ID: qq.ID(),
 		},
+		Heading:   widget.H(widget.HeadingTypeTitleMd, widget.T("Spaces")),
 		Children:  cards,
 		HTMXAttrs: htmxAttrs,
 	}

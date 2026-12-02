@@ -1,7 +1,6 @@
 package dashboard
 
 import (
-	"fmt"
 	"log"
 	"strings"
 
@@ -10,18 +9,15 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
-	"github.com/simpledms/simpledms/db/enttenant"
-	"github.com/simpledms/simpledms/db/enttenant/user"
+	maintenant "github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
-	"github.com/simpledms/simpledms/model/main/tenant"
 	"github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	route2 "github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
-	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
 	"github.com/simpledms/simpledms/util/timex"
 )
@@ -109,57 +105,61 @@ func (qq *DashboardCardsPartial) Widget(ctx ctxx.Context) (renderable.Renderable
 	}, nil
 }
 
+// DashboardGrids is shown to accounts without an initialized organization, the others are
+// redirected to their organization's page, see DashboardPage.
 func (qq *DashboardCardsPartial) DashboardGrids(ctx ctxx.Context) ([]*widget.Grid, error) {
 	var grids []*widget.Grid
 
-	var openTaskCards []*widget.Card
-
-	accountm := account.NewAccount(ctx.MainCtx().Account)
-	if accountm.HasPassword() {
-		// only if main password is already set
-		if accountm.HasTemporaryPassword() {
-			openTaskCards = append(openTaskCards, qq.clearTemporaryPasswordCard(ctx))
-		}
-	} else {
-		openTaskCards = append(openTaskCards, qq.setPasswordCard(ctx))
-	}
-
-	if len(openTaskCards) > 0 {
+	if openTaskCards := qq.OpenTaskCards(ctx); len(openTaskCards) > 0 {
 		grids = append(grids, &widget.Grid{
 			Heading:  widget.H(widget.HeadingTypeTitleMd, widget.T("Open tasks")),
 			Children: openTaskCards,
 		})
 	}
 
-	spacesByTenant, err := ctx.MainCtx().ReadOnlyAccountSpacesByTenant(ctx)
+	mainCtx := ctx.MainCtx()
+	// not initialized organizations have no database yet, thus no Spaces to list
+	pendingTenants, err := mainCtx.MainTx.Account.QueryTenants(mainCtx.Account).
+		Where(maintenant.InitializedAtIsNil(), maintenant.DeletedAtIsNil()).
+		Order(maintenant.ByName()).
+		All(ctx)
 	if err != nil {
 		log.Println(err)
 		return nil, err
 	}
 
-	for tenantx, spaces := range spacesByTenant {
-		var tenantCards []*widget.Card
-
-		if manageSpacesCard, ok := qq.manageSpacesCard(ctx, tenantx, len(spaces)); ok {
-			tenantCards = append(tenantCards, manageSpacesCard)
+	accessService := tenantaccess.NewTenantAccessService()
+	for _, tenantx := range pendingTenants {
+		hasAccess, err := accessService.HasActiveTenantAssignmentForTenant(ctx, mainCtx.MainTx, mainCtx.Account.ID, tenantx.ID)
+		if err != nil {
+			log.Println(err)
+			return nil, err
 		}
-		if tenantCard := qq.nilableTenantCard(ctx, tenantx); tenantCard != nil {
-			tenantCards = append(tenantCards, tenantCard)
+		if !hasAccess {
+			continue
 		}
-		if quotaUsageCard := qq.nilableQuotaUsageCard(ctx, tenantx); quotaUsageCard != nil {
-			tenantCards = append(tenantCards, quotaUsageCard)
-		}
-		for _, spacex := range spaces {
-			tenantCards = append(tenantCards, qq.spaceCard(ctx, spacex, tenantx))
-		}
-
 		grids = append(grids, &widget.Grid{
 			Heading:  widget.Hf(widget.HeadingTypeTitleMd, "Organization «%s»", tenantx.Name),
-			Children: tenantCards,
+			Children: []*widget.Card{qq.notInitializedCard()},
 		})
 	}
 
 	return grids, nil
+}
+
+// OpenTaskCards lists the account's open tasks, such as setting a password.
+func (qq *DashboardCardsPartial) OpenTaskCards(ctx ctxx.Context) []*widget.Card {
+	var cards []*widget.Card
+	accountm := account.NewAccount(ctx.MainCtx().Account)
+	if accountm.HasPassword() {
+		// only if main password is already set
+		if accountm.HasTemporaryPassword() {
+			cards = append(cards, qq.clearTemporaryPasswordCard(ctx))
+		}
+	} else {
+		cards = append(cards, qq.setPasswordCard(ctx))
+	}
+	return cards
 }
 
 func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid, error) {
@@ -326,151 +326,20 @@ func (qq *DashboardCardsPartial) registerPasskeyHTMXAttrs() widget.HTMXAttrs {
 	}
 }
 
-func (qq *DashboardCardsPartial) nilableTenantCard(ctx ctxx.Context, tenantx *entmain.Tenant) *widget.Card {
-	var actions []*widget.Button
-
-	tenantm := tenant.NewTenant(tenantx)
-
-	var headline *widget.Heading
-	var subhead *widget.Text
-	var supportingText *widget.Text
-
-	if tenantm.IsInitialized() {
-		if !qq.infra.SystemConfig().IsSaaSModeEnabled() {
-			return nil
-		}
-
-		// TODO add role info
-		headline = widget.H(widget.HeadingTypeTitleLg, widget.Tu(tenantx.Plan.String()))
-		subhead = widget.T("Subscription")
-
-		/*
-			accountm := account.NewAccount(ctx.MainCtx().Account)
-			if tenantm.IsOwner(accountm) {
-				// TODO
-				actions = append(actions, &wx.Button{
-					Label:     wx.T("Change plan"),
-					StyleType: wx.ButtonStyleTypeOutlined,
-				})
-			}
-		*/
-
-		/*actions = append(actions, &wx.Button{
-			Label:     wx.T("Spaces"),
-			StyleType: wx.ButtonStyleTypeTonal,
-			HTMXAttrs: wx.HTMXAttrs{
-				HxGet: route.SpacesRoot(tenantx.PublicID.String()),
-			},
-		})*/
-	} else {
-		headline = widget.H(widget.HeadingTypeTitleLg, widget.T("Not initialized"))
-		subhead = widget.T("Please wait")
-		supportingText = widget.T("The organization is not initialized yet, please wait until the initialization is complete.")
-
-		actions = append(actions, &widget.Button{
+func (qq *DashboardCardsPartial) notInitializedCard() *widget.Card {
+	return &widget.Card{
+		Style:          widget.CardStyleFilled,
+		Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("Not initialized")),
+		Subhead:        widget.T("Please wait"),
+		SupportingText: widget.T("The organization is not initialized yet, please wait until the initialization is complete."),
+		Actions: []*widget.Button{{
 			Label:     widget.T("Refresh"),
 			StyleType: widget.ButtonStyleTypeOutlined,
 			HTMXAttrs: widget.HTMXAttrs{
-				// TODO show snackbar that user knows something has happened
-				// 		maybe just add timestamp to description?
+				// leads to the organization's page once it is initialized
 				HxGet: route2.Dashboard(),
 			},
-		})
-	}
-
-	return &widget.Card{
-		Style:    widget.CardStyleFilled,
-		Headline: headline,
-		// Headline: wx.H(wx.HeadingTypeTitleLg, wx.Tu(tenantx.Name)),
-		Subhead:        subhead,
-		SupportingText: supportingText,
-		Actions:        actions,
-	}
-}
-
-func (qq *DashboardCardsPartial) nilableQuotaUsageCard(ctx ctxx.Context, tenantx *entmain.Tenant) *widget.Card {
-	tenantm := tenant.NewTenant(tenantx)
-	if !tenantm.IsInitialized() {
-		return nil
-	}
-
-	if !qq.infra.SystemConfig().IsSaaSModeEnabled() {
-		return nil
-	}
-
-	quotaUsageLabel := qq.tenantStorageUsageLabel(ctx, tenantx)
-
-	return &widget.Card{
-		Style:    widget.CardStyleFilled,
-		Headline: widget.H(widget.HeadingTypeTitleLg, widget.Tu(quotaUsageLabel)),
-		Subhead:  widget.T("Quota usage"),
-	}
-}
-
-func (qq *DashboardCardsPartial) tenantStorageUsageLabel(ctx ctxx.Context, tenantx *entmain.Tenant) string {
-	tenantDB, ok := ctx.MainCtx().UnsafeTenantDB(tenantx.ID)
-	if !ok {
-		log.Println("tenant db not found, tenant id was", tenantx.ID)
-		return widget.T("Unavailable").String(ctx)
-	}
-
-	tenantTx, err := tenantDB.ReadOnlyConn.Tx(ctx)
-	if err != nil {
-		log.Println("failed to start transaction for tenant", tenantx.ID, err)
-		return widget.T("Unavailable").String(ctx)
-	}
-
-	// the user may have been deleted since the tenant was listed, this is a fresh transaction
-	userx, err := tenantTx.User.Query().
-		Where(user.AccountID(ctx.MainCtx().Account.ID), user.DeletedAtIsNil()).
-		Only(ctx)
-	if err != nil {
-		log.Println("failed to query user for tenant", tenantx.ID, err)
-		if rollbackErr := tenantTx.Rollback(); rollbackErr != nil {
-			log.Println("failed to rollback transaction for tenant", tenantx.ID, rollbackErr)
-		}
-		return widget.T("Unavailable").String(ctx)
-	}
-
-	tenantCtx := ctxx.NewTenantContextWithUser(ctx.MainCtx(), tenantTx, tenantx, userx, true)
-	usedBytes, limitBytes, err := qq.infra.FileSystem().TenantUsageBytes(tenantCtx)
-	if err != nil {
-		log.Println("failed to query storage usage for tenant", tenantx.ID, err)
-		if rollbackErr := tenantTx.Rollback(); rollbackErr != nil {
-			log.Println("failed to rollback transaction for tenant", tenantx.ID, rollbackErr)
-		}
-		return widget.T("Unavailable").String(ctx)
-	}
-
-	if err := tenantTx.Commit(); err != nil {
-		log.Println("failed to commit transaction for tenant", tenantx.ID, err)
-		if rollbackErr := tenantTx.Rollback(); rollbackErr != nil {
-			log.Println("failed to rollback transaction for tenant", tenantx.ID, rollbackErr)
-		}
-		return widget.T("Unavailable").String(ctx)
-	}
-
-	return fmt.Sprintf("%s of %s", fileutil.FormatSize(usedBytes), fileutil.FormatSize(limitBytes))
-}
-
-func (qq *DashboardCardsPartial) spaceCard(ctx ctxx.Context, spacex *enttenant.Space, tenant *entmain.Tenant) *widget.Card {
-	// if ctx.TenantCtx().User.Role == tenantrole.Owner {
-	contextMenu := NewSpaceContextMenuWidget(qq.actions).Widget(ctx, tenant.PublicID.String(), spacex.PublicID.String())
-	// }
-
-	return &widget.Card{
-		Style:    widget.CardStyleFilled,
-		Headline: widget.H(widget.HeadingTypeTitleLg, widget.Tu(spacex.Name)),
-		Subhead:  widget.T("Space"),
-		HTMXAttrs: widget.HTMXAttrs{
-			HxGet: route2.BrowseRoot(
-				tenant.PublicID.String(),
-				spacex.PublicID.String(),
-			),
-		},
-		// SupportingText: wx.Tf("Organization: %s", tenant.Name),
-		ContextMenu: contextMenu,
-		// SupportingText: wx.Tu(spacex.Description), // TODO tenant
+		}},
 	}
 }
 
@@ -594,29 +463,6 @@ func (qq *DashboardCardsPartial) clearTemporaryPasswordCard(ctx ctxx.Context) *w
 			},
 		},
 	}
-}
-
-func (qq *DashboardCardsPartial) manageSpacesCard(ctx ctxx.Context, tenantx *entmain.Tenant, spacesCount int) (*widget.Card, bool) {
-	if spacesCount > 0 {
-		return nil, false
-	}
-
-	tenantm := tenant.NewTenant(tenantx)
-	if !tenantm.IsInitialized() {
-		return nil, false
-	}
-
-	accountm := account.NewAccount(ctx.MainCtx().Account)
-	if !tenantm.IsOwner(accountm) {
-		return &widget.Card{
-			Style:          widget.CardStyleFilled,
-			Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("No Space available yet")),
-			Subhead:        widget.T("Space"),
-			SupportingText: widget.Tf("You have no permission to access any Space of this organization."),
-		}, true
-	}
-
-	return qq.firstSpaceCard(ctx, tenantx), true
 }
 
 func (qq *DashboardCardsPartial) appStatusCard(ctx ctxx.Context) *widget.Card {

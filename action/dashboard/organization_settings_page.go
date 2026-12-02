@@ -65,7 +65,7 @@ func (qq *OrganizationSettingsPage) Widget(ctx ctxx.Context) renderable.Renderab
 				GapY: true,
 				HTMXAttrs: widget.HTMXAttrs{
 					HxGet:     route2.OrganizationSettings(tenantID),
-					HxTrigger: event.HxTrigger(event.AccountUpdated),
+					HxTrigger: event.HxTrigger(event.AccountUpdated, event.OrganizationPlanChanged),
 					HxTarget:  "#organizationSettings",
 					HxSelect:  "#organizationSettings",
 					HxSwap:    "outerHTML",
@@ -92,6 +92,10 @@ func (qq *OrganizationSettingsPage) appBar(ctx ctxx.Context) *widget.AppBar {
 func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
 	var grids []*widget.Grid
 	tenantx := ctx.TenantCtx().Tenant
+
+	if grid, ok := qq.subscriptionGrid(tenantx); ok {
+		grids = append(grids, grid)
+	}
 
 	if button, ok := qq.passkeyEnforcementBtn(ctx, tenantx); ok {
 		grids = append(grids, &widget.Grid{
@@ -122,6 +126,31 @@ func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
 	}
 
 	return grids
+}
+
+// subscriptionGrid shows the plan, which sets the storage quota in SaaS mode, and lets the
+// owner change it.
+func (qq *OrganizationSettingsPage) subscriptionGrid(tenantx *entmain.Tenant) (*widget.Grid, bool) {
+	if !qq.infra.SystemConfig().IsSaaSModeEnabled() || !tenantmodel.NewTenant(tenantx).IsInitialized() {
+		return nil, false
+	}
+
+	return &widget.Grid{
+		Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Subscription")),
+		Children: []*widget.Card{{
+			Style:    widget.CardStyleFilled,
+			Headline: widget.H(widget.HeadingTypeTitleLg, widget.Tu(tenantx.Plan.String())),
+			Subhead:  widget.T("Plan"),
+			Actions: []*widget.Button{{
+				Label:     widget.T("Change plan"),
+				StyleType: widget.ButtonStyleTypeOutlined,
+				HTMXAttrs: qq.actions.ChangeOrganizationPlanDialog.ModalLinkAttrs(
+					tenantx.PublicID.String(),
+					tenantx.Plan,
+				),
+			}},
+		}},
+	}, true
 }
 
 func (qq *OrganizationSettingsPage) passkeyEnforcementBtn(

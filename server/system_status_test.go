@@ -54,7 +54,7 @@ func TestSystemStatusPageAndRefreshRenderForAdmin(t *testing.T) {
 	createAccountWithRole(t, harness.mainDB, email, password, mainrole.Admin)
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
 
-	pageReq := httptest.NewRequest(http.MethodGet, route.SystemStatus(), nil)
+	pageReq := httptest.NewRequest(http.MethodGet, route.System(), nil)
 	pageReq.AddCookie(sessionCookie)
 	pageRR := httptest.NewRecorder()
 	harness.router.ServeHTTP(pageRR, pageReq)
@@ -105,6 +105,11 @@ func TestSystemStatusPageAndRefreshRenderForAdmin(t *testing.T) {
 	}
 	if !strings.Contains(partialRR.Body.String(), `id="systemStatus"`) {
 		t.Fatalf("expected refreshed status island, body was: %s", partialRR.Body.String())
+	}
+	// the rail's System destination carries the error badge of the latest check
+	if !strings.Contains(partialRR.Body.String(), `id="navigationRailAndBar"`) ||
+		!strings.Contains(partialRR.Body.String(), `hx-swap-oob="true"`) {
+		t.Fatalf("expected out-of-band navigation rail, body was: %s", partialRR.Body.String())
 	}
 	if strings.Contains(partialRR.Body.String(), "environment-turnstile-secret") ||
 		strings.Contains(partialRR.Body.String(), "environment-site-secret") {
@@ -199,9 +204,9 @@ func TestSystemStatusReportsProxyResolutionForEachRequest(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			method, target := http.MethodGet, route.SystemStatus()
+			method, target := http.MethodGet, route.System()
 			if tc.directTLS {
-				target = "https://example.test" + route.SystemStatus()
+				target = "https://example.test" + route.System()
 			}
 			if tc.refresh {
 				method, target = http.MethodPost, refreshURL
@@ -263,7 +268,7 @@ func useSystemStatusChecker(
 	harness.router.RegisterActions(harness.actions)
 	harness.router.registerSignInPage(harness.actions.Auth.SignInPage.Handler)
 	harness.router.RegisterPage(
-		route.SystemStatusRoute(),
+		route.SystemRoute(),
 		harness.actions.Dashboard.SystemStatusPage.Handler,
 	)
 }
@@ -335,7 +340,7 @@ func TestSystemStatusSnapshotsAllowlistedEnvironment(t *testing.T) {
 func TestSystemStatusIsForbiddenForNonAdmins(t *testing.T) {
 	harness := newActionTestHarness(t)
 	harness.router.RegisterPage(
-		route.SystemStatusRoute(),
+		route.SystemRoute(),
 		harness.actions.Dashboard.SystemStatusPage.Handler,
 	)
 
@@ -345,7 +350,7 @@ func TestSystemStatusIsForbiddenForNonAdmins(t *testing.T) {
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
 
 	for _, req := range []*http.Request{
-		httptest.NewRequest(http.MethodGet, route.SystemStatus(), nil),
+		httptest.NewRequest(http.MethodGet, route.System(), nil),
 		httptest.NewRequest(
 			http.MethodPost,
 			harness.actions.Dashboard.SystemStatusPartial.Endpoint(),

@@ -1,6 +1,8 @@
 package dashboard
 
 import (
+	"strings"
+
 	"github.com/simpledms/simpledms/action/admin"
 	"github.com/simpledms/simpledms/action/auth"
 	"github.com/simpledms/simpledms/action/spaces"
@@ -16,18 +18,22 @@ type Actions struct {
 	Spaces       *spaces.Actions
 
 	DashboardPage                     *DashboardPage
+	OrganizationPage                  *OrganizationPage
 	DashboardCardsPartial             *DashboardCardsPartial
 	AccountPage                       *AccountPage
 	AccountCardsPartial               *AccountCardsPartial
 	WebDAVCredentialsPage             *WebDAVCredentialsPage
 	WebDAVCredentialListPartial       *WebDAVCredentialListPartial
 	WebDAVCredentialFilterDialog      *WebDAVCredentialFilterDialog
-	SystemPage                        *SystemPage
+	SystemSettingsPage                *SystemSettingsPage
 	SystemCardsPartial                *SystemCardsPartial
 	SystemStatusPage                  *SystemStatusPage
 	SystemStatusPartial               *SystemStatusPartial
 	OrganizationSettingsPage          *OrganizationSettingsPage
+	OrganizationUsagePage             *OrganizationUsagePage
 	ToggleTenantPasskeyEnforcementCmd *ToggleTenantPasskeyEnforcementCmd
+	ChangeOrganizationPlanDialog      *ChangeOrganizationPlanDialog
+	ChangeOrganizationPlanCmd         *ChangeOrganizationPlanCmd
 	CreateWebDAVCredentialCmd         *CreateWebDAVCredentialCmd
 	EditWebDAVCredentialCmd           *EditWebDAVCredentialCmd
 	RevokeWebDAVCredentialCmd         *RevokeWebDAVCredentialCmd
@@ -54,18 +60,22 @@ func NewActions(
 		Spaces:       spacesActions,
 
 		DashboardPage:                     NewDashboardPage(infra, actions),
+		OrganizationPage:                  NewOrganizationPage(infra, actions),
 		DashboardCardsPartial:             NewDashboardCardsPartial(infra, actions),
 		AccountPage:                       NewAccountPage(infra, actions),
 		AccountCardsPartial:               NewAccountCardsPartial(infra, actions),
 		WebDAVCredentialsPage:             NewWebDAVCredentialsPage(infra, actions),
 		WebDAVCredentialListPartial:       NewWebDAVCredentialListPartial(infra, actions),
 		WebDAVCredentialFilterDialog:      NewWebDAVCredentialFilterDialog(infra, actions),
-		SystemPage:                        NewSystemPage(infra, actions),
+		SystemSettingsPage:                NewSystemSettingsPage(infra, actions),
 		SystemCardsPartial:                NewSystemCardsPartial(infra, actions),
 		SystemStatusPage:                  NewSystemStatusPage(infra, actions),
 		SystemStatusPartial:               NewSystemStatusPartial(infra, actions, systemStatusChecker),
 		OrganizationSettingsPage:          NewOrganizationSettingsPage(infra, actions),
+		OrganizationUsagePage:             NewOrganizationUsagePage(infra),
 		ToggleTenantPasskeyEnforcementCmd: NewToggleTenantPasskeyEnforcementCmd(infra, actions),
+		ChangeOrganizationPlanDialog:      NewChangeOrganizationPlanDialog(infra, actions),
+		ChangeOrganizationPlanCmd:         NewChangeOrganizationPlanCmd(infra, actions),
 		CreateWebDAVCredentialCmd:         NewCreateWebDAVCredentialCmd(infra, tenantDBs, actions),
 		EditWebDAVCredentialCmd:           NewEditWebDAVCredentialCmd(infra, actions),
 		RevokeWebDAVCredentialCmd:         NewRevokeWebDAVCredentialCmd(infra, actions),
@@ -82,4 +92,15 @@ func NewActions(
 
 func (qq *Actions) Route(path string) string {
 	return route.DashboardActionsRoute() + path
+}
+
+// tenantRoute puts the organization into the path, so the action resolves it from there
+// instead of from a form value.
+func (qq *Actions) tenantRoute(path string) string {
+	return "/org/{tenant_id}" + qq.Route(path)
+}
+
+// tenantEndpoint resolves the organization in an endpoint registered with tenantRoute.
+func tenantEndpoint(endpoint string, tenantID string) string {
+	return strings.Replace(endpoint, "{tenant_id}", tenantID, 1)
 }

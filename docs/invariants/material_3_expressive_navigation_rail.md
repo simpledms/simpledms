@@ -146,46 +146,46 @@ Enforced in: Existing route/action authorization and command handlers.
 Verified by: Existing authorization tests and direct requests to restricted
 routes.
 
-### Expanded Rail Sections
+### Rail Sections
 
-Rule: The expanded rail groups dashboard/global entry points under `Home`, tenant
-space entries under `Spaces`, Space administration entries under `Manage space`, and
-footer actions such as sign out/about under `Misc`.
+Rule: The rail shows the destinations of one section: Dashboard, Account (Account,
+WebDAV, MCP), System (Status, Settings, plugin menu items), an organization
+(Organization, Usage in SaaS mode for all members, and for owners Users and Settings),
+or a Space. Organization is the organization's own page, headed Dashboard; only
+accounts without an initialized organization have the Dashboard section's page. Pages
+outside a section, such as About and legal pages, belong to the Dashboard section.
+Plugin menu items are system administration destinations and are shown to system
+administrators only.
 
-Why: Expanded rail labels should make long navigation lists scannable without
-affecting compact or collapsed rail item limits.
+Why: Mixing account, system, and organization groups in one list made it unclear where
+a destination belongs.
 
-Enforced in: `ui/uix/partial/navigation_rail.go` subheader item construction and
-`NavigationRailItemExpandedSubheader` rendering.
+Enforced in: `navigationRailSectionOf` and the section item builders in
+`ui/uix/partial/navigation_rail.go`.
 
-Verified by: Rendering tests for tenant-owner dashboard rails, Space rails, and
-footer labels.
+Verified by: `server/navigation_rail_test.go`.
 
-### Tenant User Management Destination
+### Section Selector
 
-Rule: The dashboard/main navigation group shows a tenant `Users` destination only
-when a dashboard context has exactly one initialized tenant owned by the account.
-Generic tenant/no-Space contexts keep account, tenant-user, and system
-destinations out of the primary rail group, except the tenant user management
-page itself must show the current tenant's `Users` destination and mark it
-active. Space contexts keep account, tenant-user, and system destinations out of
-the active Space navigation group; Space `Users` is a separate Space-scoped
-destination under `Manage space`.
+Rule: The expanded rail starts with one selector that names the current section and
+lists the sections the account can enter, as in Erdikon's scope selector. With one
+organization: Organization, Account, System (administrators), then the Spaces under a
+"Spaces" label. With several: Account, System, then per organization, under its name,
+Organization and its Spaces. Organizations without Spaces are listed. Dashboard is
+listed only for accounts without an organization page. Its label opens the section's
+own page and is active there; the destination it stands for is listed only in the
+collapsed rail. In a Space, Files remains a destination, so the Space has no page of
+its own and the whole selector opens the menu. The collapsed rail has no selector and
+lists the default organization (or Dashboard), Account, and System as destinations
+instead, except in a Space, whose seven destinations fill it.
 
-Why: User management is tenant-scoped, so the rail must not expose an ambiguous
-tenant-user destination when no current tenant can be inferred. Space navigation
-should stay focused on the selected tenant/Space rather than mixing in unrelated
-account and system destinations. The tenant user management page already has an
-unambiguous current tenant, so hiding its `Users` destination leaves the selected
-page without a matching rail/menu item.
+Why: One control answers "where am I" and switches the section, as in Erdikon.
 
-Enforced in: `primaryNavigationRailItems`, `mainNavigationRailItems`,
-`nilableManageTenantUsersNavigationRailItem`, `nilableManageUsersTenant`, and
-`ManageUsersOfTenantPage` using the `tenant-users` active value.
+Enforced in: `sectionCombobox`, `NavigationRail.SetActiveValue`, and the
+`ComboboxNavigation` template.
 
-Verified by: Rendering tests for owner and non-owner tenant assignments and for
-tenant context without a selected Space, plus an explicit tenant user management
-page check that the current tenant `Users` destination is present and active.
+Verified by: `server/navigation_rail_test.go` and browser checks of the split link
+and dropdown.
 
 ### Metadata Destinations Are Direct
 
@@ -203,9 +203,8 @@ Enforced in: Space rail item construction.
 Verified by: Rendering checks for Browse, Inbox, document type, tag, and field
 pages.
 
-Edge cases: Expanded rail may group these items under a `Metadata` subheader or
-collapsible group, but the children remain directly actionable and carry active
-state.
+Edge cases: The expanded rail lists these items under a `Manage Space` subheader;
+they remain directly actionable and carry active state.
 
 ### Compact Item Limit
 

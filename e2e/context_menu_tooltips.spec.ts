@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { fixturePath, uniqueSuffix } from "./helpers";
+import { fixturePath, goToSpaces, uniqueSuffix } from "./helpers";
 
 async function expandNavigation(page: Page) {
 	const toggle = page.getByRole("button", { name: "Open main menu", exact: true }).first();
@@ -8,10 +8,7 @@ async function expandNavigation(page: Page) {
 }
 
 async function createSpace(page: Page) {
-	await page.goto("/dashboard/");
-	await expandNavigation(page);
-	await page.getByRole("button", { name: /^business / }).click();
-	await page.getByRole("link", { name: "Spaces", exact: true }).click();
+	await goToSpaces(page);
 	await page.getByRole("link", { name: /Create Space/ }).first().click();
 	const name = `E2E Overflow ${uniqueSuffix()}`;
 	await page.getByRole("textbox", { name: "Name", exact: true }).fill(name);

@@ -24,7 +24,9 @@
 					<div>{{ render .GetContext .Headline }}</div>
 					</div>
 					{{ if .ContextMenu }}
-						<div class="shrink-0 p-3">{{ render .GetContext .ContextMenu.ContextMenuButton }}</div>
+						{{/* An icon-sized box: the 48px target (-m-3 on its trigger) overlaps the card's
+						padding, so the headline row keeps its height and nothing overflows the card. */}}
+						<div class="shrink-0 size-6 mt-0.5">{{ render .GetContext .ContextMenu.ContextMenuButton }}</div>
 					{{ end }}
 				</div>
                 {{ with .SupportingText }}

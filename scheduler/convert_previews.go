@@ -38,7 +38,7 @@ func (qq *Scheduler) convertPreviews() {
 }
 
 func (qq *Scheduler) convertPreviewsOnce(ctx context.Context) {
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		loadTenant := sync.OnceValues(func() (*entmain.Tenant, error) {
 			tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Query().Where(tenant.ID(tenantID)).Only(ctx)
 			if err != nil {

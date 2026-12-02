@@ -33,7 +33,8 @@ async function signInAttempt(page: Page, attempt: number): Promise<void> {
 	const response = await responsePromise;
 
 	if (response.headers()["hx-redirect"]) {
-		await expect(page).toHaveURL(/\/dashboard\/$/);
+		// the dashboard leads to the organization's page once there is one
+		await expect(page).toHaveURL(/\/(dashboard|org\/[^/]+\/spaces)\/$/);
 		return;
 	}
 
@@ -49,15 +50,16 @@ async function signInAttempt(page: Page, attempt: number): Promise<void> {
 }
 
 export async function goToSpaces(page: Page) {
+	// The dashboard is the organization's page, which lists its Spaces.
 	await page.goto("/dashboard/");
-	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
-	if (await menu.getAttribute("aria-expanded") !== "true") await menu.click();
-	const spaces = page.getByRole("link", { name: "Spaces", exact: true }).first();
-	if (!(await spaces.isVisible())) {
-		await page.getByRole("button", { name: /^business / }).first().click();
-	}
-	await spaces.click();
 	await expect(page).toHaveURL(/\/org\/[^/]+\/spaces\/$/);
+}
+
+// selectNavigationSection switches the expanded rail to a section, such as Account or an
+// organization, through its selector; the rail must be expanded.
+export async function selectNavigationSection(page: Page, section: string) {
+	await page.getByRole("button", { name: "Select Space", exact: true }).first().click();
+	await page.getByRole("menu").getByText(section, { exact: true }).first().click();
 }
 
 export async function goToUsers(page: Page) {

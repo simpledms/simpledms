@@ -27,6 +27,18 @@ func NewAssetHandler(assetsFS fs.FS, assetVersions *ui.AssetVersions) *AssetHand
 	}
 }
 
+// newFaviconHandler serves the favicon at /favicon.ico, where browsers look for it when a
+// response links none, for example a PDF opened in a tab. assetHandler serves paths relative
+// to the assets root.
+func newFaviconHandler(assetHandler http.Handler) http.Handler {
+	return http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+		req = req.Clone(req.Context())
+		req.URL.Path = "/favicon/favicon.ico"
+		req.URL.RawPath = ""
+		assetHandler.ServeHTTP(rw, req)
+	})
+}
+
 func (qq *AssetHandler) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	hash, hasHash, err := qq.assetVersions.Hash(req.URL.Path)
 	if err != nil {

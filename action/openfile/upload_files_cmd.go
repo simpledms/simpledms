@@ -85,9 +85,16 @@ func (qq *UploadFilesCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 		return e.NewHTTPErrorf(http.StatusInternalServerError, "Processing of shared files failed.")
 	}
 
-	rw.AddRenderables(wx.NewSnackbarf("Files uploaded, please select a Space.")) // not sure if shown
-	// not via HX-Redirect because this command is called directly from external (phone) and is thus not a htmx request
-	http.Redirect(rw, req.Request, route.SelectSpace(uploadToken), http.StatusFound)
+	destination := route.SelectSpace(uploadToken)
+	// A native share target POSTs as a top-level navigation and needs a real redirect.
+	// Files opened through the file handler are uploaded by the page with htmx; its XHR
+	// would follow a redirect silently, leaving the URL without the upload token.
+	if !ctx.VisitorCtx().IsHTMXRequest {
+		http.Redirect(rw, req.Request, destination, http.StatusFound)
+		return nil
+	}
+	rw.Header().Set("HX-Location", destination)
+	rw.AddRenderables(wx.NewSnackbarf("Files uploaded, please select a Space."))
 
 	return nil
 }

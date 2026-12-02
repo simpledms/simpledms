@@ -51,7 +51,7 @@ func (qq *Scheduler) processFiles() {
 
 func (qq *Scheduler) recoverStaleTenantUploads(ctx context.Context) {
 	ctxWithIncomplete := enttenantschema.WithUnfinishedUploads(ctx)
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		threshold := time.Now().Add(-time.Hour)
 		resources, err := tenantDB.ReadOnlyConn.WebDAVResource.Query().
 			Where(
@@ -189,7 +189,7 @@ func (qq *Scheduler) cleanupStaleStoredFile(
 }
 
 func (qq *Scheduler) releaseStaleWebDAVAliases(ctx context.Context) {
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		resources, err := tenantDB.ReadOnlyConn.WebDAVResource.Query().
 			Where(enttenantwebdavresource.StateEQ(webdavresourcemodel.Active)).
 			Order(enttenantwebdavresource.ByID()).
@@ -579,8 +579,8 @@ func (qq *Scheduler) clearAccountConversionClaim(ctx context.Context, temporaryF
 }
 
 func (qq *Scheduler) copyTempFilesToFinalDest(ctx context.Context) {
-	// iterate over all tenantDBs (or create one scheduler per tenant?)
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+	// iterate over all due tenantDBs (or create one scheduler per tenant?)
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		// TODO
 		// use transaction? current approach has problem that fileToCopy might no longer exists
 		// at time of processing. Should be a big problem as long as just the scheduler writes
@@ -680,7 +680,7 @@ func (qq *Scheduler) deleteProcessedTempFiles(ctx context.Context) {
 	// newly started reads read from final destination
 	deletionThreshold := time.Now().Add(-5 * time.Minute)
 
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		filesToDelete, err := qq.processedTempFilesToDelete(
 			ctx,
 			tenantDB,

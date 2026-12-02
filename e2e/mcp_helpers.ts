@@ -1,6 +1,6 @@
 import { expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
-import { fixturePath } from "./helpers";
+import { fixturePath, goToSpaces, selectNavigationSection } from "./helpers";
 
 export async function openNavigation(page: Page) {
 	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
@@ -8,11 +8,7 @@ export async function openNavigation(page: Page) {
 }
 
 export async function prepareInbox(page: Page, spaceName: string, documentTypes: string[] = []) {
-	await page.goto("/dashboard/");
-	await openNavigation(page);
-	const spaces = page.getByRole("link", { name: "Spaces", exact: true }).first();
-	if (!(await spaces.isVisible())) await page.getByRole("button", { name: /^business / }).first().click();
-	await spaces.click();
+	await goToSpaces(page);
 	await page.getByRole("link", { name: /Create Space/ }).first().click();
 	await page.getByRole("textbox", { name: "Name", exact: true }).fill(spaceName);
 	await page.getByRole("checkbox", { name: "Add me as space owner" }).check();
@@ -51,6 +47,9 @@ export async function createField(page: Page, inboxURL: string, name: string, ty
 
 export async function openMCPCredentials(page: Page) {
 	await page.goto("/dashboard/");
+	await openNavigation(page);
+	await selectNavigationSection(page, "Account");
+	await expect(page).toHaveURL(/\/account\/(\?.*)?$/);
 	await openNavigation(page);
 	await page.getByRole("link", { name: "MCP", exact: true }).first().click();
 	await expect(page).toHaveURL(/\/mcp-credentials\/(\?.*)?$/);

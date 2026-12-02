@@ -8,7 +8,6 @@ import (
 )
 
 type Actions struct {
-	SpacesPage        *SpacesPage // TODO SpacePage?
 	SpaceCardsPartial *SpaceCardsPartial
 
 	CreateSpaceCmd    *CreateSpaceCmd
@@ -21,7 +20,6 @@ func NewActions(infra *common.Infra) *Actions {
 	actions := new(Actions)
 
 	*actions = Actions{
-		SpacesPage:        NewSpacesPage(infra, actions),
 		SpaceCardsPartial: NewSpaceCardsPartial(infra, actions),
 
 		CreateSpaceCmd:    NewCreateSpaceCmd(infra, actions),

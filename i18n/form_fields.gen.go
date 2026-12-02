@@ -110,6 +110,7 @@ func formFieldsGotextHelper() {
 	pp.Sprintf("Pwaos open")
 	pp.Sprintf("Password")
 	pp.Sprintf("Pending")
+	pp.Sprintf("Plan")
 	pp.Sprintf("Poland")
 	pp.Sprintf("Portugal")
 	pp.Sprintf("Preview tab")

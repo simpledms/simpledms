@@ -15,11 +15,13 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/util/cookiex"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-func TestUploadFilesCmdCreatesTemporaryFilesAndRedirects(t *testing.T) {
+// withMainContext builds an htmx request context, so the command answers with HX-Location.
+func TestUploadFilesCmdCreatesTemporaryFilesAndNavigatesToSpaceSelection(t *testing.T) {
 	runWithFileEncryptionModes(t, func(t *testing.T, disableEncryption bool) {
 		harness := newActionTestHarnessWithS3AndEncryption(t, disableEncryption)
 
@@ -47,13 +49,13 @@ func TestUploadFilesCmdCreatesTemporaryFilesAndRedirects(t *testing.T) {
 				return fmt.Errorf("upload files command: %w", err)
 			}
 
-			if rr.Code != http.StatusFound {
-				return fmt.Errorf("expected status %d, got %d", http.StatusFound, rr.Code)
+			if rr.Code != http.StatusOK {
+				return fmt.Errorf("expected status %d, got %d", http.StatusOK, rr.Code)
 			}
 
-			location = rr.Header().Get("Location")
+			location = rr.Header().Get("HX-Location")
 			if !strings.HasPrefix(location, "/open-file/select-space/") {
-				return fmt.Errorf("expected redirect to select-space, got %q", location)
+				return fmt.Errorf("expected navigation to select-space, got %q", location)
 			}
 
 			return nil
@@ -64,7 +66,7 @@ func TestUploadFilesCmdCreatesTemporaryFilesAndRedirects(t *testing.T) {
 
 		uploadToken := strings.TrimPrefix(location, "/open-file/select-space/")
 		if uploadToken == "" {
-			t.Fatal("expected upload token in redirect")
+			t.Fatal("expected upload token in navigation")
 		}
 
 		temporaryFiles := harness.mainDB.ReadWriteConn.TemporaryFile.Query().Where(
@@ -75,6 +77,39 @@ func TestUploadFilesCmdCreatesTemporaryFilesAndRedirects(t *testing.T) {
 			t.Fatalf("expected 2 temporary files, got %d", len(temporaryFiles))
 		}
 	})
+}
+
+// Files opened through the installed app's file handler are uploaded by the page with htmx.
+// The client must navigate to the Space selection; a redirect would be followed silently by the
+// XHR, so the URL would keep pointing to the wait page without the upload token.
+func TestUploadFilesCmdNavigatesHTMXFileHandlerUploadToSpaceSelection(t *testing.T) {
+	harness := newActionTestHarnessWithS3AndEncryption(t, false)
+	accountx, _ := signUpAccount(t, harness, "file-handler@example.com")
+	session := createSessionForAccountForRulesTest(t, harness, accountx.ID)
+
+	req := newSharedUploadRequest(t, map[string]string{"opened.txt": "opened content"})
+	req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: session, Path: "/"})
+	req.Header.Set("Sec-Fetch-Site", "same-origin")
+	req.Header.Set("HX-Request", "true")
+	req.Header.Set("HX-Current-URL", "https://example.com/open-file/select-space/")
+	rr := httptest.NewRecorder()
+	http.NewCrossOriginProtection().Handler(harness.router).ServeHTTP(rr, req)
+
+	if rr.Code != http.StatusOK || rr.Header().Get("Location") != "" {
+		t.Fatalf("expected htmx navigation instead of a redirect, got status %d and location %q",
+			rr.Code, rr.Header().Get("Location"))
+	}
+	selectURL := rr.Header().Get("HX-Location")
+	uploadToken := strings.TrimPrefix(selectURL, "/open-file/select-space/")
+	if uploadToken == "" || uploadToken == selectURL {
+		t.Fatalf("expected HX-Location to the Space selection of the upload, got %q", selectURL)
+	}
+	staged := harness.mainDB.ReadOnlyConn.TemporaryFile.Query().Where(
+		temporaryfile.OwnerID(accountx.ID), temporaryfile.UploadToken(uploadToken),
+	).AllX(context.Background())
+	if len(staged) != 1 {
+		t.Fatalf("expected the opened file to be staged for the token, got %d files", len(staged))
+	}
 }
 
 func TestUploadFilesCmdRejectsNonMultipartRequests(t *testing.T) {

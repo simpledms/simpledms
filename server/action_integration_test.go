@@ -2575,8 +2575,9 @@ func TestDashboardAccountSystemSplitPages(t *testing.T) {
 	if strings.Contains(dashboardRR.Body.String(), "No passkeys registered") {
 		t.Fatalf("expected dashboard not to include account passkey cards, body was: %s", dashboardRR.Body.String())
 	}
-	if !strings.Contains(dashboardRR.Body.String(), "Organization") {
-		t.Fatalf("expected dashboard to include organisation sections, body was: %s", dashboardRR.Body.String())
+	// the organization has its own page, see DashboardPage
+	if strings.Contains(dashboardRR.Body.String(), "Organization «") {
+		t.Fatalf("expected dashboard not to repeat the organization's page, body was: %s", dashboardRR.Body.String())
 	}
 
 	accountReq := httptest.NewRequest(http.MethodPost, "/-/dashboard/account-cards-partial", nil)
@@ -2592,13 +2593,15 @@ func TestDashboardAccountSystemSplitPages(t *testing.T) {
 		t.Fatalf("expected account page to include passkey cards, body was: %s", accountRR.Body.String())
 	}
 
-	systemReq := httptest.NewRequest(http.MethodGet, route.System(), nil)
-	systemReq.AddCookie(sessionCookie)
-	systemRR := httptest.NewRecorder()
-	harness.router.ServeHTTP(systemRR, systemReq)
+	for _, target := range []string{route.System(), route.SystemSettings()} {
+		systemReq := httptest.NewRequest(http.MethodGet, target, nil)
+		systemReq.AddCookie(sessionCookie)
+		systemRR := httptest.NewRecorder()
+		harness.router.ServeHTTP(systemRR, systemReq)
 
-	if systemRR.Code != http.StatusForbidden {
-		t.Fatalf("expected status %d, got %d", http.StatusForbidden, systemRR.Code)
+		if systemRR.Code != http.StatusForbidden {
+			t.Fatalf("expected status %d for %s, got %d", http.StatusForbidden, target, systemRR.Code)
+		}
 	}
 }
 
@@ -2617,14 +2620,13 @@ func TestSystemPageAndNavigationRenderForAdmin(t *testing.T) {
 	dashboardRR := httptest.NewRecorder()
 	harness.router.ServeHTTP(dashboardRR, dashboardReq)
 
-	if dashboardRR.Code != http.StatusOK {
-		t.Fatalf("expected status %d, got %d", http.StatusOK, dashboardRR.Code)
-	}
-	if !strings.Contains(dashboardRR.Body.String(), "settings") {
-		t.Fatalf("expected dashboard navigation to include system, body was: %s", dashboardRR.Body.String())
+	// the dashboard of an account in an organization is the organization's page
+	organizationPage := dashboardRR.Header().Get("Location")
+	if dashboardRR.Code != http.StatusSeeOther || !strings.HasPrefix(organizationPage, "/org/") {
+		t.Fatalf("expected a redirect to the organization's page, got %d %q", dashboardRR.Code, organizationPage)
 	}
 
-	systemReq := httptest.NewRequest(http.MethodGet, route.System(), nil)
+	systemReq := httptest.NewRequest(http.MethodGet, route.SystemSettings(), nil)
 	systemReq.AddCookie(sessionCookie)
 	systemRR := httptest.NewRecorder()
 	harness.router.ServeHTTP(systemRR, systemReq)
@@ -2633,7 +2635,22 @@ func TestSystemPageAndNavigationRenderForAdmin(t *testing.T) {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, systemRR.Code)
 	}
 	if !strings.Contains(systemRR.Body.String(), "App status") {
-		t.Fatalf("expected system page to include app status, body was: %s", systemRR.Body.String())
+		t.Fatalf("expected system settings page to include app status, body was: %s", systemRR.Body.String())
+	}
+
+	statusReq := httptest.NewRequest(http.MethodGet, route.System(), nil)
+	statusReq.AddCookie(sessionCookie)
+	statusRR := httptest.NewRecorder()
+	harness.router.ServeHTTP(statusRR, statusReq)
+
+	if statusRR.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d", http.StatusOK, statusRR.Code)
+	}
+	// the section selector's label is the current System page, its dropdown the other sections
+	for _, want := range []string{`aria-label="Select Space"`, `class="js-combobox-current`} {
+		if !strings.Contains(statusRR.Body.String(), want) {
+			t.Fatalf("expected system navigation to render %s, body was: %s", want, statusRR.Body.String())
+		}
 	}
 }
 
@@ -2659,7 +2676,7 @@ func (qq *testTenantsNavigationPlugin) ExtendMenuItems(
 var _ pluginx.Plugin = (*testTenantsNavigationPlugin)(nil)
 var _ pluginx.ExtendMenuItemsHook = (*testTenantsNavigationPlugin)(nil)
 
-func TestPluginMenuItemRendersInDashboardNavigationForAdmin(t *testing.T) {
+func TestPluginMenuItemRendersInSystemNavigationForAdmin(t *testing.T) {
 	harness := newActionTestHarness(t)
 	registerDashboardSplitPageRoutes(harness)
 	plugin := &testTenantsNavigationPlugin{}
@@ -2673,7 +2690,7 @@ func TestPluginMenuItemRendersInDashboardNavigationForAdmin(t *testing.T) {
 	createAccountWithRole(t, harness.mainDB, email, password, mainrole.Admin)
 
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
-	req := httptest.NewRequest(http.MethodGet, route.Dashboard(), nil)
+	req := httptest.NewRequest(http.MethodGet, route.SystemSettings(), nil)
 	req.AddCookie(sessionCookie)
 
 	rr := httptest.NewRecorder()
@@ -2683,14 +2700,19 @@ func TestPluginMenuItemRendersInDashboardNavigationForAdmin(t *testing.T) {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, rr.Code)
 	}
 	if !strings.Contains(rr.Body.String(), "Tenants") {
-		t.Fatalf("expected dashboard navigation to include tenants, body was: %s", rr.Body.String())
+		t.Fatalf("expected system navigation to include tenants, body was: %s", rr.Body.String())
 	}
 }
 
 func registerDashboardSplitPageRoutes(harness *actionTestHarness) {
 	harness.router.RegisterPage(route.DashboardRoute(), harness.actions.Dashboard.DashboardPage.Handler)
 	harness.router.RegisterPage(route.AccountRoute(), harness.actions.Dashboard.AccountPage.Handler)
-	harness.router.RegisterPage(route.SystemRoute(), harness.actions.Dashboard.SystemPage.Handler)
+	harness.router.RegisterPage(route.SystemRoute(), harness.actions.Dashboard.SystemStatusPage.Handler)
+	harness.router.RegisterPage(
+		route.SystemSettingsRoute(),
+		harness.actions.Dashboard.SystemSettingsPage.Handler,
+	)
+	harness.router.RegisterPage(route.SpacesRoute(), harness.actions.Dashboard.OrganizationPage.Handler)
 }
 
 func TestPasskeyRecoveryCodesDialogConsumesToken(t *testing.T) {

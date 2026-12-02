@@ -1,15 +1,101 @@
 {{- /* gotype: github.com/simpledms/simpledms/core/ui/widget.Combobox */ -}}
+{{- define "ComboboxNavigationContent" }}
+	<div class="flex min-h-14 items-center gap-x-3 rounded-full pl-4
+		{{ if .HasMenuAlternatives }}pr-15{{ else }}pr-4{{ end }}
+		{{ if .IsActive }}state-layer-on-secondary-container{{ else }}state-layer-on-surface{{ end }}">
+		{{ with .Input.LeadingIcon }}
+			<span class="flex size-6 shrink-0 center-aligned
+				{{ if $.IsActive }}text-on-secondary-container [&_i]:fill{{ else }}text-on-surface-variant{{ end }}">
+				{{ render $.GetContext . }}
+			</span>
+		{{ end }}
+		<span class="js-combobox-label min-w-0 truncate label-lg">{{ .Input.Placeholder }}</span>
+	</div>
+{{ end }}
+
+{{- define "ComboboxNavigation" }}
+	<div class="relative flex min-h-14 items-center rounded-full
+		focus-within:outline-solid focus-within:outline-3 focus-within:-outline-offset-3
+		focus-within:outline-secondary
+		{{ if .IsActive }}bg-secondary-container text-on-secondary-container{{ else }}{{ if .HasMenuAlternatives }}bg-surface-container-highest {{ end }}text-on-surface{{ end }}"
+		style="anchor-name: --{{ .GetPopoverTarget }}">
+		{{ if and .HasMenuAlternatives (or .IsActive (not .NavigationAttrs.GetHxGet)) }}
+			{{/* The current destination, or a selection without a page of its own, opens the menu. */}}
+			<button type="button" class="js-combobox-current min-w-0 grow cursor-pointer rounded-full
+				text-left focus-visible:outline-solid focus-visible:outline-3
+				focus-visible:-outline-offset-3 focus-visible:outline-secondary"
+				popovertarget="{{ .GetPopoverTarget }}" {{ if .IsActive }}aria-current="page"{{ end }} aria-haspopup="menu"
+				aria-expanded="false" aria-controls="{{ .GetPopoverTarget }}">
+				{{ template "ComboboxNavigationContent" . }}
+			</button>
+		{{ else if .NavigationAttrs.GetHxGet }}
+			<a href="{{ .NavigationAttrs.GetHxGet }}" class="min-w-0 grow rounded-full
+				focus-visible:outline-solid focus-visible:outline-3 focus-visible:-outline-offset-3
+				focus-visible:outline-secondary" {{ if .IsActive }}aria-current="page"{{ end }}
+				{{ template "HTMXAttrs" .NavigationAttrs }}>
+				{{ template "ComboboxNavigationContent" . }}
+			</a>
+		{{ else }}
+			<div class="min-w-0 grow rounded-full">
+				{{ template "ComboboxNavigationContent" . }}
+			</div>
+		{{ end }}
+		{{ if .HasMenuAlternatives }}
+		<label class="js-combobox-filter absolute inset-y-0 right-15 hidden
+			{{ if .Input.LeadingIcon }}left-13{{ else }}left-4{{ end }}">
+			<input type="{{ .Input.GetType }}" name="{{ .Input.Name }}"
+				placeholder="{{ .Input.Placeholder }}" value="{{ .Input.Value }}"
+				role="combobox" aria-haspopup="menu" aria-expanded="false"
+				aria-label="{{ render .GetContext .Input.Label }}"
+				aria-controls="{{ .GetPopoverTarget }}" autocomplete="off"
+				data-selected-value="{{ .Input.Value }}"
+				class="js-input peer h-full w-full min-w-0 truncate bg-transparent
+					label-lg placeholder-transparent focus:outline-hidden">
+			<span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-1/2
+				-translate-y-1/2 hidden truncate label-lg peer-placeholder-shown:block">
+				{{ .Input.Placeholder }}
+			</span>
+		</label>
+		<button type="button" class="js-combobox-trigger group/combobox absolute right-1
+			flex center-aligned size-12 rounded-full cursor-pointer
+			focus-visible:outline-solid focus-visible:outline-3
+			focus-visible:-outline-offset-3 focus-visible:outline-secondary"
+			popovertarget="{{ .GetPopoverTarget }}" aria-haspopup="menu" aria-expanded="false"
+			aria-controls="{{ .GetPopoverTarget }}" aria-label="{{ render .GetContext .Input.Label }}">
+			<div class="flex center-aligned size-10!
+				{{ if .IsActive }}state-layer-on-secondary-container{{ else }}state-layer-on-surface-variant{{ end }}">
+				<span class="flex size-6 center-aligned transition-transform duration-200
+					group-aria-expanded/combobox:rotate-180">
+					{{ render .GetContext .Input.TrailingIcon }}
+				</span>
+			</div>
+		</button>
+		{{ end }}
+	</div>
+{{ end }}
+
 {{- define "Combobox" }}
+	{{ if and .NavigationAttrs (not .HasMenuAlternatives) }}
+	<div id="{{ .GetID }}" class="block w-fit max-w-full">
+		{{ template "ComboboxNavigation" . }}
+	</div>
+	{{ else }}
+	{{/* The selected item uses the secondary container, like selected rows and list items. */}}
 	<sds-combobox id="{{ .GetID }}" class="block w-fit max-w-full
-		[&_[data-selected=true]]:bg-secondary-container
+		**:data-[selected=true]:bg-secondary-container
 		[&_[data-selected=true]_i]:text-on-secondary-container
 		[&_[data-selected=true]_span]:text-on-secondary-container">
-		<div class="js-combobox-trigger group/combobox flex min-h-14 cursor-pointer items-center gap-x-3 rounded-full bg-surface-container-highest px-4
-				text-on-surface transition-colors duration-200 hover:bg-surface-container-high
-				focus-within:outline focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-primary"
+		{{ if .NavigationAttrs }}
+			{{ template "ComboboxNavigation" . }}
+		{{ else }}
+		<div class="js-combobox-trigger group/combobox min-h-14 cursor-pointer rounded-full
+				{{ if .IsActive }}bg-secondary-container text-on-secondary-container{{ else }}bg-surface-container-highest text-on-surface hover:bg-surface-container-high{{ end }}
+				transition-colors duration-200 focus-within:outline-solid focus-within:outline-3
+				focus-within:-outline-offset-3 focus-within:outline-secondary"
 				 style="anchor-name: --{{ .GetPopoverTarget }}">
+			<div class="flex min-h-14 items-center gap-x-3 rounded-full pl-4 pr-2 {{ if .IsActive }}state-layer-on-secondary-container{{ end }}">
 			{{ with .Input.LeadingIcon }}
-				<span class="flex size-6 shrink-0 center-aligned text-on-surface-variant">{{ render $.GetContext . }}</span>
+				<span class="flex size-6 shrink-0 center-aligned {{ if $.IsActive }}text-on-secondary-container [&_i]:fill{{ else }}text-on-surface-variant{{ end }}">{{ render $.GetContext . }}</span>
 			{{ end }}
 			<label class="relative flex min-w-0 grow cursor-pointer">
 			<input
@@ -19,31 +105,80 @@
 					value="{{ .Input.Value }}"
 					{{ if .Input.HasAutofocus }}autofocus{{ end }}
 					role="combobox" aria-haspopup="menu" aria-expanded="false"
+					aria-label="{{ if .Input.Label }}{{ render .GetContext .Input.Label }}{{ else }}{{ .Input.Placeholder }}{{ end }}"
 					aria-controls="{{ .GetPopoverTarget }}" autocomplete="off"
 					data-selected-value="{{ .Input.Value }}"
-					class="js-input min-w-0 w-full cursor-pointer bg-transparent label-lg text-on-surface
-						placeholder-on-surface-variant focus:outline-hidden"
+					class="js-input peer min-w-0 w-full truncate cursor-pointer bg-transparent label-lg {{ if .IsActive }}text-on-secondary-container{{ else }}text-on-surface{{ end }}
+						placeholder-transparent focus:outline-hidden"
 					style="field-sizing: content;"
-                    >
+			>
+			{{/* Keep placeholder truncation visible even while the native input is focused. */}}
+			<span aria-hidden="true" class="pointer-events-none absolute inset-0 hidden truncate
+				label-lg {{ if .IsActive }}text-on-secondary-container{{ else }}text-on-surface-variant{{ end }} peer-placeholder-shown:block">{{ .Input.Placeholder }}</span>
 			</label>
-			<div class="pointer-events-none flex size-10 shrink-0 items-center justify-center rounded-full
-					transition-transform duration-200 group-focus-within/combobox:rotate-180">
-				{{ render .GetContext .Input.TrailingIcon }}
+			{{/* Matches the navigation trigger: own state layer, icon 16px from the edge. */}}
+			<div class="flex size-10! shrink-0 center-aligned rounded-full
+				{{ if .IsActive }}state-layer-on-secondary-container{{ else }}state-layer-on-surface-variant{{ end }}">
+				<span class="flex size-6 center-aligned transition-transform duration-200
+					group-focus-within/combobox:rotate-180">
+					{{ render .GetContext .Input.TrailingIcon }}
+				</span>
+			</div>
 			</div>
 		</div>
-        {{ render .GetContext .GetMenu }}
+		{{ end }}
+		{{ render .GetContext .GetMenu }}
 	</sds-combobox>
 
+	{{ template "comboboxScript" . }}
+	{{ end }}
+{{ end }}
+
+{{- define "comboboxScript" }}
 	<script defer>
 		if (!customElements.get('sds-combobox')) customElements.define('sds-combobox', class extends HTMLElement {
 			connectedCallback() {
 				if (this.isInitialized) return;
-				this.isInitialized = true;
 				let trigger = this.querySelector('.js-combobox-trigger');
 				let input = this.querySelector('.js-input');
 				let menu = this.querySelector('menu');
+				if (!menu) {
+					setTimeout(() => this.connectedCallback());
+					return;
+				}
+				this.isInitialized = true;
+				let isNavigationSelector = trigger.tagName === 'BUTTON';
+				let filter = this.querySelector('.js-combobox-filter');
+				let label = this.querySelector('.js-combobox-label');
+				let currentDestination = this.querySelector('.js-combobox-current');
+				if (isNavigationSelector) {
+					trigger.addEventListener('click', function(e) {
+						e.preventDefault();
+						if (menu.matches(':popover-open')) {
+							menu.hidePopover();
+						} else {
+							menu.showPopover({ source: trigger.parentElement });
+						}
+					});
+					if (currentDestination) {
+						currentDestination.addEventListener('click', function(e) {
+							e.preventDefault();
+							trigger.click();
+						});
+					}
+					menu.addEventListener('beforetoggle', (e) => {
+						filter.classList.toggle('hidden', e.newState !== 'open');
+						label.classList.toggle('invisible', e.newState === 'open');
+					});
+				}
 				menu.style.minWidth = 'anchor-size(width)';
 				let menuItems = menu.querySelectorAll('[data-menu-option]');
+				// Icons are ligature names, such as "check", not part of an option's text.
+				let optionText = function(item) {
+					let copy = item.cloneNode(true);
+					copy.querySelectorAll('i').forEach(function(icon) { icon.remove(); });
+					return copy.textContent;
+				};
 				let menuSubheaders = menu.querySelectorAll('[data-menu-subheader]');
 				let emptyState = menu.querySelector('[data-menu-empty]');
 				let activeIndex = -1;
@@ -53,6 +188,7 @@
 					e.preventDefault();
 					e.stopImmediatePropagation();
 					menu.hidePopover();
+					if (isNavigationSelector) trigger.focus();
 				}, true);
 
 				let visibleItems = function() {
@@ -76,19 +212,21 @@
 					items[activeIndex].scrollIntoView({ block: 'nearest' });
 				}
 
-				trigger.addEventListener('pointerdown', function() {
-					wasOpenOnPointerDown = menu.matches(':popover-open');
-				})
-				trigger.addEventListener('click', function() {
-					if (wasOpenOnPointerDown) {
-						wasOpenOnPointerDown = false;
-						if (menu.matches(':popover-open')) menu.hidePopover();
-						input.blur();
-						return;
-					}
-					input.focus();
-					if (!menu.matches(':popover-open')) menu.showPopover();
-				})
+				if (!isNavigationSelector) {
+					trigger.addEventListener('pointerdown', function() {
+						wasOpenOnPointerDown = menu.matches(':popover-open');
+					})
+					trigger.addEventListener('click', function() {
+						if (wasOpenOnPointerDown) {
+							wasOpenOnPointerDown = false;
+							if (menu.matches(':popover-open')) menu.hidePopover();
+							input.blur();
+							return;
+						}
+						input.focus();
+						if (!menu.matches(':popover-open')) menu.showPopover();
+					})
+				}
 				input.addEventListener('keydown', function(e) {
 					if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 						e.preventDefault();
@@ -114,7 +252,7 @@
 					menuItems.forEach(function(item) {
 						item.removeAttribute('data-keyboard-active');
 						item.classList.remove('bg-secondary-container');
-						item.hidden = !item.textContent.toLocaleLowerCase().includes(query);
+						item.hidden = !optionText(item).toLocaleLowerCase().includes(query);
 					})
 					menuSubheaders.forEach(function(subheader) {
 						let sibling = subheader.nextElementSibling;
@@ -131,9 +269,15 @@
 
 				menu.addEventListener('toggle', (e) => {
 					input.setAttribute('aria-expanded', e.newState === 'open');
+					if (isNavigationSelector) {
+						trigger.setAttribute('aria-expanded', e.newState === 'open');
+						if (currentDestination) currentDestination.setAttribute('aria-expanded', e.newState === 'open');
+					}
 					if (e.newState === 'open') {
-						let availableHeight = window.innerHeight - trigger.getBoundingClientRect().bottom;
+						let anchor = isNavigationSelector ? trigger.parentElement : trigger;
+						let availableHeight = window.innerHeight - anchor.getBoundingClientRect().bottom;
 						menu.style.maxHeight = Math.max(0, availableHeight) + 'px';
+						if (isNavigationSelector) input.focus();
 					}
 					if (e.newState !== 'open') {
 						if (document.activeElement === input) input.blur();

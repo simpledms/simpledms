@@ -1,7 +1,10 @@
 package tenantaccess
 
 import (
+	"cmp"
 	"context"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/simpledms/simpledms/db/entmain"
@@ -105,4 +108,41 @@ func (qq *TenantAccessService) ActiveOwningTenant(
 		)...).
 		QueryTenant().
 		Only(ctx)
+}
+
+// DefaultInitializedTenant returns the initialized organization the account enters first: the
+// one of its default assignment, otherwise the first by name. It reports false if the account
+// has no active assignment to an initialized organization.
+func (qq *TenantAccessService) DefaultInitializedTenant(
+	ctx context.Context,
+	mainTx *entmain.Tx,
+	accountID int64,
+) (*entmain.Tenant, bool, error) {
+	now := qq.now()
+
+	assignments, err := mainTx.TenantAccountAssignment.Query().
+		Where(qq.activeTenantAssignmentPredicates(
+			now,
+			tenantaccountassignment.AccountID(accountID),
+			tenantaccountassignment.HasTenantWith(tenant.InitializedAtNotNil()),
+		)...).
+		WithTenant().
+		All(ctx)
+	if err != nil {
+		return nil, false, err
+	}
+	if len(assignments) == 0 {
+		return nil, false, nil
+	}
+
+	slices.SortFunc(assignments, func(a, b *entmain.TenantAccountAssignment) int {
+		if a.IsDefault != b.IsDefault {
+			if a.IsDefault {
+				return -1
+			}
+			return 1
+		}
+		return cmp.Or(strings.Compare(a.Edges.Tenant.Name, b.Edges.Tenant.Name), cmp.Compare(a.TenantID, b.TenantID))
+	})
+	return assignments[0].Edges.Tenant, true, nil
 }

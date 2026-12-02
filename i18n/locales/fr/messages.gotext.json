@@ -10333,6 +10333,127 @@
             "translation": "Lire les fichiers",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "Usage",
+            "message": "Usage",
+            "translation": "Utilisation",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage used",
+            "message": "Storage used",
+            "translation": "Stockage utilisé",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage quota",
+            "message": "Storage quota",
+            "translation": "Quota de stockage",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage remaining",
+            "message": "Storage remaining",
+            "translation": "Stockage restant",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage quota reached. Uploads are not possible.",
+            "message": "Storage quota reached. Uploads are not possible.",
+            "translation": "Quota de stockage atteint. Les téléversements ne sont pas possibles.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Search Spaces",
+            "message": "Search Spaces",
+            "translation": "Rechercher des Spaces",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Change plan",
+            "message": "Change plan",
+            "translation": "Changer de plan",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization plan changed",
+            "message": "Organization plan changed",
+            "translation": "Plan de l'organisation modifié",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Plan changed to {PlanName}.",
+            "message": "Plan changed to {PlanName}.",
+            "translation": "Plan changé en {PlanName}.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "PlanName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "planName"
+                }
+            ]
+        },
+        {
+            "id": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "message": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "translation": "Le plan de l'organisation «{TenantName}» a été changé de {PreviousPlan} à {Plan} par {ChangedBy}.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "PreviousPlan",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "previousPlan"
+                },
+                {
+                    "id": "Plan",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "plan"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[4]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 4,
+                    "expr": "changedBy"
+                }
+            ]
+        },
+        {
+            "id": "Invalid plan.",
+            "message": "Invalid plan.",
+            "translation": "Plan non valide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

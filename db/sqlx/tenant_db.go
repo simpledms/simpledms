@@ -2,6 +2,8 @@ package sqlx
 
 import (
 	"log"
+	"sync/atomic"
+	"time"
 
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
@@ -11,9 +13,13 @@ import (
 
 type TenantDB struct {
 	*DB[*enttenant.Client, *enttenant.Tx]
+	// Unix nanoseconds; zero if the read-write connection was not used since the DB was opened.
+	lastWriteAt atomic.Int64
 }
 
 func NewTenantDB(readOnlyDataSourceURL, readWriteDataSourceURL string) *TenantDB {
+	tenantDB := &TenantDB{}
+
 	// read only
 	readOnlyDrv, err := sql.Open(dialect.SQLite, readOnlyDataSourceURL)
 	if err != nil {
@@ -28,9 +34,20 @@ func NewTenantDB(readOnlyDataSourceURL, readWriteDataSourceURL string) *TenantDB
 		log.Fatalf("failed opening connection to sqlite: %v", err)
 	}
 	configureReadWritePool(readWriteDrv.DB())
-	readWriteConn := enttenant.NewClient(enttenant.Driver(newTimingDriver(readWriteDrv)))
+	readWriteConn := enttenant.NewClient(enttenant.Driver(
+		newWriteRecordingDriver(newTimingDriver(readWriteDrv), &tenantDB.lastWriteAt),
+	))
 
-	return &TenantDB{
-		DB: newDB(readOnlyConn, readWriteConn, readWriteDataSourceURL),
+	tenantDB.DB = newDB(readOnlyConn, readWriteConn, readWriteDataSourceURL)
+	return tenantDB
+}
+
+// LastWriteAt returns when the read-write connection was last used, by a request or a
+// background job, or the zero time if it was not used since the DB was opened.
+func (qq *TenantDB) LastWriteAt() time.Time {
+	nanos := qq.lastWriteAt.Load()
+	if nanos == 0 {
+		return time.Time{}
 	}
+	return time.Unix(0, nanos)
 }

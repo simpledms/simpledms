@@ -123,11 +123,10 @@ func newMaintenanceModeHandler(
 	unlockRateLimiter := newMaintenanceUnlockRateLimiter(trustedProxies)
 	var maintenanceState atomic.Int32
 
+	assetHandler := NewAssetHandler(assetsFS, ui.NewAssetVersions(assetsFS))
 	mux.HandleFunc("GET /assets/manifest.json", pwaManifestHandler.Handler)
-	mux.Handle(
-		"GET /assets/",
-		http.StripPrefix("/assets/", NewAssetHandler(assetsFS, ui.NewAssetVersions(assetsFS))),
-	)
+	mux.Handle("GET /assets/", http.StripPrefix("/assets/", assetHandler))
+	mux.Handle("GET /favicon.ico", newFaviconHandler(assetHandler))
 	mux.HandleFunc("/mcp", func(rw http.ResponseWriter, _ *http.Request) {
 		rw.Header().Set("Cache-Control", "no-store")
 		rw.WriteHeader(http.StatusServiceUnavailable)
@@ -475,10 +474,9 @@ func (qq *Server) Prepare() (*PreparedServer, error) {
 	router.HandleFunc("GET /assets/manifest.json", pwaManifestHandler.Handler)
 	// router.Handle("GET /assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./webapp/assets"))))
 	// slash suffix is necessary to match all paths with the prefix
-	router.Handle(
-		"GET /assets/",
-		http.StripPrefix("/assets/", NewAssetHandler(qq.assetsFS, qq.assetVersions)),
-	)
+	assetHandler := NewAssetHandler(qq.assetsFS, qq.assetVersions)
+	router.Handle("GET /assets/", http.StripPrefix("/assets/", assetHandler))
+	router.Handle("GET /favicon.ico", newFaviconHandler(assetHandler))
 
 	qq.migrateTenantDatabases(ctx, mainDB, tenantDBs)
 	qq.startScheduler(infra, mainDB, tenantDBs, minioClient, systemConfig, rawSystemConfig)
@@ -1028,9 +1026,10 @@ func (qq *Server) registerCoreRoutes(
 		route2.WebDAVCredentialsRoute(),
 		actions.Dashboard.WebDAVCredentialsPage.Handler,
 	)
-	router.RegisterPage(route2.SystemRoute(), actions.Dashboard.SystemPage.Handler)
-	router.RegisterPage(route2.SystemStatusRoute(), actions.Dashboard.SystemStatusPage.Handler)
+	router.RegisterPage(route2.SystemRoute(), actions.Dashboard.SystemStatusPage.Handler)
+	router.RegisterPage(route2.SystemSettingsRoute(), actions.Dashboard.SystemSettingsPage.Handler)
 	router.RegisterPage(route2.OrganizationSettingsRoute(), actions.Dashboard.OrganizationSettingsPage.Handler)
+	router.RegisterPage(route2.OrganizationUsageRoute(), actions.Dashboard.OrganizationUsagePage.Handler)
 	router.RegisterPage(route2.StaticPageRoute(), actions.StaticPage.StaticPage.Handler)
 	// StaticPageRoute has a wildcard; only the about page is public
 	router.allowPublicPath(route2.AboutPage())
@@ -1048,7 +1047,7 @@ func (qq *Server) registerCoreRoutes(
 	router.RegisterPage(route2.TrashRoute(), actions.Trash.TrashRootPage.Handler)
 	router.RegisterPage(route2.TrashRouteWithSelection(), actions.Trash.TrashWithSelectionPage.Handler)
 
-	router.RegisterPage(route2.SpacesRoute(), actions.Spaces.SpacesPage.Handler)
+	router.RegisterPage(route2.SpacesRoute(), actions.Dashboard.OrganizationPage.Handler)
 
 	router.RegisterPage(route2.ManageDocumentTypesRoute(), actions.DocumentType.ManageDocumentTypesPage.Handler)
 	router.RegisterPage(route2.ManageDocumentTypesRouteWithSelection(), actions.DocumentType.ManageDocumentTypesPage.Handler)

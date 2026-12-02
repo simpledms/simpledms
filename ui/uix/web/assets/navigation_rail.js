@@ -196,8 +196,10 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 			return;
 		}
 
+		// Controls that open a popup, such as the selector's menu, keep the rail open; the
+		// menu's items are the destinations.
 		const destination = event.target.closest('.js-navigation-rail a, .js-navigation-rail button');
-		if (!destination || !isCompact()) {
+		if (!destination || destination.matches('[aria-haspopup]') || !isCompact()) {
 			return;
 		}
 		const rail = destination.closest('.js-navigation-rail');

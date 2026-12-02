@@ -68,8 +68,8 @@ func (qq *Scheduler) processOCRPendingFiles(
 		fileToProcess *enttenant.File,
 	) bool,
 ) {
-	// iterate over all tenantDBs (or create one scheduler per tenant?)
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+	// iterate over all due tenantDBs (or create one scheduler per tenant?)
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		filesToProcess, err := tenantDB.ReadOnlyConn.File.
 			Query().
 			Where(pending...).

@@ -2,7 +2,9 @@ package server
 
 import (
 	"context"
+	"net/http/httptest"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -12,15 +14,19 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/model/main/common/country"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
 	route2 "github.com/simpledms/simpledms/ui/uix/route"
+	"github.com/simpledms/simpledms/util/httpx"
 )
 
-func TestNavigationRailShowsMainDestinations(t *testing.T) {
+// The collapsed rail has no selector, thus it lists the sections Dashboard, Account, and
+// System; the expanded rail offers them in its selector instead.
+func TestNavigationRailDashboardSectionOffersSectionsAsCollapsedDestinations(t *testing.T) {
 	harness := newActionTestHarness(t)
 
 	createAccountWithRole(t, harness.mainDB, "rail-user@example.com", "supersecret", mainrole.User)
@@ -28,32 +34,71 @@ func TestNavigationRailShowsMainDestinations(t *testing.T) {
 	defer userRollback()
 
 	userRail := partial2.NewNavigationRail(userCtx, harness.infra, "dashboard", nil)
-	userItemsWant := []string{"Account", "WebDAV", "MCP"}
-	if got := navigationRailLabels(userRail.GetItems()); !reflect.DeepEqual(got, userItemsWant) {
-		t.Fatalf("expected user rail labels %v, got %v", userItemsWant, got)
+	assertNavigationRailLabels(t, userRail.CollapsedItems(), "Dashboard", "Account")
+	assertNavigationRailLabels(t, userRail.ExpandedItems())
+	assertNavigationRailItemActive(t, userRail.CollapsedItems(), "Dashboard")
+	selector := requireSectionSelector(t, userRail, "Dashboard")
+	if !selector.IsActive {
+		t.Fatal("expected the Dashboard selector to stand for the active dashboard")
 	}
-	assertNavigationRailLabelsExclude(t, userRail.GetItems(), "Dashboard")
-	if userRail.ExpandedSelector == nil {
-		t.Fatal("expected dashboard space selector")
-	}
-	assertNavigationRailLabelsExclude(t, userRail.GetItems(), "System", "Users")
+	assertSectionSelectorOptions(t, userRail, userCtx, "Dashboard", "Account")
 	assertNavigationRailLabelsContain(t, userRail.FooterItems, "Sign out", "About SimpleDMS")
 
 	createAccountWithRole(t, harness.mainDB, "rail-admin@example.com", "supersecret", mainrole.Admin)
 	_, adminCtx, adminRollback := newNavigationRailMainContext(t, harness, "rail-admin@example.com")
 	defer adminRollback()
 
-	adminRail := partial2.NewNavigationRail(adminCtx, harness.infra, "system", nil)
-	adminItemsWant := []string{"Account", "WebDAV", "MCP", "System"}
-	if got := navigationRailLabels(adminRail.GetItems()); !reflect.DeepEqual(got, adminItemsWant) {
-		t.Fatalf("expected admin rail labels %v, got %v", adminItemsWant, got)
-	}
-	assertNavigationRailLabelsExclude(t, adminRail.GetItems(), "Dashboard")
-	assertNavigationRailItemActive(t, adminRail.GetItems(), "System")
-	assertNavigationRailItemActiveRecursive(t, adminRail.TopItems, "Settings")
+	adminRail := partial2.NewNavigationRail(adminCtx, harness.infra, "dashboard", nil)
+	assertNavigationRailLabels(t, adminRail.CollapsedItems(), "Dashboard", "Account", "System")
+	assertNavigationRailLabels(t, adminRail.ExpandedItems())
+	assertSectionSelectorOptions(t, adminRail, adminCtx, "Dashboard", "Account", "System")
 }
 
-func TestNavigationRailShowsSystemStatusAsSubItemOfSystem(t *testing.T) {
+func TestNavigationRailPagesOutsideASectionBelongToTheDashboardSection(t *testing.T) {
+	harness := newActionTestHarness(t)
+
+	createAccount(t, harness.mainDB, "rail-about@example.com", "supersecret")
+	_, mainCtx, rollback := newNavigationRailMainContext(t, harness, "rail-about@example.com")
+	defer rollback()
+
+	rail := partial2.NewNavigationRail(mainCtx, harness.infra, "about", nil)
+	selector := requireSectionSelector(t, rail, "Dashboard")
+	if selector.IsActive {
+		t.Fatal("expected the Dashboard selector to be inactive on About")
+	}
+	assertNavigationRailItemActive(t, rail.FooterItems, "About SimpleDMS")
+}
+
+func TestNavigationRailAccountSectionListsCredentials(t *testing.T) {
+	harness := newActionTestHarness(t)
+
+	createAccountWithRole(t, harness.mainDB, "rail-account@example.com", "supersecret", mainrole.Admin)
+	_, mainCtx, rollback := newNavigationRailMainContext(t, harness, "rail-account@example.com")
+	defer rollback()
+
+	rail := partial2.NewNavigationRail(mainCtx, harness.infra, "webdav-credentials", nil)
+	assertNavigationRailLabels(t, rail.CollapsedItems(), "Dashboard", "Account", "WebDAV", "MCP", "System")
+	assertNavigationRailLabels(t, rail.ExpandedItems(), "WebDAV", "MCP")
+	assertNavigationRailItemActive(t, rail.ExpandedItems(), "WebDAV")
+	if requireSectionSelector(t, rail, "Account").IsActive {
+		t.Fatal("expected the Account selector to be inactive on WebDAV")
+	}
+
+	accountRail := partial2.NewNavigationRail(mainCtx, harness.infra, "account", nil)
+	assertNavigationRailItemActive(t, accountRail.CollapsedItems(), "Account")
+	if !requireSectionSelector(t, accountRail, "Account").IsActive {
+		t.Fatal("expected the Account selector to stand for the active account page")
+	}
+
+	// MCP credentials require a full Session, see CreateMCPCredentialCmd.
+	mainCtx.VisitorCtx().IsTemporarySession = true
+	temporaryRail := partial2.NewNavigationRail(mainCtx, harness.infra, "account", nil)
+	assertNavigationRailLabels(t, temporaryRail.ExpandedItems(), "WebDAV")
+}
+
+// The System page is the status page, thus the selector stands for it and the expanded rail
+// lists Settings only.
+func TestNavigationRailSystemSectionListsSettingsOnlyInExpandedRail(t *testing.T) {
 	harness := newActionTestHarness(t)
 
 	email := "rail-status@example.com"
@@ -61,80 +106,114 @@ func TestNavigationRailShowsSystemStatusAsSubItemOfSystem(t *testing.T) {
 	_, adminCtx, adminRollback := newNavigationRailMainContext(t, harness, email)
 	defer adminRollback()
 
-	rail := partial2.NewNavigationRail(adminCtx, harness.infra, "system-status", nil)
+	rail := partial2.NewNavigationRail(adminCtx, harness.infra, "system", nil)
 
-	// the collapsed rail and the navigation bar show no groups, thus only System
-	assertNavigationRailLabelsExclude(t, rail.CollapsedItems(), "Status")
+	// the collapsed rail and the navigation bar list no System sub-pages, thus only System
+	assertNavigationRailLabels(t, rail.CollapsedItems(), "Dashboard", "Account", "System")
 	assertNavigationRailItemActive(t, rail.CollapsedItems(), "System")
 	assertNavigationRailItemActive(t, rail.CompactNavigationItems(), "System")
+	assertNavigationRailLabels(t, rail.ExpandedItems())
+	assertNavigationRailLabels(t, rail.TopItems, "Settings")
+	if rail.TopItems[0].HxGet != route2.SystemSettings() {
+		t.Fatalf("expected Settings to open the system settings, got %q", rail.TopItems[0].HxGet)
+	}
+	if !requireSectionSelector(t, rail, "System").IsActive {
+		t.Fatal("expected the System selector to stand for the active status page")
+	}
 
-	var systemGroup *widget.NavigationRailItem
-	for _, item := range rail.TopItems {
-		if item.Label == "System" {
-			systemGroup = item
-		}
+	settingsRail := partial2.NewNavigationRail(adminCtx, harness.infra, "system-settings", nil)
+	assertNavigationRailItemActive(t, settingsRail.TopItems, "Settings")
+	assertNavigationRailItemActive(t, settingsRail.CollapsedItems(), "System")
+	if requireSectionSelector(t, settingsRail, "System").IsActive {
+		t.Fatal("expected the System selector to be inactive on Settings")
 	}
-	if systemGroup == nil {
-		t.Fatalf("expected System group, got %v", navigationRailLabels(rail.TopItems))
-	}
-	if !systemGroup.IsCollapsible {
-		t.Fatal("expected System group to be collapsible like the organization groups")
-	}
-	if got := navigationRailLabels(systemGroup.Children); !reflect.DeepEqual(
-		got,
-		[]string{"Settings", "Status"},
-	) {
-		t.Fatalf("expected System sub-items Settings and Status, got %v", got)
-	}
-	assertNavigationRailItemActive(t, systemGroup.Children, "Status")
-	assertNavigationRailLabelsExclude(t, rail.ExpandedItems(), "System", "Status")
 }
 
-func TestNavigationRailShowsTenantUserDestinationAndSections(t *testing.T) {
+// A single organization leads the selector as Organization, without its name; there is no
+// Spaces label without Spaces. Accounts with an organization have no Dashboard, pages outside
+// a section lead to the organization instead.
+func TestNavigationRailSelectorListsSingleOrganizationWithoutSpaces(t *testing.T) {
+	harness := newActionTestHarness(t)
+
+	_, tenantx := signUpAccount(t, harness, "rail-empty-org@example.com")
+	initTenantDB(t, harness, tenantx)
+
+	_, ownerCtx, rollback := newNavigationRailMainContext(t, harness, "rail-empty-org@example.com")
+	defer rollback()
+
+	rail := partial2.NewNavigationRail(ownerCtx, harness.infra, "dashboard", nil)
+	selector := requireSectionSelector(t, rail, "Organization")
+	if selector.IsActive || selector.NavigationAttrs.HxGet != route2.SpacesRoot(tenantx.PublicID.String()) {
+		t.Fatalf("expected the selector to lead to the organization, got %q", selector.NavigationAttrs.HxGet)
+	}
+	assertSectionSelectorEntries(t, rail, ownerCtx, "Organization", "Account")
+	assertNavigationRailLabels(t, rail.CollapsedItems(), "Organization", "Account")
+	for _, item := range selector.Menu.Items {
+		if item.Label.String(ownerCtx) == "Organization" &&
+			item.HxGet != route2.SpacesRoot(tenantx.PublicID.String()) {
+			t.Fatalf("expected Organization to open the Spaces page, got %q", item.HxGet)
+		}
+	}
+	assertNavigationRailLabelsExcludeRecursive(t, rail.GetItems(), "Spaces", "Users", "Settings")
+}
+
+// With several organizations, Account and System lead the selector, followed by each
+// organization's page and Spaces under its name. The collapsed rail leads to the default
+// organization, which comes before the others by name.
+func TestNavigationRailSelectorGroupsSeveralOrganizationsByName(t *testing.T) {
+	harness := newActionTestHarness(t)
+
+	accountx, firstTenant := signUpAccount(t, harness, "rail-two-orgs@example.com")
+	_, secondTenant := signUpAccount(t, harness, "rail-second-org@example.com")
+	initTenantDB(t, harness, firstTenant)
+	initTenantDB(t, harness, secondTenant)
+	harness.mainDB.ReadWriteConn.TenantAccountAssignment.Create().
+		SetTenantID(secondTenant.ID).
+		SetAccountID(accountx.ID).
+		SetRole(tenantrole.User).
+		SetIsDefault(false).
+		SaveX(context.Background())
+	// the selector orders organizations by name
+	harness.mainDB.ReadWriteConn.Tenant.UpdateOne(secondTenant).SetName("Alpha AG").ExecX(context.Background())
+	harness.mainDB.ReadWriteConn.Tenant.UpdateOne(firstTenant).SetName("Zeta AG").ExecX(context.Background())
+
+	_, mainCtx, rollback := newNavigationRailMainContext(t, harness, "rail-two-orgs@example.com")
+	defer rollback()
+
+	rail := partial2.NewNavigationRail(mainCtx, harness.infra, "dashboard", nil)
+	assertSectionSelectorEntries(t, rail, mainCtx,
+		"Account", "# Alpha AG", "Organization", "# Zeta AG", "Organization")
+	if home := rail.CollapsedItems()[0]; home.HxGet != route2.SpacesRoot(firstTenant.PublicID.String()) {
+		t.Fatalf("expected the collapsed rail to lead to the default organization, got %q", home.HxGet)
+	}
+}
+
+func TestNavigationRailOrganizationSectionListsUsageAndOwnerPages(t *testing.T) {
 	harness := newActionTestHarness(t)
 
 	_, tenantx := signUpAccount(t, harness, "rail-tenant-owner@example.com")
 	tenantDB := initTenantDB(t, harness, tenantx)
+	tenantID := tenantx.PublicID.String()
 
-	_, ownerCtx, ownerRollback := newNavigationRailMainContext(
-		t,
-		harness,
-		"rail-tenant-owner@example.com",
-	)
-	defer ownerRollback()
-
-	ownerRail := partial2.NewNavigationRail(ownerCtx, harness.infra, "dashboard", nil)
-	assertNavigationRailLabelsExclude(t, ownerRail.GetItems(), "Users")
-	assertNavigationRailLabelsContain(t, ownerRail.TopItems, "Organizations", tenantx.Name)
-	assertNavigationRailLabelsContainRecursive(t, ownerRail.TopItems, "Spaces", "Users", "Settings")
-	assertNavigationRailLabelsExclude(t, ownerRail.TopItems, "Spaces")
-
-	wantFooter := []string{"About SimpleDMS", "Sign out"}
-	if got := navigationRailLabels(ownerRail.FooterItems); !reflect.DeepEqual(got, wantFooter) {
-		t.Fatalf("expected footer labels %v, got %v", wantFooter, got)
+	ownerCtx, ownerRollback := newNavigationRailTenantContext(t, harness, "rail-tenant-owner@example.com", tenantx, tenantDB)
+	ownerRail := partial2.NewNavigationRail(ownerCtx, harness.infra, partial2.SpacesNavigationRailValue(tenantID), nil)
+	// the collapsed rail has no selector, thus it leads to Account as well
+	assertNavigationRailLabels(t, ownerRail.CollapsedItems(), "Organization", "Account", "Usage", "Users", "Settings")
+	assertNavigationRailLabels(t, ownerRail.ExpandedItems(), "Usage", "Users", "Settings")
+	assertNavigationRailLabels(t, ownerRail.CompactNavigationItems(), "Organization", "Usage", "Users", "Settings")
+	assertNavigationRailItemActive(t, ownerRail.CollapsedItems(), "Organization")
+	if !requireSectionSelector(t, ownerRail, "Organization").IsActive {
+		t.Fatal("expected the organization selector to stand for the active organization page")
 	}
-	activeOwnerRail := partial2.NewNavigationRail(
-		ownerCtx,
-		harness.infra,
-		partial2.TenantUsersNavigationRailValue(tenantx.PublicID.String()),
-		nil,
-	)
-	assertNavigationRailLabelsContain(t, activeOwnerRail.GetItems(), "Account")
-	assertNavigationRailItemActiveRecursive(t, activeOwnerRail.TopItems, "Users")
-	activeSpacesRail := partial2.NewNavigationRail(
-		ownerCtx,
-		harness.infra,
-		partial2.SpacesNavigationRailValue(tenantx.PublicID.String()),
-		nil,
-	)
-	assertNavigationRailItemActiveRecursive(t, activeSpacesRail.TopItems, "Spaces")
-	activeSettingsRail := partial2.NewNavigationRail(
-		ownerCtx,
-		harness.infra,
-		partial2.TenantSettingsNavigationRailValue(tenantx.PublicID.String()),
-		nil,
-	)
-	assertNavigationRailItemActiveRecursive(t, activeSettingsRail.TopItems, "Settings")
+
+	usersRail := partial2.NewNavigationRail(ownerCtx, harness.infra, partial2.TenantUsersNavigationRailValue(tenantID), nil)
+	assertNavigationRailItemActive(t, usersRail.ExpandedItems(), "Users")
+	if requireSectionSelector(t, usersRail, "Organization").IsActive {
+		t.Fatal("expected the organization selector to be inactive on Users")
+	}
+	settingsRail := partial2.NewNavigationRail(ownerCtx, harness.infra, partial2.TenantSettingsNavigationRailValue(tenantID), nil)
+	assertNavigationRailItemActive(t, settingsRail.ExpandedItems(), "Settings")
+	ownerRollback()
 
 	createAccount(t, harness.mainDB, "rail-tenant-user@example.com", "supersecret")
 	nonOwnerAccount := harness.mainDB.ReadWriteConn.Account.Query().
@@ -153,17 +232,13 @@ func TestNavigationRailShowsTenantUserDestinationAndSections(t *testing.T) {
 		SetLastName("User").
 		SaveX(context.Background())
 
-	_, nonOwnerCtx, nonOwnerRollback := newNavigationRailMainContext(
-		t,
-		harness,
-		"rail-tenant-user@example.com",
-	)
+	nonOwnerCtx, nonOwnerRollback := newNavigationRailTenantContext(t, harness, "rail-tenant-user@example.com", tenantx, tenantDB)
 	defer nonOwnerRollback()
-
-	nonOwnerRail := partial2.NewNavigationRail(nonOwnerCtx, harness.infra, "dashboard", nil)
-	assertNavigationRailLabelsExclude(t, nonOwnerRail.GetItems(), "Users")
-	assertNavigationRailLabelsContainRecursive(t, nonOwnerRail.TopItems, "Spaces")
-	assertNavigationRailLabelsExcludeRecursive(t, nonOwnerRail.TopItems, "Users", "Settings")
+	nonOwnerRail := partial2.NewNavigationRail(nonOwnerCtx, harness.infra, partial2.SpacesNavigationRailValue(tenantID), nil)
+	// Usage is open to all members, see OrganizationUsagePage.
+	assertNavigationRailLabels(t, nonOwnerRail.CollapsedItems(), "Organization", "Account", "Usage")
+	assertNavigationRailLabels(t, nonOwnerRail.ExpandedItems(), "Usage")
+	assertNavigationRailLabels(t, nonOwnerRail.CompactNavigationItems(), "Organization", "Usage")
 }
 
 func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
@@ -184,114 +259,47 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 		t.Fatalf("commit tenant tx: %v", err)
 	}
 
-	mainTx, err := harness.mainDB.ReadOnlyConn.Tx(context.Background())
-	if err != nil {
-		t.Fatalf("start main tx: %v", err)
-	}
-	defer func() {
-		_ = mainTx.Rollback()
-	}()
-	accountInTx := mainTx.Account.Query().Where(account.ID(ownerAccount.ID)).OnlyX(context.Background())
-	tenantInTx := mainTx.Tenant.GetX(context.Background(), tenantx.ID)
-	visitorCtx := ctxx.NewVisitorContext(
-		context.Background(),
-		mainTx,
-		harness.i18n,
-		"",
-		"",
-		true,
-		false,
-		harness.infra.SystemConfig().CommercialLicenseEnabled(),
-	)
-	mainCtx := ctxx.NewMainContext(
-		visitorCtx,
-		accountInTx,
-		harness.i18n,
-		harness.mainDB,
-		harness.tenantDBs,
-		true,
-	)
-	dashboardRail := partial2.NewNavigationRail(mainCtx, harness.infra, "dashboard", nil)
-	if dashboardRail.ExpandedSelector == nil {
-		t.Fatal("expected dashboard selector when spaces are available")
-	}
-	tenantTx, err = tenantDB.ReadOnlyConn.Tx(context.Background())
-	if err != nil {
-		t.Fatalf("start tenant tx: %v", err)
-	}
-	defer func() {
-		_ = tenantTx.Rollback()
-	}()
-	tenantCtx = loadTenantContext(t, mainCtx, tenantTx, tenantInTx, true)
-	tenantRail := partial2.NewNavigationRail(
-		tenantCtx,
-		harness.infra,
-		partial2.SpacesNavigationRailValue(tenantx.PublicID.String()),
-		nil,
-	)
-	tenantRailWant := []string{"Account", "WebDAV", "MCP"}
-	if got := navigationRailLabels(tenantRail.GetItems()); !reflect.DeepEqual(got, tenantRailWant) {
-		t.Fatalf("expected tenant rail labels without space %v, got %v", tenantRailWant, got)
-	}
-	assertNavigationRailLabelsExclude(t, tenantRail.GetItems(), "Users", "System")
-	assertNavigationRailLabelsContain(t, tenantRail.TopItems, "Organizations", tenantx.Name)
-	assertNavigationRailItemActiveRecursive(t, tenantRail.TopItems, "Spaces")
+	tenantCtx, rollback := newNavigationRailTenantContext(t, harness, "rail-space-owner@example.com", tenantx, tenantDB)
+	defer rollback()
 
 	spacex := tenantCtx.TTx.Space.Query().Where(space.Name("Docs")).OnlyX(tenantCtx)
-	archive := tenantCtx.TTx.Space.Query().Where(space.Name("Archive")).OnlyX(tenantCtx)
 	spaceCtx := ctxx.NewSpaceContext(tenantCtx, spacex)
 	rail := partial2.NewNavigationRail(spaceCtx, harness.infra, "tags", nil)
 
-	want := []string{
-		"Files",
-		"Inbox",
-		"Trash",
-		"Manage Space",
-		"Document types",
-		"Tags",
-		"Fields",
-		"Users",
+	assertNavigationRailLabels(t, rail.GetItems(),
+		"Files", "Inbox", "Trash", "Manage Space", "Document types", "Tags", "Fields", "Users")
+	assertNavigationRailLabels(t, rail.ExpandedItems(),
+		"Files", "Inbox", "Trash", "Manage Space", "Document types", "Tags", "Fields", "Users")
+	assertNavigationRailLabels(t, rail.TopItems)
+	assertNavigationRailLabels(t, rail.CollapsedItems(),
+		"Files", "Inbox", "Trash", "Document types", "Tags", "Fields", "Users")
+
+	selector := requireSectionSelector(t, rail, "Docs")
+	if selector.IsActive {
+		t.Fatal("expected the Space selector never to be active; Files stands for the Space")
 	}
-	if got := navigationRailLabels(rail.GetItems()); !reflect.DeepEqual(got, want) {
-		t.Fatalf("expected space rail labels %v, got %v", want, got)
+	if selector.NavigationAttrs.HxGet != "" {
+		t.Fatalf("expected the Space selector to open only its menu, got %q", selector.NavigationAttrs.HxGet)
 	}
-	assertNavigationRailLabelsExclude(t, rail.TopItems, "Account", "Users", "System")
-	assertNavigationRailLabelsExclude(t, rail.TopItems, "Home", "Dashboard")
-	assertNavigationRailLabelsExclude(t, rail.TopItems, "Spaces by Organization", tenantx.Name)
-	selector, ok := rail.ExpandedSelector.(*widget.Combobox)
-	if !ok || selector.Input.Placeholder != "Docs" || len(selector.Menu.Items) != 5 {
-		t.Fatalf("expected expanded selector for Docs with three spaces, got %#v", rail.ExpandedSelector)
+	// the whole selector opens the menu, there is no link next to the menu button
+	rr := httptest.NewRecorder()
+	if err := harness.infra.Renderer().Render(httpx.NewResponseWriter(rr), spaceCtx, selector); err != nil {
+		t.Fatalf("render selector: %v", err)
 	}
-	selectorLabels := make([]string, 0, len(selector.Menu.Items))
-	hasArchiveSpace, hasDocsSpace, hasProjectsSpace := false, false, false
-	projects := tenantCtx.TTx.Space.Query().Where(space.Name("Projects")).OnlyX(tenantCtx)
+	if html := rr.Body.String(); !strings.Contains(html, "js-combobox-current") || strings.Contains(html, "<a href=") {
+		t.Fatal("expected the Space selector to be a menu button without a link")
+	}
+	assertSectionSelectorEntries(t, rail, spaceCtx,
+		"Organization", "Account", "# Spaces", "Archive", "Docs", "Projects")
 	for _, item := range selector.Menu.Items {
-		label := item.Label.String(spaceCtx)
-		selectorLabels = append(selectorLabels, label)
-		if item.IsSubheader {
+		if !item.IsSelected {
 			continue
 		}
-		switch label {
-		case "Archive":
-			hasArchiveSpace = hasArchiveSpace || item.HxGet ==
-				route2.BrowseRoot(tenantx.PublicID.String(), archive.PublicID.String())
-		case "Docs":
-			hasDocsSpace = hasDocsSpace || item.HxGet ==
-				route2.BrowseRoot(tenantx.PublicID.String(), spacex.PublicID.String())
-		case "Projects":
-			hasProjectsSpace = hasProjectsSpace || item.HxGet ==
-				route2.BrowseRoot(tenantx.PublicID.String(), projects.PublicID.String())
+		if label := item.Label.String(spaceCtx); label != "Docs" {
+			t.Fatalf("expected only Docs to be selected, got %q", label)
 		}
 	}
-	if !hasArchiveSpace || !hasDocsSpace || !hasProjectsSpace {
-		t.Fatalf("expected selector links for Archive, Docs, and Projects, got %v", selectorLabels)
-	}
-	assertNavigationRailLabelsExcludeRecursive(t, rail.TopItems, "Users", "Settings")
 
-	want = []string{"Files", "Inbox", "Trash", "Document types", "Tags", "Fields", "Users"}
-	if got := navigationRailLabels(rail.CollapsedItems()); !reflect.DeepEqual(got, want) {
-		t.Fatalf("expected collapsed space rail labels %v, got %v", want, got)
-	}
 	compactWant := []string{"Files", "Document types", "Tags", "Fields"}
 	if got := navigationRailLabels(rail.CompactNavigationItems()); !reflect.DeepEqual(got, compactWant) {
 		t.Fatalf("expected compact metadata rail labels %v, got %v", compactWant, got)
@@ -305,6 +313,7 @@ func TestNavigationRailShowsSpaceDestinations(t *testing.T) {
 		t.Fatalf("expected compact default rail labels %v, got %v", compactWant, got)
 	}
 	assertNavigationRailItemActive(t, browseRail.CompactNavigationItems(), "Files")
+	assertNavigationRailItemActive(t, browseRail.ExpandedItems(), "Files")
 
 	documentTypesRail := partial2.NewNavigationRail(spaceCtx, harness.infra, "document-types", nil)
 	assertNavigationRailItemActive(
@@ -353,6 +362,9 @@ func TestNavigationRailShowsOnlySetupEntriesWhenPasskeyEnrollmentRequired(t *tes
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("expected setup rail labels %v, got %v", want, got)
 	}
+	if rail.ExpandedSelector != nil {
+		t.Fatal("expected no section selector during passkey enrollment")
+	}
 	got = navigationRailLabels(rail.FooterItems)
 	want = []string{"Sign out"}
 	if !reflect.DeepEqual(got, want) {
@@ -360,24 +372,34 @@ func TestNavigationRailShowsOnlySetupEntriesWhenPasskeyEnrollmentRequired(t *tes
 	}
 }
 
-func TestNavigationRailPluginHooks(t *testing.T) {
+func TestNavigationRailPluginMenuItemsBelongToTheSystemSection(t *testing.T) {
 	harness := newActionTestHarness(t)
 	harness.infra.PluginRegistry().SetPlugins(navigationRailTestPlugin{})
 
-	createAccount(t, harness.mainDB, "rail-plugin@example.com", "supersecret")
-	_, mainCtx, rollback := newNavigationRailMainContext(t, harness, "rail-plugin@example.com")
-	defer rollback()
+	createAccountWithRole(t, harness.mainDB, "rail-plugin-admin@example.com", "supersecret", mainrole.Admin)
+	_, adminCtx, adminRollback := newNavigationRailMainContext(t, harness, "rail-plugin-admin@example.com")
+	defer adminRollback()
 
-	rail := partial2.NewNavigationRail(mainCtx, harness.infra, "menu-plugin", nil)
-	topItemsWant := []string{"Organizations", "Menu Plugin"}
-	if got := navigationRailLabels(rail.TopItems); !reflect.DeepEqual(got, topItemsWant) {
-		t.Fatalf("expected top item labels %v, got %v", topItemsWant, got)
-	}
+	rail := partial2.NewNavigationRail(adminCtx, harness.infra, "menu-plugin", nil)
+	requireSectionSelector(t, rail, "System")
+	assertNavigationRailLabels(t, rail.TopItems, "Settings", "Menu Plugin")
 	assertNavigationRailItemActive(t, rail.TopItems, "Menu Plugin")
+	assertNavigationRailItemActive(t, rail.CollapsedItems(), "System")
 	wantFooter := []string{"About SimpleDMS", "Footer Plugin", "Sign out"}
 	if got := navigationRailLabels(rail.FooterItems); !reflect.DeepEqual(got, wantFooter) {
 		t.Fatalf("expected footer labels %v, got %v", wantFooter, got)
 	}
+
+	dashboardRail := partial2.NewNavigationRail(adminCtx, harness.infra, "dashboard", nil)
+	assertNavigationRailLabelsExcludeRecursive(t, dashboardRail.TopItems, "Menu Plugin")
+
+	createAccount(t, harness.mainDB, "rail-plugin@example.com", "supersecret")
+	_, userCtx, userRollback := newNavigationRailMainContext(t, harness, "rail-plugin@example.com")
+	defer userRollback()
+
+	userRail := partial2.NewNavigationRail(userCtx, harness.infra, "menu-plugin", nil)
+	requireSectionSelector(t, userRail, "Dashboard")
+	assertNavigationRailLabels(t, userRail.TopItems)
 }
 
 type navigationRailTestPlugin struct{}
@@ -453,6 +475,30 @@ func newNavigationRailMainContext(
 	}
 }
 
+// newNavigationRailTenantContext loads the tenant within the read-only request transaction,
+// as the router does, so that model queries on it do not wait for the database lock.
+func newNavigationRailTenantContext(
+	t testing.TB,
+	harness *actionTestHarness,
+	email string,
+	tenantx *entmain.Tenant,
+	tenantDB *sqlx.TenantDB,
+) (*ctxx.TenantContext, func()) {
+	t.Helper()
+
+	mainTx, mainCtx, mainRollback := newNavigationRailMainContext(t, harness, email)
+	tenantTx, err := tenantDB.ReadOnlyConn.Tx(context.Background())
+	if err != nil {
+		mainRollback()
+		t.Fatalf("start tenant tx: %v", err)
+	}
+	tenantInTx := mainTx.Tenant.GetX(context.Background(), tenantx.ID)
+	return loadTenantContext(t, mainCtx, tenantTx, tenantInTx, true), func() {
+		_ = tenantTx.Rollback()
+		mainRollback()
+	}
+}
+
 func navigationRailLabels(items []*widget.NavigationRailItem) []string {
 	labels := make([]string, 0, len(items))
 	for _, item := range items {
@@ -485,34 +531,6 @@ func assertNavigationRailLabelsContain(
 ) {
 	t.Helper()
 	labels := navigationRailLabels(items)
-	for _, want := range wantLabels {
-		if !navigationRailLabelsContain(labels, want) {
-			t.Fatalf("expected rail labels to contain %q, got %v", want, labels)
-		}
-	}
-}
-
-func assertNavigationRailLabelsExclude(
-	t testing.TB,
-	items []*widget.NavigationRailItem,
-	wantExcludedLabels ...string,
-) {
-	t.Helper()
-	labels := navigationRailLabels(items)
-	for _, excluded := range wantExcludedLabels {
-		if navigationRailLabelsContain(labels, excluded) {
-			t.Fatalf("expected rail labels to exclude %q, got %v", excluded, labels)
-		}
-	}
-}
-
-func assertNavigationRailLabelsContainRecursive(
-	t testing.TB,
-	items []*widget.NavigationRailItem,
-	wantLabels ...string,
-) {
-	t.Helper()
-	labels := navigationRailLabelsRecursive(items)
 	for _, want := range wantLabels {
 		if !navigationRailLabelsContain(labels, want) {
 			t.Fatalf("expected rail labels to contain %q, got %v", want, labels)
@@ -556,37 +574,6 @@ func assertNavigationRailItemActive(
 	)
 }
 
-func assertNavigationRailItemActiveRecursive(
-	t testing.TB,
-	items []*widget.NavigationRailItem,
-	activeLabel string,
-) {
-	t.Helper()
-	if navigationRailItemActiveRecursive(items, activeLabel) {
-		return
-	}
-	t.Fatalf(
-		"expected rail labels to contain active item %q, got %v",
-		activeLabel,
-		navigationRailLabelsRecursive(items),
-	)
-}
-
-func navigationRailItemActiveRecursive(items []*widget.NavigationRailItem, activeLabel string) bool {
-	for _, item := range items {
-		if item == nil {
-			continue
-		}
-		if item.Label == activeLabel && item.IsActive {
-			return true
-		}
-		if navigationRailItemActiveRecursive(item.Children, activeLabel) {
-			return true
-		}
-	}
-	return false
-}
-
 func navigationRailLabelsContain(labels []string, want string) bool {
 	for _, label := range labels {
 		if label == want {
@@ -594,4 +581,78 @@ func navigationRailLabelsContain(labels []string, want string) bool {
 		}
 	}
 	return false
+}
+
+func assertNavigationRailLabels(t testing.TB, items []*widget.NavigationRailItem, want ...string) {
+	t.Helper()
+	got := navigationRailLabels(items)
+	if len(want) == 0 && len(got) == 0 {
+		return
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("expected rail labels %v, got %v", want, got)
+	}
+}
+
+func requireSectionSelector(t testing.TB, rail *widget.NavigationRail, label string) *widget.Combobox {
+	t.Helper()
+	selector, ok := rail.ExpandedSelector.(*widget.Combobox)
+	if !ok || selector == nil {
+		t.Fatalf("expected a section selector, got %#v", rail.ExpandedSelector)
+	}
+	if selector.Input.Placeholder != label {
+		t.Fatalf("expected section selector %q, got %q", label, selector.Input.Placeholder)
+	}
+	if selector.NavigationAttrs == nil {
+		t.Fatalf("expected section selector %q to be a navigation selector", label)
+	}
+	return selector
+}
+
+func assertSectionSelectorOptions(
+	t testing.TB,
+	rail *widget.NavigationRail,
+	ctx ctxx.Context,
+	want ...string,
+) {
+	t.Helper()
+	selector, ok := rail.ExpandedSelector.(*widget.Combobox)
+	if !ok || selector == nil {
+		t.Fatalf("expected a section selector, got %#v", rail.ExpandedSelector)
+	}
+	var got []string
+	for _, item := range selector.Menu.Items {
+		if item.IsSubheader {
+			continue
+		}
+		got = append(got, item.Label.String(ctx))
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("expected section selector options %v, got %v", want, got)
+	}
+}
+
+// assertSectionSelectorEntries also lists the labels, prefixed with "# ".
+func assertSectionSelectorEntries(
+	t testing.TB,
+	rail *widget.NavigationRail,
+	ctx ctxx.Context,
+	want ...string,
+) {
+	t.Helper()
+	selector, ok := rail.ExpandedSelector.(*widget.Combobox)
+	if !ok || selector == nil {
+		t.Fatalf("expected a section selector, got %#v", rail.ExpandedSelector)
+	}
+	var got []string
+	for _, item := range selector.Menu.Items {
+		label := item.Label.String(ctx)
+		if item.IsSubheader {
+			label = "# " + label
+		}
+		got = append(got, label)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("expected section selector entries %v, got %v", want, got)
+	}
 }

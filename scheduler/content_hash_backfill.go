@@ -47,7 +47,7 @@ func (qq *Scheduler) backfillContentHashesOnce(
 ) {
 	service := filesystem.NewContentHashBackfillService(qq.infra.FileSystem())
 
-	qq.tenantDBs.Range(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
 		loadIdentity := func() (*age.X25519Identity, error) {
 			tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Query().Where(tenant.ID(tenantID)).Only(ctx)
 			if err != nil {

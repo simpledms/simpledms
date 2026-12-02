@@ -1,4 +1,4 @@
-package dashboard
+package spaces
 
 import (
 	"strings"
@@ -11,9 +11,9 @@ import (
 // firstSpaceCard is shown to owners of an organization without Spaces, which is how new
 // organizations start. It explains what a Space is and opens the create dialog, either with
 // a suggested name or empty.
-func (qq *DashboardCardsPartial) firstSpaceCard(ctx ctxx.Context, tenantx *entmain.Tenant) *widget.Card {
+func (qq *SpaceCardsPartial) firstSpaceCard(ctx ctxx.Context, tenantx *entmain.Tenant) *widget.Card {
 	tenantID := tenantx.PublicID.String()
-	createSpaceDialog := qq.actions.Spaces.CreateSpaceDialog
+	createSpaceDialog := qq.actions.CreateSpaceDialog
 
 	var suggestions []widget.IWidget
 	for _, name := range firstSpaceNameSuggestions(ctx, tenantx.Name) {

@@ -184,6 +184,12 @@
   .pointer-events-none {
     pointer-events: none;
   }
+  .collapse {
+    visibility: collapse;
+  }
+  .invisible {
+    visibility: hidden;
+  }
   .visible {
     visibility: visible;
   }
@@ -228,6 +234,12 @@
   .inset-auto {
     inset: auto;
   }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
+  .inset-y-0 {
+    inset-block: 0px;
+  }
   .-top-0\.5 {
     top: calc(var(--spacing) * -0.5);
   }
@@ -236,6 +248,9 @@
   }
   .top-0 {
     top: 0px;
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
   }
   .top-auto {
     top: auto;
@@ -246,11 +261,17 @@
   .right-0 {
     right: 0px;
   }
+  .right-1 {
+    right: var(--spacing);
+  }
   .right-3 {
     right: calc(var(--spacing) * 3);
   }
   .right-4 {
     right: calc(var(--spacing) * 4);
+  }
+  .right-15 {
+    right: calc(var(--spacing) * 15);
   }
   .bottom-0 {
     bottom: 0px;
@@ -272,6 +293,9 @@
   }
   .left-4 {
     left: calc(var(--spacing) * 4);
+  }
+  .left-13 {
+    left: calc(var(--spacing) * 13);
   }
   .z-10 {
     z-index: 10;
@@ -311,6 +335,9 @@
   }
   .my-auto {
     margin-block: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
   }
   .mt-1 {
     margin-top: var(--spacing);
@@ -514,10 +541,6 @@
   .size-6 {
     width: calc(var(--spacing) * 6);
     height: calc(var(--spacing) * 6);
-  }
-  .size-10 {
-    width: calc(var(--spacing) * 10);
-    height: calc(var(--spacing) * 10);
   }
   .size-10\! {
     width: calc(var(--spacing) * 10) !important;
@@ -725,6 +748,10 @@
     --tw-border-spacing-x: 0px;
     --tw-border-spacing-y: 0px;
     border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y);
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
@@ -1171,6 +1198,9 @@
   .pr-14 {
     padding-right: calc(var(--spacing) * 14);
   }
+  .pr-15 {
+    padding-right: calc(var(--spacing) * 15);
+  }
   .pb-1 {
     padding-bottom: var(--spacing);
   }
@@ -1342,9 +1372,6 @@
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
   }
-  .label-prominent {
-    font-weight: 700;
-  }
   .text-nowrap {
     text-wrap: nowrap;
   }
@@ -1426,6 +1453,9 @@
   }
   .placeholder-on-surface-variant::placeholder {
     color: rgb(var(--md-sys-color-on-surface-variant) / 1);
+  }
+  .placeholder-transparent::placeholder {
+    color: transparent;
   }
   .opacity-0 {
     opacity: 0%;
@@ -1572,6 +1602,9 @@
       color: color-mix(in oklab, rgb(var(--md-sys-color-on-surface) / 1) 38%, transparent);
     }
   }
+  .group-aria-expanded\/combobox\:rotate-180:is(:where(.group\/combobox)[aria-expanded="true"] *) {
+    rotate: 180deg;
+  }
   .group-data-\[collapsed\=true\]\/navigation-rail-group\:hidden:is(:where(.group\/navigation-rail-group)[data-collapsed="true"] *) {
     display: none;
   }
@@ -1642,6 +1675,9 @@
   }
   .peer-placeholder-shown\:left-10:is(:where(.peer):placeholder-shown ~ *) {
     left: calc(var(--spacing) * 10);
+  }
+  .peer-placeholder-shown\:block:is(:where(.peer):placeholder-shown ~ *) {
+    display: block;
   }
   .peer-placeholder-shown\:cursor-text:is(:where(.peer):placeholder-shown ~ *) {
     cursor: text;
@@ -1791,14 +1827,25 @@
     outline-style: var(--tw-outline-style);
     outline-width: 2px;
   }
+  .focus-within\:outline-3:focus-within {
+    outline-style: var(--tw-outline-style);
+    outline-width: 3px;
+  }
   .focus-within\:-outline-offset-2:focus-within {
     outline-offset: calc(2px * -1);
+  }
+  .focus-within\:-outline-offset-3:focus-within {
+    outline-offset: calc(3px * -1);
   }
   .focus-within\:outline-primary:focus-within {
     outline-color: rgb(var(--md-sys-color-primary) / 1);
   }
   .focus-within\:outline-secondary:focus-within {
     outline-color: rgb(var(--md-sys-color-secondary) / 1);
+  }
+  .focus-within\:outline-solid:focus-within {
+    --tw-outline-style: solid;
+    outline-style: solid;
   }
   @media (hover: hover) {
     .hover\:cursor-pointer:hover {
@@ -1838,6 +1885,20 @@
   .focus\:outline-none:focus {
     --tw-outline-style: none;
     outline-style: none;
+  }
+  .focus-visible\:outline-3:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 3px;
+  }
+  .focus-visible\:-outline-offset-3:focus-visible {
+    outline-offset: calc(3px * -1);
+  }
+  .focus-visible\:outline-secondary:focus-visible {
+    outline-color: rgb(var(--md-sys-color-secondary) / 1);
+  }
+  .focus-visible\:outline-solid:focus-visible {
+    --tw-outline-style: solid;
+    outline-style: solid;
   }
   .disabled\:cursor-not-allowed:disabled {
     cursor: not-allowed;
@@ -1952,6 +2013,9 @@
   .data-\[expanded\=true\]\:pb-0[data-expanded="true"] {
     padding-bottom: 0px;
   }
+  :is(.\*\*\:data-\[selected\=true\]\:bg-secondary-container *)[data-selected="true"] {
+    background-color: rgb(var(--md-sys-color-secondary-container) / 1);
+  }
   @media (width >= 600px) {
     .md\:relative {
       position: relative;
@@ -2009,9 +2073,6 @@
     }
     .md\:h-\[calc\(100\%-1\.5rem\)\] {
       height: calc(100% - 1.5rem);
-    }
-    .md\:h-auto {
-      height: auto;
     }
     .md\:h-fit {
       height: fit-content;
@@ -2427,9 +2488,6 @@
       columns: 3;
     }
   }
-  .\[\&_\[data-selected\=true\]\]\:bg-secondary-container [data-selected=true] {
-    background-color: rgb(var(--md-sys-color-secondary-container) / 1);
-  }
   .\[\&_\[data-selected\=true\]_i\]\:text-on-secondary-container [data-selected=true] i {
     color: rgb(var(--md-sys-color-on-secondary-container) / 1);
   }
@@ -2475,6 +2533,9 @@
   }
   .group-has-\[\:checked\]\/list-item\:\[\&_button\>div\]\:text-on-secondary-container:is(:where(.group\/list-item):has(:is(:checked)) *) button > div {
     color: rgb(var(--md-sys-color-on-secondary-container) / 1);
+  }
+  .\[\&_i\]\:fill i {
+    font-variation-settings: 'FILL' 1;
   }
   .\[\&\>\*\]\:overflow-hidden > * {
     overflow: hidden;
@@ -2761,6 +2822,21 @@
   inherits: false;
   initial-value: 0;
 }
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 @property --tw-rotate-x {
   syntax: "*";
   inherits: false;
@@ -2883,6 +2959,9 @@
     *, ::before, ::after, ::backdrop {
       --tw-border-spacing-x: 0;
       --tw-border-spacing-y: 0;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
       --tw-rotate-x: initial;
       --tw-rotate-y: initial;
       --tw-rotate-z: initial;

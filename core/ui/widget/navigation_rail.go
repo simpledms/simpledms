@@ -8,10 +8,11 @@ const (
 type NavigationRail struct {
 	Widget[NavigationRail]
 	HTMXAttrs
-	MenuBtn          *IconButton
-	FABs             []*FloatingActionButton
-	Action           IWidget
-	ActionExpanded   IWidget
+	MenuBtn        *IconButton
+	FABs           []*FloatingActionButton
+	Action         IWidget
+	ActionExpanded IWidget
+	// ExpandedSelector chooses the section of the expanded rail; the collapsed rail has none.
 	ExpandedSelector IWidget
 	CompactItems     []*NavigationRailItem
 	TopItems         []*NavigationRailItem
@@ -72,6 +73,11 @@ func (qq *NavigationRail) SetActiveValue(value string) {
 	qq.setActiveValueOnItems(value, qq.CompactItems)
 	qq.setActiveValueOnItems(value, qq.TopItems)
 	qq.setActiveValueOnItems(value, qq.FooterItems)
+
+	// The selector stands for the selected section's own page, such as the account page.
+	if selector, ok := qq.ExpandedSelector.(*Combobox); ok && selector != nil {
+		selector.IsActive = selector.Value != "" && selector.Value == value
+	}
 }
 
 func (qq *NavigationRail) clearActiveItems() {

@@ -1626,6 +1626,36 @@
             "translation": ""
         },
         {
+            "id": "Invalid plan.",
+            "message": "Invalid plan.",
+            "translation": ""
+        },
+        {
+            "id": "Plan changed to {PlanName}.",
+            "message": "Plan changed to {PlanName}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "PlanName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "planName"
+                }
+            ]
+        },
+        {
+            "id": "The requested page was not found.",
+            "message": "The requested page was not found.",
+            "translation": ""
+        },
+        {
+            "id": "Change plan",
+            "message": "Change plan",
+            "translation": ""
+        },
+        {
             "id": "A full Session is required.",
             "message": "A full Session is required.",
             "translation": ""
@@ -1970,11 +2000,6 @@
             ]
         },
         {
-            "id": "Subscription",
-            "message": "Subscription",
-            "translation": ""
-        },
-        {
             "id": "Not initialized",
             "message": "Not initialized",
             "translation": ""
@@ -1992,16 +2017,6 @@
         {
             "id": "Refresh",
             "message": "Refresh",
-            "translation": ""
-        },
-        {
-            "id": "Quota usage",
-            "message": "Quota usage",
-            "translation": ""
-        },
-        {
-            "id": "Unavailable",
-            "message": "Unavailable",
             "translation": ""
         },
         {
@@ -2027,16 +2042,6 @@
         {
             "id": "Your account has an active temporary password. Please change your password or clear the temporary password as soon as possible to secure your account.",
             "message": "Your account has an active temporary password. Please change your password or clear the temporary password as soon as possible to secure your account.",
-            "translation": ""
-        },
-        {
-            "id": "No Space available yet",
-            "message": "No Space available yet",
-            "translation": ""
-        },
-        {
-            "id": "You have no permission to access any Space of this organization.",
-            "message": "You have no permission to access any Space of this organization.",
             "translation": ""
         },
         {
@@ -2102,31 +2107,6 @@
         {
             "id": "Edit WebDAV credential",
             "message": "Edit WebDAV credential",
-            "translation": ""
-        },
-        {
-            "id": "Create your first Space",
-            "message": "Create your first Space",
-            "translation": ""
-        },
-        {
-            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "translation": ""
-        },
-        {
-            "id": "Create Space",
-            "message": "Create Space",
-            "translation": ""
-        },
-        {
-            "id": "Private",
-            "message": "Private",
-            "translation": ""
-        },
-        {
-            "id": "Default",
-            "message": "Default",
             "translation": ""
         },
         {
@@ -2231,6 +2211,16 @@
             "translation": ""
         },
         {
+            "id": "Create Space",
+            "message": "Create Space",
+            "translation": ""
+        },
+        {
+            "id": "Search Spaces",
+            "message": "Search Spaces",
+            "translation": ""
+        },
+        {
             "id": "Settings",
             "message": "Settings",
             "translation": ""
@@ -2238,6 +2228,16 @@
         {
             "id": "Organization",
             "message": "Organization",
+            "translation": ""
+        },
+        {
+            "id": "Subscription",
+            "message": "Subscription",
+            "translation": ""
+        },
+        {
+            "id": "Plan",
+            "message": "Plan",
             "translation": ""
         },
         {
@@ -2276,6 +2276,36 @@
             "translation": ""
         },
         {
+            "id": "Usage",
+            "message": "Usage",
+            "translation": ""
+        },
+        {
+            "id": "Storage remaining",
+            "message": "Storage remaining",
+            "translation": ""
+        },
+        {
+            "id": "Storage quota reached. Uploads are not possible.",
+            "message": "Storage quota reached. Uploads are not possible.",
+            "translation": ""
+        },
+        {
+            "id": "Storage",
+            "message": "Storage",
+            "translation": ""
+        },
+        {
+            "id": "Storage used",
+            "message": "Storage used",
+            "translation": ""
+        },
+        {
+            "id": "Storage quota",
+            "message": "Storage quota",
+            "translation": ""
+        },
+        {
             "id": "Delete this passkey?",
             "message": "Delete this passkey?",
             "translation": ""
@@ -2293,21 +2323,6 @@
         {
             "id": "WebDAV credential revoked.",
             "message": "WebDAV credential revoked.",
-            "translation": ""
-        },
-        {
-            "id": "Edit in «Spaces» view",
-            "message": "Edit in «Spaces» view",
-            "translation": ""
-        },
-        {
-            "id": "Document types",
-            "message": "Document types",
-            "translation": ""
-        },
-        {
-            "id": "Users",
-            "message": "Users",
             "translation": ""
         },
         {
@@ -2558,6 +2573,11 @@
         {
             "id": "Close details",
             "message": "Close details",
+            "translation": ""
+        },
+        {
+            "id": "Document types",
+            "message": "Document types",
             "translation": ""
         },
         {
@@ -2855,6 +2875,11 @@
             "message": "Please create a user in the organization user management first.",
             "translation": "",
             "comment": "TODO link"
+        },
+        {
+            "id": "Users",
+            "message": "Users",
+            "translation": ""
         },
         {
             "id": "Assign user",
@@ -3200,6 +3225,26 @@
             "translation": ""
         },
         {
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": ""
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "translation": ""
+        },
+        {
+            "id": "Private",
+            "message": "Private",
+            "translation": ""
+        },
+        {
+            "id": "Default",
+            "message": "Default",
+            "translation": ""
+        },
+        {
             "id": "{Stringctx} ({Stringctx_1})",
             "message": "{Stringctx} ({Stringctx_1})",
             "translation": "",
@@ -3230,16 +3275,6 @@
         {
             "id": "Delete this Space?",
             "message": "Delete this Space?",
-            "translation": ""
-        },
-        {
-            "id": "Spaces",
-            "message": "Spaces",
-            "translation": ""
-        },
-        {
-            "id": "The requested page was not found.",
-            "message": "The requested page was not found.",
             "translation": ""
         },
         {
@@ -4894,6 +4929,50 @@
             "translation": ""
         },
         {
+            "id": "Organization plan changed",
+            "message": "Organization plan changed",
+            "translation": ""
+        },
+        {
+            "id": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "message": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "PreviousPlan",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "previousPlan"
+                },
+                {
+                    "id": "Plan",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "plan"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[4]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 4,
+                    "expr": "changedBy"
+                }
+            ]
+        },
+        {
             "id": "02-01-2006 at 15:04 o'clock",
             "message": "02-01-2006 at 15:04 o'clock",
             "translation": ""
@@ -5232,11 +5311,6 @@
         {
             "id": "Turnstile is enabled. Tokens and credentials are validated during signup.",
             "message": "Turnstile is enabled. Tokens and credentials are validated during signup.",
-            "translation": ""
-        },
-        {
-            "id": "Storage",
-            "message": "Storage",
             "translation": ""
         },
         {
@@ -6574,11 +6648,6 @@
             "translation": ""
         },
         {
-            "id": "Plan",
-            "message": "Plan",
-            "translation": ""
-        },
-        {
             "id": "Report",
             "message": "Report",
             "translation": ""
@@ -6979,8 +7048,8 @@
             "translation": ""
         },
         {
-            "id": "Organizations",
-            "message": "Organizations",
+            "id": "Spaces",
+            "message": "Spaces",
             "translation": ""
         },
         {

@@ -15,20 +15,20 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SystemPage struct {
+type SystemSettingsPage struct {
 	acommon.Page
 	infra   *common.Infra
 	actions *Actions
 }
 
-func NewSystemPage(infra *common.Infra, actions *Actions) *SystemPage {
-	return &SystemPage{
+func NewSystemSettingsPage(infra *common.Infra, actions *Actions) *SystemSettingsPage {
+	return &SystemSettingsPage{
 		infra:   infra,
 		actions: actions,
 	}
 }
 
-func (qq *SystemPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+func (qq *SystemSettingsPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	if ctx.MainCtx().Account.Role != mainrole.Admin {
 		return e.NewHTTPErrorf(http.StatusForbidden, "You must be an admin to access system settings.")
 	}
@@ -41,7 +41,7 @@ func (qq *SystemPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx c
 	return qq.Render(rw, req, ctx, qq.infra, "System settings", widget)
 }
 
-func (qq *SystemPage) Widget(ctx ctxx.Context) (renderable.Renderable, error) {
+func (qq *SystemSettingsPage) Widget(ctx ctxx.Context) (renderable.Renderable, error) {
 	fabs := []*widget.FloatingActionButton{}
 	systemCardsWidget, err := qq.actions.SystemCardsPartial.Widget(ctx)
 	if err != nil {
@@ -50,7 +50,7 @@ func (qq *SystemPage) Widget(ctx ctxx.Context) (renderable.Renderable, error) {
 	}
 
 	return &widget.MainLayout{
-		Navigation: partial2.NewNavigationRail(ctx.MainCtx(), qq.infra, "system", fabs),
+		Navigation: partial2.NewNavigationRail(ctx.MainCtx(), qq.infra, "system-settings", fabs),
 		Content: &widget.DefaultLayout{
 			AppBar:        qq.appBar(ctx),
 			Content:       systemCardsWidget,
@@ -59,7 +59,7 @@ func (qq *SystemPage) Widget(ctx ctxx.Context) (renderable.Renderable, error) {
 	}, nil
 }
 
-func (qq *SystemPage) appBar(ctx ctxx.Context) *widget.AppBar {
+func (qq *SystemSettingsPage) appBar(ctx ctxx.Context) *widget.AppBar {
 	return &widget.AppBar{
 		Leading: &widget.Icon{
 			Name: "settings",

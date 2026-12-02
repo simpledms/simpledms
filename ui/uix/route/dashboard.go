@@ -44,10 +44,10 @@ func DashboardActionsRoute() string {
 	return "/dashboard/"
 }
 
-func SystemStatusRoute() string {
-	return "GET /dashboard/system-status/"
+func SystemSettingsRoute() string {
+	return "GET /dashboard/system-settings/"
 }
 
-func SystemStatus() string {
-	return "/dashboard/system-status/"
+func SystemSettings() string {
+	return "/dashboard/system-settings/"
 }

@@ -65,6 +65,9 @@
 		<title>{{ render .GetContext .Title }}</title>
 		<!-- use-credentials is necessary because we use basic auth -->
 		<link rel="manifest" crossorigin="use-credentials" href="/assets/manifest.json" />
+		<link rel="icon" type="image/png" sizes="32x32" href="{{ asset "/assets/favicon/favicon-32x32.png" }}" />
+		<link rel="icon" type="image/png" sizes="16x16" href="{{ asset "/assets/favicon/favicon-16x16.png" }}" />
+		<link rel="apple-touch-icon" sizes="180x180" href="{{ asset "/assets/favicon/apple-touch-icon.png" }}" />
 		<meta
 				name="theme-color"
 				content="rgb(252, 248, 248)"

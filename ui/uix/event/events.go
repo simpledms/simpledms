@@ -16,6 +16,7 @@ const (
 	TagDeleted Event = "tagDeleted"
 
 	AccountUpdated                Event = "accountUpdated"
+	OrganizationPlanChanged       Event = "organizationPlanChanged"
 	AccountDeleted                Event = "accountDeleted"
 	WebDAVCredentialFilterChanged Event = "webDAVCredentialFilterChanged"
 	MCPCredentialFilterChanged    Event = "mcpCredentialFilterChanged"

@@ -61,7 +61,7 @@ func (qq *SystemStatusPage) Widget(
 	}
 
 	return &widget.MainLayout{
-		Navigation: partial2.NewNavigationRail(ctx.MainCtx(), qq.infra, "system-status", fabs),
+		Navigation: partial2.NewNavigationRail(ctx.MainCtx(), qq.infra, "system", fabs),
 		Content: &widget.DefaultLayout{
 			AppBar:        qq.appBar(),
 			Content:       systemStatusWidget,
