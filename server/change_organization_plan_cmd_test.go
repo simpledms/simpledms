@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -43,18 +44,7 @@ func TestChangeOrganizationPlanCmdLetsOwnersSwitchAndNotifiesOwnerAndAdmin(t *te
 		}
 	}
 
-	dialog := harness.actions.Dashboard.ChangeOrganizationPlanDialog.ModalLinkAttrs(tenantID, tenantx.Plan)
-	// hx-vals sends the current plan as form data
-	dialogReq := httptest.NewRequest(http.MethodPost, dialog.HxPost,
-		strings.NewReader(url.Values{"Plan": {tenantx.Plan.String()}}.Encode()))
-	dialogReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	dialogReq.AddCookie(&http.Cookie{
-		Name:  cookiex.SessionCookieName(),
-		Value: createSessionForAccountForRulesTest(t, harness, ownerAccount.ID),
-	})
-	dialogReq.Header.Set("HX-Request", "true")
-	dialogRR := httptest.NewRecorder()
-	harness.router.ServeHTTP(dialogRR, dialogReq)
+	dialogRR := postChangeOrganizationPlanDialog(t, harness, ownerAccount.ID, tenantID, tenantx.Plan)
 	if dialogRR.Code != http.StatusOK || !strings.Contains(dialogRR.Body.String(), "Unlimited") {
 		t.Fatalf("expected the plan dialog to offer the plans, got %d", dialogRR.Code)
 	}
@@ -104,6 +94,29 @@ func TestChangeOrganizationPlanCmdLetsOwnersSwitchAndNotifiesOwnerAndAdmin(t *te
 	}
 }
 
+// Organizations created before plans existed, or restored from a backup without one, have
+// no plan. Their owners must still be able to choose one.
+func TestChangeOrganizationPlanDialogLetsOwnersWithoutPlanChooseOne(t *testing.T) {
+	harness := newActionTestHarnessWithSaaS(t, true)
+	ownerAccount, tenantx := signUpAccount(t, harness, "plan-unknown@example.com")
+	initTenantDB(t, harness, tenantx)
+	harness.mainDB.ReadWriteConn.Tenant.UpdateOneID(tenantx.ID).SetPlan(plan.Unknown).ExecX(context.Background())
+	tenantID := tenantx.PublicID.String()
+
+	dialogRR := postChangeOrganizationPlanDialog(t, harness, ownerAccount.ID, tenantID, plan.Unknown)
+	if dialogRR.Code != http.StatusOK || !strings.Contains(dialogRR.Body.String(), `value="Pro"`) {
+		t.Fatalf("expected the plan dialog to offer the plans, got %d: %s", dialogRR.Code, dialogRR.Body.String())
+	}
+
+	rr := postChangeOrganizationPlan(t, harness, ownerAccount.ID, tenantID, plan.Pro.String())
+	if rr.Code != http.StatusOK {
+		t.Fatalf("expected the owner's change to succeed, got %d", rr.Code)
+	}
+	if got := organizationPlan(harness, tenantx.ID); got != plan.Pro {
+		t.Fatalf("expected plan %s, got %s", plan.Pro, got)
+	}
+}
+
 // Plans set the storage quota, which is enforced in SaaS mode only.
 func TestChangeOrganizationPlanCmdExistsOnlyInSaaSMode(t *testing.T) {
 	harness := newActionTestHarnessWithSaaS(t, false)
@@ -133,6 +146,37 @@ func postChangeOrganizationPlan(
 	)
 	req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: session})
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.Header.Set("HX-Request", "true")
+	rr := httptest.NewRecorder()
+	harness.router.ServeHTTP(rr, req)
+	return rr
+}
+
+// postChangeOrganizationPlanDialog opens the dialog as the "Change plan" button does, with
+// its hx-vals as form data.
+func postChangeOrganizationPlanDialog(
+	t *testing.T,
+	harness *actionTestHarness,
+	accountID int64,
+	tenantID string,
+	tenantPlan plan.Plan,
+) *httptest.ResponseRecorder {
+	t.Helper()
+	dialog := harness.actions.Dashboard.ChangeOrganizationPlanDialog.ModalLinkAttrs(tenantID, tenantPlan)
+	var vals map[string]string
+	if err := json.Unmarshal([]byte(dialog.HxVals), &vals); err != nil {
+		t.Fatalf("decode hx-vals: %v", err)
+	}
+	form := url.Values{}
+	for key, value := range vals {
+		form.Set(key, value)
+	}
+	req := httptest.NewRequest(http.MethodPost, dialog.HxPost, strings.NewReader(form.Encode()))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.AddCookie(&http.Cookie{
+		Name:  cookiex.SessionCookieName(),
+		Value: createSessionForAccountForRulesTest(t, harness, accountID),
+	})
 	req.Header.Set("HX-Request", "true")
 	rr := httptest.NewRecorder()
 	harness.router.ServeHTTP(rr, req)

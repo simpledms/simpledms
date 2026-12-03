@@ -3,7 +3,6 @@ package dashboard
 import (
 	"net/http"
 	"net/url"
-	"slices"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
@@ -63,8 +62,10 @@ func (qq *ChangeOrganizationPlanDialog) FormHandler(rw httpx.ResponseWriter, req
 	if err != nil {
 		return err
 	}
+	// The current plan only preselects an option. An organization without a selectable plan,
+	// such as one created before plans existed, chooses one here.
 	selectedPlan, err := plan.PlanString(data.Plan)
-	if err != nil || !slices.Contains(selectablePlans, selectedPlan) {
+	if err != nil {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid plan.")
 	}
 
