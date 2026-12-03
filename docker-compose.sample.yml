@@ -36,7 +36,11 @@ services:
   # xberg:
   #   # pinned because the options SimpleDMS sends are validated strictly and were verified
   #   # with this version; core includes PaddleOCR and the layout models SimpleDMS uses
-  #   image: ghcr.io/xberg-io/xberg:1.3.6-core
+  #   image: ghcr.io/xberg-io/xberg:1.5.4-core
+  #   environment:
+  #     # Xberg refuses to listen on 0.0.0.0 without a token since 1.5.0. SimpleDMS sends no
+  #     # token, so keep Xberg on a private network.
+  #     XBERG_ALLOW_UNAUTHENTICATED: "true"
   #   volumes:
   #     # models are downloaded on first use; persisted so that they are not downloaded again
   #     - xberg_cache:/app/.xberg

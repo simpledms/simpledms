@@ -1,7 +1,7 @@
 package xberg
 
 // extractConfig requests layout-aware markdown so that tables survive, including tables in
-// scans, which need layout detection, the TATR table model, and PaddleOCR (Xberg 1.3.6).
+// scans, which need layout detection, the TATR table model, and PaddleOCR (Xberg 1.5.4).
 // PaddleOCR is set explicitly because Xberg's default Tesseract backend drops lines whose
 // words are mostly not in its dictionary, for example names and reference numbers. Its
 // `latin` recognition model covers English, German, French, Italian, and Spanish.
