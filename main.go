@@ -33,7 +33,7 @@ func main() {
 	var devMode bool
 	var metaPath string
 	flag.IntVar(&port, "port", -1, "Port to listen on")
-	flag.StringVar(&metaPath, "meta", "simpledms", "Path to the data directory for simpledms; the databases are stored in there. Relative to the served directory.")
+	flag.StringVar(&metaPath, "meta", "simpledms", "Path to the data directory for simpledms; the databases are stored in there. A relative path is resolved in the working directory.")
 	flag.BoolVar(&devMode, "dev", false, "Run in development mode")
 	flag.Parse()
 

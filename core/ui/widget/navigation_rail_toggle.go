@@ -1,7 +1,5 @@
 package widget
 
-const defaultNavigationRailTargetID = "navigationRailAndBar"
-
 type NavigationRailToggle struct {
 	Widget[NavigationRailToggle]
 
@@ -13,7 +11,7 @@ func (qq *NavigationRailToggle) GetTargetID() string {
 	if qq.TargetID != "" {
 		return qq.TargetID
 	}
-	return defaultNavigationRailTargetID
+	return NavigationRailID
 }
 
 func (qq *NavigationRailToggle) GetTooltip() *Text {

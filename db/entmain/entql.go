@@ -271,6 +271,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tenant.FieldCountry:                  {Type: field.TypeEnum, Column: tenant.FieldCountry},
 			tenant.FieldPlan:                     {Type: field.TypeEnum, Column: tenant.FieldPlan},
 			tenant.FieldVatID:                    {Type: field.TypeString, Column: tenant.FieldVatID},
+			tenant.FieldInvoiceChargesAcceptedAt: {Type: field.TypeTime, Column: tenant.FieldInvoiceChargesAcceptedAt},
 			tenant.FieldTermsOfServiceAccepted:   {Type: field.TypeTime, Column: tenant.FieldTermsOfServiceAccepted},
 			tenant.FieldPrivacyPolicyAccepted:    {Type: field.TypeTime, Column: tenant.FieldPrivacyPolicyAccepted},
 			tenant.FieldTwoFactorAuthEnforced:    {Type: field.TypeBool, Column: tenant.FieldTwoFactorAuthEnforced},
@@ -2130,6 +2131,11 @@ func (f *TenantFilter) WherePlan(p entql.StringP) {
 // WhereVatID applies the entql string predicate on the vat_id field.
 func (f *TenantFilter) WhereVatID(p entql.StringP) {
 	f.Where(p.Field(tenant.FieldVatID))
+}
+
+// WhereInvoiceChargesAcceptedAt applies the entql time.Time predicate on the invoice_charges_accepted_at field.
+func (f *TenantFilter) WhereInvoiceChargesAcceptedAt(p entql.TimeP) {
+	f.Where(p.Field(tenant.FieldInvoiceChargesAcceptedAt))
 }
 
 // WhereTermsOfServiceAccepted applies the entql time.Time predicate on the terms_of_service_accepted field.

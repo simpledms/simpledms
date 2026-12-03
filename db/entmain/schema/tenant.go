@@ -38,6 +38,8 @@ func (Tenant) Fields() []ent.Field {
 			GoType(plan.Unknown).
 			Annotations(entsql.Default(plan.Unknown.String())), // for migrations
 		field.String("vat_id").Default(""),
+		// when an owner last accepted that a paid plan is charged by invoice
+		field.Time("invoice_charges_accepted_at").Optional().Nillable(),
 
 		field.Time("terms_of_service_accepted"),
 		field.Time("privacy_policy_accepted"),

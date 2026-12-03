@@ -17,11 +17,11 @@ test.describe("authenticated extended", () => {
 	test("shows sign out action in main menu", async ({ page }) => {
 		await page.goto("/dashboard/");
 		await page.getByRole("button", { name: "menu" }).click();
-		await expect(page.getByRole("link", { name: "logout Sign out" })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Sign out", exact: true })).toBeVisible();
 	});
 
 	test("opens passphrase dialog only once", async ({ page }) => {
-		await page.goto("/dashboard/");
+		await page.goto("/dashboard/system-settings/");
 		await page.getByRole("link", { name: "Set passphrase" }).click();
 		await expect(page.getByRole("heading", { name: "Change passphrase" })).toHaveCount(1);
 		await expect(page.getByRole("textbox", { name: "Confirm new passphrase" })).toHaveCount(1);
@@ -36,9 +36,12 @@ test.describe("mobile viewport", () => {
 
 	test("shows dashboard and menu controls on mobile", async ({ page }) => {
 		await page.goto("/dashboard/");
-		await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+		// the Spaces search replaces the app bar headline on small screens
+		await expect(page).toHaveTitle(/^Dashboard \| SimpleDMS$/);
+		await expect(page.getByRole("searchbox", { name: "Search Spaces" })).toBeVisible();
 		await expect(page.getByRole("button", { name: "menu" })).toBeVisible();
 		await page.getByRole("button", { name: "menu" }).click();
-		await expect(page.getByRole("link", { name: /Spaces «/ })).toBeVisible();
+		// Spaces are chosen through the section selector of the expanded rail
+		await expect(page.getByRole("button", { name: "Select Space", exact: true })).toBeVisible();
 	});
 });

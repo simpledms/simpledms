@@ -270,6 +270,13 @@ for (const device of devices) {
 				new RegExp(`/browse/${directory.directory_id}/file/${uploaded.file_id}(\\?.*)?$`),
 			);
 			if (!device.isMobile) {
+				// the folder list only fits beside the file when the Details side sheet is closed
+				const detailsSheet = page.getByRole("dialog").filter({
+					has: page.getByRole("heading", { name: "Details", exact: true }),
+				});
+				if (await detailsSheet.isVisible()) {
+					await detailsSheet.getByRole("button", { name: "close", exact: true }).click();
+				}
 				await expect(page.getByText(directoryName, { exact: true }).last()).toBeVisible();
 			}
 		});

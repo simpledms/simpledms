@@ -57,6 +57,8 @@ type Tenant struct {
 	Plan plan.Plan `json:"plan,omitempty"`
 	// VatID holds the value of the "vat_id" field.
 	VatID string `json:"vat_id,omitempty"`
+	// InvoiceChargesAcceptedAt holds the value of the "invoice_charges_accepted_at" field.
+	InvoiceChargesAcceptedAt *time.Time `json:"invoice_charges_accepted_at,omitempty"`
 	// TermsOfServiceAccepted holds the value of the "terms_of_service_accepted" field.
 	TermsOfServiceAccepted time.Time `json:"terms_of_service_accepted,omitempty"`
 	// PrivacyPolicyAccepted holds the value of the "privacy_policy_accepted" field.
@@ -166,7 +168,7 @@ func (*Tenant) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullInt64)
 		case tenant.FieldName, tenant.FieldFirstName, tenant.FieldLastName, tenant.FieldStreet, tenant.FieldHouseNumber, tenant.FieldAdditionalAddressInfo, tenant.FieldPostalCode, tenant.FieldCity, tenant.FieldVatID:
 			values[i] = new(sql.NullString)
-		case tenant.FieldCreatedAt, tenant.FieldUpdatedAt, tenant.FieldDeletedAt, tenant.FieldTermsOfServiceAccepted, tenant.FieldPrivacyPolicyAccepted, tenant.FieldMaintenanceModeEnabledAt, tenant.FieldInitializedAt:
+		case tenant.FieldCreatedAt, tenant.FieldUpdatedAt, tenant.FieldDeletedAt, tenant.FieldInvoiceChargesAcceptedAt, tenant.FieldTermsOfServiceAccepted, tenant.FieldPrivacyPolicyAccepted, tenant.FieldMaintenanceModeEnabledAt, tenant.FieldInitializedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -296,6 +298,13 @@ func (_m *Tenant) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field vat_id", values[i])
 			} else if value.Valid {
 				_m.VatID = value.String
+			}
+		case tenant.FieldInvoiceChargesAcceptedAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field invoice_charges_accepted_at", values[i])
+			} else if value.Valid {
+				_m.InvoiceChargesAcceptedAt = new(time.Time)
+				*_m.InvoiceChargesAcceptedAt = value.Time
 			}
 		case tenant.FieldTermsOfServiceAccepted:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -462,6 +471,11 @@ func (_m *Tenant) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("vat_id=")
 	builder.WriteString(_m.VatID)
+	builder.WriteString(", ")
+	if v := _m.InvoiceChargesAcceptedAt; v != nil {
+		builder.WriteString("invoice_charges_accepted_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
 	builder.WriteString(", ")
 	builder.WriteString("terms_of_service_accepted=")
 	builder.WriteString(_m.TermsOfServiceAccepted.Format(time.ANSIC))

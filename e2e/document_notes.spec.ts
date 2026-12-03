@@ -3,7 +3,9 @@ import { test as base, expect, type Locator, type Page } from "@playwright/test"
 import {
 	fixturePath,
 	goToSpaces,
+	isLargeScreen,
 	loginEmail,
+	rememberSpaceToCreate,
 	uniqueSuffix,
 } from "./helpers";
 
@@ -34,9 +36,11 @@ async function createSpaceAndSelect(page: Page, name: string) {
 		input.parentElement!.parentElement!.parentElement!.getBoundingClientRect().height,
 	)).toBe(48);
 	await owner.check();
+	rememberSpaceToCreate(page, name);
 	await page.getByRole("button", { name: "Create", exact: true }).click();
 	await page.getByRole("heading", { name, exact: true }).click();
-	await expect(page).toHaveURL(/\/browse\/$/);
+	// wide screens open the Filters side sheet by default, which adds side_sheet to the query
+	await expect(page).toHaveURL(/\/browse\/(\?.*)?$/);
 }
 
 async function uploadFileWithToolbar(page: Page, file: string) {
@@ -54,8 +58,9 @@ async function uploadFileWithToolbar(page: Page, file: string) {
 }
 
 async function selectNotes(page: Page) {
-	// Details is open automatically only on extra-large screens.
-	if (!(await page.getByRole("tab", { name: "Notes", exact: true }).isVisible())) {
+	// Details opens automatically where side sheets fit beside the content, so wait for it there
+	// instead of toggling it closed while it loads.
+	if (!isLargeScreen(page) && !(await page.getByRole("tab", { name: "Notes", exact: true }).isVisible())) {
 		await page.getByRole("button", { name: /Show details|^description$/ }).click();
 	}
 	await page.getByRole("tab", { name: "Notes", exact: true }).click();
@@ -509,6 +514,34 @@ for (const device of [
 			await expect(dialog).not.toBeVisible();
 			await expect(entry).toContainText("Keyboard updated note");
 			await expect(entry.getByRole("menu")).not.toBeVisible();
+		});
+
+		// Dialogs open as soon as their HTML is inserted, while htmx binds forms only in its
+		// settle step. A save in between must still run the command: a native form submission
+		// would lose the edit and put the note into the URL.
+		test("saves an edit submitted as soon as the dialog opens", async ({ page }) => {
+			await setupDocument(page);
+			const entry = await saveNote(page, "Immediate note");
+			await page.evaluate(() => {
+				(window as unknown as { htmx: { config: { defaultSettleDelay: number } } })
+					.htmx.config.defaultSettleDelay = 2000;
+			});
+			const nativeSubmissions: string[] = [];
+			page.on("request", request => {
+				if (request.isNavigationRequest() && request.url().includes("Body=")) {
+					nativeSubmissions.push(request.url());
+				}
+			});
+			await entry.getByRole("button", { name: "Actions", exact: true }).click();
+			await entry.getByRole("link", { name: "Edit", exact: true }).click();
+			const dialog = page.getByRole("dialog").filter({
+				has: page.getByRole("heading", { name: "Edit note", exact: true }),
+			});
+			await dialog.getByRole("textbox", { name: "Note", exact: true }).fill("Immediately saved note");
+			await dialog.getByRole("button", { name: "Save", exact: true }).click();
+			await expect(dialog).not.toBeVisible();
+			await expect(entry).toContainText("Immediately saved note");
+			expect(nativeSubmissions).toEqual([]);
 		});
 
 		test("keeps mixed replacement history and keyboard toggle state through commands", async ({ page, author }) => {

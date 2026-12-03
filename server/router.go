@@ -455,7 +455,7 @@ func (qq *Router) wrapManualTx(handlerFn handlerFn) http.HandlerFunc {
 }
 
 func (qq *Router) newVisitorContext(req *http.Request, mainTx *entmain.Tx) *ctxx.VisitorContext {
-	return ctxx.NewVisitorContext(
+	visitorCtx := ctxx.NewVisitorContext(
 		req.Context(),
 		mainTx,
 		qq.i18n,
@@ -465,6 +465,9 @@ func (qq *Router) newVisitorContext(req *http.Request, mainTx *entmain.Tx) *ctxx
 		isTWARequest(req),
 		qq.infra.SystemConfig().CommercialLicenseEnabled(),
 	)
+	visitorCtx.HTMXTriggerID = req.Header.Get("HX-Trigger")
+	visitorCtx.HTMXTargetID = req.Header.Get("HX-Target")
+	return visitorCtx
 }
 
 func rollbackRequestTransactions(mainTx *entmain.Tx, nilableTenantTx *enttenant.Tx) {

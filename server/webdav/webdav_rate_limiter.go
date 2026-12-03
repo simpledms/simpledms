@@ -1,28 +1,43 @@
 package webdav
 
 import (
-	"net"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/simpledms/simpledms/util/httpx"
 )
 
 const (
 	webDAVRateLimitWindow      = 5 * time.Minute
 	webDAVRateLimitMaxFailures = 10
+	// webDAVClientRateLimitMaxFailures is the failure budget of a client address across all
+	// usernames. It allows a few misconfigured devices behind a shared address.
+	webDAVClientRateLimitMaxFailures = 30
 )
 
 type webDAVRateLimiter struct {
-	mu       sync.Mutex
-	attempts map[string][]time.Time
-	maxKeys  int
+	mu          sync.Mutex
+	attempts    map[string][]time.Time
+	maxKeys     int
+	maxFailures int
 }
 
+// newWebDAVRateLimiter counts failures per client address and username.
 func newWebDAVRateLimiter(maxKeys int) *webDAVRateLimiter {
 	return &webDAVRateLimiter{
-		attempts: make(map[string][]time.Time),
-		maxKeys:  maxKeys,
+		attempts:    make(map[string][]time.Time),
+		maxKeys:     maxKeys,
+		maxFailures: webDAVRateLimitMaxFailures,
 	}
+}
+
+// newWebDAVClientRateLimiter counts failures per client address; callers pass an empty
+// username.
+func newWebDAVClientRateLimiter(maxKeys int) *webDAVRateLimiter {
+	limiter := newWebDAVRateLimiter(maxKeys)
+	limiter.maxFailures = webDAVClientRateLimitMaxFailures
+	return limiter
 }
 
 // recordFailedAttempt remembers a failed authentication; blocked reports whether
@@ -39,7 +54,7 @@ func (qq *webDAVRateLimiter) recordFailedAttempt(remoteAddr string, username str
 	now := time.Now()
 	recentFailures := qq.recentFailuresLocked(key, now)
 	// further failures are not needed to keep the key blocked
-	if len(recentFailures) < webDAVRateLimitMaxFailures {
+	if len(recentFailures) < qq.maxFailures {
 		recentFailures = append(recentFailures, now)
 	}
 	qq.attempts[key] = recentFailures
@@ -61,7 +76,7 @@ func (qq *webDAVRateLimiter) blocked(remoteAddr string, username string) bool {
 		return false
 	}
 	qq.attempts[key] = recentFailures
-	return len(recentFailures) >= webDAVRateLimitMaxFailures
+	return len(recentFailures) >= qq.maxFailures
 }
 
 func (qq *webDAVRateLimiter) recentFailuresLocked(key string, now time.Time) []time.Time {
@@ -106,10 +121,7 @@ func (qq *webDAVRateLimiter) evictLocked(now time.Time) {
 }
 
 func webDAVRateLimitKey(remoteAddr string, username string) string {
-	host := strings.TrimSpace(remoteAddr)
-	if splitHost, _, err := net.SplitHostPort(host); err == nil {
-		host = splitHost
-	}
+	host := httpx.RateLimitClientKey(remoteAddr)
 	username = strings.ToLower(strings.TrimSpace(username))
 	if len(username) > 128 {
 		username = username[:128]

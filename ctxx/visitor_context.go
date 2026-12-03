@@ -20,6 +20,10 @@ type VisitorContext struct {
 	MainTx        *entmain.Tx
 	Printer       *i18n.Printer
 	IsHTMXRequest bool
+	// HTMXTriggerID and HTMXTargetID are the IDs of the elements that triggered an HTMX
+	// request and that its response replaces, if they have one.
+	HTMXTriggerID string
+	HTMXTargetID  string
 	IsTWA         bool
 	// IsTemporarySession is true for setup sessions that have restricted navigation.
 	IsTemporarySession bool

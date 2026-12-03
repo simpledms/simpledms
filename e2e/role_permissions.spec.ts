@@ -14,11 +14,11 @@ test.describe("role permissions (owner)", () => {
 		}
 
 		await openSpaceMenu(page);
-		await expect(page.getByRole("link", { name: "category Document types", exact: true })).toBeVisible();
-		await expect(page.getByRole("link", { name: "label Tags", exact: true })).toBeVisible();
-		await expect(page.getByRole("link", { name: "tune Fields", exact: true })).toBeVisible();
-		await expect(page.getByRole("link", { name: "person Users", exact: true })).toBeVisible();
-		await expect(page.getByRole("link", { name: "delete Trash", exact: true })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Document types", exact: true })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Tags", exact: true })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Fields", exact: true })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Users", exact: true })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Trash", exact: true })).toBeVisible();
 
 		await page.goto(`${base}/document-types/`);
 		await expect(page).toHaveURL(/\/space\/[^/]+\/document-types\/$/);

@@ -335,19 +335,14 @@ func NewServer(
 	isSaaSModeEnabled bool,
 	commercialLicenseEnabled bool,
 ) *Server {
-	// TODO should path outside PWD be allowed? probably if someone likes
-	//		to manage all db files / meta data centrally
-	metaPath = filepath.Clean(metaPath)
-
 	pwd, err := os.Getwd()
 	if err != nil {
 		log.Println(err)
 		panic(err)
 	}
-	metaPath, err = securejoin.SecureJoin(pwd, metaPath)
+	metaPath, err = resolveMetaPath(pwd, metaPath)
 	if err != nil {
-		log.Println(err)
-		panic(err)
+		log.Fatalln(err)
 	}
 	err = os.MkdirAll(metaPath, 0777)
 	if err != nil {
@@ -374,6 +369,37 @@ func NewServer(
 		isSaaSModeEnabled:        isSaaSModeEnabled,
 		commercialLicenseEnabled: commercialLicenseEnabled,
 	}
+}
+
+// resolveMetaPath returns the data directory for the -meta path. An absolute path is used as it
+// is. A relative path is resolved in the working directory and cannot leave it.
+//
+// Earlier versions joined absolute paths to the working directory too. To not start with an
+// empty data directory after an upgrade, it fails if the data is still at that old location.
+func resolveMetaPath(workingDir, metaPath string) (string, error) {
+	if !filepath.IsAbs(metaPath) {
+		return securejoin.SecureJoin(workingDir, metaPath)
+	}
+	metaPath = filepath.Clean(metaPath)
+
+	oldMetaPath, err := securejoin.SecureJoin(workingDir, metaPath)
+	if err != nil || oldMetaPath == metaPath {
+		return metaPath, nil
+	}
+	if hasMainDB(oldMetaPath) && !hasMainDB(metaPath) {
+		return "", fmt.Errorf(
+			"the data directory %s has no data, but %s has; earlier versions stored the data "+
+				"of an absolute -meta path within the working directory; move the data to %s or "+
+				"pass -meta %s",
+			metaPath, oldMetaPath, metaPath, oldMetaPath,
+		)
+	}
+	return metaPath, nil
+}
+
+func hasMainDB(metaPath string) bool {
+	_, err := os.Stat(filepath.Join(metaPath, "main.sqlite3"))
+	return err == nil
 }
 
 // Prepare initializes runtime dependencies and routes. When locked, it serves

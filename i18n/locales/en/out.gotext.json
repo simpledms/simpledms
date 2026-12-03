@@ -1631,6 +1631,11 @@
             "translation": ""
         },
         {
+            "id": "Please accept that paid plans are charged by invoice.",
+            "message": "Please accept that paid plans are charged by invoice.",
+            "translation": ""
+        },
+        {
             "id": "Plan changed to {PlanName}.",
             "message": "Plan changed to {PlanName}.",
             "translation": "",
@@ -3245,6 +3250,11 @@
             "translation": ""
         },
         {
+            "id": "Spaces",
+            "message": "Spaces",
+            "translation": ""
+        },
+        {
             "id": "{Stringctx} ({Stringctx_1})",
             "message": "{Stringctx} ({Stringctx_1})",
             "translation": "",
@@ -3270,6 +3280,11 @@
         {
             "id": "active",
             "message": "active",
+            "translation": ""
+        },
+        {
+            "id": "Space not found.",
+            "message": "Space not found.",
             "translation": ""
         },
         {
@@ -3874,6 +3889,11 @@
         {
             "id": "Copy codes",
             "message": "Copy codes",
+            "translation": ""
+        },
+        {
+            "id": "Accept charges by invoice",
+            "message": "Accept charges by invoice",
             "translation": ""
         },
         {
@@ -7048,11 +7068,6 @@
             "translation": ""
         },
         {
-            "id": "Spaces",
-            "message": "Spaces",
-            "translation": ""
-        },
-        {
             "id": "MCP",
             "message": "MCP",
             "translation": ""
@@ -7060,6 +7075,11 @@
         {
             "id": "Error",
             "message": "Error",
+            "translation": ""
+        },
+        {
+            "id": "Warning",
+            "message": "Warning",
             "translation": ""
         },
         {
@@ -7111,11 +7131,6 @@
                     "expr": "qq.CheckedAt"
                 }
             ]
-        },
-        {
-            "id": "Warning",
-            "message": "Warning",
-            "translation": ""
         },
         {
             "id": "Not configured",

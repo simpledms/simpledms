@@ -61,6 +61,7 @@ type Handler struct {
 	i18n              *i18n.I18n
 	credentialService *credentialmodel.CredentialService
 	limiter           *webDAVRateLimiter
+	clientLimiter     *webDAVRateLimiter
 	locks             *webDAVLockSystem
 	trustedProxies    []netip.Prefix
 	// filesFolderNames holds the Files folder name in every supported language.
@@ -77,6 +78,7 @@ func NewHandler(config Config) *Handler {
 		i18n:              config.I18n,
 		credentialService: credentialmodel.NewCredentialService(),
 		limiter:           newWebDAVRateLimiter(4096),
+		clientLimiter:     newWebDAVClientRateLimiter(4096),
 		locks:             newWebDAVLockSystem(),
 		trustedProxies:    config.TrustedProxies,
 		filesFolderNames:  webDAVFilesFolderNames(config.I18n),
@@ -248,30 +250,44 @@ func (qq *Handler) authenticatedWebDAVCredential(
 		return nil, false
 	}
 
-	credentialx, ok, err := qq.authenticateWebDAVCredential(req.Context(), username, secret)
+	// A client over its failure budget can still use a valid credential, so that one
+	// misconfigured device does not lock out the others behind a shared address. Only
+	// unknown usernames skip the expensive hash; usernames are random, so the faster
+	// refusal reveals nothing useful.
+	isClientOverBudget := qq.clientLimiter.blocked(rateLimitAddr, "")
+	credentialx, ok, err := qq.authenticateWebDAVCredential(req.Context(), username, secret, isClientOverBudget)
 	if err != nil {
 		log.Println(err)
-		qq.limiter.recordFailedAttempt(rateLimitAddr, username)
+		qq.recordFailedAttempt(rateLimitAddr, username)
 		writeWebDAVChallenge(rw)
 		return nil, false
 	}
 	if !ok || credentialx.RevokedAt != nil {
-		qq.limiter.recordFailedAttempt(rateLimitAddr, username)
+		qq.recordFailedAttempt(rateLimitAddr, username)
 		writeWebDAVChallenge(rw)
 		return nil, false
 	}
 	return credentialx, true
 }
 
+func (qq *Handler) recordFailedAttempt(rateLimitAddr string, username string) {
+	qq.limiter.recordFailedAttempt(rateLimitAddr, username)
+	qq.clientLimiter.recordFailedAttempt(rateLimitAddr, "")
+}
+
 func (qq *Handler) authenticateWebDAVCredential(
 	ctx context.Context,
 	username string,
 	secret string,
+	skipHashForUnknownUsername bool,
 ) (*credentialmodel.AuthRecord, bool, error) {
 	ctx = mainprivacy.DecisionContext(ctx, mainprivacy.Allow)
 	record, found, err := qq.credentialService.AuthRecordByUsername(ctx, qq.mainDB.ReadOnlyConn, username)
 	if err != nil {
 		return nil, false, err
+	}
+	if !found && skipHashForUnknownUsername {
+		return nil, false, nil
 	}
 	if !qq.credentialService.VerifySecret(record, secret) || !found {
 		return nil, false, nil

@@ -2169,6 +2169,13 @@
             "fuzzy": true
         },
         {
+            "id": "Please accept that paid plans are charged by invoice.",
+            "message": "Please accept that paid plans are charged by invoice.",
+            "translation": "Veuillez accepter que les plans payants soient facturés sur facture.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Plan changed to {PlanName}.",
             "message": "Plan changed to {PlanName}.",
             "translation": "Plan changé en {PlanName}.",
@@ -4307,6 +4314,13 @@
             "fuzzy": true
         },
         {
+            "id": "Spaces",
+            "message": "Spaces",
+            "translation": "Spaces",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "{Stringctx} ({Stringctx_1})",
             "message": "{Stringctx} ({Stringctx_1})",
             "translation": "{Stringctx} ({Stringctx_1})",
@@ -4336,6 +4350,13 @@
             "message": "active",
             "translation": "actif",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Space not found.",
+            "message": "Space not found.",
+            "translation": "Space introuvable.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -5118,6 +5139,13 @@
             "message": "Copy codes",
             "translation": "Copier les codes",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Accept charges by invoice",
+            "message": "Accept charges by invoice",
+            "translation": "Accepter la facturation sur facture",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -9446,13 +9474,6 @@
             "fuzzy": true
         },
         {
-            "id": "Spaces",
-            "message": "Spaces",
-            "translation": "Spaces",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "MCP",
             "message": "MCP",
             "translation": "MCP",
@@ -9463,6 +9484,13 @@
             "id": "Error",
             "message": "Error",
             "translation": "Erreur",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Warning",
+            "message": "Warning",
+            "translation": "Avertissement",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9526,13 +9554,6 @@
                     "expr": "qq.CheckedAt"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "Warning",
-            "message": "Warning",
-            "translation": "Avertissement",
-            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {

@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 	"slices"
+	"time"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/privacy"
@@ -23,16 +24,18 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// selectablePlans are the plans an owner can switch to. There is no billing yet, see ADR
-// owners_switch_plans.
-var selectablePlans = []plan.Plan{plan.Trial, plan.Pro, plan.Unlimited}
+// selectablePlans are the plans an owner can switch to, see ADR owners_switch_plans. Both are
+// charged by invoice, which the owner must accept. There is no way back to Trial.
+var selectablePlans = []plan.Plan{plan.Pro, plan.Unlimited}
 
 type ChangeOrganizationPlanCmdData struct {
-	Plan string `validate:"required"`
+	Plan                   string `validate:"required"`
+	AcceptChargesByInvoice bool
 }
 
 // ChangeOrganizationPlanCmd lets an owner switch the plan of the organization in its path and
-// notifies the owner and the system administrator by email.
+// notifies the owner and the system administrator by email. Switching requires accepting that
+// the plan is charged by invoice and records when.
 type ChangeOrganizationPlanCmd struct {
 	infra   *common.Infra
 	actions *Actions
@@ -77,7 +80,13 @@ func (qq *ChangeOrganizationPlanCmd) Handler(rw httpx.ResponseWriter, req *httpx
 	}
 
 	mainCtx := ctx.MainCtx()
-	err = mainCtx.MainTx.Tenant.UpdateOneID(tenantx.ID).SetPlan(targetPlan).Exec(ctx)
+	if !data.AcceptChargesByInvoice {
+		return e.NewHTTPErrorf(http.StatusBadRequest, "Please accept that paid plans are charged by invoice.")
+	}
+	err = mainCtx.MainTx.Tenant.UpdateOneID(tenantx.ID).
+		SetPlan(targetPlan).
+		SetInvoiceChargesAcceptedAt(time.Now()).
+		Exec(ctx)
 	if err != nil {
 		log.Println(err)
 		return err

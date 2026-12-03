@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
-import { openFileDetails, uniqueSuffix } from "./helpers";
+import { isLargeScreen, openFileDetails, uniqueSuffix } from "./helpers";
 import {
 	prepareInbox, createField, openMCPCredentials,
 	openCreateMCPCredential, selectSpace, openCredentialAction, rpc,
@@ -83,7 +83,10 @@ for (const device of [
 			await openCredentialAction(page, renamed, "block Revoke");
 			// Revoked credentials are hidden by the default active-only filter.
 			await expect(credential).toHaveCount(0);
-			await page.getByRole("button", { name: "Filter MCP credentials" }).click();
+			// the filter side sheet is open by default where side sheets fit beside the content
+			if (!isLargeScreen(page)) {
+				await page.getByRole("button", { name: "Filter MCP credentials" }).click();
+			}
 			const filter = page.getByRole("dialog").filter({ hasText: "Filter MCP credentials" });
 			await filter.getByText("Revoked", { exact: true }).click();
 			await expect(page).toHaveURL(/credential_status=revoked/);
@@ -129,7 +132,10 @@ for (const device of [
 			expect(result.structuredContent.filename).toBe(filename);
 			await page.goto(inboxURL);
 			await expect(page.getByRole("heading", { name: filename, exact: true })).toBeVisible();
-			await page.getByRole("link", { name: "filter_alt", exact: true }).click();
+			// the source filter side sheet is open by default where side sheets fit beside the content
+			if (!isLargeScreen(page)) {
+				await page.getByRole("button", { name: "Filter by source" }).click();
+			}
 			const sourceFilter = page.getByRole("dialog").filter({ hasText: "Source" });
 			await sourceFilter.getByText("MCP", { exact: true }).click();
 			await expect(page).toHaveURL(/source=MCP/);

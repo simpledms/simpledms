@@ -20,7 +20,7 @@ test.describe("password and passphrase", () => {
 	});
 
 	test("shows mismatch validation for passphrase", async ({ page }) => {
-		await page.goto("/dashboard/");
+		await page.goto("/dashboard/system-settings/");
 		await page.getByRole("link", { name: "Set passphrase" }).click();
 		await page.getByRole("textbox", { name: "New passphrase", exact: true }).fill("passphrase-123");
 		await page.getByRole("textbox", { name: "Confirm new passphrase" }).fill("passphrase-321");
@@ -31,7 +31,7 @@ test.describe("password and passphrase", () => {
 	});
 
 	test("returns focus to passphrase trigger after closing dialog", async ({ page }) => {
-		await page.goto("/dashboard/");
+		await page.goto("/dashboard/system-settings/");
 		const trigger = page.getByRole("link", { name: "Set passphrase" });
 		await trigger.click();
 		await page.getByRole("button", { name: "Close" }).click();
@@ -57,7 +57,7 @@ test.describe("password and passphrase", () => {
 	test("passphrase success persists app status after reload", { tag: "@state" }, async ({ page }) => {
 		test.skip(!allowStateMutation, "Enable E2E_ALLOW_STATE_MUTATION=1 to run state-mutation tests");
 
-		await page.goto("/dashboard/");
+		await page.goto("/dashboard/system-settings/");
 		await page.getByRole("link", { name: "Set passphrase" }).click();
 		await page.getByRole("textbox", { name: "New passphrase", exact: true }).fill("demo-passphrase");
 		await page.getByRole("textbox", { name: "Confirm new passphrase" }).fill("demo-passphrase");

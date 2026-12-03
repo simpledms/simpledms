@@ -4,7 +4,7 @@ test("opens forgot-password flow without duplicating sign-in form", async ({ pag
 	await page.goto("/");
 	await page.getByRole("link", { name: "Forgot password?" }).first().click();
 
-	await expect(page.getByRole("heading", { name: "Sign in | SimpleDMS" })).toHaveCount(1);
+	await expect(page.getByRole("heading", { name: "Sign in", exact: true })).toHaveCount(1);
 	await expect(page.getByRole("link", { name: "Powered by SimpleDMS" })).toHaveCount(1);
 });
 

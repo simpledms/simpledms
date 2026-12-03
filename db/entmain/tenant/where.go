@@ -138,6 +138,11 @@ func VatID(v string) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldVatID, v))
 }
 
+// InvoiceChargesAcceptedAt applies equality check predicate on the "invoice_charges_accepted_at" field. It's identical to InvoiceChargesAcceptedAtEQ.
+func InvoiceChargesAcceptedAt(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldInvoiceChargesAcceptedAt, v))
+}
+
 // TermsOfServiceAccepted applies equality check predicate on the "terms_of_service_accepted" field. It's identical to TermsOfServiceAcceptedEQ.
 func TermsOfServiceAccepted(v time.Time) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldTermsOfServiceAccepted, v))
@@ -1091,6 +1096,56 @@ func VatIDEqualFold(v string) predicate.Tenant {
 // VatIDContainsFold applies the ContainsFold predicate on the "vat_id" field.
 func VatIDContainsFold(v string) predicate.Tenant {
 	return predicate.Tenant(sql.FieldContainsFold(FieldVatID, v))
+}
+
+// InvoiceChargesAcceptedAtEQ applies the EQ predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldInvoiceChargesAcceptedAt, v))
+}
+
+// InvoiceChargesAcceptedAtNEQ applies the NEQ predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtNEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNEQ(FieldInvoiceChargesAcceptedAt, v))
+}
+
+// InvoiceChargesAcceptedAtIn applies the In predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldIn(FieldInvoiceChargesAcceptedAt, vs...))
+}
+
+// InvoiceChargesAcceptedAtNotIn applies the NotIn predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtNotIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotIn(FieldInvoiceChargesAcceptedAt, vs...))
+}
+
+// InvoiceChargesAcceptedAtGT applies the GT predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtGT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGT(FieldInvoiceChargesAcceptedAt, v))
+}
+
+// InvoiceChargesAcceptedAtGTE applies the GTE predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtGTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGTE(FieldInvoiceChargesAcceptedAt, v))
+}
+
+// InvoiceChargesAcceptedAtLT applies the LT predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtLT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLT(FieldInvoiceChargesAcceptedAt, v))
+}
+
+// InvoiceChargesAcceptedAtLTE applies the LTE predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtLTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLTE(FieldInvoiceChargesAcceptedAt, v))
+}
+
+// InvoiceChargesAcceptedAtIsNil applies the IsNil predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtIsNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldIsNull(FieldInvoiceChargesAcceptedAt))
+}
+
+// InvoiceChargesAcceptedAtNotNil applies the NotNil predicate on the "invoice_charges_accepted_at" field.
+func InvoiceChargesAcceptedAtNotNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotNull(FieldInvoiceChargesAcceptedAt))
 }
 
 // TermsOfServiceAcceptedEQ applies the EQ predicate on the "terms_of_service_accepted" field.

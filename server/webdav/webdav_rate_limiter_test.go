@@ -25,6 +25,25 @@ func TestWebDAVRateLimiterBlocksAfterTenRecentFailures(t *testing.T) {
 	}
 }
 
+func TestWebDAVClientRateLimiterCountsFailuresAcrossUsernamesPerNetwork(t *testing.T) {
+	limiter := newWebDAVClientRateLimiter(10)
+
+	for i := range webDAVClientRateLimitMaxFailures - 1 {
+		limiter.recordFailedAttempt(fmt.Sprintf("[2001:db8:1:2::%x]:1234", i+1), "")
+	}
+	if limiter.blocked("[2001:db8:1:2::ffff]:1234", "") {
+		t.Fatalf("blocked after %d failures", webDAVClientRateLimitMaxFailures-1)
+	}
+
+	limiter.recordFailedAttempt("[2001:db8:1:2:abcd::1]:1234", "")
+	if !limiter.blocked("[2001:db8:1:2::ffff]:1234", "") {
+		t.Fatalf("addresses of one /64 not blocked after %d failures", webDAVClientRateLimitMaxFailures)
+	}
+	if limiter.blocked("[2001:db8:1:3::1]:1234", "") {
+		t.Fatal("failures of another /64 blocked this network")
+	}
+}
+
 func TestWebDAVRateLimiterCheckingUnknownCredentialsKeepsNoState(t *testing.T) {
 	limiter := newWebDAVRateLimiter(10)
 

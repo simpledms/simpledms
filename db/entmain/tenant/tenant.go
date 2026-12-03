@@ -55,6 +55,8 @@ const (
 	FieldPlan = "plan"
 	// FieldVatID holds the string denoting the vat_id field in the database.
 	FieldVatID = "vat_id"
+	// FieldInvoiceChargesAcceptedAt holds the string denoting the invoice_charges_accepted_at field in the database.
+	FieldInvoiceChargesAcceptedAt = "invoice_charges_accepted_at"
 	// FieldTermsOfServiceAccepted holds the string denoting the terms_of_service_accepted field in the database.
 	FieldTermsOfServiceAccepted = "terms_of_service_accepted"
 	// FieldPrivacyPolicyAccepted holds the string denoting the privacy_policy_accepted field in the database.
@@ -139,6 +141,7 @@ var Columns = []string{
 	FieldCountry,
 	FieldPlan,
 	FieldVatID,
+	FieldInvoiceChargesAcceptedAt,
 	FieldTermsOfServiceAccepted,
 	FieldPrivacyPolicyAccepted,
 	FieldTwoFactorAuthEnforced,
@@ -319,6 +322,11 @@ func ByPlan(opts ...sql.OrderTermOption) OrderOption {
 // ByVatID orders the results by the vat_id field.
 func ByVatID(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldVatID, opts...).ToFunc()
+}
+
+// ByInvoiceChargesAcceptedAt orders the results by the invoice_charges_accepted_at field.
+func ByInvoiceChargesAcceptedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldInvoiceChargesAcceptedAt, opts...).ToFunc()
 }
 
 // ByTermsOfServiceAccepted orders the results by the terms_of_service_accepted field.

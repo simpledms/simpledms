@@ -34,8 +34,8 @@ func NewNavigationRail(
 		HTMXAttrs: widget.HTMXAttrs{
 			HxGet:     ".",
 			HxPushURL: "false",
-			HxTarget:  "#navigationRailAndBar",
-			HxSelect:  "#navigationRailAndBar",
+			HxTarget:  "#" + widget.NavigationRailID,
+			HxSelect:  "#" + widget.NavigationRailID,
 			HxSwap:    "outerHTML",
 			HxTrigger: event.HxTrigger(event.SpaceCreated, event.SpaceUpdated, event.SpaceDeleted,
 				event.AccountUpdated, event.UserAssignedToSpace, event.UserUnassignedFromSpace),

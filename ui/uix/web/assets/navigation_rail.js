@@ -219,7 +219,16 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 
 	expandedMediaQuery.addEventListener('change', () => initRails());
 	document.addEventListener('DOMContentLoaded', () => initRails());
-	document.addEventListener('htmx:afterProcessNode', (event) => initRails(event.detail.elt));
+	// htmx fires htmx:afterProcessNode for every element it sets up. Only rails and their
+	// toggles need setting up, and initRails searches the whole document, so skip the others;
+	// running it per element made large pages take quadratic time to load.
+	const railOrToggleSelector = '.js-navigation-rail, .js-navigation-rail-toggle';
+	document.addEventListener('htmx:afterProcessNode', (event) => {
+		const elt = event.detail.elt;
+		if (elt.matches?.(railOrToggleSelector) || elt.querySelector?.(railOrToggleSelector)) {
+			initRails(elt);
+		}
+	});
 	document.addEventListener('htmx:afterSwap', (event) => initRails(event.detail.elt));
 	initRails();
 })();

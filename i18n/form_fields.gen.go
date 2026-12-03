@@ -13,6 +13,7 @@ import (
 //nolint:unused // gotext discovers these labels without a runtime call.
 func formFieldsGotextHelper() {
 	pp := message.NewPrinter(language.English)
+	pp.Sprintf("Accept charges by invoice")
 	pp.Sprintf("Accepts inbox transfers")
 	pp.Sprintf("Active")
 	pp.Sprintf("Active tab")

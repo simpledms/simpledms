@@ -376,11 +376,11 @@ func init() {
 	// tenant.DefaultVatID holds the default value on creation for the vat_id field.
 	tenant.DefaultVatID = tenantDescVatID.Default.(string)
 	// tenantDescTwoFactorAuthEnforced is the schema descriptor for two_factor_auth_enforced field.
-	tenantDescTwoFactorAuthEnforced := tenantFields[14].Descriptor()
+	tenantDescTwoFactorAuthEnforced := tenantFields[15].Descriptor()
 	// tenant.DefaultTwoFactorAuthEnforced holds the default value on creation for the two_factor_auth_enforced field.
 	tenant.DefaultTwoFactorAuthEnforced = tenantDescTwoFactorAuthEnforced.Default.(bool)
 	// tenantDescPasskeyAuthEnforced is the schema descriptor for passkey_auth_enforced field.
-	tenantDescPasskeyAuthEnforced := tenantFields[15].Descriptor()
+	tenantDescPasskeyAuthEnforced := tenantFields[16].Descriptor()
 	// tenant.DefaultPasskeyAuthEnforced holds the default value on creation for the passkey_auth_enforced field.
 	tenant.DefaultPasskeyAuthEnforced = tenantDescPasskeyAuthEnforced.Default.(bool)
 	tenantaccountassignmentMixin := schema.TenantAccountAssignment{}.Mixin()

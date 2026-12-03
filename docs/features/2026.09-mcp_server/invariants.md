@@ -74,7 +74,7 @@ Enforced in slice 01; upload payloads likewise must not enter request logs in 02
   upload integrity, quota, finalization, source, and recovery sections. WebDAV-specific method,
   zero-byte probe, path-alias, and Basic-auth rules do not define MCP behaviour.
 - [Document note invariants](../2026.09-document_notes/invariants.md): existing note/history
-  preservation remains a filing regression even though MCP note tools are deferred.
+  preservation remains a filing regression.
 
 Numeric payload limits, tool lists, pagination defaults, and release priorities belong in the
 specification/design documents; they are not additional durable domain invariants.

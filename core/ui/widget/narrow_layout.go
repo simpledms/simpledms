@@ -11,3 +11,8 @@ type NarrowLayout struct {
 
 	WithPoweredBy bool
 }
+
+// NavigationRailWidget returns the rail, or nil, for responses that render only the rail.
+func (qq *NarrowLayout) NavigationRailWidget() *NavigationRail {
+	return qq.Navigation
+}

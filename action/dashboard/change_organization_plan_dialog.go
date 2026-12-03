@@ -3,6 +3,7 @@ package dashboard
 import (
 	"net/http"
 	"net/url"
+	"slices"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
@@ -15,9 +16,11 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// ChangeOrganizationPlanFormData offers the plans of selectablePlans.
+// ChangeOrganizationPlanFormData offers the plans of selectablePlans. ChangeOrganizationPlanCmd
+// requires AcceptChargesByInvoice.
 type ChangeOrganizationPlanFormData struct {
-	Plan plan.Plan `validate:"required" form_allowed_values:"Trial,Pro,Unlimited"`
+	Plan                   plan.Plan `validate:"required" form_allowed_values:"Pro,Unlimited"`
+	AcceptChargesByInvoice bool
 }
 
 // ChangeOrganizationPlanDialog is the form of ChangeOrganizationPlanCmd.
@@ -62,11 +65,14 @@ func (qq *ChangeOrganizationPlanDialog) FormHandler(rw httpx.ResponseWriter, req
 	if err != nil {
 		return err
 	}
-	// The current plan only preselects an option. An organization without a selectable plan,
-	// such as one created before plans existed, chooses one here.
+	// The current plan only preselects an option. An organization on Trial, or without a plan
+	// because it was created before plans existed, chooses a paid plan here.
 	selectedPlan, err := plan.PlanString(data.Plan)
 	if err != nil {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid plan.")
+	}
+	if !slices.Contains(selectablePlans, selectedPlan) {
+		selectedPlan = plan.Pro
 	}
 
 	form := &widget.Form{

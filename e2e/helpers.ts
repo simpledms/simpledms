@@ -1,8 +1,9 @@
 import { expect, type Locator, type Page, type Response } from "@playwright/test";
+import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
 export const loginEmail = process.env.E2E_LOGIN_EMAIL ?? "dev+admin@simpledms.app";
-export const loginPassword = process.env.E2E_LOGIN_PASSWORD ?? "12345678";
+export const loginPassword = process.env.E2E_LOGIN_PASSWORD ?? "123456789012";
 
 export function uniqueSuffix() {
 	return `${Date.now()}-${Math.floor(Math.random() * 10_000)}`;
@@ -39,7 +40,7 @@ async function signInAttempt(page: Page, attempt: number): Promise<void> {
 	}
 
 	const body = await response.text();
-	if (response.status() !== 401 || !body.includes("Too many login attempts")) {
+	if (response.status() !== 401 || !body.includes("Too many sign-in attempts")) {
 		throw new Error(
 			`Sign-in failed with status ${response.status()}; check E2E_LOGIN_EMAIL and E2E_LOGIN_PASSWORD`,
 		);
@@ -63,8 +64,9 @@ export async function selectNavigationSection(page: Page, section: string) {
 }
 
 export async function goToUsers(page: Page) {
-	await page.goto("/dashboard/");
-	await page.getByRole("link", { name: "Manage users" }).click();
+	// Users is a destination of the organization section of the navigation rail.
+	await goToSpaces(page);
+	await page.getByRole("link", { name: "Users", exact: true }).click();
 	await expect(page).toHaveURL(/\/org\/[^/]+\/manage-users\/$/);
 }
 
@@ -78,6 +80,22 @@ export async function openCreateSpaceDialog(page: Page) {
 	await expect(page.getByRole("heading", { name: "Create Space" })).toBeVisible();
 }
 
+// Spaces created by the tests are recorded here and deleted by global.teardown.ts, so repeated
+// runs don't fill the account; a long list of Spaces slows down every page that shows them.
+export const createdSpacesPath = path.join(process.cwd(), "e2e/.auth/created-spaces.jsonl");
+
+// rememberSpaceToCreate records the Space a test is about to create in the organization of the
+// current page. Call it before submitting the form, so the Space is deleted even if the test
+// fails before it sees the Space; names must be unique, see uniqueSuffix.
+export function rememberSpaceToCreate(page: Page, name: string) {
+	const tenantID = page.url().match(/\/org\/([^/]+)\//)?.[1];
+	if (!tenantID) {
+		throw new Error(`Not a page of an organization: ${page.url()}`);
+	}
+	mkdirSync(path.dirname(createdSpacesPath), { recursive: true });
+	appendFileSync(createdSpacesPath, JSON.stringify({ tenantID, name }) + "\n");
+}
+
 export async function createSpaceAndSelect(page: Page, spaceName: string, documentTypes: string[] = []) {
 	await goToSpaces(page);
 	await openCreateSpaceDialog(page);
@@ -86,6 +104,7 @@ export async function createSpaceAndSelect(page: Page, spaceName: string, docume
 	for (const documentType of documentTypes) {
 		await page.getByRole("checkbox", { name: documentType }).check();
 	}
+	rememberSpaceToCreate(page, spaceName);
 	await page.getByRole("button", { name: "Create", exact: true }).click();
 	await expect(page.getByRole("heading", { name: spaceName })).toBeVisible();
 	await page
@@ -121,9 +140,16 @@ export async function openCreateUserDialog(page: Page) {
 }
 
 export async function expectVisibleMenuEntries(page: Page, entries: string[]) {
-	await page.getByRole("button", { name: "menu" }).click();
+	// the rail stays expanded on the next page once expanded
+	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+	if (await menu.getAttribute("aria-expanded") !== "true") await menu.click();
+	const navigation = page.getByRole("navigation", { name: "Primary navigation" });
 	for (const entry of entries) {
-		await expect(page.getByRole("link", { name: entry })).toBeVisible();
+		// the selector entry of the current section is a button that opens the section menu
+		await expect(
+			navigation.getByRole("link", { name: entry, exact: true })
+				.or(navigation.getByRole("button", { name: entry, exact: true })),
+		).toBeVisible();
 	}
 }
 

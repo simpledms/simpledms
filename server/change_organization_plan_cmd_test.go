@@ -3,11 +3,13 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"entgo.io/ent/dialect/sql"
 
@@ -117,6 +119,53 @@ func TestChangeOrganizationPlanDialogLetsOwnersWithoutPlanChooseOne(t *testing.T
 	}
 }
 
+// Owners switch to a paid plan, which is charged by invoice. The owner must accept this in the
+// dialog, and the time of the acceptance is recorded with the change. There is no way back to
+// Trial for owners.
+func TestChangeOrganizationPlanCmdRequiresAcceptingInvoiceChargesForPaidPlans(t *testing.T) {
+	harness := newActionTestHarnessWithSaaS(t, true)
+	ownerAccount, tenantx := signUpAccount(t, harness, "plan-invoice@example.com")
+	initTenantDB(t, harness, tenantx)
+	tenantID := tenantx.PublicID.String()
+
+	dialogRR := postChangeOrganizationPlanDialog(t, harness, ownerAccount.ID, tenantID, tenantx.Plan)
+	if dialogRR.Code != http.StatusOK || !strings.Contains(dialogRR.Body.String(), `name="AcceptChargesByInvoice"`) {
+		t.Fatalf("expected the plan dialog to ask for accepting invoice charges, got %d", dialogRR.Code)
+	}
+
+	for _, paidPlan := range []plan.Plan{plan.Pro, plan.Unlimited} {
+		rr := postChangeOrganizationPlanForm(t, harness, ownerAccount.ID, tenantID, url.Values{"Plan": {paidPlan.String()}})
+		if rr.Code != http.StatusBadRequest {
+			t.Fatalf("switch to %s without accepting invoice charges: status %d, want 400", paidPlan, rr.Code)
+		}
+	}
+	tenantAfterRejection := harness.mainDB.ReadWriteConn.Tenant.GetX(context.Background(), tenantx.ID)
+	if tenantAfterRejection.Plan != tenantx.Plan || tenantAfterRejection.InvoiceChargesAcceptedAt != nil {
+		t.Fatalf("rejected switch changed the organization: plan %s, accepted at %v",
+			tenantAfterRejection.Plan, tenantAfterRejection.InvoiceChargesAcceptedAt)
+	}
+
+	beforeAcceptance := time.Now().Add(-time.Second)
+	if rr := postChangeOrganizationPlan(t, harness, ownerAccount.ID, tenantID, plan.Pro.String()); rr.Code != http.StatusOK {
+		t.Fatalf("switch to Pro with accepted invoice charges: status %d, want 200", rr.Code)
+	}
+	tenantAfterAcceptance := harness.mainDB.ReadWriteConn.Tenant.GetX(context.Background(), tenantx.ID)
+	if tenantAfterAcceptance.Plan != plan.Pro {
+		t.Fatalf("expected plan %s, got %s", plan.Pro, tenantAfterAcceptance.Plan)
+	}
+	if acceptedAt := tenantAfterAcceptance.InvoiceChargesAcceptedAt; acceptedAt == nil || acceptedAt.Before(beforeAcceptance) {
+		t.Fatalf("acceptance time not recorded: %v", acceptedAt)
+	}
+
+	if strings.Contains(postChangeOrganizationPlanDialog(t, harness, ownerAccount.ID, tenantID, plan.Pro).Body.String(), `value="Trial"`) {
+		t.Fatal("the plan dialog offers Trial")
+	}
+	rr := postChangeOrganizationPlan(t, harness, ownerAccount.ID, tenantID, plan.Trial.String())
+	if rr.Code != http.StatusBadRequest || organizationPlan(harness, tenantx.ID) != plan.Pro {
+		t.Fatalf("switch back to Trial: status %d, plan %s, want 400 and Pro", rr.Code, organizationPlan(harness, tenantx.ID))
+	}
+}
+
 // Plans set the storage quota, which is enforced in SaaS mode only.
 func TestChangeOrganizationPlanCmdExistsOnlyInSaaSMode(t *testing.T) {
 	harness := newActionTestHarnessWithSaaS(t, false)
@@ -137,8 +186,21 @@ func postChangeOrganizationPlan(
 	planName string,
 ) *httptest.ResponseRecorder {
 	t.Helper()
+	return postChangeOrganizationPlanForm(t, harness, accountID, tenantID, url.Values{
+		"Plan":                   {planName},
+		"AcceptChargesByInvoice": {"true"},
+	})
+}
+
+func postChangeOrganizationPlanForm(
+	t *testing.T,
+	harness *actionTestHarness,
+	accountID int64,
+	tenantID string,
+	form url.Values,
+) *httptest.ResponseRecorder {
+	t.Helper()
 	session := createSessionForAccountForRulesTest(t, harness, accountID)
-	form := url.Values{"Plan": {planName}}
 	req := httptest.NewRequest(
 		http.MethodPost,
 		harness.actions.Dashboard.ChangeOrganizationPlanCmd.TenantEndpoint(tenantID),
@@ -163,13 +225,14 @@ func postChangeOrganizationPlanDialog(
 ) *httptest.ResponseRecorder {
 	t.Helper()
 	dialog := harness.actions.Dashboard.ChangeOrganizationPlanDialog.ModalLinkAttrs(tenantID, tenantPlan)
-	var vals map[string]string
+	var vals map[string]any
 	if err := json.Unmarshal([]byte(dialog.HxVals), &vals); err != nil {
 		t.Fatalf("decode hx-vals: %v", err)
 	}
+	// htmx sends each value of hx-vals as a string
 	form := url.Values{}
 	for key, value := range vals {
-		form.Set(key, value)
+		form.Set(key, fmt.Sprint(value))
 	}
 	req := httptest.NewRequest(http.MethodPost, dialog.HxPost, strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")

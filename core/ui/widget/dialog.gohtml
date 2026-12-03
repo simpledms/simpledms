@@ -217,6 +217,12 @@
 				})
 
 				let openDialogFn = () => {
+					{{/* The script runs when the dialog is inserted, but htmx binds hx-* attributes of new
+						content only in its settle step. Bind them now, so that a form submitted right away
+						is not submitted natively, which would lose the input and put it into the URL. htmx
+						skips elements it has already processed. On a full page load, htmx, a deferred
+						module, is not loaded yet and processes the whole page when it starts. */}}
+					window.htmx?.process(dialog);
                     {{ if .IsSideSheetLayout }}
 						{{/* must be outside of matchMedia to work properly;
 

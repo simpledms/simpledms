@@ -11,11 +11,14 @@ import (
 
 	"entgo.io/ent/privacy"
 
+	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/filesource"
+	systemconfigmodel "github.com/simpledms/simpledms/model/main/systemconfig"
+	"github.com/simpledms/simpledms/model/main/systemstatus"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/cookiex"
 )
@@ -160,6 +163,46 @@ func TestNativeShareUploadReachesInboxAfterSpaceSelection(t *testing.T) {
 	})
 }
 
+// A phone hands a shared file to the installed app as a top-level POST from outside the app.
+// Browsers send only SameSite=None cookies with it, so the session cookie issued at sign-in
+// must be one, and the share must be accepted with exactly that cookie and the fetch metadata
+// of a navigation the user started. Without the cookie, as with the former Lax cookie, the
+// share is not staged, see TestNativeShareAuthenticationAndCrossOriginProtection.
+func TestNativeShareAcceptsTheSessionCookieIssuedAtSignIn(t *testing.T) {
+	harness := newActionTestHarnessWithS3AndEncryption(t, false)
+	useProductionSessionCookies(t, harness)
+	email := "native-share-issued-cookie@example.com"
+	createAccount(t, harness.mainDB, email, "native-share-secret")
+	accountx := harness.mainDB.ReadWriteConn.Account.Query().
+		Where(account.EmailEQ(entx.NewCIText(email))).
+		OnlyX(context.Background())
+
+	issuedCookie := signInAndGetSessionCookie(t, harness, email, "native-share-secret")
+	if issuedCookie.SameSite != http.SameSiteNoneMode || !issuedCookie.Secure || !issuedCookie.HttpOnly {
+		t.Fatalf("issued session cookie: SameSite %v, Secure %t, HttpOnly %t; want None, true, true",
+			issuedCookie.SameSite, issuedCookie.Secure, issuedCookie.HttpOnly)
+	}
+
+	req := newSharedUploadRequest(t, map[string]string{"shared.txt": "shared content"})
+	// a browser sends only the name and value of a cookie
+	req.AddCookie(&http.Cookie{Name: issuedCookie.Name, Value: issuedCookie.Value})
+	req.Header.Set("Origin", "null")
+	req.Header.Set("Sec-Fetch-Site", "none")
+	rr := httptest.NewRecorder()
+	http.NewCrossOriginProtection().Handler(harness.router).ServeHTTP(rr, req)
+
+	if rr.Code != http.StatusFound || !strings.HasPrefix(rr.Header().Get("Location"), "/open-file/select-space/") {
+		t.Fatalf("expected redirect to select-space, got status %d and location %q",
+			rr.Code, rr.Header().Get("Location"))
+	}
+	staged := harness.mainDB.ReadOnlyConn.TemporaryFile.Query().
+		Where(temporaryfile.OwnerID(accountx.ID)).
+		CountX(context.Background())
+	if staged != 1 {
+		t.Fatalf("expected one staged file, got %d", staged)
+	}
+}
+
 func TestNativeShareAuthenticationAndCrossOriginProtection(t *testing.T) {
 	harness := newActionTestHarness(t)
 	email := "native-share-security@example.com"
@@ -239,4 +282,38 @@ func TestNativeShareAuthenticationAndCrossOriginProtection(t *testing.T) {
 			}
 		})
 	}
+}
+
+// useProductionSessionCookies rebuilds the harness with the cookie policy of a production
+// deployment; the harness allows insecure development cookies otherwise.
+func useProductionSessionCookies(t *testing.T, harness *actionTestHarness) {
+	t.Helper()
+	storedConfig := harness.mainDB.ReadOnlyConn.SystemConfig.Query().FirstX(context.Background())
+	harnessConfig := harness.infra.SystemConfig()
+	systemConfig := systemconfigmodel.NewSystemConfig(
+		storedConfig,
+		harnessConfig.IsSaaSModeEnabled(),
+		harnessConfig.CommercialLicenseEnabled(),
+		false,
+		harnessConfig.PublicOrigin(),
+		harnessConfig.WebAuthnRPID(),
+		harnessConfig.WebAuthnRPName(),
+	)
+	harness.infra = common.NewInfra(
+		harness.infra.Renderer(),
+		harness.infra.MetaPath(),
+		harness.infra.FileSystem(),
+		common.NewFileRepository(),
+		harness.infra.PluginRegistry(),
+		systemConfig,
+	)
+	checker := systemstatus.NewSystemStatusChecker(
+		systemConfig,
+		newStubS3Client(t, http.StatusOK),
+		true,
+		harness.infra.FileSystem().IsFileEncryptionDisabled(),
+		false,
+		systemstatus.NewRuntimeStatus(80, harness.metaPath, nil),
+	)
+	useSystemStatusChecker(harness, checker, nil)
 }

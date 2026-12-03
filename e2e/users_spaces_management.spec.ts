@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-import { goToSpaces, goToUsers, loginEmail, openCreateSpaceDialog, openCreateUserDialog, selectOptionByLabel, uniqueSuffix } from "./helpers";
+import {
+	goToSpaces,
+	goToUsers,
+	loginEmail,
+	openCreateSpaceDialog,
+	openCreateUserDialog,
+	rememberSpaceToCreate,
+	selectOptionByLabel,
+	uniqueSuffix,
+} from "./helpers";
 
 test.describe("users and spaces management", () => {
 	test.use({ storageState: "e2e/.auth/admin.json" });
@@ -69,6 +78,7 @@ test.describe("users and spaces management", () => {
 		await page.getByRole("checkbox", { name: "Add me as space owner" }).check();
 		await page.getByRole("checkbox", { name: "Invoice" }).check();
 		await page.getByRole("checkbox", { name: "Receipt" }).check();
+		rememberSpaceToCreate(page, spaceName);
 		await page.getByRole("button", { name: "Create", exact: true }).click();
 
 		await expect(page.getByRole("heading", { name: spaceName })).toBeVisible();
@@ -77,8 +87,9 @@ test.describe("users and spaces management", () => {
 			.getByRole("link")
 			.filter({ has: page.getByRole("heading", { name: spaceName, exact: true }) })
 			.click();
-		await expect(page).toHaveURL(/\/space\/[^/]+\/browse\/$/);
-		await page.goto(page.url().replace(/\/browse\/$/, "/document-types/"));
+		// wide screens open the Filters side sheet by default, which adds side_sheet to the query
+		await expect(page).toHaveURL(/\/space\/[^/]+\/browse\/(\?.*)?$/);
+		await page.goto(page.url().replace(/\/browse\/(\?.*)?$/, "/document-types/"));
 
 		await expect(page).toHaveURL(/\/space\/[^/]+\/document-types\/$/);
 		await expect(page.getByRole("heading", { name: "Invoice" })).toBeVisible();
@@ -95,12 +106,12 @@ test.describe("users and spaces management", () => {
 		const ownerToggle = page.getByRole("checkbox", { name: "Add me as space owner" });
 		await ownerToggle.uncheck();
 		await expect(ownerToggle).not.toBeChecked();
+		rememberSpaceToCreate(page, spaceName);
 		await page.getByRole("button", { name: "Create", exact: true }).click();
 
-		await expect(
-			page
-				.getByRole("link")
-				.filter({ has: page.getByRole("heading", { name: spaceName, exact: true }) }),
-		).toHaveCount(1);
+		const card = page
+			.getByRole("link")
+			.filter({ has: page.getByRole("heading", { name: spaceName, exact: true }) });
+		await expect(card).toHaveCount(1);
 	});
 });

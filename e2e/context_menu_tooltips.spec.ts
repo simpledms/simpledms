@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { fixturePath, goToSpaces, uniqueSuffix } from "./helpers";
+import { fixturePath, goToSpaces, rememberSpaceToCreate, uniqueSuffix } from "./helpers";
 
 async function expandNavigation(page: Page) {
 	const toggle = page.getByRole("button", { name: "Open main menu", exact: true }).first();
@@ -13,6 +13,7 @@ async function createSpace(page: Page) {
 	const name = `E2E Overflow ${uniqueSuffix()}`;
 	await page.getByRole("textbox", { name: "Name", exact: true }).fill(name);
 	await page.getByRole("checkbox", { name: "Add me as space owner" }).check();
+	rememberSpaceToCreate(page, name);
 	await page.getByRole("button", { name: "Create", exact: true }).click();
 	await expect(page.getByRole("dialog")).toHaveCount(0);
 	const heading = page.getByRole("heading", { name, exact: true });
@@ -141,6 +142,67 @@ for (const touch of [false, true]) {
 test.describe("plain tooltips", () => {
 	test.use({ storageState: "e2e/.auth/admin.json" });
 
+	// The browser reports the pointer leaving a hidden tooltip late, for example when the window
+	// gets focus back after Tab moved focus out of the page and Shift+Tab returned it. That must
+	// not cancel the tooltip of the control that just got keyboard focus.
+	test("keyboard focus keeps its tooltip when a hidden tooltip reports the pointer leaving", async ({ page }) => {
+		const card = await createSpace(page);
+		const trigger = card.getByRole("button", { name: "Actions", exact: true });
+		await trigger.scrollIntoViewIfNeeded();
+		await page.mouse.move(0, 0);
+		await trigger.hover();
+		const tooltip = page.getByRole("tooltip");
+		await expect(tooltip).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(tooltip).not.toBeVisible();
+
+		// the events of Shift+Tab back into the page, as Chrome dispatches them
+		await trigger.evaluate(element => {
+			document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true }));
+			(element as HTMLElement).focus();
+			document.getElementById("app-tooltip")!.dispatchEvent(new PointerEvent("pointerout", {
+				bubbles: true,
+				pointerType: "mouse",
+				relatedTarget: document.body,
+			}));
+		});
+		await expect(trigger).toBeFocused();
+		await expect(tooltip).toBeVisible();
+		await expect(tooltip).toHaveText("Actions");
+		// still shown after the delay of a hide the late event might have scheduled
+		await page.waitForTimeout(300);
+		await expect(tooltip).toBeVisible();
+	});
+
+	// Focusing a control scrolls it into view when needed. The scroll that follows must not hide the
+	// keyboard tooltip of that control; the tooltip moves along with it.
+	test("keyboard focus that scrolls its control into view keeps its tooltip", async ({ page }) => {
+		const card = await createSpace(page);
+		const trigger = card.getByRole("button", { name: "Actions", exact: true });
+		await page.setViewportSize({ width: 1440, height: 220 });
+		await page.mouse.move(0, 0);
+		// scroll the card out of view, above the visible part of the page
+		await page.evaluate(() => {
+			for (const element of document.querySelectorAll("*")) element.scrollTop = element.scrollHeight;
+		});
+		await expect(trigger).not.toBeInViewport();
+
+		await trigger.evaluate(element => {
+			document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+			(element as HTMLElement).focus();
+		});
+		await expect(trigger).toBeInViewport();
+		const tooltip = page.getByRole("tooltip");
+		await expect(tooltip).toBeVisible();
+		await expect(tooltip).toHaveText("Actions");
+		// still shown after the scroll events of the focus
+		await page.waitForTimeout(300);
+		await expect(tooltip).toBeVisible();
+		const tip = (await tooltip.boundingBox())!;
+		const control = (await trigger.boundingBox())!;
+		expect(Math.abs(tip.y + tip.height / 2 - (control.y + control.height / 2))).toBeLessThan(80);
+	});
+
 	test("hover, keyboard, Escape, modal and HTMX lifecycle", async ({ page }) => {
 		const card = await createSpace(page);
 		const trigger = card.getByRole("button", { name: "Actions", exact: true });
@@ -175,6 +237,8 @@ test.describe("plain tooltips", () => {
 			element.setAttribute("data-tooltip", "Created: Today\nAuthor: <b>Not markup</b>");
 			element.setAttribute("aria-describedby", "existing-help");
 		});
+		// The dialog can open under the pointer; enter the field from outside, as for the trigger.
+		await page.mouse.move(0, 0);
 		await input.hover();
 		await expect(tooltip).toHaveText("Created: Today\nAuthor: <b>Not markup</b>");
 		await expect(tooltip.locator("b")).toHaveCount(0);
@@ -185,14 +249,21 @@ test.describe("plain tooltips", () => {
 		await expect(input).toHaveAttribute("aria-describedby", "existing-help");
 		await dialog.getByRole("button", { name: "Save", exact: true }).click();
 		await expect(dialog).not.toBeVisible();
-		await trigger.hover();
-		await expect(tooltip).toBeVisible();
-		await page.setViewportSize({ width: 390, height: 844 });
-		await expect(tooltip).not.toBeVisible();
+		// Saving replaces the cards; finish scrolling to the new trigger before entering it.
 		await trigger.scrollIntoViewIfNeeded();
 		await page.mouse.move(0, 0);
 		await trigger.hover();
 		await expect(tooltip).toBeVisible();
+		await page.setViewportSize({ width: 390, height: 844 });
+		await expect(tooltip).not.toBeVisible();
+		// After the resize, a scroll event sometimes follows entering the control (about 1 in 100
+		// runs with 12 workers, cause unknown) and hides its tooltip as designed; enter it again.
+		await expect(async () => {
+			await trigger.scrollIntoViewIfNeeded();
+			await page.mouse.move(0, 0);
+			await trigger.hover();
+			await expect(tooltip).toBeVisible({ timeout: 1_000 });
+		}).toPass({ timeout: 10_000 });
 		const rect = await tooltip.boundingBox();
 		expect(rect!.x).toBeGreaterThanOrEqual(8);
 		expect(rect!.x + rect!.width).toBeLessThanOrEqual(382);

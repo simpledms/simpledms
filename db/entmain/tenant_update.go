@@ -254,6 +254,26 @@ func (_u *TenantUpdate) SetNillableVatID(v *string) *TenantUpdate {
 	return _u
 }
 
+// SetInvoiceChargesAcceptedAt sets the "invoice_charges_accepted_at" field.
+func (_u *TenantUpdate) SetInvoiceChargesAcceptedAt(v time.Time) *TenantUpdate {
+	_u.mutation.SetInvoiceChargesAcceptedAt(v)
+	return _u
+}
+
+// SetNillableInvoiceChargesAcceptedAt sets the "invoice_charges_accepted_at" field if the given value is not nil.
+func (_u *TenantUpdate) SetNillableInvoiceChargesAcceptedAt(v *time.Time) *TenantUpdate {
+	if v != nil {
+		_u.SetInvoiceChargesAcceptedAt(*v)
+	}
+	return _u
+}
+
+// ClearInvoiceChargesAcceptedAt clears the value of the "invoice_charges_accepted_at" field.
+func (_u *TenantUpdate) ClearInvoiceChargesAcceptedAt() *TenantUpdate {
+	_u.mutation.ClearInvoiceChargesAcceptedAt()
+	return _u
+}
+
 // SetTermsOfServiceAccepted sets the "terms_of_service_accepted" field.
 func (_u *TenantUpdate) SetTermsOfServiceAccepted(v time.Time) *TenantUpdate {
 	_u.mutation.SetTermsOfServiceAccepted(v)
@@ -640,6 +660,12 @@ func (_u *TenantUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.VatID(); ok {
 		_spec.SetField(tenant.FieldVatID, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.InvoiceChargesAcceptedAt(); ok {
+		_spec.SetField(tenant.FieldInvoiceChargesAcceptedAt, field.TypeTime, value)
+	}
+	if _u.mutation.InvoiceChargesAcceptedAtCleared() {
+		_spec.ClearField(tenant.FieldInvoiceChargesAcceptedAt, field.TypeTime)
 	}
 	if value, ok := _u.mutation.TermsOfServiceAccepted(); ok {
 		_spec.SetField(tenant.FieldTermsOfServiceAccepted, field.TypeTime, value)
@@ -1082,6 +1108,26 @@ func (_u *TenantUpdateOne) SetNillableVatID(v *string) *TenantUpdateOne {
 	return _u
 }
 
+// SetInvoiceChargesAcceptedAt sets the "invoice_charges_accepted_at" field.
+func (_u *TenantUpdateOne) SetInvoiceChargesAcceptedAt(v time.Time) *TenantUpdateOne {
+	_u.mutation.SetInvoiceChargesAcceptedAt(v)
+	return _u
+}
+
+// SetNillableInvoiceChargesAcceptedAt sets the "invoice_charges_accepted_at" field if the given value is not nil.
+func (_u *TenantUpdateOne) SetNillableInvoiceChargesAcceptedAt(v *time.Time) *TenantUpdateOne {
+	if v != nil {
+		_u.SetInvoiceChargesAcceptedAt(*v)
+	}
+	return _u
+}
+
+// ClearInvoiceChargesAcceptedAt clears the value of the "invoice_charges_accepted_at" field.
+func (_u *TenantUpdateOne) ClearInvoiceChargesAcceptedAt() *TenantUpdateOne {
+	_u.mutation.ClearInvoiceChargesAcceptedAt()
+	return _u
+}
+
 // SetTermsOfServiceAccepted sets the "terms_of_service_accepted" field.
 func (_u *TenantUpdateOne) SetTermsOfServiceAccepted(v time.Time) *TenantUpdateOne {
 	_u.mutation.SetTermsOfServiceAccepted(v)
@@ -1498,6 +1544,12 @@ func (_u *TenantUpdateOne) sqlSave(ctx context.Context) (_node *Tenant, err erro
 	}
 	if value, ok := _u.mutation.VatID(); ok {
 		_spec.SetField(tenant.FieldVatID, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.InvoiceChargesAcceptedAt(); ok {
+		_spec.SetField(tenant.FieldInvoiceChargesAcceptedAt, field.TypeTime, value)
+	}
+	if _u.mutation.InvoiceChargesAcceptedAtCleared() {
+		_spec.ClearField(tenant.FieldInvoiceChargesAcceptedAt, field.TypeTime)
 	}
 	if value, ok := _u.mutation.TermsOfServiceAccepted(); ok {
 		_spec.SetField(tenant.FieldTermsOfServiceAccepted, field.TypeTime, value)

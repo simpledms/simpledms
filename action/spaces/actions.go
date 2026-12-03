@@ -8,7 +8,8 @@ import (
 )
 
 type Actions struct {
-	SpaceCardsPartial *SpaceCardsPartial
+	SpaceCardsPartial       *SpaceCardsPartial
+	SpaceContextMenuPartial *SpaceContextMenuPartial
 
 	CreateSpaceCmd    *CreateSpaceCmd
 	CreateSpaceDialog *CreateSpaceDialog
@@ -20,7 +21,8 @@ func NewActions(infra *common.Infra) *Actions {
 	actions := new(Actions)
 
 	*actions = Actions{
-		SpaceCardsPartial: NewSpaceCardsPartial(infra, actions),
+		SpaceCardsPartial:       NewSpaceCardsPartial(infra, actions),
+		SpaceContextMenuPartial: NewSpaceContextMenuPartial(infra, actions),
 
 		CreateSpaceCmd:    NewCreateSpaceCmd(infra, actions),
 		CreateSpaceDialog: NewCreateSpaceDialog(infra, actions),

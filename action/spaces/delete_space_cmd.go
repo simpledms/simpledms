@@ -1,15 +1,19 @@
 package spaces
 
 import (
+	"net/http"
+
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/db/entx"
 	spacemodel "github.com/simpledms/simpledms/model/tenant/space"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
+	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -48,6 +52,9 @@ func (qq *DeleteSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 		Where(space.PublicID(entx.NewCIText(data.SpaceID))).
 		Only(ctx)
 	if err != nil {
+		if enttenant.IsNotFound(err) {
+			return e.NewHTTPErrorf(http.StatusNotFound, "Space not found.")
+		}
 		return err
 	}
 

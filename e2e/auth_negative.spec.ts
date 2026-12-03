@@ -16,7 +16,7 @@ test("rejects invalid credentials with safe error message", async ({ page }) => 
 	await submitSignIn(page, `e2e-unknown-${uniqueSuffix()}@example.com`, "wrong-password");
 
 	await expect(page).toHaveURL(/\/$/);
-	await expect(page.getByRole("heading", { name: "Sign in | SimpleDMS" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Sign in", exact: true })).toBeVisible();
 	await expect(page.getByText("Invalid credentials. Please try again.")).toBeVisible();
 });
 
@@ -39,5 +39,5 @@ test("rate-limits repeated failed logins", { tag: "@state" }, async ({ page }) =
 	const response = await submitSignIn(page, loginEmail, "wrong-password-1");
 
 	expect(response.status()).toBe(401);
-	await expect(page.getByText(/Too many login attempts\. Please try again in \d+ seconds\./)).toBeVisible();
+	await expect(page.getByText(/Too many sign-in attempts\. Please try again in \d+ seconds\./)).toBeVisible();
 });

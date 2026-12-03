@@ -11410,6 +11410,7 @@ type TenantMutation struct {
 	country                         *country.Country
 	plan                            *plan.Plan
 	vat_id                          *string
+	invoice_charges_accepted_at     *time.Time
 	terms_of_service_accepted       *time.Time
 	privacy_policy_accepted         *time.Time
 	two_factor_auth_enforced        *bool
@@ -12241,6 +12242,55 @@ func (m *TenantMutation) ResetVatID() {
 	m.vat_id = nil
 }
 
+// SetInvoiceChargesAcceptedAt sets the "invoice_charges_accepted_at" field.
+func (m *TenantMutation) SetInvoiceChargesAcceptedAt(t time.Time) {
+	m.invoice_charges_accepted_at = &t
+}
+
+// InvoiceChargesAcceptedAt returns the value of the "invoice_charges_accepted_at" field in the mutation.
+func (m *TenantMutation) InvoiceChargesAcceptedAt() (r time.Time, exists bool) {
+	v := m.invoice_charges_accepted_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldInvoiceChargesAcceptedAt returns the old "invoice_charges_accepted_at" field's value of the Tenant entity.
+// If the Tenant object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TenantMutation) OldInvoiceChargesAcceptedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldInvoiceChargesAcceptedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldInvoiceChargesAcceptedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldInvoiceChargesAcceptedAt: %w", err)
+	}
+	return oldValue.InvoiceChargesAcceptedAt, nil
+}
+
+// ClearInvoiceChargesAcceptedAt clears the value of the "invoice_charges_accepted_at" field.
+func (m *TenantMutation) ClearInvoiceChargesAcceptedAt() {
+	m.invoice_charges_accepted_at = nil
+	m.clearedFields[tenant.FieldInvoiceChargesAcceptedAt] = struct{}{}
+}
+
+// InvoiceChargesAcceptedAtCleared returns if the "invoice_charges_accepted_at" field was cleared in this mutation.
+func (m *TenantMutation) InvoiceChargesAcceptedAtCleared() bool {
+	_, ok := m.clearedFields[tenant.FieldInvoiceChargesAcceptedAt]
+	return ok
+}
+
+// ResetInvoiceChargesAcceptedAt resets all changes to the "invoice_charges_accepted_at" field.
+func (m *TenantMutation) ResetInvoiceChargesAcceptedAt() {
+	m.invoice_charges_accepted_at = nil
+	delete(m.clearedFields, tenant.FieldInvoiceChargesAcceptedAt)
+}
+
 // SetTermsOfServiceAccepted sets the "terms_of_service_accepted" field.
 func (m *TenantMutation) SetTermsOfServiceAccepted(t time.Time) {
 	m.terms_of_service_accepted = &t
@@ -12864,7 +12914,7 @@ func (m *TenantMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TenantMutation) Fields() []string {
-	fields := make([]string, 0, 26)
+	fields := make([]string, 0, 27)
 	if m.created_at != nil {
 		fields = append(fields, tenant.FieldCreatedAt)
 	}
@@ -12918,6 +12968,9 @@ func (m *TenantMutation) Fields() []string {
 	}
 	if m.vat_id != nil {
 		fields = append(fields, tenant.FieldVatID)
+	}
+	if m.invoice_charges_accepted_at != nil {
+		fields = append(fields, tenant.FieldInvoiceChargesAcceptedAt)
 	}
 	if m.terms_of_service_accepted != nil {
 		fields = append(fields, tenant.FieldTermsOfServiceAccepted)
@@ -12987,6 +13040,8 @@ func (m *TenantMutation) Field(name string) (ent.Value, bool) {
 		return m.Plan()
 	case tenant.FieldVatID:
 		return m.VatID()
+	case tenant.FieldInvoiceChargesAcceptedAt:
+		return m.InvoiceChargesAcceptedAt()
 	case tenant.FieldTermsOfServiceAccepted:
 		return m.TermsOfServiceAccepted()
 	case tenant.FieldPrivacyPolicyAccepted:
@@ -13048,6 +13103,8 @@ func (m *TenantMutation) OldField(ctx context.Context, name string) (ent.Value, 
 		return m.OldPlan(ctx)
 	case tenant.FieldVatID:
 		return m.OldVatID(ctx)
+	case tenant.FieldInvoiceChargesAcceptedAt:
+		return m.OldInvoiceChargesAcceptedAt(ctx)
 	case tenant.FieldTermsOfServiceAccepted:
 		return m.OldTermsOfServiceAccepted(ctx)
 	case tenant.FieldPrivacyPolicyAccepted:
@@ -13199,6 +13256,13 @@ func (m *TenantMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetVatID(v)
 		return nil
+	case tenant.FieldInvoiceChargesAcceptedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetInvoiceChargesAcceptedAt(v)
+		return nil
 	case tenant.FieldTermsOfServiceAccepted:
 		v, ok := value.(time.Time)
 		if !ok {
@@ -13312,6 +13376,9 @@ func (m *TenantMutation) ClearedFields() []string {
 	if m.FieldCleared(tenant.FieldDeletedAt) {
 		fields = append(fields, tenant.FieldDeletedAt)
 	}
+	if m.FieldCleared(tenant.FieldInvoiceChargesAcceptedAt) {
+		fields = append(fields, tenant.FieldInvoiceChargesAcceptedAt)
+	}
 	if m.FieldCleared(tenant.FieldMaxUploadSizeMibOverride) {
 		fields = append(fields, tenant.FieldMaxUploadSizeMibOverride)
 	}
@@ -13349,6 +13416,9 @@ func (m *TenantMutation) ClearField(name string) error {
 		return nil
 	case tenant.FieldDeletedAt:
 		m.ClearDeletedAt()
+		return nil
+	case tenant.FieldInvoiceChargesAcceptedAt:
+		m.ClearInvoiceChargesAcceptedAt()
 		return nil
 	case tenant.FieldMaxUploadSizeMibOverride:
 		m.ClearMaxUploadSizeMibOverride()
@@ -13423,6 +13493,9 @@ func (m *TenantMutation) ResetField(name string) error {
 		return nil
 	case tenant.FieldVatID:
 		m.ResetVatID()
+		return nil
+	case tenant.FieldInvoiceChargesAcceptedAt:
+		m.ResetInvoiceChargesAcceptedAt()
 		return nil
 	case tenant.FieldTermsOfServiceAccepted:
 		m.ResetTermsOfServiceAccepted()

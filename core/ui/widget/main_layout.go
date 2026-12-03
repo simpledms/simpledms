@@ -11,6 +11,11 @@ type MainLayout struct {
 	Sheet IWidget
 }
 
+// NavigationRailWidget returns the rail, or nil, for responses that render only the rail.
+func (qq *MainLayout) NavigationRailWidget() *NavigationRail {
+	return qq.Navigation
+}
+
 func (qq *MainLayout) IsTenantInMaintenanceMode() bool {
 	ctx := qq.GetContext()
 	return ctx.IsTenantCtx() && ctx.TenantCtx().Tenant.MaintenanceModeEnabledAt != nil

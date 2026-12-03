@@ -11,7 +11,10 @@ npm run test:e2e
 ```
 
 Tests run in parallel (25% of CPU cores, 2 on CI); override with `--workers=<n>`. Each test creates
-its own uniquely named spaces and files. Tests tagged `@state` change the shared account or app
+its own uniquely named spaces and files. Tests record each Space with `rememberSpaceToCreate`
+before they create it, and the global teardown deletes them by name after the run, also when a
+test failed, so repeated runs don't fill the account. Spaces it cannot delete because the session expired stay recorded in
+`e2e/.auth/created-spaces.jsonl` and are deleted after the next run. Tests tagged `@state` change the shared account or app
 state, so they run in the `chromium-state` project, one at a time, after all other tests passed.
 Running only that project (`--project=chromium-state`) also runs all other tests first; add
 `--no-deps` to skip them.
@@ -33,7 +36,7 @@ The user used for testing must have the `admin` role and have English as default
 
 - `E2E_BASE_URL`: Base URL for the app under test. Default: `https://localhost:7003`
 - `E2E_LOGIN_EMAIL`: Login email used by the global setup and auth helpers. Default: `dev+admin@simpledms.app`
-- `E2E_LOGIN_PASSWORD`: Login password used by the global setup and auth helpers. Default: `12345678`
+- `E2E_LOGIN_PASSWORD`: Login password used by the global setup and auth helpers. Passwords need at least 12 characters. Default: `123456789012`
 - `E2E_ALLOW_STATE_MUTATION`: Set to `1` to run state-mutating tests (for example, successful password/passphrase updates). These tests can change the login password used by later runs. Default: not enabled
 
 Example:
@@ -48,19 +51,14 @@ E2E_ALLOW_STATE_MUTATION=1 npm run test:e2e
 npx playwright test e2e/native_share.spec.ts --project=chromium
 ```
 
-This suite submits real multipart browser navigations using the served manifest,
+This suite submits a real multipart browser navigation using the served manifest,
 selects a newly created Space, and verifies the shared file appears in its Inbox.
-It also tests a cross-site submission using the app-issued session cookie and a
-deliberately Lax-cookie control that reproduces the redirect to the dashboard.
 
-Run against a production-mode HTTPS instance with working S3 storage and the usual
-E2E account. The two cross-site cases explicitly skip insecure development cookies;
-they do not skip secure cookies with an incorrect SameSite policy. The mobile
-same-origin upload journey runs in either mode.
-
-The cross-site cases let Chromium compute the Cookie header, then adapt only
-Origin and Fetch Metadata to model a native share navigation. They do not invoke
-the phone's OS share sheet; that integration still needs a real-device check.
+Cross-site delivery with the production session cookie, and the redirect when the
+cookie is missing, are tested on the server (`TestNativeShareAcceptsTheSessionCookieIssuedAtSignIn`
+and `TestNativeShareAuthenticationAndCrossOriginProtection` in `server/`), because
+Playwright cannot set the fetch metadata of an OS share navigation. The phone's OS
+share sheet still needs a real-device check.
 
 ## Maintenance unlock
 

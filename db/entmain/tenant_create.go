@@ -253,6 +253,20 @@ func (_c *TenantCreate) SetNillableVatID(v *string) *TenantCreate {
 	return _c
 }
 
+// SetInvoiceChargesAcceptedAt sets the "invoice_charges_accepted_at" field.
+func (_c *TenantCreate) SetInvoiceChargesAcceptedAt(v time.Time) *TenantCreate {
+	_c.mutation.SetInvoiceChargesAcceptedAt(v)
+	return _c
+}
+
+// SetNillableInvoiceChargesAcceptedAt sets the "invoice_charges_accepted_at" field if the given value is not nil.
+func (_c *TenantCreate) SetNillableInvoiceChargesAcceptedAt(v *time.Time) *TenantCreate {
+	if v != nil {
+		_c.SetInvoiceChargesAcceptedAt(*v)
+	}
+	return _c
+}
+
 // SetTermsOfServiceAccepted sets the "terms_of_service_accepted" field.
 func (_c *TenantCreate) SetTermsOfServiceAccepted(v time.Time) *TenantCreate {
 	_c.mutation.SetTermsOfServiceAccepted(v)
@@ -700,6 +714,10 @@ func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.VatID(); ok {
 		_spec.SetField(tenant.FieldVatID, field.TypeString, value)
 		_node.VatID = value
+	}
+	if value, ok := _c.mutation.InvoiceChargesAcceptedAt(); ok {
+		_spec.SetField(tenant.FieldInvoiceChargesAcceptedAt, field.TypeTime, value)
+		_node.InvoiceChargesAcceptedAt = &value
 	}
 	if value, ok := _c.mutation.TermsOfServiceAccepted(); ok {
 		_spec.SetField(tenant.FieldTermsOfServiceAccepted, field.TypeTime, value)

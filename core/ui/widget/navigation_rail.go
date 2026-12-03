@@ -5,6 +5,9 @@ const (
 	MaxCollapsedNavigationRailItems = 7
 )
 
+// NavigationRailID is the ID of the rail's element, which is also the bar on small screens.
+const NavigationRailID = "navigationRailAndBar"
+
 type NavigationRail struct {
 	Widget[NavigationRail]
 	HTMXAttrs

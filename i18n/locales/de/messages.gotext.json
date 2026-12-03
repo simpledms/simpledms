@@ -8889,6 +8889,13 @@
             "fuzzy": true
         },
         {
+            "id": "Space not found.",
+            "message": "Space not found.",
+            "translation": "Space nicht gefunden.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Delete this Space?",
             "message": "Delete this Space?",
             "translation": "Diesen Space löschen?",
@@ -10726,6 +10733,20 @@
             "id": "Change plan",
             "message": "Change plan",
             "translation": "Plan ändern",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Accept charges by invoice",
+            "message": "Accept charges by invoice",
+            "translation": "Verrechnung per Rechnung akzeptieren",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please accept that paid plans are charged by invoice.",
+            "message": "Please accept that paid plans are charged by invoice.",
+            "translation": "Bitte akzeptiere, dass kostenpflichtige Pläne per Rechnung verrechnet werden.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },

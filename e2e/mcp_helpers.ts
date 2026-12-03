@@ -1,6 +1,6 @@
 import { expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
-import { fixturePath, goToSpaces, selectNavigationSection } from "./helpers";
+import { fixturePath, goToSpaces, rememberSpaceToCreate, selectNavigationSection } from "./helpers";
 
 export async function openNavigation(page: Page) {
 	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
@@ -15,6 +15,7 @@ export async function prepareInbox(page: Page, spaceName: string, documentTypes:
 	for (const documentType of documentTypes) {
 		await page.getByRole("checkbox", { name: documentType, exact: true }).check();
 	}
+	rememberSpaceToCreate(page, spaceName);
 	await page.getByRole("button", { name: "Create", exact: true }).click();
 	await page.getByRole("heading", { name: spaceName, exact: true }).click();
 	// wide screens open the Filters side sheet by default, which adds side_sheet to the query

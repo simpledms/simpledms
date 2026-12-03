@@ -177,6 +177,10 @@
     container-type: inline-size;
     container-name: list;
   }
+  .\@container\/list-detail {
+    container-type: inline-size;
+    container-name: list-detail;
+  }
   .\@container\/list-item {
     container-type: inline-size;
     container-name: list-item;
@@ -2464,21 +2468,6 @@
       --tw-drop-shadow:  ;
       filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
     }
-    .group-has-\[\.js-detail-content\>div\]\/list-detail\:lg\:block:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
-      display: block;
-    }
-    .group-has-\[\.js-detail-content\>div\]\/list-detail\:lg\:max-w-xs:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
-      max-width: var(--container-xs);
-    }
-    .group-has-\[\.js-detail-content\>div\]\/list-detail\:lg\:border-r:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
-      border-right-style: var(--tw-border-style);
-      border-right-width: 1px;
-    }
-  }
-  @media (width >= 1600px) {
-    .group-has-\[\.js-detail-content\>div\]\/list-detail\:xl\:max-w-md:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
-      max-width: var(--container-md);
-    }
   }
   @media (width >= 1930px) {
     .\32 xl\:-mt-1 {
@@ -2486,6 +2475,23 @@
     }
     .\32 xl\:columns-3 {
       columns: 3;
+    }
+  }
+  @container list-detail (width >= 45rem) {
+    .group-has-\[\.js-detail-content\>div\]\/list-detail\:\@min-\[45rem\]\/list-detail\:block:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
+      display: block;
+    }
+    .group-has-\[\.js-detail-content\>div\]\/list-detail\:\@min-\[45rem\]\/list-detail\:max-w-xs:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
+      max-width: var(--container-xs);
+    }
+    .group-has-\[\.js-detail-content\>div\]\/list-detail\:\@min-\[45rem\]\/list-detail\:border-r:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
+      border-right-style: var(--tw-border-style);
+      border-right-width: 1px;
+    }
+  }
+  @container list-detail (width >= 75rem) {
+    .group-has-\[\.js-detail-content\>div\]\/list-detail\:\@min-\[75rem\]\/list-detail\:max-w-md:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
+      max-width: var(--container-md);
     }
   }
   .\[\&_\[data-selected\=true\]_i\]\:text-on-secondary-container [data-selected=true] i {

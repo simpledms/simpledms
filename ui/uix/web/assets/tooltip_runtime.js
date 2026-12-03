@@ -48,6 +48,9 @@
 		tooltip.style.left = '0px';
 		tooltip.style.top = '0px';
 		tooltip.showPopover();
+		position(trigger);
+	};
+	const position = trigger => {
 		const rect = trigger.getBoundingClientRect();
 		const tip = tooltip.getBoundingClientRect();
 		const clamp = (value, max) => Math.max(8, Math.min(value, max));
@@ -76,6 +79,9 @@
 		if (trigger) scheduleShow(trigger, 450);
 	});
 	document.addEventListener('pointerout', event => {
+		// A hidden tooltip can report the pointer leaving it late, for example when the window
+		// gets focus back; leaving it then must not cancel the next tooltip about to be shown.
+		if (tooltip.contains(event.target) && !tooltip.matches(':popover-open')) return;
 		const trigger = findTrigger(event.target);
 		if (trigger?.contains(event.relatedTarget) || tooltip.contains(event.relatedTarget)) return;
 		// Keep keyboard descriptions visible until focus leaves the control.
@@ -106,7 +112,18 @@
 	document.addEventListener('click', hide, true);
 	document.addEventListener('contextmenu', hide, true);
 	document.addEventListener('scroll', event => {
-		if (!tooltip.contains(event.target)) hide();
+		if (tooltip.contains(event.target)) return;
+		// Focusing a control scrolls it into view when needed, and the scroll event follows the
+		// focus. Keep the keyboard description of that control and move it along.
+		const focusedTrigger = isKeyboardNavigation ? findTrigger(document.activeElement) : null;
+		if (!focusedTrigger || (activeTrigger && activeTrigger !== focusedTrigger)) {
+			hide();
+			return;
+		}
+		if (activeTrigger !== focusedTrigger) return; // its description is about to be shown
+		const rect = focusedTrigger.getBoundingClientRect();
+		if (rect.bottom < 0 || rect.top > window.innerHeight) hide();
+		else position(focusedTrigger);
 	}, true);
 	document.addEventListener('beforetoggle', event => {
 		if (event.target !== tooltip) hide();
