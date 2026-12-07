@@ -16,10 +16,6 @@ import (
 
 const passkeyRecoveryCodesDialogID = "passkeyRecoveryCodesDialog"
 
-type PasskeyRecoveryCodesDialogData struct {
-	Token string `validate:"required"`
-}
-
 type PasskeyRecoveryCodesDialog struct {
 	infra   *common.Infra
 	actions *Actions

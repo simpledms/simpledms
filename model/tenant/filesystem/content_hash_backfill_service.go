@@ -35,7 +35,7 @@ func (qq *ContentHashBackfillService) RunTenant(
 	loadIdentity func() (*age.X25519Identity, error),
 	config ContentHashBackfillConfig,
 ) (*ContentHashBackfillResult, error) {
-	ctx = privacy.DecisionContext(ctx, privacy.Allow)
+	bypassCtx := privacy.DecisionContext(ctx, privacy.Allow)
 
 	if config.MaxFilesPerRun <= 0 {
 		config.MaxFilesPerRun = 1
@@ -49,7 +49,7 @@ func (qq *ContentHashBackfillService) RunTenant(
 		).
 		Order(storedfile.ByID(sql.OrderAsc())).
 		Limit(config.MaxFilesPerRun).
-		All(ctx)
+		All(bypassCtx)
 	if err != nil {
 		log.Println(err)
 		return nil, err
@@ -71,7 +71,7 @@ func (qq *ContentHashBackfillService) RunTenant(
 			log.Println(err)
 			return nil, err
 		}
-		contentSHA256, processedBytes, err := qq.calculateContentSHA256(ctx, tenantIdentity, filex)
+		contentSHA256, processedBytes, err := qq.calculateContentSHA256(bypassCtx, tenantIdentity, filex)
 		if err != nil {
 			log.Println(err)
 			continue
@@ -83,7 +83,7 @@ func (qq *ContentHashBackfillService) RunTenant(
 				storedfile.ContentSha256IsNil(),
 			).
 			SetContentSha256(contentSHA256).
-			Exec(ctx)
+			Exec(bypassCtx)
 		if err != nil {
 			log.Println(err)
 			continue

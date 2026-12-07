@@ -11,11 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type EditPropertyAttributeCmdData struct {
-	ID           int64 `form_attr_type:"hidden"`
-	IsNameGiving bool
-}
-
 type EditPropertyAttributeCmd struct {
 	infra   *common.Infra
 	actions *Actions

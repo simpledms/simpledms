@@ -12,8 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type PasskeyRegisterFinishCmdData struct{}
-
 type PasskeyRegisterFinishCmd struct {
 	infra          *common.Infra
 	actions        *Actions

@@ -15,12 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileVersionPreviewDialogData struct {
-	FileID        string
-	VersionNumber string
-	PreviewTab    string
-}
-
 type FileVersionPreviewDialog struct {
 	infra   *common.Infra
 	actions *Actions

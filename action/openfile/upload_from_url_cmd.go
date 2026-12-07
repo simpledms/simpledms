@@ -15,12 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type UploadFromURLCmdData struct {
-	URL          string `form:"url" validate:"required"`
-	Source       string `form:"source"`
-	PermissionID string `form:"permission_id"`
-}
-
 type UploadFromURLCmd struct {
 	uploadFromURLService *temporaryfilemodel.UploadFromURLService
 	*actionx.Config

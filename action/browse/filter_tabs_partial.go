@@ -23,11 +23,6 @@ const (
 	filterTabFileTypes    = "file-types"
 )
 
-type FilterTabsPartialData struct {
-	CurrentDirID string
-	ActiveTab    string
-}
-
 type FilterTabsPartial struct {
 	infra   *common.Infra
 	actions *Actions

@@ -23,10 +23,6 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type TrashListPartialData struct {
-	SelectedFileID string
-}
-
 type TrashListPartial struct {
 	infra   *common.Infra
 	actions *Actions

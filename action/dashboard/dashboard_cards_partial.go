@@ -22,9 +22,6 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type DashboardCardsPartialData struct {
-}
-
 type DashboardCardsPartial struct {
 	infra   *common.Infra
 	actions *Actions

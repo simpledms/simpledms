@@ -9,7 +9,6 @@ import (
 	"strconv"
 	"strings"
 
-	commonaction "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
@@ -79,7 +78,7 @@ func (qq *Preview) OriginalSourceHandler(
 
 	rw.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	rw.Header().Set("Content-Disposition", "inline")
-	commonaction.SetDownloadSecurityHeaders(rw.Header(), "text/plain; charset=utf-8", true)
+	httpx.SetDownloadSecurityHeaders(rw.Header(), "text/plain; charset=utf-8", true)
 	rw.WriteHeader(http.StatusOK)
 	if _, err := io.Copy(rw, openedFile); err != nil {
 		return e.NewHTTPErrorf(http.StatusInternalServerError, "Could not read file.")
@@ -140,7 +139,7 @@ func (qq *Preview) streamPDF(
 		filename = "preview.pdf"
 	}
 	rw.Header().Set("Content-Type", "application/pdf")
-	commonaction.SetDownloadSecurityHeaders(rw.Header(), "application/pdf", !attachment)
+	httpx.SetDownloadSecurityHeaders(rw.Header(), "application/pdf", !attachment)
 	if preview.Size > 0 {
 		rw.Header().Set("Content-Length", strconv.FormatInt(preview.Size, 10))
 	}

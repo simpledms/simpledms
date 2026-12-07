@@ -13,20 +13,10 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FilePartialData struct {
-	FileID string
-}
-
 type FilePartial struct {
 	infra   *common.Infra
 	actions *Actions
 	*actionx.Config
-}
-
-type FilePartialState struct {
-	// ListFilesPartialState
-	ActiveTab  string `url:"tab,omitempty"`
-	PreviewTab string `url:"preview_tab,omitempty"`
 }
 
 func NewFilePartial(infra *common.Infra, actions *Actions) *FilePartial {

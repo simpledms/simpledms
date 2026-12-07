@@ -12,9 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type PropertyListPartialData struct {
-}
-
 type PropertyListPartial struct {
 	infra   *common.Infra
 	actions *Actions

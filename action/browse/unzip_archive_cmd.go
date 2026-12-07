@@ -12,34 +12,16 @@ import (
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/model/main/common/filesource"
-	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
-	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/txx"
-	"github.com/simpledms/simpledms/util/uploadx"
 )
-
-type unzipPreparedEntry struct {
-	zipFile  *zip.File
-	prepared *filesystem.PreparedUpload
-	result   *filesystem.PreparedUploadResult
-}
-
-type UnzipArchiveCmdData struct {
-	// TODO show warning that flatten if not in folder mode
-	// TODO extracted in current folder
-	FileID          string `validate:"required" form_attr_type:"hidden"`
-	DeleteOnSuccess bool
-	// TargetDirID string // TODO only in FolderMode
-	// Flat
-}
 
 type UnzipArchiveCmd struct {
 	infra   *common.Infra
@@ -208,10 +190,7 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 			}
 
 			filename := filepath.Base(zippedFile.Name)
-			if err := fileutil.EnsureFileDoesNotExist(writeCtx, filename, fileParentID, false); err != nil {
-				return nil, err
-			}
-
+			// refuses a name that already exists in the folder
 			prepared, err := qq.infra.FileSystem().PrepareFileUploadWithSource(
 				writeCtx,
 				filename,
@@ -265,7 +244,7 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 
 		for _, entry := range preparedEntries {
 			cleanup := entry.result != nil
-			uploadx.HandleStoredFileUploadFailure(ctx.SpaceCtx(), qq.infra.FileSystem(), entry.prepared, nil, cleanup)
+			qq.infra.FileSystem().HandlePreparedUploadFailure(ctx.SpaceCtx(), entry.prepared, nil, cleanup)
 		}
 
 	} else {
@@ -294,7 +273,7 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 			log.Println(err)
 			for _, entry := range preparedEntries {
 				cleanup := entry.result != nil
-				uploadx.HandleStoredFileUploadFailure(ctx.SpaceCtx(), qq.infra.FileSystem(), entry.prepared, nil, cleanup)
+				qq.infra.FileSystem().HandlePreparedUploadFailure(ctx.SpaceCtx(), entry.prepared, nil, cleanup)
 			}
 			hasErr = true
 		}

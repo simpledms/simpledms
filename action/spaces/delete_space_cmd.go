@@ -17,10 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DeleteSpaceCmdData struct {
-	SpaceID string `validate:"required" form_attr_type:"hidden"`
-}
-
 type DeleteSpaceCmd struct {
 	infra   *common.Infra
 	actions *Actions

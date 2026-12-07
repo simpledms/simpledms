@@ -16,12 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ChangePasswordCmdData struct {
-	CurrentOrTemporaryPassword string `validate:"required" form_attr_type:"password"`
-	NewPassword                string `validate:"required" form_attr_type:"password"`
-	ConfirmPassword            string `validate:"required" form_attr_type:"password"`
-}
-
 type ChangePasswordCmd struct {
 	infra   *common.Infra
 	actions *Actions

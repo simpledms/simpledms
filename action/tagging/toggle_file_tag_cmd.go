@@ -13,11 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ToggleFileTagCmdData struct {
-	FileID int64
-	TagID  int64
-}
-
 // this is just a command, not a component
 type ToggleFileTagCmd struct {
 	infra   *common.Infra

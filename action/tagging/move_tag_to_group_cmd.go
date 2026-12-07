@@ -14,11 +14,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type MoveTagToGroupCmdData struct {
-	TagID      int64 `form_attr_type:"hidden"`
-	GroupTagID int64 `form_attr_type:"hidden"`
-}
-
 type MoveTagToGroupCmd struct {
 	infra   *common.Infra
 	actions *Actions

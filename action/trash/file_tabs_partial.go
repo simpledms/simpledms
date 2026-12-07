@@ -13,16 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileTabsPartialState struct {
-	ActiveTab       string `url:"tab,omitempty"`
-	ActiveSideSheet string `url:"side_sheet,omitempty"`
-}
-
-type FileTabsPartialData struct {
-	FileID    string
-	ActiveTab string
-}
-
 type FileTabsPartial struct {
 	infra   *common.Infra
 	actions *Actions

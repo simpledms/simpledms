@@ -1,0 +1,20 @@
+name: 'Architecture'
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fitness-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27'
+      # The checks parse the sources only; they need neither cgo nor the development services.
+      - name: Run fitness functions
+        run: go test ./architecture

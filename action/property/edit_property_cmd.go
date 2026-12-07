@@ -11,14 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type EditPropertyCmdData struct {
-	PropertyID int64  `validate:"required" form_attr_type:"hidden"`
-	Name       string `validate:"required"`
-	// don't allow to change type because that would mess with (corrupt)
-	// values if already assigned to files
-	Unit string // TODO show only for Types where it makes sense
-}
-
 type EditPropertyCmd struct {
 	infra   *common.Infra
 	actions *Actions

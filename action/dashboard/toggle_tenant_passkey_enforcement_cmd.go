@@ -19,11 +19,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ToggleTenantPasskeyEnforcementCmdData struct {
-	TenantID        string `validate:"required" form_attr_type:"hidden"`
-	EnforcePasskeys bool   `form_attr_type:"hidden"`
-}
-
 type ToggleTenantPasskeyEnforcementCmd struct {
 	infra   *common.Infra
 	actions *Actions

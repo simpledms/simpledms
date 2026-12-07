@@ -12,9 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type PasskeySignInBeginCmdData struct {
-}
-
 type PasskeySignInBeginCmd struct {
 	infra              *common.Infra
 	actions            *Actions

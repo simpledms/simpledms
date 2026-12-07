@@ -28,11 +28,6 @@ import (
 // charged by invoice, which the owner must accept. There is no way back to Trial.
 var selectablePlans = []plan.Plan{plan.Pro, plan.Unlimited}
 
-type ChangeOrganizationPlanCmdData struct {
-	Plan                   string `validate:"required"`
-	AcceptChargesByInvoice bool
-}
-
 // ChangeOrganizationPlanCmd lets an owner switch the plan of the organization in its path and
 // notifies the owner and the system administrator by email. Switching requires accepting that
 // the plan is charged by invoice and records when.

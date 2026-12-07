@@ -26,21 +26,10 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FilePreviewPartialData struct {
-	CurrentDirID string
-	FileID       string
-}
-
 type FilePreviewPartial struct {
 	infra   *common.Infra
 	actions *Actions
 	*actionx.Config
-}
-
-type FilePreviewPartialState struct {
-	ListDirPartialState
-	ActiveTab  string `url:"tab,omitempty"`
-	PreviewTab string `url:"preview_tab,omitempty"`
 }
 
 func NewFilePreviewPartial(infra *common.Infra, actions *Actions) *FilePreviewPartial {

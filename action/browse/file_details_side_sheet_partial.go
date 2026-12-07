@@ -9,11 +9,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileDetailsSideSheetPartialData struct {
-	CurrentDirID string
-	FileID       string
-}
-
 type FileDetailsSideSheetPartial struct {
 	infra   *common.Infra
 	actions *Actions

@@ -15,9 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type UsersOfSpaceListPartialState struct {
-}
-
 type UsersOfSpaceListPartial struct {
 	infra   *common.Infra
 	actions *Actions

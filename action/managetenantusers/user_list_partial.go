@@ -16,8 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type UserListPartialState struct{}
-
 type UserListPartial struct {
 	infra   *common.Infra
 	actions *Actions

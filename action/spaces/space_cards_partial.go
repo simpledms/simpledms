@@ -7,6 +7,7 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
@@ -16,14 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
-
-type SpaceCardsPartialData struct{}
-
-// SpaceCardsPartialState filters the Spaces by name. The search field keeps the query in the
-// page URL, so a refresh after a Space change keeps the filter.
-type SpaceCardsPartialState struct {
-	SearchQuery string `url:"q,omitempty"`
-}
 
 // TODO SpacesCards or SpaceCardsPartial
 type SpaceCardsPartial struct {
@@ -159,4 +152,34 @@ func (qq *SpaceCardsPartial) card(
 
 func (qq *SpaceCardsPartial) ID() string {
 	return "spaceCards"
+}
+
+// firstSpaceCard is shown to owners of an organization without Spaces, which is how new
+// organizations start. It explains what a Space is and opens the create dialog, either with
+// a suggested name or empty.
+func (qq *SpaceCardsPartial) firstSpaceCard(ctx ctxx.Context, tenantx *entmain.Tenant) *widget.Card {
+	tenantID := tenantx.PublicID.String()
+	createSpaceDialog := qq.actions.CreateSpaceDialog
+
+	var suggestions []widget.IWidget
+	for _, name := range firstSpaceNameSuggestions(ctx, tenantx.Name) {
+		suggestions = append(suggestions, &widget.AssistChip{
+			Label:     widget.Tu(name),
+			HTMXAttrs: createSpaceDialog.ModalLinkAttrs(tenantID, createSpaceDialog.Data(name, "")),
+		})
+	}
+
+	return &widget.Card{
+		Style:    widget.CardStyleFilled,
+		Headline: widget.H(widget.HeadingTypeTitleLg, widget.T("Create your first Space")),
+		Subhead:  widget.T("Space"),
+		SupportingText: widget.T("A Space keeps the documents of one area together, such as your " +
+			"company, a department, or your private documents. Choose a suggested name or enter your own."),
+		Content: &widget.ChipBar{Children: suggestions},
+		Actions: []*widget.Button{{
+			Label:     widget.T("Create Space"),
+			StyleType: widget.ButtonStyleTypeTonal,
+			HTMXAttrs: createSpaceDialog.ModalLinkAttrs(tenantID, createSpaceDialog.Data("", "")),
+		}},
+	}
 }

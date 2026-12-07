@@ -16,10 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type MarkAsDoneCmdData struct {
-	FileID string
-}
-
 type MarkAsDoneCmd struct {
 	infra   *common.Infra
 	actions *Actions

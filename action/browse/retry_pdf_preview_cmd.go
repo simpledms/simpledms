@@ -16,12 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type RetryPDFPreviewData struct {
-	CurrentDirID  string
-	FileID        string
-	VersionNumber string
-}
-
 type RetryPDFPreviewCmd struct {
 	infra   *common.Infra
 	actions *Actions

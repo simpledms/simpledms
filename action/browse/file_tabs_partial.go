@@ -17,12 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileTabsPartialData struct {
-	CurrentDirID string
-	FileID       string
-	ActiveTab    string
-}
-
 // TODO rename to ShowFileTabsPartial?
 type FileTabsPartial struct {
 	infra   *common.Infra

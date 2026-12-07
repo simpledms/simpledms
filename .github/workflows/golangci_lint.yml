@@ -16,12 +16,12 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version: '1.26'
+          go-version: '1.27'
 
       # pin commit hash instead of version (v9.2.1) for safety (supply chain attacks)
       - uses: golangci/golangci-lint-action@82606bf257cbaff209d206a39f5134f0cfbfd2ee
         with:
-          version: v2.12.2
+          version: v2.15.0
           args: ./...
 
   govulncheck:
@@ -32,4 +32,4 @@ jobs:
       # pin commit hash instead of version (v1.1.0) for safety (supply chain attacks)
       - uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f
         with:
-          go-version-input: '1.26'
+          go-version-input: '1.27'

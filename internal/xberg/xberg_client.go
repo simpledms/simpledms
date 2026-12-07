@@ -141,11 +141,6 @@ func (qq *XbergClient) ExtractMarkdown(
 	return extractResp.Results[0].Content, nil
 }
 
-type healthResponse struct {
-	Status  string `json:"status"`
-	Version string `json:"version"`
-}
-
 // Health returns the Xberg version if the server reports itself as healthy.
 func (qq *XbergClient) Health(ctx context.Context) (string, error) {
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, qq.baseURL+"/health", nil)

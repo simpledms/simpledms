@@ -12,10 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ListSubTagsPartialData struct {
-	SuperTagID int64
-}
-
 type ListSubTagsPartial struct {
 	infra   *common.Infra
 	actions *Actions

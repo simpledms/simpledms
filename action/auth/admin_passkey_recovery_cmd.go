@@ -12,10 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type AdminPasskeyRecoveryCmdData struct {
-	Email string `validate:"required,email"`
-}
-
 type AdminPasskeyRecoveryCmd struct {
 	infra          *common.Infra
 	actions        *Actions

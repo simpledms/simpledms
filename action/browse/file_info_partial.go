@@ -17,10 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type FileInfoPartialData struct {
-	FileID string
-}
-
 type FileInfoPartial struct {
 	infra   *common.Infra
 	actions *Actions

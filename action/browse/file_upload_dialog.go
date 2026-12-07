@@ -9,11 +9,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileUploadDialogData struct {
-	ParentDirID string
-	AddToInbox  bool
-}
-
 type FileUploadDialog struct {
 	infra   *common.Infra
 	actions *Actions

@@ -16,12 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type AssignFileCmdData struct {
-	DestDirID string `form_attr_type:"hidden"`
-	FileID    string `form_attr_type:"hidden"`
-	Filename  string `form_attrs:"autofocus"`
-}
-
 type AssignFileCmd struct {
 	infra   *common.Infra
 	actions *Actions

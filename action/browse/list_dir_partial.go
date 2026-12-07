@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/url"
+	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -33,78 +34,12 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type ListDirPartialData struct {
-	CurrentDirID   string
-	SelectedFileID string
-}
-
 const (
 	sortByNewestFirst = acommon.SortByNewestFirst
 	sortByOldestFirst = acommon.SortByOldestFirst
 	sortByName        = acommon.SortByName
 	sortByRank        = acommon.SortByRank
 )
-
-type ListDirPartialState struct {
-	ListFilterTagsPartialState
-	DocumentTypeFilterPartialState
-	PropertiesFilterState
-	FileTypes []string `url:"file_types,omitempty"`
-
-	// TODO move to dedicated struct?
-	// SpaceIDs []int64 `url:"space_ids,omitempty"` // shared with DocumentTypeFilterPartialState
-
-	SearchQuery     string `url:"q,omitempty"`
-	searchQueryRaw  string
-	HideDirectories bool `url:"hide_directories,omitempty"`
-	HideFiles       bool `url:"hide_files,omitempty"`
-	IsRecursive     bool `url:"recursive,omitempty"`
-	// FolderMode      bool   `url:"folder_mode,omitempty"`
-
-	// used in JS, thus don't change URL and as param name below
-	// TODO multiple?
-	ActiveSideSheet string `url:"side_sheet,omitempty"`
-	FilterTab       string `url:"filter_tab,omitempty"`
-	SortBy          string `url:"sort_by,omitempty"` // TODO enum
-
-	// TODO does offset belong to state? in url, but not really state...
-	// Offset int `url:"offset,omitempty"`
-
-	// Order           string `url:"order,omitempty"`
-
-	// OpenDialog string `url:"dialog,omitempty"`
-
-	// not sure if necessary, probably read from DB (user config) and impl switch view?
-	// store per folder? recursively? with a global fallback per user, maybe per user and folder
-	// ViewType viewtype.ViewType
-}
-
-func (qq *ListDirPartialState) isSortedByDate() bool {
-	return qq.SortBy == sortByNewestFirst || qq.SortBy == sortByOldestFirst
-}
-
-func (qq *ListDirPartialState) hasActiveSearch() bool {
-	return qq.SearchQuery != ""
-}
-
-// search is not part of the filters because it has its own field in the app bar
-func (qq *ListDirPartialState) hasActiveFilter() bool {
-	return qq.DocumentTypeID != 0 || len(qq.CheckedTagIDs) > 0 ||
-		len(qq.PropertyValues) > 0 || len(qq.FileTypes) > 0
-}
-
-func (qq *ListDirPartialState) resetFilters() {
-	qq.DocumentTypeID = 0
-	qq.CheckedTagIDs = nil
-	qq.PropertyValues = nil
-	qq.FileTypes = nil
-}
-
-func (qq *ListDirPartialState) normalizeSortBy() {
-	if qq.SortBy == sortByRank && !qq.hasActiveSearch() {
-		qq.SortBy = ""
-	}
-}
 
 type ListDirPartial struct {
 	infra            *common.Infra
@@ -1091,5 +1026,151 @@ func browserPropertyFilterValue(
 		return propertymodel.NewCheckboxFilePropertyValue(value), nil
 	default:
 		return propertymodel.FilePropertyValue{}, fmt.Errorf("unknown field filter type")
+	}
+}
+
+func (qq *ListDirPartial) fileTable(
+	ctx ctxx.Context,
+	state *ListDirPartialState,
+	data *ListDirPartialData,
+	offset int,
+	queryResult *ListDirFileQueryResult,
+	preferences *filelistpreference.FileListPreferences,
+) *widget.Table {
+	tableColumns := acommon.NewFileTableColumns(ctx, queryResult.Children, preferences)
+
+	columns := tableColumns.Columns()
+	rows := make([]*widget.TableRow, 0, len(queryResult.Children))
+	for _, child := range queryResult.Children {
+		rows = append(rows, qq.fileTableRow(
+			ctx,
+			state,
+			data,
+			child,
+			queryResult.ChildParentFullPaths,
+			tableColumns,
+		))
+	}
+	if queryResult.HasMore {
+		rows = append(rows, qq.fileTableLoadMoreRow(offset, len(columns)))
+	}
+
+	return &widget.Table{
+		Columns: columns,
+		Rows:    rows,
+	}
+}
+
+func (qq *ListDirPartial) fileTableLoadMoreRow(offset int, columnCount int) *widget.TableRow {
+	cells := make([]*widget.TableCell, 0, columnCount)
+	for qi := 0; qi < columnCount; qi++ {
+		child := widget.Tu("")
+		if qi == 0 {
+			child = widget.T("Loading more…")
+		}
+		cells = append(cells, &widget.TableCell{Child: child})
+	}
+	return &widget.TableRow{
+		Widget: widget.Widget[widget.TableRow]{
+			ID: "listDirLoadMoreTable",
+		},
+		Cells: cells,
+		HTMXAttrs: widget.HTMXAttrs{
+			HxPost:    qq.Endpoint() + "?offset=" + fmt.Sprintf("%d", offset+qq.pageSize()),
+			HxTrigger: "intersect once",
+			HxTarget:  "#listDirLoadMoreTable",
+			HxSwap:    "outerHTML",
+		},
+	}
+}
+
+func (qq *ListDirPartial) fileTableRow(
+	ctx ctxx.Context,
+	state *ListDirPartialState,
+	data *ListDirPartialData,
+	filex *enttenant.File,
+	childParentFullPaths map[int64]string,
+	tableColumns *acommon.FileTableColumns,
+) *widget.TableRow {
+	cells := tableColumns.Cells(ctx, filex, func() widget.IWidget {
+		return qq.fileTableNameCell(ctx, state, data, filex, childParentFullPaths)
+	})
+
+	return &widget.TableRow{
+		HTMXAttrs:    qq.fileTableRowHTMXAttrs(ctx, data.CurrentDirID, filex),
+		Cells:        cells,
+		ContextMenu:  qq.actions.FileContextMenuPartial.LazyMenu(filex),
+		IsSelected:   filex.PublicID.String() == data.SelectedFileID,
+		IsSelectable: !filex.IsDirectory,
+	}
+}
+
+func (qq *ListDirPartial) fileTableNameCell(
+	ctx ctxx.Context,
+	state *ListDirPartialState,
+	data *ListDirPartialData,
+	filex *enttenant.File,
+	childParentFullPaths map[int64]string,
+) widget.IWidget {
+	namePrefix := ""
+	withDocumentType := false
+	if state.IsRecursive && ctx.SpaceCtx().Space.IsFolderMode {
+		parentFullPath := childParentFullPaths[filex.ParentID]
+		currentDirPath := qq.infra.FileSystem().FileTree().FullPathByPublicIDX(ctx, data.CurrentDirID)
+		parentFullPath = strings.TrimPrefix(parentFullPath, currentDirPath+string(os.PathSeparator))
+		if parentFullPath != "" {
+			namePrefix = parentFullPath + " » "
+			withDocumentType = true
+		}
+	}
+
+	name := filex.Name
+	if !filex.IsDirectory {
+		name = filemodel.NewFile(filex).FilenameInApp(ctx, withDocumentType)
+	}
+	name = namePrefix + name
+
+	icon := widget.NewIcon("description")
+	if filex.IsDirectory {
+		icon = widget.NewIcon("folder")
+	}
+	if filex.IsRootDir {
+		icon = widget.NewIcon("home")
+	}
+
+	return &widget.Row{
+		Children: []widget.IWidget{
+			icon,
+			widget.Tu(name),
+		},
+	}
+}
+
+func (qq *ListDirPartial) fileTableRowHTMXAttrs(
+	ctx ctxx.Context,
+	currentDirID string,
+	filex *enttenant.File,
+) widget.HTMXAttrs {
+	if filex.IsDirectory {
+		return widget.HTMXAttrs{
+			HxGet:     route.Browse(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.PublicID.String()),
+			HxHeaders: autil.PreserveStateHeader(),
+			HxSwap: fmt.Sprintf(
+				"innerHTML show:#%s>div>.js-list>.js-list-item:first-child:bottom",
+				qq.FileListID(),
+			),
+		}
+	}
+
+	return widget.HTMXAttrs{
+		HxTarget: "#details",
+		HxSwap:   "outerHTML",
+		HxGet: route.BrowseFile(
+			ctx.TenantCtx().TenantID,
+			ctx.SpaceCtx().SpaceID,
+			currentDirID,
+			filex.PublicID.String(),
+		),
+		HxHeaders: autil.PreserveStateHeader(),
 	}
 }

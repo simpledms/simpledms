@@ -13,11 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type AssignmentDirectoryListItemPartialData struct {
-	DestDirID int64
-	FileID    int64
-}
-
 type AssignmentDirectoryListItemPartial struct {
 	infra   *common.Infra
 	actions *Actions

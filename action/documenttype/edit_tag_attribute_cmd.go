@@ -11,12 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type EditTagAttributeCmdData struct {
-	ID           int64  `form_attr_type:"hidden"`
-	NewName      string `validate:"required"`
-	IsNameGiving bool
-}
-
 type EditTagAttributeCmd struct {
 	infra   *common.Infra
 	actions *Actions

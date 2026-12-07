@@ -18,16 +18,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ListFilterTagsPartialData struct {
-	CurrentDirID string
-}
-
-type ListFilterTagsPartialState struct {
-	// int instead of int64 because of query (sql.InInts)
-	// TODO is this okay? should be if we run on 64 bit system
-	CheckedTagIDs []int `url:"tag_ids,omitempty"` // shared with DocumentTypeFilterPartialState
-}
-
 type ListFilterTagsPartial struct {
 	infra   *common.Infra
 	actions *Actions

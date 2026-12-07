@@ -18,10 +18,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ResetPasswordCmdData struct {
-	Email string `validate:"required,email"`
-}
-
 type ResetPasswordCmd struct {
 	infra              *common.Infra
 	actions            *Actions

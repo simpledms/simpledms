@@ -17,10 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type AddFilePropertyCmdData struct {
-	FileID string `form_attr_type:"hidden"`
-}
-
 type AddFilePropertyCmd struct {
 	infra   *common.Infra
 	actions *Actions

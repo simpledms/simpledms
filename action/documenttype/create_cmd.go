@@ -13,10 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type CreateCmdData struct {
-	Name string `validate:"required"`
-}
-
 type CreateCmd struct {
 	infra   *common.Infra
 	actions *Actions

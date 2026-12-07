@@ -11,10 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DeletePropertyCmdData struct {
-	PropertyID int64 `validate:"required"`
-}
-
 type DeletePropertyCmd struct {
 	infra   *common.Infra
 	actions *Actions

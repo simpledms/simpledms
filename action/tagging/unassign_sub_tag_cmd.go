@@ -11,11 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type UnassignSubTagCmdData struct {
-	SuperTagID int64
-	SubTagID   int64
-}
-
 type UnassignSubTagCmd struct {
 	infra   *common.Infra
 	actions *Actions

@@ -14,14 +14,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FilePreviewStatusPartialData struct {
-	CurrentDirID  string
-	FileID        string
-	VersionNumber string
-	PreviewTab    string
-	PushURL       bool
-}
-
 type FilePreviewStatusPartial struct {
 	infra   *common.Infra
 	actions *Actions

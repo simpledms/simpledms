@@ -21,11 +21,6 @@ import (
 
 type requestContextKey int
 
-type requestContext struct {
-	source context.Context
-	origin string
-}
-
 const maxUploadBytes int64 = 10 * 1024 * 1024
 
 const fileIsFolderMessage = "File is a folder."

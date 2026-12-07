@@ -19,8 +19,8 @@ Please let me know if you have any questions about the CLA or have any concerns 
 - Go
 	- see go.mod for required version
 	- run the following if your Linux distro doesn't come with the required version:
-		- `go install golang.org/dl/go1.25.5@latest; go1.25.5 download`
-		- you then have to setup an alias or use `go1.25.5` instead of `go` command.
+		- `go install golang.org/dl/go1.27.4@latest; go1.27.4 download`
+		- you then have to setup an alias or use `go1.27.4` instead of `go` command.
 - direnv
 - Node.js / npm
 - Docker

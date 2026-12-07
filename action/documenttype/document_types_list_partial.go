@@ -20,9 +20,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DocumentTypesListPartialData struct {
-}
-
 type DocumentTypesListPartial struct {
 	infra   *common.Infra
 	actions *Actions

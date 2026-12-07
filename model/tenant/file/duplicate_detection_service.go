@@ -3,7 +3,6 @@ package file
 import (
 	"context"
 	"log"
-	"time"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/privacy"
@@ -15,27 +14,6 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/storedfile"
 	"github.com/simpledms/simpledms/db/entx"
 )
-
-type DuplicateDetectionResult struct {
-	HasContentHash bool
-	Matches        []*DuplicateMatch
-}
-
-type DuplicateMatch struct {
-	TenantPublicID    string
-	SpacePublicID     string
-	SpaceName         string
-	ParentDirPublicID string
-	ParentDirName     string
-	ParentDirIsRoot   bool
-	FilePublicID      string
-	FileName          string
-	VersionNumber     int
-	IsCurrentVersion  bool
-	UploadedAt        time.Time
-	Size              int64
-	ContentSHA256     string
-}
 
 type DuplicateDetectionService struct{}
 

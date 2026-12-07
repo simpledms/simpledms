@@ -13,10 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DeleteCmdData struct {
-	ID int64
-}
-
 type DeleteCmd struct {
 	infra   *common.Infra
 	actions *Actions

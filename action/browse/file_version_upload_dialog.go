@@ -9,10 +9,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileVersionUploadDialogData struct {
-	FileID string
-}
-
 type FileVersionUploadDialog struct {
 	infra   *common.Infra
 	actions *Actions

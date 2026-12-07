@@ -16,10 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ToggleTagGroupCmdData struct {
-	TagGroupID int64
-}
-
 type ToggleTagGroupCmd struct {
 	infra   *common.Infra
 	actions *Actions

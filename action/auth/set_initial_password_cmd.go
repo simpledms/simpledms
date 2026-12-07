@@ -16,11 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SetInitialPasswordCmdData struct {
-	NewPassword     string `validate:"required" form_attr_type:"password"`
-	ConfirmPassword string `validate:"required" form_attr_type:"password"` // eqfield=NewPassword was removed
-}
-
 type SetInitialPasswordCmd struct {
 	infra   *common.Infra
 	actions *Actions

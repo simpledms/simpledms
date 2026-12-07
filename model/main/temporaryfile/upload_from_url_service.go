@@ -19,14 +19,13 @@ import (
 	"time"
 
 	gonanoid "github.com/matoous/go-nanoid"
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/model/main/common/filesource"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/filenamex"
-	"github.com/simpledms/simpledms/util/txx"
-	"github.com/simpledms/simpledms/util/uploadx"
 )
 
 type roundTripperFunc func(*http.Request) (*http.Response, error)
@@ -178,7 +177,7 @@ func (qq *UploadFromURLService) processDownloadedFile(
 
 	uploadResult, err := qq.fileSystem.UploadPreparedTemporaryAccountFile(ctx, body, prepared)
 	if err != nil {
-		uploadx.HandleTemporaryFileUploadFailure(ctx, qq.fileSystem, prepared, err, true)
+		qq.fileSystem.HandlePreparedAccountUploadFailure(ctx, prepared, err, true)
 		return "", err
 	}
 
@@ -186,7 +185,7 @@ func (qq *UploadFromURLService) processDownloadedFile(
 		return nil, qq.fileSystem.FinalizePreparedTemporaryAccountUpload(ctx, writeTx, prepared, uploadResult)
 	})
 	if err != nil {
-		uploadx.HandleTemporaryFileUploadFailure(ctx, qq.fileSystem, prepared, err, true)
+		qq.fileSystem.HandlePreparedAccountUploadFailure(ctx, prepared, err, true)
 		return "", err
 	}
 

@@ -23,6 +23,7 @@ import (
 	securejoin "github.com/cyphar/filepath-securejoin"
 	"github.com/minio/minio-go/v7"
 
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	entmainschema "github.com/simpledms/simpledms/db/entmain/schema"
@@ -43,7 +44,6 @@ import (
 	"github.com/simpledms/simpledms/util/filenamex"
 	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/recoverx"
-	"github.com/simpledms/simpledms/util/txx"
 )
 
 type S3FileSystem struct {
@@ -548,6 +548,39 @@ func (qq *S3FileSystem) HandlePreparedUploadFailure(
 				SetUploadFailedAt(time.Now()).Exec(ctxWithIncomplete)
 		},
 	)
+	if err != nil {
+		log.Println(err)
+	}
+}
+
+// HandlePreparedAccountUploadFailure marks an unfinished temporary account upload and optionally
+// removes its temporary object.
+func (qq *S3FileSystem) HandlePreparedAccountUploadFailure(
+	ctx ctxx.Context,
+	prepared *PreparedAccountUpload,
+	cause error,
+	cleanup bool,
+) {
+	if cause != nil {
+		log.Println(cause)
+	}
+	if prepared == nil {
+		return
+	}
+	if cleanup {
+		if err := qq.RemoveTemporaryObject(
+			ctx, prepared.StoragePath, prepared.StorageFilename,
+		); err != nil {
+			log.Println(err)
+		}
+	}
+	_, err := txx.WithMainWriteTx(ctx, func(writeTx *entmain.Tx) (*struct{}, error) {
+		ctxWithIncomplete := entmainschema.WithUnfinishedUploads(ctx)
+		return nil, writeTx.TemporaryFile.
+			UpdateOneID(prepared.TemporaryFileID).
+			SetUploadFailedAt(time.Now()).
+			Exec(ctxWithIncomplete)
+	})
 	if err != nil {
 		log.Println(err)
 	}

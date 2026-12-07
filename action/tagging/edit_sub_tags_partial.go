@@ -19,11 +19,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type EditSubTagsPartialData struct {
-	TagID        int64
-	OnlyAssigned bool
-}
-
 // TODO or EditComposedSubTags or EditSubTagsOfSuperTag?
 //
 //	Only composed tags can have subtags, thus should be clear?!

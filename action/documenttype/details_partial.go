@@ -15,10 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DetailsPartialData struct {
-	ID int64
-}
-
 type DetailsPartial struct {
 	infra   *common.Infra
 	actions *Actions

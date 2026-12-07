@@ -24,24 +24,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// TODO rename to MoveFileCommand or MoveFileCmd?
-type MoveFileData struct {
-	FileID       string `form_attr_type:"hidden"`
-	CurrentDirID string `form_attr_type:"hidden"`
-}
-
-type MoveFileFormData struct {
-	MoveFileData  `structs:",flatten"`
-	NewFolderName string `form_leading_icon:"create_new_folder"`        // TODO jumps around on selection with autofocus... `form_attrs:"autofocus"`
-	Filename      string `validate:"required" form_leading_icon:"edit"` // TODO or `save` or `edit`?
-}
-
-// necessary to render page
-type MoveFileState struct {
-	// MoveFileData
-	SearchQuery string
-}
-
 type MoveFile struct {
 	infra *common.Infra
 	*actionx.Config

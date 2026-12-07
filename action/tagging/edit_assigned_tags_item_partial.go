@@ -20,11 +20,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type EditAssignedTagsItemPartialData struct {
-	FileID string
-	TagID  int64
-}
-
 type EditAssignedTagsItemPartial struct {
 	infra   *common.Infra
 	actions *Actions

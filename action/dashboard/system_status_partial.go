@@ -18,8 +18,6 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type SystemStatusPartialData struct{}
-
 type SystemStatusPartial struct {
 	infra   *common.Infra
 	actions *Actions

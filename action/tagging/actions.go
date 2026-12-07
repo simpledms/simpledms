@@ -5,28 +5,6 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/route"
 )
 
-// TODO rename to FileActions?
-type AssignedTagActions struct {
-	List                  *ListAssignedTagsPartial
-	ListItem              *ListItemAssignedTagsPartial
-	CreateAndAssignTagCmd *CreateAndAssignTagCmd // TODO on FileActions or TagActions
-	Edit                  *EditAssignedTagsPartial
-	EditListItem          *EditAssignedTagsItemPartial
-	Count                 *CountAssignedTagsPartial
-
-	// TODO move to FileActions
-	AssignTagCmd   *AssignTagCmd
-	UnassignTagCmd *UnassignTagCmd
-}
-
-type SubTagActions struct {
-	// TODO is name unique enough? only composed tags can have subtags, thus probably?
-	List              *ListSubTagsPartial
-	Edit              *EditSubTagsPartial
-	AssignSubTagCmd   *AssignSubTagCmd
-	UnassignSubTagCmd *UnassignSubTagCmd
-}
-
 type Actions struct {
 	CreateTagCmd      *CreateTagCmd
 	EditTagCmd        *EditTagCmd

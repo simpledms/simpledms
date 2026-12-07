@@ -11,11 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DeleteTagCmdData struct {
-	TagID int64
-	// FileID int64 // optional
-}
-
 type DeleteTagCmd struct {
 	infra   *common.Infra
 	actions *Actions

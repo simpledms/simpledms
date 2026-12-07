@@ -14,8 +14,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ClearPasskeysCmdData struct{}
-
 type ClearPasskeysCmd struct {
 	infra   *common.Infra
 	actions *Actions

@@ -10,10 +10,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileTagsPartialData struct {
-	FileID string
-}
-
 type FileTagsPartial struct {
 	infra   *common.Infra
 	actions *Actions

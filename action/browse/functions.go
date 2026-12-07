@@ -9,7 +9,6 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/fieldtype"
 	propertymodel "github.com/simpledms/simpledms/model/tenant/property"
 	"github.com/simpledms/simpledms/util/e"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 func fieldByProperty(
@@ -99,14 +98,6 @@ func fieldByProperty(
 		}, true
 	}
 	return nil, false
-}
-
-type filePropertyValues struct {
-	TextValue     string
-	NumberValue   int
-	MoneyValue    float64
-	CheckboxValue bool
-	DateValue     timex.Date
 }
 
 func filePropertyValuesFromAdd(data *AddFilePropertyValueCmdFormData) filePropertyValues {

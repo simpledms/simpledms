@@ -11,11 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type RemoveFilePropertyCmdData struct {
-	FileID     string
-	PropertyID int64
-}
-
 type RemoveFilePropertyCmd struct {
 	infra   *common.Infra
 	actions *Actions

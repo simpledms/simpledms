@@ -20,39 +20,6 @@ import (
 
 // TODO remove prefix from all certs as soon as forms support fieldgroups
 
-type MailerConfig struct {
-	MailerHost               string `validate:"required"`
-	MailerPort               int    `validate:"required"`
-	MailerUsername           string `validate:"required"`
-	MailerPassword           string `validate:"required"`
-	MailerFrom               string `validate:"required"`
-	MailerInsecureSkipVerify bool
-	MailerUseImplicitSSLTLS  bool
-}
-
-type S3Config struct {
-	S3Endpoint        string `validate:"required"`
-	S3AccessKeyID     string `validate:"required"`
-	S3SecretAccessKey string `validate:"required"`
-	S3BucketName      string `validate:"required"`
-	S3UseSSL          bool   // only allowed in dev...
-}
-
-type TLSConfig struct {
-	TLSEnableAutocert     bool
-	TLSCertFilepath       string
-	TLSPrivateKeyFilepath string
-	TLSAutocertEmail      string
-	TLSAutocertHosts      []string
-}
-
-type OCRConfig struct {
-	TikaURL        string // optional, fallback for formats Xberg does not support
-	XbergURL       string // optional, preferred over Tika if both are configured
-	GotenbergURL   string // optional, disables PDF preview conversion when empty
-	MaxFileSizeMiB int64
-}
-
 func InitAppWithoutCustomContext(
 	ctx context.Context,
 	mainDB *entmain.Tx,

@@ -5,18 +5,11 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
-	"github.com/simpledms/simpledms/model/main/common/fieldtype"
 	propertymodel "github.com/simpledms/simpledms/model/tenant/property"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
-
-type CreatePropertyCmdData struct {
-	Name string              `validate:"required"`
-	Type fieldtype.FieldType `validate:"required"`
-	Unit string              // TODO show only for Types where it makes sense
-}
 
 // TODO AddProperty or CreatePropertyCmd?
 type CreatePropertyCmd struct {

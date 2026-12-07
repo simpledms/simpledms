@@ -13,11 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type CountAssignedTagsPartialData struct {
-	FileID string
-	Layout string // TODO enum
-}
-
 type CountAssignedTagsPartial struct {
 	infra   *common.Infra
 	actions *Actions

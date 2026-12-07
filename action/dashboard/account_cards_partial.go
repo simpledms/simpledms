@@ -13,8 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type AccountCardsPartialData struct{}
-
 type AccountCardsPartial struct {
 	infra   *common.Infra
 	actions *Actions

@@ -13,11 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SetGlobalUploadLimitCmdData struct {
-	IsUnlimited      bool
-	MaxUploadSizeMib int64 `validate:"min=0"`
-}
-
 type SetGlobalUploadLimitCmd struct {
 	infra              *common.Infra
 	actions            *Actions

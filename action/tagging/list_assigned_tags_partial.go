@@ -22,14 +22,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ListAssignedTagsPartialData struct {
-	FileID string
-	// TODO enum / const? // TODO abstract config in struct?
-	// TODO or as url param like `wrapper`?
-	// later stuff like filters might added
-	Layout string
-}
-
 // TODO or ListTagAssignments or ListAssignedTagsPartial or ListAssignedTagsPartial?
 type ListAssignedTagsPartial struct {
 	infra   *common.Infra

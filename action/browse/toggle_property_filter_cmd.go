@@ -12,11 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type TogglePropertyFilterCmdData struct {
-	CurrentDirID string
-	PropertyID   int64
-}
-
 type TogglePropertyFilterCmd struct {
 	infra   *common.Infra
 	actions *Actions

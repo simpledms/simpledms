@@ -9,13 +9,13 @@ import (
 
 	"entgo.io/ent/privacy"
 
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/util/e"
-	"github.com/simpledms/simpledms/util/txx"
 )
 
 // The fresh read transaction refuses like the write helper when the tenant user was deleted

@@ -575,13 +575,6 @@ func navigationRailTenants(ctx ctxx.Context) []*entmain.Tenant {
 	return accessible
 }
 
-// organizationMenuGroup holds an organization's own page, if initialized, and its Spaces.
-type organizationMenuGroup struct {
-	name   string
-	page   *widget.MenuItem
-	spaces []*widget.MenuItem
-}
-
 // organizationMenuItems reports false for an organization with neither a page nor Spaces.
 func organizationMenuItems(
 	ctx ctxx.Context,

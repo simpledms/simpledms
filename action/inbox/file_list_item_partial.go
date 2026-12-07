@@ -15,10 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type FileListItemPartialData struct {
-	FileID int64
-}
-
 type FileListItemPartial struct {
 	infra   *common.Infra
 	actions *Actions

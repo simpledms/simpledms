@@ -18,7 +18,7 @@ var dateSuggesterRegexp = regexp.MustCompile(`\b(\d{4})[.\-/](\d{1,2})[.\-/](\d{
 func NewDateSuggester() *DateSuggester {
 	return &DateSuggester{
 		pattern: dateSuggesterRegexp,
-		timeNow: TimeNow,
+		timeNow: time.Now,
 	}
 }
 

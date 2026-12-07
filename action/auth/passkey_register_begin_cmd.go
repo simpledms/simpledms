@@ -9,8 +9,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type PasskeyRegisterBeginCmdData struct{}
-
 type PasskeyRegisterBeginCmd struct {
 	infra          *common.Infra
 	actions        *Actions

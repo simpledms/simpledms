@@ -16,10 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type RestoreFileCmdData struct {
-	FileID string
-}
-
 type RestoreFileCmd struct {
 	infra   *common.Infra
 	actions *Actions

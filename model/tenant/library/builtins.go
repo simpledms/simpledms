@@ -7,40 +7,6 @@ import (
 	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
 )
 
-type BuiltinTemplate struct {
-	Key        string
-	Name       string
-	Icon       string
-	Fields     []BuiltinField
-	Tags       []BuiltinTag
-	Attributes []BuiltinAttribute
-}
-
-type BuiltinField struct {
-	Key  string
-	Name string
-	Type fieldtype.FieldType
-	Unit string
-}
-
-type BuiltinTag struct {
-	Key      string
-	Name     string
-	Type     tagtype.TagType
-	GroupKey string
-	Color    string
-	Icon     string
-}
-
-type BuiltinAttribute struct {
-	Name         string
-	Type         attributetype.AttributeType
-	FieldKey     string
-	TagKey       string
-	IsRequired   bool
-	IsNameGiving bool
-}
-
 var builtinTemplates = []BuiltinTemplate{
 	{
 		Key:  "invoice",

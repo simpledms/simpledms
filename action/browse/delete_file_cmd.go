@@ -17,11 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DeleteFileData struct {
-	FileID string `form_attr_type:"hidden"`
-	// CurrentPath string `form_attr_type:"hidden"`
-}
-
 type DeleteFileCmd struct {
 	infra   *common.Infra
 	actions *Actions

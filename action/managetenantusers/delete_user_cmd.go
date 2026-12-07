@@ -15,10 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DeleteUserCmdData struct {
-	UserID string `validate:"required"`
-}
-
 type DeleteUserCmd struct {
 	infra   *common.Infra
 	actions *Actions

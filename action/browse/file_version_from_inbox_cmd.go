@@ -15,16 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileVersionFromInboxFormData struct {
-	TargetFileID string `form_attr_type:"hidden"`
-	SourceFileID string `form_attr_type:"hidden"`
-}
-
-type FileVersionFromInboxCmdData struct {
-	FileVersionFromInboxFormData `structs:",flatten"`
-	ConfirmWarning               bool
-}
-
 type FileVersionFromInboxCmd struct {
 	actions  *Actions
 	fileRepo *common.FileRepository

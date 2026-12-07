@@ -8,6 +8,7 @@ import (
 
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	mainprivacy "github.com/simpledms/simpledms/db/entmain/privacy"
@@ -23,7 +24,6 @@ import (
 	"github.com/simpledms/simpledms/model/main/systemconfig"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
-	"github.com/simpledms/simpledms/util/txx"
 )
 
 // The reservation and rename context holds an already committed read-only main transaction, so it

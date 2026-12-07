@@ -14,17 +14,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type AddPropertyAttributeCmdData struct {
-	DocumentTypeID int64 `validate:"required" form_attr_type:"hidden"`
-}
-
-type AddPropertyAttributeCmdFormData struct {
-	AddPropertyAttributeCmdData `structs:",flatten"`
-	// TODO name?
-	PropertyID   int64 `validate:"required" structs:"-"` // used in a string below
-	IsNameGiving bool
-}
-
 type AddPropertyAttributeCmd struct {
 	infra   *common.Infra
 	Actions *Actions

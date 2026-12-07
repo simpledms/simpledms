@@ -9,23 +9,10 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	taggingmodel "github.com/simpledms/simpledms/model/tenant/tagging"
-	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
-
-type CreateTagCmdData struct {
-	GroupTagID int64           `form_attr_type:"hidden"`
-	Name       string          `validate:"required" form_attrs:"autofocus"`
-	Type       tagtype.TagType `validate:"required"` // `schema:"default:Base"`
-	// IsGroup     bool
-	// IsComposed  bool
-	// Color    string
-	// Icon     string
-	// Weight   int
-	// AttributeName   string
-}
 
 // TODO or AddNewTag NewTag
 type CreateTagCmd struct {

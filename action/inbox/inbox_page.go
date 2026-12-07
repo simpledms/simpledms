@@ -19,16 +19,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// TODO necessary?
-type InboxPageData struct {
-}
-
-type InboxPageState struct {
-	UploadToken string `url:"upload_token,omitempty"`
-	FilesListPartialState
-	FilePartialState
-}
-
 // TODO rename to PageContent?
 type InboxPage struct {
 	infra   *common.Infra

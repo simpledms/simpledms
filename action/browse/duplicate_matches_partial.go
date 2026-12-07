@@ -17,10 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type DuplicateMatchesPartialData struct {
-	FileID string
-}
-
 type DuplicateMatchesPartial struct {
 	infra   *common.Infra
 	service *filemodel.DuplicateDetectionService

@@ -5,7 +5,6 @@ package inbox
 import (
 	"log"
 
-	"github.com/simpledms/simpledms/action/browse"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -16,10 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 	"github.com/simpledms/simpledms/util/ocrutil"
 )
-
-type FileMetadataPartialData struct {
-	*browse.FileAttributesPartialData
-}
 
 type FileMetadataPartial struct {
 	// *browse.FileAttributesPartial // to error prone to embed this

@@ -60,20 +60,20 @@ func (qq *Runner) run(
 	tenantDB *sqlx.TenantDB,
 	migration Migration,
 ) (bool, bool, error) {
-	ctx = privacy.DecisionContext(ctx, privacy.Allow)
-	state, leaseToken, claimed, err := qq.claim(ctx, tenantDB, migration.Key())
+	migrationCtx := privacy.DecisionContext(ctx, privacy.Allow)
+	state, leaseToken, claimed, err := qq.claim(migrationCtx, tenantDB, migration.Key())
 	if err != nil || !claimed {
 		return state != nil && state.CompletedAt != nil, claimed, err
 	}
 
-	result, err := migration.RunBatch(ctx, tenantDB, state)
+	result, err := migration.RunBatch(migrationCtx, tenantDB, state)
 	if err != nil {
-		qq.fail(ctx, tenantDB, state.ID, leaseToken, err)
+		qq.fail(migrationCtx, tenantDB, state.ID, leaseToken, err)
 		return false, true, err
 	}
-	if err := qq.commit(ctx, tenantDB, state.ID, leaseToken, result); err != nil {
+	if err := qq.commit(migrationCtx, tenantDB, state.ID, leaseToken, result); err != nil {
 		if !errors.Is(err, ErrLostLease) {
-			qq.fail(ctx, tenantDB, state.ID, leaseToken, err)
+			qq.fail(migrationCtx, tenantDB, state.ID, leaseToken, err)
 		}
 		return false, true, err
 	}

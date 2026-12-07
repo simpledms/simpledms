@@ -10,10 +10,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FiltersDialogData struct {
-	CurrentDirID string
-}
-
 type FiltersDialog struct {
 	infra   *common.Infra
 	actions *Actions

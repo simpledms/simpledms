@@ -11,11 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SelectDocumentTypeCmdData struct {
-	FileID         string
-	DocumentTypeID int64
-}
-
 type SelectDocumentTypeCmd struct {
 	infra   *common.Infra
 	actions *Actions

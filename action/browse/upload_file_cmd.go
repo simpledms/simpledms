@@ -9,6 +9,7 @@ import (
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/common/filesource"
@@ -18,19 +19,8 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/txx"
 	"github.com/simpledms/simpledms/util/uploadx"
 )
-
-type UploadFileCmdData struct {
-	ParentDirID string `form_attr_type:"hidden"`
-	File        []byte `schema:"-"`
-	// for renaming
-	// TODO preset to uploaded file name
-	// TODO option to quickly rename according to pattern defined for folder
-	Filename   string // TODO only if in FolderMode
-	AddToInbox bool   // TODO only in non-folder mode
-}
 
 type UploadFileCmd struct {
 	infra   *common.Infra

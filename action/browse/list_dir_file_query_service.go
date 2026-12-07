@@ -21,19 +21,6 @@ type listDirApplyPropertyFilterFunc func(
 	state *ListDirPartialState,
 ) *enttenant.FileQuery
 
-type ListDirFileQueryResult struct {
-	CurrentDir           *enttenant.File
-	Children             []*enttenant.File
-	HasMore              bool
-	ChildCounts          map[int64]fileChildCounts
-	ChildParentFullPaths map[int64]string
-}
-
-type fileChildCounts struct {
-	DirectoryCount int64
-	FileCount      int64
-}
-
 type ListDirFileQueryService struct {
 	infra *common.Infra
 }

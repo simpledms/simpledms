@@ -15,22 +15,7 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
-
-type AddFilePropertyValueCmdData struct {
-	FileID     string `form_attr_type:"hidden" validate:"required"`
-	PropertyID int64  `form_attr_type:"hidden" validate:"required"`
-}
-
-type AddFilePropertyValueCmdFormData struct {
-	AddFilePropertyValueCmdData `structs:",flatten"`
-	TextValue                   string
-	NumberValue                 int
-	MoneyValue                  float64
-	CheckboxValue               bool
-	DateValue                   timex.Date
-}
 
 type AddFilePropertyValueCmd struct {
 	infra   *common.Infra

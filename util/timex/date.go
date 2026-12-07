@@ -7,8 +7,6 @@ import (
 	"time"
 )
 
-var TimeNow = time.Now // makes current time manipulate-able for testing
-
 type Date struct {
 	time.Time
 }

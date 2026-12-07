@@ -5,10 +5,10 @@ import (
 	"io"
 	"log"
 
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/model/main/common/filesource"
-	"github.com/simpledms/simpledms/util/txx"
 )
 
 // FileIngestionService coordinates prepared storage without spanning I/O with a transaction.

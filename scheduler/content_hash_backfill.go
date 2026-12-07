@@ -1,17 +1,12 @@
 package scheduler
 
 import (
-	"context"
 	"log"
 	"os"
 	"strconv"
 	"strings"
 	"time"
 
-	"filippo.io/age"
-
-	"github.com/simpledms/simpledms/db/entmain/tenant"
-	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 )
 
@@ -22,64 +17,6 @@ const (
 	contentHashBackfillMaxDurationEnv    = "CONTENT_HASH_BACKFILL_MAX_DURATION"
 	contentHashBackfillIntervalEnv       = "CONTENT_HASH_BACKFILL_INTERVAL"
 )
-
-type contentHashBackfillSchedulerConfig struct {
-	Enabled  bool
-	Interval time.Duration
-	Backfill filesystem.ContentHashBackfillConfig
-}
-
-func (qq *Scheduler) backfillContentHashes() {
-	config := contentHashBackfillConfigFromEnv()
-	if !config.Enabled {
-		log.Println("content hash backfill disabled")
-		return
-	}
-
-	qq.runPeriodically(config.Interval, func(ctx context.Context) {
-		qq.backfillContentHashesOnce(ctx, config.Backfill)
-	})
-}
-
-func (qq *Scheduler) backfillContentHashesOnce(
-	ctx context.Context,
-	config filesystem.ContentHashBackfillConfig,
-) {
-	service := filesystem.NewContentHashBackfillService(qq.infra.FileSystem())
-
-	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-		loadIdentity := func() (*age.X25519Identity, error) {
-			tenantx, err := qq.mainDB.ReadOnlyConn.Tenant.Query().Where(tenant.ID(tenantID)).Only(ctx)
-			if err != nil {
-				log.Println(err)
-				return nil, err
-			}
-			return tenantx.X25519IdentityEncrypted.Identity(), nil
-		}
-
-		result, err := service.RunTenant(
-			ctx,
-			tenantDB.ReadOnlyConn,
-			tenantDB.ReadWriteConn,
-			loadIdentity,
-			config,
-		)
-		if err != nil {
-			log.Println(err)
-			return true
-		}
-		if result.ProcessedFiles > 0 {
-			log.Printf(
-				"content hash backfill processed %d files and %d bytes for tenant %d",
-				result.ProcessedFiles,
-				result.ProcessedBytes,
-				tenantID,
-			)
-		}
-
-		return true
-	})
-}
 
 func contentHashBackfillConfigFromEnv() contentHashBackfillSchedulerConfig {
 	return contentHashBackfillSchedulerConfig{

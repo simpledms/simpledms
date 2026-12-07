@@ -12,10 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ManageUsersOfTenantPageState struct {
-	UserListPartialState
-}
-
 type ManageUsersOfTenantPage struct {
 	acommon.Page
 	infra   *common.Infra

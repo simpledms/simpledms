@@ -1,6 +1,6 @@
 module github.com/simpledms/simpledms
 
-go 1.26.4
+go 1.27.4
 
 // TODO add ent and maybe atlas
 tool (

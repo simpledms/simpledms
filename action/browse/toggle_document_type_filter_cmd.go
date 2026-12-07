@@ -10,11 +10,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ToggleDocumentTypeFilterCmdData struct {
-	CurrentDirID   string
-	DocumentTypeID int64
-}
-
 type ToggleDocumentTypeFilterCmd struct {
 	infra   *common.Infra
 	actions *Actions

@@ -14,11 +14,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type RenameFileCmdData struct {
-	FileID      string `validate:"required" form_attr_type:"hidden"`
-	NewFilename string `validate:"required" form_attrs:"autofocus"`
-}
-
 type RenameFileCmd struct {
 	infra   *common.Infra
 	actions *Actions

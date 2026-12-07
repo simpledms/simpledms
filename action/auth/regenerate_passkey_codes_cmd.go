@@ -12,8 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type RegeneratePasskeyCodesCmdData struct{}
-
 type RegeneratePasskeyCodesCmd struct {
 	infra          *common.Infra
 	actions        *Actions

@@ -18,10 +18,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SpaceContextMenuPartialData struct {
-	SpaceID string `validate:"required"`
-}
-
 // SpaceContextMenuPartial renders the items of a Space card's context menu when it opens, so
 // the organization page doesn't render a menu per Space.
 type SpaceContextMenuPartial struct {

@@ -12,11 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ToggleTagFilterCmdData struct {
-	CurrentDirID string
-	TagID        int64
-}
-
 /*
 type ToggleTagFilterCmdState struct {
 	CheckedTagIDs []int `url:"tag_ids,omitempty"` // shared with ListFilterTagsPartialState

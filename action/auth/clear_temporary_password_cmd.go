@@ -14,8 +14,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ClearTemporaryPasswordCmdData struct{}
-
 type ClearTemporaryPasswordCmd struct {
 	infra   *common.Infra
 	actions *Actions

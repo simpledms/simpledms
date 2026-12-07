@@ -10,13 +10,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// OCRContentDialogData identifies the file whose OCR content is shown. IsMarkdown selects the
-// Xberg markdown instead of the search content.
-type OCRContentDialogData struct {
-	FileID     string
-	IsMarkdown bool
-}
-
 // OCRContentDialog renders raw OCR content or Xberg markdown in a read-only dialog.
 type OCRContentDialog struct {
 	infra *common.Infra

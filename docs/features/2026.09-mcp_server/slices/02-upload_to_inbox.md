@@ -65,7 +65,7 @@ Relevant precedents: [`Inbox upload`][upload], [`Browse upload`][browse-upload],
 
 [upload]: ../../../../action/inbox/upload_file_cmd.go
 [browse-upload]: ../../../../action/browse/upload_file_cmd.go
-[txx]: ../../../../util/txx/main_tenant_tx_helpers.go
+[txx]: ../../../../common/txx/main_tenant_tx_helpers.go
 [authorization]: ../../../../server/upload_authorization_test.go
 [limits]: ../../../../server/upload_size_limit_test.go
 [source]: ../../../../model/main/common/filesource/file_source.go

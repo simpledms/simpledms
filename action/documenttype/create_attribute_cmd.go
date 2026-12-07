@@ -18,17 +18,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type CreateAttributeCmdData struct {
-	DocumentTypeID int64 `validate:"required" form_attr_type:"hidden"`
-}
-
-type CreateAttributeCmdFormData struct {
-	CreateAttributeCmdData `structs:",flatten"`
-	Name                   string `validate:"required" form_attrs:"autofocus"`
-	TagID                  int64  `validate:"required" structs:"-"`
-	IsNameGiving           bool
-}
-
 // TODO rename to Add or CreateTagAttribute
 type CreateAttributeCmd struct {
 	infra   *common.Infra

@@ -16,8 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SystemCardsPartialData struct{}
-
 type SystemCardsPartial struct {
 	infra   *common.Infra
 	actions *Actions

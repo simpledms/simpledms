@@ -11,6 +11,7 @@ import (
 	gonanoid "github.com/matoous/go-nanoid"
 
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/common/txx"
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
@@ -19,15 +20,10 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/txx"
 	"github.com/simpledms/simpledms/util/uploadx"
 )
 
 const maxSharedUploadFiles = 16
-
-type UploadFilesCmdData struct {
-	// File []byte `schema:"-"`
-}
 
 type UploadFilesCmd struct {
 	infra   *common.Infra
@@ -163,7 +159,7 @@ func (qq *UploadFilesCmd) processSharedFiles(rw httpx.ResponseWriter, req *httpx
 		uploadResult, err := qq.infra.FileSystem().UploadPreparedTemporaryAccountFile(ctx, part, prepared)
 		_ = part.Close()
 		if err != nil {
-			uploadx.HandleTemporaryFileUploadFailure(ctx, qq.infra.FileSystem(), prepared, err, true)
+			qq.infra.FileSystem().HandlePreparedAccountUploadFailure(ctx, prepared, err, true)
 			return "", err
 		}
 
@@ -171,7 +167,7 @@ func (qq *UploadFilesCmd) processSharedFiles(rw httpx.ResponseWriter, req *httpx
 			return nil, qq.infra.FileSystem().FinalizePreparedTemporaryAccountUpload(ctx, writeTx, prepared, uploadResult)
 		})
 		if err != nil {
-			uploadx.HandleTemporaryFileUploadFailure(ctx, qq.infra.FileSystem(), prepared, err, true)
+			qq.infra.FileSystem().HandlePreparedAccountUploadFailure(ctx, prepared, err, true)
 			return "", err
 		}
 	}

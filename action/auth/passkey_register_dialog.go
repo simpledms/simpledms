@@ -11,8 +11,6 @@ import (
 const passkeyRegisterDialogID = "passkeyRegisterDialog"
 const passkeyRegisterDialogContentID = "passkeyRegisterDialogContent"
 
-type PasskeyRegisterDialogData struct{}
-
 type PasskeyRegisterDialog struct {
 	infra   *common.Infra
 	actions *Actions

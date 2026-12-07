@@ -83,9 +83,9 @@ second search algorithm. The MCP adapter must not parse a rendered partial to re
 - `Router.wrapTx` opens main and tenant transactions, constructs `ctxx` contexts, catches legacy
   panics, and commits or rolls back. Handlers can currently write a response before commit.
 - Uploads and archive extraction use `wrapManualTx` and
-  [`txx` helpers](../../util/txx/main_tenant_tx_helpers.go) to separate storage I/O from short
+  [`txx` helpers](../../common/txx/main_tenant_tx_helpers.go) to separate storage I/O from short
   transactions. A transaction must not span an MCP connection or a whole upload stream.
-- [`Config.IsReadOnly`](../../util/actionx/common.go) also returns true for manually managed
+- [`Config.IsReadOnly`](../../util/actionx/config.go) also returns true for manually managed
   operations that write. It cannot determine an MCP tool's `readOnlyHint` or permission scope.
 - Ent privacy depends on the correctly constructed tenant/Space context. In particular,
   [`SpaceMixin`](../../db/enttenant/schema/space_mixin.go) filters by the current Space.

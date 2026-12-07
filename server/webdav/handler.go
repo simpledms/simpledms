@@ -16,7 +16,6 @@ import (
 
 	"golang.org/x/net/webdav"
 
-	actioncommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/execution"
 	"github.com/simpledms/simpledms/common/tenantdbs"
@@ -281,8 +280,10 @@ func (qq *Handler) authenticateWebDAVCredential(
 	secret string,
 	skipHashForUnknownUsername bool,
 ) (*credentialmodel.AuthRecord, bool, error) {
-	ctx = mainprivacy.DecisionContext(ctx, mainprivacy.Allow)
-	record, found, err := qq.credentialService.AuthRecordByUsername(ctx, qq.mainDB.ReadOnlyConn, username)
+	bootstrapCtx := mainprivacy.DecisionContext(ctx, mainprivacy.Allow)
+	record, found, err := qq.credentialService.AuthRecordByUsername(
+		bootstrapCtx, qq.mainDB.ReadOnlyConn, username,
+	)
 	if err != nil {
 		return nil, false, err
 	}
@@ -761,7 +762,7 @@ func (qq *Handler) serveWebDAVRead(
 	rw.Header().Set("Content-Type", entry.info.contentType)
 	// Same sandbox as browser downloads: a browser that cached the Basic credentials must not
 	// run uploaded HTML or SVG on the application origin.
-	actioncommon.SetDownloadSecurityHeaders(rw.Header(), entry.info.contentType, false)
+	httpx.SetDownloadSecurityHeaders(rw.Header(), entry.info.contentType, false)
 	rw.Header().Set("ETag", entry.info.etag)
 	http.ServeContent(rw, req, entry.info.name, entry.info.ModTime(), readFile)
 }

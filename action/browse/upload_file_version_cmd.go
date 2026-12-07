@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/common/txx"
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
@@ -15,14 +16,8 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/txx"
 	"github.com/simpledms/simpledms/util/uploadx"
 )
-
-type UploadFileVersionCmdData struct {
-	FileID string `form_attr_type:"hidden"`
-	File   []byte `schema:"-"`
-}
 
 type UploadFileVersionCmd struct {
 	infra   *common.Infra

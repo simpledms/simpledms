@@ -27,8 +27,6 @@ func NewSoftDeleteMixin(entityType any) SoftDeleteMixin {
 	}
 }
 
-type softDeleteKey struct{}
-
 func SkipSoftDelete(parent context.Context) context.Context {
 	return context.WithValue(parent, softDeleteKey{}, true)
 }

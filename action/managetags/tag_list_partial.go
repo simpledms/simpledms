@@ -18,15 +18,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type TagListPartialData struct {
-	ParentTagID int64 // to load group children
-}
-
-type TagListPartialState struct {
-	// IMPORTANT URL name used in code below
-	ExpandedGroups []int64 `url:"expanded_groups,omitempty"` // TODO or ExpandedTags?
-}
-
 type TagListPartial struct {
 	infra   *common.Infra
 	actions *Actions

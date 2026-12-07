@@ -21,8 +21,8 @@ type ImportFromLibraryDialog struct {
 func NewImportFromLibraryDialog(infra *common.Infra, actions *Actions) *ImportFromLibraryDialog {
 	config := actionx.NewConfig(
 		actions.Route("import-document-types-from-library-dialog"),
-		false,
-	)
+		true,
+	).SetUsesSeparatedCmd(true)
 	return &ImportFromLibraryDialog{
 		infra:      infra,
 		actions:    actions,

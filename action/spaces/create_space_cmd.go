@@ -11,19 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type CreateSpaceCmdData struct {
-	Name              string `validate:"required"`
-	Description       string
-	AddMeAsSpaceOwner bool
-	// FolderMode  bool
-	// TODO icon
-}
-
-type CreateSpaceCmdFormData struct {
-	CreateSpaceCmdData  `structs:",flatten"`
-	LibraryTemplateKeys []string `form:"library_template_keys"`
-}
-
 // CreateSpaceCmd is reached through the organization in its path; see TenantEndpoint.
 type CreateSpaceCmd struct {
 	infra   *common.Infra

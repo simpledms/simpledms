@@ -18,16 +18,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type AssignUserToSpaceCmdData struct {
-}
-
-type AssignUserToSpaceCmdFormData struct {
-	AssignUserToSpaceCmdData `structs:",flatten"`
-	Role                     spacerole.SpaceRole `validate:"required"`
-	UserID                   string              `validate:"required" structs:"-"`
-	// SpaceID string              `validate:"required"` in ctx
-}
-
 type AssignUserToSpaceCmd struct {
 	infra           *common.Infra
 	actions         *Actions

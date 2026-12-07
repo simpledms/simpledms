@@ -21,10 +21,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SelectSpacePageState struct {
-	// Cmd string
-}
-
 type SelectSpacePage struct {
 	acommon.Page
 	infra   *common.Infra

@@ -13,10 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ResetFiltersCmdData struct {
-	CurrentDirID string
-}
-
 type ResetFiltersCmd struct {
 	infra   *common.Infra
 	actions *Actions

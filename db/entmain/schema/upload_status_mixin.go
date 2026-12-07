@@ -22,8 +22,6 @@ func NewUploadStatusMixin() UploadStatusMixin {
 	}
 }
 
-type withIncompleteStoredFilesKey struct{}
-
 func WithUnfinishedUploads(parent context.Context) context.Context {
 	return context.WithValue(parent, withIncompleteStoredFilesKey{}, true)
 }

@@ -15,10 +15,6 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/file"
 )
 
-type ListInboxAssignmentSuggestionsPartialData struct {
-	FileID int64
-}
-
 // TODO or InboxAssignmentSuggestionsList
 type ListInboxAssignmentSuggestionsPartial struct {
 	infra   *common.Infra

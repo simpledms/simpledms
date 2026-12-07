@@ -15,10 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type RemovePassphraseCmdData struct {
-	CurrentPassphrase string `validate:"required" form_attr_type:"password"`
-}
-
 type RemovePassphraseCmd struct {
 	infra   *common.Infra
 	actions *Actions

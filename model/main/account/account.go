@@ -339,7 +339,7 @@ func (qq *Account) IsPasswordValid(ctx ctxx.Context, password string) bool {
 	return passwordHash == qq.Data.PasswordHash
 }
 
-func (qq *Account) ClearTemporaryPassword(ctx ctxx.Context) {
+func (qq *Account) ClearTemporaryPassword(ctx context.Context) {
 	qq.Data.Update().
 		SetTemporaryPasswordSalt("").
 		SetTemporaryPasswordHash("").
@@ -348,7 +348,10 @@ func (qq *Account) ClearTemporaryPassword(ctx ctxx.Context) {
 }
 
 // Unsafe because must be used with care...
-func (qq *Account) UnsafeDelete(ctx ctxx.Context) {
+//
+// ctx is a plain context because removing the accounts of a deleted tenant runs with a privacy
+// bypass that must not become a request context; see tenantmembership.
+func (qq *Account) UnsafeDelete(ctx context.Context, mainTx *entmain.Tx, deletedBy int64) {
 	qq.ClearTemporaryPassword(ctx)
 
 	qq.Data = qq.Data.Update().
@@ -358,11 +361,11 @@ func (qq *Account) UnsafeDelete(ctx ctxx.Context) {
 		SetPasskeyRecoveryCodeSalt("").
 		SetPasskeyRecoveryCodeHashes([]string{}).
 		SetDeletedAt(time.Now()).
-		SetDeletedBy(ctx.MainCtx().Account.ID). // TODO SetDeleter
+		SetDeletedBy(deletedBy). // TODO SetDeleter
 		SaveX(ctx)
 
-	ctx.MainCtx().MainTx.Session.Delete().Where(session.AccountID(qq.Data.ID)).ExecX(ctx)
-	ctx.MainCtx().MainTx.PasskeyCredential.Delete().Where(passkeycredential.AccountID(qq.Data.ID)).ExecX(ctx)
+	mainTx.Session.Delete().Where(session.AccountID(qq.Data.ID)).ExecX(ctx)
+	mainTx.PasskeyCredential.Delete().Where(passkeycredential.AccountID(qq.Data.ID)).ExecX(ctx)
 }
 
 func (qq *Account) RemoveAllTenantAssignments(ctx ctxx.Context) error {

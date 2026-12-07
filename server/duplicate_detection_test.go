@@ -18,7 +18,6 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/storagetype"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
-	"github.com/simpledms/simpledms/util/uploadx"
 )
 
 func TestDuplicateDetectionFindsAccessibleSpaceAndHistoricVersion(t *testing.T) {
@@ -324,7 +323,7 @@ func TestFailedFileVersionUploadKeepsExistingFileAndVersions(t *testing.T) {
 			if err != nil {
 				return err
 			}
-			uploadx.HandleStoredFileUploadFailure(spaceCtx, harness.infra.FileSystem(), prepared, nil, false)
+			harness.infra.FileSystem().HandlePreparedUploadFailure(spaceCtx, prepared, nil, false)
 
 			persistedFile, err := spaceCtx.TTx.File.Get(spaceCtx, filex.ID)
 			if err != nil {

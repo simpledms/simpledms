@@ -13,16 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileVersionFromInboxDialogData struct {
-	TargetFileID string
-	SourceFileID string
-	SearchQuery  string
-}
-
-type FileVersionFromInboxDialogFormData struct {
-	TargetFileID string `form_attr_type:"hidden"`
-}
-
 type FileVersionFromInboxDialog struct {
 	infra   *common.Infra
 	actions *Actions

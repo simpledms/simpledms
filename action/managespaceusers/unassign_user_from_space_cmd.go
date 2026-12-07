@@ -15,11 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type UnassignUserFromSpaceCmdData struct {
-	// TODO or assignment ID?
-	UserAssignmentID int64 `validate:"required"`
-}
-
 type UnassignUserFromSpaceCmd struct {
 	infra   *common.Infra
 	actions *Actions

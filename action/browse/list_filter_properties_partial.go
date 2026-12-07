@@ -20,23 +20,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type PropertyFilterValue struct {
-	PropertyID int64  `url:"id,omitempty"`
-	Operator   string `url:"operator,omitempty"`
-	Value      string `url:"value,omitempty"` // TODO typed?
-}
-
-type PropertiesFilterState struct {
-	// TODO rename to Selected or Active or Enabled or without Prefix?
-	// PropertyIDs    []int64                `url:"property_ids,omitempty"`
-	PropertyValues []PropertyFilterValue `url:"properties,omitempty"`
-}
-
-type ListFilterPropertiesPartialData struct {
-	CurrentDirID   string
-	DocumentTypeID int64 // can be 0
-}
-
 // TODO rename
 type ListFilterPropertiesPartial struct {
 	infra   *common.Infra

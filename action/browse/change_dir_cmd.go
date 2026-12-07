@@ -8,10 +8,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ChangeDirCmdData struct {
-	DirID string
-}
-
 type ChangeDirCmd struct {
 	infra   *common.Infra
 	actions *Actions

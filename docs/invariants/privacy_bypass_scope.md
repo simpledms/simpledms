@@ -24,5 +24,8 @@ authenticated context exists) uses a separate local bootstrap context. The resul
 Space context is built from the original request context so that Space policies apply.
 
 Executable checks:
-`TestWebDAVCredentialStopsWorkingAfterUserIsRemovedFromSpace` (WebDAV) and
-`TestMCPSpaceAccessLossKeepsTenantMembershipButDeniesOnlySpace` (MCP).
+`TestWebDAVCredentialStopsWorkingAfterUserIsRemovedFromSpace` (WebDAV),
+`TestMCPSpaceAccessLossKeepsTenantMembershipButDeniesOnlySpace` (MCP), and
+`TestPrivacyBypassContextsNeverBecomeRequestContexts` in `architecture/`, which rejects a
+bypass that is assigned to `ctx`, set as the `Context` of a request context, or passed to a
+`ctxx` constructor. Scheduler jobs and commands run without a request and are exempt.

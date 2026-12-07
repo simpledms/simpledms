@@ -15,11 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type EditAssignedTagsPartialData struct {
-	FileID      string
-	ParentTagID int64 // to load group children
-}
-
 type EditAssignedTagsPartial struct {
 	infra   *common.Infra
 	actions *Actions

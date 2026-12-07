@@ -16,10 +16,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DeletePasskeyCmdData struct {
-	PasskeyID string `validate:"required"`
-}
-
 type DeletePasskeyCmd struct {
 	infra          *common.Infra
 	actions        *Actions

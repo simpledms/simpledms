@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/simpledms/simpledms/common/txx"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/util/e"
-	"github.com/simpledms/simpledms/util/txx"
 )
 
 func TestBrowserUploadFinalizationRejectsRemovedTenantAssignment(t *testing.T) {

@@ -13,13 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SetTenantUploadLimitOverrideCmdData struct {
-	TenantID         string `form_attr_type:"hidden"`
-	UseGlobalDefault bool
-	IsUnlimited      bool
-	MaxUploadSizeMib int64 `validate:"min=0"`
-}
-
 type SetTenantUploadLimitOverrideCmd struct {
 	infra              *common.Infra
 	actions            *Actions

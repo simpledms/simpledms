@@ -13,8 +13,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type SignOutCmdData struct{}
-
 type SignOutCmd struct {
 	infra   *common.Infra
 	actions *Actions

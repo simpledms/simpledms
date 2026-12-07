@@ -12,9 +12,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type DocumentTypePageState struct {
-}
-
 type DocumentTypePage struct {
 	infra   *common.Infra
 	actions *Actions

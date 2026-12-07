@@ -151,6 +151,8 @@ Apply this to one bounded area first (for example `model/tenant/space`) and add 
 
 Done: `model/tenant/space/space_error.go`, mapped in `action/managespaceusers/map_space_error.go`; `model/tenant/space` no longer calls `e.NewHTTPErrorf`.
 
+The model packages that still import `util/e` are listed in `architecture/layering_test.go`; a new model package that imports it fails the test.
+
 ## 5) Medium: Strengthen Tag aggregate invariants and consistency rules
 
 ### Problem

@@ -26,11 +26,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type FileAttributesPartialData struct {
-	FileID string
-	// DocumentTypeID int64
-}
-
 type FileAttributesPartial struct {
 	infra   *common.Infra
 	actions *Actions

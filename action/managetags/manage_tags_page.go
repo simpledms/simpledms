@@ -10,10 +10,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ManageTagsPageState struct {
-	TagListPartialState // TODO not embedded and flatten? or could this lead to conflicts?
-}
-
 type ManageTagsPage struct {
 	acommon.Page
 	infra   *common.Infra

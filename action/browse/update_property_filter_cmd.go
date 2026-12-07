@@ -15,19 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/timex"
 )
 
-type UpdatePropertyFilterCmdData struct {
-	CurrentDirID string
-	PropertyID   int64
-}
-
-type UpdatePropertyFilterCmdFormData struct {
-	UpdatePropertyFilterCmdData
-	Operator   string
-	Value      string // TODO typed? is string in URL...
-	ValueStart string
-	ValueEnd   string
-}
-
 type UpdatePropertyFilterCmd struct {
 	infra   *common.Infra
 	actions *Actions

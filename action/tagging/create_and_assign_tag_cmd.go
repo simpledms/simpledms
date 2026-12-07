@@ -15,11 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type CreateAndAssignTagCmdData struct {
-	FileID           string `form_attr_type:"hidden"`
-	CreateTagCmdData `structs:",flatten"`
-}
-
 type CreateAndAssignTagCmd struct {
 	infra   *common.Infra
 	actions *Actions

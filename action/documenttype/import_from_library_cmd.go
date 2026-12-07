@@ -11,14 +11,6 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-type ImportFromLibraryCmdData struct {
-}
-
-type ImportFromLibraryCmdFormData struct {
-	ImportFromLibraryCmdData `structs:",flatten"`
-	TemplateKeys             []string `validate:"required" form:"library_template_keys"`
-}
-
 type ImportFromLibraryCmd struct {
 	infra   *common.Infra
 	actions *Actions
