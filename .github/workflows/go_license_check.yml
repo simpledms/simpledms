@@ -15,6 +15,7 @@ jobs:
         with:
           go-version: '1.27'
       - name: Install
-        run: go install github.com/google/go-licenses/v2@latest
+        # pin commit hash instead of version (v2.0.1) for safety (supply chain attacks)
+        run: go install github.com/google/go-licenses/v2@3e084b0caf710f7bfead967567539214f598c0a2
       - name: Run
         run: go-licenses check . --ignore github.com/simpledms/simpledms

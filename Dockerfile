@@ -23,7 +23,7 @@ RUN --mount=type=ssh go mod download && go mod verify
 
 RUN apt update
 # libicu-dev is required for sqlite_icu during build and when running
-RUN apt install -y libicu-dev
+RUN apt install -y --no-install-recommends libicu-dev
 
 COPY . .
 RUN CGO_ENABLED=1 go build -v -tags "sqlite_fts5 sqlite_json sqlite_foreign_keys sqlite_icu" -o /usr/local/bin/simpledms .
@@ -40,7 +40,7 @@ FROM debian:bookworm-slim
 RUN apt update
 RUN apt upgrade -y
 # libicu-dev is required for sqlite_icu during build and when running
-RUN apt install -y ca-certificates libicu-dev
+RUN apt install -y --no-install-recommends ca-certificates libicu-dev
 RUN update-ca-certificates
 
 # Copy over the built binary from our builder stage
