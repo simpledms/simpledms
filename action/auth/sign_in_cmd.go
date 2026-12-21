@@ -110,6 +110,7 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 		req,
 		ctx,
 		accountx,
+		SignInMethodPassword,
 		data.TemporarySession || isTenantPasskeyEnrollmentRequired,
 		qq.infra.SystemConfig().IsSaaSModeEnabled(),
 		qq.infra.SystemConfig().AllowInsecureCookies(),

@@ -9,6 +9,8 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/predicate"
 	"github.com/simpledms/simpledms/db/entmain/session"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
+	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/systemconfig"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
@@ -24,7 +26,7 @@ import (
 
 // schemaGraph holds a representation of ent/schema at runtime.
 var schemaGraph = func() *sqlgraph.Schema {
-	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 11)}
+	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 13)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   account.Table,
@@ -137,6 +139,51 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[4] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
+			Table:   ssoconnection.Table,
+			Columns: ssoconnection.Columns,
+			ID: &sqlgraph.FieldSpec{
+				Type:   field.TypeInt64,
+				Column: ssoconnection.FieldID,
+			},
+		},
+		Type: "SSOConnection",
+		Fields: map[string]*sqlgraph.FieldSpec{
+			ssoconnection.FieldCreatedAt:           {Type: field.TypeTime, Column: ssoconnection.FieldCreatedAt},
+			ssoconnection.FieldCreatedBy:           {Type: field.TypeInt64, Column: ssoconnection.FieldCreatedBy},
+			ssoconnection.FieldUpdatedAt:           {Type: field.TypeTime, Column: ssoconnection.FieldUpdatedAt},
+			ssoconnection.FieldUpdatedBy:           {Type: field.TypeInt64, Column: ssoconnection.FieldUpdatedBy},
+			ssoconnection.FieldTenantID:            {Type: field.TypeInt64, Column: ssoconnection.FieldTenantID},
+			ssoconnection.FieldIssuer:              {Type: field.TypeString, Column: ssoconnection.FieldIssuer},
+			ssoconnection.FieldClientID:            {Type: field.TypeString, Column: ssoconnection.FieldClientID},
+			ssoconnection.FieldClientSecret:        {Type: field.TypeBytes, Column: ssoconnection.FieldClientSecret},
+			ssoconnection.FieldVerifiedAt:          {Type: field.TypeTime, Column: ssoconnection.FieldVerifiedAt},
+			ssoconnection.FieldIsRequired:          {Type: field.TypeBool, Column: ssoconnection.FieldIsRequired},
+			ssoconnection.FieldUserCreationDomains: {Type: field.TypeJSON, Column: ssoconnection.FieldUserCreationDomains},
+		},
+	}
+	graph.Nodes[5] = &sqlgraph.Node{
+		NodeSpec: sqlgraph.NodeSpec{
+			Table:   ssoidentity.Table,
+			Columns: ssoidentity.Columns,
+			ID: &sqlgraph.FieldSpec{
+				Type:   field.TypeInt64,
+				Column: ssoidentity.FieldID,
+			},
+		},
+		Type: "SSOIdentity",
+		Fields: map[string]*sqlgraph.FieldSpec{
+			ssoidentity.FieldCreatedAt:       {Type: field.TypeTime, Column: ssoidentity.FieldCreatedAt},
+			ssoidentity.FieldCreatedBy:       {Type: field.TypeInt64, Column: ssoidentity.FieldCreatedBy},
+			ssoidentity.FieldUpdatedAt:       {Type: field.TypeTime, Column: ssoidentity.FieldUpdatedAt},
+			ssoidentity.FieldUpdatedBy:       {Type: field.TypeInt64, Column: ssoidentity.FieldUpdatedBy},
+			ssoidentity.FieldSSOConnectionID: {Type: field.TypeInt64, Column: ssoidentity.FieldSSOConnectionID},
+			ssoidentity.FieldAccountID:       {Type: field.TypeInt64, Column: ssoidentity.FieldAccountID},
+			ssoidentity.FieldSubject:         {Type: field.TypeString, Column: ssoidentity.FieldSubject},
+			ssoidentity.FieldLastUsedAt:      {Type: field.TypeTime, Column: ssoidentity.FieldLastUsedAt},
+		},
+	}
+	graph.Nodes[6] = &sqlgraph.Node{
+		NodeSpec: sqlgraph.NodeSpec{
 			Table:   session.Table,
 			Columns: session.Columns,
 			ID: &sqlgraph.FieldSpec{
@@ -150,12 +197,14 @@ var schemaGraph = func() *sqlgraph.Schema {
 			session.FieldAccountID:          {Type: field.TypeInt64, Column: session.FieldAccountID},
 			session.FieldIsTemporarySession: {Type: field.TypeBool, Column: session.FieldIsTemporarySession},
 			session.FieldExpiresAt:          {Type: field.TypeTime, Column: session.FieldExpiresAt},
+			session.FieldIsSSOSession:       {Type: field.TypeBool, Column: session.FieldIsSSOSession},
+			session.FieldSSOCheckDueAt:      {Type: field.TypeTime, Column: session.FieldSSOCheckDueAt},
 			session.FieldDeletableAt:        {Type: field.TypeTime, Column: session.FieldDeletableAt},
 			session.FieldCreatedAt:          {Type: field.TypeTime, Column: session.FieldCreatedAt},
 			session.FieldUpdatedAt:          {Type: field.TypeTime, Column: session.FieldUpdatedAt},
 		},
 	}
-	graph.Nodes[5] = &sqlgraph.Node{
+	graph.Nodes[7] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   systemconfig.Table,
 			Columns: systemconfig.Columns,
@@ -199,7 +248,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			systemconfig.FieldInitializedAt:                     {Type: field.TypeTime, Column: systemconfig.FieldInitializedAt},
 		},
 	}
-	graph.Nodes[6] = &sqlgraph.Node{
+	graph.Nodes[8] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   temporaryfile.Table,
 			Columns: temporaryfile.Columns,
@@ -242,7 +291,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			temporaryfile.FieldExpiresAt:                 {Type: field.TypeTime, Column: temporaryfile.FieldExpiresAt},
 		},
 	}
-	graph.Nodes[7] = &sqlgraph.Node{
+	graph.Nodes[9] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   tenant.Table,
 			Columns: tenant.Columns,
@@ -282,7 +331,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tenant.FieldInitializedAt:            {Type: field.TypeTime, Column: tenant.FieldInitializedAt},
 		},
 	}
-	graph.Nodes[8] = &sqlgraph.Node{
+	graph.Nodes[10] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   tenantaccountassignment.Table,
 			Columns: tenantaccountassignment.Columns,
@@ -306,7 +355,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tenantaccountassignment.FieldExpiresAt:       {Type: field.TypeTime, Column: tenantaccountassignment.FieldExpiresAt},
 		},
 	}
-	graph.Nodes[9] = &sqlgraph.Node{
+	graph.Nodes[11] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   webauthnchallenge.Table,
 			Columns: webauthnchallenge.Columns,
@@ -327,7 +376,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			webauthnchallenge.FieldCreatedAt:       {Type: field.TypeTime, Column: webauthnchallenge.FieldCreatedAt},
 		},
 	}
-	graph.Nodes[10] = &sqlgraph.Node{
+	graph.Nodes[12] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   webdavcredential.Table,
 			Columns: webdavcredential.Columns,
@@ -527,6 +576,102 @@ var schemaGraph = func() *sqlgraph.Schema {
 		"Account",
 	)
 	graph.MustAddE(
+		"creator",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: false,
+			Table:   ssoconnection.CreatorTable,
+			Columns: []string{ssoconnection.CreatorColumn},
+			Bidi:    false,
+		},
+		"SSOConnection",
+		"Account",
+	)
+	graph.MustAddE(
+		"updater",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: false,
+			Table:   ssoconnection.UpdaterTable,
+			Columns: []string{ssoconnection.UpdaterColumn},
+			Bidi:    false,
+		},
+		"SSOConnection",
+		"Account",
+	)
+	graph.MustAddE(
+		"tenant",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2O,
+			Inverse: true,
+			Table:   ssoconnection.TenantTable,
+			Columns: []string{ssoconnection.TenantColumn},
+			Bidi:    false,
+		},
+		"SSOConnection",
+		"Tenant",
+	)
+	graph.MustAddE(
+		"identities",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   ssoconnection.IdentitiesTable,
+			Columns: []string{ssoconnection.IdentitiesColumn},
+			Bidi:    false,
+		},
+		"SSOConnection",
+		"SSOIdentity",
+	)
+	graph.MustAddE(
+		"creator",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: false,
+			Table:   ssoidentity.CreatorTable,
+			Columns: []string{ssoidentity.CreatorColumn},
+			Bidi:    false,
+		},
+		"SSOIdentity",
+		"Account",
+	)
+	graph.MustAddE(
+		"updater",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: false,
+			Table:   ssoidentity.UpdaterTable,
+			Columns: []string{ssoidentity.UpdaterColumn},
+			Bidi:    false,
+		},
+		"SSOIdentity",
+		"Account",
+	)
+	graph.MustAddE(
+		"connection",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: true,
+			Table:   ssoidentity.ConnectionTable,
+			Columns: []string{ssoidentity.ConnectionColumn},
+			Bidi:    false,
+		},
+		"SSOIdentity",
+		"SSOConnection",
+	)
+	graph.MustAddE(
+		"account",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: false,
+			Table:   ssoidentity.AccountTable,
+			Columns: []string{ssoidentity.AccountColumn},
+			Bidi:    false,
+		},
+		"SSOIdentity",
+		"Account",
+	)
+	graph.MustAddE(
 		"account",
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
@@ -657,6 +802,18 @@ var schemaGraph = func() *sqlgraph.Schema {
 		},
 		"Tenant",
 		"Account",
+	)
+	graph.MustAddE(
+		"sso_connection",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2O,
+			Inverse: false,
+			Table:   tenant.SSOConnectionTable,
+			Columns: []string{tenant.SSOConnectionColumn},
+			Bidi:    false,
+		},
+		"Tenant",
+		"SSOConnection",
 	)
 	graph.MustAddE(
 		"account_assignment",
@@ -1446,6 +1603,293 @@ func (f *PasskeyCredentialFilter) WhereHasAccountWith(preds ...predicate.Account
 }
 
 // addPredicate implements the predicateAdder interface.
+func (_q *SSOConnectionQuery) addPredicate(pred func(s *sql.Selector)) {
+	_q.predicates = append(_q.predicates, pred)
+}
+
+// Filter returns a Filter implementation to apply filters on the SSOConnectionQuery builder.
+func (_q *SSOConnectionQuery) Filter() *SSOConnectionFilter {
+	return &SSOConnectionFilter{config: _q.config, predicateAdder: _q}
+}
+
+// addPredicate implements the predicateAdder interface.
+func (m *SSOConnectionMutation) addPredicate(pred func(s *sql.Selector)) {
+	m.predicates = append(m.predicates, pred)
+}
+
+// Filter returns an entql.Where implementation to apply filters on the SSOConnectionMutation builder.
+func (m *SSOConnectionMutation) Filter() *SSOConnectionFilter {
+	return &SSOConnectionFilter{config: m.config, predicateAdder: m}
+}
+
+// SSOConnectionFilter provides a generic filtering capability at runtime for SSOConnectionQuery.
+type SSOConnectionFilter struct {
+	predicateAdder
+	config
+}
+
+// Where applies the entql predicate on the query filter.
+func (f *SSOConnectionFilter) Where(p entql.P) {
+	f.addPredicate(func(s *sql.Selector) {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[4].Type, p, s); err != nil {
+			s.AddError(err)
+		}
+	})
+}
+
+// WhereID applies the entql int64 predicate on the id field.
+func (f *SSOConnectionFilter) WhereID(p entql.Int64P) {
+	f.Where(p.Field(ssoconnection.FieldID))
+}
+
+// WhereCreatedAt applies the entql time.Time predicate on the created_at field.
+func (f *SSOConnectionFilter) WhereCreatedAt(p entql.TimeP) {
+	f.Where(p.Field(ssoconnection.FieldCreatedAt))
+}
+
+// WhereCreatedBy applies the entql int64 predicate on the created_by field.
+func (f *SSOConnectionFilter) WhereCreatedBy(p entql.Int64P) {
+	f.Where(p.Field(ssoconnection.FieldCreatedBy))
+}
+
+// WhereUpdatedAt applies the entql time.Time predicate on the updated_at field.
+func (f *SSOConnectionFilter) WhereUpdatedAt(p entql.TimeP) {
+	f.Where(p.Field(ssoconnection.FieldUpdatedAt))
+}
+
+// WhereUpdatedBy applies the entql int64 predicate on the updated_by field.
+func (f *SSOConnectionFilter) WhereUpdatedBy(p entql.Int64P) {
+	f.Where(p.Field(ssoconnection.FieldUpdatedBy))
+}
+
+// WhereTenantID applies the entql int64 predicate on the tenant_id field.
+func (f *SSOConnectionFilter) WhereTenantID(p entql.Int64P) {
+	f.Where(p.Field(ssoconnection.FieldTenantID))
+}
+
+// WhereIssuer applies the entql string predicate on the issuer field.
+func (f *SSOConnectionFilter) WhereIssuer(p entql.StringP) {
+	f.Where(p.Field(ssoconnection.FieldIssuer))
+}
+
+// WhereClientID applies the entql string predicate on the client_id field.
+func (f *SSOConnectionFilter) WhereClientID(p entql.StringP) {
+	f.Where(p.Field(ssoconnection.FieldClientID))
+}
+
+// WhereClientSecret applies the entql []byte predicate on the client_secret field.
+func (f *SSOConnectionFilter) WhereClientSecret(p entql.BytesP) {
+	f.Where(p.Field(ssoconnection.FieldClientSecret))
+}
+
+// WhereVerifiedAt applies the entql time.Time predicate on the verified_at field.
+func (f *SSOConnectionFilter) WhereVerifiedAt(p entql.TimeP) {
+	f.Where(p.Field(ssoconnection.FieldVerifiedAt))
+}
+
+// WhereIsRequired applies the entql bool predicate on the is_required field.
+func (f *SSOConnectionFilter) WhereIsRequired(p entql.BoolP) {
+	f.Where(p.Field(ssoconnection.FieldIsRequired))
+}
+
+// WhereUserCreationDomains applies the entql json.RawMessage predicate on the user_creation_domains field.
+func (f *SSOConnectionFilter) WhereUserCreationDomains(p entql.BytesP) {
+	f.Where(p.Field(ssoconnection.FieldUserCreationDomains))
+}
+
+// WhereHasCreator applies a predicate to check if query has an edge creator.
+func (f *SSOConnectionFilter) WhereHasCreator() {
+	f.Where(entql.HasEdge("creator"))
+}
+
+// WhereHasCreatorWith applies a predicate to check if query has an edge creator with a given conditions (other predicates).
+func (f *SSOConnectionFilter) WhereHasCreatorWith(preds ...predicate.Account) {
+	f.Where(entql.HasEdgeWith("creator", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// WhereHasUpdater applies a predicate to check if query has an edge updater.
+func (f *SSOConnectionFilter) WhereHasUpdater() {
+	f.Where(entql.HasEdge("updater"))
+}
+
+// WhereHasUpdaterWith applies a predicate to check if query has an edge updater with a given conditions (other predicates).
+func (f *SSOConnectionFilter) WhereHasUpdaterWith(preds ...predicate.Account) {
+	f.Where(entql.HasEdgeWith("updater", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// WhereHasTenant applies a predicate to check if query has an edge tenant.
+func (f *SSOConnectionFilter) WhereHasTenant() {
+	f.Where(entql.HasEdge("tenant"))
+}
+
+// WhereHasTenantWith applies a predicate to check if query has an edge tenant with a given conditions (other predicates).
+func (f *SSOConnectionFilter) WhereHasTenantWith(preds ...predicate.Tenant) {
+	f.Where(entql.HasEdgeWith("tenant", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// WhereHasIdentities applies a predicate to check if query has an edge identities.
+func (f *SSOConnectionFilter) WhereHasIdentities() {
+	f.Where(entql.HasEdge("identities"))
+}
+
+// WhereHasIdentitiesWith applies a predicate to check if query has an edge identities with a given conditions (other predicates).
+func (f *SSOConnectionFilter) WhereHasIdentitiesWith(preds ...predicate.SSOIdentity) {
+	f.Where(entql.HasEdgeWith("identities", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// addPredicate implements the predicateAdder interface.
+func (_q *SSOIdentityQuery) addPredicate(pred func(s *sql.Selector)) {
+	_q.predicates = append(_q.predicates, pred)
+}
+
+// Filter returns a Filter implementation to apply filters on the SSOIdentityQuery builder.
+func (_q *SSOIdentityQuery) Filter() *SSOIdentityFilter {
+	return &SSOIdentityFilter{config: _q.config, predicateAdder: _q}
+}
+
+// addPredicate implements the predicateAdder interface.
+func (m *SSOIdentityMutation) addPredicate(pred func(s *sql.Selector)) {
+	m.predicates = append(m.predicates, pred)
+}
+
+// Filter returns an entql.Where implementation to apply filters on the SSOIdentityMutation builder.
+func (m *SSOIdentityMutation) Filter() *SSOIdentityFilter {
+	return &SSOIdentityFilter{config: m.config, predicateAdder: m}
+}
+
+// SSOIdentityFilter provides a generic filtering capability at runtime for SSOIdentityQuery.
+type SSOIdentityFilter struct {
+	predicateAdder
+	config
+}
+
+// Where applies the entql predicate on the query filter.
+func (f *SSOIdentityFilter) Where(p entql.P) {
+	f.addPredicate(func(s *sql.Selector) {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[5].Type, p, s); err != nil {
+			s.AddError(err)
+		}
+	})
+}
+
+// WhereID applies the entql int64 predicate on the id field.
+func (f *SSOIdentityFilter) WhereID(p entql.Int64P) {
+	f.Where(p.Field(ssoidentity.FieldID))
+}
+
+// WhereCreatedAt applies the entql time.Time predicate on the created_at field.
+func (f *SSOIdentityFilter) WhereCreatedAt(p entql.TimeP) {
+	f.Where(p.Field(ssoidentity.FieldCreatedAt))
+}
+
+// WhereCreatedBy applies the entql int64 predicate on the created_by field.
+func (f *SSOIdentityFilter) WhereCreatedBy(p entql.Int64P) {
+	f.Where(p.Field(ssoidentity.FieldCreatedBy))
+}
+
+// WhereUpdatedAt applies the entql time.Time predicate on the updated_at field.
+func (f *SSOIdentityFilter) WhereUpdatedAt(p entql.TimeP) {
+	f.Where(p.Field(ssoidentity.FieldUpdatedAt))
+}
+
+// WhereUpdatedBy applies the entql int64 predicate on the updated_by field.
+func (f *SSOIdentityFilter) WhereUpdatedBy(p entql.Int64P) {
+	f.Where(p.Field(ssoidentity.FieldUpdatedBy))
+}
+
+// WhereSSOConnectionID applies the entql int64 predicate on the sso_connection_id field.
+func (f *SSOIdentityFilter) WhereSSOConnectionID(p entql.Int64P) {
+	f.Where(p.Field(ssoidentity.FieldSSOConnectionID))
+}
+
+// WhereAccountID applies the entql int64 predicate on the account_id field.
+func (f *SSOIdentityFilter) WhereAccountID(p entql.Int64P) {
+	f.Where(p.Field(ssoidentity.FieldAccountID))
+}
+
+// WhereSubject applies the entql string predicate on the subject field.
+func (f *SSOIdentityFilter) WhereSubject(p entql.StringP) {
+	f.Where(p.Field(ssoidentity.FieldSubject))
+}
+
+// WhereLastUsedAt applies the entql time.Time predicate on the last_used_at field.
+func (f *SSOIdentityFilter) WhereLastUsedAt(p entql.TimeP) {
+	f.Where(p.Field(ssoidentity.FieldLastUsedAt))
+}
+
+// WhereHasCreator applies a predicate to check if query has an edge creator.
+func (f *SSOIdentityFilter) WhereHasCreator() {
+	f.Where(entql.HasEdge("creator"))
+}
+
+// WhereHasCreatorWith applies a predicate to check if query has an edge creator with a given conditions (other predicates).
+func (f *SSOIdentityFilter) WhereHasCreatorWith(preds ...predicate.Account) {
+	f.Where(entql.HasEdgeWith("creator", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// WhereHasUpdater applies a predicate to check if query has an edge updater.
+func (f *SSOIdentityFilter) WhereHasUpdater() {
+	f.Where(entql.HasEdge("updater"))
+}
+
+// WhereHasUpdaterWith applies a predicate to check if query has an edge updater with a given conditions (other predicates).
+func (f *SSOIdentityFilter) WhereHasUpdaterWith(preds ...predicate.Account) {
+	f.Where(entql.HasEdgeWith("updater", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// WhereHasConnection applies a predicate to check if query has an edge connection.
+func (f *SSOIdentityFilter) WhereHasConnection() {
+	f.Where(entql.HasEdge("connection"))
+}
+
+// WhereHasConnectionWith applies a predicate to check if query has an edge connection with a given conditions (other predicates).
+func (f *SSOIdentityFilter) WhereHasConnectionWith(preds ...predicate.SSOConnection) {
+	f.Where(entql.HasEdgeWith("connection", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// WhereHasAccount applies a predicate to check if query has an edge account.
+func (f *SSOIdentityFilter) WhereHasAccount() {
+	f.Where(entql.HasEdge("account"))
+}
+
+// WhereHasAccountWith applies a predicate to check if query has an edge account with a given conditions (other predicates).
+func (f *SSOIdentityFilter) WhereHasAccountWith(preds ...predicate.Account) {
+	f.Where(entql.HasEdgeWith("account", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// addPredicate implements the predicateAdder interface.
 func (_q *SessionQuery) addPredicate(pred func(s *sql.Selector)) {
 	_q.predicates = append(_q.predicates, pred)
 }
@@ -1474,7 +1918,7 @@ type SessionFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SessionFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[4].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[6].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -1503,6 +1947,16 @@ func (f *SessionFilter) WhereIsTemporarySession(p entql.BoolP) {
 // WhereExpiresAt applies the entql time.Time predicate on the expires_at field.
 func (f *SessionFilter) WhereExpiresAt(p entql.TimeP) {
 	f.Where(p.Field(session.FieldExpiresAt))
+}
+
+// WhereIsSSOSession applies the entql bool predicate on the is_sso_session field.
+func (f *SessionFilter) WhereIsSSOSession(p entql.BoolP) {
+	f.Where(p.Field(session.FieldIsSSOSession))
+}
+
+// WhereSSOCheckDueAt applies the entql time.Time predicate on the sso_check_due_at field.
+func (f *SessionFilter) WhereSSOCheckDueAt(p entql.TimeP) {
+	f.Where(p.Field(session.FieldSSOCheckDueAt))
 }
 
 // WhereDeletableAt applies the entql time.Time predicate on the deletable_at field.
@@ -1563,7 +2017,7 @@ type SystemConfigFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SystemConfigFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[5].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[7].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -1786,7 +2240,7 @@ type TemporaryFileFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TemporaryFileFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[6].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[8].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2032,7 +2486,7 @@ type TenantFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TenantFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[7].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[9].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2234,6 +2688,20 @@ func (f *TenantFilter) WhereHasAccountsWith(preds ...predicate.Account) {
 	})))
 }
 
+// WhereHasSSOConnection applies a predicate to check if query has an edge sso_connection.
+func (f *TenantFilter) WhereHasSSOConnection() {
+	f.Where(entql.HasEdge("sso_connection"))
+}
+
+// WhereHasSSOConnectionWith applies a predicate to check if query has an edge sso_connection with a given conditions (other predicates).
+func (f *TenantFilter) WhereHasSSOConnectionWith(preds ...predicate.SSOConnection) {
+	f.Where(entql.HasEdgeWith("sso_connection", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
 // WhereHasAccountAssignment applies a predicate to check if query has an edge account_assignment.
 func (f *TenantFilter) WhereHasAccountAssignment() {
 	f.Where(entql.HasEdge("account_assignment"))
@@ -2277,7 +2745,7 @@ type TenantAccountAssignmentFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TenantAccountAssignmentFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[8].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[10].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2428,7 +2896,7 @@ type WebAuthnChallengeFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *WebAuthnChallengeFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[9].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[11].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2522,7 +2990,7 @@ type WebDAVCredentialFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *WebDAVCredentialFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[10].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[12].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})

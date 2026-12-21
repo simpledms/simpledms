@@ -10,6 +10,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/simpledms/simpledms/db/entmain/account"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/country"
@@ -91,11 +92,13 @@ type TenantEdges struct {
 	Deleter *Account `json:"deleter,omitempty"`
 	// Accounts holds the value of the accounts edge.
 	Accounts []*Account `json:"accounts,omitempty"`
+	// SSOConnection holds the value of the sso_connection edge.
+	SSOConnection *SSOConnection `json:"sso_connection,omitempty"`
 	// AccountAssignment holds the value of the account_assignment edge.
 	AccountAssignment []*TenantAccountAssignment `json:"account_assignment,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
-	loadedTypes [5]bool
+	loadedTypes [6]bool
 }
 
 // CreatorOrErr returns the Creator value or an error if the edge
@@ -140,10 +143,21 @@ func (e TenantEdges) AccountsOrErr() ([]*Account, error) {
 	return nil, &NotLoadedError{edge: "accounts"}
 }
 
+// SSOConnectionOrErr returns the SSOConnection value or an error if the edge
+// was not loaded in eager-loading, or loaded but was not found.
+func (e TenantEdges) SSOConnectionOrErr() (*SSOConnection, error) {
+	if e.SSOConnection != nil {
+		return e.SSOConnection, nil
+	} else if e.loadedTypes[4] {
+		return nil, &NotFoundError{label: ssoconnection.Label}
+	}
+	return nil, &NotLoadedError{edge: "sso_connection"}
+}
+
 // AccountAssignmentOrErr returns the AccountAssignment value or an error if the edge
 // was not loaded in eager-loading.
 func (e TenantEdges) AccountAssignmentOrErr() ([]*TenantAccountAssignment, error) {
-	if e.loadedTypes[4] {
+	if e.loadedTypes[5] {
 		return e.AccountAssignment, nil
 	}
 	return nil, &NotLoadedError{edge: "account_assignment"}
@@ -388,6 +402,11 @@ func (_m *Tenant) QueryDeleter() *AccountQuery {
 // QueryAccounts queries the "accounts" edge of the Tenant entity.
 func (_m *Tenant) QueryAccounts() *AccountQuery {
 	return NewTenantClient(_m.config).QueryAccounts(_m)
+}
+
+// QuerySSOConnection queries the "sso_connection" edge of the Tenant entity.
+func (_m *Tenant) QuerySSOConnection() *SSOConnectionQuery {
+	return NewTenantClient(_m.config).QuerySSOConnection(_m)
 }
 
 // QueryAccountAssignment queries the "account_assignment" edge of the Tenant entity.

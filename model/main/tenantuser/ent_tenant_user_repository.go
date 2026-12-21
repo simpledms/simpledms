@@ -1,10 +1,14 @@
 package tenantuser
 
 import (
+	"time"
+
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/account"
+	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/language"
@@ -24,6 +28,34 @@ func (qq *EntTenantUserRepository) AccountExistsByEmail(ctx ctxx.Context, email 
 		Exist(ctx)
 }
 
+// HasEverHadUser also reports users that were deleted.
+func (qq *EntTenantUserRepository) HasEverHadUser(
+	ctx ctxx.Context,
+	tenantTx *enttenant.Tx,
+	email string,
+) (bool, error) {
+	return tenantTx.User.Query().
+		Where(user.Email(entx.NewCIText(email))).
+		Exist(schema.SkipSoftDelete(ctx))
+}
+
+// OwnerAccounts returns the accounts of the organization's owners.
+func (qq *EntTenantUserRepository) OwnerAccounts(
+	ctx ctxx.Context,
+	tenantID int64,
+) ([]*entmain.Account, error) {
+	return ctx.VisitorCtx().MainTx.Account.Query().
+		Where(account.HasTenantAssignmentWith(
+			tenantaccountassignment.TenantID(tenantID),
+			tenantaccountassignment.RoleEQ(tenantrole.Owner),
+			tenantaccountassignment.Or(
+				tenantaccountassignment.ExpiresAtIsNil(),
+				tenantaccountassignment.ExpiresAtGT(time.Now()),
+			),
+		)).
+		All(ctx)
+}
+
 func (qq *EntTenantUserRepository) CreateAccount(
 	ctx ctxx.Context,
 	firstName string,
@@ -31,7 +63,7 @@ func (qq *EntTenantUserRepository) CreateAccount(
 	language language.Language,
 	email string,
 ) (*entmain.Account, error) {
-	return ctx.TenantCtx().MainTx.Account.Create().
+	return ctx.VisitorCtx().MainTx.Account.Create().
 		SetFirstName(firstName).
 		SetLastName(lastName).
 		SetLanguage(language).
@@ -42,10 +74,11 @@ func (qq *EntTenantUserRepository) CreateAccount(
 
 func (qq *EntTenantUserRepository) CreateTenantUser(
 	ctx ctxx.Context,
+	tenantTx *enttenant.Tx,
 	accountx *entmain.Account,
 	role tenantrole.TenantRole,
 ) (*enttenant.User, error) {
-	return ctx.TenantCtx().TTx.User.Create().
+	return tenantTx.User.Create().
 		SetAccountID(accountx.ID).
 		SetRole(role).
 		SetEmail(accountx.Email).

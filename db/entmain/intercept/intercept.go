@@ -14,6 +14,8 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/predicate"
 	"github.com/simpledms/simpledms/db/entmain/session"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
+	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/systemconfig"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
@@ -184,6 +186,60 @@ func (f TraversePasskeyCredential) Traverse(ctx context.Context, q entmain.Query
 		return f(ctx, q)
 	}
 	return fmt.Errorf("unexpected query type %T. expect *entmain.PasskeyCredentialQuery", q)
+}
+
+// The SSOConnectionFunc type is an adapter to allow the use of ordinary function as a Querier.
+type SSOConnectionFunc func(context.Context, *entmain.SSOConnectionQuery) (entmain.Value, error)
+
+// Query calls f(ctx, q).
+func (f SSOConnectionFunc) Query(ctx context.Context, q entmain.Query) (entmain.Value, error) {
+	if q, ok := q.(*entmain.SSOConnectionQuery); ok {
+		return f(ctx, q)
+	}
+	return nil, fmt.Errorf("unexpected query type %T. expect *entmain.SSOConnectionQuery", q)
+}
+
+// The TraverseSSOConnection type is an adapter to allow the use of ordinary function as Traverser.
+type TraverseSSOConnection func(context.Context, *entmain.SSOConnectionQuery) error
+
+// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
+func (f TraverseSSOConnection) Intercept(next entmain.Querier) entmain.Querier {
+	return next
+}
+
+// Traverse calls f(ctx, q).
+func (f TraverseSSOConnection) Traverse(ctx context.Context, q entmain.Query) error {
+	if q, ok := q.(*entmain.SSOConnectionQuery); ok {
+		return f(ctx, q)
+	}
+	return fmt.Errorf("unexpected query type %T. expect *entmain.SSOConnectionQuery", q)
+}
+
+// The SSOIdentityFunc type is an adapter to allow the use of ordinary function as a Querier.
+type SSOIdentityFunc func(context.Context, *entmain.SSOIdentityQuery) (entmain.Value, error)
+
+// Query calls f(ctx, q).
+func (f SSOIdentityFunc) Query(ctx context.Context, q entmain.Query) (entmain.Value, error) {
+	if q, ok := q.(*entmain.SSOIdentityQuery); ok {
+		return f(ctx, q)
+	}
+	return nil, fmt.Errorf("unexpected query type %T. expect *entmain.SSOIdentityQuery", q)
+}
+
+// The TraverseSSOIdentity type is an adapter to allow the use of ordinary function as Traverser.
+type TraverseSSOIdentity func(context.Context, *entmain.SSOIdentityQuery) error
+
+// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
+func (f TraverseSSOIdentity) Intercept(next entmain.Querier) entmain.Querier {
+	return next
+}
+
+// Traverse calls f(ctx, q).
+func (f TraverseSSOIdentity) Traverse(ctx context.Context, q entmain.Query) error {
+	if q, ok := q.(*entmain.SSOIdentityQuery); ok {
+		return f(ctx, q)
+	}
+	return fmt.Errorf("unexpected query type %T. expect *entmain.SSOIdentityQuery", q)
 }
 
 // The SessionFunc type is an adapter to allow the use of ordinary function as a Querier.
@@ -386,6 +442,10 @@ func NewQuery(q entmain.Query) (Query, error) {
 		return &query[*entmain.MailQuery, predicate.Mail, mail.OrderOption]{typ: entmain.TypeMail, tq: q}, nil
 	case *entmain.PasskeyCredentialQuery:
 		return &query[*entmain.PasskeyCredentialQuery, predicate.PasskeyCredential, passkeycredential.OrderOption]{typ: entmain.TypePasskeyCredential, tq: q}, nil
+	case *entmain.SSOConnectionQuery:
+		return &query[*entmain.SSOConnectionQuery, predicate.SSOConnection, ssoconnection.OrderOption]{typ: entmain.TypeSSOConnection, tq: q}, nil
+	case *entmain.SSOIdentityQuery:
+		return &query[*entmain.SSOIdentityQuery, predicate.SSOIdentity, ssoidentity.OrderOption]{typ: entmain.TypeSSOIdentity, tq: q}, nil
 	case *entmain.SessionQuery:
 		return &query[*entmain.SessionQuery, predicate.Session, session.OrderOption]{typ: entmain.TypeSession, tq: q}, nil
 	case *entmain.SystemConfigQuery:

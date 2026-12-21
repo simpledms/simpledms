@@ -207,6 +207,54 @@ func (f PasskeyCredentialMutationRuleFunc) EvalMutation(ctx context.Context, m e
 	return Denyf("entmain/privacy: unexpected mutation type %T, expect *entmain.PasskeyCredentialMutation", m)
 }
 
+// The SSOConnectionQueryRuleFunc type is an adapter to allow the use of ordinary
+// functions as a query rule.
+type SSOConnectionQueryRuleFunc func(context.Context, *entmain.SSOConnectionQuery) error
+
+// EvalQuery return f(ctx, q).
+func (f SSOConnectionQueryRuleFunc) EvalQuery(ctx context.Context, q entmain.Query) error {
+	if q, ok := q.(*entmain.SSOConnectionQuery); ok {
+		return f(ctx, q)
+	}
+	return Denyf("entmain/privacy: unexpected query type %T, expect *entmain.SSOConnectionQuery", q)
+}
+
+// The SSOConnectionMutationRuleFunc type is an adapter to allow the use of ordinary
+// functions as a mutation rule.
+type SSOConnectionMutationRuleFunc func(context.Context, *entmain.SSOConnectionMutation) error
+
+// EvalMutation calls f(ctx, m).
+func (f SSOConnectionMutationRuleFunc) EvalMutation(ctx context.Context, m entmain.Mutation) error {
+	if m, ok := m.(*entmain.SSOConnectionMutation); ok {
+		return f(ctx, m)
+	}
+	return Denyf("entmain/privacy: unexpected mutation type %T, expect *entmain.SSOConnectionMutation", m)
+}
+
+// The SSOIdentityQueryRuleFunc type is an adapter to allow the use of ordinary
+// functions as a query rule.
+type SSOIdentityQueryRuleFunc func(context.Context, *entmain.SSOIdentityQuery) error
+
+// EvalQuery return f(ctx, q).
+func (f SSOIdentityQueryRuleFunc) EvalQuery(ctx context.Context, q entmain.Query) error {
+	if q, ok := q.(*entmain.SSOIdentityQuery); ok {
+		return f(ctx, q)
+	}
+	return Denyf("entmain/privacy: unexpected query type %T, expect *entmain.SSOIdentityQuery", q)
+}
+
+// The SSOIdentityMutationRuleFunc type is an adapter to allow the use of ordinary
+// functions as a mutation rule.
+type SSOIdentityMutationRuleFunc func(context.Context, *entmain.SSOIdentityMutation) error
+
+// EvalMutation calls f(ctx, m).
+func (f SSOIdentityMutationRuleFunc) EvalMutation(ctx context.Context, m entmain.Mutation) error {
+	if m, ok := m.(*entmain.SSOIdentityMutation); ok {
+		return f(ctx, m)
+	}
+	return Denyf("entmain/privacy: unexpected mutation type %T, expect *entmain.SSOIdentityMutation", m)
+}
+
 // The SessionQueryRuleFunc type is an adapter to allow the use of ordinary
 // functions as a query rule.
 type SessionQueryRuleFunc func(context.Context, *entmain.SessionQuery) error
@@ -418,6 +466,10 @@ func queryFilter(q entmain.Query) (Filter, error) {
 		return q.Filter(), nil
 	case *entmain.PasskeyCredentialQuery:
 		return q.Filter(), nil
+	case *entmain.SSOConnectionQuery:
+		return q.Filter(), nil
+	case *entmain.SSOIdentityQuery:
+		return q.Filter(), nil
 	case *entmain.SessionQuery:
 		return q.Filter(), nil
 	case *entmain.SystemConfigQuery:
@@ -446,6 +498,10 @@ func mutationFilter(m entmain.Mutation) (Filter, error) {
 	case *entmain.MailMutation:
 		return m.Filter(), nil
 	case *entmain.PasskeyCredentialMutation:
+		return m.Filter(), nil
+	case *entmain.SSOConnectionMutation:
+		return m.Filter(), nil
+	case *entmain.SSOIdentityMutation:
 		return m.Filter(), nil
 	case *entmain.SessionMutation:
 		return m.Filter(), nil

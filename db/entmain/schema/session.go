@@ -22,6 +22,12 @@ func (Session) Fields() []ent.Field {
 		field.Bool("is_temporary_session"),
 		field.Time("expires_at"), // can be zero value for temporary sessions
 
+		// SSO sessions are not renewed, so that the provider is asked again after they expire.
+		// Optional keeps the migration additive; NULL is read as false.
+		field.Bool("is_sso_session").Optional().Immutable(),
+		// When the provider has to confirm the user of an SSO session again.
+		field.Time("sso_check_due_at").Optional().Nillable(),
+
 		// necessary to cleanup database
 		field.Time("deletable_at"),
 

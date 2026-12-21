@@ -13,6 +13,7 @@ import (
 	"entgo.io/ent/schema/field"
 	"github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/entmain/predicate"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/entx"
@@ -470,6 +471,25 @@ func (_u *TenantUpdate) AddAccounts(v ...*Account) *TenantUpdate {
 	return _u.AddAccountIDs(ids...)
 }
 
+// SetSSOConnectionID sets the "sso_connection" edge to the SSOConnection entity by ID.
+func (_u *TenantUpdate) SetSSOConnectionID(id int64) *TenantUpdate {
+	_u.mutation.SetSSOConnectionID(id)
+	return _u
+}
+
+// SetNillableSSOConnectionID sets the "sso_connection" edge to the SSOConnection entity by ID if the given value is not nil.
+func (_u *TenantUpdate) SetNillableSSOConnectionID(id *int64) *TenantUpdate {
+	if id != nil {
+		_u = _u.SetSSOConnectionID(*id)
+	}
+	return _u
+}
+
+// SetSSOConnection sets the "sso_connection" edge to the SSOConnection entity.
+func (_u *TenantUpdate) SetSSOConnection(v *SSOConnection) *TenantUpdate {
+	return _u.SetSSOConnectionID(v.ID)
+}
+
 // AddAccountAssignmentIDs adds the "account_assignment" edge to the TenantAccountAssignment entity by IDs.
 func (_u *TenantUpdate) AddAccountAssignmentIDs(ids ...int64) *TenantUpdate {
 	_u.mutation.AddAccountAssignmentIDs(ids...)
@@ -521,6 +541,12 @@ func (_u *TenantUpdate) RemoveAccounts(v ...*Account) *TenantUpdate {
 		ids[i] = v[i].ID
 	}
 	return _u.RemoveAccountIDs(ids...)
+}
+
+// ClearSSOConnection clears the "sso_connection" edge to the SSOConnection entity.
+func (_u *TenantUpdate) ClearSSOConnection() *TenantUpdate {
+	_u.mutation.ClearSSOConnection()
+	return _u
 }
 
 // ClearAccountAssignment clears all "account_assignment" edges to the TenantAccountAssignment entity.
@@ -819,6 +845,35 @@ func (_u *TenantUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		createE.defaults()
 		_, specE := createE.createSpec()
 		edge.Target.Fields = specE.Fields
+		_spec.Edges.Add = append(_spec.Edges.Add, edge)
+	}
+	if _u.mutation.SSOConnectionCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2O,
+			Inverse: false,
+			Table:   tenant.SSOConnectionTable,
+			Columns: []string{tenant.SSOConnectionColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(ssoconnection.FieldID, field.TypeInt64),
+			},
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.SSOConnectionIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2O,
+			Inverse: false,
+			Table:   tenant.SSOConnectionTable,
+			Columns: []string{tenant.SSOConnectionColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(ssoconnection.FieldID, field.TypeInt64),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.AccountAssignmentCleared() {
@@ -1324,6 +1379,25 @@ func (_u *TenantUpdateOne) AddAccounts(v ...*Account) *TenantUpdateOne {
 	return _u.AddAccountIDs(ids...)
 }
 
+// SetSSOConnectionID sets the "sso_connection" edge to the SSOConnection entity by ID.
+func (_u *TenantUpdateOne) SetSSOConnectionID(id int64) *TenantUpdateOne {
+	_u.mutation.SetSSOConnectionID(id)
+	return _u
+}
+
+// SetNillableSSOConnectionID sets the "sso_connection" edge to the SSOConnection entity by ID if the given value is not nil.
+func (_u *TenantUpdateOne) SetNillableSSOConnectionID(id *int64) *TenantUpdateOne {
+	if id != nil {
+		_u = _u.SetSSOConnectionID(*id)
+	}
+	return _u
+}
+
+// SetSSOConnection sets the "sso_connection" edge to the SSOConnection entity.
+func (_u *TenantUpdateOne) SetSSOConnection(v *SSOConnection) *TenantUpdateOne {
+	return _u.SetSSOConnectionID(v.ID)
+}
+
 // AddAccountAssignmentIDs adds the "account_assignment" edge to the TenantAccountAssignment entity by IDs.
 func (_u *TenantUpdateOne) AddAccountAssignmentIDs(ids ...int64) *TenantUpdateOne {
 	_u.mutation.AddAccountAssignmentIDs(ids...)
@@ -1375,6 +1449,12 @@ func (_u *TenantUpdateOne) RemoveAccounts(v ...*Account) *TenantUpdateOne {
 		ids[i] = v[i].ID
 	}
 	return _u.RemoveAccountIDs(ids...)
+}
+
+// ClearSSOConnection clears the "sso_connection" edge to the SSOConnection entity.
+func (_u *TenantUpdateOne) ClearSSOConnection() *TenantUpdateOne {
+	_u.mutation.ClearSSOConnection()
+	return _u
 }
 
 // ClearAccountAssignment clears all "account_assignment" edges to the TenantAccountAssignment entity.
@@ -1703,6 +1783,35 @@ func (_u *TenantUpdateOne) sqlSave(ctx context.Context) (_node *Tenant, err erro
 		createE.defaults()
 		_, specE := createE.createSpec()
 		edge.Target.Fields = specE.Fields
+		_spec.Edges.Add = append(_spec.Edges.Add, edge)
+	}
+	if _u.mutation.SSOConnectionCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2O,
+			Inverse: false,
+			Table:   tenant.SSOConnectionTable,
+			Columns: []string{tenant.SSOConnectionColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(ssoconnection.FieldID, field.TypeInt64),
+			},
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.SSOConnectionIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2O,
+			Inverse: false,
+			Table:   tenant.SSOConnectionTable,
+			Columns: []string{tenant.SSOConnectionColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(ssoconnection.FieldID, field.TypeInt64),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.AccountAssignmentCleared() {

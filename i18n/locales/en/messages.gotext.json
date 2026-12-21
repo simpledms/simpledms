@@ -427,6 +427,13 @@
 			"translation": "original source preview is only available for HTML files",
 			"translatorComment": "",
 			"fuzzy": true
+		},
+		{
+			"id": "Client id",
+			"message": "Client id",
+			"translation": "Client ID",
+			"translatorComment": "Translated from English by Claude",
+			"fuzzy": true
 		}
 	]
 }

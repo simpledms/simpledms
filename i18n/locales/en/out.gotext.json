@@ -157,6 +157,11 @@
             "translation": ""
         },
         {
+            "id": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+            "message": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+            "translation": ""
+        },
+        {
             "id": "Passkeys cannot be removed because an organization requires passkey sign-in.",
             "message": "Passkeys cannot be removed because an organization requires passkey sign-in.",
             "translation": ""
@@ -217,6 +222,36 @@
             "translation": ""
         },
         {
+            "id": "Sign in",
+            "message": "Sign in",
+            "translation": "Sign in"
+        },
+        {
+            "id": "Sign in to «{Name}»",
+            "message": "Sign in to «{Name}»",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantx.Name"
+                }
+            ]
+        },
+        {
+            "id": "Sign in with SSO",
+            "message": "Sign in with SSO",
+            "translation": ""
+        },
+        {
+            "id": "Other ways to sign in",
+            "message": "Other ways to sign in",
+            "translation": ""
+        },
+        {
             "id": "You must be signed in to view backup codes.",
             "message": "You must be signed in to view backup codes.",
             "translation": ""
@@ -235,11 +270,6 @@
             "id": "Sign in with backup code",
             "message": "Sign in with backup code",
             "translation": ""
-        },
-        {
-            "id": "Sign in",
-            "message": "Sign in",
-            "translation": "Sign in"
         },
         {
             "id": "Signed in. {RecoveryCodesCount} backup codes left.",
@@ -327,6 +357,11 @@
             "translation": ""
         },
         {
+            "id": "Please sign in with SSO. Your account cannot use a password or passkey.",
+            "message": "Please sign in with SSO. Your account cannot use a password or passkey.",
+            "translation": ""
+        },
+        {
             "id": "Could not verify organization access.",
             "message": "Could not verify organization access.",
             "translation": ""
@@ -389,6 +424,61 @@
         {
             "id": "Use backup code",
             "message": "Use backup code",
+            "translation": ""
+        },
+        {
+            "id": "The SSO connection works.",
+            "message": "The SSO connection works.",
+            "translation": ""
+        },
+        {
+            "id": "SSO sign-in failed. Please try again.",
+            "message": "SSO sign-in failed. Please try again.",
+            "translation": ""
+        },
+        {
+            "id": "Your identity provider did not confirm your sign-in. Please sign in again.",
+            "message": "Your identity provider did not confirm your sign-in. Please sign in again.",
+            "translation": ""
+        },
+        {
+            "id": "SSO is not available for this organization.",
+            "message": "SSO is not available for this organization.",
+            "translation": ""
+        },
+        {
+            "id": "The identity provider could not be reached or its configuration is not valid.",
+            "message": "The identity provider could not be reached or its configuration is not valid.",
+            "translation": ""
+        },
+        {
+            "id": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
+            "message": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
+            "translation": ""
+        },
+        {
+            "id": "The identity provider has not verified your email address.",
+            "message": "The identity provider has not verified your email address.",
+            "translation": ""
+        },
+        {
+            "id": "Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.",
+            "message": "Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.",
+            "translation": ""
+        },
+        {
+            "id": "You signed in at the identity provider as a different user.",
+            "message": "You signed in at the identity provider as a different user.",
+            "translation": ""
+        },
+        {
+            "id": "Continue",
+            "message": "Continue",
+            "translation": ""
+        },
+        {
+            "id": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
+            "message": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
             "translation": ""
         },
         {
@@ -1005,11 +1095,6 @@
             "translation": ""
         },
         {
-            "id": "Loading more…",
-            "message": "Loading more…",
-            "translation": ""
-        },
-        {
             "id": "Metadata",
             "message": "Metadata",
             "translation": ""
@@ -1163,6 +1248,11 @@
         {
             "id": "No files or folders available yet.",
             "message": "No files or folders available yet.",
+            "translation": ""
+        },
+        {
+            "id": "Loading more…",
+            "message": "Loading more…",
             "translation": ""
         },
         {
@@ -1866,6 +1956,21 @@
             "translation": ""
         },
         {
+            "id": "Your credentials stop working if you do not sign in with SSO for {CredentialConfirmationDays} days. They work again after your next sign-in.",
+            "message": "Your credentials stop working if you do not sign in with SSO for {CredentialConfirmationDays} days. They work again after your next sign-in.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ]
+        },
+        {
             "id": "Active",
             "message": "Active",
             "translation": ""
@@ -2100,6 +2205,11 @@
             "translation": ""
         },
         {
+            "id": "SSO connection removed.",
+            "message": "SSO connection removed.",
+            "translation": ""
+        },
+        {
             "id": "Edit MCP credential",
             "message": "Edit MCP credential",
             "translation": ""
@@ -2266,6 +2376,206 @@
             "translation": ""
         },
         {
+            "id": "Redirect URI",
+            "message": "Redirect URI",
+            "translation": ""
+        },
+        {
+            "id": "Single sign-on (SSO)",
+            "message": "Single sign-on (SSO)",
+            "translation": ""
+        },
+        {
+            "id": "OpenID Connect",
+            "message": "OpenID Connect",
+            "translation": ""
+        },
+        {
+            "id": "Not set up",
+            "message": "Not set up",
+            "translation": ""
+        },
+        {
+            "id": "Set up SSO",
+            "message": "Set up SSO",
+            "translation": ""
+        },
+        {
+            "id": "Issuer",
+            "message": "Issuer",
+            "translation": ""
+        },
+        {
+            "id": "Sign-in page",
+            "message": "Sign-in page",
+            "translation": ""
+        },
+        {
+            "id": "Users can use a password until they sign in with SSO for the first time. Owners can always use one.",
+            "message": "Users can use a password until they sign in with SSO for the first time. Owners can always use one.",
+            "translation": ""
+        },
+        {
+            "id": "Test connection",
+            "message": "Test connection",
+            "translation": ""
+        },
+        {
+            "id": "Users can sign in with SSO after you have tested the connection successfully.",
+            "message": "Users can sign in with SSO after you have tested the connection successfully.",
+            "translation": ""
+        },
+        {
+            "id": "SSO is still required. Only owners can sign in until you have tested the connection successfully.",
+            "message": "SSO is still required. Only owners can sign in until you have tested the connection successfully.",
+            "translation": ""
+        },
+        {
+            "id": "Test the connection",
+            "message": "Test the connection",
+            "translation": ""
+        },
+        {
+            "id": "Require SSO",
+            "message": "Require SSO",
+            "translation": ""
+        },
+        {
+            "id": "Register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "message": "Register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "translation": ""
+        },
+        {
+            "id": "New users",
+            "message": "New users",
+            "translation": ""
+        },
+        {
+            "id": "Created by owners",
+            "message": "Created by owners",
+            "translation": ""
+        },
+        {
+            "id": "You can have users created automatically when they sign in with SSO for the first time.",
+            "message": "You can have users created automatically when they sign in with SSO for the first time.",
+            "translation": ""
+        },
+        {
+            "id": "You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.",
+            "message": "You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.",
+            "translation": ""
+        },
+        {
+            "id": "Create users automatically",
+            "message": "Create users automatically",
+            "translation": ""
+        },
+        {
+            "id": "Created automatically",
+            "message": "Created automatically",
+            "translation": ""
+        },
+        {
+            "id": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
+            "message": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "UserCreationDomains__",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strings.Join(connection.UserCreationDomains, \", \")"
+                }
+            ]
+        },
+        {
+            "id": "Turn off",
+            "message": "Turn off",
+            "translation": ""
+        },
+        {
+            "id": "Users who leave",
+            "message": "Users who leave",
+            "translation": ""
+        },
+        {
+            "id": "Delete them in SimpleDMS, too",
+            "message": "Delete them in SimpleDMS, too",
+            "translation": ""
+        },
+        {
+            "id": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
+            "message": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ]
+        },
+        {
+            "id": "Manage users",
+            "message": "Manage users",
+            "translation": ""
+        },
+        {
+            "id": "Not tested",
+            "message": "Not tested",
+            "translation": ""
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": ""
+        },
+        {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": ""
+        },
+        {
+            "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ]
+        },
+        {
+            "id": "Make SSO optional",
+            "message": "Make SSO optional",
+            "translation": ""
+        },
+        {
+            "id": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "message": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "translation": ""
+        },
+        {
+            "id": "Remove SSO",
+            "message": "Remove SSO",
+            "translation": ""
+        },
+        {
+            "id": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "message": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "translation": ""
+        },
+        {
             "id": "Delete organization",
             "message": "Delete organization",
             "translation": ""
@@ -2331,6 +2641,41 @@
             "translation": ""
         },
         {
+            "id": "SSO connection",
+            "message": "SSO connection",
+            "translation": ""
+        },
+        {
+            "id": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
+            "message": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
+            "translation": ""
+        },
+        {
+            "id": "Please enter a valid issuer URL that starts with https://.",
+            "message": "Please enter a valid issuer URL that starts with https://.",
+            "translation": ""
+        },
+        {
+            "id": "SSO connection saved.",
+            "message": "SSO connection saved.",
+            "translation": ""
+        },
+        {
+            "id": "Please enter email domains such as example.com, separated by commas.",
+            "message": "Please enter email domains such as example.com, separated by commas.",
+            "translation": ""
+        },
+        {
+            "id": "Users are no longer created automatically.",
+            "message": "Users are no longer created automatically.",
+            "translation": ""
+        },
+        {
+            "id": "Users are now created at their first SSO sign-in.",
+            "message": "Users are now created at their first SSO sign-in.",
+            "translation": ""
+        },
+        {
             "id": "You must be an admin to access system settings.",
             "message": "You must be an admin to access system settings.",
             "translation": ""
@@ -2353,6 +2698,26 @@
         {
             "id": "Check again",
             "message": "Check again",
+            "translation": ""
+        },
+        {
+            "id": "Please test the SSO connection first.",
+            "message": "Please test the SSO connection first.",
+            "translation": ""
+        },
+        {
+            "id": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "message": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "translation": ""
+        },
+        {
+            "id": "SSO is now required. Other sessions without SSO were signed out.",
+            "message": "SSO is now required. Other sessions without SSO were signed out.",
+            "translation": ""
+        },
+        {
+            "id": "SSO is now optional.",
+            "message": "SSO is now optional.",
             "translation": ""
         },
         {
@@ -3014,6 +3379,16 @@
             "translation": ""
         },
         {
+            "id": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
+            "message": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
+            "translation": ""
+        },
+        {
+            "id": "User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.",
+            "message": "User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.",
+            "translation": ""
+        },
+        {
             "id": "User created. The password was sent by email. Owners can access all Spaces without further setup.",
             "message": "User created. The password was sent by email. Owners can access all Spaces without further setup.",
             "translation": ""
@@ -3044,6 +3419,26 @@
             "translation": ""
         },
         {
+            "id": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
+            "message": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
+            "translation": ""
+        },
+        {
+            "id": "User not found.",
+            "message": "User not found.",
+            "translation": ""
+        },
+        {
+            "id": "This user has no SSO link.",
+            "message": "This user has no SSO link.",
+            "translation": ""
+        },
+        {
+            "id": "SSO link reset. The user is linked again at the next SSO sign-in.",
+            "message": "SSO link reset. The user is linked again at the next SSO sign-in.",
+            "translation": ""
+        },
+        {
             "id": "Remove this user from the organization?",
             "message": "Remove this user from the organization?",
             "translation": ""
@@ -3051,6 +3446,16 @@
         {
             "id": "Remove this user from the organization and delete their account globally?",
             "message": "Remove this user from the organization and delete their account globally?",
+            "translation": ""
+        },
+        {
+            "id": "Reset SSO link",
+            "message": "Reset SSO link",
+            "translation": ""
+        },
+        {
+            "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
             "translation": ""
         },
         {
@@ -3220,6 +3625,11 @@
             ]
         },
         {
+            "id": "Space not found.",
+            "message": "Space not found.",
+            "translation": ""
+        },
+        {
             "id": "Space deleted.",
             "message": "Space deleted.",
             "translation": ""
@@ -3230,16 +3640,6 @@
             "translation": ""
         },
         {
-            "id": "Create your first Space",
-            "message": "Create your first Space",
-            "translation": ""
-        },
-        {
-            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "translation": ""
-        },
-        {
             "id": "Private",
             "message": "Private",
             "translation": ""
@@ -3247,6 +3647,11 @@
         {
             "id": "Default",
             "message": "Default",
+            "translation": ""
+        },
+        {
+            "id": "An owner of your organization has to assign you to a Space.",
+            "message": "An owner of your organization has to assign you to a Space.",
             "translation": ""
         },
         {
@@ -3283,8 +3688,13 @@
             "translation": ""
         },
         {
-            "id": "Space not found.",
-            "message": "Space not found.",
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": ""
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
             "translation": ""
         },
         {
@@ -3711,6 +4121,36 @@
             "translation": ""
         },
         {
+            "id": "Space context not found.",
+            "message": "Space context not found.",
+            "translation": ""
+        },
+        {
+            "id": "Could not verify access.",
+            "message": "Could not verify access.",
+            "translation": ""
+        },
+        {
+            "id": "Organization database not found.",
+            "message": "Organization database not found.",
+            "translation": ""
+        },
+        {
+            "id": "Could not start transaction.",
+            "message": "Could not start transaction.",
+            "translation": ""
+        },
+        {
+            "id": "Could not save file.",
+            "message": "Could not save file.",
+            "translation": ""
+        },
+        {
+            "id": "Could not read data.",
+            "message": "Could not read data.",
+            "translation": ""
+        },
+        {
             "id": "No backup codes were returned.",
             "message": "No backup codes were returned.",
             "translation": ""
@@ -3982,6 +4422,11 @@
             "translation": ""
         },
         {
+            "id": "Client secret",
+            "message": "Client secret",
+            "translation": ""
+        },
+        {
             "id": "Confirm new passphrase",
             "message": "Confirm new passphrase",
             "translation": ""
@@ -4059,6 +4504,11 @@
         {
             "id": "Email",
             "message": "Email",
+            "translation": ""
+        },
+        {
+            "id": "Email domains",
+            "message": "Email domains",
             "translation": ""
         },
         {
@@ -4164,6 +4614,11 @@
         {
             "id": "Is name giving",
             "message": "Is name giving",
+            "translation": ""
+        },
+        {
+            "id": "Is required",
+            "message": "Is required",
             "translation": ""
         },
         {
@@ -4632,6 +5087,13 @@
             "translation": ""
         },
         {
+            "id": "Client id",
+            "message": "Client id",
+            "translation": "Client ID",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Verification failed. Please try again.",
             "message": "Verification failed. Please try again.",
             "translation": ""
@@ -4807,11 +5269,6 @@
             "translation": ""
         },
         {
-            "id": "Your temporary password is",
-            "message": "Your temporary password is",
-            "translation": ""
-        },
-        {
             "id": "It expires at",
             "message": "It expires at",
             "translation": ""
@@ -4834,6 +5291,39 @@
         {
             "id": "SimpleDMS password reset",
             "message": "SimpleDMS password reset",
+            "translation": ""
+        },
+        {
+            "id": "New user signed in with SSO",
+            "message": "New user signed in with SSO",
+            "translation": ""
+        },
+        {
+            "id": "{AccountEmail} signed in to the organization «{TenantName}» for the first time. A user account was created automatically.",
+            "message": "{AccountEmail} signed in to the organization «{TenantName}» for the first time. A user account was created automatically.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "AccountEmail",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "accountEmail"
+                },
+                {
+                    "id": "TenantName",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "tenantName"
+                }
+            ]
+        },
+        {
+            "id": "Next, assign the user to a Space.",
+            "message": "Next, assign the user to a Space.",
             "translation": ""
         },
         {
@@ -4896,6 +5386,16 @@
             "translation": ""
         },
         {
+            "id": "The new user received an email with a temporary password.",
+            "message": "The new user received an email with a temporary password.",
+            "translation": ""
+        },
+        {
+            "id": "The new user received an email with the link to sign in with SSO.",
+            "message": "The new user received an email with the link to sign in with SSO.",
+            "translation": ""
+        },
+        {
             "id": "New user account created",
             "message": "New user account created",
             "translation": ""
@@ -4922,11 +5422,6 @@
                     "expr": "tenantName"
                 }
             ]
-        },
-        {
-            "id": "The new user received an email with a temporary password.",
-            "message": "The new user received an email with a temporary password.",
-            "translation": ""
         },
         {
             "id": "If you did not create this user account, sign in and delete it immediately.",
@@ -5026,6 +5521,11 @@
             "translation": ""
         },
         {
+            "id": "Sign in with the account of your organization.",
+            "message": "Sign in with the account of your organization.",
+            "translation": ""
+        },
+        {
             "id": "«{Name}» invited you to the tenant «{Name_1}».",
             "message": "«{Name}» invited you to the tenant «{Name_1}».",
             "translation": "",
@@ -5064,6 +5564,11 @@
             ]
         },
         {
+            "id": "Your temporary password is",
+            "message": "Your temporary password is",
+            "translation": ""
+        },
+        {
             "id": "Credential not found.",
             "message": "Credential not found.",
             "translation": ""
@@ -5071,6 +5576,11 @@
         {
             "id": "MCP credential cannot write.",
             "message": "MCP credential cannot write.",
+            "translation": ""
+        },
+        {
+            "id": "Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
+            "message": "Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
             "translation": ""
         },
         {
@@ -5855,6 +6365,11 @@
             "translation": ""
         },
         {
+            "id": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "message": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "translation": ""
+        },
+        {
             "id": "Max upload size must be greater than or equal to 0 MiB.",
             "message": "Max upload size must be greater than or equal to 0 MiB.",
             "translation": ""
@@ -6128,14 +6643,6 @@
             "translation": ""
         },
         {
-            "id": [
-                "tenantDatabaseNotFoundMessage",
-                "Organization database not found."
-            ],
-            "message": "Organization database not found.",
-            "translation": ""
-        },
-        {
             "id": "Uploaded file processing was taken over.",
             "message": "Uploaded file processing was taken over.",
             "translation": ""
@@ -6294,14 +6801,6 @@
         {
             "id": "Filename already exists.",
             "message": "Filename already exists.",
-            "translation": ""
-        },
-        {
-            "id": [
-                "couldNotSaveFileMessage",
-                "Could not save file."
-            ],
-            "message": "Could not save file.",
             "translation": ""
         },
         {
@@ -6858,6 +7357,11 @@
             "translation": "Could not parse url."
         },
         {
+            "id": "Your identity provider has to confirm your sign-in. Please reload the page and try again.",
+            "message": "Your identity provider has to confirm your sign-in. Please reload the page and try again.",
+            "translation": ""
+        },
+        {
             "id": "Could not read cookie.",
             "message": "Could not read cookie.",
             "translation": "Could not read cookie."
@@ -7150,26 +7654,6 @@
         {
             "id": "Could not generate session id.",
             "message": "Could not generate session id.",
-            "translation": ""
-        },
-        {
-            "id": "Space context not found.",
-            "message": "Space context not found.",
-            "translation": ""
-        },
-        {
-            "id": "Could not verify access.",
-            "message": "Could not verify access.",
-            "translation": ""
-        },
-        {
-            "id": "Could not start transaction.",
-            "message": "Could not start transaction.",
-            "translation": ""
-        },
-        {
-            "id": "Could not read data.",
-            "message": "Could not read data.",
             "translation": ""
         },
         {

@@ -57,6 +57,30 @@ func (f PasskeyCredentialFunc) Mutate(ctx context.Context, m entmain.Mutation) (
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *entmain.PasskeyCredentialMutation", m)
 }
 
+// The SSOConnectionFunc type is an adapter to allow the use of ordinary
+// function as SSOConnection mutator.
+type SSOConnectionFunc func(context.Context, *entmain.SSOConnectionMutation) (entmain.Value, error)
+
+// Mutate calls f(ctx, m).
+func (f SSOConnectionFunc) Mutate(ctx context.Context, m entmain.Mutation) (entmain.Value, error) {
+	if mv, ok := m.(*entmain.SSOConnectionMutation); ok {
+		return f(ctx, mv)
+	}
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *entmain.SSOConnectionMutation", m)
+}
+
+// The SSOIdentityFunc type is an adapter to allow the use of ordinary
+// function as SSOIdentity mutator.
+type SSOIdentityFunc func(context.Context, *entmain.SSOIdentityMutation) (entmain.Value, error)
+
+// Mutate calls f(ctx, m).
+func (f SSOIdentityFunc) Mutate(ctx context.Context, m entmain.Mutation) (entmain.Value, error) {
+	if mv, ok := m.(*entmain.SSOIdentityMutation); ok {
+		return f(ctx, mv)
+	}
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *entmain.SSOIdentityMutation", m)
+}
+
 // The SessionFunc type is an adapter to allow the use of ordinary
 // function as Session mutator.
 type SessionFunc func(context.Context, *entmain.SessionMutation) (entmain.Value, error)

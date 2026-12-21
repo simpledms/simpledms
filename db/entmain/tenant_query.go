@@ -14,6 +14,7 @@ import (
 	"entgo.io/ent/schema/field"
 	"github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/entmain/predicate"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 )
@@ -29,6 +30,7 @@ type TenantQuery struct {
 	withUpdater           *AccountQuery
 	withDeleter           *AccountQuery
 	withAccounts          *AccountQuery
+	withSSOConnection     *SSOConnectionQuery
 	withAccountAssignment *TenantAccountAssignmentQuery
 	modifiers             []func(*sql.Selector)
 	// intermediate query (i.e. traversal path).
@@ -148,6 +150,28 @@ func (_q *TenantQuery) QueryAccounts() *AccountQuery {
 			sqlgraph.From(tenant.Table, tenant.FieldID, selector),
 			sqlgraph.To(account.Table, account.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, true, tenant.AccountsTable, tenant.AccountsPrimaryKey...),
+		)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
+		return fromU, nil
+	}
+	return query
+}
+
+// QuerySSOConnection chains the current query on the "sso_connection" edge.
+func (_q *TenantQuery) QuerySSOConnection() *SSOConnectionQuery {
+	query := (&SSOConnectionClient{config: _q.config}).Query()
+	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
+		if err := _q.prepareQuery(ctx); err != nil {
+			return nil, err
+		}
+		selector := _q.sqlQuery(ctx)
+		if err := selector.Err(); err != nil {
+			return nil, err
+		}
+		step := sqlgraph.NewStep(
+			sqlgraph.From(tenant.Table, tenant.FieldID, selector),
+			sqlgraph.To(ssoconnection.Table, ssoconnection.FieldID),
+			sqlgraph.Edge(sqlgraph.O2O, false, tenant.SSOConnectionTable, tenant.SSOConnectionColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -373,6 +397,7 @@ func (_q *TenantQuery) Clone() *TenantQuery {
 		withUpdater:           _q.withUpdater.Clone(),
 		withDeleter:           _q.withDeleter.Clone(),
 		withAccounts:          _q.withAccounts.Clone(),
+		withSSOConnection:     _q.withSSOConnection.Clone(),
 		withAccountAssignment: _q.withAccountAssignment.Clone(),
 		// clone intermediate query.
 		sql:       _q.sql.Clone(),
@@ -422,6 +447,17 @@ func (_q *TenantQuery) WithAccounts(opts ...func(*AccountQuery)) *TenantQuery {
 		opt(query)
 	}
 	_q.withAccounts = query
+	return _q
+}
+
+// WithSSOConnection tells the query-builder to eager-load the nodes that are connected to
+// the "sso_connection" edge. The optional arguments are used to configure the query builder of the edge.
+func (_q *TenantQuery) WithSSOConnection(opts ...func(*SSOConnectionQuery)) *TenantQuery {
+	query := (&SSOConnectionClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	_q.withSSOConnection = query
 	return _q
 }
 
@@ -514,11 +550,12 @@ func (_q *TenantQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Tenan
 	var (
 		nodes       = []*Tenant{}
 		_spec       = _q.querySpec()
-		loadedTypes = [5]bool{
+		loadedTypes = [6]bool{
 			_q.withCreator != nil,
 			_q.withUpdater != nil,
 			_q.withDeleter != nil,
 			_q.withAccounts != nil,
+			_q.withSSOConnection != nil,
 			_q.withAccountAssignment != nil,
 		}
 	)
@@ -565,6 +602,12 @@ func (_q *TenantQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Tenan
 		if err := _q.loadAccounts(ctx, query, nodes,
 			func(n *Tenant) { n.Edges.Accounts = []*Account{} },
 			func(n *Tenant, e *Account) { n.Edges.Accounts = append(n.Edges.Accounts, e) }); err != nil {
+			return nil, err
+		}
+	}
+	if query := _q.withSSOConnection; query != nil {
+		if err := _q.loadSSOConnection(ctx, query, nodes, nil,
+			func(n *Tenant, e *SSOConnection) { n.Edges.SSOConnection = e }); err != nil {
 			return nil, err
 		}
 	}
@@ -725,6 +768,33 @@ func (_q *TenantQuery) loadAccounts(ctx context.Context, query *AccountQuery, no
 		for kn := range nodes {
 			assign(kn, n)
 		}
+	}
+	return nil
+}
+func (_q *TenantQuery) loadSSOConnection(ctx context.Context, query *SSOConnectionQuery, nodes []*Tenant, init func(*Tenant), assign func(*Tenant, *SSOConnection)) error {
+	fks := make([]driver.Value, 0, len(nodes))
+	nodeids := make(map[int64]*Tenant)
+	for i := range nodes {
+		fks = append(fks, nodes[i].ID)
+		nodeids[nodes[i].ID] = nodes[i]
+	}
+	if len(query.ctx.Fields) > 0 {
+		query.ctx.AppendFieldOnce(ssoconnection.FieldTenantID)
+	}
+	query.Where(predicate.SSOConnection(func(s *sql.Selector) {
+		s.Where(sql.InValues(s.C(tenant.SSOConnectionColumn), fks...))
+	}))
+	neighbors, err := query.All(ctx)
+	if err != nil {
+		return err
+	}
+	for _, n := range neighbors {
+		fk := n.TenantID
+		node, ok := nodeids[fk]
+		if !ok {
+			return fmt.Errorf(`unexpected referenced foreign-key "tenant_id" returned %v for node %v`, fk, n.ID)
+		}
+		assign(node, n)
 	}
 	return nil
 }

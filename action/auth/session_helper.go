@@ -9,19 +9,42 @@ import (
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
+	"github.com/simpledms/simpledms/model/main/sso"
 	tenantaccessmodel "github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/util/cookiex"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// createAccountSession is shared by password, passkey, and backup code sign-in, so the
-// organization check applies to every sign-in method.
+// CreateSSOSession signs in an account its organization's provider authenticated.
+func CreateSSOSession(
+	rw httpx.ResponseWriter,
+	req *httpx.Request,
+	ctx ctxx.Context,
+	accountx *entmain.Account,
+	isSaaSModeEnabled bool,
+	allowInsecureCookies bool,
+) error {
+	return createAccountSession(
+		rw,
+		req,
+		ctx,
+		accountx,
+		SignInMethodSSO,
+		false,
+		isSaaSModeEnabled,
+		allowInsecureCookies,
+	)
+}
+
+// createAccountSession is shared by all sign-in methods, so the organization check and the SSO
+// requirement apply to every one of them.
 func createAccountSession(
 	rw httpx.ResponseWriter,
 	req *httpx.Request,
 	ctx ctxx.Context,
 	accountx *entmain.Account,
+	method SignInMethod,
 	isTemporarySession bool,
 	isSaaSModeEnabled bool,
 	allowInsecureCookies bool,
@@ -29,8 +52,18 @@ func createAccountSession(
 	if err := ensureActiveOrganizationForSignIn(ctx, accountx, isSaaSModeEnabled); err != nil {
 		return err
 	}
+	if err := ensureSignInMethodAllowed(ctx, accountx, method); err != nil {
+		return err
+	}
 
-	cookie, err := cookiex.SetSessionCookie(rw, req, isTemporarySession, allowInsecureCookies)
+	isSSOSession := method == SignInMethodSSO
+	var cookie *http.Cookie
+	var err error
+	if isSSOSession {
+		cookie, err = cookiex.SetSSOSessionCookie(rw, req, allowInsecureCookies)
+	} else {
+		cookie, err = cookiex.SetSessionCookie(rw, req, isTemporarySession, allowInsecureCookies)
+	}
 	if err != nil {
 		log.Println(err)
 		return err
@@ -38,20 +71,39 @@ func createAccountSession(
 
 	deletableAt := cookiex.DeletableAt(cookie)
 
-	_, err = ctx.VisitorCtx().MainTx.Session.
+	create := ctx.VisitorCtx().MainTx.Session.
 		Create().
 		SetAccountID(accountx.ID).
 		SetValue(sessionmodel.HashValue(cookie.Value)).
 		SetIsTemporarySession(isTemporarySession).
+		SetIsSSOSession(isSSOSession).
 		SetDeletableAt(deletableAt).
-		SetExpiresAt(cookie.Expires).
-		Save(ctx)
-	if err != nil {
+		SetExpiresAt(cookie.Expires)
+	if isSSOSession {
+		create.SetSSOCheckDueAt(sso.NextSessionCheckAt())
+	}
+	if err := create.Exec(ctx); err != nil {
 		log.Println(err)
 		return err
 	}
 
 	return account.NewAccount(accountx).NilableRecordSuccessfulLogin(ctx)
+}
+
+// ensureSignInMethodAllowed enforces the SSO requirement for the account. Owners of the
+// organization can still use a passkey or backup code, so that they can get in when the provider fails.
+func ensureSignInMethodAllowed(ctx ctxx.Context, accountx *entmain.Account, method SignInMethod) error {
+	if method == SignInMethodSSO {
+		return nil
+	}
+	requirement, err := sso.NewConnectionService().Requirement(ctx, ctx.VisitorCtx().MainTx, accountx.ID)
+	if err != nil {
+		return err
+	}
+	if !requirement.IsSSORequired || (requirement.IsOwner && method != SignInMethodPassword) {
+		return nil
+	}
+	return e.NewHTTPErrorf(http.StatusForbidden, "Please sign in with SSO. Your account cannot use a password or passkey.")
 }
 
 // ensureActiveOrganizationForSignIn rejects SaaS users whose organizations are all deleted.

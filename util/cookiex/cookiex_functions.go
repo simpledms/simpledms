@@ -19,6 +19,23 @@ func SessionCookieName() string {
 // IMPORTANT
 // caller must add cookie to database
 func SetSessionCookie(rw httpx.ResponseWriter, req *httpx.Request, isTemporarySession, allowInsecureCookies bool) (*http.Cookie, error) {
+	expires := time.Time{} // session based
+	if !isTemporarySession {
+		expires = time.Now().Add(time.Hour * 24 * 14) // 2 weeks
+	}
+	return setSessionCookie(rw, req, expires, allowInsecureCookies)
+}
+
+// SetSSOSessionCookie sets a session cookie that must not be renewed, so that the identity
+// provider is asked again every day.
+//
+// IMPORTANT
+// caller must add cookie to database
+func SetSSOSessionCookie(rw httpx.ResponseWriter, req *httpx.Request, allowInsecureCookies bool) (*http.Cookie, error) {
+	return setSessionCookie(rw, req, time.Now().Add(time.Hour*12), allowInsecureCookies)
+}
+
+func setSessionCookie(rw httpx.ResponseWriter, req *httpx.Request, expires time.Time, allowInsecureCookies bool) (*http.Cookie, error) {
 	// TODO check that no session exists for this user yet? what about mobile and desktop?
 	//		probably not a good idea
 
@@ -37,33 +54,7 @@ func SetSessionCookie(rw httpx.ResponseWriter, req *httpx.Request, isTemporarySe
 		return nil, e.NewHTTPErrorf(http.StatusInternalServerError, "Could not generate session id.")
 	}
 
-	// expires instead of max age because with maxAge it is not possible
-	// to find out how to long the cookie is valid which is important for renewal
-	expires := time.Time{} // session based
-	if !isTemporarySession {
-		expires = time.Now().Add(time.Hour * 24 * 14) // 2 weeks
-	}
-
-	secure := !allowInsecureCookies
-
-	// duplicate in RenewSessionCookie
-	cookie = &http.Cookie{
-		Name:   SessionCookieName(),
-		Value:  sessionID,
-		Quoted: false, // TODO?
-
-		Path:    "/",
-		Domain:  "",
-		Expires: expires,
-
-		MaxAge:   0,
-		Secure:   secure,
-		HttpOnly: true,
-		SameSite: sessionCookieSameSiteMode(allowInsecureCookies),
-	}
-	http.SetCookie(rw, cookie)
-
-	return cookie, nil
+	return RefreshSessionCookie(rw, sessionID, expires, allowInsecureCookies), nil
 }
 
 // IMPORTANT
@@ -104,16 +95,29 @@ func RenewSessionCookie(
 		expiresAt = now.Add(time.Hour * 24 * 14)
 	}
 
+	// Requests do not carry SameSite metadata. Refresh attributes even when expiry
+	// renewal is not due, so existing Lax cookies migrate when the app opens.
+	return RefreshSessionCookie(rw, value, expiresAt, allowInsecureCookies), isRenewed
+}
+
+// RefreshSessionCookie writes the cookie with the current attributes and the given expiry.
+func RefreshSessionCookie(
+	rw httpx.ResponseWriter,
+	value string,
+	expiresAt time.Time,
+	allowInsecureCookies bool,
+) *http.Cookie {
 	secure := !allowInsecureCookies
 
-	// duplicate in SetSessionCookie
 	cookie := &http.Cookie{
 		Name:   SessionCookieName(),
 		Value:  value,
 		Quoted: false, // TODO?
 
-		Path:    "/",
-		Domain:  "",
+		Path:   "/",
+		Domain: "",
+		// expires instead of max age because with maxAge it is not possible
+		// to find out how to long the cookie is valid which is important for renewal
 		Expires: expiresAt,
 
 		MaxAge:   0,
@@ -122,10 +126,8 @@ func RenewSessionCookie(
 		SameSite: sessionCookieSameSiteMode(allowInsecureCookies),
 	}
 
-	// Requests do not carry SameSite metadata. Refresh attributes even when expiry
-	// renewal is not due, so existing Lax cookies migrate when the app opens.
 	http.SetCookie(rw, cookie)
-	return cookie, isRenewed
+	return cookie
 }
 
 func sessionCookieSameSiteMode(allowInsecureCookies bool) http.SameSite {

@@ -16,3 +16,12 @@ func staticPagesGotextHelper() {
 	pp.Sprintf("Privacy policy")
 	pp.Sprintf("Terms of service")
 }
+
+// gotext helper for the form label of the field ClientID;
+// necessary because the extraction skips fields that end with ID
+//
+//nolint:unused // gotext discovers these translation labels without a runtime call.
+func clientIDFieldGotextHelper() {
+	pp := message.NewPrinter(language.English)
+	pp.Sprintf("Client id")
+}

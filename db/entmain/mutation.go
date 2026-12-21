@@ -17,6 +17,8 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/predicate"
 	"github.com/simpledms/simpledms/db/entmain/session"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
+	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/systemconfig"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
@@ -47,6 +49,8 @@ const (
 	TypeMCPCredential           = "MCPCredential"
 	TypeMail                    = "Mail"
 	TypePasskeyCredential       = "PasskeyCredential"
+	TypeSSOConnection           = "SSOConnection"
+	TypeSSOIdentity             = "SSOIdentity"
 	TypeSession                 = "Session"
 	TypeSystemConfig            = "SystemConfig"
 	TypeTemporaryFile           = "TemporaryFile"
@@ -5747,6 +5751,2237 @@ func (m *PasskeyCredentialMutation) ResetEdge(name string) error {
 	return fmt.Errorf("unknown PasskeyCredential edge %s", name)
 }
 
+// SSOConnectionMutation represents an operation that mutates the SSOConnection nodes in the graph.
+type SSOConnectionMutation struct {
+	config
+	op                          Op
+	typ                         string
+	id                          *int64
+	created_at                  *time.Time
+	updated_at                  *time.Time
+	issuer                      *string
+	client_id                   *string
+	client_secret               *entx.EncryptedString
+	verified_at                 *time.Time
+	is_required                 *bool
+	user_creation_domains       *[]string
+	appenduser_creation_domains []string
+	clearedFields               map[string]struct{}
+	creator                     *int64
+	clearedcreator              bool
+	updater                     *int64
+	clearedupdater              bool
+	tenant                      *int64
+	clearedtenant               bool
+	identities                  map[int64]struct{}
+	removedidentities           map[int64]struct{}
+	clearedidentities           bool
+	done                        bool
+	oldValue                    func(context.Context) (*SSOConnection, error)
+	predicates                  []predicate.SSOConnection
+}
+
+var _ ent.Mutation = (*SSOConnectionMutation)(nil)
+
+// ssoconnectionOption allows management of the mutation configuration using functional options.
+type ssoconnectionOption func(*SSOConnectionMutation)
+
+// newSSOConnectionMutation creates new mutation for the SSOConnection entity.
+func newSSOConnectionMutation(c config, op Op, opts ...ssoconnectionOption) *SSOConnectionMutation {
+	m := &SSOConnectionMutation{
+		config:        c,
+		op:            op,
+		typ:           TypeSSOConnection,
+		clearedFields: make(map[string]struct{}),
+	}
+	for _, opt := range opts {
+		opt(m)
+	}
+	return m
+}
+
+// withSSOConnectionID sets the ID field of the mutation.
+func withSSOConnectionID(id int64) ssoconnectionOption {
+	return func(m *SSOConnectionMutation) {
+		var (
+			err   error
+			once  sync.Once
+			value *SSOConnection
+		)
+		m.oldValue = func(ctx context.Context) (*SSOConnection, error) {
+			once.Do(func() {
+				if m.done {
+					err = errors.New("querying old values post mutation is not allowed")
+				} else {
+					value, err = m.Client().SSOConnection.Get(ctx, id)
+				}
+			})
+			return value, err
+		}
+		m.id = &id
+	}
+}
+
+// withSSOConnection sets the old SSOConnection of the mutation.
+func withSSOConnection(node *SSOConnection) ssoconnectionOption {
+	return func(m *SSOConnectionMutation) {
+		m.oldValue = func(context.Context) (*SSOConnection, error) {
+			return node, nil
+		}
+		m.id = &node.ID
+	}
+}
+
+// Client returns a new `ent.Client` from the mutation. If the mutation was
+// executed in a transaction (ent.Tx), a transactional client is returned.
+func (m SSOConnectionMutation) Client() *Client {
+	client := &Client{config: m.config}
+	client.init()
+	return client
+}
+
+// Tx returns an `ent.Tx` for mutations that were executed in transactions;
+// it returns an error otherwise.
+func (m SSOConnectionMutation) Tx() (*Tx, error) {
+	if _, ok := m.driver.(*txDriver); !ok {
+		return nil, errors.New("entmain: mutation is not running in a transaction")
+	}
+	tx := &Tx{config: m.config}
+	tx.init()
+	return tx, nil
+}
+
+// SetID sets the value of the id field. Note that this
+// operation is only accepted on creation of SSOConnection entities.
+func (m *SSOConnectionMutation) SetID(id int64) {
+	m.id = &id
+}
+
+// ID returns the ID value in the mutation. Note that the ID is only available
+// if it was provided to the builder or after it was returned from the database.
+func (m *SSOConnectionMutation) ID() (id int64, exists bool) {
+	if m.id == nil {
+		return
+	}
+	return *m.id, true
+}
+
+// IDs queries the database and returns the entity ids that match the mutation's predicate.
+// That means, if the mutation is applied within a transaction with an isolation level such
+// as sql.LevelSerializable, the returned ids match the ids of the rows that will be updated
+// or updated by the mutation.
+func (m *SSOConnectionMutation) IDs(ctx context.Context) ([]int64, error) {
+	switch {
+	case m.op.Is(OpUpdateOne | OpDeleteOne):
+		id, exists := m.ID()
+		if exists {
+			return []int64{id}, nil
+		}
+		fallthrough
+	case m.op.Is(OpUpdate | OpDelete):
+		return m.Client().SSOConnection.Query().Where(m.predicates...).IDs(ctx)
+	default:
+		return nil, fmt.Errorf("IDs is not allowed on %s operations", m.op)
+	}
+}
+
+// SetCreatedAt sets the "created_at" field.
+func (m *SSOConnectionMutation) SetCreatedAt(t time.Time) {
+	m.created_at = &t
+}
+
+// CreatedAt returns the value of the "created_at" field in the mutation.
+func (m *SSOConnectionMutation) CreatedAt() (r time.Time, exists bool) {
+	v := m.created_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCreatedAt returns the old "created_at" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldCreatedAt(ctx context.Context) (v time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCreatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCreatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCreatedAt: %w", err)
+	}
+	return oldValue.CreatedAt, nil
+}
+
+// ResetCreatedAt resets all changes to the "created_at" field.
+func (m *SSOConnectionMutation) ResetCreatedAt() {
+	m.created_at = nil
+}
+
+// SetCreatedBy sets the "created_by" field.
+func (m *SSOConnectionMutation) SetCreatedBy(i int64) {
+	m.creator = &i
+}
+
+// CreatedBy returns the value of the "created_by" field in the mutation.
+func (m *SSOConnectionMutation) CreatedBy() (r int64, exists bool) {
+	v := m.creator
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCreatedBy returns the old "created_by" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldCreatedBy(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCreatedBy is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCreatedBy requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCreatedBy: %w", err)
+	}
+	return oldValue.CreatedBy, nil
+}
+
+// ClearCreatedBy clears the value of the "created_by" field.
+func (m *SSOConnectionMutation) ClearCreatedBy() {
+	m.creator = nil
+	m.clearedFields[ssoconnection.FieldCreatedBy] = struct{}{}
+}
+
+// CreatedByCleared returns if the "created_by" field was cleared in this mutation.
+func (m *SSOConnectionMutation) CreatedByCleared() bool {
+	_, ok := m.clearedFields[ssoconnection.FieldCreatedBy]
+	return ok
+}
+
+// ResetCreatedBy resets all changes to the "created_by" field.
+func (m *SSOConnectionMutation) ResetCreatedBy() {
+	m.creator = nil
+	delete(m.clearedFields, ssoconnection.FieldCreatedBy)
+}
+
+// SetUpdatedAt sets the "updated_at" field.
+func (m *SSOConnectionMutation) SetUpdatedAt(t time.Time) {
+	m.updated_at = &t
+}
+
+// UpdatedAt returns the value of the "updated_at" field in the mutation.
+func (m *SSOConnectionMutation) UpdatedAt() (r time.Time, exists bool) {
+	v := m.updated_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldUpdatedAt returns the old "updated_at" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldUpdatedAt(ctx context.Context) (v time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldUpdatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldUpdatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldUpdatedAt: %w", err)
+	}
+	return oldValue.UpdatedAt, nil
+}
+
+// ResetUpdatedAt resets all changes to the "updated_at" field.
+func (m *SSOConnectionMutation) ResetUpdatedAt() {
+	m.updated_at = nil
+}
+
+// SetUpdatedBy sets the "updated_by" field.
+func (m *SSOConnectionMutation) SetUpdatedBy(i int64) {
+	m.updater = &i
+}
+
+// UpdatedBy returns the value of the "updated_by" field in the mutation.
+func (m *SSOConnectionMutation) UpdatedBy() (r int64, exists bool) {
+	v := m.updater
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldUpdatedBy returns the old "updated_by" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldUpdatedBy(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldUpdatedBy is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldUpdatedBy requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldUpdatedBy: %w", err)
+	}
+	return oldValue.UpdatedBy, nil
+}
+
+// ClearUpdatedBy clears the value of the "updated_by" field.
+func (m *SSOConnectionMutation) ClearUpdatedBy() {
+	m.updater = nil
+	m.clearedFields[ssoconnection.FieldUpdatedBy] = struct{}{}
+}
+
+// UpdatedByCleared returns if the "updated_by" field was cleared in this mutation.
+func (m *SSOConnectionMutation) UpdatedByCleared() bool {
+	_, ok := m.clearedFields[ssoconnection.FieldUpdatedBy]
+	return ok
+}
+
+// ResetUpdatedBy resets all changes to the "updated_by" field.
+func (m *SSOConnectionMutation) ResetUpdatedBy() {
+	m.updater = nil
+	delete(m.clearedFields, ssoconnection.FieldUpdatedBy)
+}
+
+// SetTenantID sets the "tenant_id" field.
+func (m *SSOConnectionMutation) SetTenantID(i int64) {
+	m.tenant = &i
+}
+
+// TenantID returns the value of the "tenant_id" field in the mutation.
+func (m *SSOConnectionMutation) TenantID() (r int64, exists bool) {
+	v := m.tenant
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldTenantID returns the old "tenant_id" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldTenantID(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldTenantID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldTenantID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldTenantID: %w", err)
+	}
+	return oldValue.TenantID, nil
+}
+
+// ResetTenantID resets all changes to the "tenant_id" field.
+func (m *SSOConnectionMutation) ResetTenantID() {
+	m.tenant = nil
+}
+
+// SetIssuer sets the "issuer" field.
+func (m *SSOConnectionMutation) SetIssuer(s string) {
+	m.issuer = &s
+}
+
+// Issuer returns the value of the "issuer" field in the mutation.
+func (m *SSOConnectionMutation) Issuer() (r string, exists bool) {
+	v := m.issuer
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldIssuer returns the old "issuer" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldIssuer(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldIssuer is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldIssuer requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldIssuer: %w", err)
+	}
+	return oldValue.Issuer, nil
+}
+
+// ResetIssuer resets all changes to the "issuer" field.
+func (m *SSOConnectionMutation) ResetIssuer() {
+	m.issuer = nil
+}
+
+// SetClientID sets the "client_id" field.
+func (m *SSOConnectionMutation) SetClientID(s string) {
+	m.client_id = &s
+}
+
+// ClientID returns the value of the "client_id" field in the mutation.
+func (m *SSOConnectionMutation) ClientID() (r string, exists bool) {
+	v := m.client_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldClientID returns the old "client_id" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldClientID(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldClientID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldClientID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldClientID: %w", err)
+	}
+	return oldValue.ClientID, nil
+}
+
+// ResetClientID resets all changes to the "client_id" field.
+func (m *SSOConnectionMutation) ResetClientID() {
+	m.client_id = nil
+}
+
+// SetClientSecret sets the "client_secret" field.
+func (m *SSOConnectionMutation) SetClientSecret(es entx.EncryptedString) {
+	m.client_secret = &es
+}
+
+// ClientSecret returns the value of the "client_secret" field in the mutation.
+func (m *SSOConnectionMutation) ClientSecret() (r entx.EncryptedString, exists bool) {
+	v := m.client_secret
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldClientSecret returns the old "client_secret" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldClientSecret(ctx context.Context) (v entx.EncryptedString, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldClientSecret is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldClientSecret requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldClientSecret: %w", err)
+	}
+	return oldValue.ClientSecret, nil
+}
+
+// ResetClientSecret resets all changes to the "client_secret" field.
+func (m *SSOConnectionMutation) ResetClientSecret() {
+	m.client_secret = nil
+}
+
+// SetVerifiedAt sets the "verified_at" field.
+func (m *SSOConnectionMutation) SetVerifiedAt(t time.Time) {
+	m.verified_at = &t
+}
+
+// VerifiedAt returns the value of the "verified_at" field in the mutation.
+func (m *SSOConnectionMutation) VerifiedAt() (r time.Time, exists bool) {
+	v := m.verified_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldVerifiedAt returns the old "verified_at" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldVerifiedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldVerifiedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldVerifiedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldVerifiedAt: %w", err)
+	}
+	return oldValue.VerifiedAt, nil
+}
+
+// ClearVerifiedAt clears the value of the "verified_at" field.
+func (m *SSOConnectionMutation) ClearVerifiedAt() {
+	m.verified_at = nil
+	m.clearedFields[ssoconnection.FieldVerifiedAt] = struct{}{}
+}
+
+// VerifiedAtCleared returns if the "verified_at" field was cleared in this mutation.
+func (m *SSOConnectionMutation) VerifiedAtCleared() bool {
+	_, ok := m.clearedFields[ssoconnection.FieldVerifiedAt]
+	return ok
+}
+
+// ResetVerifiedAt resets all changes to the "verified_at" field.
+func (m *SSOConnectionMutation) ResetVerifiedAt() {
+	m.verified_at = nil
+	delete(m.clearedFields, ssoconnection.FieldVerifiedAt)
+}
+
+// SetIsRequired sets the "is_required" field.
+func (m *SSOConnectionMutation) SetIsRequired(b bool) {
+	m.is_required = &b
+}
+
+// IsRequired returns the value of the "is_required" field in the mutation.
+func (m *SSOConnectionMutation) IsRequired() (r bool, exists bool) {
+	v := m.is_required
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldIsRequired returns the old "is_required" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldIsRequired(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldIsRequired is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldIsRequired requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldIsRequired: %w", err)
+	}
+	return oldValue.IsRequired, nil
+}
+
+// ResetIsRequired resets all changes to the "is_required" field.
+func (m *SSOConnectionMutation) ResetIsRequired() {
+	m.is_required = nil
+}
+
+// SetUserCreationDomains sets the "user_creation_domains" field.
+func (m *SSOConnectionMutation) SetUserCreationDomains(s []string) {
+	m.user_creation_domains = &s
+	m.appenduser_creation_domains = nil
+}
+
+// UserCreationDomains returns the value of the "user_creation_domains" field in the mutation.
+func (m *SSOConnectionMutation) UserCreationDomains() (r []string, exists bool) {
+	v := m.user_creation_domains
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldUserCreationDomains returns the old "user_creation_domains" field's value of the SSOConnection entity.
+// If the SSOConnection object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOConnectionMutation) OldUserCreationDomains(ctx context.Context) (v []string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldUserCreationDomains is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldUserCreationDomains requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldUserCreationDomains: %w", err)
+	}
+	return oldValue.UserCreationDomains, nil
+}
+
+// AppendUserCreationDomains adds s to the "user_creation_domains" field.
+func (m *SSOConnectionMutation) AppendUserCreationDomains(s []string) {
+	m.appenduser_creation_domains = append(m.appenduser_creation_domains, s...)
+}
+
+// AppendedUserCreationDomains returns the list of values that were appended to the "user_creation_domains" field in this mutation.
+func (m *SSOConnectionMutation) AppendedUserCreationDomains() ([]string, bool) {
+	if len(m.appenduser_creation_domains) == 0 {
+		return nil, false
+	}
+	return m.appenduser_creation_domains, true
+}
+
+// ResetUserCreationDomains resets all changes to the "user_creation_domains" field.
+func (m *SSOConnectionMutation) ResetUserCreationDomains() {
+	m.user_creation_domains = nil
+	m.appenduser_creation_domains = nil
+}
+
+// SetCreatorID sets the "creator" edge to the Account entity by id.
+func (m *SSOConnectionMutation) SetCreatorID(id int64) {
+	m.creator = &id
+}
+
+// ClearCreator clears the "creator" edge to the Account entity.
+func (m *SSOConnectionMutation) ClearCreator() {
+	m.clearedcreator = true
+	m.clearedFields[ssoconnection.FieldCreatedBy] = struct{}{}
+}
+
+// CreatorCleared reports if the "creator" edge to the Account entity was cleared.
+func (m *SSOConnectionMutation) CreatorCleared() bool {
+	return m.CreatedByCleared() || m.clearedcreator
+}
+
+// CreatorID returns the "creator" edge ID in the mutation.
+func (m *SSOConnectionMutation) CreatorID() (id int64, exists bool) {
+	if m.creator != nil {
+		return *m.creator, true
+	}
+	return
+}
+
+// CreatorIDs returns the "creator" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// CreatorID instead. It exists only for internal usage by the builders.
+func (m *SSOConnectionMutation) CreatorIDs() (ids []int64) {
+	if id := m.creator; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetCreator resets all changes to the "creator" edge.
+func (m *SSOConnectionMutation) ResetCreator() {
+	m.creator = nil
+	m.clearedcreator = false
+}
+
+// SetUpdaterID sets the "updater" edge to the Account entity by id.
+func (m *SSOConnectionMutation) SetUpdaterID(id int64) {
+	m.updater = &id
+}
+
+// ClearUpdater clears the "updater" edge to the Account entity.
+func (m *SSOConnectionMutation) ClearUpdater() {
+	m.clearedupdater = true
+	m.clearedFields[ssoconnection.FieldUpdatedBy] = struct{}{}
+}
+
+// UpdaterCleared reports if the "updater" edge to the Account entity was cleared.
+func (m *SSOConnectionMutation) UpdaterCleared() bool {
+	return m.UpdatedByCleared() || m.clearedupdater
+}
+
+// UpdaterID returns the "updater" edge ID in the mutation.
+func (m *SSOConnectionMutation) UpdaterID() (id int64, exists bool) {
+	if m.updater != nil {
+		return *m.updater, true
+	}
+	return
+}
+
+// UpdaterIDs returns the "updater" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// UpdaterID instead. It exists only for internal usage by the builders.
+func (m *SSOConnectionMutation) UpdaterIDs() (ids []int64) {
+	if id := m.updater; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetUpdater resets all changes to the "updater" edge.
+func (m *SSOConnectionMutation) ResetUpdater() {
+	m.updater = nil
+	m.clearedupdater = false
+}
+
+// ClearTenant clears the "tenant" edge to the Tenant entity.
+func (m *SSOConnectionMutation) ClearTenant() {
+	m.clearedtenant = true
+	m.clearedFields[ssoconnection.FieldTenantID] = struct{}{}
+}
+
+// TenantCleared reports if the "tenant" edge to the Tenant entity was cleared.
+func (m *SSOConnectionMutation) TenantCleared() bool {
+	return m.clearedtenant
+}
+
+// TenantIDs returns the "tenant" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// TenantID instead. It exists only for internal usage by the builders.
+func (m *SSOConnectionMutation) TenantIDs() (ids []int64) {
+	if id := m.tenant; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetTenant resets all changes to the "tenant" edge.
+func (m *SSOConnectionMutation) ResetTenant() {
+	m.tenant = nil
+	m.clearedtenant = false
+}
+
+// AddIdentityIDs adds the "identities" edge to the SSOIdentity entity by ids.
+func (m *SSOConnectionMutation) AddIdentityIDs(ids ...int64) {
+	if m.identities == nil {
+		m.identities = make(map[int64]struct{})
+	}
+	for i := range ids {
+		m.identities[ids[i]] = struct{}{}
+	}
+}
+
+// ClearIdentities clears the "identities" edge to the SSOIdentity entity.
+func (m *SSOConnectionMutation) ClearIdentities() {
+	m.clearedidentities = true
+}
+
+// IdentitiesCleared reports if the "identities" edge to the SSOIdentity entity was cleared.
+func (m *SSOConnectionMutation) IdentitiesCleared() bool {
+	return m.clearedidentities
+}
+
+// RemoveIdentityIDs removes the "identities" edge to the SSOIdentity entity by IDs.
+func (m *SSOConnectionMutation) RemoveIdentityIDs(ids ...int64) {
+	if m.removedidentities == nil {
+		m.removedidentities = make(map[int64]struct{})
+	}
+	for i := range ids {
+		delete(m.identities, ids[i])
+		m.removedidentities[ids[i]] = struct{}{}
+	}
+}
+
+// RemovedIdentities returns the removed IDs of the "identities" edge to the SSOIdentity entity.
+func (m *SSOConnectionMutation) RemovedIdentitiesIDs() (ids []int64) {
+	for id := range m.removedidentities {
+		ids = append(ids, id)
+	}
+	return
+}
+
+// IdentitiesIDs returns the "identities" edge IDs in the mutation.
+func (m *SSOConnectionMutation) IdentitiesIDs() (ids []int64) {
+	for id := range m.identities {
+		ids = append(ids, id)
+	}
+	return
+}
+
+// ResetIdentities resets all changes to the "identities" edge.
+func (m *SSOConnectionMutation) ResetIdentities() {
+	m.identities = nil
+	m.clearedidentities = false
+	m.removedidentities = nil
+}
+
+// Where appends a list predicates to the SSOConnectionMutation builder.
+func (m *SSOConnectionMutation) Where(ps ...predicate.SSOConnection) {
+	m.predicates = append(m.predicates, ps...)
+}
+
+// WhereP appends storage-level predicates to the SSOConnectionMutation builder. Using this method,
+// users can use type-assertion to append predicates that do not depend on any generated package.
+func (m *SSOConnectionMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.SSOConnection, len(ps))
+	for i := range ps {
+		p[i] = ps[i]
+	}
+	m.Where(p...)
+}
+
+// Op returns the operation name.
+func (m *SSOConnectionMutation) Op() Op {
+	return m.op
+}
+
+// SetOp allows setting the mutation operation.
+func (m *SSOConnectionMutation) SetOp(op Op) {
+	m.op = op
+}
+
+// Type returns the node type of this mutation (SSOConnection).
+func (m *SSOConnectionMutation) Type() string {
+	return m.typ
+}
+
+// Fields returns all fields that were changed during this mutation. Note that in
+// order to get all numeric fields that were incremented/decremented, call
+// AddedFields().
+func (m *SSOConnectionMutation) Fields() []string {
+	fields := make([]string, 0, 11)
+	if m.created_at != nil {
+		fields = append(fields, ssoconnection.FieldCreatedAt)
+	}
+	if m.creator != nil {
+		fields = append(fields, ssoconnection.FieldCreatedBy)
+	}
+	if m.updated_at != nil {
+		fields = append(fields, ssoconnection.FieldUpdatedAt)
+	}
+	if m.updater != nil {
+		fields = append(fields, ssoconnection.FieldUpdatedBy)
+	}
+	if m.tenant != nil {
+		fields = append(fields, ssoconnection.FieldTenantID)
+	}
+	if m.issuer != nil {
+		fields = append(fields, ssoconnection.FieldIssuer)
+	}
+	if m.client_id != nil {
+		fields = append(fields, ssoconnection.FieldClientID)
+	}
+	if m.client_secret != nil {
+		fields = append(fields, ssoconnection.FieldClientSecret)
+	}
+	if m.verified_at != nil {
+		fields = append(fields, ssoconnection.FieldVerifiedAt)
+	}
+	if m.is_required != nil {
+		fields = append(fields, ssoconnection.FieldIsRequired)
+	}
+	if m.user_creation_domains != nil {
+		fields = append(fields, ssoconnection.FieldUserCreationDomains)
+	}
+	return fields
+}
+
+// Field returns the value of a field with the given name. The second boolean
+// return value indicates that this field was not set, or was not defined in the
+// schema.
+func (m *SSOConnectionMutation) Field(name string) (ent.Value, bool) {
+	switch name {
+	case ssoconnection.FieldCreatedAt:
+		return m.CreatedAt()
+	case ssoconnection.FieldCreatedBy:
+		return m.CreatedBy()
+	case ssoconnection.FieldUpdatedAt:
+		return m.UpdatedAt()
+	case ssoconnection.FieldUpdatedBy:
+		return m.UpdatedBy()
+	case ssoconnection.FieldTenantID:
+		return m.TenantID()
+	case ssoconnection.FieldIssuer:
+		return m.Issuer()
+	case ssoconnection.FieldClientID:
+		return m.ClientID()
+	case ssoconnection.FieldClientSecret:
+		return m.ClientSecret()
+	case ssoconnection.FieldVerifiedAt:
+		return m.VerifiedAt()
+	case ssoconnection.FieldIsRequired:
+		return m.IsRequired()
+	case ssoconnection.FieldUserCreationDomains:
+		return m.UserCreationDomains()
+	}
+	return nil, false
+}
+
+// OldField returns the old value of the field from the database. An error is
+// returned if the mutation operation is not UpdateOne, or the query to the
+// database failed.
+func (m *SSOConnectionMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
+	switch name {
+	case ssoconnection.FieldCreatedAt:
+		return m.OldCreatedAt(ctx)
+	case ssoconnection.FieldCreatedBy:
+		return m.OldCreatedBy(ctx)
+	case ssoconnection.FieldUpdatedAt:
+		return m.OldUpdatedAt(ctx)
+	case ssoconnection.FieldUpdatedBy:
+		return m.OldUpdatedBy(ctx)
+	case ssoconnection.FieldTenantID:
+		return m.OldTenantID(ctx)
+	case ssoconnection.FieldIssuer:
+		return m.OldIssuer(ctx)
+	case ssoconnection.FieldClientID:
+		return m.OldClientID(ctx)
+	case ssoconnection.FieldClientSecret:
+		return m.OldClientSecret(ctx)
+	case ssoconnection.FieldVerifiedAt:
+		return m.OldVerifiedAt(ctx)
+	case ssoconnection.FieldIsRequired:
+		return m.OldIsRequired(ctx)
+	case ssoconnection.FieldUserCreationDomains:
+		return m.OldUserCreationDomains(ctx)
+	}
+	return nil, fmt.Errorf("unknown SSOConnection field %s", name)
+}
+
+// SetField sets the value of a field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *SSOConnectionMutation) SetField(name string, value ent.Value) error {
+	switch name {
+	case ssoconnection.FieldCreatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCreatedAt(v)
+		return nil
+	case ssoconnection.FieldCreatedBy:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCreatedBy(v)
+		return nil
+	case ssoconnection.FieldUpdatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetUpdatedAt(v)
+		return nil
+	case ssoconnection.FieldUpdatedBy:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetUpdatedBy(v)
+		return nil
+	case ssoconnection.FieldTenantID:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetTenantID(v)
+		return nil
+	case ssoconnection.FieldIssuer:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetIssuer(v)
+		return nil
+	case ssoconnection.FieldClientID:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetClientID(v)
+		return nil
+	case ssoconnection.FieldClientSecret:
+		v, ok := value.(entx.EncryptedString)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetClientSecret(v)
+		return nil
+	case ssoconnection.FieldVerifiedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetVerifiedAt(v)
+		return nil
+	case ssoconnection.FieldIsRequired:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetIsRequired(v)
+		return nil
+	case ssoconnection.FieldUserCreationDomains:
+		v, ok := value.([]string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetUserCreationDomains(v)
+		return nil
+	}
+	return fmt.Errorf("unknown SSOConnection field %s", name)
+}
+
+// AddedFields returns all numeric fields that were incremented/decremented during
+// this mutation.
+func (m *SSOConnectionMutation) AddedFields() []string {
+	var fields []string
+	return fields
+}
+
+// AddedField returns the numeric value that was incremented/decremented on a field
+// with the given name. The second boolean return value indicates that this field
+// was not set, or was not defined in the schema.
+func (m *SSOConnectionMutation) AddedField(name string) (ent.Value, bool) {
+	switch name {
+	}
+	return nil, false
+}
+
+// AddField adds the value to the field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *SSOConnectionMutation) AddField(name string, value ent.Value) error {
+	switch name {
+	}
+	return fmt.Errorf("unknown SSOConnection numeric field %s", name)
+}
+
+// ClearedFields returns all nullable fields that were cleared during this
+// mutation.
+func (m *SSOConnectionMutation) ClearedFields() []string {
+	var fields []string
+	if m.FieldCleared(ssoconnection.FieldCreatedBy) {
+		fields = append(fields, ssoconnection.FieldCreatedBy)
+	}
+	if m.FieldCleared(ssoconnection.FieldUpdatedBy) {
+		fields = append(fields, ssoconnection.FieldUpdatedBy)
+	}
+	if m.FieldCleared(ssoconnection.FieldVerifiedAt) {
+		fields = append(fields, ssoconnection.FieldVerifiedAt)
+	}
+	return fields
+}
+
+// FieldCleared returns a boolean indicating if a field with the given name was
+// cleared in this mutation.
+func (m *SSOConnectionMutation) FieldCleared(name string) bool {
+	_, ok := m.clearedFields[name]
+	return ok
+}
+
+// ClearField clears the value of the field with the given name. It returns an
+// error if the field is not defined in the schema.
+func (m *SSOConnectionMutation) ClearField(name string) error {
+	switch name {
+	case ssoconnection.FieldCreatedBy:
+		m.ClearCreatedBy()
+		return nil
+	case ssoconnection.FieldUpdatedBy:
+		m.ClearUpdatedBy()
+		return nil
+	case ssoconnection.FieldVerifiedAt:
+		m.ClearVerifiedAt()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOConnection nullable field %s", name)
+}
+
+// ResetField resets all changes in the mutation for the field with the given name.
+// It returns an error if the field is not defined in the schema.
+func (m *SSOConnectionMutation) ResetField(name string) error {
+	switch name {
+	case ssoconnection.FieldCreatedAt:
+		m.ResetCreatedAt()
+		return nil
+	case ssoconnection.FieldCreatedBy:
+		m.ResetCreatedBy()
+		return nil
+	case ssoconnection.FieldUpdatedAt:
+		m.ResetUpdatedAt()
+		return nil
+	case ssoconnection.FieldUpdatedBy:
+		m.ResetUpdatedBy()
+		return nil
+	case ssoconnection.FieldTenantID:
+		m.ResetTenantID()
+		return nil
+	case ssoconnection.FieldIssuer:
+		m.ResetIssuer()
+		return nil
+	case ssoconnection.FieldClientID:
+		m.ResetClientID()
+		return nil
+	case ssoconnection.FieldClientSecret:
+		m.ResetClientSecret()
+		return nil
+	case ssoconnection.FieldVerifiedAt:
+		m.ResetVerifiedAt()
+		return nil
+	case ssoconnection.FieldIsRequired:
+		m.ResetIsRequired()
+		return nil
+	case ssoconnection.FieldUserCreationDomains:
+		m.ResetUserCreationDomains()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOConnection field %s", name)
+}
+
+// AddedEdges returns all edge names that were set/added in this mutation.
+func (m *SSOConnectionMutation) AddedEdges() []string {
+	edges := make([]string, 0, 4)
+	if m.creator != nil {
+		edges = append(edges, ssoconnection.EdgeCreator)
+	}
+	if m.updater != nil {
+		edges = append(edges, ssoconnection.EdgeUpdater)
+	}
+	if m.tenant != nil {
+		edges = append(edges, ssoconnection.EdgeTenant)
+	}
+	if m.identities != nil {
+		edges = append(edges, ssoconnection.EdgeIdentities)
+	}
+	return edges
+}
+
+// AddedIDs returns all IDs (to other nodes) that were added for the given edge
+// name in this mutation.
+func (m *SSOConnectionMutation) AddedIDs(name string) []ent.Value {
+	switch name {
+	case ssoconnection.EdgeCreator:
+		if id := m.creator; id != nil {
+			return []ent.Value{*id}
+		}
+	case ssoconnection.EdgeUpdater:
+		if id := m.updater; id != nil {
+			return []ent.Value{*id}
+		}
+	case ssoconnection.EdgeTenant:
+		if id := m.tenant; id != nil {
+			return []ent.Value{*id}
+		}
+	case ssoconnection.EdgeIdentities:
+		ids := make([]ent.Value, 0, len(m.identities))
+		for id := range m.identities {
+			ids = append(ids, id)
+		}
+		return ids
+	}
+	return nil
+}
+
+// RemovedEdges returns all edge names that were removed in this mutation.
+func (m *SSOConnectionMutation) RemovedEdges() []string {
+	edges := make([]string, 0, 4)
+	if m.removedidentities != nil {
+		edges = append(edges, ssoconnection.EdgeIdentities)
+	}
+	return edges
+}
+
+// RemovedIDs returns all IDs (to other nodes) that were removed for the edge with
+// the given name in this mutation.
+func (m *SSOConnectionMutation) RemovedIDs(name string) []ent.Value {
+	switch name {
+	case ssoconnection.EdgeIdentities:
+		ids := make([]ent.Value, 0, len(m.removedidentities))
+		for id := range m.removedidentities {
+			ids = append(ids, id)
+		}
+		return ids
+	}
+	return nil
+}
+
+// ClearedEdges returns all edge names that were cleared in this mutation.
+func (m *SSOConnectionMutation) ClearedEdges() []string {
+	edges := make([]string, 0, 4)
+	if m.clearedcreator {
+		edges = append(edges, ssoconnection.EdgeCreator)
+	}
+	if m.clearedupdater {
+		edges = append(edges, ssoconnection.EdgeUpdater)
+	}
+	if m.clearedtenant {
+		edges = append(edges, ssoconnection.EdgeTenant)
+	}
+	if m.clearedidentities {
+		edges = append(edges, ssoconnection.EdgeIdentities)
+	}
+	return edges
+}
+
+// EdgeCleared returns a boolean which indicates if the edge with the given name
+// was cleared in this mutation.
+func (m *SSOConnectionMutation) EdgeCleared(name string) bool {
+	switch name {
+	case ssoconnection.EdgeCreator:
+		return m.clearedcreator
+	case ssoconnection.EdgeUpdater:
+		return m.clearedupdater
+	case ssoconnection.EdgeTenant:
+		return m.clearedtenant
+	case ssoconnection.EdgeIdentities:
+		return m.clearedidentities
+	}
+	return false
+}
+
+// ClearEdge clears the value of the edge with the given name. It returns an error
+// if that edge is not defined in the schema.
+func (m *SSOConnectionMutation) ClearEdge(name string) error {
+	switch name {
+	case ssoconnection.EdgeCreator:
+		m.ClearCreator()
+		return nil
+	case ssoconnection.EdgeUpdater:
+		m.ClearUpdater()
+		return nil
+	case ssoconnection.EdgeTenant:
+		m.ClearTenant()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOConnection unique edge %s", name)
+}
+
+// ResetEdge resets all changes to the edge with the given name in this mutation.
+// It returns an error if the edge is not defined in the schema.
+func (m *SSOConnectionMutation) ResetEdge(name string) error {
+	switch name {
+	case ssoconnection.EdgeCreator:
+		m.ResetCreator()
+		return nil
+	case ssoconnection.EdgeUpdater:
+		m.ResetUpdater()
+		return nil
+	case ssoconnection.EdgeTenant:
+		m.ResetTenant()
+		return nil
+	case ssoconnection.EdgeIdentities:
+		m.ResetIdentities()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOConnection edge %s", name)
+}
+
+// SSOIdentityMutation represents an operation that mutates the SSOIdentity nodes in the graph.
+type SSOIdentityMutation struct {
+	config
+	op                Op
+	typ               string
+	id                *int64
+	created_at        *time.Time
+	updated_at        *time.Time
+	subject           *string
+	last_used_at      *time.Time
+	clearedFields     map[string]struct{}
+	creator           *int64
+	clearedcreator    bool
+	updater           *int64
+	clearedupdater    bool
+	connection        *int64
+	clearedconnection bool
+	account           *int64
+	clearedaccount    bool
+	done              bool
+	oldValue          func(context.Context) (*SSOIdentity, error)
+	predicates        []predicate.SSOIdentity
+}
+
+var _ ent.Mutation = (*SSOIdentityMutation)(nil)
+
+// ssoidentityOption allows management of the mutation configuration using functional options.
+type ssoidentityOption func(*SSOIdentityMutation)
+
+// newSSOIdentityMutation creates new mutation for the SSOIdentity entity.
+func newSSOIdentityMutation(c config, op Op, opts ...ssoidentityOption) *SSOIdentityMutation {
+	m := &SSOIdentityMutation{
+		config:        c,
+		op:            op,
+		typ:           TypeSSOIdentity,
+		clearedFields: make(map[string]struct{}),
+	}
+	for _, opt := range opts {
+		opt(m)
+	}
+	return m
+}
+
+// withSSOIdentityID sets the ID field of the mutation.
+func withSSOIdentityID(id int64) ssoidentityOption {
+	return func(m *SSOIdentityMutation) {
+		var (
+			err   error
+			once  sync.Once
+			value *SSOIdentity
+		)
+		m.oldValue = func(ctx context.Context) (*SSOIdentity, error) {
+			once.Do(func() {
+				if m.done {
+					err = errors.New("querying old values post mutation is not allowed")
+				} else {
+					value, err = m.Client().SSOIdentity.Get(ctx, id)
+				}
+			})
+			return value, err
+		}
+		m.id = &id
+	}
+}
+
+// withSSOIdentity sets the old SSOIdentity of the mutation.
+func withSSOIdentity(node *SSOIdentity) ssoidentityOption {
+	return func(m *SSOIdentityMutation) {
+		m.oldValue = func(context.Context) (*SSOIdentity, error) {
+			return node, nil
+		}
+		m.id = &node.ID
+	}
+}
+
+// Client returns a new `ent.Client` from the mutation. If the mutation was
+// executed in a transaction (ent.Tx), a transactional client is returned.
+func (m SSOIdentityMutation) Client() *Client {
+	client := &Client{config: m.config}
+	client.init()
+	return client
+}
+
+// Tx returns an `ent.Tx` for mutations that were executed in transactions;
+// it returns an error otherwise.
+func (m SSOIdentityMutation) Tx() (*Tx, error) {
+	if _, ok := m.driver.(*txDriver); !ok {
+		return nil, errors.New("entmain: mutation is not running in a transaction")
+	}
+	tx := &Tx{config: m.config}
+	tx.init()
+	return tx, nil
+}
+
+// SetID sets the value of the id field. Note that this
+// operation is only accepted on creation of SSOIdentity entities.
+func (m *SSOIdentityMutation) SetID(id int64) {
+	m.id = &id
+}
+
+// ID returns the ID value in the mutation. Note that the ID is only available
+// if it was provided to the builder or after it was returned from the database.
+func (m *SSOIdentityMutation) ID() (id int64, exists bool) {
+	if m.id == nil {
+		return
+	}
+	return *m.id, true
+}
+
+// IDs queries the database and returns the entity ids that match the mutation's predicate.
+// That means, if the mutation is applied within a transaction with an isolation level such
+// as sql.LevelSerializable, the returned ids match the ids of the rows that will be updated
+// or updated by the mutation.
+func (m *SSOIdentityMutation) IDs(ctx context.Context) ([]int64, error) {
+	switch {
+	case m.op.Is(OpUpdateOne | OpDeleteOne):
+		id, exists := m.ID()
+		if exists {
+			return []int64{id}, nil
+		}
+		fallthrough
+	case m.op.Is(OpUpdate | OpDelete):
+		return m.Client().SSOIdentity.Query().Where(m.predicates...).IDs(ctx)
+	default:
+		return nil, fmt.Errorf("IDs is not allowed on %s operations", m.op)
+	}
+}
+
+// SetCreatedAt sets the "created_at" field.
+func (m *SSOIdentityMutation) SetCreatedAt(t time.Time) {
+	m.created_at = &t
+}
+
+// CreatedAt returns the value of the "created_at" field in the mutation.
+func (m *SSOIdentityMutation) CreatedAt() (r time.Time, exists bool) {
+	v := m.created_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCreatedAt returns the old "created_at" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldCreatedAt(ctx context.Context) (v time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCreatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCreatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCreatedAt: %w", err)
+	}
+	return oldValue.CreatedAt, nil
+}
+
+// ResetCreatedAt resets all changes to the "created_at" field.
+func (m *SSOIdentityMutation) ResetCreatedAt() {
+	m.created_at = nil
+}
+
+// SetCreatedBy sets the "created_by" field.
+func (m *SSOIdentityMutation) SetCreatedBy(i int64) {
+	m.creator = &i
+}
+
+// CreatedBy returns the value of the "created_by" field in the mutation.
+func (m *SSOIdentityMutation) CreatedBy() (r int64, exists bool) {
+	v := m.creator
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCreatedBy returns the old "created_by" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldCreatedBy(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCreatedBy is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCreatedBy requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCreatedBy: %w", err)
+	}
+	return oldValue.CreatedBy, nil
+}
+
+// ClearCreatedBy clears the value of the "created_by" field.
+func (m *SSOIdentityMutation) ClearCreatedBy() {
+	m.creator = nil
+	m.clearedFields[ssoidentity.FieldCreatedBy] = struct{}{}
+}
+
+// CreatedByCleared returns if the "created_by" field was cleared in this mutation.
+func (m *SSOIdentityMutation) CreatedByCleared() bool {
+	_, ok := m.clearedFields[ssoidentity.FieldCreatedBy]
+	return ok
+}
+
+// ResetCreatedBy resets all changes to the "created_by" field.
+func (m *SSOIdentityMutation) ResetCreatedBy() {
+	m.creator = nil
+	delete(m.clearedFields, ssoidentity.FieldCreatedBy)
+}
+
+// SetUpdatedAt sets the "updated_at" field.
+func (m *SSOIdentityMutation) SetUpdatedAt(t time.Time) {
+	m.updated_at = &t
+}
+
+// UpdatedAt returns the value of the "updated_at" field in the mutation.
+func (m *SSOIdentityMutation) UpdatedAt() (r time.Time, exists bool) {
+	v := m.updated_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldUpdatedAt returns the old "updated_at" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldUpdatedAt(ctx context.Context) (v time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldUpdatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldUpdatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldUpdatedAt: %w", err)
+	}
+	return oldValue.UpdatedAt, nil
+}
+
+// ResetUpdatedAt resets all changes to the "updated_at" field.
+func (m *SSOIdentityMutation) ResetUpdatedAt() {
+	m.updated_at = nil
+}
+
+// SetUpdatedBy sets the "updated_by" field.
+func (m *SSOIdentityMutation) SetUpdatedBy(i int64) {
+	m.updater = &i
+}
+
+// UpdatedBy returns the value of the "updated_by" field in the mutation.
+func (m *SSOIdentityMutation) UpdatedBy() (r int64, exists bool) {
+	v := m.updater
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldUpdatedBy returns the old "updated_by" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldUpdatedBy(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldUpdatedBy is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldUpdatedBy requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldUpdatedBy: %w", err)
+	}
+	return oldValue.UpdatedBy, nil
+}
+
+// ClearUpdatedBy clears the value of the "updated_by" field.
+func (m *SSOIdentityMutation) ClearUpdatedBy() {
+	m.updater = nil
+	m.clearedFields[ssoidentity.FieldUpdatedBy] = struct{}{}
+}
+
+// UpdatedByCleared returns if the "updated_by" field was cleared in this mutation.
+func (m *SSOIdentityMutation) UpdatedByCleared() bool {
+	_, ok := m.clearedFields[ssoidentity.FieldUpdatedBy]
+	return ok
+}
+
+// ResetUpdatedBy resets all changes to the "updated_by" field.
+func (m *SSOIdentityMutation) ResetUpdatedBy() {
+	m.updater = nil
+	delete(m.clearedFields, ssoidentity.FieldUpdatedBy)
+}
+
+// SetSSOConnectionID sets the "sso_connection_id" field.
+func (m *SSOIdentityMutation) SetSSOConnectionID(i int64) {
+	m.connection = &i
+}
+
+// SSOConnectionID returns the value of the "sso_connection_id" field in the mutation.
+func (m *SSOIdentityMutation) SSOConnectionID() (r int64, exists bool) {
+	v := m.connection
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSSOConnectionID returns the old "sso_connection_id" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldSSOConnectionID(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSSOConnectionID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSSOConnectionID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSSOConnectionID: %w", err)
+	}
+	return oldValue.SSOConnectionID, nil
+}
+
+// ResetSSOConnectionID resets all changes to the "sso_connection_id" field.
+func (m *SSOIdentityMutation) ResetSSOConnectionID() {
+	m.connection = nil
+}
+
+// SetAccountID sets the "account_id" field.
+func (m *SSOIdentityMutation) SetAccountID(i int64) {
+	m.account = &i
+}
+
+// AccountID returns the value of the "account_id" field in the mutation.
+func (m *SSOIdentityMutation) AccountID() (r int64, exists bool) {
+	v := m.account
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldAccountID returns the old "account_id" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldAccountID(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldAccountID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldAccountID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldAccountID: %w", err)
+	}
+	return oldValue.AccountID, nil
+}
+
+// ResetAccountID resets all changes to the "account_id" field.
+func (m *SSOIdentityMutation) ResetAccountID() {
+	m.account = nil
+}
+
+// SetSubject sets the "subject" field.
+func (m *SSOIdentityMutation) SetSubject(s string) {
+	m.subject = &s
+}
+
+// Subject returns the value of the "subject" field in the mutation.
+func (m *SSOIdentityMutation) Subject() (r string, exists bool) {
+	v := m.subject
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSubject returns the old "subject" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldSubject(ctx context.Context) (v *string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSubject is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSubject requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSubject: %w", err)
+	}
+	return oldValue.Subject, nil
+}
+
+// ClearSubject clears the value of the "subject" field.
+func (m *SSOIdentityMutation) ClearSubject() {
+	m.subject = nil
+	m.clearedFields[ssoidentity.FieldSubject] = struct{}{}
+}
+
+// SubjectCleared returns if the "subject" field was cleared in this mutation.
+func (m *SSOIdentityMutation) SubjectCleared() bool {
+	_, ok := m.clearedFields[ssoidentity.FieldSubject]
+	return ok
+}
+
+// ResetSubject resets all changes to the "subject" field.
+func (m *SSOIdentityMutation) ResetSubject() {
+	m.subject = nil
+	delete(m.clearedFields, ssoidentity.FieldSubject)
+}
+
+// SetLastUsedAt sets the "last_used_at" field.
+func (m *SSOIdentityMutation) SetLastUsedAt(t time.Time) {
+	m.last_used_at = &t
+}
+
+// LastUsedAt returns the value of the "last_used_at" field in the mutation.
+func (m *SSOIdentityMutation) LastUsedAt() (r time.Time, exists bool) {
+	v := m.last_used_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldLastUsedAt returns the old "last_used_at" field's value of the SSOIdentity entity.
+// If the SSOIdentity object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SSOIdentityMutation) OldLastUsedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldLastUsedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldLastUsedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldLastUsedAt: %w", err)
+	}
+	return oldValue.LastUsedAt, nil
+}
+
+// ClearLastUsedAt clears the value of the "last_used_at" field.
+func (m *SSOIdentityMutation) ClearLastUsedAt() {
+	m.last_used_at = nil
+	m.clearedFields[ssoidentity.FieldLastUsedAt] = struct{}{}
+}
+
+// LastUsedAtCleared returns if the "last_used_at" field was cleared in this mutation.
+func (m *SSOIdentityMutation) LastUsedAtCleared() bool {
+	_, ok := m.clearedFields[ssoidentity.FieldLastUsedAt]
+	return ok
+}
+
+// ResetLastUsedAt resets all changes to the "last_used_at" field.
+func (m *SSOIdentityMutation) ResetLastUsedAt() {
+	m.last_used_at = nil
+	delete(m.clearedFields, ssoidentity.FieldLastUsedAt)
+}
+
+// SetCreatorID sets the "creator" edge to the Account entity by id.
+func (m *SSOIdentityMutation) SetCreatorID(id int64) {
+	m.creator = &id
+}
+
+// ClearCreator clears the "creator" edge to the Account entity.
+func (m *SSOIdentityMutation) ClearCreator() {
+	m.clearedcreator = true
+	m.clearedFields[ssoidentity.FieldCreatedBy] = struct{}{}
+}
+
+// CreatorCleared reports if the "creator" edge to the Account entity was cleared.
+func (m *SSOIdentityMutation) CreatorCleared() bool {
+	return m.CreatedByCleared() || m.clearedcreator
+}
+
+// CreatorID returns the "creator" edge ID in the mutation.
+func (m *SSOIdentityMutation) CreatorID() (id int64, exists bool) {
+	if m.creator != nil {
+		return *m.creator, true
+	}
+	return
+}
+
+// CreatorIDs returns the "creator" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// CreatorID instead. It exists only for internal usage by the builders.
+func (m *SSOIdentityMutation) CreatorIDs() (ids []int64) {
+	if id := m.creator; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetCreator resets all changes to the "creator" edge.
+func (m *SSOIdentityMutation) ResetCreator() {
+	m.creator = nil
+	m.clearedcreator = false
+}
+
+// SetUpdaterID sets the "updater" edge to the Account entity by id.
+func (m *SSOIdentityMutation) SetUpdaterID(id int64) {
+	m.updater = &id
+}
+
+// ClearUpdater clears the "updater" edge to the Account entity.
+func (m *SSOIdentityMutation) ClearUpdater() {
+	m.clearedupdater = true
+	m.clearedFields[ssoidentity.FieldUpdatedBy] = struct{}{}
+}
+
+// UpdaterCleared reports if the "updater" edge to the Account entity was cleared.
+func (m *SSOIdentityMutation) UpdaterCleared() bool {
+	return m.UpdatedByCleared() || m.clearedupdater
+}
+
+// UpdaterID returns the "updater" edge ID in the mutation.
+func (m *SSOIdentityMutation) UpdaterID() (id int64, exists bool) {
+	if m.updater != nil {
+		return *m.updater, true
+	}
+	return
+}
+
+// UpdaterIDs returns the "updater" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// UpdaterID instead. It exists only for internal usage by the builders.
+func (m *SSOIdentityMutation) UpdaterIDs() (ids []int64) {
+	if id := m.updater; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetUpdater resets all changes to the "updater" edge.
+func (m *SSOIdentityMutation) ResetUpdater() {
+	m.updater = nil
+	m.clearedupdater = false
+}
+
+// SetConnectionID sets the "connection" edge to the SSOConnection entity by id.
+func (m *SSOIdentityMutation) SetConnectionID(id int64) {
+	m.connection = &id
+}
+
+// ClearConnection clears the "connection" edge to the SSOConnection entity.
+func (m *SSOIdentityMutation) ClearConnection() {
+	m.clearedconnection = true
+	m.clearedFields[ssoidentity.FieldSSOConnectionID] = struct{}{}
+}
+
+// ConnectionCleared reports if the "connection" edge to the SSOConnection entity was cleared.
+func (m *SSOIdentityMutation) ConnectionCleared() bool {
+	return m.clearedconnection
+}
+
+// ConnectionID returns the "connection" edge ID in the mutation.
+func (m *SSOIdentityMutation) ConnectionID() (id int64, exists bool) {
+	if m.connection != nil {
+		return *m.connection, true
+	}
+	return
+}
+
+// ConnectionIDs returns the "connection" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// ConnectionID instead. It exists only for internal usage by the builders.
+func (m *SSOIdentityMutation) ConnectionIDs() (ids []int64) {
+	if id := m.connection; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetConnection resets all changes to the "connection" edge.
+func (m *SSOIdentityMutation) ResetConnection() {
+	m.connection = nil
+	m.clearedconnection = false
+}
+
+// ClearAccount clears the "account" edge to the Account entity.
+func (m *SSOIdentityMutation) ClearAccount() {
+	m.clearedaccount = true
+	m.clearedFields[ssoidentity.FieldAccountID] = struct{}{}
+}
+
+// AccountCleared reports if the "account" edge to the Account entity was cleared.
+func (m *SSOIdentityMutation) AccountCleared() bool {
+	return m.clearedaccount
+}
+
+// AccountIDs returns the "account" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// AccountID instead. It exists only for internal usage by the builders.
+func (m *SSOIdentityMutation) AccountIDs() (ids []int64) {
+	if id := m.account; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetAccount resets all changes to the "account" edge.
+func (m *SSOIdentityMutation) ResetAccount() {
+	m.account = nil
+	m.clearedaccount = false
+}
+
+// Where appends a list predicates to the SSOIdentityMutation builder.
+func (m *SSOIdentityMutation) Where(ps ...predicate.SSOIdentity) {
+	m.predicates = append(m.predicates, ps...)
+}
+
+// WhereP appends storage-level predicates to the SSOIdentityMutation builder. Using this method,
+// users can use type-assertion to append predicates that do not depend on any generated package.
+func (m *SSOIdentityMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.SSOIdentity, len(ps))
+	for i := range ps {
+		p[i] = ps[i]
+	}
+	m.Where(p...)
+}
+
+// Op returns the operation name.
+func (m *SSOIdentityMutation) Op() Op {
+	return m.op
+}
+
+// SetOp allows setting the mutation operation.
+func (m *SSOIdentityMutation) SetOp(op Op) {
+	m.op = op
+}
+
+// Type returns the node type of this mutation (SSOIdentity).
+func (m *SSOIdentityMutation) Type() string {
+	return m.typ
+}
+
+// Fields returns all fields that were changed during this mutation. Note that in
+// order to get all numeric fields that were incremented/decremented, call
+// AddedFields().
+func (m *SSOIdentityMutation) Fields() []string {
+	fields := make([]string, 0, 8)
+	if m.created_at != nil {
+		fields = append(fields, ssoidentity.FieldCreatedAt)
+	}
+	if m.creator != nil {
+		fields = append(fields, ssoidentity.FieldCreatedBy)
+	}
+	if m.updated_at != nil {
+		fields = append(fields, ssoidentity.FieldUpdatedAt)
+	}
+	if m.updater != nil {
+		fields = append(fields, ssoidentity.FieldUpdatedBy)
+	}
+	if m.connection != nil {
+		fields = append(fields, ssoidentity.FieldSSOConnectionID)
+	}
+	if m.account != nil {
+		fields = append(fields, ssoidentity.FieldAccountID)
+	}
+	if m.subject != nil {
+		fields = append(fields, ssoidentity.FieldSubject)
+	}
+	if m.last_used_at != nil {
+		fields = append(fields, ssoidentity.FieldLastUsedAt)
+	}
+	return fields
+}
+
+// Field returns the value of a field with the given name. The second boolean
+// return value indicates that this field was not set, or was not defined in the
+// schema.
+func (m *SSOIdentityMutation) Field(name string) (ent.Value, bool) {
+	switch name {
+	case ssoidentity.FieldCreatedAt:
+		return m.CreatedAt()
+	case ssoidentity.FieldCreatedBy:
+		return m.CreatedBy()
+	case ssoidentity.FieldUpdatedAt:
+		return m.UpdatedAt()
+	case ssoidentity.FieldUpdatedBy:
+		return m.UpdatedBy()
+	case ssoidentity.FieldSSOConnectionID:
+		return m.SSOConnectionID()
+	case ssoidentity.FieldAccountID:
+		return m.AccountID()
+	case ssoidentity.FieldSubject:
+		return m.Subject()
+	case ssoidentity.FieldLastUsedAt:
+		return m.LastUsedAt()
+	}
+	return nil, false
+}
+
+// OldField returns the old value of the field from the database. An error is
+// returned if the mutation operation is not UpdateOne, or the query to the
+// database failed.
+func (m *SSOIdentityMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
+	switch name {
+	case ssoidentity.FieldCreatedAt:
+		return m.OldCreatedAt(ctx)
+	case ssoidentity.FieldCreatedBy:
+		return m.OldCreatedBy(ctx)
+	case ssoidentity.FieldUpdatedAt:
+		return m.OldUpdatedAt(ctx)
+	case ssoidentity.FieldUpdatedBy:
+		return m.OldUpdatedBy(ctx)
+	case ssoidentity.FieldSSOConnectionID:
+		return m.OldSSOConnectionID(ctx)
+	case ssoidentity.FieldAccountID:
+		return m.OldAccountID(ctx)
+	case ssoidentity.FieldSubject:
+		return m.OldSubject(ctx)
+	case ssoidentity.FieldLastUsedAt:
+		return m.OldLastUsedAt(ctx)
+	}
+	return nil, fmt.Errorf("unknown SSOIdentity field %s", name)
+}
+
+// SetField sets the value of a field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *SSOIdentityMutation) SetField(name string, value ent.Value) error {
+	switch name {
+	case ssoidentity.FieldCreatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCreatedAt(v)
+		return nil
+	case ssoidentity.FieldCreatedBy:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCreatedBy(v)
+		return nil
+	case ssoidentity.FieldUpdatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetUpdatedAt(v)
+		return nil
+	case ssoidentity.FieldUpdatedBy:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetUpdatedBy(v)
+		return nil
+	case ssoidentity.FieldSSOConnectionID:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSSOConnectionID(v)
+		return nil
+	case ssoidentity.FieldAccountID:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetAccountID(v)
+		return nil
+	case ssoidentity.FieldSubject:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSubject(v)
+		return nil
+	case ssoidentity.FieldLastUsedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetLastUsedAt(v)
+		return nil
+	}
+	return fmt.Errorf("unknown SSOIdentity field %s", name)
+}
+
+// AddedFields returns all numeric fields that were incremented/decremented during
+// this mutation.
+func (m *SSOIdentityMutation) AddedFields() []string {
+	var fields []string
+	return fields
+}
+
+// AddedField returns the numeric value that was incremented/decremented on a field
+// with the given name. The second boolean return value indicates that this field
+// was not set, or was not defined in the schema.
+func (m *SSOIdentityMutation) AddedField(name string) (ent.Value, bool) {
+	switch name {
+	}
+	return nil, false
+}
+
+// AddField adds the value to the field with the given name. It returns an error if
+// the field is not defined in the schema, or if the type mismatched the field
+// type.
+func (m *SSOIdentityMutation) AddField(name string, value ent.Value) error {
+	switch name {
+	}
+	return fmt.Errorf("unknown SSOIdentity numeric field %s", name)
+}
+
+// ClearedFields returns all nullable fields that were cleared during this
+// mutation.
+func (m *SSOIdentityMutation) ClearedFields() []string {
+	var fields []string
+	if m.FieldCleared(ssoidentity.FieldCreatedBy) {
+		fields = append(fields, ssoidentity.FieldCreatedBy)
+	}
+	if m.FieldCleared(ssoidentity.FieldUpdatedBy) {
+		fields = append(fields, ssoidentity.FieldUpdatedBy)
+	}
+	if m.FieldCleared(ssoidentity.FieldSubject) {
+		fields = append(fields, ssoidentity.FieldSubject)
+	}
+	if m.FieldCleared(ssoidentity.FieldLastUsedAt) {
+		fields = append(fields, ssoidentity.FieldLastUsedAt)
+	}
+	return fields
+}
+
+// FieldCleared returns a boolean indicating if a field with the given name was
+// cleared in this mutation.
+func (m *SSOIdentityMutation) FieldCleared(name string) bool {
+	_, ok := m.clearedFields[name]
+	return ok
+}
+
+// ClearField clears the value of the field with the given name. It returns an
+// error if the field is not defined in the schema.
+func (m *SSOIdentityMutation) ClearField(name string) error {
+	switch name {
+	case ssoidentity.FieldCreatedBy:
+		m.ClearCreatedBy()
+		return nil
+	case ssoidentity.FieldUpdatedBy:
+		m.ClearUpdatedBy()
+		return nil
+	case ssoidentity.FieldSubject:
+		m.ClearSubject()
+		return nil
+	case ssoidentity.FieldLastUsedAt:
+		m.ClearLastUsedAt()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOIdentity nullable field %s", name)
+}
+
+// ResetField resets all changes in the mutation for the field with the given name.
+// It returns an error if the field is not defined in the schema.
+func (m *SSOIdentityMutation) ResetField(name string) error {
+	switch name {
+	case ssoidentity.FieldCreatedAt:
+		m.ResetCreatedAt()
+		return nil
+	case ssoidentity.FieldCreatedBy:
+		m.ResetCreatedBy()
+		return nil
+	case ssoidentity.FieldUpdatedAt:
+		m.ResetUpdatedAt()
+		return nil
+	case ssoidentity.FieldUpdatedBy:
+		m.ResetUpdatedBy()
+		return nil
+	case ssoidentity.FieldSSOConnectionID:
+		m.ResetSSOConnectionID()
+		return nil
+	case ssoidentity.FieldAccountID:
+		m.ResetAccountID()
+		return nil
+	case ssoidentity.FieldSubject:
+		m.ResetSubject()
+		return nil
+	case ssoidentity.FieldLastUsedAt:
+		m.ResetLastUsedAt()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOIdentity field %s", name)
+}
+
+// AddedEdges returns all edge names that were set/added in this mutation.
+func (m *SSOIdentityMutation) AddedEdges() []string {
+	edges := make([]string, 0, 4)
+	if m.creator != nil {
+		edges = append(edges, ssoidentity.EdgeCreator)
+	}
+	if m.updater != nil {
+		edges = append(edges, ssoidentity.EdgeUpdater)
+	}
+	if m.connection != nil {
+		edges = append(edges, ssoidentity.EdgeConnection)
+	}
+	if m.account != nil {
+		edges = append(edges, ssoidentity.EdgeAccount)
+	}
+	return edges
+}
+
+// AddedIDs returns all IDs (to other nodes) that were added for the given edge
+// name in this mutation.
+func (m *SSOIdentityMutation) AddedIDs(name string) []ent.Value {
+	switch name {
+	case ssoidentity.EdgeCreator:
+		if id := m.creator; id != nil {
+			return []ent.Value{*id}
+		}
+	case ssoidentity.EdgeUpdater:
+		if id := m.updater; id != nil {
+			return []ent.Value{*id}
+		}
+	case ssoidentity.EdgeConnection:
+		if id := m.connection; id != nil {
+			return []ent.Value{*id}
+		}
+	case ssoidentity.EdgeAccount:
+		if id := m.account; id != nil {
+			return []ent.Value{*id}
+		}
+	}
+	return nil
+}
+
+// RemovedEdges returns all edge names that were removed in this mutation.
+func (m *SSOIdentityMutation) RemovedEdges() []string {
+	edges := make([]string, 0, 4)
+	return edges
+}
+
+// RemovedIDs returns all IDs (to other nodes) that were removed for the edge with
+// the given name in this mutation.
+func (m *SSOIdentityMutation) RemovedIDs(name string) []ent.Value {
+	return nil
+}
+
+// ClearedEdges returns all edge names that were cleared in this mutation.
+func (m *SSOIdentityMutation) ClearedEdges() []string {
+	edges := make([]string, 0, 4)
+	if m.clearedcreator {
+		edges = append(edges, ssoidentity.EdgeCreator)
+	}
+	if m.clearedupdater {
+		edges = append(edges, ssoidentity.EdgeUpdater)
+	}
+	if m.clearedconnection {
+		edges = append(edges, ssoidentity.EdgeConnection)
+	}
+	if m.clearedaccount {
+		edges = append(edges, ssoidentity.EdgeAccount)
+	}
+	return edges
+}
+
+// EdgeCleared returns a boolean which indicates if the edge with the given name
+// was cleared in this mutation.
+func (m *SSOIdentityMutation) EdgeCleared(name string) bool {
+	switch name {
+	case ssoidentity.EdgeCreator:
+		return m.clearedcreator
+	case ssoidentity.EdgeUpdater:
+		return m.clearedupdater
+	case ssoidentity.EdgeConnection:
+		return m.clearedconnection
+	case ssoidentity.EdgeAccount:
+		return m.clearedaccount
+	}
+	return false
+}
+
+// ClearEdge clears the value of the edge with the given name. It returns an error
+// if that edge is not defined in the schema.
+func (m *SSOIdentityMutation) ClearEdge(name string) error {
+	switch name {
+	case ssoidentity.EdgeCreator:
+		m.ClearCreator()
+		return nil
+	case ssoidentity.EdgeUpdater:
+		m.ClearUpdater()
+		return nil
+	case ssoidentity.EdgeConnection:
+		m.ClearConnection()
+		return nil
+	case ssoidentity.EdgeAccount:
+		m.ClearAccount()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOIdentity unique edge %s", name)
+}
+
+// ResetEdge resets all changes to the edge with the given name in this mutation.
+// It returns an error if the edge is not defined in the schema.
+func (m *SSOIdentityMutation) ResetEdge(name string) error {
+	switch name {
+	case ssoidentity.EdgeCreator:
+		m.ResetCreator()
+		return nil
+	case ssoidentity.EdgeUpdater:
+		m.ResetUpdater()
+		return nil
+	case ssoidentity.EdgeConnection:
+		m.ResetConnection()
+		return nil
+	case ssoidentity.EdgeAccount:
+		m.ResetAccount()
+		return nil
+	}
+	return fmt.Errorf("unknown SSOIdentity edge %s", name)
+}
+
 // SessionMutation represents an operation that mutates the Session nodes in the graph.
 type SessionMutation struct {
 	config
@@ -5756,6 +7991,8 @@ type SessionMutation struct {
 	value                *string
 	is_temporary_session *bool
 	expires_at           *time.Time
+	is_sso_session       *bool
+	sso_check_due_at     *time.Time
 	deletable_at         *time.Time
 	created_at           *time.Time
 	updated_at           *time.Time
@@ -6015,6 +8252,104 @@ func (m *SessionMutation) ResetExpiresAt() {
 	m.expires_at = nil
 }
 
+// SetIsSSOSession sets the "is_sso_session" field.
+func (m *SessionMutation) SetIsSSOSession(b bool) {
+	m.is_sso_session = &b
+}
+
+// IsSSOSession returns the value of the "is_sso_session" field in the mutation.
+func (m *SessionMutation) IsSSOSession() (r bool, exists bool) {
+	v := m.is_sso_session
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldIsSSOSession returns the old "is_sso_session" field's value of the Session entity.
+// If the Session object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SessionMutation) OldIsSSOSession(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldIsSSOSession is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldIsSSOSession requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldIsSSOSession: %w", err)
+	}
+	return oldValue.IsSSOSession, nil
+}
+
+// ClearIsSSOSession clears the value of the "is_sso_session" field.
+func (m *SessionMutation) ClearIsSSOSession() {
+	m.is_sso_session = nil
+	m.clearedFields[session.FieldIsSSOSession] = struct{}{}
+}
+
+// IsSSOSessionCleared returns if the "is_sso_session" field was cleared in this mutation.
+func (m *SessionMutation) IsSSOSessionCleared() bool {
+	_, ok := m.clearedFields[session.FieldIsSSOSession]
+	return ok
+}
+
+// ResetIsSSOSession resets all changes to the "is_sso_session" field.
+func (m *SessionMutation) ResetIsSSOSession() {
+	m.is_sso_session = nil
+	delete(m.clearedFields, session.FieldIsSSOSession)
+}
+
+// SetSSOCheckDueAt sets the "sso_check_due_at" field.
+func (m *SessionMutation) SetSSOCheckDueAt(t time.Time) {
+	m.sso_check_due_at = &t
+}
+
+// SSOCheckDueAt returns the value of the "sso_check_due_at" field in the mutation.
+func (m *SessionMutation) SSOCheckDueAt() (r time.Time, exists bool) {
+	v := m.sso_check_due_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSSOCheckDueAt returns the old "sso_check_due_at" field's value of the Session entity.
+// If the Session object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SessionMutation) OldSSOCheckDueAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSSOCheckDueAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSSOCheckDueAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSSOCheckDueAt: %w", err)
+	}
+	return oldValue.SSOCheckDueAt, nil
+}
+
+// ClearSSOCheckDueAt clears the value of the "sso_check_due_at" field.
+func (m *SessionMutation) ClearSSOCheckDueAt() {
+	m.sso_check_due_at = nil
+	m.clearedFields[session.FieldSSOCheckDueAt] = struct{}{}
+}
+
+// SSOCheckDueAtCleared returns if the "sso_check_due_at" field was cleared in this mutation.
+func (m *SessionMutation) SSOCheckDueAtCleared() bool {
+	_, ok := m.clearedFields[session.FieldSSOCheckDueAt]
+	return ok
+}
+
+// ResetSSOCheckDueAt resets all changes to the "sso_check_due_at" field.
+func (m *SessionMutation) ResetSSOCheckDueAt() {
+	m.sso_check_due_at = nil
+	delete(m.clearedFields, session.FieldSSOCheckDueAt)
+}
+
 // SetDeletableAt sets the "deletable_at" field.
 func (m *SessionMutation) SetDeletableAt(t time.Time) {
 	m.deletable_at = &t
@@ -6184,7 +8519,7 @@ func (m *SessionMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *SessionMutation) Fields() []string {
-	fields := make([]string, 0, 7)
+	fields := make([]string, 0, 9)
 	if m.value != nil {
 		fields = append(fields, session.FieldValue)
 	}
@@ -6196,6 +8531,12 @@ func (m *SessionMutation) Fields() []string {
 	}
 	if m.expires_at != nil {
 		fields = append(fields, session.FieldExpiresAt)
+	}
+	if m.is_sso_session != nil {
+		fields = append(fields, session.FieldIsSSOSession)
+	}
+	if m.sso_check_due_at != nil {
+		fields = append(fields, session.FieldSSOCheckDueAt)
 	}
 	if m.deletable_at != nil {
 		fields = append(fields, session.FieldDeletableAt)
@@ -6222,6 +8563,10 @@ func (m *SessionMutation) Field(name string) (ent.Value, bool) {
 		return m.IsTemporarySession()
 	case session.FieldExpiresAt:
 		return m.ExpiresAt()
+	case session.FieldIsSSOSession:
+		return m.IsSSOSession()
+	case session.FieldSSOCheckDueAt:
+		return m.SSOCheckDueAt()
 	case session.FieldDeletableAt:
 		return m.DeletableAt()
 	case session.FieldCreatedAt:
@@ -6245,6 +8590,10 @@ func (m *SessionMutation) OldField(ctx context.Context, name string) (ent.Value,
 		return m.OldIsTemporarySession(ctx)
 	case session.FieldExpiresAt:
 		return m.OldExpiresAt(ctx)
+	case session.FieldIsSSOSession:
+		return m.OldIsSSOSession(ctx)
+	case session.FieldSSOCheckDueAt:
+		return m.OldSSOCheckDueAt(ctx)
 	case session.FieldDeletableAt:
 		return m.OldDeletableAt(ctx)
 	case session.FieldCreatedAt:
@@ -6287,6 +8636,20 @@ func (m *SessionMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetExpiresAt(v)
+		return nil
+	case session.FieldIsSSOSession:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetIsSSOSession(v)
+		return nil
+	case session.FieldSSOCheckDueAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSSOCheckDueAt(v)
 		return nil
 	case session.FieldDeletableAt:
 		v, ok := value.(time.Time)
@@ -6341,7 +8704,14 @@ func (m *SessionMutation) AddField(name string, value ent.Value) error {
 // ClearedFields returns all nullable fields that were cleared during this
 // mutation.
 func (m *SessionMutation) ClearedFields() []string {
-	return nil
+	var fields []string
+	if m.FieldCleared(session.FieldIsSSOSession) {
+		fields = append(fields, session.FieldIsSSOSession)
+	}
+	if m.FieldCleared(session.FieldSSOCheckDueAt) {
+		fields = append(fields, session.FieldSSOCheckDueAt)
+	}
+	return fields
 }
 
 // FieldCleared returns a boolean indicating if a field with the given name was
@@ -6354,6 +8724,14 @@ func (m *SessionMutation) FieldCleared(name string) bool {
 // ClearField clears the value of the field with the given name. It returns an
 // error if the field is not defined in the schema.
 func (m *SessionMutation) ClearField(name string) error {
+	switch name {
+	case session.FieldIsSSOSession:
+		m.ClearIsSSOSession()
+		return nil
+	case session.FieldSSOCheckDueAt:
+		m.ClearSSOCheckDueAt()
+		return nil
+	}
 	return fmt.Errorf("unknown Session nullable field %s", name)
 }
 
@@ -6372,6 +8750,12 @@ func (m *SessionMutation) ResetField(name string) error {
 		return nil
 	case session.FieldExpiresAt:
 		m.ResetExpiresAt()
+		return nil
+	case session.FieldIsSSOSession:
+		m.ResetIsSSOSession()
+		return nil
+	case session.FieldSSOCheckDueAt:
+		m.ResetSSOCheckDueAt()
 		return nil
 	case session.FieldDeletableAt:
 		m.ResetDeletableAt()
@@ -11430,6 +13814,8 @@ type TenantMutation struct {
 	accounts                        map[int64]struct{}
 	removedaccounts                 map[int64]struct{}
 	clearedaccounts                 bool
+	sso_connection                  *int64
+	clearedsso_connection           bool
 	account_assignment              map[int64]struct{}
 	removedaccount_assignment       map[int64]struct{}
 	clearedaccount_assignment       bool
@@ -12826,6 +15212,45 @@ func (m *TenantMutation) ResetAccounts() {
 	m.removedaccounts = nil
 }
 
+// SetSSOConnectionID sets the "sso_connection" edge to the SSOConnection entity by id.
+func (m *TenantMutation) SetSSOConnectionID(id int64) {
+	m.sso_connection = &id
+}
+
+// ClearSSOConnection clears the "sso_connection" edge to the SSOConnection entity.
+func (m *TenantMutation) ClearSSOConnection() {
+	m.clearedsso_connection = true
+}
+
+// SSOConnectionCleared reports if the "sso_connection" edge to the SSOConnection entity was cleared.
+func (m *TenantMutation) SSOConnectionCleared() bool {
+	return m.clearedsso_connection
+}
+
+// SSOConnectionID returns the "sso_connection" edge ID in the mutation.
+func (m *TenantMutation) SSOConnectionID() (id int64, exists bool) {
+	if m.sso_connection != nil {
+		return *m.sso_connection, true
+	}
+	return
+}
+
+// SSOConnectionIDs returns the "sso_connection" edge IDs in the mutation.
+// Note that IDs always returns len(IDs) <= 1 for unique edges, and you should use
+// SSOConnectionID instead. It exists only for internal usage by the builders.
+func (m *TenantMutation) SSOConnectionIDs() (ids []int64) {
+	if id := m.sso_connection; id != nil {
+		ids = append(ids, *id)
+	}
+	return
+}
+
+// ResetSSOConnection resets all changes to the "sso_connection" edge.
+func (m *TenantMutation) ResetSSOConnection() {
+	m.sso_connection = nil
+	m.clearedsso_connection = false
+}
+
 // AddAccountAssignmentIDs adds the "account_assignment" edge to the TenantAccountAssignment entity by ids.
 func (m *TenantMutation) AddAccountAssignmentIDs(ids ...int64) {
 	if m.account_assignment == nil {
@@ -13527,7 +15952,7 @@ func (m *TenantMutation) ResetField(name string) error {
 
 // AddedEdges returns all edge names that were set/added in this mutation.
 func (m *TenantMutation) AddedEdges() []string {
-	edges := make([]string, 0, 5)
+	edges := make([]string, 0, 6)
 	if m.creator != nil {
 		edges = append(edges, tenant.EdgeCreator)
 	}
@@ -13539,6 +15964,9 @@ func (m *TenantMutation) AddedEdges() []string {
 	}
 	if m.accounts != nil {
 		edges = append(edges, tenant.EdgeAccounts)
+	}
+	if m.sso_connection != nil {
+		edges = append(edges, tenant.EdgeSSOConnection)
 	}
 	if m.account_assignment != nil {
 		edges = append(edges, tenant.EdgeAccountAssignment)
@@ -13568,6 +15996,10 @@ func (m *TenantMutation) AddedIDs(name string) []ent.Value {
 			ids = append(ids, id)
 		}
 		return ids
+	case tenant.EdgeSSOConnection:
+		if id := m.sso_connection; id != nil {
+			return []ent.Value{*id}
+		}
 	case tenant.EdgeAccountAssignment:
 		ids := make([]ent.Value, 0, len(m.account_assignment))
 		for id := range m.account_assignment {
@@ -13580,7 +16012,7 @@ func (m *TenantMutation) AddedIDs(name string) []ent.Value {
 
 // RemovedEdges returns all edge names that were removed in this mutation.
 func (m *TenantMutation) RemovedEdges() []string {
-	edges := make([]string, 0, 5)
+	edges := make([]string, 0, 6)
 	if m.removedaccounts != nil {
 		edges = append(edges, tenant.EdgeAccounts)
 	}
@@ -13612,7 +16044,7 @@ func (m *TenantMutation) RemovedIDs(name string) []ent.Value {
 
 // ClearedEdges returns all edge names that were cleared in this mutation.
 func (m *TenantMutation) ClearedEdges() []string {
-	edges := make([]string, 0, 5)
+	edges := make([]string, 0, 6)
 	if m.clearedcreator {
 		edges = append(edges, tenant.EdgeCreator)
 	}
@@ -13624,6 +16056,9 @@ func (m *TenantMutation) ClearedEdges() []string {
 	}
 	if m.clearedaccounts {
 		edges = append(edges, tenant.EdgeAccounts)
+	}
+	if m.clearedsso_connection {
+		edges = append(edges, tenant.EdgeSSOConnection)
 	}
 	if m.clearedaccount_assignment {
 		edges = append(edges, tenant.EdgeAccountAssignment)
@@ -13643,6 +16078,8 @@ func (m *TenantMutation) EdgeCleared(name string) bool {
 		return m.cleareddeleter
 	case tenant.EdgeAccounts:
 		return m.clearedaccounts
+	case tenant.EdgeSSOConnection:
+		return m.clearedsso_connection
 	case tenant.EdgeAccountAssignment:
 		return m.clearedaccount_assignment
 	}
@@ -13661,6 +16098,9 @@ func (m *TenantMutation) ClearEdge(name string) error {
 		return nil
 	case tenant.EdgeDeleter:
 		m.ClearDeleter()
+		return nil
+	case tenant.EdgeSSOConnection:
+		m.ClearSSOConnection()
 		return nil
 	}
 	return fmt.Errorf("unknown Tenant unique edge %s", name)
@@ -13681,6 +16121,9 @@ func (m *TenantMutation) ResetEdge(name string) error {
 		return nil
 	case tenant.EdgeAccounts:
 		m.ResetAccounts()
+		return nil
+	case tenant.EdgeSSOConnection:
+		m.ResetSSOConnection()
 		return nil
 	case tenant.EdgeAccountAssignment:
 		m.ResetAccountAssignment()

@@ -26,6 +26,10 @@ type Session struct {
 	IsTemporarySession bool `json:"is_temporary_session,omitempty"`
 	// ExpiresAt holds the value of the "expires_at" field.
 	ExpiresAt time.Time `json:"expires_at,omitempty"`
+	// IsSSOSession holds the value of the "is_sso_session" field.
+	IsSSOSession bool `json:"is_sso_session,omitempty"`
+	// SSOCheckDueAt holds the value of the "sso_check_due_at" field.
+	SSOCheckDueAt *time.Time `json:"sso_check_due_at,omitempty"`
 	// DeletableAt holds the value of the "deletable_at" field.
 	DeletableAt time.Time `json:"deletable_at,omitempty"`
 	// CreatedAt holds the value of the "created_at" field.
@@ -63,13 +67,13 @@ func (*Session) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case session.FieldIsTemporarySession:
+		case session.FieldIsTemporarySession, session.FieldIsSSOSession:
 			values[i] = new(sql.NullBool)
 		case session.FieldID, session.FieldAccountID:
 			values[i] = new(sql.NullInt64)
 		case session.FieldValue:
 			values[i] = new(sql.NullString)
-		case session.FieldExpiresAt, session.FieldDeletableAt, session.FieldCreatedAt, session.FieldUpdatedAt:
+		case session.FieldExpiresAt, session.FieldSSOCheckDueAt, session.FieldDeletableAt, session.FieldCreatedAt, session.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -115,6 +119,19 @@ func (_m *Session) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field expires_at", values[i])
 			} else if value.Valid {
 				_m.ExpiresAt = value.Time
+			}
+		case session.FieldIsSSOSession:
+			if value, ok := values[i].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field is_sso_session", values[i])
+			} else if value.Valid {
+				_m.IsSSOSession = value.Bool
+			}
+		case session.FieldSSOCheckDueAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field sso_check_due_at", values[i])
+			} else if value.Valid {
+				_m.SSOCheckDueAt = new(time.Time)
+				*_m.SSOCheckDueAt = value.Time
 			}
 		case session.FieldDeletableAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -185,6 +202,14 @@ func (_m *Session) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("expires_at=")
 	builder.WriteString(_m.ExpiresAt.Format(time.ANSIC))
+	builder.WriteString(", ")
+	builder.WriteString("is_sso_session=")
+	builder.WriteString(fmt.Sprintf("%v", _m.IsSSOSession))
+	builder.WriteString(", ")
+	if v := _m.SSOCheckDueAt; v != nil {
+		builder.WriteString("sso_check_due_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
 	builder.WriteString(", ")
 	builder.WriteString("deletable_at=")
 	builder.WriteString(_m.DeletableAt.Format(time.ANSIC))

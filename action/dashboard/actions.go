@@ -8,6 +8,7 @@ import (
 	"github.com/simpledms/simpledms/action/spaces"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/model/main/systemstatus"
 	"github.com/simpledms/simpledms/ui/uix/route"
 )
@@ -32,6 +33,10 @@ type Actions struct {
 	OrganizationSettingsPage          *OrganizationSettingsPage
 	OrganizationUsagePage             *OrganizationUsagePage
 	ToggleTenantPasskeyEnforcementCmd *ToggleTenantPasskeyEnforcementCmd
+	SaveSSOConnectionCmd              *SaveSSOConnectionCmd
+	ToggleSSORequirementCmd           *ToggleSSORequirementCmd
+	DeleteSSOConnectionCmd            *DeleteSSOConnectionCmd
+	SetSSOUserCreationCmd             *SetSSOUserCreationCmd
 	ChangeOrganizationPlanDialog      *ChangeOrganizationPlanDialog
 	ChangeOrganizationPlanCmd         *ChangeOrganizationPlanCmd
 	CreateWebDAVCredentialCmd         *CreateWebDAVCredentialCmd
@@ -53,6 +58,7 @@ func NewActions(
 	spacesActions *spaces.Actions,
 	systemStatusChecker *systemstatus.SystemStatusChecker,
 ) *Actions {
+	connectionService := sso.NewConnectionService()
 	actions := new(Actions)
 	*actions = Actions{
 		AuthActions:  authActions,
@@ -74,6 +80,10 @@ func NewActions(
 		OrganizationSettingsPage:          NewOrganizationSettingsPage(infra, actions),
 		OrganizationUsagePage:             NewOrganizationUsagePage(infra),
 		ToggleTenantPasskeyEnforcementCmd: NewToggleTenantPasskeyEnforcementCmd(infra, actions),
+		SaveSSOConnectionCmd:              NewSaveSSOConnectionCmd(infra, actions, connectionService),
+		ToggleSSORequirementCmd:           NewToggleSSORequirementCmd(infra, actions, connectionService),
+		DeleteSSOConnectionCmd:            NewDeleteSSOConnectionCmd(infra, actions, connectionService),
+		SetSSOUserCreationCmd:             NewSetSSOUserCreationCmd(infra, actions, connectionService),
 		ChangeOrganizationPlanDialog:      NewChangeOrganizationPlanDialog(infra, actions),
 		ChangeOrganizationPlanCmd:         NewChangeOrganizationPlanCmd(infra, actions),
 		CreateWebDAVCredentialCmd:         NewCreateWebDAVCredentialCmd(infra, tenantDBs, actions),

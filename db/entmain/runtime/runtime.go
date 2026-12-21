@@ -12,6 +12,8 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/schema"
 	"github.com/simpledms/simpledms/db/entmain/session"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
+	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/systemconfig"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
@@ -212,14 +214,64 @@ func init() {
 	passkeycredentialDescName := passkeycredentialFields[4].Descriptor()
 	// passkeycredential.DefaultName holds the default value on creation for the name field.
 	passkeycredential.DefaultName = passkeycredentialDescName.Default.(string)
+	ssoconnectionMixin := schema.SSOConnection{}.Mixin()
+	ssoconnectionMixinFields0 := ssoconnectionMixin[0].Fields()
+	_ = ssoconnectionMixinFields0
+	ssoconnectionFields := schema.SSOConnection{}.Fields()
+	_ = ssoconnectionFields
+	// ssoconnectionDescCreatedAt is the schema descriptor for created_at field.
+	ssoconnectionDescCreatedAt := ssoconnectionMixinFields0[0].Descriptor()
+	// ssoconnection.DefaultCreatedAt holds the default value on creation for the created_at field.
+	ssoconnection.DefaultCreatedAt = ssoconnectionDescCreatedAt.Default.(func() time.Time)
+	// ssoconnectionDescUpdatedAt is the schema descriptor for updated_at field.
+	ssoconnectionDescUpdatedAt := ssoconnectionMixinFields0[2].Descriptor()
+	// ssoconnection.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	ssoconnection.DefaultUpdatedAt = ssoconnectionDescUpdatedAt.Default.(func() time.Time)
+	// ssoconnection.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	ssoconnection.UpdateDefaultUpdatedAt = ssoconnectionDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// ssoconnectionDescIssuer is the schema descriptor for issuer field.
+	ssoconnectionDescIssuer := ssoconnectionFields[2].Descriptor()
+	// ssoconnection.IssuerValidator is a validator for the "issuer" field. It is called by the builders before save.
+	ssoconnection.IssuerValidator = ssoconnectionDescIssuer.Validators[0].(func(string) error)
+	// ssoconnectionDescClientID is the schema descriptor for client_id field.
+	ssoconnectionDescClientID := ssoconnectionFields[3].Descriptor()
+	// ssoconnection.ClientIDValidator is a validator for the "client_id" field. It is called by the builders before save.
+	ssoconnection.ClientIDValidator = ssoconnectionDescClientID.Validators[0].(func(string) error)
+	// ssoconnectionDescIsRequired is the schema descriptor for is_required field.
+	ssoconnectionDescIsRequired := ssoconnectionFields[6].Descriptor()
+	// ssoconnection.DefaultIsRequired holds the default value on creation for the is_required field.
+	ssoconnection.DefaultIsRequired = ssoconnectionDescIsRequired.Default.(bool)
+	// ssoconnectionDescUserCreationDomains is the schema descriptor for user_creation_domains field.
+	ssoconnectionDescUserCreationDomains := ssoconnectionFields[7].Descriptor()
+	// ssoconnection.DefaultUserCreationDomains holds the default value on creation for the user_creation_domains field.
+	ssoconnection.DefaultUserCreationDomains = ssoconnectionDescUserCreationDomains.Default.([]string)
+	ssoidentityMixin := schema.SSOIdentity{}.Mixin()
+	ssoidentityMixinFields0 := ssoidentityMixin[0].Fields()
+	_ = ssoidentityMixinFields0
+	ssoidentityFields := schema.SSOIdentity{}.Fields()
+	_ = ssoidentityFields
+	// ssoidentityDescCreatedAt is the schema descriptor for created_at field.
+	ssoidentityDescCreatedAt := ssoidentityMixinFields0[0].Descriptor()
+	// ssoidentity.DefaultCreatedAt holds the default value on creation for the created_at field.
+	ssoidentity.DefaultCreatedAt = ssoidentityDescCreatedAt.Default.(func() time.Time)
+	// ssoidentityDescUpdatedAt is the schema descriptor for updated_at field.
+	ssoidentityDescUpdatedAt := ssoidentityMixinFields0[2].Descriptor()
+	// ssoidentity.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	ssoidentity.DefaultUpdatedAt = ssoidentityDescUpdatedAt.Default.(func() time.Time)
+	// ssoidentity.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	ssoidentity.UpdateDefaultUpdatedAt = ssoidentityDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// ssoidentityDescSubject is the schema descriptor for subject field.
+	ssoidentityDescSubject := ssoidentityFields[3].Descriptor()
+	// ssoidentity.SubjectValidator is a validator for the "subject" field. It is called by the builders before save.
+	ssoidentity.SubjectValidator = ssoidentityDescSubject.Validators[0].(func(string) error)
 	sessionFields := schema.Session{}.Fields()
 	_ = sessionFields
 	// sessionDescCreatedAt is the schema descriptor for created_at field.
-	sessionDescCreatedAt := sessionFields[6].Descriptor()
+	sessionDescCreatedAt := sessionFields[8].Descriptor()
 	// session.DefaultCreatedAt holds the default value on creation for the created_at field.
 	session.DefaultCreatedAt = sessionDescCreatedAt.Default.(func() time.Time)
 	// sessionDescUpdatedAt is the schema descriptor for updated_at field.
-	sessionDescUpdatedAt := sessionFields[7].Descriptor()
+	sessionDescUpdatedAt := sessionFields[9].Descriptor()
 	// session.DefaultUpdatedAt holds the default value on creation for the updated_at field.
 	session.DefaultUpdatedAt = sessionDescUpdatedAt.Default.(func() time.Time)
 	// session.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.

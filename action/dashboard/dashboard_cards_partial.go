@@ -12,6 +12,7 @@ import (
 	maintenant "github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
@@ -63,12 +64,11 @@ func (qq *DashboardCardsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Req
 // or `manage spaces` if no space exists yet
 func (qq *DashboardCardsPartial) Widget(ctx ctxx.Context) (renderable.Renderable, error) {
 	accountm := account.NewAccount(ctx.MainCtx().Account)
-	passkeyPolicy, err := accountm.PasskeyPolicy(ctx)
+	isEnrollmentRequired, err := accountm.IsTenantPasskeyEnrollmentRequired(ctx)
 	if err != nil {
 		log.Println(err)
-		passkeyPolicy = account.NewPasskeyPolicy(false, false, false)
 	}
-	if passkeyPolicy.IsTenantPasskeyEnrollmentRequired() {
+	if isEnrollmentRequired {
 		return qq.setupRequiredWidget(ctx), nil
 	}
 
@@ -148,6 +148,10 @@ func (qq *DashboardCardsPartial) DashboardGrids(ctx ctxx.Context) ([]*widget.Gri
 func (qq *DashboardCardsPartial) OpenTaskCards(ctx ctxx.Context) []*widget.Card {
 	var cards []*widget.Card
 	accountm := account.NewAccount(ctx.MainCtx().Account)
+	if qq.signInRequirement(ctx).IsSSORequired {
+		// passwords do not work
+		return nil
+	}
 	if accountm.HasPassword() {
 		// only if main password is already set
 		if accountm.HasTemporaryPassword() {
@@ -159,6 +163,15 @@ func (qq *DashboardCardsPartial) OpenTaskCards(ctx ctxx.Context) []*widget.Card 
 	return cards
 }
 
+func (qq *DashboardCardsPartial) signInRequirement(ctx ctxx.Context) sso.SignInRequirement {
+	mainCtx := ctx.MainCtx()
+	requirement, err := sso.NewConnectionService().Requirement(ctx, mainCtx.MainTx, mainCtx.Account.ID)
+	if err != nil {
+		log.Println(err)
+	}
+	return requirement
+}
+
 func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid, error) {
 	var accountCards []*widget.Card
 	var accountCardsBtns []*widget.Button
@@ -166,15 +179,18 @@ func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid,
 	passkeyCredentials := ctx.MainCtx().MainTx.PasskeyCredential.Query().
 		Where(passkeycredential.AccountID(ctx.MainCtx().Account.ID)).
 		AllX(ctx)
+	requirement := qq.signInRequirement(ctx)
+	canUsePasskey := !requirement.IsSSORequired || requirement.IsOwner
 
-	if accountm.HasPassword() && !accountm.HasTemporaryPassword() && len(passkeyCredentials) == 0 {
+	if accountm.HasPassword() && !accountm.HasTemporaryPassword() && len(passkeyCredentials) == 0 &&
+		!requirement.IsSSORequired {
 		accountCardsBtns = append(accountCardsBtns, qq.changePasswordBtn(ctx))
 	}
 	if btn, ok := qq.editAccountBtn(ctx); ok {
 		accountCardsBtns = append(accountCardsBtns, btn)
 	}
 
-	if len(passkeyCredentials) == 0 {
+	if len(passkeyCredentials) == 0 && canUsePasskey {
 		accountCards = append(accountCards, &widget.Card{
 			Style:          widget.CardStyleFilled,
 			Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("No passkeys registered")),
@@ -184,7 +200,7 @@ func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid,
 				qq.registerPasskeyBtn(ctx, widget.ButtonStyleTypeTonal),
 			},
 		})
-	} else {
+	} else if len(passkeyCredentials) > 0 {
 		recoveryCodesCount := len(accountm.Data.PasskeyRecoveryCodeHashes)
 		accountCards = append(accountCards, qq.recoveryCodesLeftCard(ctx, recoveryCodesCount))
 
@@ -192,7 +208,7 @@ func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid,
 			accountCards = append(accountCards, qq.passkeyCredentialCard(ctx, credentialx))
 		}
 
-		if len(passkeyCredentials) == 1 {
+		if len(passkeyCredentials) == 1 && canUsePasskey {
 			accountCards = append(accountCards, &widget.Card{
 				Style:          widget.CardStyleFilled,
 				Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("Add a backup passkey")),
@@ -202,10 +218,12 @@ func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid,
 			})
 		}
 
-		accountCardsBtns = append(
-			accountCardsBtns,
-			qq.registerPasskeyBtn(ctx, widget.ButtonStyleTypeOutlined),
-		)
+		if canUsePasskey {
+			accountCardsBtns = append(
+				accountCardsBtns,
+				qq.registerPasskeyBtn(ctx, widget.ButtonStyleTypeOutlined),
+			)
+		}
 	}
 
 	if len(passkeyCredentials) > 0 {

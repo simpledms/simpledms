@@ -1,6 +1,7 @@
 package managetenantusers
 
 import (
+	"errors"
 	"net/http"
 
 	autil "github.com/simpledms/simpledms/action/util"
@@ -9,26 +10,34 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/common/language"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/model/main/sso"
 	tenantusermodel "github.com/simpledms/simpledms/model/main/tenantuser"
 	"github.com/simpledms/simpledms/ui/uix/event"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
 type CreateUserCmd struct {
-	infra   *common.Infra
-	actions *Actions
+	infra             *common.Infra
+	actions           *Actions
+	connectionService *sso.ConnectionService
 	*actionx.Config
 	*autil.FormHelper[CreateUserCmdData]
 }
 
-func NewCreateUserCmd(infra *common.Infra, actions *Actions) *CreateUserCmd {
+func NewCreateUserCmd(
+	infra *common.Infra,
+	actions *Actions,
+	connectionService *sso.ConnectionService,
+) *CreateUserCmd {
 	config := actionx.NewConfig(actions.Route("create-user-cmd"), false)
 	return &CreateUserCmd{
-		infra:   infra,
-		actions: actions,
-		Config:  config,
+		infra:             infra,
+		actions:           actions,
+		connectionService: connectionService,
+		Config:            config,
 		FormHelper: autil.NewFormHelperX[CreateUserCmdData](
 			infra,
 			config,
@@ -73,12 +82,27 @@ func (qq *CreateUserCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 		data.LastName,
 		data.Language,
 		qq.infra.SystemConfig().AbsoluteURL("/"),
+		qq.infra.SystemConfig().AbsoluteURL(route.OrganizationSignInPage(ctx.TenantCtx().TenantID)),
 	)
 	if err != nil {
 		return err
 	}
 
-	if data.Role == tenantrole.Owner {
+	connection, err := qq.connectionService.ByTenantID(ctx, ctx.MainCtx().MainTx, ctx.TenantCtx().Tenant.ID)
+	if err != nil && !errors.Is(err, sso.ErrNotConfigured) {
+		return err
+	}
+	if err == nil && connection.IsRequired {
+		if data.Role == tenantrole.Owner {
+			rw.AddRenderables(widget.NewSnackbarf(
+				"User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
+			))
+		} else {
+			rw.AddRenderables(widget.NewSnackbarf(
+				"User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.",
+			))
+		}
+	} else if data.Role == tenantrole.Owner {
 		rw.AddRenderables(widget.NewSnackbarf(
 			"User created. The password was sent by email. Owners can access all Spaces without further setup.",
 		))

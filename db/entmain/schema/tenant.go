@@ -76,6 +76,7 @@ func (Tenant) Edges() []ent.Edge {
 			From("accounts", Account.Type).
 			Ref("tenants").
 			Through("account_assignment", TenantAccountAssignment.Type), // TODO unique?
+		edge.To("sso_connection", SSOConnection.Type).Unique(),
 	}
 }
 

@@ -211,6 +211,13 @@
             "fuzzy": true
         },
         {
+            "id": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+            "message": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+            "translation": "La tua organizzazione richiede l'SSO, quindi i proprietari devono mantenere un Passkey in caso di guasto del provider di identità.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Passkeys cannot be removed because an organization requires passkey sign-in.",
             "message": "Passkeys cannot be removed because an organization requires passkey sign-in.",
             "translation": "I Passkeys non possono essere rimossi perché un'organizzazione richiede l'accesso con Passkey.",
@@ -295,6 +302,44 @@
             "fuzzy": true
         },
         {
+            "id": "Sign in",
+            "message": "Sign in",
+            "translation": "Accedi",
+            "translatorComment": "Translated from English by Junie",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign in to «{Name}»",
+            "message": "Sign in to «{Name}»",
+            "translation": "Accedi a «{Name}»",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantx.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Sign in with SSO",
+            "message": "Sign in with SSO",
+            "translation": "Accedi con SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Other ways to sign in",
+            "message": "Other ways to sign in",
+            "translation": "Altri modi per accedere",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "You must be signed in to view backup codes.",
             "message": "You must be signed in to view backup codes.",
             "translation": "Devi aver effettuato l'accesso per visualizzare i codici Backup.",
@@ -320,13 +365,6 @@
             "message": "Sign in with backup code",
             "translation": "Accedi con un codice Backup",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Sign in",
-            "message": "Sign in",
-            "translation": "Accedi",
-            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -445,6 +483,13 @@
             "fuzzy": true
         },
         {
+            "id": "Please sign in with SSO. Your account cannot use a password or passkey.",
+            "message": "Please sign in with SSO. Your account cannot use a password or passkey.",
+            "translation": "Accedi con SSO. Il tuo account non può usare né una password né un Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Could not verify organization access.",
             "message": "Could not verify organization access.",
             "translation": "Impossibile verificare l'accesso all'organizzazione.",
@@ -533,6 +578,83 @@
             "message": "Use backup code",
             "translation": "Usa codice Backup",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "The SSO connection works.",
+            "message": "The SSO connection works.",
+            "translation": "La connessione SSO funziona.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO sign-in failed. Please try again.",
+            "message": "SSO sign-in failed. Please try again.",
+            "translation": "Accesso SSO non riuscito. Riprova.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your identity provider did not confirm your sign-in. Please sign in again.",
+            "message": "Your identity provider did not confirm your sign-in. Please sign in again.",
+            "translation": "Il tuo provider di identità non ha confermato l'accesso. Accedi di nuovo.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is not available for this organization.",
+            "message": "SSO is not available for this organization.",
+            "translation": "L'SSO non è disponibile per questa organizzazione.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The identity provider could not be reached or its configuration is not valid.",
+            "message": "The identity provider could not be reached or its configuration is not valid.",
+            "translation": "Il provider di identità non è raggiungibile o la sua configurazione non è valida.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
+            "message": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
+            "translation": "La tua organizzazione non ha utenti SimpleDMS con questo indirizzo e-mail. Contatta il proprietario dell'organizzazione.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The identity provider has not verified your email address.",
+            "message": "The identity provider has not verified your email address.",
+            "translation": "Il provider di identità non ha verificato il tuo indirizzo e-mail.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.",
+            "message": "Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.",
+            "translation": "Il tuo utente SimpleDMS è collegato a un altro utente del provider di identità. Contatta il proprietario della tua organizzazione.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You signed in at the identity provider as a different user.",
+            "message": "You signed in at the identity provider as a different user.",
+            "translation": "Hai effettuato l'accesso al provider di identità come un altro utente.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Continue",
+            "message": "Continue",
+            "translation": "Continua",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
+            "message": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
+            "translation": "L'SSO non è configurato per questo indirizzo e-mail. Se sei nuovo, usa la pagina di accesso della tua organizzazione.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -1341,13 +1463,6 @@
             "fuzzy": true
         },
         {
-            "id": "Loading more…",
-            "message": "Loading more…",
-            "translation": "Caricamento di altri elementi…",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Metadata",
             "message": "Metadata",
             "translation": "Metadati",
@@ -1554,6 +1669,13 @@
             "id": "No files or folders available yet.",
             "message": "No files or folders available yet.",
             "translation": "Nessun file o cartella disponibile al momento.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Loading more…",
+            "message": "Loading more…",
+            "translation": "Caricamento di altri elementi…",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -2482,6 +2604,23 @@
             "fuzzy": true
         },
         {
+            "id": "Your credentials stop working if you do not sign in with SSO for {CredentialConfirmationDays} days. They work again after your next sign-in.",
+            "message": "Your credentials stop working if you do not sign in with SSO for {CredentialConfirmationDays} days. They work again after your next sign-in.",
+            "translation": "Le tue credenziali smettono di funzionare se non accedi con SSO per {CredentialConfirmationDays} giorni. Funzionano di nuovo dopo il prossimo accesso.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Active",
             "message": "Active",
             "translation": "Attivo",
@@ -2786,6 +2925,13 @@
             "fuzzy": true
         },
         {
+            "id": "SSO connection removed.",
+            "message": "SSO connection removed.",
+            "translation": "Connessione SSO rimossa.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Edit MCP credential",
             "message": "Edit MCP credential",
             "translation": "Modifica credenziale MCP",
@@ -3004,6 +3150,274 @@
             "fuzzy": true
         },
         {
+            "id": "Redirect URI",
+            "message": "Redirect URI",
+            "translation": "URI di reindirizzamento",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Single sign-on (SSO)",
+            "message": "Single sign-on (SSO)",
+            "translation": "Single sign-on (SSO)",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "OpenID Connect",
+            "message": "OpenID Connect",
+            "translation": "OpenID Connect",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Not set up",
+            "message": "Not set up",
+            "translation": "Non configurato",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Set up SSO",
+            "message": "Set up SSO",
+            "translation": "Configura SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Issuer",
+            "message": "Issuer",
+            "translation": "Issuer",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign-in page",
+            "message": "Sign-in page",
+            "translation": "Pagina di accesso",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users can use a password until they sign in with SSO for the first time. Owners can always use one.",
+            "message": "Users can use a password until they sign in with SSO for the first time. Owners can always use one.",
+            "translation": "Gli utenti possono usare una password fino al primo accesso con SSO. I proprietari possono sempre usarne una.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Test connection",
+            "message": "Test connection",
+            "translation": "Verifica connessione",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users can sign in with SSO after you have tested the connection successfully.",
+            "message": "Users can sign in with SSO after you have tested the connection successfully.",
+            "translation": "Gli utenti possono accedere con l'SSO dopo che hai testato la connessione con successo.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is still required. Only owners can sign in until you have tested the connection successfully.",
+            "message": "SSO is still required. Only owners can sign in until you have tested the connection successfully.",
+            "translation": "L'SSO resta obbligatorio. Solo i proprietari possono accedere finché non hai testato la connessione con successo.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Test the connection",
+            "message": "Test the connection",
+            "translation": "Testa la connessione",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Require SSO",
+            "message": "Require SSO",
+            "translation": "Richiedi SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "message": "Register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "translation": "Registra prima un Passkey per il tuo account. Ti serve per accedere se il provider di identità non funziona.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "New users",
+            "message": "New users",
+            "translation": "Nuovi utenti",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Created by owners",
+            "message": "Created by owners",
+            "translation": "Creati dai proprietari",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You can have users created automatically when they sign in with SSO for the first time.",
+            "message": "You can have users created automatically when they sign in with SSO for the first time.",
+            "translation": "Puoi far creare gli utenti automaticamente quando accedono con SSO per la prima volta.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.",
+            "message": "You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.",
+            "translation": "Puoi far creare gli utenti automaticamente quando accedono con SSO per la prima volta. Ogni utente incide sul prezzo del tuo piano.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create users automatically",
+            "message": "Create users automatically",
+            "translation": "Crea utenti automaticamente",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Created automatically",
+            "message": "Created automatically",
+            "translation": "Creati automaticamente",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
+            "message": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
+            "translation": "Gli utenti con il dominio e-mail {UserCreationDomains__} vengono creati quando accedono con SSO per la prima volta dalla pagina di accesso della tua organizzazione. Ricevi un'e-mail e li assegni agli Spaces. Gli utenti eliminati non vengono creati di nuovo.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "UserCreationDomains__",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strings.Join(connection.UserCreationDomains, \", \")"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Turn off",
+            "message": "Turn off",
+            "translation": "Disattiva",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users who leave",
+            "message": "Users who leave",
+            "translation": "Utenti che lasciano",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete them in SimpleDMS, too",
+            "message": "Delete them in SimpleDMS, too",
+            "translation": "Eliminali anche in SimpleDMS",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
+            "message": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
+            "translation": "Disattivare un utente presso il provider di identità non lo elimina qui. Finché non lo elimini, può restare connesso fino a 1 ora, o 12 ore se il provider di identità non è raggiungibile. Le sue credenziali MCP e WebDAV funzionano fino a {CredentialConfirmationDays} giorni. I proprietari, e gli utenti che possono ancora usare una password, mantengono l'accesso finché non li elimini.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Manage users",
+            "message": "Manage users",
+            "translation": "Gestisci utenti",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Not tested",
+            "message": "Not tested",
+            "translation": "Non testato",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": "Obbligatorio",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": "Facoltativo",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "translation": "Richiedere l'SSO per questa organizzazione? Gli utenti non potranno più accedere con una password e le altre Session senza SSO verranno disconnesse. Le credenziali MCP e WebDAV degli utenti che non hanno effettuato l'accesso con SSO negli ultimi {CredentialConfirmationDays} giorni smetteranno di funzionare finché non lo faranno. I proprietari potranno ancora usare un Passkey e manterranno le loro credenziali.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Make SSO optional",
+            "message": "Make SSO optional",
+            "translation": "Rendi facoltativo l'SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "message": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "translation": "Rendere facoltativo l'SSO per questa organizzazione? Gli utenti che non hanno mai effettuato l'accesso con SSO potranno di nuovo usare una password.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove SSO",
+            "message": "Remove SSO",
+            "translation": "Rimuovi SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "message": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "translation": "Rimuovere la connessione SSO di questa organizzazione? Gli utenti che hanno effettuato l'accesso con SSO verranno disconnessi e avranno poi bisogno di una password o di un Passkey. Le password e le credenziali MCP e WebDAV funzioneranno di nuovo anche per gli utenti disattivati presso il provider di identità. Elimina prima questi utenti.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Delete organization",
             "message": "Delete organization",
             "translation": "Elimina organizzazione",
@@ -3095,6 +3509,55 @@
             "fuzzy": true
         },
         {
+            "id": "SSO connection",
+            "message": "SSO connection",
+            "translation": "Connessione SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
+            "message": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
+            "translation": "L'SSO richiede un indirizzo pubblico. Chiedi al tuo amministratore di impostare SIMPLEDMS_PUBLIC_ORIGIN.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter a valid issuer URL that starts with https://.",
+            "message": "Please enter a valid issuer URL that starts with https://.",
+            "translation": "Inserisci un URL dell'issuer valido che inizi con https://.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO connection saved.",
+            "message": "SSO connection saved.",
+            "translation": "Connessione SSO salvata.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter email domains such as example.com, separated by commas.",
+            "message": "Please enter email domains such as example.com, separated by commas.",
+            "translation": "Inserisci domini e-mail come example.com, separati da virgole.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users are no longer created automatically.",
+            "message": "Users are no longer created automatically.",
+            "translation": "Gli utenti non vengono più creati automaticamente.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users are now created at their first SSO sign-in.",
+            "message": "Users are now created at their first SSO sign-in.",
+            "translation": "Gli utenti vengono ora creati al primo accesso SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "You must be an admin to access system settings.",
             "message": "You must be an admin to access system settings.",
             "translation": "Devi essere amministratore per accedere alle impostazioni di sistema.",
@@ -3126,6 +3589,34 @@
             "id": "Check again",
             "message": "Check again",
             "translation": "Verifica di nuovo",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please test the SSO connection first.",
+            "message": "Please test the SSO connection first.",
+            "translation": "Verifica prima la connessione SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "message": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "translation": "Registra prima un Passkey per il tuo account. Ti serve per accedere se il provider di identità non funziona.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now required. Other sessions without SSO were signed out.",
+            "message": "SSO is now required. Other sessions without SSO were signed out.",
+            "translation": "L'SSO è ora obbligatorio. Le altre Session senza SSO sono state disconnesse.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now optional.",
+            "message": "SSO is now optional.",
+            "translation": "L'SSO è ora facoltativo.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4000,6 +4491,20 @@
             "fuzzy": true
         },
         {
+            "id": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
+            "message": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
+            "translation": "Utente creato. Il link per accedere con SSO è stato inviato via e-mail. I proprietari possono accedere a tutti gli Spaces senza ulteriori configurazioni.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.",
+            "message": "User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.",
+            "translation": "Utente creato. Il link per accedere con SSO è stato inviato via e-mail. Ora assegna l'utente a uno Space.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "User created. The password was sent by email. Owners can access all Spaces without further setup.",
             "message": "User created. The password was sent by email. Owners can access all Spaces without further setup.",
             "translation": "Utente creato. La password è stata inviata via email. I proprietari possono accedere a tutti gli Spaces senza ulteriori configurazioni.",
@@ -4042,6 +4547,34 @@
             "fuzzy": true
         },
         {
+            "id": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
+            "message": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
+            "translation": "Quando qualcuno lascia, eliminalo anche qui. Disattivarlo presso il provider di identità non basta.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "User not found.",
+            "message": "User not found.",
+            "translation": "Utente non trovato.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "This user has no SSO link.",
+            "message": "This user has no SSO link.",
+            "translation": "Questo utente non ha un collegamento SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO link reset. The user is linked again at the next SSO sign-in.",
+            "message": "SSO link reset. The user is linked again at the next SSO sign-in.",
+            "translation": "Collegamento SSO reimpostato. L'utente verrà collegato di nuovo al prossimo accesso SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Remove this user from the organization?",
             "message": "Remove this user from the organization?",
             "translation": "Rimuovere questo utente dall'organizzazione?",
@@ -4052,6 +4585,20 @@
             "id": "Remove this user from the organization and delete their account globally?",
             "message": "Remove this user from the organization and delete their account globally?",
             "translation": "Rimuovere questo utente dall'organizzazione ed eliminare il suo account globalmente?",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset SSO link",
+            "message": "Reset SSO link",
+            "translation": "Reimposta collegamento SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "translation": "Reimpostare il collegamento SSO di questo utente? L'utente verrà disconnesso e collegato tramite l'indirizzo e-mail al prossimo accesso SSO. Se l'SSO non è obbligatorio, fino ad allora la sua password e le sue credenziali funzioneranno.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4272,6 +4819,13 @@
             "fuzzy": true
         },
         {
+            "id": "Space not found.",
+            "message": "Space not found.",
+            "translation": "Space non trovato.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Space deleted.",
             "message": "Space deleted.",
             "translation": "Space eliminato.",
@@ -4286,20 +4840,6 @@
             "fuzzy": true
         },
         {
-            "id": "Create your first Space",
-            "message": "Create your first Space",
-            "translation": "Crea il tuo primo Space",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "translation": "Uno Space raccoglie i documenti di un ambito, ad esempio la tua azienda, un reparto o i tuoi documenti privati. Scegli un nome suggerito o inseriscine uno tuo.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Private",
             "message": "Private",
             "translation": "Privato",
@@ -4310,6 +4850,13 @@
             "id": "Default",
             "message": "Default",
             "translation": "Predefinito",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "An owner of your organization has to assign you to a Space.",
+            "message": "An owner of your organization has to assign you to a Space.",
+            "translation": "Un proprietario della tua organizzazione deve assegnarti a uno Space.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4353,9 +4900,16 @@
             "fuzzy": true
         },
         {
-            "id": "Space not found.",
-            "message": "Space not found.",
-            "translation": "Space non trovato.",
+            "id": "Create your first Space",
+            "message": "Create your first Space",
+            "translation": "Crea il tuo primo Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
+            "translation": "Uno Space raccoglie i documenti di un ambito, ad esempio la tua azienda, un reparto o i tuoi documenti privati. Scegli un nome suggerito o inseriscine uno tuo.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4889,6 +5443,48 @@
             "fuzzy": true
         },
         {
+            "id": "Space context not found.",
+            "message": "Space context not found.",
+            "translation": "Contesto dello Space non trovato.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Could not verify access.",
+            "message": "Could not verify access.",
+            "translation": "Impossibile verificare l'accesso.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization database not found.",
+            "message": "Organization database not found.",
+            "translation": "Database dell'organizzazione non trovato.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Could not start transaction.",
+            "message": "Could not start transaction.",
+            "translation": "Impossibile avviare la transazione.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Could not save file.",
+            "message": "Could not save file.",
+            "translation": "Impossibile salvare il file.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Could not read data.",
+            "message": "Could not read data.",
+            "translation": "Impossibile leggere i dati.",
+            "translatorComment": "Translated from English by Codex.",
+            "fuzzy": true
+        },
+        {
             "id": "No backup codes were returned.",
             "message": "No backup codes were returned.",
             "translation": "Non è stato restituito alcun codice Backup.",
@@ -5268,6 +5864,13 @@
             "fuzzy": true
         },
         {
+            "id": "Client secret",
+            "message": "Client secret",
+            "translation": "Client secret",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Confirm new passphrase",
             "message": "Confirm new passphrase",
             "translation": "Conferma nuova passphrase",
@@ -5377,6 +5980,13 @@
             "message": "Email",
             "translation": "Email",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Email domains",
+            "message": "Email domains",
+            "translation": "Domini e-mail",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -5522,6 +6132,13 @@
             "message": "Is name giving",
             "translation": "È attribuzione del nome",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Is required",
+            "message": "Is required",
+            "translation": "È obbligatorio",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -6176,6 +6793,13 @@
             "fuzzy": true
         },
         {
+            "id": "Client id",
+            "message": "Client id",
+            "translation": "ID client",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Verification failed. Please try again.",
             "message": "Verification failed. Please try again.",
             "translation": "La verifica non è riuscita. Riprova.",
@@ -6421,13 +7045,6 @@
             "fuzzy": true
         },
         {
-            "id": "Your temporary password is",
-            "message": "Your temporary password is",
-            "translation": "La tua password temporanea è",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "It expires at",
             "message": "It expires at",
             "translation": "Scade il",
@@ -6460,6 +7077,45 @@
             "message": "SimpleDMS password reset",
             "translation": "Reimpostazione password SimpleDMS",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "New user signed in with SSO",
+            "message": "New user signed in with SSO",
+            "translation": "Nuovo utente ha effettuato l'accesso con SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "{AccountEmail} signed in to the organization «{TenantName}» for the first time. A user account was created automatically.",
+            "message": "{AccountEmail} signed in to the organization «{TenantName}» for the first time. A user account was created automatically.",
+            "translation": "{AccountEmail} ha effettuato l'accesso all'organizzazione «{TenantName}» per la prima volta. Un account utente è stato creato automaticamente.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "AccountEmail",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "accountEmail"
+                },
+                {
+                    "id": "TenantName",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "tenantName"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Next, assign the user to a Space.",
+            "message": "Next, assign the user to a Space.",
+            "translation": "Ora assegna l'utente a uno Space.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -6528,6 +7184,20 @@
             "fuzzy": true
         },
         {
+            "id": "The new user received an email with a temporary password.",
+            "message": "The new user received an email with a temporary password.",
+            "translation": "Il nuovo utente ha ricevuto un'e-mail con una password temporanea.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The new user received an email with the link to sign in with SSO.",
+            "message": "The new user received an email with the link to sign in with SSO.",
+            "translation": "Il nuovo utente ha ricevuto un'e-mail con il link per accedere con SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "New user account created",
             "message": "New user account created",
             "translation": "Nuovo account utente creato",
@@ -6557,13 +7227,6 @@
                     "expr": "tenantName"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "The new user received an email with a temporary password.",
-            "message": "The new user received an email with a temporary password.",
-            "translation": "Il nuovo utente ha ricevuto un'e-mail con una password temporanea.",
-            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -6688,6 +7351,13 @@
             "fuzzy": true
         },
         {
+            "id": "Sign in with the account of your organization.",
+            "message": "Sign in with the account of your organization.",
+            "translation": "Accedi con l'account della tua organizzazione.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "«{Name}» invited you to the tenant «{Name_1}».",
             "message": "«{Name}» invited you to the tenant «{Name_1}».",
             "translation": "«{Name}» ti ha invitato al tenant «{Name_1}».",
@@ -6730,6 +7400,13 @@
             "fuzzy": true
         },
         {
+            "id": "Your temporary password is",
+            "message": "Your temporary password is",
+            "translation": "La tua password temporanea è",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "Credential not found.",
             "message": "Credential not found.",
             "translation": "Credenziali non trovate.",
@@ -6740,6 +7417,13 @@
             "id": "MCP credential cannot write.",
             "message": "MCP credential cannot write.",
             "translation": "La credenziale MCP non ha accesso in scrittura.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
+            "message": "Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
+            "translation": "Accedi a SimpleDMS con SSO. Dopo l'accesso queste credenziali funzioneranno di nuovo.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -7807,6 +8491,13 @@
             "fuzzy": true
         },
         {
+            "id": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "message": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "translation": "La tua organizzazione richiede l'SSO. Prima un altro proprietario deve registrare un Passkey in caso di guasto del provider di identità.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Max upload size must be greater than or equal to 0 MiB.",
             "message": "Max upload size must be greater than or equal to 0 MiB.",
             "translation": "La dimensione massima del caricamento deve essere maggiore o uguale a 0 MiB.",
@@ -8174,16 +8865,6 @@
             "fuzzy": true
         },
         {
-            "id": [
-                "tenantDatabaseNotFoundMessage",
-                "Organization database not found."
-            ],
-            "message": "Organization database not found.",
-            "translation": "Database dell'organizzazione non trovato.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Uploaded file processing was taken over.",
             "message": "Uploaded file processing was taken over.",
             "translation": "L’elaborazione del file caricato è stata presa in carico.",
@@ -8403,16 +9084,6 @@
             "id": "Filename already exists.",
             "message": "Filename already exists.",
             "translation": "Il nome file esiste già.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": [
-                "couldNotSaveFileMessage",
-                "Could not save file."
-            ],
-            "message": "Could not save file.",
-            "translation": "Impossibile salvare il file.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -9180,6 +9851,13 @@
             "fuzzy": true
         },
         {
+            "id": "Your identity provider has to confirm your sign-in. Please reload the page and try again.",
+            "message": "Your identity provider has to confirm your sign-in. Please reload the page and try again.",
+            "translation": "Il tuo provider di identità deve confermare l'accesso. Ricarica la pagina e riprova.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Could not read cookie.",
             "message": "Could not read cookie.",
             "translation": "Impossibile leggere il cookie.",
@@ -9582,34 +10260,6 @@
             "message": "Could not generate session id.",
             "translation": "Impossibile generare il valore della sessione.",
             "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
-            "id": "Space context not found.",
-            "message": "Space context not found.",
-            "translation": "Contesto dello Space non trovato.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Could not verify access.",
-            "message": "Could not verify access.",
-            "translation": "Impossibile verificare l'accesso.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Could not start transaction.",
-            "message": "Could not start transaction.",
-            "translation": "Impossibile avviare la transazione.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Could not read data.",
-            "message": "Could not read data.",
-            "translation": "Impossibile leggere i dati.",
-            "translatorComment": "Translated from English by Codex.",
             "fuzzy": true
         },
         {

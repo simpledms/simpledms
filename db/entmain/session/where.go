@@ -75,6 +75,16 @@ func ExpiresAt(v time.Time) predicate.Session {
 	return predicate.Session(sql.FieldEQ(FieldExpiresAt, v))
 }
 
+// IsSSOSession applies equality check predicate on the "is_sso_session" field. It's identical to IsSSOSessionEQ.
+func IsSSOSession(v bool) predicate.Session {
+	return predicate.Session(sql.FieldEQ(FieldIsSSOSession, v))
+}
+
+// SSOCheckDueAt applies equality check predicate on the "sso_check_due_at" field. It's identical to SSOCheckDueAtEQ.
+func SSOCheckDueAt(v time.Time) predicate.Session {
+	return predicate.Session(sql.FieldEQ(FieldSSOCheckDueAt, v))
+}
+
 // DeletableAt applies equality check predicate on the "deletable_at" field. It's identical to DeletableAtEQ.
 func DeletableAt(v time.Time) predicate.Session {
 	return predicate.Session(sql.FieldEQ(FieldDeletableAt, v))
@@ -223,6 +233,76 @@ func ExpiresAtLT(v time.Time) predicate.Session {
 // ExpiresAtLTE applies the LTE predicate on the "expires_at" field.
 func ExpiresAtLTE(v time.Time) predicate.Session {
 	return predicate.Session(sql.FieldLTE(FieldExpiresAt, v))
+}
+
+// IsSSOSessionEQ applies the EQ predicate on the "is_sso_session" field.
+func IsSSOSessionEQ(v bool) predicate.Session {
+	return predicate.Session(sql.FieldEQ(FieldIsSSOSession, v))
+}
+
+// IsSSOSessionNEQ applies the NEQ predicate on the "is_sso_session" field.
+func IsSSOSessionNEQ(v bool) predicate.Session {
+	return predicate.Session(sql.FieldNEQ(FieldIsSSOSession, v))
+}
+
+// IsSSOSessionIsNil applies the IsNil predicate on the "is_sso_session" field.
+func IsSSOSessionIsNil() predicate.Session {
+	return predicate.Session(sql.FieldIsNull(FieldIsSSOSession))
+}
+
+// IsSSOSessionNotNil applies the NotNil predicate on the "is_sso_session" field.
+func IsSSOSessionNotNil() predicate.Session {
+	return predicate.Session(sql.FieldNotNull(FieldIsSSOSession))
+}
+
+// SSOCheckDueAtEQ applies the EQ predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtEQ(v time.Time) predicate.Session {
+	return predicate.Session(sql.FieldEQ(FieldSSOCheckDueAt, v))
+}
+
+// SSOCheckDueAtNEQ applies the NEQ predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtNEQ(v time.Time) predicate.Session {
+	return predicate.Session(sql.FieldNEQ(FieldSSOCheckDueAt, v))
+}
+
+// SSOCheckDueAtIn applies the In predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtIn(vs ...time.Time) predicate.Session {
+	return predicate.Session(sql.FieldIn(FieldSSOCheckDueAt, vs...))
+}
+
+// SSOCheckDueAtNotIn applies the NotIn predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtNotIn(vs ...time.Time) predicate.Session {
+	return predicate.Session(sql.FieldNotIn(FieldSSOCheckDueAt, vs...))
+}
+
+// SSOCheckDueAtGT applies the GT predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtGT(v time.Time) predicate.Session {
+	return predicate.Session(sql.FieldGT(FieldSSOCheckDueAt, v))
+}
+
+// SSOCheckDueAtGTE applies the GTE predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtGTE(v time.Time) predicate.Session {
+	return predicate.Session(sql.FieldGTE(FieldSSOCheckDueAt, v))
+}
+
+// SSOCheckDueAtLT applies the LT predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtLT(v time.Time) predicate.Session {
+	return predicate.Session(sql.FieldLT(FieldSSOCheckDueAt, v))
+}
+
+// SSOCheckDueAtLTE applies the LTE predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtLTE(v time.Time) predicate.Session {
+	return predicate.Session(sql.FieldLTE(FieldSSOCheckDueAt, v))
+}
+
+// SSOCheckDueAtIsNil applies the IsNil predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtIsNil() predicate.Session {
+	return predicate.Session(sql.FieldIsNull(FieldSSOCheckDueAt))
+}
+
+// SSOCheckDueAtNotNil applies the NotNil predicate on the "sso_check_due_at" field.
+func SSOCheckDueAtNotNil() predicate.Session {
+	return predicate.Session(sql.FieldNotNull(FieldSSOCheckDueAt))
 }
 
 // DeletableAtEQ applies the EQ predicate on the "deletable_at" field.

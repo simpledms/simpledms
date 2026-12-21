@@ -31,6 +31,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
+	"github.com/simpledms/simpledms/model/main/sso"
 	tenantaccessmodel "github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/server/mcp"
 	"github.com/simpledms/simpledms/server/webdav"
@@ -70,6 +71,9 @@ var (
 
 const unexpectedErrorMessage = "Something went wrong. Please try again."
 
+// signOutPath works even if the identity provider does not confirm the session.
+const signOutPath = "/-/auth/sign-out-cmd"
+
 type Router struct {
 	*http.ServeMux
 	mainDB *sqlx.MainDB
@@ -82,8 +86,10 @@ type Router struct {
 	publicPaths map[string]bool
 	// public paths for visitors only; signed-in users are redirected to the dashboard
 	visitorOnlyPaths map[string]bool
-	i18n             *i18n.I18n
-	trustedProxies   []netip.Prefix
+	// like visitorOnlyPaths, but for whole patterns, because paths with wildcards have no exact match
+	visitorOnlyPatterns map[string]bool
+	i18n                *i18n.I18n
+	trustedProxies      []netip.Prefix
 }
 
 func NewRouter(
@@ -102,6 +108,7 @@ func NewRouter(
 		setupSessionAllowedPaths: map[string]bool{},
 		publicPaths:              map[string]bool{},
 		visitorOnlyPaths:         map[string]bool{},
+		visitorOnlyPatterns:      map[string]bool{},
 		i18n:                     i18n,
 		trustedProxies:           trustedProxies,
 	}
@@ -123,6 +130,7 @@ func NewRouter(
 		I18n:           i18n,
 		TrustedProxies: trustedProxies,
 	}))
+	newSSOHandler(router).register()
 	router.allowSetupSessionPath(route2.Dashboard())
 	router.Handle("/mcp", mcp.NewHandler(mcp.Config{
 		MainDB:         mainDB,
@@ -196,6 +204,14 @@ func (qq *Router) RegisterPublicPage(pattern string, handlerFn handlerFn) {
 // Signed-in users are redirected to the dashboard.
 func (qq *Router) RegisterVisitorOnlyPage(pattern string, handlerFn handlerFn) {
 	qq.allowVisitorOnlyPath(pathFromPattern(pattern))
+	qq.RegisterPage(pattern, handlerFn)
+}
+
+// RegisterOrganizationSignInPage registers the sign-in page of organizations with SSO. The server
+// of simpledms-saas replaces the core's page with a pattern that names the method, thus is more
+// specific.
+func (qq *Router) RegisterOrganizationSignInPage(pattern string, handlerFn handlerFn) {
+	qq.visitorOnlyPatterns[pattern] = true
 	qq.RegisterPage(pattern, handlerFn)
 }
 
@@ -281,7 +297,7 @@ func (qq *Router) wrapTx(handlerFn handlerFn, isReadOnly bool) http.HandlerFunc 
 			}
 		*/
 
-		if qq.publicPaths[req.URL.Path] || qq.visitorOnlyPaths[req.URL.Path] {
+		if qq.publicPaths[req.URL.Path] || qq.isVisitorOnly(req) {
 			if !bufferPublicRequestBody(rw, req) {
 				return
 			}
@@ -723,19 +739,26 @@ func (qq *Router) context(
 	visitorCtx *ctxx.VisitorContext,
 	isReadOnly bool,
 ) (ctxx.Context, *enttenant.Tx, bool, error) {
-	accountm, isAuthenticated, isTemporarySession, err := qq.authenticateAccount(rw, req, mainTx, isReadOnly)
+	accountm, isAuthenticated, nilableSession, err := qq.authenticateAccount(rw, req, mainTx, isReadOnly)
+	isTemporarySession := nilableSession != nil && nilableSession.IsTemporarySession
 	visitorCtx.IsTemporarySession = isTemporarySession
+	visitorCtx.IsSSOSession = nilableSession != nil && nilableSession.IsSSOSession
 	if err != nil {
 		log.Println(err)
 		if errors.Is(err, ErrSessionNotFound) {
-			http.Redirect(rw, req.Request, "/", http.StatusSeeOther)
+			target := "/"
+			if qq.visitorOnlyPatterns[req.Pattern] {
+				// The cookie is gone, so the bookmarked page opens now.
+				target = req.URL.RequestURI()
+			}
+			http.Redirect(rw, req.Request, target, http.StatusSeeOther)
 			return visitorCtx, nil, true, nil
 		}
 		return visitorCtx, nil, false, err
 	}
 	// TODO is "/" robust enough? should also work if URL is `/?test=123`
 	if !isAuthenticated {
-		if qq.publicPaths[req.URL.Path] || qq.visitorOnlyPaths[req.URL.Path] {
+		if qq.publicPaths[req.URL.Path] || qq.isVisitorOnly(req.Request) {
 			return visitorCtx, nil, false, nil
 		} else {
 			// no cookie set
@@ -743,10 +766,17 @@ func (qq *Router) context(
 			return visitorCtx, nil, true, nil
 		}
 	}
-	if qq.visitorOnlyPaths[req.URL.Path] {
+	if qq.isVisitorOnly(req.Request) {
 		// authenticated, but accessing login page
 		http.Redirect(rw, req.Request, route2.Dashboard(), http.StatusSeeOther)
 		return visitorCtx, nil, true, nil
+	}
+
+	if nilableSession != nil && nilableSession.IsSSOSession && !qq.publicPaths[req.URL.Path] {
+		isRedirected, err := qq.redirectToSSOSessionCheck(rw, req, mainTx, nilableSession, isReadOnly)
+		if err != nil || isRedirected {
+			return visitorCtx, nil, isRedirected, err
+		}
 	}
 
 	tenantID := req.PathValue("tenant_id")
@@ -832,6 +862,67 @@ func (qq *Router) context(
 	return ctx, tenantTx, false, err
 }
 
+// redirectToSSOSessionCheck lets the provider confirm the user of an SSO session regularly, so
+// that users who were disabled there lose access. A due check waits for the next page visit; an
+// overdue one blocks every request.
+func (qq *Router) redirectToSSOSessionCheck(
+	rw httpx.ResponseWriter,
+	req *httpx.Request,
+	mainTx *entmain.Tx,
+	sessionx *entmain.Session,
+	isReadOnly bool,
+) (bool, error) {
+	check := sso.NewSessionCheck(sessionx)
+	if !check.IsDue() || req.URL.Path == signOutPath {
+		return false, nil
+	}
+
+	isHTMX := req.Header.Get("HX-Request") != ""
+	isAction := strings.HasPrefix(req.URL.Path, "/-/")
+	// Images, previews in frames and requests of scripts cannot pass through the provider.
+	destination := req.Header.Get("Sec-Fetch-Dest")
+	isDocument := req.Method == http.MethodGet && (destination == "" || destination == "document")
+	isPageVisit := isDocument || (req.Method == http.MethodGet && isHTMX)
+	if (!isPageVisit || isAction) && !check.IsOverdue() {
+		return false, nil
+	}
+
+	organizationID, err := sso.NewConnectionService().OrganizationIDByAccount(
+		req.Context(),
+		mainTx,
+		sessionx.AccountID,
+	)
+	if errors.Is(err, sso.ErrNotConfigured) {
+		// An owner who is changing the connection stays signed in.
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	if !isPageVisit && !(isHTMX && isReadOnly) {
+		// A redirect would discard what the user entered.
+		return false, e.NewHTTPErrorf(
+			http.StatusUnauthorized,
+			"Your identity provider has to confirm your sign-in. Please reload the page and try again.",
+		)
+	}
+
+	returnPath := req.URL.RequestURI()
+	if isHTMX && isAction {
+		returnPath = route2.Dashboard()
+		if currentURL, err := url.Parse(req.Header.Get("HX-Current-URL")); err == nil {
+			returnPath = currentURL.RequestURI()
+		}
+	}
+	target := route2.SSOSessionCheck(organizationID, returnPath)
+	if isHTMX {
+		rw.Header().Set("HX-Redirect", target)
+	} else {
+		http.Redirect(rw, req.Request, target, http.StatusSeeOther)
+	}
+	return true, nil
+}
+
 func (qq *Router) isSetupSessionPathAllowed(path string) bool {
 	return qq.setupSessionAllowedPaths[normalizeSetupSessionPath(path)]
 }
@@ -846,6 +937,10 @@ func (qq *Router) allowPublicPath(path string) {
 
 func (qq *Router) allowVisitorOnlyPath(path string) {
 	qq.visitorOnlyPaths[path] = true
+}
+
+func (qq *Router) isVisitorOnly(req *http.Request) bool {
+	return qq.visitorOnlyPaths[req.URL.Path] || qq.visitorOnlyPatterns[req.Pattern]
 }
 
 // pathFromPattern strips the method from a ServeMux pattern such as `GET /register/`. Public
@@ -883,15 +978,15 @@ func (qq *Router) authenticateAccount(
 	req *httpx.Request,
 	mainTx *entmain.Tx,
 	isReadOnly bool,
-) (*account.Account, bool, bool, error) {
+) (*account.Account, bool, *entmain.Session, error) {
 	// reads only the value, all other fields have zero value
 	// this is the correct behavior, as only the name and value are send via HTTP
 	cookie, err := req.Cookie(cookiex.SessionCookieName())
 	if err != nil {
 		if errors.Is(err, http.ErrNoCookie) {
-			return nil, false, false, nil
+			return nil, false, nil, nil
 		}
-		return nil, false, false, e.NewHTTPErrorf(http.StatusBadRequest, "Could not read cookie.")
+		return nil, false, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Could not read cookie.")
 	}
 
 	// doesn't do much because we only read the value...
@@ -900,11 +995,11 @@ func (qq *Router) authenticateAccount(
 		qq.writableSessionClient(mainTx, isReadOnly).Delete().
 			Where(session.Value(sessionmodel.HashValue(cookie.Value))).
 			ExecX(req.Context())
-		return nil, false, false, e.NewHTTPErrorf(http.StatusBadRequest, "Cookie set but not valid.")
+		return nil, false, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Cookie set but not valid.")
 	}
 	if cookie.Value == "" {
 		// not sure if also checked with cookie.Valid()
-		return nil, false, false, e.NewHTTPErrorf(http.StatusBadRequest, "Cookie set but empty.")
+		return nil, false, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Cookie set but empty.")
 	}
 
 	sessionx, err := mainTx.Session.
@@ -932,7 +1027,7 @@ func (qq *Router) authenticateAccount(
 		// no need to delete in db, because wasn't found...
 
 		// TODO show message to user
-		return nil, false, false, ErrSessionNotFound
+		return nil, false, nil, ErrSessionNotFound
 	}
 
 	accountx := sessionx.QueryAccount().OnlyX(req.Context())
@@ -948,7 +1043,7 @@ func (qq *Router) authenticateAccount(
 		)
 		if err != nil {
 			log.Println(err)
-			return nil, false, false, e.NewHTTPErrorf(http.StatusInternalServerError, "Could not verify organization access.")
+			return nil, false, nil, e.NewHTTPErrorf(http.StatusInternalServerError, "Could not verify organization access.")
 		}
 
 		if !hasActiveTenantAssignment {
@@ -959,8 +1054,19 @@ func (qq *Router) authenticateAccount(
 			qq.writableSessionClient(mainTx, isReadOnly).Delete().
 				Where(session.AccountID(accountx.ID)).
 				ExecX(req.Context())
-			return nil, false, false, ErrSessionNotFound
+			return nil, false, nil, ErrSessionNotFound
 		}
+	}
+
+	if sessionx.IsSSOSession {
+		// Not renewed, so that the identity provider is asked again after it expires.
+		cookiex.RefreshSessionCookie(
+			rw,
+			cookie.Value,
+			sessionx.ExpiresAt,
+			qq.infra.SystemConfig().AllowInsecureCookies(),
+		)
+		return accountm, true, sessionx, nil
 	}
 
 	cookie, isRenewed := cookiex.RenewSessionCookie(
@@ -977,7 +1083,7 @@ func (qq *Router) authenticateAccount(
 			ExecX(req.Context())
 	}
 
-	return accountm, true, sessionx.IsTemporarySession, nil
+	return accountm, true, sessionx, nil
 }
 
 // writableSessionClient returns a session client that can write while authenticating a request.

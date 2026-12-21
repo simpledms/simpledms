@@ -13,6 +13,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/session"
+	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
@@ -97,7 +98,12 @@ func (qq *Account) PasskeyPolicy(ctx ctxx.Context) (*PasskeyPolicy, error) {
 	return NewPasskeyPolicy(false, true, hasPasskeyCredentials), nil
 }
 
+// IsTenantPasskeyEnrollmentRequired reports whether the account must register a passkey before
+// it can continue. In SSO sessions the identity provider decides on the second factor.
 func (qq *Account) IsTenantPasskeyEnrollmentRequired(ctx ctxx.Context) (bool, error) {
+	if ctx.VisitorCtx().IsSSOSession {
+		return false, nil
+	}
 	passkeyPolicy, err := qq.PasskeyPolicy(ctx)
 	if err != nil {
 		log.Println(err)
@@ -366,6 +372,7 @@ func (qq *Account) UnsafeDelete(ctx context.Context, mainTx *entmain.Tx, deleted
 
 	mainTx.Session.Delete().Where(session.AccountID(qq.Data.ID)).ExecX(ctx)
 	mainTx.PasskeyCredential.Delete().Where(passkeycredential.AccountID(qq.Data.ID)).ExecX(ctx)
+	mainTx.SSOIdentity.Delete().Where(ssoidentity.AccountID(qq.Data.ID)).ExecX(ctx)
 }
 
 func (qq *Account) RemoveAllTenantAssignments(ctx ctxx.Context) error {

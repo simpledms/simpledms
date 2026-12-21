@@ -8,6 +8,7 @@ import (
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
@@ -44,6 +45,16 @@ func (qq *ClearPasskeysCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 	if err != nil {
 		log.Println(err)
 		return err
+	}
+	requirement, err := sso.NewConnectionService().Requirement(mainCtx, mainCtx.MainTx, mainCtx.Account.ID)
+	if err != nil {
+		return err
+	}
+	if requirement.IsSSORequired && requirement.IsOwner {
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+		)
 	}
 	if isTenantPolicyEnforced {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Passkeys cannot be removed because an organization requires passkey sign-in.")

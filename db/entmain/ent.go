@@ -17,6 +17,8 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/mcpcredential"
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/session"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
+	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/systemconfig"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
@@ -87,6 +89,8 @@ func checkColumn(t, c string) error {
 			mcpcredential.Table:           mcpcredential.ValidColumn,
 			mail.Table:                    mail.ValidColumn,
 			passkeycredential.Table:       passkeycredential.ValidColumn,
+			ssoconnection.Table:           ssoconnection.ValidColumn,
+			ssoidentity.Table:             ssoidentity.ValidColumn,
 			session.Table:                 session.ValidColumn,
 			systemconfig.Table:            systemconfig.ValidColumn,
 			temporaryfile.Table:           temporaryfile.ValidColumn,

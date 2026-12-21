@@ -1,12 +1,16 @@
 package managetenantusers
 
 import (
+	"errors"
+	"log"
+
 	acommon "github.com/simpledms/simpledms/action/common"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/ui/renderable"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -57,8 +61,31 @@ func (qq *ManageUsersOfTenantPage) Widget(ctx ctxx.Context, state *ManageUsersOf
 		),
 		Content: &widget.DefaultLayout{
 			AppBar:  qq.appBar(ctx),
-			Content: qq.actions.UserListPartial.Widget(ctx, &state.UserListPartialState),
+			Content: qq.content(ctx, state),
 		},
+	}
+}
+
+// content reminds owners with SSO that disabling a user at the provider is not enough.
+func (qq *ManageUsersOfTenantPage) content(ctx ctxx.Context, state *ManageUsersOfTenantPageState) widget.IWidget {
+	list := qq.actions.UserListPartial.Widget(ctx, &state.UserListPartialState)
+	_, err := sso.NewConnectionService().ByTenantID(ctx, ctx.MainCtx().MainTx, ctx.TenantCtx().Tenant.ID)
+	if err != nil {
+		if !errors.Is(err, sso.ErrNotConfigured) {
+			log.Println(err)
+		}
+		return list
+	}
+	return []widget.IWidget{
+		&widget.Column{
+			MarginY:          widget.Margin3,
+			NoOverflowHidden: true,
+			AutoHeight:       true,
+			Children: widget.T(
+				"When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
+			).SetWrap(),
+		},
+		list,
 	}
 }
 

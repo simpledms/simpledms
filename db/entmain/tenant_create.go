@@ -11,6 +11,7 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/simpledms/simpledms/db/entmain/account"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/entx"
@@ -441,6 +442,25 @@ func (_c *TenantCreate) AddAccounts(v ...*Account) *TenantCreate {
 	return _c.AddAccountIDs(ids...)
 }
 
+// SetSSOConnectionID sets the "sso_connection" edge to the SSOConnection entity by ID.
+func (_c *TenantCreate) SetSSOConnectionID(id int64) *TenantCreate {
+	_c.mutation.SetSSOConnectionID(id)
+	return _c
+}
+
+// SetNillableSSOConnectionID sets the "sso_connection" edge to the SSOConnection entity by ID if the given value is not nil.
+func (_c *TenantCreate) SetNillableSSOConnectionID(id *int64) *TenantCreate {
+	if id != nil {
+		_c = _c.SetSSOConnectionID(*id)
+	}
+	return _c
+}
+
+// SetSSOConnection sets the "sso_connection" edge to the SSOConnection entity.
+func (_c *TenantCreate) SetSSOConnection(v *SSOConnection) *TenantCreate {
+	return _c.SetSSOConnectionID(v.ID)
+}
+
 // AddAccountAssignmentIDs adds the "account_assignment" edge to the TenantAccountAssignment entity by IDs.
 func (_c *TenantCreate) AddAccountAssignmentIDs(ids ...int64) *TenantCreate {
 	_c.mutation.AddAccountAssignmentIDs(ids...)
@@ -820,6 +840,22 @@ func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 		createE.defaults()
 		_, specE := createE.createSpec()
 		edge.Target.Fields = specE.Fields
+		_spec.Edges = append(_spec.Edges, edge)
+	}
+	if nodes := _c.mutation.SSOConnectionIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2O,
+			Inverse: false,
+			Table:   tenant.SSOConnectionTable,
+			Columns: []string{tenant.SSOConnectionColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(ssoconnection.FieldID, field.TypeInt64),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.AccountAssignmentIDs(); len(nodes) > 0 {

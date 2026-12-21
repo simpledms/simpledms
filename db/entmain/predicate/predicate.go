@@ -18,6 +18,12 @@ type Mail func(*sql.Selector)
 // PasskeyCredential is the predicate function for passkeycredential builders.
 type PasskeyCredential func(*sql.Selector)
 
+// SSOConnection is the predicate function for ssoconnection builders.
+type SSOConnection func(*sql.Selector)
+
+// SSOIdentity is the predicate function for ssoidentity builders.
+type SSOIdentity func(*sql.Selector)
+
 // Session is the predicate function for session builders.
 type Session func(*sql.Selector)
 

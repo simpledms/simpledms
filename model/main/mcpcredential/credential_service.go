@@ -28,14 +28,17 @@ import (
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/i18n"
 	"github.com/simpledms/simpledms/model/main/mailer"
+	"github.com/simpledms/simpledms/model/main/sso"
 	tenantmodel "github.com/simpledms/simpledms/model/main/tenant"
 	"github.com/simpledms/simpledms/util/e"
 )
 
-type CredentialService struct{}
+type CredentialService struct {
+	connectionService *sso.ConnectionService
+}
 
 func NewCredentialService() *CredentialService {
-	return &CredentialService{}
+	return &CredentialService{connectionService: sso.NewConnectionService()}
 }
 
 // Create returns the token only to the transaction owner, who must commit before displaying it.
@@ -231,6 +234,9 @@ func (qq *CredentialService) execute(
 	if err != nil {
 		return false, err
 	}
+	if err := qq.ensureConfirmed(ctx, mainTx, credential); err != nil {
+		return false, err
+	}
 	// Only bootstrap identity lookup bypasses privacy. All subsequent reads use the original context.
 	bootstrap := privacy.DecisionContext(ctx, privacy.Allow)
 	actor, err := mainTx.Account.Query().Where(
@@ -296,7 +302,24 @@ func (qq *CredentialService) AuthorizeFinalization(
 	if !active {
 		return e.NewHTTPErrorf(http.StatusForbidden, "MCP credential cannot write.")
 	}
-	return nil
+	return qq.ensureConfirmed(ctx, tx, credential)
+}
+
+// ensureConfirmed refuses users whom the identity provider has not confirmed recently. The
+// credential itself stays valid, so clients must not get a 401 and discard it.
+func (qq *CredentialService) ensureConfirmed(
+	ctx context.Context,
+	tx *entmain.Tx,
+	credential *entmain.MCPCredential,
+) error {
+	err := qq.connectionService.EnsureCredentialsAllowed(ctx, tx, credential.AccountID)
+	if errors.Is(err, sso.ErrConfirmationOutdated) {
+		return e.NewHTTPErrorf(
+			http.StatusForbidden,
+			"Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
+		)
+	}
+	return err
 }
 
 func (qq *CredentialService) authenticate(

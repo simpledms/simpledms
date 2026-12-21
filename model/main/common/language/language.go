@@ -33,6 +33,18 @@ func (qq Language) Tag() languagex.Tag {
 	}
 }
 
+// FromBCP47 returns English for languages that accounts cannot use. These include constants that are
+// not among the generated values yet.
+func FromBCP47(tag string) Language {
+	for _, value := range Unknown.Values() {
+		language, err := LanguageString(value)
+		if err == nil && language != Unknown && language.Tag().String() == tag {
+			return language
+		}
+	}
+	return English
+}
+
 /*
 func (qq TagType) FormValue() string {
 	return strconv.Itoa(int(qq))

@@ -29,6 +29,7 @@ func NewSignInPage(infra *common.Infra, actions *Actions) *SignInPage {
 
 func (qq *SignInPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	qq.AddInsecureConnectionWarning(rw, req)
+	AddSSONotice(rw, req)
 
 	return qq.Render(rw, req, ctx, qq.infra, "Sign in", qq.Widget(ctx))
 }
@@ -76,6 +77,11 @@ func (qq *SignInPage) Widget(ctx ctxx.Context) *widget.NarrowLayout {
 				},
 			},
 		},
+		&widget.Button{
+			Label:     widget.T("Sign in with SSO"),
+			StyleType: widget.ButtonStyleTypeOutlined,
+			HTMXAttrs: qq.actions.SSOSignInCmd.ModalLinkAttrs(qq.actions.SSOSignInCmd.Data(""), ""),
+		},
 		qq.actions.ResetPasswordCmd.ModalLink(
 			qq.actions.ResetPasswordCmd.Data(""),
 			widget.T("Forgot password?"),
@@ -96,7 +102,7 @@ func (qq *SignInPage) Widget(ctx ctxx.Context) *widget.NarrowLayout {
 
 	return &widget.NarrowLayout{
 		Content: column,
-		AppBar:  qq.appBar(ctx),
+		AppBar:  signInAppBar(),
 		Navigation: partial2.NewNavigationRail(
 			ctx,
 			qq.infra,
@@ -107,7 +113,7 @@ func (qq *SignInPage) Widget(ctx ctxx.Context) *widget.NarrowLayout {
 	}
 }
 
-func (qq *SignInPage) appBar(ctx ctxx.Context) *widget.AppBar {
+func signInAppBar() *widget.AppBar {
 	return &widget.AppBar{
 		Leading:          &widget.Icon{Name: "folder_open"},
 		LeadingAltMobile: partial2.NewNavigationRailToggle(),

@@ -20,6 +20,8 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/mcpcredential"
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/session"
+	"github.com/simpledms/simpledms/db/entmain/ssoconnection"
+	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/systemconfig"
 	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
@@ -43,6 +45,10 @@ type Client struct {
 	Mail *MailClient
 	// PasskeyCredential is the client for interacting with the PasskeyCredential builders.
 	PasskeyCredential *PasskeyCredentialClient
+	// SSOConnection is the client for interacting with the SSOConnection builders.
+	SSOConnection *SSOConnectionClient
+	// SSOIdentity is the client for interacting with the SSOIdentity builders.
+	SSOIdentity *SSOIdentityClient
 	// Session is the client for interacting with the Session builders.
 	Session *SessionClient
 	// SystemConfig is the client for interacting with the SystemConfig builders.
@@ -72,6 +78,8 @@ func (c *Client) init() {
 	c.MCPCredential = NewMCPCredentialClient(c.config)
 	c.Mail = NewMailClient(c.config)
 	c.PasskeyCredential = NewPasskeyCredentialClient(c.config)
+	c.SSOConnection = NewSSOConnectionClient(c.config)
+	c.SSOIdentity = NewSSOIdentityClient(c.config)
 	c.Session = NewSessionClient(c.config)
 	c.SystemConfig = NewSystemConfigClient(c.config)
 	c.TemporaryFile = NewTemporaryFileClient(c.config)
@@ -175,6 +183,8 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		MCPCredential:           NewMCPCredentialClient(cfg),
 		Mail:                    NewMailClient(cfg),
 		PasskeyCredential:       NewPasskeyCredentialClient(cfg),
+		SSOConnection:           NewSSOConnectionClient(cfg),
+		SSOIdentity:             NewSSOIdentityClient(cfg),
 		Session:                 NewSessionClient(cfg),
 		SystemConfig:            NewSystemConfigClient(cfg),
 		TemporaryFile:           NewTemporaryFileClient(cfg),
@@ -205,6 +215,8 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		MCPCredential:           NewMCPCredentialClient(cfg),
 		Mail:                    NewMailClient(cfg),
 		PasskeyCredential:       NewPasskeyCredentialClient(cfg),
+		SSOConnection:           NewSSOConnectionClient(cfg),
+		SSOIdentity:             NewSSOIdentityClient(cfg),
 		Session:                 NewSessionClient(cfg),
 		SystemConfig:            NewSystemConfigClient(cfg),
 		TemporaryFile:           NewTemporaryFileClient(cfg),
@@ -241,9 +253,9 @@ func (c *Client) Close() error {
 // In order to add hooks to a specific client, call: `client.Node.Use(...)`.
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
-		c.Account, c.MCPCredential, c.Mail, c.PasskeyCredential, c.Session,
-		c.SystemConfig, c.TemporaryFile, c.Tenant, c.TenantAccountAssignment,
-		c.WebAuthnChallenge, c.WebDAVCredential,
+		c.Account, c.MCPCredential, c.Mail, c.PasskeyCredential, c.SSOConnection,
+		c.SSOIdentity, c.Session, c.SystemConfig, c.TemporaryFile, c.Tenant,
+		c.TenantAccountAssignment, c.WebAuthnChallenge, c.WebDAVCredential,
 	} {
 		n.Use(hooks...)
 	}
@@ -253,9 +265,9 @@ func (c *Client) Use(hooks ...Hook) {
 // In order to add interceptors to a specific client, call: `client.Node.Intercept(...)`.
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
-		c.Account, c.MCPCredential, c.Mail, c.PasskeyCredential, c.Session,
-		c.SystemConfig, c.TemporaryFile, c.Tenant, c.TenantAccountAssignment,
-		c.WebAuthnChallenge, c.WebDAVCredential,
+		c.Account, c.MCPCredential, c.Mail, c.PasskeyCredential, c.SSOConnection,
+		c.SSOIdentity, c.Session, c.SystemConfig, c.TemporaryFile, c.Tenant,
+		c.TenantAccountAssignment, c.WebAuthnChallenge, c.WebDAVCredential,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -272,6 +284,10 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.Mail.mutate(ctx, m)
 	case *PasskeyCredentialMutation:
 		return c.PasskeyCredential.mutate(ctx, m)
+	case *SSOConnectionMutation:
+		return c.SSOConnection.mutate(ctx, m)
+	case *SSOIdentityMutation:
+		return c.SSOIdentity.mutate(ctx, m)
 	case *SessionMutation:
 		return c.Session.mutate(ctx, m)
 	case *SystemConfigMutation:
@@ -1050,6 +1066,400 @@ func (c *PasskeyCredentialClient) mutate(ctx context.Context, m *PasskeyCredenti
 	}
 }
 
+// SSOConnectionClient is a client for the SSOConnection schema.
+type SSOConnectionClient struct {
+	config
+}
+
+// NewSSOConnectionClient returns a client for the SSOConnection from the given config.
+func NewSSOConnectionClient(c config) *SSOConnectionClient {
+	return &SSOConnectionClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `ssoconnection.Hooks(f(g(h())))`.
+func (c *SSOConnectionClient) Use(hooks ...Hook) {
+	c.hooks.SSOConnection = append(c.hooks.SSOConnection, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `ssoconnection.Intercept(f(g(h())))`.
+func (c *SSOConnectionClient) Intercept(interceptors ...Interceptor) {
+	c.inters.SSOConnection = append(c.inters.SSOConnection, interceptors...)
+}
+
+// Create returns a builder for creating a SSOConnection entity.
+func (c *SSOConnectionClient) Create() *SSOConnectionCreate {
+	mutation := newSSOConnectionMutation(c.config, OpCreate)
+	return &SSOConnectionCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of SSOConnection entities.
+func (c *SSOConnectionClient) CreateBulk(builders ...*SSOConnectionCreate) *SSOConnectionCreateBulk {
+	return &SSOConnectionCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *SSOConnectionClient) MapCreateBulk(slice any, setFunc func(*SSOConnectionCreate, int)) *SSOConnectionCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &SSOConnectionCreateBulk{err: fmt.Errorf("calling to SSOConnectionClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*SSOConnectionCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &SSOConnectionCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for SSOConnection.
+func (c *SSOConnectionClient) Update() *SSOConnectionUpdate {
+	mutation := newSSOConnectionMutation(c.config, OpUpdate)
+	return &SSOConnectionUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *SSOConnectionClient) UpdateOne(_m *SSOConnection) *SSOConnectionUpdateOne {
+	mutation := newSSOConnectionMutation(c.config, OpUpdateOne, withSSOConnection(_m))
+	return &SSOConnectionUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *SSOConnectionClient) UpdateOneID(id int64) *SSOConnectionUpdateOne {
+	mutation := newSSOConnectionMutation(c.config, OpUpdateOne, withSSOConnectionID(id))
+	return &SSOConnectionUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for SSOConnection.
+func (c *SSOConnectionClient) Delete() *SSOConnectionDelete {
+	mutation := newSSOConnectionMutation(c.config, OpDelete)
+	return &SSOConnectionDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *SSOConnectionClient) DeleteOne(_m *SSOConnection) *SSOConnectionDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *SSOConnectionClient) DeleteOneID(id int64) *SSOConnectionDeleteOne {
+	builder := c.Delete().Where(ssoconnection.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &SSOConnectionDeleteOne{builder}
+}
+
+// Query returns a query builder for SSOConnection.
+func (c *SSOConnectionClient) Query() *SSOConnectionQuery {
+	return &SSOConnectionQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeSSOConnection},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a SSOConnection entity by its id.
+func (c *SSOConnectionClient) Get(ctx context.Context, id int64) (*SSOConnection, error) {
+	return c.Query().Where(ssoconnection.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *SSOConnectionClient) GetX(ctx context.Context, id int64) *SSOConnection {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// QueryCreator queries the creator edge of a SSOConnection.
+func (c *SSOConnectionClient) QueryCreator(_m *SSOConnection) *AccountQuery {
+	query := (&AccountClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoconnection.Table, ssoconnection.FieldID, id),
+			sqlgraph.To(account.Table, account.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, false, ssoconnection.CreatorTable, ssoconnection.CreatorColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryUpdater queries the updater edge of a SSOConnection.
+func (c *SSOConnectionClient) QueryUpdater(_m *SSOConnection) *AccountQuery {
+	query := (&AccountClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoconnection.Table, ssoconnection.FieldID, id),
+			sqlgraph.To(account.Table, account.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, false, ssoconnection.UpdaterTable, ssoconnection.UpdaterColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryTenant queries the tenant edge of a SSOConnection.
+func (c *SSOConnectionClient) QueryTenant(_m *SSOConnection) *TenantQuery {
+	query := (&TenantClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoconnection.Table, ssoconnection.FieldID, id),
+			sqlgraph.To(tenant.Table, tenant.FieldID),
+			sqlgraph.Edge(sqlgraph.O2O, true, ssoconnection.TenantTable, ssoconnection.TenantColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryIdentities queries the identities edge of a SSOConnection.
+func (c *SSOConnectionClient) QueryIdentities(_m *SSOConnection) *SSOIdentityQuery {
+	query := (&SSOIdentityClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoconnection.Table, ssoconnection.FieldID, id),
+			sqlgraph.To(ssoidentity.Table, ssoidentity.FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, false, ssoconnection.IdentitiesTable, ssoconnection.IdentitiesColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// Hooks returns the client hooks.
+func (c *SSOConnectionClient) Hooks() []Hook {
+	return c.hooks.SSOConnection
+}
+
+// Interceptors returns the client interceptors.
+func (c *SSOConnectionClient) Interceptors() []Interceptor {
+	return c.inters.SSOConnection
+}
+
+func (c *SSOConnectionClient) mutate(ctx context.Context, m *SSOConnectionMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&SSOConnectionCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&SSOConnectionUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&SSOConnectionUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&SSOConnectionDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("entmain: unknown SSOConnection mutation op: %q", m.Op())
+	}
+}
+
+// SSOIdentityClient is a client for the SSOIdentity schema.
+type SSOIdentityClient struct {
+	config
+}
+
+// NewSSOIdentityClient returns a client for the SSOIdentity from the given config.
+func NewSSOIdentityClient(c config) *SSOIdentityClient {
+	return &SSOIdentityClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `ssoidentity.Hooks(f(g(h())))`.
+func (c *SSOIdentityClient) Use(hooks ...Hook) {
+	c.hooks.SSOIdentity = append(c.hooks.SSOIdentity, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `ssoidentity.Intercept(f(g(h())))`.
+func (c *SSOIdentityClient) Intercept(interceptors ...Interceptor) {
+	c.inters.SSOIdentity = append(c.inters.SSOIdentity, interceptors...)
+}
+
+// Create returns a builder for creating a SSOIdentity entity.
+func (c *SSOIdentityClient) Create() *SSOIdentityCreate {
+	mutation := newSSOIdentityMutation(c.config, OpCreate)
+	return &SSOIdentityCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of SSOIdentity entities.
+func (c *SSOIdentityClient) CreateBulk(builders ...*SSOIdentityCreate) *SSOIdentityCreateBulk {
+	return &SSOIdentityCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *SSOIdentityClient) MapCreateBulk(slice any, setFunc func(*SSOIdentityCreate, int)) *SSOIdentityCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &SSOIdentityCreateBulk{err: fmt.Errorf("calling to SSOIdentityClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*SSOIdentityCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &SSOIdentityCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for SSOIdentity.
+func (c *SSOIdentityClient) Update() *SSOIdentityUpdate {
+	mutation := newSSOIdentityMutation(c.config, OpUpdate)
+	return &SSOIdentityUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *SSOIdentityClient) UpdateOne(_m *SSOIdentity) *SSOIdentityUpdateOne {
+	mutation := newSSOIdentityMutation(c.config, OpUpdateOne, withSSOIdentity(_m))
+	return &SSOIdentityUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *SSOIdentityClient) UpdateOneID(id int64) *SSOIdentityUpdateOne {
+	mutation := newSSOIdentityMutation(c.config, OpUpdateOne, withSSOIdentityID(id))
+	return &SSOIdentityUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for SSOIdentity.
+func (c *SSOIdentityClient) Delete() *SSOIdentityDelete {
+	mutation := newSSOIdentityMutation(c.config, OpDelete)
+	return &SSOIdentityDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *SSOIdentityClient) DeleteOne(_m *SSOIdentity) *SSOIdentityDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *SSOIdentityClient) DeleteOneID(id int64) *SSOIdentityDeleteOne {
+	builder := c.Delete().Where(ssoidentity.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &SSOIdentityDeleteOne{builder}
+}
+
+// Query returns a query builder for SSOIdentity.
+func (c *SSOIdentityClient) Query() *SSOIdentityQuery {
+	return &SSOIdentityQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeSSOIdentity},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a SSOIdentity entity by its id.
+func (c *SSOIdentityClient) Get(ctx context.Context, id int64) (*SSOIdentity, error) {
+	return c.Query().Where(ssoidentity.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *SSOIdentityClient) GetX(ctx context.Context, id int64) *SSOIdentity {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// QueryCreator queries the creator edge of a SSOIdentity.
+func (c *SSOIdentityClient) QueryCreator(_m *SSOIdentity) *AccountQuery {
+	query := (&AccountClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoidentity.Table, ssoidentity.FieldID, id),
+			sqlgraph.To(account.Table, account.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, false, ssoidentity.CreatorTable, ssoidentity.CreatorColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryUpdater queries the updater edge of a SSOIdentity.
+func (c *SSOIdentityClient) QueryUpdater(_m *SSOIdentity) *AccountQuery {
+	query := (&AccountClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoidentity.Table, ssoidentity.FieldID, id),
+			sqlgraph.To(account.Table, account.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, false, ssoidentity.UpdaterTable, ssoidentity.UpdaterColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryConnection queries the connection edge of a SSOIdentity.
+func (c *SSOIdentityClient) QueryConnection(_m *SSOIdentity) *SSOConnectionQuery {
+	query := (&SSOConnectionClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoidentity.Table, ssoidentity.FieldID, id),
+			sqlgraph.To(ssoconnection.Table, ssoconnection.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, true, ssoidentity.ConnectionTable, ssoidentity.ConnectionColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryAccount queries the account edge of a SSOIdentity.
+func (c *SSOIdentityClient) QueryAccount(_m *SSOIdentity) *AccountQuery {
+	query := (&AccountClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(ssoidentity.Table, ssoidentity.FieldID, id),
+			sqlgraph.To(account.Table, account.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, false, ssoidentity.AccountTable, ssoidentity.AccountColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// Hooks returns the client hooks.
+func (c *SSOIdentityClient) Hooks() []Hook {
+	return c.hooks.SSOIdentity
+}
+
+// Interceptors returns the client interceptors.
+func (c *SSOIdentityClient) Interceptors() []Interceptor {
+	return c.inters.SSOIdentity
+}
+
+func (c *SSOIdentityClient) mutate(ctx context.Context, m *SSOIdentityMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&SSOIdentityCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&SSOIdentityUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&SSOIdentityUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&SSOIdentityDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("entmain: unknown SSOIdentity mutation op: %q", m.Op())
+	}
+}
+
 // SessionClient is a client for the Session schema.
 type SessionClient struct {
 	config
@@ -1735,6 +2145,22 @@ func (c *TenantClient) QueryAccounts(_m *Tenant) *AccountQuery {
 	return query
 }
 
+// QuerySSOConnection queries the sso_connection edge of a Tenant.
+func (c *TenantClient) QuerySSOConnection(_m *Tenant) *SSOConnectionQuery {
+	query := (&SSOConnectionClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(tenant.Table, tenant.FieldID, id),
+			sqlgraph.To(ssoconnection.Table, ssoconnection.FieldID),
+			sqlgraph.Edge(sqlgraph.O2O, false, tenant.SSOConnectionTable, tenant.SSOConnectionColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
 // QueryAccountAssignment queries the account_assignment edge of a Tenant.
 func (c *TenantClient) QueryAccountAssignment(_m *Tenant) *TenantAccountAssignmentQuery {
 	query := (&TenantAccountAssignmentClient{config: c.config}).Query()
@@ -2341,14 +2767,14 @@ func (c *WebDAVCredentialClient) mutate(ctx context.Context, m *WebDAVCredential
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
-		Account, MCPCredential, Mail, PasskeyCredential, Session, SystemConfig,
-		TemporaryFile, Tenant, TenantAccountAssignment, WebAuthnChallenge,
-		WebDAVCredential []ent.Hook
+		Account, MCPCredential, Mail, PasskeyCredential, SSOConnection, SSOIdentity,
+		Session, SystemConfig, TemporaryFile, Tenant, TenantAccountAssignment,
+		WebAuthnChallenge, WebDAVCredential []ent.Hook
 	}
 	inters struct {
-		Account, MCPCredential, Mail, PasskeyCredential, Session, SystemConfig,
-		TemporaryFile, Tenant, TenantAccountAssignment, WebAuthnChallenge,
-		WebDAVCredential []ent.Interceptor
+		Account, MCPCredential, Mail, PasskeyCredential, SSOConnection, SSOIdentity,
+		Session, SystemConfig, TemporaryFile, Tenant, TenantAccountAssignment,
+		WebAuthnChallenge, WebDAVCredential []ent.Interceptor
 	}
 )
 

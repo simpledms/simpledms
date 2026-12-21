@@ -22,6 +22,10 @@ type Tx struct {
 	Mail *MailClient
 	// PasskeyCredential is the client for interacting with the PasskeyCredential builders.
 	PasskeyCredential *PasskeyCredentialClient
+	// SSOConnection is the client for interacting with the SSOConnection builders.
+	SSOConnection *SSOConnectionClient
+	// SSOIdentity is the client for interacting with the SSOIdentity builders.
+	SSOIdentity *SSOIdentityClient
 	// Session is the client for interacting with the Session builders.
 	Session *SessionClient
 	// SystemConfig is the client for interacting with the SystemConfig builders.
@@ -171,6 +175,8 @@ func (tx *Tx) init() {
 	tx.MCPCredential = NewMCPCredentialClient(tx.config)
 	tx.Mail = NewMailClient(tx.config)
 	tx.PasskeyCredential = NewPasskeyCredentialClient(tx.config)
+	tx.SSOConnection = NewSSOConnectionClient(tx.config)
+	tx.SSOIdentity = NewSSOIdentityClient(tx.config)
 	tx.Session = NewSessionClient(tx.config)
 	tx.SystemConfig = NewSystemConfigClient(tx.config)
 	tx.TemporaryFile = NewTemporaryFileClient(tx.config)

@@ -68,6 +68,7 @@ func (qq *PasskeyRecoverySignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 		req,
 		ctx,
 		accountx,
+		SignInMethodBackupCode,
 		data.TemporarySession,
 		qq.infra.SystemConfig().IsSaaSModeEnabled(),
 		qq.infra.SystemConfig().AllowInsecureCookies(),

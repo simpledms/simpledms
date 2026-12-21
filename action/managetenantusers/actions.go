@@ -2,6 +2,7 @@ package managetenantusers
 
 import (
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/ui/uix/route"
 )
 
@@ -10,16 +11,19 @@ type Actions struct {
 	UserListPartial         *UserListPartial
 	CreateUserCmd           *CreateUserCmd
 	DeleteUserCmd           *DeleteUserCmd
+	ResetSSOLinkCmd         *ResetSSOLinkCmd
 }
 
 func NewActions(infra *common.Infra) *Actions {
+	connectionService := sso.NewConnectionService()
 	actions := new(Actions)
 
 	*actions = Actions{
 		ManageUsersOfTenantPage: NewManageUsersOfTenantPage(infra, actions),
-		UserListPartial:         NewUserListPartial(infra, actions),
-		CreateUserCmd:           NewCreateUserCmd(infra, actions),
+		UserListPartial:         NewUserListPartial(infra, actions, connectionService),
+		CreateUserCmd:           NewCreateUserCmd(infra, actions, connectionService),
 		DeleteUserCmd:           NewDeleteUserCmd(infra, actions),
+		ResetSSOLinkCmd:         NewResetSSOLinkCmd(infra, actions, connectionService),
 	}
 
 	return actions

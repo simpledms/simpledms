@@ -10475,6 +10475,655 @@
             "translation": "Plan non valide.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "Client secret",
+            "message": "Client secret",
+            "translation": "Secret client",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Continue",
+            "message": "Continue",
+            "translation": "Continuer",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Is required",
+            "message": "Is required",
+            "translation": "Est obligatoire",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Issuer",
+            "message": "Issuer",
+            "translation": "Issuer",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Make SSO optional",
+            "message": "Make SSO optional",
+            "translation": "Rendre le SSO facultatif",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Not set up",
+            "message": "Not set up",
+            "translation": "Non configuré",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Not tested",
+            "message": "Not tested",
+            "translation": "Non testé",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "OpenID Connect",
+            "message": "OpenID Connect",
+            "translation": "OpenID Connect",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": "Facultatif",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter a valid issuer URL that starts with https://.",
+            "message": "Please enter a valid issuer URL that starts with https://.",
+            "translation": "Veuillez saisir une URL d'issuer valide commençant par https://.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "message": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "translation": "Veuillez d'abord enregistrer un Passkey pour votre compte. Vous en aurez besoin pour vous connecter si le fournisseur d'identité est en panne.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please test the SSO connection first.",
+            "message": "Please test the SSO connection first.",
+            "translation": "Veuillez d'abord tester la connexion SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Redirect URI",
+            "message": "Redirect URI",
+            "translation": "URI de redirection",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove SSO",
+            "message": "Remove SSO",
+            "translation": "Supprimer le SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": "Obligatoire",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Require SSO",
+            "message": "Require SSO",
+            "translation": "Exiger le SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset SSO link",
+            "message": "Reset SSO link",
+            "translation": "Réinitialiser le lien SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Set up SSO",
+            "message": "Set up SSO",
+            "translation": "Configurer le SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign in with SSO",
+            "message": "Sign in with SSO",
+            "translation": "Se connecter avec le SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign in with the account of your organization.",
+            "message": "Sign in with the account of your organization.",
+            "translation": "Connectez-vous avec le compte de votre organisation.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Single sign-on (SSO)",
+            "message": "Single sign-on (SSO)",
+            "translation": "Authentification unique (SSO)",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO connection",
+            "message": "SSO connection",
+            "translation": "Connexion SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO connection removed.",
+            "message": "SSO connection removed.",
+            "translation": "Connexion SSO supprimée.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO connection saved.",
+            "message": "SSO connection saved.",
+            "translation": "Connexion SSO enregistrée.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is not available for this organization.",
+            "message": "SSO is not available for this organization.",
+            "translation": "Le SSO n'est pas disponible pour cette organisation.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now optional.",
+            "message": "SSO is now optional.",
+            "translation": "Le SSO est maintenant facultatif.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now required. Other sessions without SSO were signed out.",
+            "message": "SSO is now required. Other sessions without SSO were signed out.",
+            "translation": "Le SSO est maintenant obligatoire. Les autres Sessions sans SSO ont été déconnectées.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO link reset. The user is linked again at the next SSO sign-in.",
+            "message": "SSO link reset. The user is linked again at the next SSO sign-in.",
+            "translation": "Lien SSO réinitialisé. L'utilisateur sera à nouveau lié à la prochaine connexion SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
+            "message": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
+            "translation": "Le SSO nécessite une adresse publique. Demandez à votre administrateur de définir SIMPLEDMS_PUBLIC_ORIGIN.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO sign-in failed. Please try again.",
+            "message": "SSO sign-in failed. Please try again.",
+            "translation": "La connexion SSO a échoué. Veuillez réessayer.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Test connection",
+            "message": "Test connection",
+            "translation": "Tester la connexion",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The identity provider could not be reached or its configuration is not valid.",
+            "message": "The identity provider could not be reached or its configuration is not valid.",
+            "translation": "Le fournisseur d'identité est injoignable ou sa configuration n'est pas valide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The identity provider has not verified your email address.",
+            "message": "The identity provider has not verified your email address.",
+            "translation": "Le fournisseur d'identité n'a pas vérifié votre adresse e-mail.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The new user received an email with the link to sign in with SSO.",
+            "message": "The new user received an email with the link to sign in with SSO.",
+            "translation": "Le nouvel utilisateur a reçu un e-mail avec le lien pour se connecter avec le SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The SSO connection works.",
+            "message": "The SSO connection works.",
+            "translation": "La connexion SSO fonctionne.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "This user has no SSO link.",
+            "message": "This user has no SSO link.",
+            "translation": "Cet utilisateur n'a pas de lien SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.",
+            "message": "User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.",
+            "translation": "Utilisateur créé. Le lien pour se connecter avec le SSO a été envoyé par e-mail. Attribuez maintenant l'utilisateur à un Space.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
+            "message": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
+            "translation": "Utilisateur créé. Le lien pour se connecter avec le SSO a été envoyé par e-mail. Les propriétaires ont accès à tous les Spaces sans autre configuration.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "User not found.",
+            "message": "User not found.",
+            "translation": "Utilisateur introuvable.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
+            "message": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
+            "translation": "Votre organisation n'a aucun utilisateur SimpleDMS avec cette adresse e-mail. Veuillez contacter son propriétaire.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+            "message": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+            "translation": "Votre organisation exige le SSO. Les propriétaires doivent donc conserver un Passkey en cas de panne du fournisseur d'identité.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.",
+            "message": "Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.",
+            "translation": "Votre utilisateur SimpleDMS est lié à un autre utilisateur du fournisseur d'identité. Veuillez contacter le propriétaire de votre organisation.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You signed in at the identity provider as a different user.",
+            "message": "You signed in at the identity provider as a different user.",
+            "translation": "Vous vous êtes connecté auprès du fournisseur d'identité avec un autre utilisateur.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Client id",
+            "message": "Client id",
+            "translation": "ID client",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "message": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "translation": "Votre organisation exige le SSO. Un autre propriétaire doit d'abord enregistrer un Passkey en cas de panne du fournisseur d'identité.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your identity provider did not confirm your sign-in. Please sign in again.",
+            "message": "Your identity provider did not confirm your sign-in. Please sign in again.",
+            "translation": "Votre fournisseur d'identité n'a pas confirmé votre connexion. Veuillez vous reconnecter.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your identity provider has to confirm your sign-in. Please reload the page and try again.",
+            "message": "Your identity provider has to confirm your sign-in. Please reload the page and try again.",
+            "translation": "Votre fournisseur d'identité doit confirmer votre connexion. Veuillez recharger la page et réessayer.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Test the connection",
+            "message": "Test the connection",
+            "translation": "Tester la connexion",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users can sign in with SSO after you have tested the connection successfully.",
+            "message": "Users can sign in with SSO after you have tested the connection successfully.",
+            "translation": "Les utilisateurs peuvent se connecter avec le SSO une fois que vous avez testé la connexion avec succès.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "message": "Register a passkey for your account first. You need it to sign in if the identity provider fails.",
+            "translation": "Enregistrez d'abord un Passkey pour votre compte. Vous en aurez besoin pour vous connecter si le fournisseur d'identité tombe en panne.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please sign in with SSO. Your account cannot use a password or passkey.",
+            "message": "Please sign in with SSO. Your account cannot use a password or passkey.",
+            "translation": "Veuillez vous connecter avec le SSO. Votre compte ne peut utiliser ni mot de passe ni Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your credentials stop working if you do not sign in with SSO for {CredentialConfirmationDays} days. They work again after your next sign-in.",
+            "message": "Your credentials stop working if you do not sign in with SSO for {CredentialConfirmationDays} days. They work again after your next sign-in.",
+            "translation": "Vos identifiants cessent de fonctionner si vous ne vous connectez pas avec le SSO pendant {CredentialConfirmationDays} jours. Ils fonctionnent à nouveau après votre prochaine connexion.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Users can use a password until they sign in with SSO for the first time. Owners can always use one.",
+            "message": "Users can use a password until they sign in with SSO for the first time. Owners can always use one.",
+            "translation": "Les utilisateurs peuvent utiliser un mot de passe jusqu'à leur première connexion avec le SSO. Les propriétaires peuvent toujours en utiliser un.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "translation": "Exiger le SSO pour cette organisation ? Les utilisateurs ne pourront plus se connecter avec un mot de passe et les autres Sessions sans SSO seront déconnectées. Les identifiants MCP et WebDAV des utilisateurs qui ne se sont pas connectés avec le SSO au cours des {CredentialConfirmationDays} derniers jours cesseront de fonctionner jusqu'à ce qu'ils le fassent. Les propriétaires pourront toujours utiliser un Passkey et conserveront leurs identifiants.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "message": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "translation": "Rendre le SSO facultatif pour cette organisation ? Les utilisateurs qui ne se sont jamais connectés avec le SSO pourront à nouveau utiliser un mot de passe.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
+            "message": "Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
+            "translation": "Veuillez vous connecter à SimpleDMS avec le SSO. Ces identifiants fonctionneront ensuite à nouveau.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign in to «{Name}»",
+            "message": "Sign in to «{Name}»",
+            "translation": "Se connecter à «{Name}»",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantx.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "message": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "translation": "Supprimer la connexion SSO de cette organisation ? Les utilisateurs connectés avec le SSO seront déconnectés et auront ensuite besoin d'un mot de passe ou d'un Passkey. Les mots de passe ainsi que les identifiants MCP et WebDAV fonctionneront aussi à nouveau pour les utilisateurs désactivés chez le fournisseur d'identité. Supprimez d'abord ces utilisateurs.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "translation": "Réinitialiser le lien SSO de cet utilisateur ? Il sera déconnecté, puis lié par son adresse e-mail à la prochaine connexion SSO. Si le SSO n'est pas exigé, son mot de passe et ses identifiants fonctionneront d'ici là.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is still required. Only owners can sign in until you have tested the connection successfully.",
+            "message": "SSO is still required. Only owners can sign in until you have tested the connection successfully.",
+            "translation": "Le SSO reste exigé. Seuls les propriétaires peuvent se connecter tant que vous n'avez pas testé la connexion avec succès.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Other ways to sign in",
+            "message": "Other ways to sign in",
+            "translation": "Autres moyens de se connecter",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
+            "message": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
+            "translation": "Le SSO n'est pas configuré pour cette adresse e-mail. Si vous êtes nouveau, utilisez la page de connexion de votre organisation.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign-in page",
+            "message": "Sign-in page",
+            "translation": "Page de connexion",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "New users",
+            "message": "New users",
+            "translation": "Nouveaux utilisateurs",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Created by owners",
+            "message": "Created by owners",
+            "translation": "Créés par les propriétaires",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You can have users created automatically when they sign in with SSO for the first time.",
+            "message": "You can have users created automatically when they sign in with SSO for the first time.",
+            "translation": "Vous pouvez faire créer les utilisateurs automatiquement lorsqu'ils se connectent avec le SSO pour la première fois.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.",
+            "message": "You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.",
+            "translation": "Vous pouvez faire créer les utilisateurs automatiquement lorsqu'ils se connectent avec le SSO pour la première fois. Chaque utilisateur compte dans le prix de votre plan.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create users automatically",
+            "message": "Create users automatically",
+            "translation": "Créer les utilisateurs automatiquement",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Created automatically",
+            "message": "Created automatically",
+            "translation": "Créés automatiquement",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
+            "message": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
+            "translation": "Les utilisateurs avec le domaine e-mail {UserCreationDomains__} sont créés lorsqu'ils se connectent avec le SSO pour la première fois sur la page de connexion de votre organisation. Vous recevez un e-mail et leur attribuez des Spaces. Les utilisateurs supprimés ne sont pas recréés.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "UserCreationDomains__",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strings.Join(connection.UserCreationDomains, \", \")"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Turn off",
+            "message": "Turn off",
+            "translation": "Désactiver",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users who leave",
+            "message": "Users who leave",
+            "translation": "Utilisateurs qui partent",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete them in SimpleDMS, too",
+            "message": "Delete them in SimpleDMS, too",
+            "translation": "Supprimez-les aussi dans SimpleDMS",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
+            "message": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
+            "translation": "Désactiver un utilisateur chez le fournisseur d'identité ne le supprime pas ici. Tant que vous ne l'avez pas supprimé, il peut rester connecté jusqu'à 1 heure, ou 12 heures si le fournisseur d'identité n'est pas joignable. Ses identifiants MCP et WebDAV fonctionnent jusqu'à {CredentialConfirmationDays} jours. Les propriétaires, et les utilisateurs qui peuvent encore utiliser un mot de passe, gardent l'accès jusqu'à ce que vous les supprimiez.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter email domains such as example.com, separated by commas.",
+            "message": "Please enter email domains such as example.com, separated by commas.",
+            "translation": "Saisissez des domaines e-mail comme example.com, séparés par des virgules.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users are no longer created automatically.",
+            "message": "Users are no longer created automatically.",
+            "translation": "Les utilisateurs ne sont plus créés automatiquement.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Users are now created at their first SSO sign-in.",
+            "message": "Users are now created at their first SSO sign-in.",
+            "translation": "Les utilisateurs sont désormais créés lors de leur première connexion SSO.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
+            "message": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
+            "translation": "Lorsqu'une personne part, supprimez-la aussi ici. La désactiver chez le fournisseur d'identité ne suffit pas.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "An owner of your organization has to assign you to a Space.",
+            "message": "An owner of your organization has to assign you to a Space.",
+            "translation": "Un propriétaire de votre organisation doit vous attribuer un Space.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Email domains",
+            "message": "Email domains",
+            "translation": "Domaines e-mail",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "New user signed in with SSO",
+            "message": "New user signed in with SSO",
+            "translation": "Nouvel utilisateur connecté avec le SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "{AccountEmail} signed in to the organization «{TenantName}» for the first time. A user account was created automatically.",
+            "message": "{AccountEmail} signed in to the organization «{TenantName}» for the first time. A user account was created automatically.",
+            "translation": "{AccountEmail} s'est connecté à l'organisation «{TenantName}» pour la première fois. Un compte utilisateur a été créé automatiquement.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "AccountEmail",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "accountEmail"
+                },
+                {
+                    "id": "TenantName",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "tenantName"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Next, assign the user to a Space.",
+            "message": "Next, assign the user to a Space.",
+            "translation": "Attribuez ensuite un Space à l'utilisateur.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

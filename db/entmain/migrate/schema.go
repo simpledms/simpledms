@@ -195,12 +195,116 @@ var (
 			},
 		},
 	}
+	// SSOConnectionsColumns holds the columns for the "sso_connections" table.
+	SSOConnectionsColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeInt64, Increment: true},
+		{Name: "created_at", Type: field.TypeTime},
+		{Name: "updated_at", Type: field.TypeTime},
+		{Name: "issuer", Type: field.TypeString},
+		{Name: "client_id", Type: field.TypeString},
+		{Name: "client_secret", Type: field.TypeBytes},
+		{Name: "verified_at", Type: field.TypeTime, Nullable: true},
+		{Name: "is_required", Type: field.TypeBool, Default: false},
+		{Name: "user_creation_domains", Type: field.TypeJSON, Default: "[]"},
+		{Name: "created_by", Type: field.TypeInt64, Nullable: true},
+		{Name: "updated_by", Type: field.TypeInt64, Nullable: true},
+		{Name: "tenant_id", Type: field.TypeInt64, Unique: true},
+	}
+	// SSOConnectionsTable holds the schema information for the "sso_connections" table.
+	SSOConnectionsTable = &schema.Table{
+		Name:       "sso_connections",
+		Columns:    SSOConnectionsColumns,
+		PrimaryKey: []*schema.Column{SSOConnectionsColumns[0]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "sso_connections_accounts_creator",
+				Columns:    []*schema.Column{SSOConnectionsColumns[9]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "sso_connections_accounts_updater",
+				Columns:    []*schema.Column{SSOConnectionsColumns[10]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "sso_connections_tenants_sso_connection",
+				Columns:    []*schema.Column{SSOConnectionsColumns[11]},
+				RefColumns: []*schema.Column{TenantsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+		},
+	}
+	// SSOIdentitiesColumns holds the columns for the "sso_identities" table.
+	SSOIdentitiesColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeInt64, Increment: true},
+		{Name: "created_at", Type: field.TypeTime},
+		{Name: "updated_at", Type: field.TypeTime},
+		{Name: "subject", Type: field.TypeString, Nullable: true},
+		{Name: "last_used_at", Type: field.TypeTime, Nullable: true},
+		{Name: "sso_connection_id", Type: field.TypeInt64},
+		{Name: "created_by", Type: field.TypeInt64, Nullable: true},
+		{Name: "updated_by", Type: field.TypeInt64, Nullable: true},
+		{Name: "account_id", Type: field.TypeInt64},
+	}
+	// SSOIdentitiesTable holds the schema information for the "sso_identities" table.
+	SSOIdentitiesTable = &schema.Table{
+		Name:       "sso_identities",
+		Columns:    SSOIdentitiesColumns,
+		PrimaryKey: []*schema.Column{SSOIdentitiesColumns[0]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "sso_identities_sso_connections_identities",
+				Columns:    []*schema.Column{SSOIdentitiesColumns[5]},
+				RefColumns: []*schema.Column{SSOConnectionsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "sso_identities_accounts_creator",
+				Columns:    []*schema.Column{SSOIdentitiesColumns[6]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "sso_identities_accounts_updater",
+				Columns:    []*schema.Column{SSOIdentitiesColumns[7]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "sso_identities_accounts_account",
+				Columns:    []*schema.Column{SSOIdentitiesColumns[8]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+		},
+		Indexes: []*schema.Index{
+			{
+				Name:    "ssoidentity_sso_connection_id_subject",
+				Unique:  true,
+				Columns: []*schema.Column{SSOIdentitiesColumns[5], SSOIdentitiesColumns[3]},
+			},
+			{
+				Name:    "ssoidentity_sso_connection_id_account_id",
+				Unique:  true,
+				Columns: []*schema.Column{SSOIdentitiesColumns[5], SSOIdentitiesColumns[8]},
+			},
+			{
+				Name:    "ssoidentity_account_id",
+				Unique:  false,
+				Columns: []*schema.Column{SSOIdentitiesColumns[8]},
+			},
+		},
+	}
 	// SessionsColumns holds the columns for the "sessions" table.
 	SessionsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeInt64, Increment: true},
 		{Name: "value", Type: field.TypeString, Unique: true},
 		{Name: "is_temporary_session", Type: field.TypeBool},
 		{Name: "expires_at", Type: field.TypeTime},
+		{Name: "is_sso_session", Type: field.TypeBool, Nullable: true},
+		{Name: "sso_check_due_at", Type: field.TypeTime, Nullable: true},
 		{Name: "deletable_at", Type: field.TypeTime},
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
@@ -214,7 +318,7 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "sessions_accounts_account",
-				Columns:    []*schema.Column{SessionsColumns[7]},
+				Columns:    []*schema.Column{SessionsColumns[9]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
@@ -223,12 +327,12 @@ var (
 			{
 				Name:    "session_account_id",
 				Unique:  false,
-				Columns: []*schema.Column{SessionsColumns[7]},
+				Columns: []*schema.Column{SessionsColumns[9]},
 			},
 			{
 				Name:    "session_deletable_at",
 				Unique:  false,
-				Columns: []*schema.Column{SessionsColumns[4]},
+				Columns: []*schema.Column{SessionsColumns[6]},
 			},
 		},
 	}
@@ -626,6 +730,8 @@ var (
 		McpCredentialsTable,
 		MailsTable,
 		PasskeyCredentialsTable,
+		SSOConnectionsTable,
+		SSOIdentitiesTable,
 		SessionsTable,
 		SystemConfigsTable,
 		TemporaryFilesTable,
@@ -645,6 +751,13 @@ func init() {
 	PasskeyCredentialsTable.ForeignKeys[0].RefTable = AccountsTable
 	PasskeyCredentialsTable.ForeignKeys[1].RefTable = AccountsTable
 	PasskeyCredentialsTable.ForeignKeys[2].RefTable = AccountsTable
+	SSOConnectionsTable.ForeignKeys[0].RefTable = AccountsTable
+	SSOConnectionsTable.ForeignKeys[1].RefTable = AccountsTable
+	SSOConnectionsTable.ForeignKeys[2].RefTable = TenantsTable
+	SSOIdentitiesTable.ForeignKeys[0].RefTable = SSOConnectionsTable
+	SSOIdentitiesTable.ForeignKeys[1].RefTable = AccountsTable
+	SSOIdentitiesTable.ForeignKeys[2].RefTable = AccountsTable
+	SSOIdentitiesTable.ForeignKeys[3].RefTable = AccountsTable
 	SessionsTable.ForeignKeys[0].RefTable = AccountsTable
 	SystemConfigsTable.ForeignKeys[0].RefTable = AccountsTable
 	SystemConfigsTable.ForeignKeys[1].RefTable = AccountsTable

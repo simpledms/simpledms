@@ -22,6 +22,10 @@ const (
 	FieldIsTemporarySession = "is_temporary_session"
 	// FieldExpiresAt holds the string denoting the expires_at field in the database.
 	FieldExpiresAt = "expires_at"
+	// FieldIsSSOSession holds the string denoting the is_sso_session field in the database.
+	FieldIsSSOSession = "is_sso_session"
+	// FieldSSOCheckDueAt holds the string denoting the sso_check_due_at field in the database.
+	FieldSSOCheckDueAt = "sso_check_due_at"
 	// FieldDeletableAt holds the string denoting the deletable_at field in the database.
 	FieldDeletableAt = "deletable_at"
 	// FieldCreatedAt holds the string denoting the created_at field in the database.
@@ -48,6 +52,8 @@ var Columns = []string{
 	FieldAccountID,
 	FieldIsTemporarySession,
 	FieldExpiresAt,
+	FieldIsSSOSession,
+	FieldSSOCheckDueAt,
 	FieldDeletableAt,
 	FieldCreatedAt,
 	FieldUpdatedAt,
@@ -98,6 +104,16 @@ func ByIsTemporarySession(opts ...sql.OrderTermOption) OrderOption {
 // ByExpiresAt orders the results by the expires_at field.
 func ByExpiresAt(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldExpiresAt, opts...).ToFunc()
+}
+
+// ByIsSSOSession orders the results by the is_sso_session field.
+func ByIsSSOSession(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldIsSSOSession, opts...).ToFunc()
+}
+
+// BySSOCheckDueAt orders the results by the sso_check_due_at field.
+func BySSOCheckDueAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSSOCheckDueAt, opts...).ToFunc()
 }
 
 // ByDeletableAt orders the results by the deletable_at field.

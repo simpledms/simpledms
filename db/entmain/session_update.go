@@ -71,6 +71,26 @@ func (_u *SessionUpdate) SetNillableExpiresAt(v *time.Time) *SessionUpdate {
 	return _u
 }
 
+// SetSSOCheckDueAt sets the "sso_check_due_at" field.
+func (_u *SessionUpdate) SetSSOCheckDueAt(v time.Time) *SessionUpdate {
+	_u.mutation.SetSSOCheckDueAt(v)
+	return _u
+}
+
+// SetNillableSSOCheckDueAt sets the "sso_check_due_at" field if the given value is not nil.
+func (_u *SessionUpdate) SetNillableSSOCheckDueAt(v *time.Time) *SessionUpdate {
+	if v != nil {
+		_u.SetSSOCheckDueAt(*v)
+	}
+	return _u
+}
+
+// ClearSSOCheckDueAt clears the value of the "sso_check_due_at" field.
+func (_u *SessionUpdate) ClearSSOCheckDueAt() *SessionUpdate {
+	_u.mutation.ClearSSOCheckDueAt()
+	return _u
+}
+
 // SetDeletableAt sets the "deletable_at" field.
 func (_u *SessionUpdate) SetDeletableAt(v time.Time) *SessionUpdate {
 	_u.mutation.SetDeletableAt(v)
@@ -167,6 +187,15 @@ func (_u *SessionUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.ExpiresAt(); ok {
 		_spec.SetField(session.FieldExpiresAt, field.TypeTime, value)
 	}
+	if _u.mutation.IsSSOSessionCleared() {
+		_spec.ClearField(session.FieldIsSSOSession, field.TypeBool)
+	}
+	if value, ok := _u.mutation.SSOCheckDueAt(); ok {
+		_spec.SetField(session.FieldSSOCheckDueAt, field.TypeTime, value)
+	}
+	if _u.mutation.SSOCheckDueAtCleared() {
+		_spec.ClearField(session.FieldSSOCheckDueAt, field.TypeTime)
+	}
 	if value, ok := _u.mutation.DeletableAt(); ok {
 		_spec.SetField(session.FieldDeletableAt, field.TypeTime, value)
 	}
@@ -234,6 +263,26 @@ func (_u *SessionUpdateOne) SetNillableExpiresAt(v *time.Time) *SessionUpdateOne
 	if v != nil {
 		_u.SetExpiresAt(*v)
 	}
+	return _u
+}
+
+// SetSSOCheckDueAt sets the "sso_check_due_at" field.
+func (_u *SessionUpdateOne) SetSSOCheckDueAt(v time.Time) *SessionUpdateOne {
+	_u.mutation.SetSSOCheckDueAt(v)
+	return _u
+}
+
+// SetNillableSSOCheckDueAt sets the "sso_check_due_at" field if the given value is not nil.
+func (_u *SessionUpdateOne) SetNillableSSOCheckDueAt(v *time.Time) *SessionUpdateOne {
+	if v != nil {
+		_u.SetSSOCheckDueAt(*v)
+	}
+	return _u
+}
+
+// ClearSSOCheckDueAt clears the value of the "sso_check_due_at" field.
+func (_u *SessionUpdateOne) ClearSSOCheckDueAt() *SessionUpdateOne {
+	_u.mutation.ClearSSOCheckDueAt()
 	return _u
 }
 
@@ -362,6 +411,15 @@ func (_u *SessionUpdateOne) sqlSave(ctx context.Context) (_node *Session, err er
 	}
 	if value, ok := _u.mutation.ExpiresAt(); ok {
 		_spec.SetField(session.FieldExpiresAt, field.TypeTime, value)
+	}
+	if _u.mutation.IsSSOSessionCleared() {
+		_spec.ClearField(session.FieldIsSSOSession, field.TypeBool)
+	}
+	if value, ok := _u.mutation.SSOCheckDueAt(); ok {
+		_spec.SetField(session.FieldSSOCheckDueAt, field.TypeTime, value)
+	}
+	if _u.mutation.SSOCheckDueAtCleared() {
+		_spec.ClearField(session.FieldSSOCheckDueAt, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DeletableAt(); ok {
 		_spec.SetField(session.FieldDeletableAt, field.TypeTime, value)

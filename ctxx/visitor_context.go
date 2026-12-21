@@ -27,8 +27,10 @@ type VisitorContext struct {
 	IsTWA         bool
 	// IsTemporarySession is true for setup sessions that have restricted navigation.
 	IsTemporarySession bool
-	LanguageBCP47      string // used in widgets
-	Location           *time.Location
+	// IsSSOSession is true if the organization's identity provider signed the account in.
+	IsSSOSession  bool
+	LanguageBCP47 string // used in widgets
+	Location      *time.Location
 	// also stored in system config
 	CommercialLicenseEnabled bool
 }

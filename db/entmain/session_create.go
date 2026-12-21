@@ -45,6 +45,34 @@ func (_c *SessionCreate) SetExpiresAt(v time.Time) *SessionCreate {
 	return _c
 }
 
+// SetIsSSOSession sets the "is_sso_session" field.
+func (_c *SessionCreate) SetIsSSOSession(v bool) *SessionCreate {
+	_c.mutation.SetIsSSOSession(v)
+	return _c
+}
+
+// SetNillableIsSSOSession sets the "is_sso_session" field if the given value is not nil.
+func (_c *SessionCreate) SetNillableIsSSOSession(v *bool) *SessionCreate {
+	if v != nil {
+		_c.SetIsSSOSession(*v)
+	}
+	return _c
+}
+
+// SetSSOCheckDueAt sets the "sso_check_due_at" field.
+func (_c *SessionCreate) SetSSOCheckDueAt(v time.Time) *SessionCreate {
+	_c.mutation.SetSSOCheckDueAt(v)
+	return _c
+}
+
+// SetNillableSSOCheckDueAt sets the "sso_check_due_at" field if the given value is not nil.
+func (_c *SessionCreate) SetNillableSSOCheckDueAt(v *time.Time) *SessionCreate {
+	if v != nil {
+		_c.SetSSOCheckDueAt(*v)
+	}
+	return _c
+}
+
 // SetDeletableAt sets the "deletable_at" field.
 func (_c *SessionCreate) SetDeletableAt(v time.Time) *SessionCreate {
 	_c.mutation.SetDeletableAt(v)
@@ -204,6 +232,14 @@ func (_c *SessionCreate) createSpec() (*Session, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.ExpiresAt(); ok {
 		_spec.SetField(session.FieldExpiresAt, field.TypeTime, value)
 		_node.ExpiresAt = value
+	}
+	if value, ok := _c.mutation.IsSSOSession(); ok {
+		_spec.SetField(session.FieldIsSSOSession, field.TypeBool, value)
+		_node.IsSSOSession = value
+	}
+	if value, ok := _c.mutation.SSOCheckDueAt(); ok {
+		_spec.SetField(session.FieldSSOCheckDueAt, field.TypeTime, value)
+		_node.SSOCheckDueAt = &value
 	}
 	if value, ok := _c.mutation.DeletableAt(); ok {
 		_spec.SetField(session.FieldDeletableAt, field.TypeTime, value)

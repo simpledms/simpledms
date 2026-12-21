@@ -22,11 +22,13 @@ func (qq *UserContextMenuWidget) Widget(
 	ctx ctxx.Context,
 	userx *enttenant.User,
 	isOwningTenantAssignment bool,
+	isLinkedToSSO bool,
 ) *widget.Menu {
 	if ctx.TenantCtx().User.Role != tenantrole.Owner {
 		return nil
 	}
-	if userx.AccountID == ctx.MainCtx().Account.ID {
+	isOwnUser := userx.AccountID == ctx.MainCtx().Account.ID
+	if isOwnUser && !isLinkedToSSO {
 		return nil
 	}
 
@@ -42,18 +44,34 @@ func (qq *UserContextMenuWidget) Widget(
 		).String(ctx)
 	}
 
-	return &widget.Menu{
-		Items: []*widget.MenuItem{
-			{
-				LeadingIcon: icon,
-				Label:       label,
-				HTMXAttrs: widget.HTMXAttrs{
-					HxPost:    qq.actions.DeleteUserCmd.Endpoint(),
-					HxSwap:    "none",
-					HxVals:    util.JSON(qq.actions.DeleteUserCmd.Data(userx.PublicID.String())),
-					HxConfirm: hxConfirm,
-				},
+	var items []*widget.MenuItem
+	if isLinkedToSSO {
+		items = append(items, &widget.MenuItem{
+			LeadingIcon: "link_off",
+			Label:       widget.T("Reset SSO link"),
+			HTMXAttrs: widget.HTMXAttrs{
+				HxPost: qq.actions.ResetSSOLinkCmd.Endpoint(),
+				HxSwap: "none",
+				HxVals: util.JSON(qq.actions.ResetSSOLinkCmd.Data(userx.PublicID.String())),
+				HxConfirm: widget.T(
+					"Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+				).String(ctx),
 			},
-		},
+		})
 	}
+	if isOwnUser {
+		return &widget.Menu{Items: items}
+	}
+	items = append(items, &widget.MenuItem{
+		LeadingIcon: icon,
+		Label:       label,
+		HTMXAttrs: widget.HTMXAttrs{
+			HxPost:    qq.actions.DeleteUserCmd.Endpoint(),
+			HxSwap:    "none",
+			HxVals:    util.JSON(qq.actions.DeleteUserCmd.Data(userx.PublicID.String())),
+			HxConfirm: hxConfirm,
+		},
+	})
+
+	return &widget.Menu{Items: items}
 }

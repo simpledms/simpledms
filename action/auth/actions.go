@@ -7,13 +7,16 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/e"
 )
 
 type Actions struct {
 	SignInPage                *SignInPage
+	OrganizationSignInPage    *OrganizationSignInPage
 	SignInCmd                 *SignInCmd
+	SSOSignInCmd              *SSOSignInCmd
 	SignOutCmd                *SignOutCmd
 	ResetPasswordCmd          *ResetPasswordCmd
 	ChangePasswordCmd         *ChangePasswordCmd
@@ -43,13 +46,16 @@ func NewActions(infra *common.Infra) *Actions {
 		infra.SystemConfig().WebAuthnRPID(),
 		infra.SystemConfig().WebAuthnRPName(),
 	)
+	connectionService := sso.NewConnectionService()
 	actions := &Actions{}
 
 	*actions = Actions{
 		SignInPage:                NewSignInPage(infra, actions),
+		OrganizationSignInPage:    NewOrganizationSignInPage(infra, connectionService),
 		SignInCmd:                 NewSignInCmd(infra, actions, requestRateLimiter),
-		SignOutCmd:                NewSignOutCmd(infra, actions),
-		ResetPasswordCmd:          NewResetPasswordCmd(infra, actions, requestRateLimiter),
+		SSOSignInCmd:              NewSSOSignInCmd(infra, actions, connectionService, requestRateLimiter),
+		SignOutCmd:                NewSignOutCmd(infra, actions, connectionService),
+		ResetPasswordCmd:          NewResetPasswordCmd(infra, actions, requestRateLimiter, connectionService),
 		ChangePasswordCmd:         NewChangePasswordCmd(infra, actions),
 		SetInitialPasswordCmd:     NewSetInitialPasswordCmd(infra, actions),
 		ClearTemporaryPasswordCmd: NewClearTemporaryPasswordCmd(infra, actions),

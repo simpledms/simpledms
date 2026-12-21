@@ -35,6 +35,7 @@ import (
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/i18n"
 	"github.com/simpledms/simpledms/model/main/common/language"
+	"github.com/simpledms/simpledms/model/main/sso"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 	"github.com/simpledms/simpledms/util/e"
@@ -59,6 +60,7 @@ type Handler struct {
 	devMode           bool
 	i18n              *i18n.I18n
 	credentialService *credentialmodel.CredentialService
+	connectionService *sso.ConnectionService
 	limiter           *webDAVRateLimiter
 	clientLimiter     *webDAVRateLimiter
 	locks             *webDAVLockSystem
@@ -76,6 +78,7 @@ func NewHandler(config Config) *Handler {
 		devMode:           config.DevMode,
 		i18n:              config.I18n,
 		credentialService: credentialmodel.NewCredentialService(),
+		connectionService: sso.NewConnectionService(),
 		limiter:           newWebDAVRateLimiter(4096),
 		clientLimiter:     newWebDAVClientRateLimiter(4096),
 		locks:             newWebDAVLockSystem(),
@@ -182,7 +185,11 @@ func (qq *Handler) authorizeWebDAVEndpoint(
 		if errors.Is(err, errWebDAVTenantInMaintenance) {
 			status = http.StatusServiceUnavailable
 		}
-		writeWebDAVText(rw, status, http.StatusText(status))
+		message := http.StatusText(status)
+		if errors.Is(err, errWebDAVConfirmationOutdated) {
+			message = errWebDAVConfirmationOutdated.msg
+		}
+		writeWebDAVText(rw, status, message)
 		return "", false
 	}
 	qq.credentialService.TouchLastUsed(
@@ -370,6 +377,13 @@ func (qq *Handler) webDAVSpaceContext(
 		return nil, nil, err
 	}
 	if err := webDAVTenantAvailability(tenantx); err != nil {
+		return nil, nil, err
+	}
+	err = qq.connectionService.EnsureCredentialsAllowed(ctx, mainTx, credentialx.AccountID)
+	if errors.Is(err, sso.ErrConfirmationOutdated) {
+		return nil, nil, errWebDAVConfirmationOutdated
+	}
+	if err != nil {
 		return nil, nil, err
 	}
 	tenantDB, err := qq.tenantDBs.LoadOrOpen(tenantx)
@@ -625,6 +639,13 @@ func (qq *Handler) webDAVCleanupTenantTx(
 var errWebDAVTenantInMaintenance = webDAVStatusError{
 	status: http.StatusServiceUnavailable,
 	msg:    "tenant in maintenance mode",
+}
+
+// errWebDAVConfirmationOutdated pauses a credential until its user signs in with SSO again. It is
+// not a 401, because clients would ask for another password.
+var errWebDAVConfirmationOutdated = webDAVStatusError{
+	status: http.StatusForbidden,
+	msg:    "Please sign in to SimpleDMS with SSO. This credential works again afterwards.",
 }
 
 func webDAVTenantAvailability(tenantx *entmain.Tenant) error {

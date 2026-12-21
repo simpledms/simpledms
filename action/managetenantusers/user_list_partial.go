@@ -10,6 +10,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/model/main/sso"
 	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
@@ -17,16 +18,22 @@ import (
 )
 
 type UserListPartial struct {
-	infra   *common.Infra
-	actions *Actions
+	infra             *common.Infra
+	actions           *Actions
+	connectionService *sso.ConnectionService
 	*actionx.Config
 }
 
-func NewUserListPartial(infra *common.Infra, actions *Actions) *UserListPartial {
+func NewUserListPartial(
+	infra *common.Infra,
+	actions *Actions,
+	connectionService *sso.ConnectionService,
+) *UserListPartial {
 	return &UserListPartial{
-		infra:   infra,
-		actions: actions,
-		Config:  actionx.NewConfig("user-list-partial", true),
+		infra:             infra,
+		actions:           actions,
+		connectionService: connectionService,
+		Config:            actionx.NewConfig("user-list-partial", true),
 	}
 }
 
@@ -65,6 +72,14 @@ func (qq *UserListPartial) Widget(ctx ctxx.Context, state *UserListPartialState)
 			}
 		}
 	}
+	isLinkedByAccountID, err := qq.connectionService.LinkedAccountIDs(
+		ctx,
+		ctx.MainCtx().MainTx,
+		ctx.TenantCtx().Tenant.ID,
+	)
+	if err != nil {
+		log.Println(err)
+	}
 	for _, userx := range users {
 		userm := usermodel.NewUser(userx)
 		isOwningTenantAssignment := isOwningTenantByAccountID[userx.AccountID]
@@ -88,6 +103,7 @@ func (qq *UserListPartial) Widget(ctx ctxx.Context, state *UserListPartialState)
 				ctx,
 				userx,
 				isOwningTenantAssignment,
+				isLinkedByAccountID[userx.AccountID],
 			),
 		})
 	}
@@ -100,6 +116,7 @@ func (qq *UserListPartial) Widget(ctx ctxx.Context, state *UserListPartialState)
 			HxTrigger: event.HxTrigger(
 				event.UserCreated,
 				event.UserDeleted,
+				event.AccountUpdated,
 			),
 			HxPost:   qq.Endpoint(),
 			HxTarget: "#" + qq.id(),

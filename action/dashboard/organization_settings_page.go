@@ -1,8 +1,12 @@
 package dashboard
 
 import (
+	"errors"
+	"log"
 	"net/url"
+	"strings"
 
+	"github.com/simpledms/simpledms/action/auth"
 	acommon "github.com/simpledms/simpledms/action/common"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
@@ -10,6 +14,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	accountmodel "github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/model/main/sso"
 	tenantmodel "github.com/simpledms/simpledms/model/main/tenant"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
@@ -43,6 +48,7 @@ func (qq *OrganizationSettingsPage) Handler(
 	if err := autil.RequireTenantOwner(ctx); err != nil {
 		return err
 	}
+	auth.AddSSONotice(rw, req)
 	return qq.Render(rw, req, ctx, qq.infra, "Settings", qq.Widget(ctx))
 }
 
@@ -64,8 +70,12 @@ func (qq *OrganizationSettingsPage) Widget(ctx ctxx.Context) renderable.Renderab
 				},
 				GapY: true,
 				HTMXAttrs: widget.HTMXAttrs{
-					HxGet:     route2.OrganizationSettings(tenantID),
-					HxTrigger: event.HxTrigger(event.AccountUpdated, event.OrganizationPlanChanged),
+					HxGet: route2.OrganizationSettings(tenantID),
+					HxTrigger: event.HxTrigger(
+						event.AccountUpdated,
+						event.OrganizationPlanChanged,
+						event.SSOConnectionChanged,
+					),
 					HxTarget:  "#organizationSettings",
 					HxSelect:  "#organizationSettings",
 					HxSwap:    "outerHTML",
@@ -106,6 +116,10 @@ func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
 				Actions:  []*widget.Button{button},
 			}},
 		})
+	}
+
+	if grid, ok := qq.ssoGrid(ctx); ok {
+		grids = append(grids, grid)
 	}
 
 	var actions []widget.IWidget
@@ -188,6 +202,245 @@ func (qq *OrganizationSettingsPage) passkeyEnforcementBtn(
 			HxSwap:    "none",
 		},
 	}, true
+}
+
+// ssoGrid shows the connection to the organization's identity provider. The redirect URI is
+// shown before the setup, because the provider asks for it first.
+func (qq *OrganizationSettingsPage) ssoGrid(ctx ctxx.Context) (*widget.Grid, bool) {
+	tenantCtx := ctx.TenantCtx()
+	if !tenantmodel.NewTenant(tenantCtx.Tenant).IsInitialized() {
+		return nil, false
+	}
+	connection, err := sso.NewConnectionService().ByTenantID(ctx, ctx.MainCtx().MainTx, tenantCtx.Tenant.ID)
+	isConfigured := err == nil
+	if err != nil && !errors.Is(err, sso.ErrNotConfigured) {
+		log.Println(err)
+		return nil, false
+	}
+
+	systemConfig := qq.infra.SystemConfig()
+	values := []widget.IWidget{
+		credentialValue(ctx, "Redirect URI", systemConfig.AbsoluteURL(route2.SSOCallback(tenantCtx.TenantID))),
+	}
+	grid := &widget.Grid{
+		Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Single sign-on (SSO)")),
+	}
+	card := &widget.Card{
+		Style:   widget.CardStyleFilled,
+		Subhead: widget.T("OpenID Connect"),
+	}
+	cards := []*widget.Card{card}
+
+	if !isConfigured {
+		grid.Children = cards
+		card.Headline = widget.H(widget.HeadingTypeTitleLg, widget.T("Not set up"))
+		card.Content = &widget.Column{GapYSize: widget.Gap4, AutoHeight: true, NoOverflowHidden: true, Children: values}
+		card.Actions = []*widget.Button{qq.saveSSOConnectionBtn(widget.T("Set up SSO"), "", "")}
+		return grid, true
+	}
+
+	values = append([]widget.IWidget{credentialValue(ctx, "Issuer", connection.Issuer)}, values...)
+	if connection.VerifiedAt != nil {
+		values = append(values, credentialValue(
+			ctx,
+			"Sign-in page",
+			systemConfig.AbsoluteURL(route2.OrganizationSignInPage(tenantCtx.TenantID)),
+		))
+	}
+	card.Headline = widget.H(widget.HeadingTypeTitleLg, ssoStatusText(connection))
+	card.Content = &widget.Column{GapYSize: widget.Gap4, AutoHeight: true, NoOverflowHidden: true, Children: values}
+	card.Actions = []*widget.Button{
+		qq.saveSSOConnectionBtn(widget.T("Edit"), connection.Issuer, connection.ClientID),
+	}
+
+	if connection.VerifiedAt != nil && !connection.IsRequired {
+		card.SupportingText = widget.T(
+			"Users can use a password until they sign in with SSO for the first time. Owners can always use one.",
+		)
+	}
+
+	actions := []widget.IWidget{
+		&widget.Link{
+			Href: route2.SSOSignIn(tenantCtx.TenantID),
+			// The provider's page cannot be loaded by HTMX.
+			HTMXAttrs: widget.HTMXAttrs{HxBoost: "false"},
+			Child: &widget.Button{
+				Label:     widget.T("Test connection"),
+				StyleType: widget.ButtonStyleTypeOutlined,
+			},
+		},
+	}
+	if connection.IsRequired {
+		actions = append(actions, qq.toggleSSORequirementBtn(ctx, true))
+	}
+	switch {
+	case connection.VerifiedAt == nil:
+		supportingText := widget.T(
+			"Users can sign in with SSO after you have tested the connection successfully.",
+		)
+		if connection.IsRequired {
+			// The provider was changed.
+			supportingText = widget.T(
+				"SSO is still required. Only owners can sign in until you have tested the connection successfully.",
+			)
+		}
+		cards = append(cards, &widget.Card{
+			Style:          widget.CardStyleFilled,
+			Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("Test the connection")),
+			SupportingText: supportingText,
+		})
+	case connection.IsRequired:
+	case ctx.MainCtx().Account.PasskeyLoginEnabled:
+		actions = append(actions, qq.toggleSSORequirementBtn(ctx, false))
+	default:
+		cards = append(cards, &widget.Card{
+			Style:    widget.CardStyleFilled,
+			Headline: widget.H(widget.HeadingTypeTitleLg, widget.T("Require SSO")),
+			SupportingText: widget.T(
+				"Register a passkey for your account first. You need it to sign in if the identity provider fails.",
+			),
+			Actions: []*widget.Button{
+				qq.actions.DashboardCardsPartial.registerPasskeyBtn(ctx, widget.ButtonStyleTypeOutlined),
+			},
+		})
+	}
+	grid.Children = append(cards, qq.ssoUserCreationCard(connection), qq.ssoOffboardingCard(ctx))
+	grid.Actions = &widget.Row{
+		Wrap:     true,
+		Children: append(actions, qq.deleteSSOConnectionBtn(ctx)),
+	}
+	return grid, true
+}
+
+func (qq *OrganizationSettingsPage) ssoUserCreationCard(connection *entmain.SSOConnection) *widget.Card {
+	card := &widget.Card{
+		Style:    widget.CardStyleFilled,
+		Subhead:  widget.T("New users"),
+		Headline: widget.H(widget.HeadingTypeTitleLg, widget.T("Created by owners")),
+	}
+	if len(connection.UserCreationDomains) == 0 {
+		card.SupportingText = widget.T(
+			"You can have users created automatically when they sign in with SSO for the first time.",
+		)
+		if qq.infra.SystemConfig().IsSaaSModeEnabled() {
+			card.SupportingText = widget.T(
+				"You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.",
+			)
+		}
+		card.Actions = []*widget.Button{
+			qq.ssoUserCreationBtn(widget.T("Create users automatically"), connection.UserCreationDomains),
+		}
+		return card
+	}
+
+	card.Headline = widget.H(widget.HeadingTypeTitleLg, widget.T("Created automatically"))
+	card.SupportingText = widget.Tf(
+		"Users with the email domain %s are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
+		strings.Join(connection.UserCreationDomains, ", "),
+	)
+	card.Actions = []*widget.Button{
+		qq.ssoUserCreationBtn(widget.T("Edit"), connection.UserCreationDomains),
+		{
+			Label:     widget.T("Turn off"),
+			StyleType: widget.ButtonStyleTypeOutlined,
+			HTMXAttrs: widget.HTMXAttrs{
+				HxPost: qq.actions.SetSSOUserCreationCmd.Endpoint(),
+				HxVals: util.JSON(qq.actions.SetSSOUserCreationCmd.Data(nil)),
+				HxSwap: "none",
+			},
+		},
+	}
+	return card
+}
+
+func (qq *OrganizationSettingsPage) ssoUserCreationBtn(label *widget.Text, emailDomains []string) *widget.Button {
+	return &widget.Button{
+		Label:     label,
+		StyleType: widget.ButtonStyleTypeOutlined,
+		HTMXAttrs: qq.actions.SetSSOUserCreationCmd.ModalLinkAttrs(
+			qq.actions.SetSSOUserCreationCmd.Data(emailDomains),
+			"",
+		),
+	}
+}
+
+// ssoOffboardingCard tells owners what disabling a user at the provider does not do.
+func (qq *OrganizationSettingsPage) ssoOffboardingCard(ctx ctxx.Context) *widget.Card {
+	return &widget.Card{
+		Style:    widget.CardStyleFilled,
+		Subhead:  widget.T("Users who leave"),
+		Headline: widget.H(widget.HeadingTypeTitleLg, widget.T("Delete them in SimpleDMS, too")),
+		SupportingText: widget.Tf(
+			"Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to %d days. Owners, and users who can still use a password, keep access until you delete them.",
+			sso.CredentialConfirmationDays,
+		),
+		Actions: []*widget.Button{{
+			Label:     widget.T("Manage users"),
+			StyleType: widget.ButtonStyleTypeOutlined,
+			HTMXAttrs: widget.HTMXAttrs{
+				HxGet: route2.ManageUsersOfTenant(ctx.TenantCtx().TenantID),
+			},
+		}},
+	}
+}
+
+func ssoStatusText(connection *entmain.SSOConnection) *widget.Text {
+	switch {
+	case connection.VerifiedAt == nil:
+		return widget.T("Not tested")
+	case connection.IsRequired:
+		return widget.T("Required")
+	default:
+		return widget.T("Optional")
+	}
+}
+
+func (qq *OrganizationSettingsPage) saveSSOConnectionBtn(label *widget.Text, issuer, clientID string) *widget.Button {
+	return &widget.Button{
+		Label:     label,
+		StyleType: widget.ButtonStyleTypeOutlined,
+		HTMXAttrs: qq.actions.SaveSSOConnectionCmd.ModalLinkAttrs(
+			qq.actions.SaveSSOConnectionCmd.Data(issuer, clientID),
+			"",
+		),
+	}
+}
+
+func (qq *OrganizationSettingsPage) toggleSSORequirementBtn(ctx ctxx.Context, isRequired bool) *widget.Button {
+	label := widget.T("Require SSO")
+	confirmText := widget.Tf(
+		"Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last %d days, until they do. Owners can still use a passkey and keep their credentials.",
+		sso.CredentialConfirmationDays,
+	)
+	if isRequired {
+		label = widget.T("Make SSO optional")
+		confirmText = widget.T("Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.")
+	}
+	return &widget.Button{
+		Label:     label,
+		StyleType: widget.ButtonStyleTypeOutlined,
+		HTMXAttrs: widget.HTMXAttrs{
+			HxPost:    qq.actions.ToggleSSORequirementCmd.Endpoint(),
+			HxVals:    util.JSON(qq.actions.ToggleSSORequirementCmd.Data(!isRequired)),
+			HxConfirm: confirmText.String(ctx),
+			HxSwap:    "none",
+		},
+	}
+}
+
+func (qq *OrganizationSettingsPage) deleteSSOConnectionBtn(ctx ctxx.Context) *widget.Button {
+	return &widget.Button{
+		Label:     widget.T("Remove SSO"),
+		StyleType: widget.ButtonStyleTypeOutlined,
+		HTMXAttrs: widget.HTMXAttrs{
+			HxPost: qq.actions.DeleteSSOConnectionCmd.Endpoint(),
+			HxVals: util.JSON(qq.actions.DeleteSSOConnectionCmd.Data()),
+			HxConfirm: widget.T(
+				"Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+			).String(ctx),
+			HxSwap: "none",
+		},
+	}
 }
 
 func (qq *OrganizationSettingsPage) deleteTenantBtn(

@@ -1042,6 +1042,10 @@ func (qq *Server) registerCoreRoutes(
 	// restful for default CRUD on main resource? falls apart quickly, see AddConsumption
 
 	router.registerSignInPage(actions.Auth.SignInPage.Handler)
+	router.RegisterOrganizationSignInPage(
+		route2.OrganizationSignInPageRoute(),
+		actions.Auth.OrganizationSignInPage.Handler,
+	)
 
 	// TODO find a better way to handle paths
 	// TODO in TTx or not necessary because read only?

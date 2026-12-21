@@ -81,6 +81,8 @@ const (
 	EdgeDeleter = "deleter"
 	// EdgeAccounts holds the string denoting the accounts edge name in mutations.
 	EdgeAccounts = "accounts"
+	// EdgeSSOConnection holds the string denoting the sso_connection edge name in mutations.
+	EdgeSSOConnection = "sso_connection"
 	// EdgeAccountAssignment holds the string denoting the account_assignment edge name in mutations.
 	EdgeAccountAssignment = "account_assignment"
 	// Table holds the table name of the tenant in the database.
@@ -111,6 +113,13 @@ const (
 	// AccountsInverseTable is the table name for the Account entity.
 	// It exists in this package in order to avoid circular dependency with the "account" package.
 	AccountsInverseTable = "accounts"
+	// SSOConnectionTable is the table that holds the sso_connection relation/edge.
+	SSOConnectionTable = "sso_connections"
+	// SSOConnectionInverseTable is the table name for the SSOConnection entity.
+	// It exists in this package in order to avoid circular dependency with the "ssoconnection" package.
+	SSOConnectionInverseTable = "sso_connections"
+	// SSOConnectionColumn is the table column denoting the sso_connection relation/edge.
+	SSOConnectionColumn = "tenant_id"
 	// AccountAssignmentTable is the table that holds the account_assignment relation/edge.
 	AccountAssignmentTable = "tenant_account_assignments"
 	// AccountAssignmentInverseTable is the table name for the TenantAccountAssignment entity.
@@ -399,6 +408,13 @@ func ByAccounts(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
 	}
 }
 
+// BySSOConnectionField orders the results by sso_connection field.
+func BySSOConnectionField(field string, opts ...sql.OrderTermOption) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborTerms(s, newSSOConnectionStep(), sql.OrderByField(field, opts...))
+	}
+}
+
 // ByAccountAssignmentCount orders the results by account_assignment count.
 func ByAccountAssignmentCount(opts ...sql.OrderTermOption) OrderOption {
 	return func(s *sql.Selector) {
@@ -438,6 +454,13 @@ func newAccountsStep() *sqlgraph.Step {
 		sqlgraph.From(Table, FieldID),
 		sqlgraph.To(AccountsInverseTable, FieldID),
 		sqlgraph.Edge(sqlgraph.M2M, true, AccountsTable, AccountsPrimaryKey...),
+	)
+}
+func newSSOConnectionStep() *sqlgraph.Step {
+	return sqlgraph.NewStep(
+		sqlgraph.From(Table, FieldID),
+		sqlgraph.To(SSOConnectionInverseTable, FieldID),
+		sqlgraph.Edge(sqlgraph.O2O, false, SSOConnectionTable, SSOConnectionColumn),
 	)
 }
 func newAccountAssignmentStep() *sqlgraph.Step {

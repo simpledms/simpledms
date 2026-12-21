@@ -1540,6 +1540,29 @@ func HasAccountsWith(preds ...predicate.Account) predicate.Tenant {
 	})
 }
 
+// HasSSOConnection applies the HasEdge predicate on the "sso_connection" edge.
+func HasSSOConnection() predicate.Tenant {
+	return predicate.Tenant(func(s *sql.Selector) {
+		step := sqlgraph.NewStep(
+			sqlgraph.From(Table, FieldID),
+			sqlgraph.Edge(sqlgraph.O2O, false, SSOConnectionTable, SSOConnectionColumn),
+		)
+		sqlgraph.HasNeighbors(s, step)
+	})
+}
+
+// HasSSOConnectionWith applies the HasEdge predicate on the "sso_connection" edge with a given conditions (other predicates).
+func HasSSOConnectionWith(preds ...predicate.SSOConnection) predicate.Tenant {
+	return predicate.Tenant(func(s *sql.Selector) {
+		step := newSSOConnectionStep()
+		sqlgraph.HasNeighborsWith(s, step, func(s *sql.Selector) {
+			for _, p := range preds {
+				p(s)
+			}
+		})
+	})
+}
+
 // HasAccountAssignment applies the HasEdge predicate on the "account_assignment" edge.
 func HasAccountAssignment() predicate.Tenant {
 	return predicate.Tenant(func(s *sql.Selector) {

@@ -17,6 +17,7 @@ const (
 
 	AccountUpdated                Event = "accountUpdated"
 	OrganizationPlanChanged       Event = "organizationPlanChanged"
+	SSOConnectionChanged          Event = "ssoConnectionChanged"
 	AccountDeleted                Event = "accountDeleted"
 	WebDAVCredentialFilterChanged Event = "webDAVCredentialFilterChanged"
 	MCPCredentialFilterChanged    Event = "mcpCredentialFilterChanged"

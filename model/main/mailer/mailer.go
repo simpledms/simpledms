@@ -85,6 +85,42 @@ func (qq *Mailer) CreateUser(
 	qq.queueMail(ctx, accountx, subject, template)
 }
 
+// CreateSSOUser invites a user whose organization requires SSO, so there is no password.
+func (qq *Mailer) CreateSSOUser(ctx ctxx.Context, accountx *entmain.Account, ssoSignInURL string) {
+	subject := wx.T("Welcome to SimpleDMS").String(ctx)
+	qq.queueMail(ctx, accountx, subject, CreateSSOUserTemplate(ctx, ssoSignInURL))
+}
+
+// SSOUserCreated tells an owner that the identity provider signed in a new user, who has no access
+// to Spaces yet.
+func (qq *Mailer) SSOUserCreated(
+	ctx ctxx.Context,
+	ownerx *entmain.Account,
+	accountEmail string,
+	tenantName string,
+	usersURL string,
+) {
+	ctx = qq.recipientLanguageCtx(ctx, ownerx)
+
+	subject := wx.T("New user signed in with SSO").String(ctx)
+	template := EmailTemplate{
+		Title:   subject,
+		Heading: subject,
+		Content: []ContentBlock{
+			TextBlock{Text: wx.Tf(
+				"%s signed in to the organization «%s» for the first time. A user account was created automatically.",
+				accountEmail,
+				tenantName,
+			).String(ctx)},
+			TextBlock{Text: wx.T("Next, assign the user to a Space.").String(ctx)},
+			ActionLinkBlock{Label: wx.T("Manage users").String(ctx), URL: usersURL},
+		},
+		Footer: wx.T("This is an automated message, please do not reply.").String(ctx),
+	}
+
+	qq.queueMail(ctx, ownerx, subject, template)
+}
+
 // CredentialCreated notifies the credential owner so that an unexpected credential can be revoked.
 func (qq *Mailer) CredentialCreated(
 	ctx ctxx.Context,
@@ -122,7 +158,12 @@ func (qq *Mailer) UserCreated(
 	creatorx *entmain.Account,
 	accountEmail string,
 	tenantName string,
+	isSSORequired bool,
 ) {
+	receivedText := wx.T("The new user received an email with a temporary password.")
+	if isSSORequired {
+		receivedText = wx.T("The new user received an email with the link to sign in with SSO.")
+	}
 	subject := wx.T("New user account created").String(ctx)
 	template := EmailTemplate{
 		Title:   subject,
@@ -133,7 +174,7 @@ func (qq *Mailer) UserCreated(
 				accountEmail,
 				tenantName,
 			).String(ctx)},
-			TextBlock{Text: wx.T("The new user received an email with a temporary password.").String(ctx)},
+			TextBlock{Text: receivedText.String(ctx)},
 			NoteBlock{Text: wx.T(
 				"If you did not create this user account, sign in and delete it immediately.",
 			).String(ctx)},

@@ -235,7 +235,7 @@ func (qq *MCPCredentialListPartial) destinationContent(
 			GapYSize:         widget.Gap3,
 			NoOverflowHidden: true,
 			AutoHeight:       true,
-			Children:         &widget.List{Children: items},
+			Children:         credentialListWithSSOHint(ctx, items),
 		},
 		Toolbar: toolbar,
 	}

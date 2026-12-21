@@ -431,7 +431,7 @@ func (qq *Tenant) AddAccountAssignment(
 	isOwningTenant bool,
 	isDefault bool,
 ) error {
-	_, err := ctx.MainCtx().MainTx.TenantAccountAssignment.Create().
+	_, err := ctx.VisitorCtx().MainTx.TenantAccountAssignment.Create().
 		SetTenantID(qq.Data.ID).
 		SetAccountID(accountm.Data.ID).
 		SetRole(role).

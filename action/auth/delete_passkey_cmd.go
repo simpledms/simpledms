@@ -10,6 +10,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	account2 "github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
@@ -69,6 +70,16 @@ func (qq *DeletePasskeyCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 	passkeyCount := mainCtx.MainTx.PasskeyCredential.Query().
 		Where(passkeycredential.AccountID(mainCtx.Account.ID)).
 		CountX(mainCtx)
+	requirement, err := sso.NewConnectionService().Requirement(mainCtx, mainCtx.MainTx, mainCtx.Account.ID)
+	if err != nil {
+		return err
+	}
+	if requirement.IsSSORequired && requirement.IsOwner && passkeyCount <= 1 {
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
+		)
+	}
 	if isTenantPasskeyRequired && passkeyCount <= 1 {
 		return e.NewHTTPErrorf(
 			http.StatusBadRequest,

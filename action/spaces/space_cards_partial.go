@@ -81,16 +81,19 @@ func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context, state *SpaceCardsPartialSt
 			cards = append(cards, qq.firstSpaceCard(ctx, ctx.TenantCtx().Tenant))
 		} else {
 			headline := widget.T("No Spaces available yet.")
+			description := widget.T("An owner of your organization has to assign you to a Space.")
 			if searchQuery != "" {
 				headline = widget.T("No matches found.")
+				description = nil
 			}
 			return &widget.Container{
 				Widget: widget.Widget[widget.Container]{
 					ID: qq.ID(),
 				},
 				Child: &widget.EmptyState{
-					Icon:     widget.NewIcon("hub"),
-					Headline: headline,
+					Icon:        widget.NewIcon("hub"),
+					Headline:    headline,
+					Description: description,
 				},
 				HTMXAttrs: htmxAttrs,
 			}

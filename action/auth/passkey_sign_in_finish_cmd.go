@@ -67,6 +67,7 @@ func (qq *PasskeySignInFinishCmd) Handler(rw httpx.ResponseWriter, req *httpx.Re
 		req,
 		ctx,
 		accountx,
+		SignInMethodPasskey,
 		false,
 		qq.infra.SystemConfig().IsSaaSModeEnabled(),
 		qq.infra.SystemConfig().AllowInsecureCookies(),

@@ -69,26 +69,7 @@ func CreateUserTemplate(ctx ctxx.Context, tmpPassword string, expiresAt, signInU
 	heading := title
 	footer := wx.T("This is an automated message, please do not reply.").String(ctx)
 
-	accountm := account.NewAccount(ctx.MainCtx().Account)
-
-	content := []ContentBlock{}
-
-	if ctx.IsTenantCtx() {
-		content = append(content,
-			TextBlock{Text: wx.Tf(
-				"«%s» invited you to the tenant «%s».",
-				accountm.Name(),
-				tenant.NewTenant(ctx.TenantCtx().Tenant).Name(),
-			).String(ctx)},
-		)
-	} else {
-		content = append(content,
-			TextBlock{Text: wx.Tf(
-				"«%s» invited you.",
-				accountm.Name(),
-			).String(ctx)},
-		)
-	}
+	content := []ContentBlock{invitationBlock(ctx)}
 
 	/*
 		if customMessage != "" {
@@ -116,4 +97,37 @@ func CreateUserTemplate(ctx ctxx.Context, tmpPassword string, expiresAt, signInU
 		Content: content,
 		Footer:  footer,
 	}
+}
+
+// CreateSSOUserTemplate creates an invitation without a password.
+func CreateSSOUserTemplate(ctx ctxx.Context, ssoSignInURL string) EmailTemplate {
+	title := wx.T("Welcome to SimpleDMS").String(ctx)
+	return EmailTemplate{
+		Title:   title,
+		Heading: title,
+		Content: []ContentBlock{
+			invitationBlock(ctx),
+			TextBlock{Text: wx.T("Sign in with the account of your organization.").String(ctx)},
+			ActionLinkBlock{
+				Label: wx.T("Sign in with SSO").String(ctx),
+				URL:   ssoSignInURL,
+			},
+		},
+		Footer: wx.T("This is an automated message, please do not reply.").String(ctx),
+	}
+}
+
+func invitationBlock(ctx ctxx.Context) TextBlock {
+	accountm := account.NewAccount(ctx.MainCtx().Account)
+	if ctx.IsTenantCtx() {
+		return TextBlock{Text: wx.Tf(
+			"«%s» invited you to the tenant «%s».",
+			accountm.Name(),
+			tenant.NewTenant(ctx.TenantCtx().Tenant).Name(),
+		).String(ctx)}
+	}
+	return TextBlock{Text: wx.Tf(
+		"«%s» invited you.",
+		accountm.Name(),
+	).String(ctx)}
 }

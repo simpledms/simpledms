@@ -234,14 +234,16 @@ func (qq *Handler) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	_, err := qq.execute(req.Context(), bearer(req.Header), true, authorize)
 	if err != nil {
 		status := http.StatusInternalServerError
+		message := ""
 		var httpErr *e.HTTPError
 		if errors.As(err, &httpErr) {
 			status = httpErr.StatusCode()
+			message = httpErr.Message()
 		}
 		if status == http.StatusUnauthorized {
 			rw.Header().Set("WWW-Authenticate", `Bearer realm="SimpleDMS MCP"`)
 		}
-		rw.WriteHeader(status)
+		http.Error(rw, message, status)
 		return
 	}
 	origin := qq.config.Infra.SystemConfig().AbsoluteURL("/")

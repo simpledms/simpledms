@@ -13,6 +13,7 @@ import (
 	"github.com/simpledms/simpledms/db/entx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/mailer"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -22,6 +23,7 @@ type ResetPasswordCmd struct {
 	infra              *common.Infra
 	actions            *Actions
 	requestRateLimiter *account2.RequestRateLimiter
+	connectionService  *sso.ConnectionService
 	*actionx.Config
 	*autil.FormHelper[ResetPasswordCmdData]
 }
@@ -30,6 +32,7 @@ func NewResetPasswordCmd(
 	infra *common.Infra,
 	actions *Actions,
 	requestRateLimiter *account2.RequestRateLimiter,
+	connectionService *sso.ConnectionService,
 ) *ResetPasswordCmd {
 	config := actionx.NewConfig(actions.Route("reset-password-cmd"), false).
 		EnablePublicAccess()
@@ -37,6 +40,7 @@ func NewResetPasswordCmd(
 		infra:              infra,
 		actions:            actions,
 		requestRateLimiter: requestRateLimiter,
+		connectionService:  connectionService,
 		Config:             config,
 		FormHelper: autil.NewFormHelperX[ResetPasswordCmdData](
 			infra,
@@ -95,6 +99,16 @@ func (qq *ResetPasswordCmd) Handler(
 
 		log.Println(err)
 		return err
+	}
+
+	requirement, err := qq.connectionService.Requirement(ctx, ctx.VisitorCtx().MainTx, accountx.ID)
+	if err != nil {
+		return err
+	}
+	if requirement.IsSSORequired {
+		// A password would not work. The response stays the same to not reveal the account.
+		rw.AddRenderables(confirmationSnackbar)
+		return nil
 	}
 
 	accountm := account2.NewAccount(accountx)
