@@ -1,7 +1,9 @@
 name: 'Playwright E2E'
 
+# Runs only when started by hand; the release check runs the suite locally instead. See
+# docs/adrs/2026.12-full_tests_run_locally.md.
+
 on:
-  #pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,8 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       E2E_BASE_URL: https://localhost:7003
-      E2E_LOGIN_EMAIL: ${{ secrets.E2E_LOGIN_EMAIL }}
-      E2E_LOGIN_PASSWORD: ${{ secrets.E2E_LOGIN_PASSWORD }}
     steps:
       - uses: actions/checkout@v7
 
@@ -25,6 +25,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+
+      - name: Install ICU
+        run: sudo apt-get update && sudo apt-get install -y libicu-dev
 
       - name: Install npm dependencies
         run: npm ci
@@ -45,8 +48,19 @@ jobs:
           echo "S3 storage did not become ready in time"
           exit 1
 
+      - name: Create a TLS certificate
+        run: |
+          mkdir -p .secrets
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
+            -addext subjectAltName=DNS:localhost \
+            -keyout .secrets/tls_private_key.pem -out .secrets/tls_certificate.pem
+
+      # The tests sign in with these credentials by default, see e2e/helpers.ts.
       - name: Start SimpleDMS
         env:
+          SIMPLEDMS_INITIAL_ACCOUNT_EMAIL: dev+admin@simpledms.app
+          SIMPLEDMS_INITIAL_TENANT_NAME: Development
+          SIMPLEDMS_INITIAL_TEMPORARY_PASSWORD: '123456789012'
           SIMPLEDMS_S3_ENDPOINT: localhost:3900
           SIMPLEDMS_S3_ACCESS_KEY_ID: unsafe-placeholder-access-key-id
           SIMPLEDMS_S3_SECRET_ACCESS_KEY: unsafe-placeholder-secret-access-key
@@ -54,7 +68,8 @@ jobs:
           SIMPLEDMS_S3_USE_SSL: 'false'
         run: |
           mkdir -p .tmp/e2e-meta
-          CGO_ENABLED=1 go run . -meta .tmp/e2e-meta > /tmp/simpledms-e2e.log 2>&1 &
+          CGO_ENABLED=1 go build -tags 'sqlite_fts5 sqlite_json sqlite_foreign_keys sqlite_icu' -o /tmp/simpledms-e2e .
+          /tmp/simpledms-e2e -port 7003 -meta .tmp/e2e-meta > /tmp/simpledms-e2e.log 2>&1 &
           echo $! > /tmp/simpledms-e2e.pid
 
       - name: Wait for app

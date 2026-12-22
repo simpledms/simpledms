@@ -1,6 +1,10 @@
 name: 'Architecture'
 
+# The only tests that run on every push and pull request. See docs/adrs/2026.12-full_tests_run_locally.md.
+
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

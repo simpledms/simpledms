@@ -79,12 +79,9 @@ test submits the valid passphrase and unlocks the instance, so restart it before
 
 ## CI
 
-GitHub Actions workflow: `.github/workflows/playwright_e2e.yml`
-
-Set repository secrets for CI login:
-
-- `E2E_LOGIN_EMAIL`
-- `E2E_LOGIN_PASSWORD`
+The suite runs locally at the release check. The workflow `.github/workflows/playwright_e2e.yml` runs
+only when started by hand (`gh workflow run playwright_e2e.yml`) and needs no repository secrets.
+See `docs/adrs/2026.12-full_tests_run_locally.md`.
 
 ## Fixtures
 
