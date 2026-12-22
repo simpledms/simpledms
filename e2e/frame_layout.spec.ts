@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { copyFile } from "node:fs/promises";
 
 import { createSpaceAndSelect, fixturePath, uniqueSuffix, uploadFileWithToolbar } from "./helpers";
 
@@ -60,6 +61,49 @@ test.describe("frame layout", () => {
 		await page.getByRole("button", { name: "Filters", exact: true }).click();
 		await expect(filters).toBeVisible();
 		expect(await takeViewTransitions(page)).toEqual(["layout-transition"]);
+	});
+
+	// Rows reach into the side sheet's padding, so an ancestor that hides its horizontal overflow
+	// cuts off their rounded corners and inner padding.
+	test("shows the rows of versions and duplicates in full width", async ({ page }, testInfo) => {
+		const duplicate = testInfo.outputPath("duplicate.txt");
+		await copyFile(fixturePath("upload-alpha.txt"), duplicate);
+		await createSpaceAndSelect(page, `E2E Rows ${uniqueSuffix()}`);
+		await uploadFileWithToolbar(page, fixturePath("upload-alpha.txt"));
+		await uploadFileWithToolbar(page, duplicate);
+		await page.getByRole("heading", { name: "duplicate.txt", exact: true }).first().click();
+		const details = dockedSideSheet(page, "fileDetailsSideSheet");
+
+		for (const tab of ["Versions", "Duplicates"]) {
+			await details.getByRole("tab", { name: tab, exact: true }).click();
+			await expect(details.getByRole("tab", { name: tab, exact: true }))
+				.toHaveAttribute("aria-selected", "true");
+			const row = details.getByRole("listitem").first();
+			await expect(row).toBeVisible();
+			const hiddenWidth = await row.evaluate((element) => {
+				const bounds = element.getBoundingClientRect();
+				let hidden = 0;
+				const sheet = element.closest("dialog");
+				for (let parent = element.parentElement!; parent !== sheet; parent = parent.parentElement!) {
+					if (getComputedStyle(parent).overflowX === "visible") continue;
+					const clip = parent.getBoundingClientRect();
+					hidden = Math.max(hidden, clip.left - bounds.left, bounds.right - clip.right);
+				}
+				return hidden;
+			});
+			expect.soft(hiddenWidth, tab).toBeLessThan(1);
+
+			// the last row of a long list can still be scrolled into the side sheet
+			const hiddenHeight = await row.evaluate((element) => {
+				const list = element.parentElement!;
+				for (let i = 0; i < 30; i++) list.append(element.cloneNode(true));
+				const body = list.closest(".js-scrollable-content-body")!;
+				body.scrollTop = body.scrollHeight;
+				return list.lastElementChild!.getBoundingClientRect().bottom
+					- element.closest("dialog")!.getBoundingClientRect().bottom;
+			});
+			expect.soft(hiddenHeight, tab).toBeLessThan(1);
+		}
 	});
 
 	test("does not animate with reduced motion", async ({ page }) => {

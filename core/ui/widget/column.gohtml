@@ -1,9 +1,12 @@
 {{- /* gotype: github.com/simpledms/simpledms/core/ui/widget.Column */ -}}
 {{ define "Column" }}
+    {{/* In a side sheet, lists reach into its padding, see List, and must not be clipped. min-h-0 lets
+        the column shrink there as it does with hidden overflow, so that a list in it scrolls. */}}
     <div
             id="{{ .GetID }}"
             class="
-                flex flex-col {{ if not .NoOverflowHidden }}overflow-x-hidden{{ end }}
+                flex flex-col {{ if not .NoOverflowHidden }}overflow-x-hidden min-h-0
+                    [.js-side-sheet-dialog_&]:overflow-x-visible{{ end }}
                 w-full {{ if not .AutoHeight }}h-full{{ end }} {{ .GetClass }}"
             {{ template "HTMXAttrs" .HTMXAttrs }}
     >
