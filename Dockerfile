@@ -1,6 +1,6 @@
 # must match debian version below for libicu-dev compatibility
 # during build and runtime
-FROM golang:1.27-bookworm AS build-env
+FROM golang:1.27-trixie AS build-env
 
 # build must be run with `docker build --ssh default .`
 # to make use of `--mount=type=ssh` below
@@ -21,9 +21,9 @@ RUN ssh-keyscan github.com >> ~/.ssh/known_hosts
 COPY go.mod go.sum ./
 RUN --mount=type=ssh go mod download && go mod verify
 
-RUN apt update
-# libicu-dev is required for sqlite_icu during build and when running
-RUN apt install -y --no-install-recommends libicu-dev
+# libicu-dev is required for sqlite_icu during build and when running;
+# update and install must share a layer, a cached package index leads to 404s on install
+RUN apt update && apt install -y --no-install-recommends libicu-dev
 
 COPY . .
 RUN CGO_ENABLED=1 go build -v -tags "sqlite_fts5 sqlite_json sqlite_foreign_keys sqlite_icu" -o /usr/local/bin/simpledms .
@@ -31,16 +31,15 @@ RUN CGO_ENABLED=1 go build -v -tags "sqlite_fts5 sqlite_json sqlite_foreign_keys
 
 # having a separate build-env, for example to not include source files or testing databases
 # in final image;
-# also using bookworm-slim for the final build leads to very small (100 MB) images
+# also using trixie-slim for the final build leads to very small (100 MB) images
 #
 # must match golang debian version above for libicu-dev compatibility
 # during build and runtime
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
-RUN apt update
-RUN apt upgrade -y
-# libicu-dev is required for sqlite_icu during build and when running
-RUN apt install -y --no-install-recommends ca-certificates libicu-dev
+# libicu-dev is required for sqlite_icu during build and when running;
+# update and install must share a layer, a cached package index leads to 404s on install
+RUN apt update && apt upgrade -y && apt install -y --no-install-recommends ca-certificates libicu-dev
 RUN update-ca-certificates
 
 # Copy over the built binary from our builder stage
