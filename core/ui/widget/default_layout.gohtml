@@ -1,17 +1,17 @@
 {{/* gotype:github.com/simpledms/simpledms/core/ui/widget.DefaultLayout */}}
 {{- define "DefaultLayout" }}
-	<div id="{{ .GetID }}" class="flex flex-col h-full
-		md:mb-2 md:mt-3
-		w-full
-		overflow-y-hidden
-		exp:gap-x-4 exp:h-[calc(100dvh-0.75rem)]"
+	{{/* From medium width on, the page is a pane on the frame, see pane. */}}
+	<div id="{{ .GetID }}" class="js-page-pane flex flex-col h-full w-full overflow-y-hidden
+		md:my-3 md:mr-3 md:h-[calc(100%-1.5rem)] md:w-auto md:pane"
 	>
         {{ render .GetContext .AppBar }}
-		<div class="flex flex-col overflow-y-scroll pl-2 pr-1 md:pl-4 md:pr-3">
+		{{/* Content follows the app bar directly on every page, see ListDetailLayout. */}}
+		<div class="flex flex-col grow min-h-0 overflow-y-auto pb-(--scroll-end-space)
+			pl-2 pr-1 md:pl-4 md:pr-2.5 md:[scrollbar-gutter:stable]">
             {{ render .GetContext .Content }}
 		</div>
 		{{ if .WithPoweredBy }}
-			<div class="hidden md:block py-1.5 px-3 fixed bottom-0 text-center text-primary w-full"><a href="https://simpledms.eu/open-source"><small>Powered by SimpleDMS</small></a></div>
+			<div class="shrink-0 hidden md:block py-1.5 px-3 text-center text-primary"><a href="https://simpledms.eu/open-source"><small>Powered by SimpleDMS</small></a></div>
 		{{ end }}
 	</div>
 {{ end }}

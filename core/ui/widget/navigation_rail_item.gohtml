@@ -13,22 +13,22 @@
 			</span>
 		</div>
 	</div>
-	<span class="label-md md:w-20 hyphens-auto
-		{{ if .IsActive }}text-on-surface-variant font-bold{{ else }}text-on-surface-variant group-hover/navdest:text-on-surface group-focus/navdest:text-on-surface group-active/navdest:text-on-surface{{ end }}"
+	<span class="label-md px-1 md:w-24 hyphens-auto wrap-anywhere
+		{{ if .IsActive }}text-secondary{{ else }}text-on-surface-variant group-hover/navdest:text-on-surface group-focus/navdest:text-on-surface group-active/navdest:text-on-surface{{ end }}"
 	>{{ .Label }}</span>
 {{ end }}
 
 {{- define "NavigationRailItemCollapsed" }}
 	{{ if .ShouldRenderAnchor }}
-		<a id="{{ .GetDOMID }}" class="navigationDestination group/navdest flex flex-col gap-y-1 text-center h-14 md:min-h-16 md:h-16 center-aligned" href="{{ .GetHref }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
+		<a id="{{ .GetDOMID }}" class="navigationDestination group group/navdest flex flex-col gap-y-1 text-center h-14 md:h-auto md:min-h-16 md:py-1 center-aligned" href="{{ .GetHref }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
 			{{ template "NavigationRailItemCollapsedContent" . }}
 		</a>
 	{{ else if .HasNavigation }}
-		<button type="button" id="{{ .GetDOMID }}" class="navigationDestination group/navdest flex flex-col gap-y-1 text-center h-14 md:min-h-16 md:h-16 center-aligned" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
+		<button type="button" id="{{ .GetDOMID }}" class="navigationDestination group group/navdest flex flex-col gap-y-1 text-center h-14 md:h-auto md:min-h-16 md:py-1 center-aligned" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
 			{{ template "NavigationRailItemCollapsedContent" . }}
 		</button>
 	{{ else }}
-		<div id="{{ .GetDOMID }}" class="navigationDestination group/navdest flex flex-col gap-y-1 text-center h-14 md:min-h-16 md:h-16 center-aligned {{ if .IsDisabled }}text-on-surface opacity-[0.38]{{ end }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsDisabled }}aria-disabled="true"{{ end }}>
+		<div id="{{ .GetDOMID }}" class="navigationDestination group/navdest flex flex-col gap-y-1 text-center h-14 md:h-auto md:min-h-16 md:py-1 center-aligned {{ if .IsDisabled }}text-on-surface opacity-[0.38]{{ end }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsDisabled }}aria-disabled="true"{{ end }}>
 			{{ template "NavigationRailItemCollapsedContent" . }}
 		</div>
 	{{ end }}
@@ -51,11 +51,11 @@
 
 {{- define "NavigationRailItemExpandedLeaf" }}
 	{{ if .ShouldRenderAnchor }}
-		<a id="{{ .GetDOMID }}" class="group/navdest block rounded-full {{ if .IsDisabled }}opacity-[0.38]{{ end }}" href="{{ .GetHref }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
+		<a id="{{ .GetDOMID }}" class="group group/navdest block rounded-full {{ if .IsDisabled }}opacity-[0.38]{{ end }}" href="{{ .GetHref }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
 			{{ template "NavigationRailItemExpandedLeafContent" . }}
 		</a>
 	{{ else if .HasNavigation }}
-		<button type="button" id="{{ .GetDOMID }}" class="group/navdest block w-full rounded-full text-left {{ if .IsDisabled }}opacity-[0.38]{{ end }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
+		<button type="button" id="{{ .GetDOMID }}" class="group group/navdest block w-full rounded-full text-left {{ if .IsDisabled }}opacity-[0.38]{{ end }}" aria-label="{{ .GetAriaLabel }}" {{ if .IsActive }}aria-current="page"{{ end }} {{ template "HTMXAttrs" .HTMXAttrs }}>
 			{{ template "NavigationRailItemExpandedLeafContent" . }}
 		</button>
 	{{ else }}

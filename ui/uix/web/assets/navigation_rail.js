@@ -26,8 +26,6 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 
 	const defaultStorageKey = 'simpledms.navigationRail.expanded';
 	const expandedMediaQuery = window.matchMedia('(min-width: 600px)');
-	const collapsedRailWidth = '80px';
-	const expandedRailWidth = '360px';
 
 	const isCompact = () => !expandedMediaQuery.matches;
 
@@ -49,13 +47,6 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 
 	const railStorageKey = (rail) => rail.dataset.navigationRailStorageKey || defaultStorageKey;
 	const groupStorageKey = (rail, group) => `${railStorageKey(rail)}.group.${group.dataset.navigationRailGroupKey}`;
-
-	const setCurrentRailWidth = (expanded) => {
-		document.documentElement.style.setProperty(
-			'--simpledms-navigation-rail-width',
-			isCompact() ? '0px' : expanded ? expandedRailWidth : collapsedRailWidth,
-		);
-	};
 
 	const forEachRailToggle = (rail, callback) => {
 		document.querySelectorAll('.js-navigation-rail-toggle').forEach((toggle) => {
@@ -86,7 +77,6 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 		rail.classList.toggle('navigation-rail-expanded', expanded);
 		rail.dataset.expanded = expanded ? 'true' : 'false';
 		rail.toggleAttribute('data-modal-open', isCompact() && expanded);
-		setCurrentRailWidth(expanded);
 
 		forEachRailToggle(rail, (toggle) => {
 			toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
@@ -156,9 +146,7 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 			const rail = document.querySelector('.js-navigation-rail');
 			if (rail) {
 				setExpanded(rail, rail.classList.contains('navigation-rail-expanded'), false);
-				return;
 			}
-			setCurrentRailWidth(false);
 		}
 	};
 
@@ -170,7 +158,14 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 				return;
 			}
 			event.preventDefault();
-			setExpanded(rail, !rail.classList.contains('navigation-rail-expanded'));
+			const toggleRail = () =>
+				setExpanded(rail, !rail.classList.contains('navigation-rail-expanded'));
+			// On compact screens, the rail opens over the page and moves nothing.
+			if (isCompact()) {
+				toggleRail();
+			} else {
+				_layoutTransition(toggleRail);
+			}
 			return;
 		}
 

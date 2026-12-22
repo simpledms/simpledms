@@ -404,7 +404,17 @@ func (qq *ListDirPartial) filesList(
 		}
 	}
 
-	if len(queryResult.Children) == 0 {
+	if len(queryResult.Children) == 0 && (state.hasActiveFilter() || state.hasActiveSearch()) {
+		headline := widget.T("No matching files.")
+		if ctx.SpaceCtx().Space.IsFolderMode {
+			headline = widget.T("No matching files or folders.")
+		}
+		content = &widget.EmptyState{
+			Icon:        widget.NewIcon("search_off"),
+			Headline:    headline,
+			Description: widget.T("Adjust the search or filters."),
+		}
+	} else if len(queryResult.Children) == 0 {
 		var widgets []widget.IWidget
 		headline := widget.T("No files available yet.")
 
@@ -914,7 +924,7 @@ func (qq *ListDirPartial) filtersButton(
 			),
 		},
 		Child: &widget.IconButton{
-			Icon:       "filter_list",
+			Icon:       "filter_alt",
 			Tooltip:    widget.T("Filters"),
 			Label:      widget.T("Filters"),
 			IsSelected: listDirState.hasActiveFilter(),
@@ -1092,7 +1102,7 @@ func (qq *ListDirPartial) fileTableRow(
 	childParentFullPaths map[int64]string,
 	tableColumns *acommon.FileTableColumns,
 ) *widget.TableRow {
-	cells := tableColumns.Cells(ctx, filex, func() widget.IWidget {
+	cells := tableColumns.Cells(ctx, filex, func() *widget.TableCell {
 		return qq.fileTableNameCell(ctx, state, data, filex, childParentFullPaths)
 	})
 
@@ -1111,7 +1121,7 @@ func (qq *ListDirPartial) fileTableNameCell(
 	data *ListDirPartialData,
 	filex *enttenant.File,
 	childParentFullPaths map[int64]string,
-) widget.IWidget {
+) *widget.TableCell {
 	namePrefix := ""
 	withDocumentType := false
 	if state.IsRecursive && ctx.SpaceCtx().Space.IsFolderMode {
@@ -1138,11 +1148,9 @@ func (qq *ListDirPartial) fileTableNameCell(
 		icon = widget.NewIcon("home")
 	}
 
-	return &widget.Row{
-		Children: []widget.IWidget{
-			icon,
-			widget.Tu(name),
-		},
+	return &widget.TableCell{
+		Leading: icon,
+		Child:   widget.Tu(name),
 	}
 }
 

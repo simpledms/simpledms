@@ -5,6 +5,7 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -40,6 +41,9 @@ func (qq *FiltersDialog) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 		return err
 	}
 	state := autil.StateX[ListDirPartialState](rw, req)
+	if req.Header.Get("HX-Target") == qq.resetButtonID() {
+		return qq.infra.Renderer().Render(rw, ctx, qq.resetButton(state, data.CurrentDirID))
+	}
 	content, err := qq.Widget(ctx, data, state)
 	if err != nil {
 		return err
@@ -69,22 +73,56 @@ func (qq *FiltersDialog) Widget(
 		IsOpenOnLoad: true,
 		Layout:       widget.DialogLayoutSideSheet,
 		HeaderActions: []widget.IWidget{
-			&widget.Button{
-				Icon:      widget.NewIcon("restart_alt"),
-				Label:     widget.T("Reset"),
-				StyleType: widget.ButtonStyleTypeText,
-				HTMXAttrs: widget.HTMXAttrs{
-					Role:   "button",
-					HxPost: qq.actions.ResetFiltersCmd.Endpoint(),
-					HxVals: util.JSON(qq.actions.ResetFiltersCmd.Data(data.CurrentDirID)),
-					HxSwap: "none",
-				},
-			},
+			qq.resetButton(listDirState, data.CurrentDirID),
 		},
 		Child: tabs,
 	}, nil
 }
 
+// resetButton is empty while no filter is active; it refreshes itself when a filter changes.
+func (qq *FiltersDialog) resetButton(
+	listDirState *ListDirPartialState,
+	currentDirID string,
+) *widget.Container {
+	var button widget.IWidget
+	if listDirState.hasActiveFilter() {
+		button = &widget.IconButton{
+			Icon:    "filter_alt_off",
+			Tooltip: widget.T("Reset filters"),
+			Label:   widget.T("Reset filters"),
+			HTMXAttrs: widget.HTMXAttrs{
+				Role:   "button",
+				HxPost: qq.actions.ResetFiltersCmd.Endpoint(),
+				HxVals: util.JSON(qq.actions.ResetFiltersCmd.Data(currentDirID)),
+				HxSwap: "none",
+			},
+		}
+	}
+
+	return &widget.Container{
+		Widget: widget.Widget[widget.Container]{
+			ID: qq.resetButtonID(),
+		},
+		HTMXAttrs: widget.HTMXAttrs{
+			HxPost:   qq.Endpoint(),
+			HxVals:   util.JSON(qq.Data(currentDirID)),
+			HxTarget: "#" + qq.resetButtonID(),
+			HxSwap:   "outerHTML",
+			HxTrigger: event.HxTrigger(
+				event.FilterTagsChanged,
+				event.DocumentTypeFilterChanged,
+				event.PropertyFilterChanged,
+				event.FileTypeFilterChanged,
+			),
+		},
+		Child: button,
+	}
+}
+
 func (qq *FiltersDialog) ID() string {
 	return "filtersDialog"
+}
+
+func (qq *FiltersDialog) resetButtonID() string {
+	return "resetFiltersBtn"
 }

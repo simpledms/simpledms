@@ -1,8 +1,8 @@
 {{/* gotype:github.com/simpledms/simpledms/core/ui/widget.Search */}}
 {{- define "Search" }}
 	{{ $ctx := .GetContext }}
-	<div id="{{ .GetID }}" class="min-w-0 h-12 relative rounded-full bg-surface-container mx-1 exp:mx-0
-		focus-within:outline focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-secondary
+	<div id="{{ .GetID }}" class="js-search min-w-0 h-12 relative rounded-full overflow-hidden bg-surface-container-high
+		focus-within:outline-solid focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-secondary
 		{{ .GetClass }}"
         >
 		<div class="state-layer-on-surface flex min-w-0 items-center"
@@ -29,7 +29,7 @@
 				</div>
 			</div>
 
-			<input class="min-w-0 grow px-4 h-full body-lg text-on-surface placeholder-on-surface-variant
+			<input class="min-w-0 truncate grow px-4 h-full body-lg text-on-surface placeholder-on-surface-variant
 				pl-14
 				{{ if .TrailingIconButton }}pr-14 exp:pr-2{{ end }}
 				{{ if .SupportingTextAltMobile }}hidden exp:block{{ end }}
@@ -40,7 +40,7 @@
                    {{ if .Autofocus }}autofocus{{ end }}
 			>
 			{{ if .SupportingTextAltMobile }}
-				<input class="exp:hidden min-w-0 grow px-4 h-full body-lg text-on-surface placeholder-on-surface-variant
+				<input class="exp:hidden min-w-0 truncate grow px-4 h-full body-lg text-on-surface placeholder-on-surface-variant
 				pl-14
 				{{ if .TrailingIconButton }}pr-14 exp:pr-2{{ end }}
 				"

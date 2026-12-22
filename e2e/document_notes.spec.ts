@@ -1,6 +1,7 @@
 import { test as base, expect, type Locator, type Page } from "@playwright/test";
 
 import {
+	expandMenu,
 	fixturePath,
 	goToSpaces,
 	isLargeScreen,
@@ -24,7 +25,7 @@ async function showHistory(page: Page) {
 
 async function expandNavigation(page: Page) {
 	const toggle = page.getByRole("button", { name: "Open main menu", exact: true }).first();
-	if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+	await expandMenu(toggle);
 }
 
 async function createSpaceAndSelect(page: Page, name: string) {
@@ -227,7 +228,8 @@ async function expectNoOverflow(page: Page) {
 	await expect.poll(() => page.evaluate(() =>
 		document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
 	)).toBe(true);
-	await expect.poll(() => page.locator("#documentNotes").evaluate(element =>
+	// the scroll area reaches into the padding of the side sheet, so it is wider than its parent
+	await expect.poll(() => page.locator("#documentNotes > .js-scrollable-content-body").evaluate(element =>
 		element.scrollWidth <= element.clientWidth + 1,
 	)).toBe(true);
 }

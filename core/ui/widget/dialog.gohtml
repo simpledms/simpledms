@@ -27,17 +27,22 @@
 		 	js-dialog {{ if .IsSideSheetLayout }}js-side-sheet-dialog{{ end }}
 		 	md:transition-all
 		 	overflow-hidden
-			 bg-surface text-on-surface w-full max-w-full h-svh max-h-svh
+			 {{/* full screen on compact screens, a dialog has the colors of the page, see base.gohtml */}}
+			 bg-content-surface text-on-surface w-full max-w-full h-svh max-h-svh
 			 md:drop-shadow md:border-2 md:border-outline-variant
-			 md:bg-surface-container-lowest
+			 {{/* a side sheet has a dialog's colors until it is a pane, see lg:pane below */}}
+			 {{ if .IsSideSheetLayout }}md:max-lg:dialog-colors{{ else }}md:dialog-colors{{ end }}
 			 {{/* IMPORTANT if lg: is changed, media query in JS of this widget must be changed too */}}
 			 {{ if .IsSideSheetLayout }}
-					{{/* fine border instead of a contrasting surface; my-3 insets the border like
-						the list pane border in ListDetailLayout */}}
-					lg:bg-surface lg:my-3 lg:mr-0 lg:border-0 lg:border-l lg:rounded-none
-					lg:drop-shadow-none lg:fixed
-					lg:top-0 lg:right-0 lg:h-[calc(100svh-1.5rem)] lg:max-h-[calc(100svh-1.5rem)]
-					lg:max-w-[min(35rem,calc(100vw_-_var(--simpledms-navigation-rail-width,0px)))]
+				{{/* Docked from large width on, a side sheet is a pane on the frame beside the main
+					content, see pane and js-main-content. It sets its own corners, because it would
+					inherit those of the detail it sits in; the gap to the main content splits the pane
+					at the sheet's start. */}}
+				lg:pane lg:[--field-label-surface:var(--pane-surface)]
+				lg:[--pane-start-radius:1.75rem] lg:[--pane-end-radius:1.75rem]
+				lg:[&:not(:modal)]:[--pane-start-radius:0.5rem]
+				lg:my-0 lg:mr-3 lg:border-0 lg:drop-shadow-none lg:fixed
+				lg:top-3 lg:h-[calc(100svh-1.5rem)] lg:max-h-[calc(100svh-1.5rem)] lg:transition-none
 			{{ end }}
 			 md:max-h-[calc(100dvh-3rem)] md:rounded-xl
 			 md:min-w-[17.5rem]
@@ -47,6 +52,9 @@
 			 */}}
 			{{ if .IsWideWidth }}
 				md:max-w-full lg:max-w-screen-exp
+			{{ else if .IsSideSheetLayout }}
+				{{/* js-main-content reserves this width */}}
+				md:max-w-100
 			{{ else }}
 				md:max-w-[35rem]
 			{{ end }}
@@ -68,31 +76,42 @@
 					{{ if not .IsSideSheetLayout }}2xl:-mt-1{{ end }}
 					"
 			>
-				<div class="flex items-center mb-4 md:h-fit gap-x-4 px-6 md:px-8 min-h-14 {{ if .IsDefaultLayout }}md:min-h-0{{ end }}">
-					<div class="js-dialog-close {{ if .IsDefaultLayout }}md:hidden{{ end }}">
+				{{/* A side sheet's content follows its header directly, like a page's content follows
+					its app bar, see ListDetailLayout. */}}
+				<div class="flex shrink-0 items-center {{ if not .IsSideSheetLayout }}mb-4{{ end }} md:h-fit gap-x-4 px-6 md:px-8 min-h-16
+					{{ if .IsDefaultLayout }}md:min-h-0{{ end }}">
+					{{/* From medium width on, a side sheet closes at its end, after its actions, like
+						Material 3's side sheets; full screen on compact screens, it closes at its start. */}}
+					<div class="js-dialog-close shrink-0 {{ if .IsDefaultLayout }}md:hidden{{ end }}
+						{{ if .IsSideSheetLayout }}md:order-last{{ end }}">
 						{{ render .GetContext .GetCloseIconButton }}
 					</div>
-					<h2 id="{{ .GetID }}-headline" class="grow md:headline-sm title-lg truncate">
+					<h2 id="{{ .GetID }}-headline" class="min-w-0 grow md:headline-sm title-lg truncate {{ if .IsSideSheetLayout }}lg:title-lg{{ end }}">
 						{{ render .GetContext .Headline }}
 					</h2>
 					{{ if .HeaderActions }}
-						<div class="flex items-center gap-x-2">
+						<div class="flex shrink-0 items-center gap-x-2">
 							{{ range .HeaderActions }}
 								{{ render $.GetContext . }}
 							{{ end }}
 						</div>
 					{{ end }}
-					<div class="{{ if .IsDefaultLayout }}md:hidden{{ end }}">
-						{{ render .GetContext .GetSubmitButton }}
-					</div>
+					{{/* without a button, the empty element would double the gap before the close button */}}
+					{{ with .GetSubmitButton }}
+						<div class="{{ if $.IsDefaultLayout }}md:hidden{{ end }}">
+							{{ render $.GetContext . }}
+						</div>
+					{{ end }}
 				</div>
 
 				{{/* added flex and flex-col on 04.12.2024 */}}
-				<div class="overflow-y-scroll h-full pl-6 pr-5 md:pr-7 md:pl-8 flex flex-col">
+				{{/* A side sheet's lists reach into this padding, see List. */}}
+				<div class="grow min-h-0 overflow-y-auto pl-6 pr-5 md:pl-8 flex flex-col
+					{{ if .IsSideSheetLayout }}overflow-x-hidden md:pr-6.5 md:[scrollbar-gutter:stable]{{ else }}md:pr-7{{ end }}">
                     {{ render .GetContext .Child }}
 				</div>
 
-				<div class="hidden pt-6 px-6 md:px-8 justify-end items-center {{ if .IsDefaultLayout }}md:flex{{ end }} flex-row gap-x-2">
+				<div class="hidden shrink-0 pt-6 px-6 md:px-8 justify-end items-center {{ if .IsDefaultLayout }}md:flex{{ end }} flex-row gap-x-2">
 					<div class="js-dialog-close">
 						{{ render .GetContext .GetCloseButton }}
 					</div>
@@ -145,8 +164,7 @@
 				// close on backdrop click
 				dialog.addEventListener('click', (e) => {
 					if (e.target === dialog) {
-						closeSideSheet();
-						dialog.close();
+						closeByUser();
 					}
 				})
 
@@ -158,12 +176,25 @@
 				}
 				dialog.closeSideSheet = closeSideSheet;
 
+				// Side sheets that the user opens or closes animate, see _layoutTransition; closing on
+				// navigation and after submits stays immediate.
+				function closeByUser() {
+					const close = () => {
+						closeSideSheet();
+						dialog.close();
+					};
+					{{ if .IsSideSheetLayout }}
+						_layoutTransition(close, dialog.matches(':modal'));
+					{{ else }}
+						close();
+					{{ end }}
+				}
+
 				dialog.addEventListener('click', (e) => {
 					if (!e.target.closest('.js-dialog-close')) {
 						return;
 					}
-					closeSideSheet();
-					dialog.close();
+					closeByUser();
 				}, true)
 
 				{{/* if .AsPopover }}
@@ -216,7 +247,13 @@
 					*/}}
 				})
 
-				let openDialogFn = () => {
+				{{/* keepFocus leaves the focus where it is when a docked side sheet opens on its own;
+					show() would focus the sheet's first control. */}}
+				let openDialogFn = (keepFocus = true) => {
+					{{/* a transition opens the dialog only in the next frame, by when something else may
+						have opened it */}}
+					if (dialog.open) return;
+
 					{{/* The script runs when the dialog is inserted, but htmx binds hx-* attributes of new
 						content only in its settle step. Bind them now, so that a form submitted right away
 						is not submitted natively, which would lose the input and put it into the URL. htmx
@@ -240,7 +277,15 @@
 						{{/* sidebar is only shown on screens larger than lg, thus disable
 										backdrop click if screen is larger and sidebar layout is used only */}}
 						if (window.matchMedia('(min-width: 1200px)').matches) {
+							const focused = document.activeElement;
 							dialog.show(); {{/* doesn't set inert, thus everything can be blicked */}}
+							if (keepFocus) {
+								if (focused && focused !== document.body) {
+									focused.focus({ preventScroll: true });
+								} else {
+									document.activeElement?.blur();
+								}
+							}
 							return;
 						}
                     {{ end }}
@@ -248,15 +293,20 @@
 					dialog.showModal(); {{/* sets inert, thus background is not interactive */}}
 				}
 
+				const openByUser = () => {
+					{{ if .IsSideSheetLayout }}
+						_layoutTransition(() => openDialogFn(false), !window.matchMedia('(min-width: 1200px)').matches);
+					{{ else }}
+						openDialogFn();
+					{{ end }}
+				}
+
 				let toggleDialogFn = () => {
 					if (dialog.open === true) {
-						{{ if .IsSideSheetLayout }}
-							closeSideSheet()
-						{{ end }}
-						dialog.close();
+						closeByUser();
 						return;
 					}
-					openDialogFn();
+					openByUser();
 				}
 
 				let openOnLoadFn = () => {
@@ -268,7 +318,8 @@
 									openDialogFn();
 								}
 							{{ else }}
-								openDialogFn();
+								{{/* loaded by a click, see _isUserLoadingSideSheet in base.gohtml */}}
+								_isUserLoadingSideSheet ? openByUser() : openDialogFn();
 							{{ end }}
 						}
                     {{ end }}

@@ -233,7 +233,6 @@ func (qq *WebDAVCredentialListPartial) destinationContent(
 		items = append(items, qq.credentialListItem(ctx, credentialx))
 	}
 	return &widget.ScrollableContent{
-		PaddingX: true,
 		Children: &widget.Column{
 			GapYSize:         widget.Gap3,
 			NoOverflowHidden: true,

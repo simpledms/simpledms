@@ -246,7 +246,13 @@ func (qq *FilesListPartial) filesList(
 		}
 	}
 
-	if len(children) == 0 {
+	if len(children) == 0 && (len(state.SourceValues) > 0 || state.hasActiveSearch()) {
+		content = &widget.EmptyState{
+			Icon:        widget.NewIcon("search_off"),
+			Headline:    widget.T("No matching files."),
+			Description: widget.T("Adjust the search or filters."),
+		}
+	} else if len(children) == 0 {
 		content = &widget.EmptyState{
 			Icon:     widget.NewIcon("description"),
 			Headline: widget.T("No files available yet."),
@@ -713,7 +719,7 @@ func (qq *FilesListPartial) fileTableRow(
 	filex *enttenant.File,
 	tableColumns *acommon.FileTableColumns,
 ) *widget.TableRow {
-	cells := tableColumns.Cells(ctx, filex, func() widget.IWidget {
+	cells := tableColumns.Cells(ctx, filex, func() *widget.TableCell {
 		return qq.fileTableNameCell(filex)
 	})
 
@@ -726,12 +732,10 @@ func (qq *FilesListPartial) fileTableRow(
 	}
 }
 
-func (qq *FilesListPartial) fileTableNameCell(filex *enttenant.File) widget.IWidget {
-	return &widget.Row{
-		Children: []widget.IWidget{
-			widget.NewIcon("description"),
-			widget.Tu(filex.Name),
-		},
+func (qq *FilesListPartial) fileTableNameCell(filex *enttenant.File) *widget.TableCell {
+	return &widget.TableCell{
+		Leading: widget.NewIcon("description"),
+		Child:   widget.Tu(filex.Name),
 	}
 }
 

@@ -9,9 +9,10 @@
 		h-svh instead of h-dvh because PWAs in Chrome do not calculate
 		h-dvh correctly as of 10.02.2026
 		*/}}
-	<div class="flex flex-col-reverse md:flex-row h-svh">
+	{{/* From medium width on, the layout is the frame that the rail and the panes sit on, see pane. */}}
+	<div class="js-main-layout flex flex-col-reverse md:flex-row h-svh md:bg-frame">
         {{ render .GetContext .Navigation }}
-		<div id="innerContent" class="js-main-content min-w-0 grow overflow-hidden">
+		<div id="innerContent" class="js-main-content min-w-0 min-h-0 grow overflow-hidden">
 			{{ if .IsTenantInMaintenanceMode }}
 				{{ render $ctx .TenantMaintenanceWarning }}
 			{{ end }}

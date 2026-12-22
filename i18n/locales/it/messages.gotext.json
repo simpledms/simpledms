@@ -8692,6 +8692,34 @@
             "fuzzy": true
         },
         {
+            "id": "No matching files.",
+            "message": "No matching files.",
+            "translation": "Nessun file corrispondente.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "No matching files or folders.",
+            "message": "No matching files or folders.",
+            "translation": "Nessun file o cartella corrispondente.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Adjust the search or filters.",
+            "message": "Adjust the search or filters.",
+            "translation": "Modifica la ricerca o i filtri.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset filters",
+            "message": "Reset filters",
+            "translation": "Reimposta filtri",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Filters reset.",
             "message": "Filters reset.",
             "translation": "Filtri reimpostati.",

@@ -51,34 +51,65 @@ func NewFileTableColumns(
 func (qq *FileTableColumns) Columns() []*widget.TableColumn {
 	columns := []*widget.TableColumn{}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnName) {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Name")})
+		columns = append(columns, &widget.TableColumn{
+			Label:     widget.T("Name"),
+			NamesRows: true,
+		})
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnSource) {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Source")})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.T("Source"),
+			Width: "7rem",
+		})
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnOriginalFilename) {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Original filename")})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.T("Original filename"),
+			Width: "14rem",
+		})
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnDocumentType) {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Type")})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.T("Type"),
+			Width: "8rem",
+		})
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnMetadata) {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Metadata")})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.T("Metadata"),
+			Width: "16rem",
+		})
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnDate) {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Date")})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.T("Date"),
+			Width: "11.75rem",
+		})
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnSize) {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Size")})
+		columns = append(columns, &widget.TableColumn{
+			Label:        widget.T("Size"),
+			Width:        "6rem",
+			IsEndAligned: true,
+		})
 	}
 	if qq.spaceColumns.ShowTags {
-		columns = append(columns, &widget.TableColumn{Label: widget.T("Tags")})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.T("Tags"),
+			Width: "11rem",
+		})
 	}
 	for _, propertyx := range qq.propertyColumns {
-		columns = append(columns, &widget.TableColumn{Label: widget.Tu(propertyx.Name)})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.Tu(propertyx.Name),
+			Width: "10rem",
+		})
 	}
 	for _, tagGroup := range qq.tagGroupColumns {
-		columns = append(columns, &widget.TableColumn{Label: widget.Tu(tagGroup.Name)})
+		columns = append(columns, &widget.TableColumn{
+			Label: widget.Tu(tagGroup.Name),
+			Width: "10rem",
+		})
 	}
 	return columns
 }
@@ -88,7 +119,7 @@ func (qq *FileTableColumns) Columns() []*widget.TableColumn {
 func (qq *FileTableColumns) Cells(
 	ctx ctxx.Context,
 	filex *enttenant.File,
-	nameCell func() widget.IWidget,
+	nameCell func() *widget.TableCell,
 ) []*widget.TableCell {
 	cells := []*widget.TableCell{}
 	hasData := false
@@ -99,7 +130,7 @@ func (qq *FileTableColumns) Cells(
 		cells = append(cells, &widget.TableCell{Child: widget.Tu(value)})
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnName) {
-		cells = append(cells, &widget.TableCell{Child: nameCell()})
+		cells = append(cells, qq.withNarrowTexts(ctx, filex, nameCell()))
 		hasData = true
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnSource) {
@@ -116,10 +147,11 @@ func (qq *FileTableColumns) Cells(
 		addCell(qq.columnData.metadata[filex.ID])
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnDate) {
-		addCell(timex.NewDateTime(filex.CreatedAt).String(ctx.MainCtx().LanguageBCP47))
+		addCell(fileTableDate(ctx, filex))
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnSize) {
 		addCell(qq.columnData.sizes[filex.ID])
+		cells[len(cells)-1].IsEndAligned = true
 	}
 	if qq.spaceColumns.ShowTags {
 		addCell(strings.Join(qq.columnData.tags[filex.ID], ", "))
@@ -137,6 +169,34 @@ func (qq *FileTableColumns) Cells(
 		}}
 	}
 	return cells
+}
+
+// withNarrowTexts summarizes the type, date and size of filex in its name cell, for a table that is
+// too narrow for its other columns. It leaves out the columns that the account did not select.
+func (qq *FileTableColumns) withNarrowTexts(
+	ctx ctxx.Context,
+	filex *enttenant.File,
+	cell *widget.TableCell,
+) *widget.TableCell {
+	supportingTexts := []string{}
+	documentType := qq.columnData.documentTypes[filex.DocumentTypeID]
+	if documentType != "" {
+		supportingTexts = append(supportingTexts, documentType)
+	}
+	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnDate) {
+		supportingTexts = append(supportingTexts, fileTableDate(ctx, filex))
+	}
+	if len(supportingTexts) > 0 {
+		cell.NarrowSupportingText = widget.Tu(strings.Join(supportingTexts, " · "))
+	}
+	if size := qq.columnData.sizes[filex.ID]; size != "" {
+		cell.NarrowTrailingText = widget.Tu(size)
+	}
+	return cell
+}
+
+func fileTableDate(ctx ctxx.Context, filex *enttenant.File) string {
+	return timex.NewDateTime(filex.CreatedAt).String(ctx.MainCtx().LanguageBCP47)
 }
 
 func fileTablePropertyColumns(

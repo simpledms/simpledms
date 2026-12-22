@@ -7,13 +7,12 @@
 			class="h-7 rounded-sm inline-flex
 			{{ if .IsSuggestion }}
 				 outline -outline-offset-2 outline-2 outline-secondary
+			{{ else }}
+				{{/* Material 3: unselected filter chips are outlined without a fill; selected ones are
+					filled instead. */}}
+				 outline -outline-offset-1 outline-1 outline-outline-variant has-checked:outline-0
 			{{ end }}
-			bg-surface-container-highest
-			{{/* has-[:checked]:outline-0
-			outline outline-outline-variant outline-1 -outline-offset-1
-			bg-surface-container-low
-			*/}}
-			has-[:checked]:bg-secondary-container">
+			has-checked:bg-secondary-container">
 		<div class="state-layer-on-surface-variant center-aligned inline-flex
 				">
 			<label class="

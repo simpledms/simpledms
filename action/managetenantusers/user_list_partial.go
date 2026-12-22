@@ -95,10 +95,15 @@ func (qq *UserListPartial) Widget(ctx ctxx.Context, state *UserListPartialState)
 			ownershipText = widget.T("Owned account")
 		}
 
+		supportingText := ownershipText
+		if userm.NameSecondLine() != "" {
+			supportingText = widget.Tf("%s · %s", widget.Tu(userm.NameSecondLine()), ownershipText)
+		}
+
 		listItems = append(listItems, &widget.ListItem{
 			Leading:        leading,
 			Headline:       widget.Tu(userm.Name()),
-			SupportingText: widget.Tf("%s · %s", widget.Tu(userm.NameSecondLine()), ownershipText),
+			SupportingText: supportingText,
 			ContextMenu: NewUserContextMenuWidget(qq.actions).Widget(
 				ctx,
 				userx,

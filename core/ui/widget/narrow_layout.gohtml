@@ -9,27 +9,33 @@
 		following was removed on 10.02.2026 for more consistent experience on saas login page:
 		bg-surface md:bg-surface-variant text-on-surface md:text-on-surface-variant
 		*/}}
-	<div class="flex flex-col-reverse md:flex-row h-svh
+	{{/*
+		From medium width on, the window is a frame like MainLayout's: the rail sits on it and the
+		content is a pane, 0.75rem from the frame's edges; without a rail, from all of them.
+		*/}}
+	<div class="flex flex-col-reverse md:flex-row h-svh md:bg-frame
 		">
         {{ render .GetContext .Navigation }}
 		<div id="innerContent" class="
-			 flex flex-col grow overflow-hidden
+			 flex min-w-0 min-h-0 flex-col grow overflow-hidden md:pane md:my-3 md:mr-3
+			 {{ if not .Navigation }}md:ml-3{{ end }}
 		">
             {{ if .AppBar }}
-				<div class="shrink md:mt-3">
+				<div class="shrink">
 						{{ render .GetContext .AppBar }}
 				</div>
             {{ end }}
-			<div class="flex justify-center grow overflow-y-scroll">
+			<div class="flex min-h-0 justify-center grow overflow-y-auto">
 				<div class="my-auto max-w-md w-full px-6 md:px-8 py-6 md:py-8 md:rounded-xl">
                     {{ render .GetContext .Content }}
 				</div>
 			</div>
+			{{ if .WithPoweredBy }}
+				{{/* inside the pane, so that it ends the pane instead of overlapping its edge */}}
+				<div class="shrink-0 py-1.5 px-3 text-center text-primary hidden md:block">
+					<a href="https://simpledms.eu/open-source"><small>Powered by SimpleDMS</small></a>
+				</div>
+			{{ end }}
 		</div>
 	</div>
-	{{ if .WithPoweredBy }}
-		<div class="py-1.5 px-3 fixed bottom-0 text-center text-primary w-full hidden md:block">
-			<a href="https://simpledms.eu/open-source"><small>Powered by SimpleDMS</small></a>
-		</div>
-	{{ end }}
 {{ end }}

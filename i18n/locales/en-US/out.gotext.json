@@ -1108,13 +1108,6 @@
             "fuzzy": true
         },
         {
-            "id": "Document type",
-            "message": "Document type",
-            "translation": "Document type",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Duplicate check is still being prepared for this file.",
             "message": "Duplicate check is still being prepared for this file.",
             "translation": "Duplicate check is still being prepared for this file.",
@@ -1235,6 +1228,13 @@
                     "expr": "match.VersionNumber"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Document type",
+            "message": "Document type",
+            "translation": "Document type",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -1664,6 +1664,34 @@
             "id": "Filters",
             "message": "Filters",
             "translation": "Filters",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset filters",
+            "message": "Reset filters",
+            "translation": "Reset filters",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No matching files.",
+            "message": "No matching files.",
+            "translation": "No matching files.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No matching files or folders.",
+            "message": "No matching files or folders.",
+            "translation": "No matching files or folders.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Adjust the search or filters.",
+            "message": "Adjust the search or filters.",
+            "translation": "Adjust the search or filters.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4184,13 +4212,6 @@
                     "expr": "filex.Data.Name"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "Source | Filter",
-            "message": "Source | Filter",
-            "translation": "Source | Filter",
-            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {

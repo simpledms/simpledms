@@ -42,14 +42,23 @@ func (qq *SourceFilterDialog) Widget(state *FilesListPartialState) *widget.Dialo
 		Widget: widget.Widget[widget.Dialog]{
 			ID: qq.ID(),
 		},
-		Headline:     widget.T("Source | Filter"),
+		Headline:     widget.T("Filters"),
 		IsOpenOnLoad: true,
 		Layout:       widget.DialogLayoutSideSheet,
-		Child: &widget.Container{
-			Widget: widget.Widget[widget.Container]{
-				ID: "inboxSourceFilter",
+		Child: &widget.Column{
+			GapYSize:         widget.Gap2,
+			NoOverflowHidden: true,
+			AutoHeight:       true,
+			Children: []widget.IWidget{
+				widget.NewLabel(widget.LabelTypeLg, widget.T("Source")),
+				&widget.Container{
+					Widget: widget.Widget[widget.Container]{
+						ID: "inboxSourceFilter",
+					},
+					Gap:   true,
+					Child: qq.chips(state),
+				},
 			},
-			Child: qq.chips(state),
 		},
 	}
 }

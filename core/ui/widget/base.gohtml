@@ -68,13 +68,20 @@
 		<link rel="icon" type="image/png" sizes="32x32" href="{{ asset "/assets/favicon/favicon-32x32.png" }}" />
 		<link rel="icon" type="image/png" sizes="16x16" href="{{ asset "/assets/favicon/favicon-16x16.png" }}" />
 		<link rel="apple-touch-icon" sizes="180x180" href="{{ asset "/assets/favicon/apple-touch-icon.png" }}" />
+		{{/* The surface of color_scheme.css, which is the frame from medium width on. On compact
+			screens, the page has the pane's surface, see pane-colors: in dark mode
+			surface-container. The first matching tag applies. */}}
 		<meta
 				name="theme-color"
-				content="rgb(252, 248, 248)"
+				content="rgb(248, 250, 250)"
 				media="(prefers-color-scheme: light)" />
 		<meta
 				name="theme-color"
-				content="rgb(20, 19, 19)"
+				content="rgb(29, 32, 33)"
+				media="(width < 600px) and (prefers-color-scheme: dark)" />
+		<meta
+				name="theme-color"
+				content="rgb(17, 20, 21)"
 				media="(prefers-color-scheme: dark)" />
 
 		<script type="text/javascript">
@@ -91,6 +98,37 @@
 				}
 				_updateURL(searchParams);
 			}
+
+			// Runs a layout change by the user, such as toggling the navigation rail or a side sheet,
+			// as a view transition: the rail, the panes of the main content, and the side sheet move
+			// together instead of jumping, see their view transitions in tailwind.css.
+			// The update runs asynchronously, after the current state is captured. An overlay, such
+			// as a modal side sheet, changes nothing beneath its backdrop, so only the overlay
+			// animates; the panes would otherwise be drawn above the backdrop.
+			let _currentLayoutTransition = null;
+			function _layoutTransition(update, overlay = false) {
+				if (!document.startViewTransition ||
+					window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					update();
+					return;
+				}
+				const root = document.documentElement;
+				root.classList.add('layout-transition');
+				root.classList.toggle('overlay-transition', overlay);
+				const transition = document.startViewTransition(update);
+				_currentLayoutTransition = transition;
+				transition.finished.finally(() => {
+					// A newer transition skips this one and still needs the classes.
+					if (_currentLayoutTransition === transition) {
+						_currentLayoutTransition = null;
+						root.classList.remove('layout-transition', 'overlay-transition');
+					}
+				});
+			}
+
+			// Set while a click loads content, whose side sheet then opens like one that is already
+			// part of the page and that the user toggles; others open on their own without animation.
+			let _isUserLoadingSideSheet = false;
 
 			function _updateURL(searchParams) {
 				if (searchParams.toString() === '') {
@@ -159,7 +197,8 @@
 	</head>
     {{- /* was bg-surface-bright before 22.01.2025 */}}
 	<body style="display: none;"
-		  class="font-sans bg-surface text-on-surface"
+		  {{/* On compact screens, the page is a pane without a frame around it, see pane-colors. */}}
+		  class="font-sans bg-surface max-md:pane-colors text-on-surface"
 		  hx-boost="true"
 		  hx-swap="morph:innerHTML"
 		  hx-target="#content"
@@ -209,6 +248,7 @@
 		<script defer src="{{ asset "/assets/snackbar_runtime.js" }}"></script>
 		<script defer src="{{ asset "/assets/tooltip_runtime.js" }}"></script>
 		<script defer src="{{ asset "/assets/context_menu_runtime.js" }}"></script>
+		<script defer src="{{ asset "/assets/tabs_runtime.js" }}"></script>
 		<script defer src="{{ asset "/assets/navigation_rail.js" }}" type="module"></script>
 		<script defer src="{{ asset "/assets/passkey.js" }}"></script>
 
@@ -262,11 +302,21 @@
 			// global to ensure only registered once
 			// TODO media query condition?
 			document.addEventListener('closeSideSheet', (e) => {
-				document.querySelectorAll('.js-side-sheet-dialog').forEach((sideSheet) => {
-					// placeholders shown during navigation have no closeSideSheet
-					sideSheet.closeSideSheet?.();
-					sideSheet.close();
-				})
+				const close = () => {
+					document.querySelectorAll('.js-side-sheet-dialog').forEach((sideSheet) => {
+						// placeholders shown during navigation have no closeSideSheet
+						sideSheet.closeSideSheet?.();
+						sideSheet.close();
+					})
+				};
+				// Controls, such as the filters' button, animate the side sheet like its close button;
+				// navigation dispatches the event on the document.
+				const openSideSheet = document.querySelector('dialog[open].js-side-sheet-dialog');
+				if (openSideSheet && e.target !== document) {
+					_layoutTransition(close, openSideSheet.matches(':modal'));
+				} else {
+					close();
+				}
 			});
 
 			// global to ensure only registered once
@@ -336,6 +386,15 @@
 			// open side sheets that the new page renders again, see htmx:beforeSwap below
 			let sideSheetIDsKeptOnNavigation = [];
 
+			const addSideSheetPlaceholder = (sideSheet) => {
+				let placeholder = sideSheet.cloneNode(true);
+				placeholder.removeAttribute('id');
+				placeholder.querySelectorAll('[id]').forEach((child) => child.removeAttribute('id'));
+				placeholder.inert = true;
+				placeholder.classList.add('js-side-sheet-placeholder');
+				document.getElementById('popovers').append(placeholder);
+			}
+
 			// removes the side sheet copies shown while the new page loads its side sheet
 			const removeSideSheetPlaceholders = () => {
 				document.querySelectorAll('.js-side-sheet-placeholder').forEach((placeholder) => {
@@ -383,12 +442,7 @@
 					// an inert copy without IDs keeps the side sheet area until the side sheet of the
 					// new page is loaded, otherwise the content would jump twice
 					if (sideSheet.open && loadsSideSheet) {
-						let placeholder = sideSheet.cloneNode(true);
-						placeholder.removeAttribute('id');
-						placeholder.querySelectorAll('[id]').forEach((child) => child.removeAttribute('id'));
-						placeholder.inert = true;
-						placeholder.classList.add('js-side-sheet-placeholder');
-						document.getElementById('popovers').append(placeholder);
+						addSideSheetPlaceholder(sideSheet);
 					}
 					sideSheet.closeSideSheet();
 					sideSheet.close();
@@ -409,9 +463,89 @@
 			document.addEventListener('htmx:afterRequest', function(e) {
 				// the loaded side sheet is already open and closed the placeholder; also covers
 				// failed requests
-				if (e.detail.elt.id && e.detail.elt.id.endsWith('DefaultSideSheetTrigger')) {
+				if (e.detail.elt.id?.endsWith('SideSheetTrigger')) {
+					loadingSideSheetTriggers.delete(e.detail.elt.id);
 					removeSideSheetPlaceholders();
 				}
+			})
+
+			// triggers that are loading the side sheet which follows the current one
+			const loadingSideSheetTriggers = new Set();
+			document.addEventListener('htmx:beforeRequest', function(e) {
+				if (e.detail.elt.id?.endsWith('SideSheetTrigger')) {
+					loadingSideSheetTriggers.add(e.detail.elt.id);
+				}
+			})
+
+			const dockedSideSheet = (root = document) =>
+				root.querySelector('dialog[open].js-side-sheet-dialog:not(:modal)');
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+			// The swap that opens, closes, or switches the detail. Its view transition runs it later
+			// than other swaps, such as the one that loads the side sheet of the list.
+			let detailSwap = null;
+
+			// The list and the detail move as a view transition when the detail opens or closes, or
+			// when a row of the list switches it, see tailwind.css. Other swaps, such as a refresh of
+			// the detail, only change what is inside a pane.
+			document.addEventListener('htmx:beforeSwap', function(e) {
+				const detail = e.detail.target;
+				if (!e.detail.shouldSwap || !detail?.matches?.('.js-detail')) {
+					return;
+				}
+				const elt = e.detail.requestConfig.elt;
+				const newPage = new DOMParser().parseFromString(e.detail.serverResponse, 'text/html');
+				const wasOpen = detail.querySelector(':scope > .js-detail-content > *') !== null;
+				const isOpen = newPage.querySelector('.js-detail-content > *') !== null;
+				if (wasOpen === isOpen && !(isOpen && elt.closest('.js-list-detail-list'))) {
+					return;
+				}
+
+				detailSwap = {
+					xhr: e.detail.xhr,
+					closes: !isOpen,
+					detailSideSheet: dockedSideSheet(detail),
+					wasDocked: dockedSideSheet() !== null,
+				};
+				if (reducedMotion.matches) {
+					return;
+				}
+				const swap = e.detail.swapOverride ??
+					elt.closest('[hx-swap]')?.getAttribute('hx-swap') ?? 'innerHTML';
+				e.detail.swapOverride = swap + ' transition:true';
+			})
+
+			// runs inside the view transition, before it captures the new state
+			document.addEventListener('htmx:afterSwap', function(e) {
+				if (!detailSwap || e.detail.xhr !== detailSwap.xhr) {
+					return;
+				}
+				const { closes, detailSideSheet, wasDocked } = detailSwap;
+				detailSwap = null;
+
+				// The side sheet of the list replaces the one of the closed detail as soon as it is
+				// loaded; until then a copy keeps its place, so that the list does not change its
+				// width twice. If it was loaded first, the swap has just set the URL of the closed
+				// detail.
+				const sideSheet = dockedSideSheet();
+				if (closes && sideSheet) {
+					_setQueryParamValue('side_sheet', sideSheet.id);
+				} else if (closes && detailSideSheet && loadingSideSheetTriggers.size > 0) {
+					addSideSheetPlaceholder(detailSideSheet);
+				}
+
+				// The detail then slides less or farther to stay beside the list, see
+				// --main-end-shift in tailwind.css.
+				const isDocked = dockedSideSheet() !== null;
+				document.documentElement.classList.toggle('side-sheet-docks', isDocked && !wasDocked);
+				document.documentElement.classList.toggle('side-sheet-leaves', !isDocked && wasDocked);
+			})
+
+			document.addEventListener('htmx:beforeSwap', function(e) {
+				_isUserLoadingSideSheet = e.detail.target?.id === 'popovers' &&
+					e.detail.requestConfig.triggeringEvent?.type === 'click';
+			})
+			document.addEventListener('htmx:afterSwap', function() {
+				_isUserLoadingSideSheet = false;
 			})
 
 			document.addEventListener('htmx:afterRequest', function(e) {

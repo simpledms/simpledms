@@ -4,7 +4,9 @@
 - The existing `ListItem` list remains available and must keep working.
 - Table mode is an optional user preference, not a replacement for list mode.
 - Table mode is available on mobile and narrow screens when the user chooses it.
-- Table mode uses horizontal scrolling on narrow screens when columns do not fit.
+- Below a width of 38rem, such as on phones and beside a file's details, a table with the name
+  column shows only that column, with the type, date and size below and beside the name.
+- Wider tables scroll horizontally when their columns do not fit, and their header stays visible.
 - The view mode toggle appears in the top app bar near the sort button.
 - The sort and view buttons are rendered next to each other, not stacked.
 - View mode changes are saved silently.

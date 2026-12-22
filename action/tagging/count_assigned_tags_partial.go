@@ -57,8 +57,9 @@ func (qq *CountAssignedTagsPartial) Badge(ctx ctxx.Context, fileID string) *widg
 		Widget: widget.Widget[widget.Badge]{
 			ID: id,
 		},
-		Value:    tagsCount,
-		IsInline: true,
+		Value:          tagsCount,
+		IsInline:       true,
+		IsHiddenIfZero: true,
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost:    qq.Endpoint(),
 			HxTrigger: event.HxTrigger(event.TagCreated, event.TagUpdated, event.TagDeleted),

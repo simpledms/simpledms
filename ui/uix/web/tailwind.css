@@ -1,4 +1,5 @@
 @import 'tailwindcss' source(none);
+@import './color_scheme.css';
 
 @source '../../../action';
 @source '../../../core/ui/widget';
@@ -10,12 +11,8 @@
 @config '../../../tailwind.config.js';
 
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Tailwind CSS v4 draws borders in `currentcolor` by default. Borders without an explicit color
+  utility use the Material 3 outline-variant role instead, like dividers.
 */
 @layer base {
   *,
@@ -23,7 +20,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: rgb(var(--md-sys-color-outline-variant));
   }
 
   dialog {
@@ -42,6 +39,16 @@
 @utility active {
   /* used for popovers */
   display: block;
+}
+
+@utility js-app-bar {
+  /* The parts of a search app bar on expanded screens: the title and the actions take the width of
+     their content and the search the rest, up to 45rem; beyond that it is centered. */
+  --search-app-bar-columns: minmax(max-content, 1fr) minmax(0, 45rem) minmax(max-content, 1fr);
+  /* The app bar keeps the surface color of its page or pane while content scrolls beneath it,
+     instead of Material's scrolled surface-container color. */
+  background: rgb(var(--content-surface, var(--md-sys-color-surface)) / 0.92);
+  backdrop-filter: blur(16px);
 }
 
 @utility js-tooltip-popover {
@@ -66,18 +73,194 @@
 }
 
 @layer utilities {
-  /* Side sheets are non-modal and fixed to the right edge from lg (1200px, see dialog.gohtml). */
-  @media (min-width: 1200px) {
-    body:has(dialog[open].js-side-sheet-dialog) .js-main-content {
-      /* Reserve the side sheet's 35rem width; no extra gutter because the side sheet border is
-         the divider and content keeps its own inset (app bar px-8) like the other panes. */
-      padding-right: 35rem;
-    }
-  }
-
   .js-tooltip-popover:not(:popover-open) {
     display: none;
   }
+}
+
+/* The space after the last row of a scrolled list or detail. On compact screens, the rail's FABs
+   float 1rem above the bottom bar, so rows can scroll clear of them: 1rem below them, the primary
+   FAB of 3.5rem, and a second FAB of 2.5rem 1rem above it, plus 1rem of space. */
+body {
+  --scroll-end-space: 0.75rem;
+
+  @media (width < 600px) {
+    &:has(#navigationRailAction > *) {
+      --scroll-end-space: 5.5rem;
+    }
+    &:has(#navigationRailAction > * + *) {
+      --scroll-end-space: 9rem;
+    }
+  }
+}
+
+/* The scroll area of a list pane. Rows are inset by 1rem at their end from medium width on, with the
+   0.375rem scrollbar reserved inside. A list that scrolls on its own, above the breadcrumbs, takes
+   the insets over, so the breadcrumbs end the pane. */
+@utility js-list-content {
+  --list-gutter: 0.25rem;
+  padding-right: var(--list-gutter);
+  padding-bottom: var(--scroll-end-space);
+
+  @media (width >= 600px) {
+    --list-gutter: 0.625rem;
+    scrollbar-gutter: stable;
+  }
+
+  &:has(.js-scrollable-content-body) {
+    padding-right: 0;
+    padding-bottom: 0;
+    scrollbar-gutter: auto;
+
+    & .js-scrollable-content-body {
+      padding-right: var(--list-gutter);
+      padding-bottom: var(--scroll-end-space);
+
+      @media (width >= 600px) {
+        scrollbar-gutter: stable;
+      }
+    }
+  }
+}
+
+@utility js-detail-content {
+  padding-right: var(--detail-gutter);
+  padding-bottom: var(--scroll-end-space);
+
+  /* Content of the pane's full height would overflow into the space at its end; it grows instead. */
+  @media (width < 600px) {
+    &:not(:has(.js-scrollable-content-body)) > .h-full {
+      height: auto;
+      min-height: 100%;
+    }
+  }
+
+  /* A nested scroll area reaches the pane's right edge, so its scrollbar sits at the edge of the
+     gutter: the gutter moves into the scroll area and beside the content around it. The scroll
+     area always reserves the 0.375rem scrollbar inside its gutter, so its content stays aligned
+     with the content beside it. */
+  &:has(.js-scrollable-content-body) {
+    padding-right: 0;
+    padding-bottom: 0;
+
+    /* A toolbar below the scroll area ends the pane instead. */
+    & .js-scrollable-content-body {
+      padding-bottom: 0.75rem;
+    }
+    & .js-scrollable-content-body:last-child:not(.js-scrollable-content-body *) {
+      padding-bottom: var(--scroll-end-space);
+    }
+    & .js-scrollable-content-body:not(.js-scrollable-content-body *) {
+      padding-right: max(0px, var(--detail-gutter) - 0.375rem);
+      scrollbar-gutter: stable;
+    }
+
+    & > :not(:has(.js-scrollable-content-body), dialog),
+    & :not(.js-scrollable-content-body *):has(.js-scrollable-content-body)
+      > :not(:has(.js-scrollable-content-body), .js-scrollable-content-body, dialog) {
+      margin-right: var(--detail-gutter);
+      max-width: calc(100% - var(--detail-gutter));
+    }
+  }
+}
+
+@utility js-main-content {
+  @media (min-width: 1200px) {
+    body:has(dialog[open].js-side-sheet-dialog:not(:modal)) & {
+      /* Reserve the docked side sheet's 25rem width and the 0.75rem gap before it; the parts of the
+         pane keep their own 0.75rem margin from the sheet's side of the frame, see pane. The gap
+         splits the pane, so the parts beside the sheet round their end corners only a little. */
+      padding-right: calc(25rem + 0.75rem);
+      --pane-end-radius: 0.5rem;
+    }
+  }
+}
+
+/* The window is a frame: the navigation rail sits on its surface. From medium width on, the main
+   content is one pane on it, split into the list, the detail, and a docked side sheet by
+   0.75rem gaps of the frame. In both modes the pane is lighter than the frame: in light mode,
+   surface on surface-container; in dark mode, surface-container on surface. Segmented rows and
+   search fields in the pane are darker than it in light mode and lighter in dark mode, see pane.
+   On compact screens, rows scroll up to the bottom bar without a gap, so in light mode, where they
+   have the frame's color, the bar is darker. */
+:root {
+  --frame-surface: var(--md-sys-color-surface-container);
+  --bottom-bar-surface: var(--md-sys-color-surface-container-highest);
+  --pane-surface: var(--md-sys-color-surface);
+  --pane-segment-surface: var(--md-sys-color-surface-container);
+  --pane-search-surface: var(--md-sys-color-surface-container-high);
+  --dialog-surface: var(--md-sys-color-surface-container-lowest);
+  --dialog-segment-surface: var(--md-sys-color-surface-container-low);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --frame-surface: var(--md-sys-color-surface);
+    --bottom-bar-surface: var(--md-sys-color-surface);
+    --pane-surface: var(--md-sys-color-surface-container);
+    --pane-segment-surface: var(--md-sys-color-surface-container-high);
+    --pane-search-surface: var(--md-sys-color-surface-container-highest);
+    --dialog-surface: var(--md-sys-color-surface-container-high);
+    --dialog-segment-surface: var(--md-sys-color-surface-container-highest);
+    --dialog-prominent-surface: var(--md-sys-color-surface-bright);
+  }
+}
+
+@utility bg-frame {
+  background-color: rgb(var(--frame-surface));
+}
+
+@utility bg-bottom-bar {
+  background-color: rgb(var(--bottom-bar-surface));
+}
+
+/* A part of the frame's one pane, 0.75rem from the frame's edges and from the other parts.
+   Its corners are Material 3's extra-large ones where it ends the pane, and small ones where a gap
+   splits the pane: a part sets --pane-start-radius or --pane-end-radius on the sides it shares
+   with another part. Content that paints the surface beneath it, such as sticky table headers and
+   field labels, reads --content-surface, see bg-content-surface. On compact screens, the whole page
+   has the pane's colors without its shape, see the body in base.gohtml. */
+@utility pane {
+  @apply pane-colors;
+  border-radius: var(--pane-start-radius, 1.75rem) var(--pane-end-radius, 1.75rem)
+    var(--pane-end-radius, 1.75rem) var(--pane-start-radius, 1.75rem);
+  overflow: hidden;
+}
+
+@utility pane-colors {
+  --content-surface: var(--pane-surface);
+  /* What sits on a pane takes one step from it: segmented rows and tables paint surface-bright,
+     and filled cards, toolbars, collapsible rows, and segmented rows in light mode paint
+     surface-container; in a pane both are its segment surface. --pane-surface and
+     --frame-surface keep their own values, since they are resolved on the root. Search fields
+     take the pane's search surface. */
+  --md-sys-color-surface-bright: var(--pane-segment-surface);
+  --md-sys-color-surface-container: var(--pane-segment-surface);
+  background-color: rgb(var(--pane-surface));
+
+  & .js-search {
+    background-color: rgb(var(--pane-search-surface));
+  }
+}
+
+/* A dialog that floats above the page: white in light mode, and in dark mode lighter than the panes
+   beneath it. Rows, cards, and toolbars in it have its segment surface, whether the dialog sits
+   inside a pane or outside. In dark mode, what paints surface-container-high, the dialog's own color,
+   takes the root's surface-bright. */
+@utility dialog-colors {
+  --content-surface: var(--dialog-surface);
+  --field-label-surface: var(--dialog-surface);
+  --md-sys-color-surface-bright: var(--dialog-segment-surface);
+  --md-sys-color-surface-container: var(--dialog-segment-surface);
+  background-color: rgb(var(--dialog-surface));
+
+  @variant dark {
+    --md-sys-color-surface-container-high: var(--dialog-prominent-surface);
+  }
+}
+
+/* The surface that content sits on: a pane's, a dialog's, or the page's outside them. */
+@utility bg-content-surface {
+  background-color: rgb(var(--content-surface, var(--md-sys-color-surface)));
 }
 
 @utility label-sm {
@@ -141,6 +324,12 @@
   font-weight: 500;
   line-height: 1.5rem;
   letter-spacing: 0.009375rem;
+}
+
+/* The background of a field's floating label, which covers the field's outline. Containers whose
+   surface differs from the page or pane set --field-label-surface to their surface color. */
+@utility bg-field-label {
+  background-color: rgb(var(--field-label-surface, var(--content-surface, var(--md-sys-color-surface))));
 }
 
 @utility title-lg {
@@ -372,6 +561,258 @@
 		animation-duration: 0.05s;
 	}
 
+	/* The navigation rail, the list, the detail, and a docked side sheet animate as view transitions
+	when one of them opens, closes, or changes its width. The panes stay opaque and move like solid
+	parts of the frame: all edges share one duration and easing, so the gaps between the panes keep
+	their width, and a pane that enters or leaves pushes its neighbour or covers it. Only the content
+	inside a pane dissolves, quickly, because two layouts of one text are unreadable on top of each
+	other. _layoutTransition and the swap listeners in base.gohtml start the transitions. */
+	:root {
+		--pane-motion-duration: 0.25s;
+		--pane-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+		--pane-dissolve-duration: 0.08s;
+	}
+	/* What differs between transitions is set here instead of on the root, where each change would
+	restyle the whole page just before the transition starts. */
+	::view-transition {
+		/* On compact screens, the panes fill the page without corners. */
+		--main-start-radius: 0;
+		--main-end-radius: 0;
+		--main-end-shift: 0rem;
+	}
+	@media (width >= 600px) {
+		::view-transition {
+			--main-start-radius: 1.75rem;
+			--main-end-radius: 1.75rem;
+		}
+	}
+	/* A docked side sheet splits the pane, see js-main-content. */
+	:root:has(dialog[open].js-side-sheet-dialog:not(:modal))::view-transition {
+		--main-end-radius: 0.5rem;
+	}
+	/* A side sheet that docks or leaves with a detail moves the main content's end by the width that
+	js-main-content reserves; base.gohtml sets the classes. */
+	.side-sheet-docks::view-transition {
+		--main-end-shift: -25.75rem;
+	}
+	.side-sheet-leaves::view-transition {
+		--main-end-shift: 25.75rem;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.js-list-detail-list {
+			view-transition-name: list-detail-list;
+		}
+		.js-detail {
+			view-transition-name: list-detail-detail;
+		}
+		/* The classes name the side on which the list and the detail split the pane. */
+		.js-list-detail:has(> .js-detail > .js-detail-content > div) > .js-list-detail-list {
+			view-transition-class: split-end;
+		}
+		@container list-detail (width >= 45rem) {
+			.js-detail {
+				view-transition-class: split-start;
+			}
+		}
+		/* On compact screens, the FABs float above the list, and a detail covers them. */
+		@media (width < 600px) {
+			.js-navigation-rail-fab-slot {
+				view-transition-name: navigation-fabs;
+			}
+		}
+		/* Only one side sheet is open at a time, so one that replaces another keeps its place. A modal
+		one is named only while it animates, see below. */
+		dialog[open].js-side-sheet-dialog:not(:modal),
+		.layout-transition .js-side-sheet-dialog {
+			view-transition-name: side-sheet;
+		}
+	}
+	/* A page without a list and a detail is a single pane, see DefaultLayout. */
+	.layout-transition:not(.overlay-transition) .js-main-content > .js-page-pane {
+		view-transition-name: page-pane;
+	}
+	/* Beneath a modal overlay, the panes stay in the root snapshot, below the backdrop. */
+	.overlay-transition :is(.js-list-detail-list, .js-detail, .js-navigation-rail-fab-slot) {
+		view-transition-name: none;
+	}
+
+	::view-transition-group(list-detail-list),
+	::view-transition-group(list-detail-detail),
+	::view-transition-group(page-pane),
+	::view-transition-group(side-sheet) {
+		animation-duration: var(--pane-motion-duration);
+		animation-timing-function: var(--pane-motion-easing);
+	}
+	::view-transition-group(list-detail-detail) {
+		z-index: 1;
+	}
+	::view-transition-group(side-sheet) {
+		z-index: 3;
+	}
+	/* Snapshots keep their captured size and are clipped, so text does not stretch while a pane
+	changes its width; the pane's surface fills what the narrower layout leaves free. */
+	::view-transition-group(list-detail-list),
+	::view-transition-group(page-pane) {
+		background: rgb(var(--pane-surface));
+		border-radius: var(--main-start-radius) var(--main-end-radius) var(--main-end-radius)
+			var(--main-start-radius);
+		overflow: clip;
+	}
+	::view-transition-group(.split-end) {
+		border-radius: var(--main-start-radius) 0.5rem 0.5rem var(--main-start-radius);
+	}
+	::view-transition-old(list-detail-list),
+	::view-transition-new(list-detail-list),
+	::view-transition-old(list-detail-detail),
+	::view-transition-new(list-detail-detail),
+	::view-transition-old(page-pane),
+	::view-transition-new(page-pane) {
+		width: auto;
+		height: auto;
+		object-fit: none;
+		object-position: left top;
+	}
+	::view-transition-old(list-detail-list),
+	::view-transition-new(list-detail-list),
+	::view-transition-old(list-detail-detail),
+	::view-transition-new(list-detail-detail),
+	::view-transition-old(page-pane),
+	::view-transition-new(page-pane),
+	::view-transition-old(side-sheet),
+	::view-transition-new(side-sheet) {
+		animation-duration: var(--pane-dissolve-duration);
+		animation-timing-function: linear;
+	}
+	/* A detail that changes its width covers a list that leaves beside it, or uncovers one that
+	returns; the list itself stands still. The shadow is the gap between them. */
+	.layout-transition::view-transition-group(list-detail-detail) {
+		background: rgb(var(--pane-surface));
+		border-radius: var(--main-start-radius) var(--main-end-radius) var(--main-end-radius)
+			var(--main-start-radius);
+		box-shadow: 0 0 0 0.75rem rgb(var(--frame-surface));
+	}
+	.layout-transition::view-transition-group(list-detail-detail.split-start) {
+		border-radius: 0.5rem var(--main-end-radius) var(--main-end-radius) 0.5rem;
+	}
+	.layout-transition::view-transition-image-pair(list-detail-detail) {
+		border-radius: inherit;
+		overflow: clip;
+	}
+	::view-transition-old(list-detail-list):only-child,
+	::view-transition-new(list-detail-list):only-child {
+		animation: none;
+	}
+	/* A detail that opens or closes slides beneath a docked side sheet, by its width and the gap,
+	as far as the list's edge moves, and by --main-end-shift less or farther when a side sheet docks
+	or leaves at the same time. */
+	::view-transition-old(list-detail-detail):only-child,
+	::view-transition-new(list-detail-detail):only-child {
+		border-radius: var(--main-start-radius) var(--main-end-radius) var(--main-end-radius)
+			var(--main-start-radius);
+		box-shadow: 0 0 0 0.75rem rgb(var(--frame-surface));
+	}
+	::view-transition-new(list-detail-detail):only-child {
+		--pane-travel: calc(100% + 0.75rem - var(--main-end-shift));
+		animation: var(--pane-motion-duration) var(--pane-motion-easing) both pane-enter;
+	}
+	::view-transition-old(list-detail-detail):only-child {
+		--pane-travel: calc(100% + 0.75rem + var(--main-end-shift));
+		animation: var(--pane-motion-duration) var(--pane-motion-easing) both pane-exit;
+	}
+	::view-transition-old(side-sheet),
+	::view-transition-new(side-sheet) {
+		--pane-travel: calc(100% + 0.75rem);
+		border-radius: 0.5rem 1.75rem 1.75rem 0.5rem;
+		box-shadow: 0 0 0 0.75rem rgb(var(--frame-surface));
+	}
+	::view-transition-new(side-sheet):only-child {
+		animation: var(--pane-motion-duration) var(--pane-motion-easing) both pane-enter;
+	}
+	::view-transition-old(side-sheet):only-child {
+		animation: var(--pane-motion-duration) var(--pane-motion-easing) both pane-exit;
+	}
+	/* A modal side sheet has no neighbour to push; it fades in and out over its backdrop. */
+	.overlay-transition::view-transition-old(side-sheet),
+	.overlay-transition::view-transition-new(side-sheet) {
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.overlay-transition::view-transition-new(side-sheet):only-child {
+		animation: 0.2s cubic-bezier(0.05, 0.7, 0.1, 1) both overlay-enter;
+	}
+	.overlay-transition::view-transition-old(side-sheet):only-child {
+		animation: 0.15s cubic-bezier(0.3, 0, 0.8, 0.15) both overlay-exit;
+	}
+	/* On compact screens it fills the page and slides over it like a detail. */
+	@media (width < 600px) {
+		.overlay-transition::view-transition-new(side-sheet):only-child {
+			animation: var(--pane-motion-duration) var(--pane-motion-easing) both pane-enter;
+		}
+		.overlay-transition::view-transition-old(side-sheet):only-child {
+			animation: var(--pane-motion-duration) var(--pane-motion-easing) both pane-exit;
+		}
+	}
+	/* The fixed progress bar is shown live instead of cross-fading, so it keeps animating
+	while the panes move and does not blink when the request ends during a transition. */
+	::view-transition-group(progress-indicator),
+	::view-transition-new(progress-indicator) {
+		animation: none;
+	}
+	::view-transition-old(progress-indicator) {
+		display: none;
+	}
+	@keyframes pane-enter {
+		from {
+			transform: translateX(var(--pane-travel));
+		}
+	}
+	@keyframes pane-exit {
+		to {
+			transform: translateX(var(--pane-travel));
+		}
+	}
+	@keyframes overlay-enter {
+		from {
+			opacity: 0;
+			transform: translateX(1.5rem);
+		}
+	}
+	@keyframes overlay-exit {
+		to {
+			opacity: 0;
+			transform: translateX(1.5rem);
+		}
+	}
+
+	/* A toggle of the navigation rail runs as a layout view transition: the rail animates as a
+	snapshot instead of with its width transition, which would resize the live content beneath it.
+	Its surface fills the growing or shrinking rail while its two states dissolve, and it covers a
+	list that leaves beneath it. */
+	@media (width >= 600px) {
+		.layout-transition:not(.overlay-transition) .js-navigation-rail {
+			transition: none;
+			view-transition-name: navigation-rail;
+		}
+	}
+	::view-transition-group(navigation-rail) {
+		animation-duration: var(--pane-motion-duration);
+		animation-timing-function: var(--pane-motion-easing);
+		background: rgb(var(--frame-surface));
+		z-index: 4;
+	}
+	::view-transition-image-pair(navigation-rail) {
+		overflow: clip;
+	}
+	::view-transition-old(navigation-rail),
+	::view-transition-new(navigation-rail) {
+		animation-duration: var(--pane-dissolve-duration);
+		animation-timing-function: linear;
+		width: auto;
+		height: auto;
+		object-fit: none;
+		object-position: left top;
+	}
+
 	input {
 		@apply bg-transparent;
 
@@ -412,250 +853,228 @@
 	}
 	 */
 
-	/* copied from material theme builder download and removed `rgb()` wrapper;
-	necessary for alpha channel to work when defining in tailwind config */
-	:root {
-		/*
-		--md-sys-color-primary: 0 76 62;
-		--md-sys-color-surface-tint: 0 107 88;
-		--md-sys-color-on-primary: 255 255 255;
-		--md-sys-color-primary-container: 0 132 109;
-		--md-sys-color-on-primary-container: 255 255 255;
-		--md-sys-color-secondary: 132 10 69;
-		--md-sys-color-on-secondary: 255 255 255;
-		--md-sys-color-secondary-container: 191 63 114;
-		--md-sys-color-on-secondary-container: 255 255 255;
-		--md-sys-color-tertiary: 78 65 37;
-		--md-sys-color-on-tertiary: 255 255 255;
-		--md-sys-color-tertiary-container: 130 115 82;
-		--md-sys-color-on-tertiary-container: 255 255 255;
-		--md-sys-color-error: 140 0 9;
-		--md-sys-color-on-error: 255 255 255;
-		--md-sys-color-error-container: 218 52 46;
-		--md-sys-color-on-error-container: 255 255 255;
-		--md-sys-color-background: 243 251 246;
-		--md-sys-color-on-background: 22 29 27;
-		--md-sys-color-surface: 252 248 248;
-		--md-sys-color-on-surface: 28 27 27;
-		--md-sys-color-surface-variant: 214 230 223;
-		--md-sys-color-on-surface-variant: 55 70 65;
-		--md-sys-color-outline: 83 98 93;
-		--md-sys-color-outline-variant: 111 126 120;
-		--md-sys-color-shadow: 0 0 0;
-		--md-sys-color-scrim: 0 0 0;
-		--md-sys-color-inverse-surface: 49 48 48;
-		--md-sys-color-inverse-on-surface: 244 240 239;
-		--md-sys-color-inverse-primary: 46 223 186;
-		--md-sys-color-primary-fixed: 0 132 109;
-		--md-sys-color-on-primary-fixed: 255 255 255;
-		--md-sys-color-primary-fixed-dim: 0 104 85;
-		--md-sys-color-on-primary-fixed-variant: 255 255 255;
-		--md-sys-color-secondary-fixed: 198 69 120;
-		--md-sys-color-on-secondary-fixed: 255 255 255;
-		--md-sys-color-secondary-fixed-dim: 166 43 95;
-		--md-sys-color-on-secondary-fixed-variant: 255 255 255;
-		--md-sys-color-tertiary-fixed: 130 115 82;
-		--md-sys-color-on-tertiary-fixed: 255 255 255;
-		--md-sys-color-tertiary-fixed-dim: 104 90 60;
-		--md-sys-color-on-tertiary-fixed-variant: 255 255 255;
-		--md-sys-color-surface-dim: 221 217 217;
-		--md-sys-color-surface-bright: 252 248 248;
-		--md-sys-color-surface-container-lowest: 255 255 255;
-		--md-sys-color-surface-container-low: 246 243 242;
-		--md-sys-color-surface-container: 241 237 236;
-		--md-sys-color-surface-container-high: 235 231 231;
-		--md-sys-color-surface-container-highest: 229 226 225;
-		--md-extended-color-beige-color: 67 68 50;
-		--md-extended-color-beige-on-color: 255 255 255;
-		--md-extended-color-beige-color-container: 117 118 98;
-		--md-extended-color-beige-on-color-container: 255 255 255;
-		--md-extended-color-aliceblue-color: 60 68 73;
-		--md-extended-color-aliceblue-on-color: 255 255 255;
-		--md-extended-color-aliceblue-color-container: 109 118 124;
-		--md-extended-color-aliceblue-on-color-container: 255 255 255;
-		 */
+	/* The Material 3 color roles are generated into color_scheme.css; see
+	bin/generate-color-scheme.mjs. */
 
-		--md-sys-color-primary: 0 76 70;
-		--md-sys-color-surface-tint: 0 106 98;
-		--md-sys-color-on-primary: 255 255 255;
-		--md-sys-color-primary-container: 0 131 121;
-		--md-sys-color-on-primary-container: 255 255 255;
-		--md-sys-color-secondary: 0 74 85;
-		--md-sys-color-on-secondary: 255 255 255;
-		--md-sys-color-secondary-container: 0 128 146;
-		--md-sys-color-on-secondary-container: 255 255 255;
-		--md-sys-color-tertiary: 0 77 57;
-		--md-sys-color-on-tertiary: 255 255 255;
-		--md-sys-color-tertiary-container: 0 133 100;
-		--md-sys-color-on-tertiary-container: 255 255 255;
-		--md-sys-color-error: 140 0 9;
-		--md-sys-color-on-error: 255 255 255;
-		--md-sys-color-error-container: 218 52 46;
-		--md-sys-color-on-error-container: 255 255 255;
-		--md-sys-color-background: 245 250 248;
-		--md-sys-color-on-background: 23 29 28;
-		--md-sys-color-surface: 252 248 248;
-		--md-sys-color-on-surface: 28 27 27;
-		--md-sys-color-surface-variant: 222 227 231;
-		--md-sys-color-on-surface-variant: 62 68 71;
-		--md-sys-color-outline: 90 96 99;
-		--md-sys-color-outline-variant: 118 123 127;
-		--md-sys-color-shadow: 0 0 0;
-		--md-sys-color-scrim: 0 0 0;
-		--md-sys-color-inverse-surface: 49 48 48;
-		--md-sys-color-inverse-on-surface: 244 240 239;
-		--md-sys-color-inverse-primary: 106 216 204;
-		--md-sys-color-primary-fixed: 0 131 121;
-		--md-sys-color-on-primary-fixed: 255 255 255;
-		--md-sys-color-primary-fixed-dim: 0 104 96;
-		--md-sys-color-on-primary-fixed-variant: 255 255 255;
-		--md-sys-color-secondary-fixed: 0 128 146;
-		--md-sys-color-on-secondary-fixed: 255 255 255;
-		--md-sys-color-secondary-fixed-dim: 0 102 116;
-		--md-sys-color-on-secondary-fixed-variant: 255 255 255;
-		--md-sys-color-tertiary-fixed: 0 133 100;
-		--md-sys-color-on-tertiary-fixed: 255 255 255;
-		--md-sys-color-tertiary-fixed-dim: 0 105 78;
-		--md-sys-color-on-tertiary-fixed-variant: 255 255 255;
-		--md-sys-color-surface-dim: 221 217 217;
-		--md-sys-color-surface-bright: 252 248 248;
-		--md-sys-color-surface-container-lowest: 255 255 255;
-		--md-sys-color-surface-container-low: 246 243 242;
-		--md-sys-color-surface-container: 241 237 236;
-		--md-sys-color-surface-container-high: 235 231 231;
-		--md-sys-color-surface-container-highest: 229 226 225;
-	}
-	@media (prefers-color-scheme: dark) {
-		:root {
-			/*
-			--md-sys-color-primary: 88 250 212;
-			--md-sys-color-surface-tint: 46 223 186;
-			--md-sys-color-on-primary: 0 48 38;
-			--md-sys-color-primary-container: 0 207 172;
-			--md-sys-color-on-primary-container: 0 0 0;
-			--md-sys-color-secondary: 255 183 204;
-			--md-sys-color-on-secondary: 53 0 23;
-			--md-sys-color-secondary-container: 234 97 148;
-			--md-sys-color-on-secondary-container: 0 0 0;
-			--md-sys-color-tertiary: 255 255 255;
-			--md-sys-color-on-tertiary: 58 47 20;
-			--md-sys-color-tertiary-container: 230 210 172;
-			--md-sys-color-on-tertiary-container: 40 30 5;
-			--md-sys-color-error: 255 186 177;
-			--md-sys-color-on-error: 55 0 1;
-			--md-sys-color-error-container: 255 84 73;
-			--md-sys-color-on-error-container: 0 0 0;
-			--md-sys-color-background: 13 21 18;
-			--md-sys-color-on-background: 220 228 224;
-			--md-sys-color-surface: 20 19 19;
-			--md-sys-color-on-surface: 254 250 249;
-			--md-sys-color-surface-variant: 59 74 69;
-			--md-sys-color-on-surface-variant: 190 206 199;
-			--md-sys-color-outline: 151 166 160;
-			--md-sys-color-outline-variant: 119 134 128;
-			--md-sys-color-shadow: 0 0 0;
-			--md-sys-color-scrim: 0 0 0;
-			--md-sys-color-inverse-surface: 229 226 225;
-			--md-sys-color-inverse-on-surface: 42 42 42;
-			--md-sys-color-inverse-primary: 0 82 67;
-			--md-sys-color-primary-fixed: 89 252 214;
-			--md-sys-color-on-primary-fixed: 0 21 15;
-			--md-sys-color-primary-fixed-dim: 46 223 186;
-			--md-sys-color-on-primary-fixed-variant: 0 62 50;
-			--md-sys-color-secondary-fixed: 255 217 226;
-			--md-sys-color-on-secondary-fixed: 43 0 18;
-			--md-sys-color-secondary-fixed-dim: 255 177 200;
-			--md-sys-color-on-secondary-fixed-variant: 111 0 56;
-			--md-sys-color-tertiary-fixed: 245 224 185;
-			--md-sys-color-on-tertiary-fixed: 24 16 0;
-			--md-sys-color-tertiary-fixed-dim: 216 196 159;
-			--md-sys-color-on-tertiary-fixed-variant: 65 53 25;
-			--md-sys-color-surface-dim: 20 19 19;
-			--md-sys-color-surface-bright: 58 57 57;
-			--md-sys-color-surface-container-lowest: 14 14 14;
-			--md-sys-color-surface-container-low: 28 27 27;
-			--md-sys-color-surface-container: 32 31 31;
-			--md-sys-color-surface-container-high: 42 42 42;
-			--md-sys-color-surface-container-highest: 53 52 52;
-			--md-extended-color-beige-color: 255 255 255;
-			--md-extended-color-beige-on-color: 48 50 33;
-			--md-extended-color-beige-color-container: 214 214 190;
-			--md-extended-color-beige-on-color-container: 31 33 17;
-			--md-extended-color-aliceblue-color: 255 255 255;
-			--md-extended-color-aliceblue-on-color: 41 49 55;
-			--md-extended-color-aliceblue-color-container: 205 213 220;
-			--md-extended-color-aliceblue-on-color-container: 25 32 37;
-			 */
-
-			--md-sys-color-primary: 110 221 208;
-			--md-sys-color-surface-tint: 106 216 204;
-			--md-sys-color-on-primary: 0 26 24;
-			--md-sys-color-primary-container: 37 161 150;
-			--md-sys-color-on-primary-container: 0 0 0;
-			--md-sys-color-secondary: 112 222 244;
-			--md-sys-color-on-secondary: 0 30 36;
-			--md-sys-color-secondary-container: 62 181 201;
-			--md-sys-color-on-secondary-container: 0 0 0;
-			--md-sys-color-tertiary: 117 222 183;
-			--md-sys-color-on-tertiary: 0 27 18;
-			--md-sys-color-tertiary-container: 58 167 132;
-			--md-sys-color-on-tertiary-container: 0 0 0;
-			--md-sys-color-error: 255 186 177;
-			--md-sys-color-on-error: 55 0 1;
-			--md-sys-color-error-container: 255 84 73;
-			--md-sys-color-on-error-container: 0 0 0;
-			--md-sys-color-background: 15 20 20;
-			--md-sys-color-on-background: 222 228 226;
-			--md-sys-color-surface: 20 19 19;
-			--md-sys-color-on-surface: 254 250 249;
-			--md-sys-color-surface-variant: 66 72 75;
-			--md-sys-color-on-surface-variant: 198 203 207;
-			--md-sys-color-outline: 158 164 167;
-			--md-sys-color-outline-variant: 126 132 136;
-			--md-sys-color-shadow: 0 0 0;
-			--md-sys-color-scrim: 0 0 0;
-			--md-sys-color-inverse-surface: 229 226 225;
-			--md-sys-color-inverse-on-surface: 42 42 42;
-			--md-sys-color-inverse-primary: 0 81 75;
-			--md-sys-color-primary-fixed: 135 245 232;
-			--md-sys-color-on-primary-fixed: 0 21 18;
-			--md-sys-color-primary-fixed-dim: 106 216 204;
-			--md-sys-color-on-primary-fixed-variant: 0 62 57;
-			--md-sys-color-secondary-fixed: 162 238 255;
-			--md-sys-color-on-secondary-fixed: 0 20 24;
-			--md-sys-color-secondary-fixed-dim: 102 214 235;
-			--md-sys-color-on-secondary-fixed-variant: 0 60 69;
-			--md-sys-color-tertiary-fixed: 142 246 206;
-			--md-sys-color-on-tertiary-fixed: 0 21 13;
-			--md-sys-color-tertiary-fixed-dim: 113 218 179;
-			--md-sys-color-on-tertiary-fixed-variant: 0 63 45;
-			--md-sys-color-surface-dim: 20 19 19;
-			--md-sys-color-surface-bright: 58 57 57;
-			--md-sys-color-surface-container-lowest: 14 14 14;
-			--md-sys-color-surface-container-low: 28 27 27;
-			--md-sys-color-surface-container: 32 31 31;
-			--md-sys-color-surface-container-high: 42 42 42;
-			--md-sys-color-surface-container-highest: 53 52 52;
-		}
-	}
-
-	input:-webkit-autofill::first-line,
 	input:-webkit-autofill,
 	input:-webkit-autofill:hover,
 	input:-webkit-autofill:focus,
-	textarea:-webkit-autofill::first-line,
 	textarea:-webkit-autofill,
 	textarea:-webkit-autofill:hover,
 	textarea:-webkit-autofill:focus,
-	select:-webkit-autofill::first-line,
 	select:-webkit-autofill,
 	select:-webkit-autofill:hover,
 	select:-webkit-autofill:focus {
-		-webkit-box-shadow: 0 0 0px 1000px rgb(var(--md-sys-color-surface-container-lowest)) inset !important;
-		box-shadow: 0 0 0 1000px rgb(var(--md-sys-color-surface-container-lowest)) inset !important; /* necessary? */
+		/* Browsers paint autofilled fields with their own background color. Covering it with a
+		   fixed color mismatched the surface behind the transparent field, for example in dialogs
+		   and in dark mode; postponing the background change keeps the field transparent. */
+		transition: background-color 0s 600000s, color 0s 600000s;
 		-webkit-text-fill-color: rgb(var(--md-sys-color-on-surface)) !important;
-		@apply font-sans; /* does this have any effect? */
-		/* font-size doesn't work, workaround mit zoom is not nice */
-		/* TODO transition or animation? */
+		caret-color: rgb(var(--md-sys-color-on-surface));
+		/* The font of an autofill preview, such as passwords filled on page load before the first
+		   interaction, cannot be styled: Chromium sets it with an !important user-agent rule
+		   (::-internal-input-suggested) so that pages cannot measure the unconfirmed value. */
 	}
+}
+
+/* A table on a pane, see Table. Its rows are spaced by 1px, in which the lines between them run. The
+   lines are inset by the corner radius of the rows, so that they end where a hovered or selected
+   row starts to round. Hover and selection color the cells instead of the row, whose background
+   would ignore the rounded corners. */
+@layer components {
+  .js-table {
+    container: table / inline-size;
+    --row-radius: 1rem;
+
+    & > table {
+      width: 100%;
+      min-width: var(--table-min-width);
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0 1px;
+      text-align: left;
+    }
+
+    /* The header sticks to the top of the surrounding scroll area; the shadow covers the spacing
+       below it, through which scrolled rows would show. */
+    & th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 0.5rem;
+      box-shadow: 0 1px 0 rgb(var(--content-surface, var(--md-sys-color-surface)));
+    }
+    & td {
+      position: relative;
+      height: 3.5rem;
+      padding: 0.375rem 0.5rem;
+    }
+    & tr > :first-child {
+      padding-left: 1rem;
+    }
+    & tr > :last-child {
+      padding-right: 1rem;
+    }
+
+    & th::after,
+    & td::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: rgb(var(--md-sys-color-outline-variant));
+      pointer-events: none;
+    }
+    & td::after {
+      bottom: -1px;
+      background-color: rgb(var(--md-sys-color-outline-variant) / 0.5);
+    }
+    & tbody > :last-child > td::after {
+      display: none;
+    }
+    & tr > :first-child::after {
+      left: var(--row-radius);
+    }
+    & tr > :last-child::after {
+      right: var(--row-radius);
+    }
+    & td:first-child {
+      border-top-left-radius: var(--row-radius);
+      border-bottom-left-radius: var(--row-radius);
+    }
+    & td:last-child {
+      border-top-right-radius: var(--row-radius);
+      border-bottom-right-radius: var(--row-radius);
+    }
+
+    & .js-table-row {
+      --row-content: var(--md-sys-color-on-surface);
+      color: rgb(var(--row-content));
+    }
+    & .js-table-secondary {
+      color: rgb(var(--md-sys-color-on-surface-variant));
+    }
+    & .js-table-row-selected {
+      --row-content: var(--md-sys-color-on-secondary-container);
+
+      & > td {
+        background-color: rgb(var(--md-sys-color-secondary-container));
+      }
+      & .js-table-secondary {
+        color: inherit;
+      }
+    }
+    /* the state layer lies on the color of the row */
+    & .js-table-row.cursor-pointer:hover > td {
+      background-image: linear-gradient(rgb(var(--row-content) / 0.08) 0 0);
+    }
+    & .js-table-row.cursor-pointer:is(:focus-within, :active) > td {
+      background-image: linear-gradient(rgb(var(--row-content) / 0.1) 0 0);
+    }
+
+    & .js-table-narrow {
+      display: none;
+    }
+
+    /* A list beside a detail is at most 28rem wide, and one on a phone is narrower than this. */
+    @container table (width < 38rem) {
+      &[data-table-names-rows] {
+        & > table {
+          min-width: 0;
+        }
+        & tr > :not(:first-child) {
+          display: none;
+        }
+        & tr > :first-child {
+          padding-right: 1rem;
+        }
+        & tr > :first-child::after {
+          right: var(--row-radius);
+        }
+        & td:first-child {
+          border-radius: var(--row-radius);
+        }
+        & .js-table-narrow {
+          display: block;
+        }
+      }
+    }
+  }
+}
+
+/* A row with more tabs than fit has no scrollbar; it fades out toward each end beyond which more
+   tabs lie. The fade is never wider than what is hidden, so a barely cut label stays readable.
+   Tabs that are scrolled into view stay clear of it, and their neighbor peeks in. */
+@layer components {
+  .js-tab-row {
+    --tab-fade-width: 2.5rem;
+    scroll-padding-inline: var(--tab-fade-width);
+    mask-image: linear-gradient(to right,
+      transparent, #000 min(var(--tabs-hidden-start, 0px), var(--tab-fade-width)),
+      #000 calc(100% - min(var(--tabs-hidden-end, 0px), var(--tab-fade-width))), transparent);
+    user-select: none;
+
+    &[data-dragging],
+    &[data-dragging] * {
+      cursor: grabbing;
+    }
+  }
+}
+
+/* A side sheet switches its sections with a connected button group instead of tabs: the segments
+   fill the sheet's width, and the selected one is a filled pill. Inside a pane, surface-container
+   is the pane's segment surface, see pane. */
+@layer utilities {
+  .js-side-sheet-dialog [role="tablist"] {
+    gap: 0.125rem;
+    margin-bottom: 1rem;
+    border-bottom-width: 0;
+
+    & > [role="tab"] {
+      flex: 1 1 auto;
+      width: auto;
+      white-space: nowrap;
+      height: 2.5rem;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      background-color: rgb(var(--md-sys-color-surface-container));
+      color: rgb(var(--md-sys-color-on-surface-variant));
+    }
+    & > [role="tab"] > div {
+      height: 2.5rem;
+      min-width: 0;
+      padding-inline: 0.5rem;
+    }
+    & > :first-child {
+      border-top-left-radius: 1.25rem;
+      border-bottom-left-radius: 1.25rem;
+    }
+    & > :last-child {
+      border-top-right-radius: 1.25rem;
+      border-bottom-right-radius: 1.25rem;
+    }
+    /* The selected section takes secondary-container, as selection does in the navigation rail
+       and in lists, since switching sections moves within the sheet rather than acting. */
+    & > [role="tab"][aria-selected="true"] {
+      border-radius: 1.25rem;
+      background-color: rgb(var(--md-sys-color-secondary-container));
+      color: rgb(var(--md-sys-color-on-secondary-container));
+
+      /* The badge swaps the segment's colors; its own primary color would barely show on it. */
+      & [data-tab-content] > div {
+        background-color: rgb(var(--md-sys-color-on-secondary-container));
+      }
+      & [data-tab-content] > div > span {
+        color: rgb(var(--md-sys-color-secondary-container));
+      }
+    }
+    & [data-tab-indicator] {
+      display: none;
+    }
+    & [data-tab-content] {
+      margin-top: 0;
+      padding-inline: 0;
+    }
+  }
 }

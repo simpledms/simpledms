@@ -1104,13 +1104,6 @@
             "fuzzy": true
         },
         {
-            "id": "Document type",
-            "message": "Document type",
-            "translation": "Dokumenttyp",
-            "translatorComment": "Translated from English by Junie",
-            "fuzzy": true
-        },
-        {
             "id": "Duplicate check is still being prepared for this file.",
             "message": "Duplicate check is still being prepared for this file.",
             "translation": "Die Duplikatsprüfung wird für diese Datei noch vorbereitet.",
@@ -1231,6 +1224,13 @@
                     "expr": "match.VersionNumber"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Document type",
+            "message": "Document type",
+            "translation": "Dokumenttyp",
+            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -1646,6 +1646,34 @@
             "id": "Filters",
             "message": "Filters",
             "translation": "Filter",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset filters",
+            "message": "Reset filters",
+            "translation": "Filter zurücksetzen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "No matching files.",
+            "message": "No matching files.",
+            "translation": "Keine passenden Dateien.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "No matching files or folders.",
+            "message": "No matching files or folders.",
+            "translation": "Keine passenden Dateien oder Ordner.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Adjust the search or filters.",
+            "message": "Adjust the search or filters.",
+            "translation": "Passe die Suche oder die Filter an.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4157,13 +4185,6 @@
                     "expr": "filex.Data.Name"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "Source | Filter",
-            "message": "Source | Filter",
-            "translation": "Quelle | Filter",
-            "translatorComment": "Translated from English by Codex.",
             "fuzzy": true
         },
         {

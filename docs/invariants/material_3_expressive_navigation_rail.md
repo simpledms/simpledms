@@ -314,31 +314,20 @@ Verified by: Manual compact pointer and keyboard checks.
 Edge cases: Browser-back dismissal is intentionally outside the first
 implementation pass.
 
-### Rail Width Is A Layout Contract
-
-Rule: The current rail width must be exposed as a CSS custom property and kept in
-sync with compact, collapsed `md+`, and expanded `md+` states.
-
-Why: Content and fixed large-screen surfaces such as side sheets need a stable
-way to account for the rail's inline size.
-
-Enforced in: Rail runtime and layout/side-sheet styles.
-
-Verified by: Browser checks at compact, medium, large, `xl`, and `2xl` widths.
-
 ### Side Sheets Respect Expanded Rail Width
 
-Rule: Large-screen side sheets must not overlap the standard expanded rail or use
-hard-coded positions that become wrong when the rail expands.
+Rule: Large-screen side sheets must not overlap the rail or the content, whether
+the rail is collapsed or expanded.
 
-Why: Expanded navigation changes available content width and the content start
+Why: Expanded navigation changes the available content width and the content start
 edge.
 
-Enforced in: `../../core/ui/widget/dialog.gohtml`, `../../core/ui/widget/main_layout.gohtml`, and any
-side-sheet positioning styles that use the rail width custom property.
+Enforced in: `../../core/ui/widget/dialog.gohtml`, where a docked side sheet is
+25rem wide, and `js-main-content` in `../../ui/uix/web/tailwind.css`, which
+reserves that width and the gap beside it. The rail is in the layout flow, so
+no script tracks its width.
 
-Verified by: Manual browse/details/filter side-sheet checks with collapsed and
-expanded rails.
+Verified by: `e2e/frame_layout.spec.ts` and `e2e/list_detail_layout.spec.ts`.
 
 ### Active Indicator And State Layers Stay Separate
 

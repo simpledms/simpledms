@@ -1,14 +1,18 @@
 {{- /* gotype: github.com/simpledms/simpledms/core/ui/widget.Table */ -}}
 {{- define "Table" }}
+	{{/* js-table in tailwind.css holds the lines, the rounded row surfaces, and the narrow layout. */}}
 	<div id="{{ .GetID }}"
-		 class="overflow-x-auto px-2 py-2"
+		 class="js-table"
+		 {{ if .NamesRows }}data-table-names-rows{{ end }}
+		 style="--table-min-width: {{ .GetMinWidth }}"
 		 {{ template "HTMXAttrs" .HTMXAttrs }}>
-		<table class="w-full min-w-max border-separate border-spacing-0 text-left">
-			<thead>
-				<tr class="label-md text-on-surface-variant">
+		<table>
+			<thead class="label-md text-on-surface-variant">
+				<tr>
 					{{ range .Columns }}
-						<th class="sticky top-0 bg-surface-container-low px-3 py-2 font-medium border-b border-outline-variant">
-							{{ render $.GetContext .Label }}
+						<th scope="col" class="bg-content-surface font-medium {{ if .IsEndAligned }}text-right{{ end }}"
+							style="{{ .GetStyle }}">
+							<div class="truncate">{{ render $.GetContext .Label }}</div>
 						</th>
 					{{ end }}
 				</tr>
@@ -19,26 +23,13 @@
 		</table>
 		<script>
 			window.simpledmsClearSelectedTableRows = function(container) {
-				if (!container) {
-					return;
-				}
-				container.querySelectorAll('.js-table-row-selected').forEach((row) => {
-					row.classList.remove(
-						'js-table-row-selected',
-						'bg-secondary-container',
-						'text-on-secondary-container'
-					);
-					row.classList.add('state-layer-on-surface', 'text-on-surface');
+				container?.querySelectorAll('.js-table-row-selected').forEach((row) => {
+					row.classList.remove('js-table-row-selected');
 				});
 			};
 			window.simpledmsSelectTableRow = function(row) {
 				window.simpledmsClearSelectedTableRows(row.closest('tbody'));
-				row.classList.remove('state-layer-on-surface', 'text-on-surface');
-				row.classList.add(
-					'js-table-row-selected',
-					'bg-secondary-container',
-					'text-on-secondary-container'
-				);
+				row.classList.add('js-table-row-selected');
 			};
 		</script>
 	</div>
@@ -48,14 +39,27 @@
     {{- /* gotype: github.com/simpledms/simpledms/core/ui/widget.TableRow */ -}}
 	<tr id="{{ .GetID }}"
 		{{ if .ContextMenu }}data-context-menu{{ end }}
-		class="js-table-row group/table-row h-11 {{ if .IsSelected }}js-table-row-selected bg-secondary-container text-on-secondary-container{{ else }}state-layer-on-surface text-on-surface{{ end }} {{ if .HTMXAttrs.IsLink }}cursor-pointer{{ else if .ContextMenu }}cursor-context-menu{{ end }}"
+		class="js-table-row {{ if .IsSelected }}js-table-row-selected{{ end }} {{ if .HTMXAttrs.IsLink }}cursor-pointer{{ else if .ContextMenu }}cursor-context-menu{{ end }}"
 		{{ if .IsSelectable }}onclick="window.simpledmsSelectTableRow(this)"{{ end }}
 		{{ template "HTMXAttrs" .HTMXAttrs }}>
 		{{ range $index, $cell := .Cells }}
-			<td class="body-sm max-w-80 whitespace-nowrap overflow-hidden text-ellipsis px-3 py-2 border-b border-outline-variant"
+			<td class="{{ if eq $index 0 }}body-lg{{ else }}body-md{{ end }} {{ if $cell.IsEndAligned }}text-right tabular-nums{{ end }}"
 				{{ if gt $cell.ColSpan 0 }}colspan="{{ $cell.ColSpan }}"{{ end }}>
 				{{ if eq $index 0 }}{{ render $.GetContext $.ContextMenu }}{{ end }}
-				{{ render $.GetContext $cell.Child }}
+				<div class="flex items-center gap-x-4">
+					{{ with $cell.Leading }}
+						<div class="js-table-secondary flex shrink-0">{{ render $.GetContext . }}</div>
+					{{ end }}
+					<div class="min-w-0 grow">
+						<div class="truncate">{{ render $.GetContext $cell.Child }}</div>
+						{{ with $cell.NarrowSupportingText }}
+							<div class="js-table-narrow js-table-secondary body-sm truncate">{{ render $.GetContext . }}</div>
+						{{ end }}
+					</div>
+					{{ with $cell.NarrowTrailingText }}
+						<div class="js-table-narrow js-table-secondary label-sm shrink-0 tabular-nums">{{ render $.GetContext . }}</div>
+					{{ end }}
+				</div>
 			</td>
 		{{ end }}
 	</tr>

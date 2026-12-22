@@ -29,7 +29,7 @@
 			{{ end }}
 
             {{/* mt-1 to center same way as other items */}}
-			<div class="flex flex-row grow items-center justify-center gap-x-1.5
+			<div data-tab-content class="flex flex-row grow items-center justify-center gap-x-1.5
 					{{ if .IsFlowing }}px-3{{ end }}
 					{{ if .IsActive }}mt-1{{ end }}">
 				<span class="title-sm h-5 grow flex items-center
@@ -40,7 +40,7 @@
 			</div>
 
 			{{ if .IsActive }}
-				<div class="bg-primary w-16 max-w-full rounded-t-xs h-1"></div>
+				<div data-tab-indicator class="bg-primary w-16 max-w-full rounded-t-xs h-1"></div>
 			{{ end }}
 		</div>
 	</a>

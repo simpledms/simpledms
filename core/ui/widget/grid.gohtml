@@ -3,7 +3,7 @@
 	<div id="{{ .GetID }}" class="flex flex-col gap-y-2"
             {{ template "HTMXAttrs" .HTMXAttrs }}>
 		{{ if .Heading }}
-			<div class="px-4">{{ render .GetContext .Heading }}</div>
+			<div class="px-4 pt-2">{{ render .GetContext .Heading }}</div>
 		{{ end }}
 		{{ if .Actions }}
 			<div>{{ render .GetContext .Actions }}</div>

@@ -820,11 +820,6 @@
             "translation": "No tag groups available."
         },
         {
-            "id": "Document type",
-            "message": "Document type",
-            "translation": ""
-        },
-        {
             "id": "Duplicate check is still being prepared for this file.",
             "message": "Duplicate check is still being prepared for this file.",
             "translation": ""
@@ -928,6 +923,11 @@
                     "expr": "match.VersionNumber"
                 }
             ]
+        },
+        {
+            "id": "Document type",
+            "message": "Document type",
+            "translation": ""
         },
         {
             "id": "Move",
@@ -1243,6 +1243,26 @@
         {
             "id": "Filters",
             "message": "Filters",
+            "translation": ""
+        },
+        {
+            "id": "Reset filters",
+            "message": "Reset filters",
+            "translation": ""
+        },
+        {
+            "id": "No matching files.",
+            "message": "No matching files.",
+            "translation": ""
+        },
+        {
+            "id": "No matching files or folders.",
+            "message": "No matching files or folders.",
+            "translation": ""
+        },
+        {
+            "id": "Adjust the search or filters.",
+            "message": "Adjust the search or filters.",
             "translation": ""
         },
         {
@@ -3149,11 +3169,6 @@
                     "expr": "filex.Data.Name"
                 }
             ]
-        },
-        {
-            "id": "Source | Filter",
-            "message": "Source | Filter",
-            "translation": ""
         },
         {
             "id": "Moved to the Inbox of «{Name}».",

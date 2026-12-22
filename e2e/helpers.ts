@@ -119,9 +119,16 @@ export function fixturePath(fileName: string) {
 	return path.join(process.cwd(), "e2e", "fixtures", fileName);
 }
 
+// expandMenu expands the navigation rail through its toggle and waits until it is expanded. The
+// view transition that expands it hides the collapsed controls only after the click.
+export async function expandMenu(toggle: Locator) {
+	if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+	await expect(toggle).toHaveAttribute("aria-expanded", "true");
+}
+
 export async function uploadFileWithToolbar(page: Page, absoluteFilePath: string) {
 	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
-	if (await menu.getAttribute("aria-expanded") !== "true") await menu.click();
+	await expandMenu(menu);
 	await page.getByRole("link", { name: /Upload file/ }).first().click();
 	const dialog = page.getByRole("dialog").filter({ hasText: "File upload" });
 	await expect(dialog).toBeVisible();
@@ -142,7 +149,7 @@ export async function openCreateUserDialog(page: Page) {
 export async function expectVisibleMenuEntries(page: Page, entries: string[]) {
 	// the rail stays expanded on the next page once expanded
 	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
-	if (await menu.getAttribute("aria-expanded") !== "true") await menu.click();
+	await expandMenu(menu);
 	const navigation = page.getByRole("navigation", { name: "Primary navigation" });
 	for (const entry of entries) {
 		// the selector entry of the current section is a button that opens the section menu

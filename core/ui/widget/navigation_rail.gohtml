@@ -5,15 +5,13 @@
 		 data-navigation-rail-storage-key="simpledms.navigationRail.expanded"
 		 class="
 		 js-navigation-rail navigation-rail group/navigation-rail
-		 flex md:bg-surface-container md:transition-[width,min-width] md:duration-[160ms] md:ease-in
-		 mt-4 md:mt-0
-		 w-full h-20 md:w-20 md:min-w-20 md:h-full
-		 md:border-r border-outline-variant
+		 flex shrink-0 bg-bottom-bar md:bg-frame md:overflow-hidden md:transition-[width,min-width] md:duration-[160ms] md:ease-in
+		 w-full h-20 md:w-24 md:min-w-24 md:h-full
 		 pt-3 pb-4
 		 {{/* gap-y was gap-y-12 before added menu icon on top */}}
-			 md:justify-normal md:items-center md:flex-col md:gap-y-3
+			 md:justify-normal md:items-start md:flex-col md:gap-y-6
 		 data-[expanded=true]:fixed data-[expanded=true]:inset-0 data-[expanded=true]:z-50
-		 data-[expanded=true]:mt-0 data-[expanded=true]:h-dvh data-[expanded=true]:w-screen
+		 data-[expanded=true]:bg-transparent md:data-[expanded=true]:bg-frame data-[expanded=true]:h-dvh data-[expanded=true]:w-screen
 		 data-[expanded=true]:flex-row data-[expanded=true]:pt-0 data-[expanded=true]:pb-0
 		 md:data-[expanded=true]:relative md:data-[expanded=true]:inset-auto md:data-[expanded=true]:z-auto
 		 md:data-[expanded=true]:h-full md:data-[expanded=true]:w-[360px] md:data-[expanded=true]:min-w-[360px]
@@ -23,8 +21,8 @@
 		 {{ template "HTMXAttrs" .HTMXAttrs }}
 	>
 		<div class="js-navigation-rail-scrim hidden group-data-[expanded=true]/navigation-rail:fixed group-data-[expanded=true]/navigation-rail:inset-0 group-data-[expanded=true]/navigation-rail:block group-data-[expanded=true]/navigation-rail:bg-scrim/32 md:group-data-[expanded=true]/navigation-rail:hidden" aria-hidden="true"></div>
-		<div class="js-navigation-rail-panel flex w-full h-full group-data-[expanded=true]/navigation-rail:relative group-data-[expanded=true]/navigation-rail:z-[1] group-data-[expanded=true]/navigation-rail:max-w-full group-data-[expanded=true]/navigation-rail:w-[min(360px,calc(100vw-32px))] group-data-[expanded=true]/navigation-rail:flex-col group-data-[expanded=true]/navigation-rail:bg-surface-container group-data-[expanded=true]/navigation-rail:p-[0_12px_16px_8px] md:contents md:group-data-[expanded=true]/navigation-rail:contents md:group-data-[expanded=true]/navigation-rail:w-auto md:group-data-[expanded=true]/navigation-rail:max-w-none md:group-data-[expanded=true]/navigation-rail:p-0">
-		<div class="js-navigation-rail-header hidden items-center justify-between gap-x-2 mt-1 ml-1 px-0 group-data-[expanded=true]/navigation-rail:flex group-data-[expanded=true]/navigation-rail:flex-none md:ml-0 md:flex md:self-start md:w-20 md:min-w-20 md:justify-center md:px-0 md:mt-1">
+		<div class="js-navigation-rail-panel flex w-full h-full group-data-[expanded=true]/navigation-rail:relative group-data-[expanded=true]/navigation-rail:z-[1] group-data-[expanded=true]/navigation-rail:max-w-full group-data-[expanded=true]/navigation-rail:w-[min(360px,calc(100vw-32px))] group-data-[expanded=true]/navigation-rail:flex-col group-data-[expanded=true]/navigation-rail:bg-frame group-data-[expanded=true]/navigation-rail:p-[0_12px_16px_8px] md:contents md:group-data-[expanded=true]/navigation-rail:contents md:group-data-[expanded=true]/navigation-rail:w-auto md:group-data-[expanded=true]/navigation-rail:max-w-none md:group-data-[expanded=true]/navigation-rail:p-0">
+		<div class="js-navigation-rail-header hidden items-center pl-1 pt-1 group-data-[expanded=true]/navigation-rail:flex group-data-[expanded=true]/navigation-rail:flex-none md:flex md:min-h-16 md:shrink-0 md:pl-6 md:pt-0">
 			<button
 				type="button"
 				class="js-navigation-rail-toggle flex center-aligned size-12 rounded-full cursor-pointer"
@@ -33,7 +31,7 @@
 				aria-expanded="false"
 			>
 				<div class="state-layer-on-surface-variant flex center-aligned size-10!">
-					<i class="js-navigation-rail-toggle-icon size-6 material-symbols-outlined">menu</i>
+					<i class="js-navigation-rail-toggle-icon size-6 material-symbols-outlined fill">menu</i>
 				</div>
 			</button>
 		</div>
@@ -41,9 +39,9 @@
 			js-navigation-rail-collapsed
 			js-navigation-rail-fab-slot
 			flex items-center
-			fixed bottom-24 right-4 flex-col-reverse gap-y-4
+			fixed bottom-24 right-4 max-md:z-[1] flex-col-reverse gap-y-4
 			group-data-[expanded=true]/navigation-rail:hidden
-			md:relative md:flex-col md:bottom-0 md:right-0 md:gap-y-3 md:self-start md:w-20 md:min-w-20 md:h-[108px] md:min-h-[108px] md:overflow-visible"
+			md:relative md:flex-col md:bottom-0 md:right-0 md:gap-y-3 md:w-24 md:min-w-24 md:h-[7.75rem] md:min-h-[7.75rem] md:overflow-visible"
 			id="navigationRailAction">
 			{{ if .Action }}
 				{{ render .GetContext .Action }}
@@ -54,7 +52,7 @@
 		<div class="
 			js-navigation-rail-expanded js-navigation-rail-fab-slot hidden
 			md:group-data-[expanded=true]/navigation-rail:flex md:group-data-[expanded=true]/navigation-rail:flex-col md:group-data-[expanded=true]/navigation-rail:items-start md:group-data-[expanded=true]/navigation-rail:gap-y-3
-			md:px-3 md:mt-0 md:w-full md:h-[108px] md:min-h-[108px] md:overflow-visible"
+			md:px-5 md:w-[360px] md:min-w-[360px] md:h-[7.75rem] md:min-h-[7.75rem] md:overflow-visible"
 			id="navigationRailActionExpanded">
 			{{ if .ActionExpanded }}
 				{{ render .GetContext .ActionExpanded }}
@@ -73,7 +71,9 @@
 		</div>
 		<div class="
 			js-navigation-rail-collapsed
-			hidden md:flex md:flex-col md:gap-y-1 md:justify-normal md:items-center md:mt-2 md:self-start md:w-20 md:min-w-20 group-data-[expanded=true]/navigation-rail:hidden">
+			hidden md:flex md:flex-col md:gap-y-1 md:justify-normal md:items-center md:grow md:min-h-0
+			md:overflow-y-auto md:overflow-x-hidden md:[&>*]:shrink-0 md:[scrollbar-gutter:stable_both-edges]
+			md:mt-2 md:w-24 md:min-w-24 group-data-[expanded=true]/navigation-rail:hidden">
 			{{ range .CollapsedItems }}
 				{{ template "NavigationRailItemCollapsed" . }}
 			{{ end }}
@@ -81,8 +81,10 @@
 		<div class="
 			js-navigation-rail-expanded hidden group-data-[expanded=true]/navigation-rail:flex group-data-[expanded=true]/navigation-rail:flex-col
 			grow min-h-0 gap-y-3
-			mt-3 md:px-3 md:mt-3">
-			<div class="flex min-h-0 grow flex-col gap-y-1 overflow-y-auto">
+			mt-3 md:w-[360px] md:min-w-[360px] md:pl-5 md:mt-0.5">
+			{{/* the destinations scroll up to the rail's edge: their scroll area takes over the right
+				padding and reserves the 0.375rem scrollbar inside it, so items keep their width */}}
+			<div class="flex min-h-0 grow flex-col gap-y-1 overflow-y-auto md:pr-3.5 md:[scrollbar-gutter:stable]">
 				{{ if .ExpandedSelector }}
 					{{ render .GetContext .ExpandedSelector }}
 				{{ end }}
@@ -95,7 +97,7 @@
 			</div>
 			{{/* Footer stays pinned below the scrollable destinations. */}}
 			{{ if .FooterItems }}
-				<div class="js-navigation-rail-footer flex shrink-0 flex-col gap-y-1 border-t border-outline-variant pt-3">
+				<div class="js-navigation-rail-footer flex shrink-0 flex-col gap-y-1 md:mr-5">
 					{{ range .FooterItems }}
 						{{ template "NavigationRailItemExpanded" . }}
 					{{ end }}

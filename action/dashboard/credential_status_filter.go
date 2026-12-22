@@ -107,6 +107,7 @@ func newCredentialStatusFilterDialog(
 			Widget: widget.Widget[widget.Container]{
 				ID: chipsContainerID,
 			},
+			Gap: true,
 			Child: []*widget.FilterChip{
 				newCredentialStatusFilterChip(
 					widget.T("Active"),

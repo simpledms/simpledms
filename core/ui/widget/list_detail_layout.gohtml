@@ -1,26 +1,35 @@
 {{/* gotype:github.com/simpledms/simpledms/core/ui/widget.ListDetailLayout */}}
 {{- define "ListDetailLayout" }}
-	{{/* no gap between the panes: the list pane border is the divider, so the details app bar
-		keeps the same inset from it as the other panes (px-8) */}}
-	{{/* The list stays beside an opened detail only if the layout itself is wide enough: the
-		navigation rail and side sheets take their width from it, so viewport breakpoints would
-		squeeze the detail until its app bar has no room for the title. */}}
-	<div id="{{ .GetID }}" class="@container/list-detail group/list-detail flex flex-row h-full
-		md:mx-0 md:my-3 md:h-[calc(100%-1.5rem)]
-		exp:h-[calc(100dvh-1.5rem)]"
+	{{/* From medium width on, the list and the detail are panes on the frame, 0.75rem from its edges
+		and from each other, see pane. Each pane's bottom padding is inside its scroll area, so
+		content scrolls to the pane's bottom edge. */}}
+	<div id="{{ .GetID }}" class="js-list-detail @container/list-detail group/list-detail
+		flex flex-row min-w-0 min-h-0 h-full
+		md:py-3 md:pr-3 md:gap-x-3"
 	>
-		<div class="@container/list w-full
+		{{/* The list stays beside an opened detail only if the layout itself is wide enough: the
+			navigation rail and side sheets take their width from it, so viewport breakpoints would
+			squeeze the detail until its app bar has no room for the title. The view transitions in
+			tailwind.css use the same width. */}}
+		<div class="js-list-detail-list @container/list w-full min-w-0
 			group-has-[.js-detail-content>div]/list-detail:hidden
-			group-has-[.js-detail-content>div]/list-detail:@min-[45rem]/list-detail:block
-			group-has-[.js-detail-content>div]/list-detail:@min-[45rem]/list-detail:border-r border-outline-variant
+			group-has-[.js-detail-content>div]/list-detail:@min-[45rem]/list-detail:flex
 			group-has-[.js-detail-content>div]/list-detail:@min-[45rem]/list-detail:max-w-xs
 			group-has-[.js-detail-content>div]/list-detail:@min-[75rem]/list-detail:max-w-md
+			{{/* beside the detail, the gap splits the pane at the list's end */}}
+			group-has-[.js-detail-content>div]/list-detail:@min-[45rem]/list-detail:[--pane-end-radius:0.5rem]
 			shrink-0
 			flex flex-col
-			overflow-y-hidden"
+			overflow-y-hidden
+			md:pane"
 		>
             {{ render .GetContext .AppBar }}
-			<div class="h-full overflow-y-scroll pl-2 pr-1 md:pl-4 md:pr-3">
+			{{/* Content follows the app bar directly on every page, so that the list, the detail, and
+				a side sheet start on one line. It ends with --scroll-end-space, which clears the FABs
+				on compact screens. From medium width on, rows are inset by 1rem on both sides, with
+				the 0.375rem scrollbar reserved at the end, so their text starts and ends on the lines
+				of the app bar's leading icon and its last action. */}}
+			<div class="js-list-content grow min-h-0 overflow-y-auto pl-2 md:pl-4">
                 {{ render .GetContext .List }}
 			</div>
 		</div>

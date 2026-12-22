@@ -123,6 +123,7 @@ func (qq *ListFilterPropertiesPartial) Widget(
 	}
 
 	children = append(children, &widget.Container{
+		Gap:   true,
 		Child: chips,
 	})
 	if len(filters) > 0 {
@@ -266,9 +267,13 @@ func (qq *ListFilterPropertiesPartial) renderTextFilter(propertyx *enttenant.Pro
 		Widget: widget.Widget[widget.Container]{
 			ID: containerID,
 		},
+		GapY: true,
 		Child: []widget.IWidget{
 			field,
-			operators,
+			&widget.Container{
+				Gap:   true,
+				Child: operators,
+			},
 		},
 	}
 }
@@ -361,9 +366,13 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 		Widget: widget.Widget[widget.Container]{
 			ID: containerID,
 		},
+		GapY: true,
 		Child: []widget.IWidget{
 			field,
-			operators,
+			&widget.Container{
+				Gap:   true,
+				Child: operators,
+			},
 		},
 	}
 }
@@ -463,9 +472,13 @@ func (qq *ListFilterPropertiesPartial) renderCheckboxFilter(propertyx *enttenant
 		Widget: widget.Widget[widget.Container]{
 			ID: containerID,
 		},
+		GapY: true,
 		Child: []widget.IWidget{
 			// field,
-			operators,
+			&widget.Container{
+				Gap:   true,
+				Child: operators,
+			},
 		},
 	}
 }

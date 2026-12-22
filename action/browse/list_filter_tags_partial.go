@@ -126,19 +126,27 @@ func (qq *ListFilterTagsPartial) Widget(
 		}
 	}
 
-	children := []widget.IWidget{
-		&widget.Container{
+	var children []widget.IWidget
+	if len(chips) > 0 {
+		children = append(children, &widget.Container{
+			Gap:   true,
 			Child: chips,
-		},
+		})
 	}
 
 	for _, groupKey := range slices.Sorted(maps.Keys(groups)) {
 		groupChips := groups[groupKey]
 
-		children = append(children, &widget.Container{
-			Child: []widget.IWidget{
-				widget.H(widget.HeadingTypeTitleMd, widget.Tu(groupKey)),
-				groupChips,
+		children = append(children, &widget.Column{
+			GapYSize:         widget.Gap2,
+			NoOverflowHidden: true,
+			AutoHeight:       true,
+			Children: []widget.IWidget{
+				widget.NewLabel(widget.LabelTypeLg, widget.Tu(groupKey)),
+				&widget.Container{
+					Gap:   true,
+					Child: groupChips,
+				},
 			},
 		})
 	}

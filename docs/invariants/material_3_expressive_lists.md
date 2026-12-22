@@ -77,15 +77,15 @@ using existing SimpleDMS Material color tokens.
 
 Enforced in: direct Tailwind background utilities on item wrappers.
 
-### Segmented Light-Mode Limitation
+### Segments Contrast With Their Container
 
-Rule: Segmented style is available but must be treated as visually incomplete in
-light mode until the theme or composition provides visible separation.
+Rule: Panes and dialogs must set `surfaceBright` to a step from their own
+surface.
 
-Why: The current light theme maps `surface` and `surfaceBright` to the same token,
-so segmented item gaps are visible in dark mode but not in light mode.
+Why: Without that step, the gaps between segmented items are invisible in light
+mode.
 
-Enforced in: the `ListStyleSegmented` code comment and this invariant.
+Enforced in: `pane-colors` and `dialog-colors` in `../../ui/uix/web/tailwind.css`.
 
 ### Selection Applies To The Item
 

@@ -164,7 +164,6 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 			},
 			Children: items,
 		},
-		MarginY: true,
 	}
 }
 

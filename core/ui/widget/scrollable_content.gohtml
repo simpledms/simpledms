@@ -3,10 +3,14 @@
 	{{ $ctx := .GetContext }}
 	<div
 			id="{{ .GetID }}"
-			class="flex flex-col exp:flex-col-reverse grow max-h-full overflow-y-hidden"
+			class="flex min-w-0 min-h-0 flex-col exp:flex-col-reverse grow max-h-full overflow-y-hidden
+				[.js-side-sheet-dialog_&]:overflow-y-clip"
             {{ template "HTMXAttrs" .HTMXAttrs }}
 	>
-		<div class="grow max-h-full overflow-y-scroll
+		{{/* In a side sheet, the scroll area reaches into the sheet's padding as far as a list does,
+			see List, and pads its content back, so that the list is not clipped. */}}
+		<div class="js-scrollable-content-body grow min-h-0 max-h-full overflow-y-auto
+			[.js-side-sheet-dialog_&]:-mx-4 [.js-side-sheet-dialog_&]:px-4
 			{{ if .PaddingX }}px-3 md:px-4{{ end }}
 			{{ if .GapY | or .FlexCol }}flex flex-col{{ end }} {{ if .GapY }}gap-y-4{{ end }}
 			{{ if .MarginY }}my-4{{ end }}">

@@ -1,10 +1,16 @@
 import { expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
-import { fixturePath, goToSpaces, rememberSpaceToCreate, selectNavigationSection } from "./helpers";
+import {
+	expandMenu,
+	fixturePath,
+	goToSpaces,
+	rememberSpaceToCreate,
+	selectNavigationSection,
+} from "./helpers";
 
 export async function openNavigation(page: Page) {
 	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
-	if (await menu.getAttribute("aria-expanded") !== "true") await menu.click();
+	await expandMenu(menu);
 }
 
 export async function prepareInbox(page: Page, spaceName: string, documentTypes: string[] = []) {

@@ -121,7 +121,7 @@ func (qq *DocumentTypeFilterPartial) Widget(
 		if documentType.ID == state.DocumentTypeID {
 			attributeBlocks = append(attributeBlocks, &widget.Column{
 				NoOverflowHidden: true,
-				GapYSize:         widget.Gap1,
+				GapYSize:         widget.Gap2,
 				Children: []widget.IWidget{
 					widget.NewLabel(widget.LabelTypeLg, widget.T("Fields")),
 					qq.actions.ListFilterPropertiesPartial.Widget(
@@ -162,19 +162,9 @@ func (qq *DocumentTypeFilterPartial) Widget(
 		},
 		GapY: true,
 		Child: []widget.IWidget{
-			&widget.Column{
-				GapYSize:         widget.Gap2,
-				NoOverflowHidden: true,
-				Children: []widget.IWidget{
-					&widget.Label{
-						Text: widget.T("Document type"),
-						Type: widget.LabelTypeLg,
-					},
-					&widget.Container{
-						Gap:   true,
-						Child: documentTypeChips,
-					},
-				},
+			&widget.Container{
+				Gap:   true,
+				Child: documentTypeChips,
 			},
 			attributeBlocks,
 		},

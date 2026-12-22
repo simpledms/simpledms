@@ -1,7 +1,10 @@
 {{/* gotype:github.com/simpledms/simpledms/core/ui/widget.TabBar */}}
 {{- define "TabBar" }}
-	<div id="{{ .GetID }}" class="flex flex-col grow max-h-full overflow-y-hidden">
-		<div class="shrink-0 overflow-x-auto {{ .GetClass }}">
+	<div id="{{ .GetID }}" class="flex flex-col grow max-h-full overflow-y-hidden
+		{{/* clips only vertically in a side sheet, whose lists reach into its padding, see List */}}
+		[.js-side-sheet-dialog_&]:overflow-y-clip">
+		{{/* tabs_runtime.js keeps the active tab in view and fades the row toward ends with more tabs */}}
+		<div class="js-tab-row shrink-0 overflow-x-auto hide-scrollbar {{ .GetClass }}">
 			<div role="tablist" class="flex flex-row min-w-max border-b border-outline-variant
 				{{ if .IsFlowing }}{{ end }}">
                 {{ render .GetContext .GetTabs }}
@@ -10,21 +13,4 @@
 
         {{ render .GetContext .ActiveTabContent }}
 	</div>
-	<script defer>
-		(function() {
-			const tabBar = document.getElementById('{{ .GetID }}');
-			if (!tabBar) {
-				return;
-			}
-
-			const activeTab = tabBar.querySelector('.js-active-tab');
-			if (!activeTab) {
-				return;
-			}
-
-			requestAnimationFrame(() => {
-				activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-			});
-		})();
-	</script>
 {{ end }}

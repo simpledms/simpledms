@@ -8690,6 +8690,34 @@
             "fuzzy": true
         },
         {
+            "id": "No matching files.",
+            "message": "No matching files.",
+            "translation": "Aucun fichier correspondant.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "No matching files or folders.",
+            "message": "No matching files or folders.",
+            "translation": "Aucun fichier ou dossier correspondant.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Adjust the search or filters.",
+            "message": "Adjust the search or filters.",
+            "translation": "Modifiez la recherche ou les filtres.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset filters",
+            "message": "Reset filters",
+            "translation": "Réinitialiser les filtres",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Filters reset.",
             "message": "Filters reset.",
             "translation": "Filtres réinitialisés.",

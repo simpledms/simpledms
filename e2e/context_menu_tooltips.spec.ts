@@ -1,10 +1,27 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { fixturePath, goToSpaces, rememberSpaceToCreate, uniqueSuffix } from "./helpers";
+import {
+	expandMenu,
+	fixturePath,
+	goToSpaces,
+	rememberSpaceToCreate,
+	uniqueSuffix,
+} from "./helpers";
 
 async function expandNavigation(page: Page) {
 	const toggle = page.getByRole("button", { name: "Open main menu", exact: true }).first();
-	if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+	await expandMenu(toggle);
+}
+
+// showTooltip enters a control with the pointer. A snackbar can cover the control at the end of the
+// page; Playwright then scrolls while it hovers, which hides the tooltip as designed. Enter again.
+async function showTooltip(page: Page, trigger: Locator) {
+	await expect(async () => {
+		await trigger.scrollIntoViewIfNeeded();
+		await page.mouse.move(0, 0);
+		await trigger.hover();
+		await expect(page.getByRole("tooltip")).toBeVisible({ timeout: 1_000 });
+	}).toPass({ timeout: 10_000 });
 }
 
 async function createSpace(page: Page) {
@@ -148,11 +165,8 @@ test.describe("plain tooltips", () => {
 	test("keyboard focus keeps its tooltip when a hidden tooltip reports the pointer leaving", async ({ page }) => {
 		const card = await createSpace(page);
 		const trigger = card.getByRole("button", { name: "Actions", exact: true });
-		await trigger.scrollIntoViewIfNeeded();
-		await page.mouse.move(0, 0);
-		await trigger.hover();
+		await showTooltip(page, trigger);
 		const tooltip = page.getByRole("tooltip");
-		await expect(tooltip).toBeVisible();
 		await page.keyboard.press("Escape");
 		await expect(tooltip).not.toBeVisible();
 
@@ -182,7 +196,8 @@ test.describe("plain tooltips", () => {
 		await page.setViewportSize({ width: 1440, height: 220 });
 		await page.mouse.move(0, 0);
 		// scroll the card out of view, above the visible part of the page
-		await page.evaluate(() => {
+		await card.evaluate(element => {
+			(element as HTMLElement).style.marginBottom = "100vh";
 			for (const element of document.querySelectorAll("*")) element.scrollTop = element.scrollHeight;
 		});
 		await expect(trigger).not.toBeInViewport();
@@ -206,10 +221,7 @@ test.describe("plain tooltips", () => {
 	test("hover, keyboard, Escape, modal and HTMX lifecycle", async ({ page }) => {
 		const card = await createSpace(page);
 		const trigger = card.getByRole("button", { name: "Actions", exact: true });
-		// Finish scrolling before entering the control: scrolling dismisses tooltips.
-		await trigger.scrollIntoViewIfNeeded();
-		await page.mouse.move(0, 0);
-		await trigger.hover();
+		await showTooltip(page, trigger);
 		const tooltip = page.getByRole("tooltip");
 		await expect(tooltip).toHaveText("Actions");
 		await expect(tooltip).toBeVisible();
@@ -249,21 +261,10 @@ test.describe("plain tooltips", () => {
 		await expect(input).toHaveAttribute("aria-describedby", "existing-help");
 		await dialog.getByRole("button", { name: "Save", exact: true }).click();
 		await expect(dialog).not.toBeVisible();
-		// Saving replaces the cards; finish scrolling to the new trigger before entering it.
-		await trigger.scrollIntoViewIfNeeded();
-		await page.mouse.move(0, 0);
-		await trigger.hover();
-		await expect(tooltip).toBeVisible();
+		await showTooltip(page, trigger);
 		await page.setViewportSize({ width: 390, height: 844 });
 		await expect(tooltip).not.toBeVisible();
-		// After the resize, a scroll event sometimes follows entering the control (about 1 in 100
-		// runs with 12 workers, cause unknown) and hides its tooltip as designed; enter it again.
-		await expect(async () => {
-			await trigger.scrollIntoViewIfNeeded();
-			await page.mouse.move(0, 0);
-			await trigger.hover();
-			await expect(tooltip).toBeVisible({ timeout: 1_000 });
-		}).toPass({ timeout: 10_000 });
+		await showTooltip(page, trigger);
 		const rect = await tooltip.boundingBox();
 		expect(rect!.x).toBeGreaterThanOrEqual(8);
 		expect(rect!.x + rect!.width).toBeLessThanOrEqual(382);

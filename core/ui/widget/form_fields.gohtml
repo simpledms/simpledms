@@ -114,7 +114,7 @@ to much logic in form.gohtml
 						></textarea>
 					{{- else if eq $field.Element "select" }}
 						<select
-								class="appearance-none bg-surface outline-hidden w-full text-on-surface placeholder-on-surface-variant body-lg"
+								class="appearance-none bg-transparent outline-hidden w-full pr-8 text-on-surface placeholder-on-surface-variant body-lg"
 								{{- template "formAttributes" dict "field" $field }}
 								type="{{ $field.Type }}"{{/* or $attrType? */}}
 						>
@@ -122,6 +122,8 @@ to much logic in form.gohtml
 								<option value="{{ index $option.Attributes "value" }}" {{ if index $option.Attributes "selected" }}selected{{ end }}>{{ $option.Name }}</option>
 							{{ end }}
 						</select>
+						<i class="material-symbols-outlined pointer-events-none absolute right-0 inset-y-0
+							flex items-center text-on-surface-variant" aria-hidden="true">arrow_drop_down</i>
 					{{- else if eq $attrType "autocomplete" }}
 						<input placeholder="FIXME" type="text" id="{{ $field.Element }}-{{ $field.Type }}-input"  />
 						<datalist
@@ -135,19 +137,19 @@ to much logic in form.gohtml
 					{{/* must be after input for `peer` to work; placeholder trick/workaround is used to style when a
 					value is set */}}
                     {{/* !!! IMPORTANT duplicated in TextField !!! */}}
-					<span class="absolute -left-1 px-1 -top-6 body-sm bg-surface
+					<span class="absolute -left-1 px-1 -top-6 body-sm bg-field-label
 					cursor-default transition-all text-primary
 					{{ if $field.LeadingIcon }}peer-placeholder-shown:left-10{{ end }}
 					peer-placeholder-shown:top-0 peer-placeholder-shown:px-0 peer-placeholder-shown:body-lg
 					peer-placeholder-shown:cursor-text peer-placeholder-shown:bg-transparent
 					peer-placeholder-shown:text-on-surface-variant
 
-					peer-focus:-top-6 peer-focus:px-1 peer-focus:-left-1 peer-focus:bg-surface
-					md:peer-focus:bg-surface-container-lowest peer-focus:cursor-default
+					peer-focus:-top-6 peer-focus:px-1 peer-focus:-left-1 peer-focus:bg-field-label
+					peer-focus:cursor-default
 					peer-focus:body-sm peer-focus:text-primary
 
-					peer-autofill:-top-6 peer-autofill:px-1 peer-autofill:-left-1 peer-autofill:bg-surface
-					md:peer-autofill:bg-surface-container-lowest peer-autofill:cursor-default
+					peer-autofill:-top-6 peer-autofill:px-1 peer-autofill:-left-1 peer-autofill:bg-field-label
+					peer-autofill:cursor-default
 					peer-autofill:body-sm peer-autofill:text-primary
 					">{{ $fieldName }}</span>
                     {{/* !!! IMPORTANT duplicated in TextField !!! */}}

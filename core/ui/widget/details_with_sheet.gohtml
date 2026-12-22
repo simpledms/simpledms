@@ -5,19 +5,24 @@
 		{{/* Keep empty details processable so morphing clears old body-event listeners. */}}
 		{{ if not .HxTrigger }}hx-trigger="none"{{ end }}
 		{{/* `has-[div]:flex` to hide on mobile if no content because of background/height combination */}}
-		 class="js-detail @container/detail w-full min-w-0 grow basis-0 h-svh hidden
+		{{/* On compact screens, the detail covers the page, its FABs, and its navigation bar. */}}
+		 class="js-detail @container/detail w-full min-w-0 min-h-0 grow basis-0 h-svh md:h-full hidden
 		 	 has-[.js-detail-content>*]:flex flex-col gap-x-4
-			absolute top-0 left-0 right-0 overflow-y-hidden
-			md:p-2 exp:p-0
-			bg-surface
-			exp:relative exp:top-auto exp:left-auto exp:right-auto exp:bg-transparent exp:h-auto
+			absolute max-md:inset-0 max-md:z-10 md:relative overflow-y-hidden
+			bg-content-surface
+			md:pane
+			{{/* beside the list (see ListDetailLayout), the gap splits the pane at the detail's start */}}
+			@min-[45rem]/list-detail:[--pane-start-radius:0.5rem]
 		"
 		{{ template "HTMXAttrs" .HTMXAttrs }}
 	>
         {{ render .GetContext .AppBar }}
 
-		{{/* grow added on 19 April 2025, not sure if it has side effects */}}
-		<div class="js-detail-content overflow-y-scroll pl-2 pr-1 md:pl-4 md:pr-3 grow">
+		{{/* grow added on 19 April 2025, not sure if it has side effects;
+			content starts and ends where the app bar's leading icon and actions do; the
+			js-detail-content utility moves the right gutter into nested scroll areas */}}
+		<div class="js-detail-content min-h-0 overflow-y-auto pl-2 md:pl-4 exp:pl-8 grow
+			[--detail-gutter:0.25rem] md:[--detail-gutter:1rem] exp:[--detail-gutter:2rem]">
             {{ render .GetContext .Child }}
 		</div>
 
