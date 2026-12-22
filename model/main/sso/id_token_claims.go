@@ -16,7 +16,13 @@ type idTokenClaims struct {
 
 // isIncomplete reports whether the user info may know more about the user.
 func (qq *idTokenClaims) isIncomplete() bool {
-	return qq.Email == "" || (qq.GivenName == "" && qq.FamilyName == "" && qq.Name == "")
+	return qq.Email == "" ||
+		!qq.reportsEmailVerification() ||
+		(qq.GivenName == "" && qq.FamilyName == "" && qq.Name == "")
+}
+
+func (qq *idTokenClaims) reportsEmailVerification() bool {
+	return qq.EmailVerified != nil || qq.EmailDomainOwnerVerified != nil
 }
 
 // names splits the display name if the provider does not send its parts.

@@ -99,6 +99,17 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 	}
 	isTenantPasskeyEnrollmentRequired := passkeyPolicy.IsTenantPasskeyEnrollmentRequired()
 
+	isSaaSModeEnabled := qq.infra.SystemConfig().IsSaaSModeEnabled()
+	if passkeyPolicy.IsPasswordSignInAllowed() {
+		// Checked before the password, so that the answer does not tell whether a password is
+		// correct that the account cannot use. Accounts with a passkey get that hint below.
+		err = ensureSignInMethodAllowed(ctx, accountx, SignInMethodPassword, isSaaSModeEnabled)
+		if err != nil {
+			log.Println(err)
+			return err
+		}
+	}
+
 	isValid, err := accountm.AuthWithPasskeyPolicy(ctx, data.Password, passkeyPolicy)
 	if !isValid {
 		rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
@@ -112,7 +123,7 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 		accountx,
 		SignInMethodPassword,
 		data.TemporarySession || isTenantPasskeyEnrollmentRequired,
-		qq.infra.SystemConfig().IsSaaSModeEnabled(),
+		isSaaSModeEnabled,
 		qq.infra.SystemConfig().AllowInsecureCookies(),
 	)
 	if err != nil {

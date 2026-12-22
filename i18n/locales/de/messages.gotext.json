@@ -11470,6 +11470,13 @@
             "translation": "Weise den Benutzer als Nächstes einem Space zu.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "This account cannot sign in with SSO. Please use your password or passkey.",
+            "message": "This account cannot sign in with SSO. Please use your password or passkey.",
+            "translation": "Dieses Konto kann sich nicht mit SSO einloggen. Bitte verwende dein Passwort oder deinen Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

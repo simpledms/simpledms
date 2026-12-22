@@ -112,9 +112,10 @@ func (qq *ConnectionService) OrganizationIDByAccount(
 }
 
 // Save creates or changes the connection. Another issuer or client ID has different users, so the
-// links and sessions, except the current session, and the test result are removed. Users who may
-// only use SSO stay bound to it. Otherwise a user who was disabled at the provider would get
-// access again.
+// links and sessions, except the current session, and the test result are removed. So are the
+// confirmations of the replaced provider, which pauses MCP and WebDAV credentials until the next
+// sign-in. Users who may only use SSO stay bound to it. Otherwise a user who was disabled at the
+// provider would get access again.
 func (qq *ConnectionService) Save(
 	ctx context.Context,
 	mainTx *entmain.Tx,
@@ -148,6 +149,7 @@ func (qq *ConnectionService) Save(
 		_, err = mainTx.SSOIdentity.Update().
 			Where(ssoidentity.SSOConnectionID(connection.ID)).
 			ClearSubject().
+			ClearLastUsedAt().
 			Save(ctx)
 		if err != nil {
 			log.Println(err)
@@ -434,7 +436,7 @@ func (qq *ConnectionService) ResolveAccount(
 		Only(ctx)
 	if err == nil {
 		if identity.Edges.Account == nil {
-			return nil, ErrNoAccount
+			return qq.linkAgain(ctx, mainTx, connection, identity, user)
 		}
 		if err := qq.requireOwnedBy(ctx, mainTx, identity.AccountID, connection.TenantID); err != nil {
 			return nil, err
@@ -453,6 +455,27 @@ func (qq *ConnectionService) ResolveAccount(
 	return qq.linkByEmail(ctx, mainTx, connection, user)
 }
 
+// linkAgain handles a provider's user whose account was deleted. Only an owner can create them
+// again, which gives them another account, so it never returns ErrUnknownEmail. The caller rolls
+// back after an error, which keeps the old link.
+func (qq *ConnectionService) linkAgain(
+	ctx context.Context,
+	mainTx *entmain.Tx,
+	connection *entmain.SSOConnection,
+	deleted *entmain.SSOIdentity,
+	user *ProviderUser,
+) (*entmain.Account, error) {
+	if err := mainTx.SSOIdentity.DeleteOne(deleted).Exec(ctx); err != nil {
+		log.Println(err)
+		return nil, err
+	}
+	accountx, err := qq.linkByEmail(ctx, mainTx, connection, user)
+	if errors.Is(err, ErrUnknownEmail) {
+		return nil, ErrNoAccount
+	}
+	return accountx, err
+}
+
 func (qq *ConnectionService) linkByEmail(
 	ctx context.Context,
 	mainTx *entmain.Tx,
@@ -465,17 +488,8 @@ func (qq *ConnectionService) linkByEmail(
 	if user.IsEmailUnverified {
 		return nil, ErrEmailUnverified
 	}
-	accountx, err := mainTx.Account.Query().
-		Where(account.Email(entx.NewCIText(user.Email)), account.DeletedAtIsNil()).
-		Only(ctx)
+	accountx, err := qq.ownedAccountByEmail(ctx, mainTx, connection.TenantID, user)
 	if err != nil {
-		if entmain.IsNotFound(err) {
-			return nil, ErrUnknownEmail
-		}
-		log.Println(err)
-		return nil, err
-	}
-	if err := qq.requireOwnedBy(ctx, mainTx, accountx.ID, connection.TenantID); err != nil {
 		return nil, err
 	}
 
@@ -509,6 +523,38 @@ func (qq *ConnectionService) linkByEmail(
 		return nil, err
 	}
 	return accountx, nil
+}
+
+// ownedAccountByEmail returns ErrUnknownEmail if nobody has an account with the email, and
+// ErrNoAccount if only other organizations have one.
+func (qq *ConnectionService) ownedAccountByEmail(
+	ctx context.Context,
+	mainTx *entmain.Tx,
+	tenantID int64,
+	user *ProviderUser,
+) (*entmain.Account, error) {
+	result := ErrUnknownEmail
+	for _, email := range user.EmailSpellings() {
+		accountx, err := mainTx.Account.Query().
+			Where(account.Email(entx.NewCIText(email)), account.DeletedAtIsNil()).
+			Only(ctx)
+		if entmain.IsNotFound(err) {
+			continue
+		}
+		if err != nil {
+			log.Println(err)
+			return nil, err
+		}
+		err = qq.requireOwnedBy(ctx, mainTx, accountx.ID, tenantID)
+		if err == nil {
+			return accountx, nil
+		}
+		if !errors.Is(err, ErrNoAccount) {
+			return nil, err
+		}
+		result = ErrNoAccount
+	}
+	return nil, result
 }
 
 // endSessionsWithoutSSO signs out the older sessions of a user who may only use SSO from now on.

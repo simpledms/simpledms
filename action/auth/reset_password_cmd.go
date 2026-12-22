@@ -105,7 +105,7 @@ func (qq *ResetPasswordCmd) Handler(
 	if err != nil {
 		return err
 	}
-	if requirement.IsSSORequired {
+	if requirement.IsSSORequired && CanUseSSO(accountx, qq.infra.SystemConfig().IsSaaSModeEnabled()) {
 		// A password would not work. The response stays the same to not reveal the account.
 		rw.AddRenderables(confirmationSnackbar)
 		return nil

@@ -1,6 +1,7 @@
 package dashboard
 
 import (
+	"github.com/simpledms/simpledms/action/auth"
 	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/action/spaces"
 	autil "github.com/simpledms/simpledms/action/util"
@@ -33,6 +34,7 @@ func NewOrganizationPage(infra *common.Infra, actions *Actions) *OrganizationPag
 
 func (qq *OrganizationPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	state := autil.StateX[spaces.SpaceCardsPartialState](rw, req)
+	auth.AddSSONotice(rw, req)
 	return qq.Render(rw, req, ctx, qq.infra, "Dashboard", qq.Widget(ctx, state))
 }
 

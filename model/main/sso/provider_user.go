@@ -1,5 +1,12 @@
 package sso
 
+import (
+	"slices"
+	"strings"
+
+	"golang.org/x/net/idna"
+)
+
 // ProviderUser is the user a provider authenticated.
 type ProviderUser struct {
 	Subject string
@@ -13,4 +20,28 @@ type ProviderUser struct {
 	LastName  string
 	// HostedDomain is the Google Workspace domain that manages the user.
 	HostedDomain string
+}
+
+// EmailSpellings returns the email as the provider sent it, followed by the other ways to write
+// its domain. Owners type domains with umlauts, while many providers send the ASCII form.
+func (qq *ProviderUser) EmailSpellings() []string {
+	spellings := []string{qq.Email}
+	name, domain, _ := strings.Cut(qq.Email, "@")
+	if domain == "" {
+		return spellings
+	}
+	for _, convert := range []func(string) (string, error){idna.Lookup.ToUnicode, idna.Lookup.ToASCII} {
+		converted, err := convert(domain)
+		if err != nil {
+			continue
+		}
+		spelling := name + "@" + converted
+		isKnown := slices.ContainsFunc(spellings, func(known string) bool {
+			return strings.EqualFold(known, spelling)
+		})
+		if !isKnown {
+			spellings = append(spellings, spelling)
+		}
+	}
+	return spellings
 }

@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"io"
 	"math/big"
 	"net/http"
 	"net/http/httptest"
@@ -27,10 +28,16 @@ type ssoTestProvider struct {
 	server *httptest.Server
 	key    *rsa.PrivateKey
 	codes  map[string]ssoTestGrant
-	// userInfo is served instead of an email in the ID token if it is set.
+	// userInfo is served in addition to the ID token. Without it the provider has no such endpoint.
 	userInfo map[string]any
 	// discoveryStatus is sent instead of the configuration if it is set.
 	discoveryStatus int
+	// keysStatus is sent instead of the signing keys if it is set.
+	keysStatus int
+	// invalidKeys is sent instead of the signing keys if it is set.
+	invalidKeys string
+	// dropsTokenRequests closes the connection instead of answering token requests.
+	dropsTokenRequests bool
 }
 
 type ssoTestGrant struct {
@@ -74,17 +81,28 @@ func (qq *ssoTestProvider) configuration(rw http.ResponseWriter, _ *http.Request
 		http.Error(rw, "not available", qq.discoveryStatus)
 		return
 	}
-	qq.writeJSON(rw, map[string]any{
+	configuration := map[string]any{
 		"issuer":                                qq.issuer(),
 		"authorization_endpoint":                qq.issuer() + "/authorize",
 		"token_endpoint":                        qq.issuer() + "/token",
 		"jwks_uri":                              qq.issuer() + "/keys",
-		"userinfo_endpoint":                     qq.issuer() + "/userinfo",
 		"id_token_signing_alg_values_supported": []string{"RS256"},
-	})
+	}
+	if qq.userInfo != nil {
+		configuration["userinfo_endpoint"] = qq.issuer() + "/userinfo"
+	}
+	qq.writeJSON(rw, configuration)
 }
 
 func (qq *ssoTestProvider) keys(rw http.ResponseWriter, _ *http.Request) {
+	if qq.keysStatus != 0 {
+		http.Error(rw, "not available", qq.keysStatus)
+		return
+	}
+	if qq.invalidKeys != "" {
+		_, _ = io.WriteString(rw, qq.invalidKeys)
+		return
+	}
 	encode := base64.RawURLEncoding.EncodeToString
 	qq.writeJSON(rw, map[string]any{"keys": []map[string]any{{
 		"kty": "RSA", "alg": "RS256", "use": "sig", "kid": "test",
@@ -128,6 +146,9 @@ func (qq *ssoTestProvider) authorize(authCodeURL string, claims map[string]any) 
 }
 
 func (qq *ssoTestProvider) token(rw http.ResponseWriter, req *http.Request) {
+	if qq.dropsTokenRequests {
+		panic(http.ErrAbortHandler)
+	}
 	clientID, secret, hasBasicAuth := req.BasicAuth()
 	if !hasBasicAuth {
 		clientID, secret = req.FormValue("client_id"), req.FormValue("client_secret")

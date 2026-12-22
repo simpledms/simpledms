@@ -49,13 +49,17 @@ func (qq SessionCheck) IsOverdue() bool {
 // LocalPath returns the path and query of a page to return to, or an empty string if the target
 // could lead to another site.
 func LocalPath(target string) string {
-	// Longer paths do not fit into the cookie of the sign-in attempt.
-	if len(target) > 1500 || !strings.HasPrefix(target, "/") {
+	if !strings.HasPrefix(target, "/") {
 		return ""
 	}
 	parsed, err := url.Parse(target)
 	if err != nil || parsed.IsAbs() || parsed.Host != "" || strings.HasPrefix(parsed.Path, "//") {
 		return ""
 	}
-	return parsed.RequestURI()
+	path := parsed.RequestURI()
+	// Longer paths do not fit into the cookie of the sign-in attempt. Escaping can make them longer.
+	if len(path) > 1500 {
+		return ""
+	}
+	return path
 }

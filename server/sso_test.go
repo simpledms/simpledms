@@ -1,7 +1,10 @@
 package server
 
 import (
+	"bytes"
 	"context"
+	"fmt"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -19,11 +22,14 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
+	"github.com/simpledms/simpledms/model/main/sso"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/accountutil"
 	"github.com/simpledms/simpledms/util/cookiex"
+	"github.com/simpledms/simpledms/util/httpx"
 )
 
 const ssoTestOrigin = "https://dms.example.com"
@@ -113,10 +119,18 @@ func (qq *ssoTestBrowser) post(endpoint, currentPath string, form url.Values) *h
 	return qq.do(req)
 }
 
-// start opens the organization's sign-in link and returns the provider's page.
+// visit opens a page with the header browsers send for links of the site.
+func (qq *ssoTestBrowser) visit(target, site string) *httptest.ResponseRecorder {
+	qq.t.Helper()
+	req := httptest.NewRequest(http.MethodGet, target, nil)
+	req.Header.Set("Sec-Fetch-Site", site)
+	return qq.do(req)
+}
+
+// start follows the link of the organization's sign-in page and returns the provider's page.
 func (qq *ssoTestBrowser) start(organization *ssoTestOrganization) string {
 	qq.t.Helper()
-	location := qq.get(route.SSOSignIn(organization.id)).Header().Get("Location")
+	location := qq.visit(route.SSOSignIn(organization.id), "same-origin").Header().Get("Location")
 	if !strings.HasPrefix(location, organization.provider.issuer()+"/authorize?") {
 		qq.t.Fatalf("expected redirect to provider, got %q", location)
 	}
@@ -438,29 +452,35 @@ func TestSSOLinkOfAnotherSiteAsksBeforeSignIn(t *testing.T) {
 	organization := newSSOTestOrganization(t, harness, "owner@example.com")
 	organization.connect()
 	organization.test()
-	visit := func(browser *ssoTestBrowser, target, site string) *httptest.ResponseRecorder {
-		req := httptest.NewRequest(http.MethodGet, target, nil)
-		req.Header.Set("Sec-Fetch-Site", site)
-		return browser.do(req)
-	}
 
 	visitor := newSSOTestBrowser(t, harness)
-	for _, site := range []string{"cross-site", "same-site"} {
-		location := visit(visitor, route.SSOSignIn(organization.id), site).Header().Get("Location")
+	// Browsers send "none" for links in emails and other applications.
+	for _, site := range []string{"cross-site", "same-site", "none"} {
+		location := visitor.visit(route.SSOSignIn(organization.id), site).Header().Get("Location")
 		if location != route.OrganizationSignInPage(organization.id) {
 			t.Fatalf("%s: expected the organization's page, got %q", site, location)
 		}
 	}
-	page := visit(visitor, route.OrganizationSignInPage(organization.id), "cross-site").Body.String()
+	page := visitor.visit(route.OrganizationSignInPage(organization.id), "cross-site").Body.String()
 	if !strings.Contains(page, "Sign in to «"+organization.tenant.Name+"»") ||
 		!strings.Contains(page, `href="`+route.SSOSignIn(organization.id)+`"`) {
 		t.Fatalf("expected a page that names the organization, got %s", page)
 	}
 	// The page's button and the shared sign-in page lead directly to the provider.
-	for _, site := range []string{"same-origin", "none"} {
-		location := visit(visitor, route.SSOSignIn(organization.id), site).Header().Get("Location")
-		if !strings.HasPrefix(location, organization.provider.issuer()) {
-			t.Fatalf("%s: expected the provider, got %q", site, location)
+	visitor.start(organization)
+
+	// Without HTTPS and in older browsers only the referrer tells where the link was.
+	for referrer, isOwnSite := range map[string]bool{
+		ssoTestOrigin + route.OrganizationSignInPage(organization.id): true,
+		"":                               false,
+		"https://evil.example/":          false,
+		ssoTestOrigin + ".evil.example/": false,
+	} {
+		req := httptest.NewRequest(http.MethodGet, route.SSOSignIn(organization.id), nil)
+		req.Header.Set("Referer", referrer)
+		location := visitor.do(req).Header().Get("Location")
+		if got := strings.HasPrefix(location, organization.provider.issuer()); got != isOwnSite {
+			t.Errorf("referrer %q leads to %q", referrer, location)
 		}
 	}
 }
@@ -562,6 +582,222 @@ func TestOnlyProviderOutagePostponesSSOSessionCheck(t *testing.T) {
 	}
 }
 
+// The provider has already accepted the code when the keys are loaded.
+func TestUnreachableProviderKeysPostponeSSOSessionCheck(t *testing.T) {
+	for status, isPostponed := range map[int]bool{
+		http.StatusServiceUnavailable: true,
+		http.StatusNotFound:           false,
+	} {
+		organization, browser := newSSOCheckTest(t)
+		browser.setCheckDueSince(time.Second)
+		callback := organization.provider.authorize(
+			browser.startCheck(organization, route.Account()),
+			ssoClaims("user@example.com", "user@example.com"),
+		)
+		organization.provider.keysStatus = status
+		location := browser.get(callback).Header().Get("Location")
+		if isPostponed {
+			if location != route.Account() {
+				t.Fatalf("%d: expected return to the page, got %q", status, location)
+			}
+			requireSSOStatus(t, browser.get(route.Account()), http.StatusOK)
+			continue
+		}
+		requireSSONotice(t, location, auth.SSONoticeNotConfirmed)
+		browser.requireSignedOut()
+	}
+}
+
+// Users choose the code of a callback. A disabled user could otherwise send one that makes the
+// provider or its firewall drop the connection, and stay signed in.
+func TestDroppedTokenRequestDoesNotPostponeSSOSessionCheck(t *testing.T) {
+	organization, browser := newSSOCheckTest(t)
+	browser.setCheckDueSince(time.Second)
+	providerPage, err := url.Parse(browser.startCheck(organization, route.Account()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	organization.provider.dropsTokenRequests = true
+	callback := route.SSOCallback(organization.id) + "?" + url.Values{
+		"state": {providerPage.Query().Get("state")},
+		"code":  {"chosen-by-the-user"},
+	}.Encode()
+	requireSSONotice(t, browser.get(callback).Header().Get("Location"), auth.SSONoticeNotConfirmed)
+	browser.requireSignedOut()
+}
+
+// One client has a whole IPv6 network and could otherwise use up the limiter for everybody.
+func TestOneIPv6NetworkCannotBlockSSOSignIns(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	organization.connect()
+	organization.test()
+	for i := range 4100 {
+		req := httptest.NewRequest(http.MethodGet, route.SSOCallback(organization.id)+"?state=unknown", nil)
+		req.RemoteAddr = fmt.Sprintf("[2001:db8::%x]:1234", i+1)
+		harness.router.ServeHTTP(httptest.NewRecorder(), req)
+	}
+	req := httptest.NewRequest(http.MethodGet, route.SSOSignIn(organization.id), nil)
+	req.Header.Set("Sec-Fetch-Site", "same-origin")
+	req.RemoteAddr = "198.51.100.7:1234"
+	location := newSSOTestBrowser(t, harness).do(req).Header().Get("Location")
+	if !strings.HasPrefix(location, organization.provider.issuer()) {
+		t.Fatalf("expected a visitor from elsewhere to get to the provider, got %q", location)
+	}
+}
+
+// Visitors can come from any number of networks.
+func TestVisitorsCannotBlockSSOSessionChecks(t *testing.T) {
+	organization, browser := newSSOCheckTest(t)
+	for i := range 4100 {
+		req := httptest.NewRequest(http.MethodGet, route.SSOCallback(organization.id)+"?state=unknown", nil)
+		req.RemoteAddr = fmt.Sprintf("[2001:db8:0:%x::1]:1234", i+1)
+		organization.harness.router.ServeHTTP(httptest.NewRecorder(), req)
+	}
+	browser.setCheckDueSince(time.Second)
+	callback := organization.provider.authorize(
+		browser.startCheck(organization, route.Account()),
+		ssoClaims("user@example.com", "user@example.com"),
+	)
+	if location := browser.get(callback).Header().Get("Location"); location != route.Account() {
+		t.Fatalf("expected return to the page, got %q", location)
+	}
+}
+
+// Admins manage all organizations of the hosted service, so the provider of one of them must not
+// be able to sign them in.
+func TestSaaSModeRefusesSSOSessionsOfAdmins(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	for _, test := range []struct {
+		role              mainrole.MainRole
+		isSaaSModeEnabled bool
+		isAllowed         bool
+	}{
+		{role: mainrole.User, isSaaSModeEnabled: true, isAllowed: true},
+		{role: mainrole.Supporter, isSaaSModeEnabled: true},
+		{role: mainrole.Admin, isSaaSModeEnabled: true},
+		{role: mainrole.Admin, isAllowed: true},
+	} {
+		t.Run(fmt.Sprintf("%s saas=%t", test.role, test.isSaaSModeEnabled), func(t *testing.T) {
+			email := fmt.Sprintf("%s-%t@example.com", strings.ToLower(test.role.String()), test.isSaaSModeEnabled)
+			accountx, _ := signUpAccount(t, harness, email)
+			accountx = accountx.Update().SetRole(test.role).SaveX(context.Background())
+			mainTx, err := harness.mainDB.Tx(context.Background(), false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer rollbackResponseTransaction(mainTx)
+			accountx = mainTx.Account.GetX(context.Background(), accountx.ID)
+
+			req := httptest.NewRequest(http.MethodGet, "/", nil)
+			rr := httptest.NewRecorder()
+			err = auth.CreateSSOSession(
+				httpx.NewResponseWriter(rr),
+				httpx.NewRequest(req),
+				harness.router.newVisitorContext(req, mainTx),
+				accountx,
+				test.isSaaSModeEnabled,
+				false,
+			)
+			if isAllowed := err == nil; isAllowed != test.isAllowed {
+				t.Fatalf("CreateSSOSession() error = %v, want allowed = %t", err, test.isAllowed)
+			}
+			if hasCookie := len(rr.Result().Cookies()) > 0; hasCookie != test.isAllowed {
+				t.Fatalf("session cookie sent = %t, want %t", hasCookie, test.isAllowed)
+			}
+		})
+	}
+}
+
+// An account can get the role while it is signed in with SSO.
+func TestSaaSModeEndsSSOSessionsOfNewAdmins(t *testing.T) {
+	harness := newActionTestHarnessWithSaaS(t, true)
+	harness.router.RegisterPage(route.AccountRoute(), harness.actions.Dashboard.AccountPage.Handler)
+	for _, isSSOSession := range []bool{true, false} {
+		accountx, _ := signUpAccount(t, harness, fmt.Sprintf("sso-%t@example.com", isSSOSession))
+		browser := newSSOTestBrowser(t, harness)
+		browser.cookies[cookiex.SessionCookieName()] = accountx.Email.String()
+		harness.mainDB.ReadWriteConn.Session.Create().
+			SetValue(sessionmodel.HashValue(accountx.Email.String())).
+			SetAccountID(accountx.ID).
+			SetIsTemporarySession(false).
+			SetIsSSOSession(isSSOSession).
+			SetExpiresAt(time.Now().Add(time.Hour)).
+			SetDeletableAt(time.Now().Add(time.Hour)).
+			ExecX(context.Background())
+		sessions := browser.session()
+		requireSSOStatus(t, browser.get(route.Account()), http.StatusOK)
+
+		accountx.Update().SetRole(mainrole.Admin).ExecX(context.Background())
+		response := browser.get(route.Account())
+		if !isSSOSession {
+			requireSSOStatus(t, response, http.StatusOK)
+			continue
+		}
+		if location := response.Header().Get("Location"); location != "/" {
+			t.Fatalf("expected the sign-in page, got %q", location)
+		}
+		browser.requireSignedOut()
+		if sessions.CountX(context.Background()) != 0 {
+			t.Fatal("expected the session to be deleted")
+		}
+	}
+}
+
+// They cannot use SSO there, so an owner who requires it must not be able to lock them out.
+func TestSaaSModeExemptsAdminsFromRequiredSSO(t *testing.T) {
+	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", ssoTestOrigin)
+	harness := newActionTestHarnessWithSaaS(t, true)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	requireSSOStatus(
+		t,
+		organization.save("https://idp.example.com", ssoTestClientID, ssoTestClientSecret),
+		http.StatusOK,
+	)
+	organization.connection().Update().
+		SetVerifiedAt(time.Now()).
+		SetIsRequired(true).
+		ExecX(context.Background())
+
+	for role, isExempt := range map[mainrole.MainRole]bool{
+		mainrole.User:      false,
+		mainrole.Supporter: true,
+		mainrole.Admin:     true,
+	} {
+		t.Run(role.String(), func(t *testing.T) {
+			email := strings.ToLower(role.String()) + "@example.com"
+			accountx := organization.addUser(email, tenantrole.User)
+			accountx.Update().SetRole(role).ExecX(context.Background())
+			visitor := newSSOTestBrowser(t, harness)
+
+			signIn := visitor.post(harness.actions.Auth.SignInCmd.Endpoint(), "/", url.Values{
+				"Email":    {email},
+				"Password": {"supersecret"},
+			})
+			wantStatus := http.StatusForbidden
+			if isExempt {
+				wantStatus = http.StatusOK
+			}
+			requireSSOStatus(t, signIn, wantStatus)
+			if _, isSignedIn := visitor.cookies[cookiex.SessionCookieName()]; isSignedIn != isExempt {
+				t.Fatalf("signed in = %t, want %t", isSignedIn, isExempt)
+			}
+
+			reset := newSSOTestBrowser(t, harness).post(
+				harness.actions.Auth.ResetPasswordCmd.Endpoint(),
+				"/",
+				url.Values{"Email": {email}},
+			)
+			requireSSOStatus(t, reset, http.StatusOK)
+			hasTemporaryPassword := harness.mainDB.ReadWriteConn.Account.
+				GetX(context.Background(), accountx.ID).TemporaryPasswordHash != ""
+			if hasTemporaryPassword != isExempt {
+				t.Fatalf("password was reset = %t, want %t", hasTemporaryPassword, isExempt)
+			}
+		})
+	}
+}
+
 // Otherwise a disabled user could prolong the session with a connection that never answers.
 func TestOtherOrganizationCannotPostponeSSOSessionCheck(t *testing.T) {
 	_, browser := newSSOCheckTest(t)
@@ -652,6 +888,75 @@ func TestSSOReadsMissingEmailFromUserInfoOfTheSameSubject(t *testing.T) {
 
 	organization.provider.userInfo = ssoClaims("user-subject", "user@example.com")
 	requireSSODashboard(t, browser.signIn(organization, idTokenClaims))
+}
+
+// A provider can send the email in the ID token and report only in the user info that it is not
+// verified.
+func TestSSORejectsEmailsTheUserInfoReportsAsUnverified(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	organization.addUser("user@example.com", tenantrole.User)
+	organization.connect()
+	organization.test()
+	claims := ssoClaims("user-subject", "user@example.com")
+	claims["name"] = "Ada Lovelace"
+	organization.provider.userInfo = ssoClaims("user-subject", "user@example.com")
+	organization.provider.userInfo["email_verified"] = false
+
+	browser := newSSOTestBrowser(t, harness)
+	requireSSONotice(t, browser.signIn(organization, claims), auth.SSONoticeEmailUnverified)
+	browser.requireSignedOut()
+}
+
+// The user info could have said that the email is not verified.
+func TestSSORejectsEmailsWithoutReadableUserInfo(t *testing.T) {
+	for name, test := range map[string]struct {
+		userInfo      map[string]any
+		emailVerified any
+		isAccepted    bool
+	}{
+		"readable":                 {userInfo: map[string]any{"sub": "user-subject"}, isAccepted: true},
+		"too large":                {userInfo: map[string]any{"sub": "user-subject", "name": strings.Repeat("x", 1<<20)}},
+		"wrong type":               {userInfo: map[string]any{"sub": "user-subject", "hd": 5}},
+		"another user":             {userInfo: map[string]any{"sub": "other-subject"}},
+		"verified in the ID token": {userInfo: map[string]any{"sub": "other-subject"}, emailVerified: true, isAccepted: true},
+	} {
+		harness := newSSOTestHarness(t)
+		organization := newSSOTestOrganization(t, harness, "owner@example.com")
+		organization.addUser("user@example.com", tenantrole.User)
+		organization.connect()
+		organization.test()
+		organization.provider.userInfo = test.userInfo
+		claims := ssoClaims("user-subject", "user@example.com")
+		if test.emailVerified != nil {
+			claims["email_verified"] = test.emailVerified
+		}
+		location := newSSOTestBrowser(t, harness).signIn(organization, claims)
+		if got := location == route.Dashboard(); got != test.isAccepted {
+			t.Errorf("%s: sign-in leads to %q", name, location)
+		}
+	}
+}
+
+// The provider of any organization could otherwise fill the disk.
+func TestSSOLogsOnlyTheStartOfProviderErrors(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	organization.connect()
+	organization.test()
+	visitor := newSSOTestBrowser(t, harness)
+	callback := organization.provider.authorize(visitor.start(organization), ssoClaims("a", "a@example.com"))
+	organization.provider.invalidKeys = strings.Repeat("\x01", 1<<20)
+
+	var logged bytes.Buffer
+	output := log.Writer()
+	log.SetOutput(&logged)
+	defer log.SetOutput(output)
+	visitor.get(callback)
+	visitor.get(route.SSOCallback(organization.id) + "?error=" + strings.Repeat("x", 1<<19))
+	if logged.Len() > 1<<16 {
+		t.Fatalf("expected short log entries, got %d bytes", logged.Len())
+	}
 }
 
 // Each organization controls its provider, so a provider can claim any email.
@@ -798,6 +1103,99 @@ func TestSSOCallbackAcceptsOnlyTheAttemptOfThisBrowserAndOrganization(t *testing
 		requireSSONotice(t, browser.get(callback).Header().Get("Location"), auth.SSONoticeFailed)
 		browser.requireSignedOut()
 	})
+}
+
+// Somebody could plant the cookie, for example from another subdomain with insecure cookies.
+func TestSSOCallbackNeverLeavesTheSite(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	organization.connect()
+	organization.test()
+
+	for returnPath, want := range map[string]string{
+		"https://evil.example/": route.Dashboard(),
+		"//evil.example/":       route.Dashboard(),
+		route.Account():         route.Account(),
+	} {
+		browser := newSSOTestBrowser(t, harness)
+		callback := organization.provider.authorize(
+			browser.start(organization),
+			ssoClaims("owner-subject", "owner@example.com"),
+		)
+		for name, value := range browser.cookies {
+			attempt, err := sso.ParseSignInAttempt(value)
+			if err != nil {
+				t.Fatal(err)
+			}
+			attempt.ReturnPath = returnPath
+			browser.cookies[name], err = attempt.Encode()
+			if err != nil {
+				t.Fatal(err)
+			}
+		}
+		if location := browser.get(callback).Header().Get("Location"); location != want {
+			t.Errorf("%q: callback leads to %q, want %q", returnPath, location, want)
+		}
+	}
+}
+
+// follow opens a page and the pages it redirects to.
+func (qq *ssoTestBrowser) follow(target string) *httptest.ResponseRecorder {
+	qq.t.Helper()
+	for range 5 {
+		response := qq.get(target)
+		target = response.Header().Get("Location")
+		if target == "" {
+			return response
+		}
+	}
+	qq.t.Fatalf("too many redirects, the last one to %q", target)
+	return nil
+}
+
+// Signed-in users pass through the sign-in page and the dashboard to their organization's page.
+func TestSSONoticesReachSignedInUsers(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	harness.router.RegisterPage(route.SpacesRoute(), harness.actions.Dashboard.OrganizationPage.Handler)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	organization.createUser("user@example.com", tenantrole.User)
+	organization.connect()
+	organization.test()
+	browser := newSSOTestBrowser(t, harness)
+	requireSSODashboard(t, browser.signIn(organization, ssoClaims("user-subject", "user@example.com")))
+	requireNotice := func(target, text string) {
+		t.Helper()
+		response := browser.follow(target)
+		requireSSOStatus(t, response, http.StatusOK)
+		if !strings.Contains(response.Body.String(), text) {
+			t.Errorf("expected %q to lead to a page with the notice %q", target, text)
+		}
+	}
+	failedCallback := route.SSOCallback(organization.id) + "?state=unknown"
+
+	requireNotice(route.SSOSignIn("unknown"), "SSO is not available for this organization.")
+	requireNotice(failedCallback, "SSO sign-in failed.")
+
+	req := httptest.NewRequest(http.MethodGet, auth.SSONoticeFailed.URL(route.Dashboard()), nil)
+	req.Header.Set("HX-Request", "true")
+	want := auth.SSONoticeFailed.URL(route.SpacesRoot(organization.id))
+	if got := browser.do(req).Header().Get("HX-Redirect"); got != want {
+		t.Errorf("HX-Redirect = %q, want %q", got, want)
+	}
+	// Only known notices are passed on.
+	if got := browser.get("/?sso=unknown&q=a").Header().Get("Location"); got != route.Dashboard() {
+		t.Errorf("unknown notice leads to %q, want %q", got, route.Dashboard())
+	}
+
+	// Users who must set up a passkey first stay on the dashboard.
+	harness.mainDB.ReadWriteConn.Tenant.UpdateOneID(organization.tenant.ID).
+		SetPasskeyAuthEnforced(true).
+		ExecX(context.Background())
+	organization.createUser("other@example.com", tenantrole.User)
+	other := organization.accountByEmail("other@example.com")
+	browser = newSSOTestBrowser(t, harness)
+	browser.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(t, harness, other.ID)
+	requireNotice(failedCallback, "SSO sign-in failed.")
 }
 
 func TestSSOTestRejectsAnotherUserOfTheProvider(t *testing.T) {

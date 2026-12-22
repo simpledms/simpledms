@@ -28,14 +28,19 @@ func (qq *EntTenantUserRepository) AccountExistsByEmail(ctx ctxx.Context, email 
 		Exist(ctx)
 }
 
-// HasEverHadUser also reports users that were deleted.
+// HasEverHadUser reports whether a user has or had one of the emails. It includes users that were
+// deleted.
 func (qq *EntTenantUserRepository) HasEverHadUser(
 	ctx ctxx.Context,
 	tenantTx *enttenant.Tx,
-	email string,
+	emails []string,
 ) (bool, error) {
+	values := make([]entx.CIText, 0, len(emails))
+	for _, email := range emails {
+		values = append(values, entx.NewCIText(email))
+	}
 	return tenantTx.User.Query().
-		Where(user.Email(entx.NewCIText(email))).
+		Where(user.EmailIn(values...)).
 		Exist(schema.SkipSoftDelete(ctx))
 }
 

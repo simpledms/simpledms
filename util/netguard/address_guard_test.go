@@ -27,6 +27,11 @@ func TestAddressGuardBlocksInternalAddressesUnlessAllowed(t *testing.T) {
 		{addr: "fe80::1", isPublicBlocked: true, isLocalBlocked: true},
 		{addr: "0.0.0.0", isPublicBlocked: true, isLocalBlocked: true},
 		{addr: "64:ff9b::a00:1", isPublicBlocked: true, isLocalBlocked: true},
+		// A zone does not change the target. Linux connects to the local host for "::%lo".
+		{addr: "::%lo", isPublicBlocked: true, isLocalBlocked: true},
+		{addr: "::1%lo", isPublicBlocked: true},
+		{addr: "fec0::1%eth0", isPublicBlocked: true},
+		{addr: "64:ff9b::a00:1%eth0", isPublicBlocked: true, isLocalBlocked: true},
 	} {
 		t.Run(tc.addr, func(t *testing.T) {
 			addr := netip.MustParseAddr(tc.addr)

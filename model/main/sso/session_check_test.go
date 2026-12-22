@@ -1,6 +1,23 @@
 package sso
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
+
+// The callback checks the path again, so a path it accepted once has to stay valid.
+func TestLocalPathAcceptsItsOwnResult(t *testing.T) {
+	for _, target := range []string{
+		"/org/abc/spaces/?q=a%20b",
+		"/\\evil.example/",
+		"/" + strings.Repeat("ü", 700),
+	} {
+		path := LocalPath(target)
+		if got := LocalPath(path); got != path {
+			t.Errorf("LocalPath(%.40q) = %.40q, want it unchanged", path, got)
+		}
+	}
+}
 
 func TestLocalPathNeverLeavesTheSite(t *testing.T) {
 	for target, want := range map[string]string{

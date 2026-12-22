@@ -62,7 +62,8 @@ func NewAddressGuard(allowLoopback, allowPrivate bool) *AddressGuard {
 }
 
 func (qq *AddressGuard) IsBlocked(addr netip.Addr) bool {
-	addr = addr.Unmap()
+	// Prefixes contain no address with a zone, but connections to "::%lo" reach the local host.
+	addr = addr.Unmap().WithZone("")
 	// Checked first because ::1 is also part of the blocked IPv4-compatible prefix.
 	if addr.IsLoopback() {
 		return !qq.allowLoopback

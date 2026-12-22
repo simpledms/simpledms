@@ -1,6 +1,7 @@
 package sso
 
 import (
+	"net/mail"
 	"slices"
 	"strings"
 
@@ -26,6 +27,10 @@ func NewUserCreationRule(connection *entmain.SSOConnection) *UserCreationRule {
 // sign in guests and, depending on its settings, anybody.
 func (qq *UserCreationRule) Allows(user *ProviderUser) bool {
 	if user.IsEmailUnverified {
+		return false
+	}
+	// An owner's form checks the email. Here it comes from the provider.
+	if address, err := mail.ParseAddress(user.Email); err != nil || address.Address != user.Email {
 		return false
 	}
 	_, emailDomain, _ := strings.Cut(user.Email, "@")

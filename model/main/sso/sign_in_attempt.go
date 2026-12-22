@@ -42,6 +42,8 @@ func ParseSignInAttempt(encoded string) (*SignInAttempt, error) {
 	if err := json.Unmarshal(data, attempt); err != nil {
 		return nil, err
 	}
+	// The cookie is not signed, so somebody could have planted it.
+	attempt.ReturnPath = LocalPath(attempt.ReturnPath)
 	return attempt, nil
 }
 

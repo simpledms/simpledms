@@ -1,10 +1,13 @@
 package server
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"log"
 	"net/http"
+	"net/netip"
+	"strings"
 	"sync"
 	"time"
 
@@ -29,7 +32,10 @@ const (
 	ssoRateLimit       = 60
 )
 
-var errOtherAccount = errors.New("the provider's user belongs to another account")
+var (
+	errOtherAccount            = errors.New("the provider's user belongs to another account")
+	errOrganizationUnavailable = errors.New("the organization is not initialized or in maintenance mode")
+)
 
 // ssoHandler redirects to an organization's identity provider and handles the way back. It is
 // not an action, because requests to the provider must not hold a database transaction open.
@@ -40,6 +46,9 @@ type ssoHandler struct {
 	oidcClient        func() *sso.OIDCClient
 	connectionService *sso.ConnectionService
 	rateLimiter       *account.RequestRateLimiter
+	// Separate, because a limiter refuses new keys when it is full. Visitors with many addresses
+	// could otherwise block the session checks of all users.
+	sessionCheckRateLimiter *account.RequestRateLimiter
 }
 
 func newSSOHandler(router *Router) *ssoHandler {
@@ -50,8 +59,9 @@ func newSSOHandler(router *Router) *ssoHandler {
 			// In SaaS mode the organizations that configure providers are strangers.
 			return sso.NewOIDCClient(!router.infra.SystemConfig().IsSaaSModeEnabled())
 		}),
-		connectionService: sso.NewConnectionService(),
-		rateLimiter:       account.NewRequestRateLimiter(),
+		connectionService:       sso.NewConnectionService(),
+		rateLimiter:             account.NewRequestRateLimiter(),
+		sessionCheckRateLimiter: account.NewRequestRateLimiter(),
 	}
 }
 
@@ -98,7 +108,7 @@ func (qq *ssoHandler) signIn(rw http.ResponseWriter, req *http.Request) {
 	} else if connection.VerifiedAt == nil {
 		qq.redirect(rw, req, auth.SSONoticeNotAvailable.URL("/"))
 		return
-	} else if isFromOtherSite(req) {
+	} else if !qq.isFromOwnSite(req) {
 		// Another organization could otherwise sign visitors in to one of its own accounts, where
 		// they might upload their documents. The page names the organization first.
 		qq.redirect(rw, req, route.OrganizationSignInPage(organizationID))
@@ -185,7 +195,7 @@ func (qq *ssoHandler) callback(rw http.ResponseWriter, req *http.Request) {
 
 	if !isOwnAttempt || query.Get("code") == "" {
 		// The provider reports for example a cancelled sign-in as error.
-		log.Printf("sso callback rejected connection_id=%d provider_error=%q", connection.ID, query.Get("error"))
+		log.Printf("sso callback rejected connection_id=%d provider_error=%.200q", connection.ID, query.Get("error"))
 		if isSessionCheck {
 			qq.endSession(rw, req, nilableSession, auth.SSONoticeNotConfirmed)
 			return
@@ -223,7 +233,8 @@ func (qq *ssoHandler) callback(rw http.ResponseWriter, req *http.Request) {
 	response := newTransactionResponse()
 	target, err := qq.finish(
 		response,
-		req,
+		// A closed connection between the commits of the two databases would leave half a user.
+		req.WithContext(context.WithoutCancel(req.Context())),
 		nilableAccount,
 		connection,
 		user,
@@ -348,6 +359,11 @@ func (qq *ssoHandler) createUser(
 	if err != nil {
 		log.Println(err)
 		return nil, err
+	}
+	// The database may be half migrated in maintenance mode.
+	if tenantx.InitializedAt == nil || tenantx.MaintenanceModeEnabledAt != nil {
+		log.Printf("sso user not created, organization unavailable tenant_id=%d", tenantx.ID)
+		return nil, errOrganizationUnavailable
 	}
 	tenantDB, err := qq.router.tenantDBs.LoadOrOpen(tenantx)
 	if err != nil {
@@ -574,13 +590,13 @@ func (qq *ssoHandler) allow(
 ) bool {
 	if isSessionCheck {
 		key := fmt.Sprintf("sso-account:%d", nilableAccount.Data.ID)
-		if qq.rateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
+		if qq.sessionCheckRateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
 			return true
 		}
 		http.Error(rw, "Too many sign-in attempts. Please try again shortly.", http.StatusTooManyRequests)
 		return false
 	}
-	key := "sso-ip:" + httpx.NewRequest(req).ClientIP()
+	key := "sso-ip:" + clientNetwork(req)
 	if qq.rateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
 		return true
 	}
@@ -588,11 +604,29 @@ func (qq *ssoHandler) allow(
 	return false
 }
 
-// isFromOtherSite reports whether a link of another site led here. Browsers leave the header out
-// without HTTPS, which SaaS mode does not support anyway.
-func isFromOtherSite(req *http.Request) bool {
-	site := req.Header.Get("Sec-Fetch-Site")
-	return site == "cross-site" || site == "same-site"
+// isFromOwnSite reports whether one of the application's own pages led here. Links in emails and
+// other applications count as foreign too. Browsers leave Sec-Fetch-Site out without HTTPS, and
+// older ones always do.
+func (qq *ssoHandler) isFromOwnSite(req *http.Request) bool {
+	if site := req.Header.Get("Sec-Fetch-Site"); site != "" {
+		return site == "same-origin"
+	}
+	return strings.HasPrefix(req.Referer(), qq.router.infra.SystemConfig().AbsoluteURL("/"))
+}
+
+// clientNetwork returns the /64 network of IPv6 clients, because each of them has a whole one.
+// With single addresses one client could fill the limiter, which then refuses all other visitors.
+func clientNetwork(req *http.Request) string {
+	clientIP := httpx.NewRequest(req).ClientIP()
+	addr, err := netip.ParseAddr(clientIP)
+	if err != nil || !addr.Is6() {
+		return clientIP
+	}
+	prefix, err := addr.WithZone("").Prefix(64)
+	if err != nil {
+		return clientIP
+	}
+	return prefix.String()
 }
 
 func (qq *ssoHandler) redirectURL(organizationID string) string {
@@ -638,6 +672,8 @@ func (qq *ssoHandler) errorNotice(err error) auth.SSONotice {
 		return auth.SSONoticeProviderUnavailable
 	case errors.Is(err, sso.ErrNoAccount):
 		return auth.SSONoticeNoAccount
+	case errors.Is(err, sso.ErrAdminNotAllowed):
+		return auth.SSONoticeAdminNotAllowed
 	case errors.Is(err, sso.ErrEmailUnverified):
 		return auth.SSONoticeEmailUnverified
 	case errors.Is(err, sso.ErrAccountLinked):

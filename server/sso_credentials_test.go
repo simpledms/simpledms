@@ -280,6 +280,21 @@ func TestChangedProviderDoesNotGiveAccessBack(t *testing.T) {
 	device.requireAccess(true)
 }
 
+// The confirmations of the replaced provider say nothing about the users of the new one.
+func TestChangedProviderPausesCredentials(t *testing.T) {
+	organization := newSSODeviceTest(t)
+	organization.invite("user@example.com", tenantrole.User)
+	device := organization.newDevice("user@example.com")
+	device.requireAccess(true)
+
+	requireSSOStatus(
+		t,
+		organization.save(organization.provider.issuer(), "other-client", ssoTestClientSecret),
+		http.StatusOK,
+	)
+	device.requireAccess(false)
+}
+
 func TestCredentialPagesExplainSSOConfirmationToUsers(t *testing.T) {
 	organization := newSSODeviceTest(t)
 	user := organization.invite("user@example.com", tenantrole.User)
@@ -356,4 +371,26 @@ func TestUsersOfOptionalSSOCannotGoBackToPasswords(t *testing.T) {
 		url.Values{"UserID": {organization.userID("user@example.com")}},
 	), http.StatusOK)
 	requirePassword("user@example.com", http.StatusOK)
+}
+
+// The password works again after a link reset, so the form must not tell whether it is correct.
+func TestSignInDoesNotConfirmPasswordsOfSSOUsers(t *testing.T) {
+	organization := newSSODeviceTest(t)
+	harness := organization.harness
+	organization.invite("user@example.com", tenantrole.User)
+	userAccount := organization.accountByEmail("user@example.com")
+	setAccountPasswordForTest(t, harness, userAccount.ID, "supersecret")
+
+	for _, password := range []string{"supersecret", "wrong-password"} {
+		// Attempts have to be some seconds apart.
+		harness.mainDB.ReadWriteConn.Account.Update().ClearLastLoginAttemptAt().ExecX(t.Context())
+		response := newSSOTestBrowser(t, harness).post("/-/auth/sign-in-cmd", "/", url.Values{
+			"Email":    {"user@example.com"},
+			"Password": {password},
+		})
+		requireSSOStatus(t, response, http.StatusForbidden)
+		if !strings.Contains(response.Body.String(), "Please sign in with SSO.") {
+			t.Fatalf("expected the SSO hint for %q, got %q", password, response.Body.String())
+		}
+	}
 }

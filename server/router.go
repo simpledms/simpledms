@@ -16,6 +16,7 @@ import (
 	"github.com/marcobeierer/structs"
 	"github.com/mattn/go-sqlite3"
 
+	"github.com/simpledms/simpledms/action/auth"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/execution"
 	"github.com/simpledms/simpledms/common/tenantdbs"
@@ -768,7 +769,8 @@ func (qq *Router) context(
 	}
 	if qq.isVisitorOnly(req.Request) {
 		// authenticated, but accessing login page
-		http.Redirect(rw, req.Request, route2.Dashboard(), http.StatusSeeOther)
+		target := auth.PassOnSSONotice(req, route2.Dashboard())
+		http.Redirect(rw, req.Request, target, http.StatusSeeOther)
 		return visitorCtx, nil, true, nil
 	}
 
@@ -1058,6 +1060,14 @@ func (qq *Router) authenticateAccount(
 		}
 	}
 
+	if sessionx.IsSSOSession && !auth.CanUseSSO(accountx, qq.infra.SystemConfig().IsSaaSModeEnabled()) {
+		// The account got its role during the session.
+		cookiex.InvalidateSessionCookie(rw, qq.infra.SystemConfig().AllowInsecureCookies())
+		qq.writableSessionClient(mainTx, isReadOnly).Delete().
+			Where(session.ID(sessionx.ID)).
+			ExecX(req.Context())
+		return nil, false, nil, ErrSessionNotFound
+	}
 	if sessionx.IsSSOSession {
 		// Not renewed, so that the identity provider is asked again after it expires.
 		cookiex.RefreshSessionCookie(

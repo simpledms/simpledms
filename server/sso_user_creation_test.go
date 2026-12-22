@@ -189,9 +189,90 @@ func TestSSODoesNotCreateDeletedUserAgain(t *testing.T) {
 	)
 	organization.requireNoUser(email)
 
+	// The provider's user stays the same after a change of the email.
+	const newEmail = "renamed@example.com"
+	renamed := ssoClaims("user-subject", newEmail)
+	requireSSONotice(
+		t,
+		newSSOTestBrowser(t, organization.harness).signIn(organization, renamed),
+		auth.SSONoticeNoAccount,
+	)
+	organization.requireNoUser(newEmail)
+
 	// An owner can still decide otherwise.
+	organization.createUser(newEmail, tenantrole.User)
+	for range 2 {
+		requireSSODashboard(t, newSSOTestBrowser(t, organization.harness).signIn(organization, renamed))
+	}
+}
+
+// A closed connection could otherwise leave an account that owners do not see among their users.
+func TestSSOCreatesWholeUserIfTheVisitorLeaves(t *testing.T) {
+	organization := newSSOUserCreationTest(t)
+	const email = "ada@example.com"
+	organization.provider.userInfo = map[string]any{"sub": "ada"}
+	ctx, leave := context.WithCancel(context.Background())
+	defer leave()
+	provider := organization.provider.server.Config.Handler
+	organization.provider.server.Config.Handler = http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+		provider.ServeHTTP(rw, req)
+		if req.URL.Path == "/userinfo" {
+			leave()
+		}
+	})
+	claims := ssoClaims("ada", email)
+	claims["email_verified"] = true
+
+	browser := newSSOTestBrowser(t, organization.harness)
+	callback := organization.provider.authorize(browser.start(organization), claims)
+	req := httptest.NewRequest(http.MethodGet, strings.TrimPrefix(callback, ssoTestOrigin), nil)
+	browser.do(req.WithContext(ctx))
+	if ctx.Err() == nil {
+		t.Fatal("expected the visitor to leave during the sign-in")
+	}
+	if accounts, users := len(organization.accounts(email)), len(organization.users(email)); accounts != 1 || users != 1 {
+		t.Fatalf("expected a whole user, got %d accounts and %d users", accounts, users)
+	}
+}
+
+// The organization's database may be half migrated then.
+func TestSSODoesNotCreateUsersDuringMaintenance(t *testing.T) {
+	organization := newSSOUserCreationTest(t)
+	const email = "ada@example.com"
+	tenantUpdate := organization.harness.mainDB.ReadWriteConn.Tenant.UpdateOneID(organization.tenant.ID)
+	tenantUpdate.SetMaintenanceModeEnabledAt(time.Now()).ExecX(context.Background())
+	browser := newSSOTestBrowser(t, organization.harness)
+	requireSSONotice(t, browser.signIn(organization, ssoClaims("ada", email)), auth.SSONoticeFailed)
+	browser.requireSignedOut()
+	organization.requireNoUser(email)
+
+	organization.harness.mainDB.ReadWriteConn.Tenant.UpdateOneID(organization.tenant.ID).
+		ClearMaintenanceModeEnabledAt().
+		ExecX(context.Background())
+	requireSSODashboard(t, browser.signIn(organization, ssoClaims("ada", email)))
+}
+
+// Owners write domains with umlauts, but many providers send the ASCII form.
+func TestSSOFindsUsersWithEitherSpellingOfTheirEmailDomain(t *testing.T) {
+	const email, providerEmail = "ada@müller.ch", "ada@xn--mller-kva.ch"
+	organization := newSSOUserCreationTest(t)
+	requireSSOStatus(t, organization.setUserCreation("müller.ch"), http.StatusOK)
 	organization.createUser(email, tenantrole.User)
+	claims := ssoClaims("ada", providerEmail)
 	requireSSODashboard(t, newSSOTestBrowser(t, organization.harness).signIn(organization, claims))
+	organization.requireNoUser(providerEmail)
+
+	requireSSOStatus(t, organization.browser.post(
+		organization.harness.actions.ManageTenantUsers.DeleteUserCmd.Endpoint(),
+		route.ManageUsersOfTenant(organization.id),
+		url.Values{"UserID": {organization.userID(email)}},
+	), http.StatusOK)
+	requireSSONotice(
+		t,
+		newSSOTestBrowser(t, organization.harness).signIn(organization, claims),
+		auth.SSONoticeNoAccount,
+	)
+	organization.requireNoUser(providerEmail)
 }
 
 func TestSSOUserCreationUsesUserInfoAndBrowserLanguage(t *testing.T) {

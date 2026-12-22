@@ -644,6 +644,13 @@
             "fuzzy": true
         },
         {
+            "id": "This account cannot sign in with SSO. Please use your password or passkey.",
+            "message": "This account cannot sign in with SSO. Please use your password or passkey.",
+            "translation": "This account cannot sign in with SSO. Please use your password or passkey.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Continue",
             "message": "Continue",
             "translation": "Continue",

@@ -103,7 +103,7 @@ func CreateFromProvider(
 	usersURL string,
 ) error {
 	repository := NewEntTenantUserRepository()
-	hasHadUser, err := repository.HasEverHadUser(ctx, tenantTx, providerUser.Email)
+	hasHadUser, err := repository.HasEverHadUser(ctx, tenantTx, providerUser.EmailSpellings())
 	if err != nil {
 		log.Println(err)
 		return err

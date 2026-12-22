@@ -19,12 +19,15 @@ var (
 	// ErrUnknownEmail is the case of ErrNoAccount in which a user can be created.
 	ErrUnknownEmail       = fmt.Errorf("no account has this email: %w", ErrNoAccount)
 	ErrInvalidEmailDomain = errors.New("invalid email domain")
-	ErrEmailUnverified    = errors.New("the provider reports the email as not verified")
-	ErrAccountLinked      = errors.New("the account is linked to another user of the provider")
-	ErrConnectionChanged  = errors.New("the connection was changed during the sign-in")
-	ErrNotVerified        = errors.New("the connection has not been tested yet")
-	ErrNoFallback         = errors.New("the owner has no passkey")
-	ErrNotConfigured      = errors.New("the organization has no connection")
+	// ErrAdminNotAllowed keeps the provider of one organization from signing in accounts that
+	// manage all organizations of the hosted service.
+	ErrAdminNotAllowed   = errors.New("admins of the hosted service cannot use SSO")
+	ErrEmailUnverified   = errors.New("the provider reports the email as not verified")
+	ErrAccountLinked     = errors.New("the account is linked to another user of the provider")
+	ErrConnectionChanged = errors.New("the connection was changed during the sign-in")
+	ErrNotVerified       = errors.New("the connection has not been tested yet")
+	ErrNoFallback        = errors.New("the owner has no passkey")
+	ErrNotConfigured     = errors.New("the organization has no connection")
 	// ErrConfirmationOutdated pauses MCP and WebDAV credentials until the next SSO sign-in.
 	ErrConfirmationOutdated = errors.New("the provider has not confirmed the user recently")
 )

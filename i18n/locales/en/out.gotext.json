@@ -472,6 +472,11 @@
             "translation": ""
         },
         {
+            "id": "This account cannot sign in with SSO. Please use your password or passkey.",
+            "message": "This account cannot sign in with SSO. Please use your password or passkey.",
+            "translation": ""
+        },
+        {
             "id": "Continue",
             "message": "Continue",
             "translation": ""

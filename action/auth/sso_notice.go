@@ -23,6 +23,7 @@ const (
 	SSONoticeEmailUnverified     SSONotice = "email-unverified"
 	SSONoticeAccountLinked       SSONotice = "account-linked"
 	SSONoticeOtherAccount        SSONotice = "other-account"
+	SSONoticeAdminNotAllowed     SSONotice = "admin-not-allowed"
 	SSONoticeRateLimited         SSONotice = "rate-limited"
 )
 
@@ -31,13 +32,29 @@ func (qq SSONotice) URL(path string) string {
 	return path + "?" + url.Values{ssoNoticeParam: {string(qq)}}.Encode()
 }
 
+// PassOnSSONotice adds the notice of a request to the path of the page the request is redirected to.
+func PassOnSSONotice(req *httpx.Request, path string) string {
+	notice := SSONotice(req.URL.Query().Get(ssoNoticeParam))
+	if notice.nilableSnackbar() == nil {
+		return path
+	}
+	return notice.URL(path)
+}
+
 // AddSSONotice shows the result of an SSO sign-in that led to this page.
 func AddSSONotice(rw httpx.ResponseWriter, req *httpx.Request) {
+	snackbar := SSONotice(req.URL.Query().Get(ssoNoticeParam)).nilableSnackbar()
+	if snackbar != nil {
+		rw.AddRenderables(snackbar)
+	}
+}
+
+// nilableSnackbar returns nil for a notice that does not exist, as the URL can contain any text.
+func (qq SSONotice) nilableSnackbar() *widget.Snackbar {
 	var snackbar *widget.Snackbar
-	switch SSONotice(req.URL.Query().Get(ssoNoticeParam)) {
+	switch qq {
 	case SSONoticeTested:
-		rw.AddRenderables(widget.NewSnackbarf("The SSO connection works."))
-		return
+		return widget.NewSnackbarf("The SSO connection works.")
 	case SSONoticeFailed:
 		snackbar = widget.NewSnackbarf("SSO sign-in failed. Please try again.")
 	case SSONoticeNotConfirmed:
@@ -54,10 +71,12 @@ func AddSSONotice(rw httpx.ResponseWriter, req *httpx.Request) {
 		snackbar = widget.NewSnackbarf("Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.")
 	case SSONoticeOtherAccount:
 		snackbar = widget.NewSnackbarf("You signed in at the identity provider as a different user.")
+	case SSONoticeAdminNotAllowed:
+		snackbar = widget.NewSnackbarf("This account cannot sign in with SSO. Please use your password or passkey.")
 	case SSONoticeRateLimited:
 		snackbar = widget.NewSnackbarf("Too many sign-in attempts. Please try again shortly.")
 	default:
-		return
+		return nil
 	}
-	rw.AddRenderables(snackbar.SetIsError(true))
+	return snackbar.SetIsError(true)
 }

@@ -13,7 +13,6 @@ import (
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/session"
-	"github.com/simpledms/simpledms/db/entmain/ssoidentity"
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
@@ -372,7 +371,7 @@ func (qq *Account) UnsafeDelete(ctx context.Context, mainTx *entmain.Tx, deleted
 
 	mainTx.Session.Delete().Where(session.AccountID(qq.Data.ID)).ExecX(ctx)
 	mainTx.PasskeyCredential.Delete().Where(passkeycredential.AccountID(qq.Data.ID)).ExecX(ctx)
-	mainTx.SSOIdentity.Delete().Where(ssoidentity.AccountID(qq.Data.ID)).ExecX(ctx)
+	// SSO identities stay, so that the provider's user is not created again; see sso.ResolveAccount.
 }
 
 func (qq *Account) RemoveAllTenantAssignments(ctx ctxx.Context) error {

@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/simpledms/simpledms/action/auth"
 	acommon "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -47,7 +48,7 @@ func (qq *DashboardPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 			return err
 		}
 		if ok {
-			organizationPage := route2.SpacesRoot(tenantx.PublicID.String())
+			organizationPage := auth.PassOnSSONotice(req, route2.SpacesRoot(tenantx.PublicID.String()))
 			if req.Header.Get("HX-Request") != "" {
 				rw.Header().Set("HX-Redirect", organizationPage)
 				return nil
@@ -61,6 +62,7 @@ func (qq *DashboardPage) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 	if err != nil {
 		return err
 	}
+	auth.AddSSONotice(rw, req)
 
 	return qq.Render(rw, req, ctx, qq.infra, "Dashboard", widget)
 }

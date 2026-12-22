@@ -52,7 +52,7 @@ func createAccountSession(
 	if err := ensureActiveOrganizationForSignIn(ctx, accountx, isSaaSModeEnabled); err != nil {
 		return err
 	}
-	if err := ensureSignInMethodAllowed(ctx, accountx, method); err != nil {
+	if err := ensureSignInMethodAllowed(ctx, accountx, method, isSaaSModeEnabled); err != nil {
 		return err
 	}
 
@@ -90,9 +90,28 @@ func createAccountSession(
 	return account.NewAccount(accountx).NilableRecordSuccessfulLogin(ctx)
 }
 
+// CanUseSSO reports whether the provider of an organization may sign the account in. Admins and
+// supporters of the hosted service have access beyond that organization.
+func CanUseSSO(accountx *entmain.Account, isSaaSModeEnabled bool) bool {
+	return !isSaaSModeEnabled || accountx.Role == mainrole.User
+}
+
 // ensureSignInMethodAllowed enforces the SSO requirement for the account. Owners of the
 // organization can still use a passkey or backup code, so that they can get in when the provider fails.
-func ensureSignInMethodAllowed(ctx ctxx.Context, accountx *entmain.Account, method SignInMethod) error {
+func ensureSignInMethodAllowed(
+	ctx ctxx.Context,
+	accountx *entmain.Account,
+	method SignInMethod,
+	isSaaSModeEnabled bool,
+) error {
+	if !CanUseSSO(accountx, isSaaSModeEnabled) {
+		if method == SignInMethodSSO {
+			log.Printf("sso session refused account_id=%d role=%s", accountx.ID, accountx.Role)
+			return sso.ErrAdminNotAllowed
+		}
+		// The requirement would lock the account out.
+		return nil
+	}
 	if method == SignInMethodSSO {
 		return nil
 	}

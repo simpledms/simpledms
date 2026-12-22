@@ -89,7 +89,7 @@ func (qq *OIDCClient) AuthCodeURL(
 	attempt *SignInAttempt,
 	loginHint string,
 ) (string, error) {
-	provider, err := qq.provider(ctx, connection)
+	provider, err := qq.provider(oidc.ClientContext(ctx, qq.httpClient), connection)
 	if err != nil {
 		return "", err
 	}
@@ -115,7 +115,8 @@ func (qq *OIDCClient) AuthCodeURL(
 	return authCodeURL, nil
 }
 
-// Exchange redeems the code of a callback and returns the user the provider authenticated.
+// Exchange redeems the code of a callback and returns the user the provider authenticated. It
+// returns ErrProviderUnreachable only for failures that users cannot cause with the code they send.
 func (qq *OIDCClient) Exchange(
 	ctx context.Context,
 	connection *entmain.SSOConnection,
@@ -123,12 +124,16 @@ func (qq *OIDCClient) Exchange(
 	code string,
 	attempt *SignInAttempt,
 ) (*ProviderUser, error) {
+	recorder := newOutageRecorder(qq.httpClient.Transport)
+	ctx = oidc.ClientContext(ctx, &http.Client{
+		Timeout:   qq.httpClient.Timeout,
+		Transport: recorder,
+	})
 	provider, err := qq.provider(ctx, connection)
 	if err != nil {
 		return nil, err
 	}
 
-	ctx = oidc.ClientContext(ctx, qq.httpClient)
 	token, err := qq.oauth2Config(connection, provider, redirectURL).Exchange(
 		ctx,
 		code,
@@ -138,12 +143,14 @@ func (qq *OIDCClient) Exchange(
 		// The error can contain the provider's response, so only the error code is logged.
 		var retrieveErr *oauth2.RetrieveError
 		if errors.As(err, &retrieveErr) {
-			log.Printf("sso token exchange failed connection_id=%d code=%q", connection.ID, retrieveErr.ErrorCode)
+			log.Printf("sso token exchange failed connection_id=%d code=%.200q", connection.ID, retrieveErr.ErrorCode)
 			return nil, ErrSignInRejected
 		}
 		log.Printf("sso token exchange failed connection_id=%d error=%T", connection.ID, err)
 		if isUnreachable(err) {
-			return nil, ErrProviderUnreachable
+			// Not ErrProviderUnreachable, which would let a disabled user postpone the session
+			// check with a code that makes the provider drop the connection.
+			return nil, ErrProviderUnavailable
 		}
 		return nil, ErrSignInRejected
 	}
@@ -155,7 +162,11 @@ func (qq *OIDCClient) Exchange(
 	}
 	idToken, err := provider.Verifier(&oidc.Config{ClientID: connection.ClientID}).Verify(ctx, rawIDToken)
 	if err != nil {
-		log.Printf("sso ID token rejected connection_id=%d error=%q", connection.ID, err)
+		// The error can contain a whole response of the provider.
+		log.Printf("sso ID token rejected connection_id=%d error=%.200q", connection.ID, err)
+		if recorder.hasOutage.Load() {
+			return nil, ErrProviderUnreachable
+		}
 		return nil, ErrSignInRejected
 	}
 	if idToken.Subject == "" ||
@@ -173,11 +184,13 @@ func (qq *OIDCClient) Exchange(
 	email := claims.Email
 	firstName, lastName := claims.names()
 	if claims.isIncomplete() {
-		userInfo := qq.userInfoClaims(ctx, connection, provider, token, idToken.Subject)
+		userInfo, isComplete := qq.userInfoClaims(ctx, connection, provider, token, idToken.Subject)
 		if email == "" {
 			email = userInfo.Email
-			isEmailUnverified = isEmailUnverified || userInfo.isEmailUnverified()
 		}
+		isEmailUnverified = isEmailUnverified || userInfo.isEmailUnverified() ||
+			// The answer could have said that the email is not verified.
+			(!isComplete && !claims.reportsEmailVerification())
 		if firstName == "" && lastName == "" {
 			firstName, lastName = userInfo.names()
 		}
@@ -193,36 +206,38 @@ func (qq *OIDCClient) Exchange(
 	}, nil
 }
 
-// userInfoClaims loads the claims of providers that leave the email or the name out of the ID
-// token. They are only needed to link or create an account, so a failure is not an error here.
+// userInfoClaims loads the claims of providers that leave the email, its verification or the name
+// out of the ID token. They are only needed to link or create an account, so a failure is not an
+// error here. The bool is false if the provider has user info that could not be used.
 func (qq *OIDCClient) userInfoClaims(
 	ctx context.Context,
 	connection *entmain.SSOConnection,
 	provider *oidc.Provider,
 	token *oauth2.Token,
 	subject string,
-) *idTokenClaims {
+) (*idTokenClaims, bool) {
 	claims := new(idTokenClaims)
 	if provider.UserInfoEndpoint() == "" {
-		return claims
+		return claims, true
 	}
 	userInfo, err := provider.UserInfo(ctx, oauth2.StaticTokenSource(token))
 	if err != nil {
 		log.Printf("sso user info failed connection_id=%d error=%T", connection.ID, err)
-		return claims
+		return claims, false
 	}
 	// OpenID Connect Core 5.3.2 requires this check against token substitution.
 	if userInfo.Subject != subject {
 		log.Printf("sso user info belongs to another user connection_id=%d", connection.ID)
-		return claims
+		return claims, false
 	}
 	if err := userInfo.Claims(claims); err != nil {
 		log.Printf("sso user info is not readable connection_id=%d error=%T", connection.ID, err)
-		return new(idTokenClaims)
+		return new(idTokenClaims), false
 	}
-	return claims
+	return claims, true
 }
 
+// provider loads the provider's configuration with the HTTP client of the context.
 func (qq *OIDCClient) provider(
 	ctx context.Context,
 	connection *entmain.SSOConnection,
@@ -230,7 +245,7 @@ func (qq *OIDCClient) provider(
 	if err := qq.ValidateIssuer(connection.Issuer); err != nil {
 		return nil, err
 	}
-	provider, err := oidc.NewProvider(oidc.ClientContext(ctx, qq.httpClient), connection.Issuer)
+	provider, err := oidc.NewProvider(ctx, connection.Issuer)
 	if err != nil {
 		log.Printf("sso discovery failed connection_id=%d error=%T", connection.ID, err)
 		if isUnreachable(err) {
