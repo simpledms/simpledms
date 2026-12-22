@@ -901,7 +901,7 @@ func (qq *Router) redirectToSSOSessionCheck(
 	if err != nil {
 		return false, err
 	}
-	if !isPageVisit && !(isHTMX && isReadOnly) {
+	if !isPageVisit && (!isHTMX || !isReadOnly) {
 		// A redirect would discard what the user entered.
 		return false, e.NewHTTPErrorf(
 			http.StatusUnauthorized,

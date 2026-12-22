@@ -11,8 +11,8 @@ test.describe("password and passphrase", () => {
 		test.skip(!(await setPasswordLink.count()), "Set-password task only appears for temporary-password accounts");
 
 		await setPasswordLink.click();
-		await page.getByRole("textbox", { name: "New password" }).fill("abc12345");
-		await page.getByRole("textbox", { name: "Confirm password" }).fill("abc12346");
+		await page.getByRole("textbox", { name: "New password" }).fill("abcdefgh12345");
+		await page.getByRole("textbox", { name: "Confirm password" }).fill("abcdefgh12346");
 		await page.getByRole("button", { name: "Set password", exact: true }).click();
 
 		await expect(page.getByText("Passwords do not match.")).toBeVisible();
@@ -61,9 +61,12 @@ test.describe("password and passphrase", () => {
 		await page.getByRole("link", { name: "Set passphrase" }).click();
 		await page.getByRole("textbox", { name: "New passphrase", exact: true }).fill("demo-passphrase");
 		await page.getByRole("textbox", { name: "Confirm new passphrase" }).fill("demo-passphrase");
+		// A reload before the response would cancel the request, so that nothing is saved.
+		const savedResponse = page.waitForResponse((response) => response.url().includes("change-passphrase-cmd"));
 		await page.getByRole("button", { name: "Save" }).click();
+		expect((await savedResponse).ok()).toBe(true);
 		await page.reload();
 
-		await expect(page.getByText(/protected by a passphrase/i)).toBeVisible();
+		await expect(page.getByText("The app is unlocked and protected by a passphrase.")).toBeVisible();
 	});
 });

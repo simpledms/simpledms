@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -58,6 +59,32 @@ func TestInitializePendingTenantsReportsInitializedCountAndLeavesNothingPending(
 
 	if initialized := scheduler.initializePendingTenants(ctx, true, metaPath, migrationsTenantFS); initialized != 0 {
 		t.Fatalf("initialized tenants in idle pass = %d, want 0", initialized)
+	}
+}
+
+// Organizations are initialized in the order in which they registered. Otherwise an organization
+// would wait as long as newer ones keep registering, and its owner could not use it.
+func TestInitializePendingTenantsStartsWithTheLongestWaitingTenant(t *testing.T) {
+	ctx := privacy.DecisionContext(context.Background(), privacy.Allow)
+	mainDB := newTestMainDB(t)
+	now := time.Now()
+	for tenantID := int64(1); tenantID <= 3; tenantID++ {
+		createTestTenant(t, mainDB, tenantID, now)
+	}
+	scheduler := newTenantInitializationScheduler(t, mainDB)
+	migrationsTenantFS, err := migrate.NewMigrationsTenantFS()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	scheduler.initializePendingTenants(ctx, true, t.TempDir(), migrationsTenantFS)
+
+	tenantIDs := mainDB.ReadOnlyConn.Tenant.Query().
+		Where(tenant.InitializedAtNotNil()).
+		Order(tenant.ByInitializedAt()).
+		IDsX(ctx)
+	if !slices.Equal(tenantIDs, []int64{1, 2, 3}) {
+		t.Fatalf("initialization order = %v, want [1 2 3]", tenantIDs)
 	}
 }
 

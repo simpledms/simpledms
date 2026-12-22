@@ -1201,8 +1201,8 @@ func (qq *Scheduler) initializeTenants(devMode bool, metaPath string, migrations
 	}
 }
 
-// initializePendingTenants initializes one batch of tenants that are not initialized yet and
-// returns how many it initialized. Tenants whose initialization fails stay pending and are
+// initializePendingTenants initializes one batch of tenants that are not initialized yet, starting
+// with the one that waits the longest, and returns how many it initialized. Tenants whose initialization fails stay pending and are
 // retried in a later pass.
 func (qq *Scheduler) initializePendingTenants(
 	ctx context.Context,
@@ -1213,7 +1213,7 @@ func (qq *Scheduler) initializePendingTenants(
 	tenants, err := qq.mainDB.ReadOnlyConn.Tenant.
 		Query().
 		Where(tenant.InitializedAtIsNil()).
-		Order(tenant.ByCreatedAt(entsql.OrderDesc())).
+		Order(tenant.ByCreatedAt(), tenant.ByID()).
 		Limit(defaultSchedulerBatchSize).
 		All(ctx)
 	if err != nil {

@@ -36,9 +36,10 @@ func TestWebDAVReadInboxCredentialListsAndDownloadsInboxFiles(t *testing.T) {
 		rr := webDAVRequest(t, harness, username, secret, method, webDAVTestURL(tenantx, spacex, suffix), body, mutate)
 		return rr.Result().Status + "\n" + rr.Body.String()
 	}
-	for path, content := range map[string]string{"/Inbox/a.pdf": "alpha", "/Inbox/b.pdf": "beta"} {
-		if got := request("PUT", path, strings.NewReader(content), nil); !strings.HasPrefix(got, "201") {
-			t.Fatalf("PUT %s: %s", path, got)
+	// A fixed order, because the oldest of the files with the same name is listed without its ID.
+	for _, upload := range [][2]string{{"/Inbox/a.pdf", "alpha"}, {"/Inbox/b.pdf", "beta"}} {
+		if got := request("PUT", upload[0], strings.NewReader(upload[1]), nil); !strings.HasPrefix(got, "201") {
+			t.Fatalf("PUT %s: %s", upload[0], got)
 		}
 	}
 	tenantCtx := tenantprivacy.DecisionContext(context.Background(), tenantprivacy.Allow)
