@@ -19,22 +19,30 @@ const outputPath = path.join(import.meta.dirname, '../ui/uix/web/color_scheme.cs
 const brandTeal = Hct.fromInt(argbFromHex('#008379'));
 const brandCyan = Hct.fromInt(argbFromHex('#008092'));
 
-// Theme Builder exported them at medium contrast, so both contrast levels use them.
+// The primary and tertiary containers look the same in both themes and are dark enough for white
+// text. The secondary container fills selected items, chips and tonal buttons. It is a muted cyan,
+// deep in the dark theme and pale in the light one, so that a selected item does not compete with
+// the primary action.
+const containerRoles = {
+	primaryContainer: '#008379',
+	onPrimaryContainer: '#ffffff',
+	tertiaryContainer: '#008564',
+	onTertiaryContainer: '#ffffff',
+};
+
+// Theme Builder exported the other roles at medium contrast, so both contrast levels use them.
 const accentRoles = {
 	light: {
+		...containerRoles,
 		primary: '#004c46',
 		surfaceTint: '#006a62',
 		onPrimary: '#ffffff',
-		primaryContainer: '#008379',
-		onPrimaryContainer: '#ffffff',
-		secondary: '#004a55',
+		secondary: '#125864',
 		onSecondary: '#ffffff',
-		secondaryContainer: '#008092',
-		onSecondaryContainer: '#ffffff',
+		secondaryContainer: '#cae8ef',
+		onSecondaryContainer: '#004954',
 		tertiary: '#004d39',
 		onTertiary: '#ffffff',
-		tertiaryContainer: '#008564',
-		onTertiaryContainer: '#ffffff',
 		inversePrimary: '#6ad8cc',
 		primaryFixed: '#008379',
 		onPrimaryFixed: '#ffffff',
@@ -50,19 +58,16 @@ const accentRoles = {
 		onTertiaryFixedVariant: '#ffffff',
 	},
 	dark: {
+		...containerRoles,
 		primary: '#6eddd0',
 		surfaceTint: '#6ad8cc',
 		onPrimary: '#001a18',
-		primaryContainer: '#25a196',
-		onPrimaryContainer: '#000000',
-		secondary: '#70def4',
+		secondary: '#add9e4',
 		onSecondary: '#001e24',
-		secondaryContainer: '#3eb5c9',
-		onSecondaryContainer: '#000000',
+		secondaryContainer: '#234f58',
+		onSecondaryContainer: '#ffffff',
 		tertiary: '#75deb7',
 		onTertiary: '#001b12',
-		tertiaryContainer: '#3aa784',
-		onTertiaryContainer: '#000000',
 		inversePrimary: '#00514b',
 		primaryFixed: '#87f5e8',
 		onPrimaryFixed: '#001512',

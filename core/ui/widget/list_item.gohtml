@@ -44,7 +44,7 @@
 					{{ end }}
 				</div>
 				<div class="flex text-on-surface
-					group-has-[.js-detail-content>div]/list-detail:hidden group-has-[:checked]/list-item:text-primary">
+					group-has-[.js-detail-content>div]/list-detail:hidden group-has-[:checked]/list-item:text-on-secondary-container">
                     {{ render .GetContext .GetTrailing }}
 				</div>
 			</div>
@@ -89,12 +89,12 @@
 					</a>
                     {{ end }}
 					<div class="body-sm text-left whitespace-nowrap overflow-hidden text-ellipsis max-w-full
-						{{ if .IsSelected }}text-on-surface{{ else }}text-on-surface-variant{{ end }}">
+						{{ if .IsSelected }}text-on-secondary-container{{ else }}text-on-surface-variant{{ end }}">
                         {{ render .GetContext .SupportingText }}
 					</div>
 					{{ end }}
 				</div>
-				<div class="flex {{ if .IsSelected }}text-primary{{ else }}text-on-surface{{ end }}">
+				<div class="flex {{ if .IsSelected }}text-on-secondary-container{{ else }}text-on-surface{{ end }}">
                     {{ render .GetContext .GetTrailing }}
 				</div>
 			</div>
