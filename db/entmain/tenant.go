@@ -74,6 +74,8 @@ type Tenant struct {
 	X25519IdentityEncrypted entx.EncryptedX25519Identity `json:"-"`
 	// MaintenanceModeEnabledAt holds the value of the "maintenance_mode_enabled_at" field.
 	MaintenanceModeEnabledAt *time.Time `json:"maintenance_mode_enabled_at,omitempty"`
+	// PermanentDeletionDisabledAt holds the value of the "permanent_deletion_disabled_at" field.
+	PermanentDeletionDisabledAt *time.Time `json:"permanent_deletion_disabled_at,omitempty"`
 	// InitializedAt holds the value of the "initialized_at" field.
 	InitializedAt *time.Time `json:"initialized_at,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
@@ -182,7 +184,7 @@ func (*Tenant) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullInt64)
 		case tenant.FieldName, tenant.FieldFirstName, tenant.FieldLastName, tenant.FieldStreet, tenant.FieldHouseNumber, tenant.FieldAdditionalAddressInfo, tenant.FieldPostalCode, tenant.FieldCity, tenant.FieldVatID:
 			values[i] = new(sql.NullString)
-		case tenant.FieldCreatedAt, tenant.FieldUpdatedAt, tenant.FieldDeletedAt, tenant.FieldInvoiceChargesAcceptedAt, tenant.FieldTermsOfServiceAccepted, tenant.FieldPrivacyPolicyAccepted, tenant.FieldMaintenanceModeEnabledAt, tenant.FieldInitializedAt:
+		case tenant.FieldCreatedAt, tenant.FieldUpdatedAt, tenant.FieldDeletedAt, tenant.FieldInvoiceChargesAcceptedAt, tenant.FieldTermsOfServiceAccepted, tenant.FieldPrivacyPolicyAccepted, tenant.FieldMaintenanceModeEnabledAt, tenant.FieldPermanentDeletionDisabledAt, tenant.FieldInitializedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -364,6 +366,13 @@ func (_m *Tenant) assignValues(columns []string, values []any) error {
 				_m.MaintenanceModeEnabledAt = new(time.Time)
 				*_m.MaintenanceModeEnabledAt = value.Time
 			}
+		case tenant.FieldPermanentDeletionDisabledAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field permanent_deletion_disabled_at", values[i])
+			} else if value.Valid {
+				_m.PermanentDeletionDisabledAt = new(time.Time)
+				*_m.PermanentDeletionDisabledAt = value.Time
+			}
 		case tenant.FieldInitializedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field initialized_at", values[i])
@@ -517,6 +526,11 @@ func (_m *Tenant) String() string {
 	builder.WriteString(", ")
 	if v := _m.MaintenanceModeEnabledAt; v != nil {
 		builder.WriteString("maintenance_mode_enabled_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := _m.PermanentDeletionDisabledAt; v != nil {
+		builder.WriteString("permanent_deletion_disabled_at=")
 		builder.WriteString(v.Format(time.ANSIC))
 	}
 	builder.WriteString(", ")

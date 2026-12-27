@@ -5,6 +5,7 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant/property"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/util"
@@ -54,13 +55,13 @@ func (qq *PropertyListPartial) Widget(
 	ctx ctxx.Context,
 	data *PropertyListPartialData,
 ) renderable.Renderable {
-	properties := ctx.TenantCtx().TTx.Property.Query().AllX(ctx)
+	properties := ctx.TenantCtx().TTx.Property.Query().Order(property.ByName()).AllX(ctx)
 
 	var items []*widget.ListItem
 
 	for _, propertyx := range properties {
 		items = append(items, &widget.ListItem{
-			Headline:       widget.Tu(propertyx.Name),
+			Headline:       widget.Tu(autil.PropertyLabel(propertyx)),
 			SupportingText: widget.T(propertyx.Type.String()),
 			Leading:        widget.NewIcon("list_alt"),
 			ContextMenu:    NewPropertyContextMenuWidget(qq.actions).Widget(ctx, propertyx),

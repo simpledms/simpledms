@@ -48,6 +48,7 @@ func (qq *CreateAndAssignTagCmd) Data(fileID string, parentTagID int64) *CreateA
 		FileID: fileID,
 		CreateTagCmdData: CreateTagCmdData{
 			GroupTagID: parentTagID,
+			Type:       tagtype.Simple,
 		},
 	}
 }
@@ -75,6 +76,10 @@ func (qq *CreateAndAssignTagCmd) Handler(rw httpx.ResponseWriter, req *httpx.Req
 		return err
 	}
 	rw.Header().Set("HX-Trigger", event.TagCreated.String())
-	rw.AddRenderables(widget.NewSnackbarf("«%s» created and assigned.", tagx.Name))
+	if data.Type == tagtype.Group {
+		rw.AddRenderables(widget.NewSnackbarf("Tag group «%s» created.", tagx.Name))
+	} else {
+		rw.AddRenderables(widget.NewSnackbarf("«%s» created and assigned.", tagx.Name))
+	}
 	return nil
 }

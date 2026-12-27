@@ -51,6 +51,9 @@ versions, and delete markers. This is distinct from recovery cleanup and is the
 only path that intentionally removes verified canonical bytes without promoting a
 replacement.
 
+Permanently deleting a file queues its objects in the same transaction. They are removed only after
+that transaction commits, and only if no other file uses them.
+
 ## Verification
 
 Minimum regression coverage includes authoritative stored-byte SHA-256, copy

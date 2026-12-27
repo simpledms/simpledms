@@ -113,6 +113,7 @@
 				disableThumbnailGenerator: true, // placeholder is shown anyway, must be hidden via CSS
 				singleFileFullScreen: false,
 				hideUploadButton: true,
+				note: '{{ .GetNote }}',
 				theme: 'auto'
 			}).use(Webcam).use(ScreenCapture).use(Audio).use(XHR, {
 				endpoint: '{{ .GetEndpoint }}',
@@ -142,7 +143,7 @@
 							throw new Error(xhr.statusText);
 						}
 
-						throw new Error('Upload failed.');
+						throw new Error('{{ tr .GetContext "Upload failed." }}');
 					}
 
 					// TODO process snackbar

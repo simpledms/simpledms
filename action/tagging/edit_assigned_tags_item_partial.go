@@ -239,7 +239,7 @@ func (qq *EditAssignedTagsItemPartial) listItem(
 		},
 		HTMXAttrs:      htmxAttrs,
 		Leading:        icon,
-		Headline:       widget.T(tagx.Name),
+		Headline:       widget.Tu(tagx.Name),
 		SupportingText: supportingText,
 		Trailing:       trailing,
 		IsCollapsible:  isCollapsible,

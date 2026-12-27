@@ -9,6 +9,30 @@
             "fuzzy": true
         },
         {
+            "id": "Set passphrase",
+            "message": "Set passphrase",
+            "translation": "Set passphrase",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "After every restart, the app stays locked until someone enters the passphrase at {AbsoluteURLunlock}. Without the passphrase, all files are lost.",
+            "message": "After every restart, the app stays locked until someone enters the passphrase at {AbsoluteURLunlock}. Without the passphrase, all files are lost.",
+            "translation": "After every restart, the app stays locked until someone enters the passphrase at {AbsoluteURLunlock}. Without the passphrase, all files are lost.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "AbsoluteURLunlock",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "qq.infra.SystemConfig().AbsoluteURL(\"/?unlock\")"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "You must be signed in to change the passphrase.",
             "message": "You must be signed in to change the passphrase.",
             "translation": "You must be signed in to change the passphrase.",
@@ -26,6 +50,13 @@
             "id": "Passphrase changed.",
             "message": "Passphrase changed.",
             "translation": "Passphrase changed.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Passphrase set.",
+            "message": "Passphrase set.",
+            "translation": "Passphrase set.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -385,6 +416,13 @@
             "fuzzy": true
         },
         {
+            "id": "Signed in. 1 backup code left.",
+            "message": "Signed in. 1 backup code left.",
+            "translation": "Signed in. 1 backup code left.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "You must be signed in to register a passkey.",
             "message": "You must be signed in to register a passkey.",
             "translation": "You must be signed in to register a passkey.",
@@ -406,9 +444,9 @@
             "fuzzy": true
         },
         {
-            "id": "Too many passkey requests. Please try again shortly.",
-            "message": "Too many passkey requests. Please try again shortly.",
-            "translation": "Too many passkey requests. Please try again shortly.",
+            "id": "Too many passkey requests. Please try again in a minute.",
+            "message": "Too many passkey requests. Please try again in a minute.",
+            "translation": "Too many passkey requests. Please try again in a minute.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -469,9 +507,9 @@
             "fuzzy": true
         },
         {
-            "id": "Too many password reset requests. Please try again shortly.",
-            "message": "Too many password reset requests. Please try again shortly.",
-            "translation": "Too many password reset requests. Please try again shortly.",
+            "id": "Too many password reset requests. Please try again in 10 minutes.",
+            "message": "Too many password reset requests. Please try again in 10 minutes.",
+            "translation": "Too many password reset requests. Please try again in 10 minutes.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -518,9 +556,9 @@
             "fuzzy": true
         },
         {
-            "id": "Too many sign-in attempts. Please try again shortly.",
-            "message": "Too many sign-in attempts. Please try again shortly.",
-            "translation": "Too many sign-in attempts. Please try again shortly.",
+            "id": "Too many sign-in attempts. Please try again in a minute.",
+            "message": "Too many sign-in attempts. Please try again in a minute.",
+            "translation": "Too many sign-in attempts. Please try again in a minute.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -773,9 +811,9 @@
             "fuzzy": true
         },
         {
-            "id": "Folder isn't empty.",
-            "message": "Folder isn't empty.",
-            "translation": "Folder isn't empty.",
+            "id": "The folder isn't empty. Move or delete its contents first.",
+            "message": "The folder isn't empty. Move or delete its contents first.",
+            "translation": "The folder isn't empty. Move or delete its contents first.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1028,6 +1066,23 @@
             "fuzzy": true
         },
         {
+            "id": "Deleted: {LanguageBCP47}",
+            "message": "Deleted: {LanguageBCP47}",
+            "translation": "Deleted: {LanguageBCP47}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "LanguageBCP47",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "timex.NewDateTime(*note.DeletedAt).String(ctx.MainCtx().LanguageBCP47)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Replaced",
             "message": "Replaced",
             "translation": "Replaced",
@@ -1122,13 +1177,6 @@
             "fuzzy": true
         },
         {
-            "id": "Duplicates found",
-            "message": "Duplicates found",
-            "translation": "Duplicates found",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "This file already exists in the following {Matches} locations:",
             "message": "This file already exists in the following {Matches} locations:",
             "translation": "This file already exists in the following {Matches} locations:",
@@ -1146,6 +1194,20 @@
             "fuzzy": true
         },
         {
+            "id": "This file already exists in the following location:",
+            "message": "This file already exists in the following location:",
+            "translation": "This file already exists in the following location:",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Duplicates found",
+            "message": "Duplicates found",
+            "translation": "Duplicates found",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Space: {SpaceName}",
             "message": "Space: {SpaceName}",
             "translation": "Space: {SpaceName}",
@@ -1160,6 +1222,13 @@
                     "expr": "widget.Tu(match.SpaceName)"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Inbox",
+            "message": "Inbox",
+            "translation": "Inbox",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -1238,9 +1307,23 @@
             "fuzzy": true
         },
         {
+            "id": "Create tag",
+            "message": "Create tag",
+            "translation": "Create tag",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Move",
             "message": "Move",
             "translation": "Move",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Download",
+            "message": "Download",
+            "translation": "Download",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1252,17 +1335,37 @@
             "fuzzy": true
         },
         {
-            "id": "Delete this file? You can restore it from the Trash.",
-            "message": "Delete this file? You can restore it from the Trash.",
-            "translation": "Delete this file? You can restore it from the Trash.",
+            "id": "Delete «{Name}»? You can restore it from the Trash.",
+            "message": "Delete «{Name}»? You can restore it from the Trash.",
+            "translation": "Delete «{Name}»? You can restore it from the Trash.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
-            "id": "Delete this folder? Its files can be restored from the Trash.",
-            "message": "Delete this folder? Its files can be restored from the Trash.",
-            "translation": "Delete this folder? Its files can be restored from the Trash.",
+            "id": "Delete the folder «{Name}»? It cannot be restored.",
+            "message": "Delete the folder «{Name}»? It cannot be restored.",
+            "translation": "Delete the folder «{Name}»? It cannot be restored.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -1329,16 +1432,16 @@
             "fuzzy": true
         },
         {
-            "id": "OCR succeeded at",
-            "message": "OCR succeeded at",
-            "translation": "OCR succeeded at",
+            "id": "Text recognition (OCR)",
+            "message": "Text recognition (OCR)",
+            "translation": "Text recognition (OCR)",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Markdown extracted at",
-            "message": "Markdown extracted at",
-            "translation": "Markdown extracted at",
+            "id": "Text extraction with tables (Markdown)",
+            "message": "Text extraction with tables (Markdown)",
+            "translation": "Text extraction with tables (Markdown)",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1346,6 +1449,61 @@
             "id": "Deleted at",
             "message": "Deleted at",
             "translation": "Deleted at",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{DirCount} folders",
+            "message": "{DirCount} folders",
+            "translation": "{DirCount} folders",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "DirCount",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "dirCount"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "1 folder",
+            "message": "1 folder",
+            "translation": "1 folder",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{FileCount} files",
+            "message": "{FileCount} files",
+            "translation": "{FileCount} files",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "FileCount",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "fileCount"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "1 file",
+            "message": "1 file",
+            "translation": "1 file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Empty folder",
+            "message": "Empty folder",
+            "translation": "Empty folder",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1398,13 +1556,6 @@
             "id": "Retry PDF generation",
             "message": "Retry PDF generation",
             "translation": "Retry PDF generation",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Download",
-            "message": "Download",
-            "translation": "Download",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1465,10 +1616,20 @@
             "fuzzy": true
         },
         {
-            "id": "Remove this field value?",
-            "message": "Remove this field value?",
-            "translation": "Remove this field value?",
+            "id": "Remove «{Name}» and its value from this file?",
+            "message": "Remove «{Name}» and its value from this file?",
+            "translation": "Remove «{Name}» and its value from this file?",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -1535,30 +1696,47 @@
             "fuzzy": true
         },
         {
-            "id": "Please confirm that the source file metadata will be lost.",
-            "message": "Please confirm that the source file metadata will be lost.",
-            "translation": "Please confirm that the source file metadata will be lost.",
+            "id": "Please confirm that data of the Inbox file will be deleted.",
+            "message": "Please confirm that data of the Inbox file will be deleted.",
+            "translation": "Please confirm that data of the Inbox file will be deleted.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Source and target files are required.",
-            "message": "Source and target files are required.",
-            "translation": "Source and target files are required.",
+            "id": "Please select a file.",
+            "message": "Please select a file.",
+            "translation": "Please select a file.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Added new version from Inbox.",
-            "message": "Added new version from Inbox.",
-            "translation": "Added new version from Inbox.",
+            "id": "New version of «{Name}» added from the Inbox.",
+            "message": "New version of «{Name}» added from the Inbox.",
+            "translation": "New version of «{Name}» added from the Inbox.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "mergedFile.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The file is renamed to the name of the Inbox file.",
+            "message": "The file is renamed to the name of the Inbox file.",
+            "translation": "The file is renamed to the name of the Inbox file.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "I understand that the Inbox file's metadata (document type, tags, fields) will be lost when merged. Notes and their history will be preserved.",
-            "message": "I understand that the Inbox file's metadata (document type, tags, fields) will be lost when merged. Notes and their history will be preserved.",
-            "translation": "I understand that the Inbox file's metadata (document type, tags, fields) will be lost when merged. Notes and their history will be preserved.",
+            "id": "I understand that the document type, tags, fields and older versions of the Inbox file will be deleted. Its notes will be kept.",
+            "message": "I understand that the document type, tags, fields and older versions of the Inbox file will be deleted. Its notes will be kept.",
+            "translation": "I understand that the document type, tags, fields and older versions of the Inbox file will be deleted. Its notes will be kept.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1605,6 +1783,13 @@
             "fuzzy": true
         },
         {
+            "id": "The Inbox is empty.",
+            "message": "The Inbox is empty.",
+            "translation": "The Inbox is empty.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Missing version number.",
             "message": "Missing version number.",
             "translation": "Missing version number.",
@@ -1633,6 +1818,13 @@
             "fuzzy": true
         },
         {
+            "id": "The file is renamed to the name of the new version.",
+            "message": "The file is renamed to the name of the new version.",
+            "translation": "The file is renamed to the name of the new version.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "No versions available yet.",
             "message": "No versions available yet.",
             "translation": "No versions available yet.",
@@ -1644,6 +1836,23 @@
             "message": "Upload a new version to get started.",
             "translation": "Upload a new version to get started.",
             "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Version {VersionNumber} (current)",
+            "message": "Version {VersionNumber} (current)",
+            "translation": "Version {VersionNumber} (current)",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "VersionNumber",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "versionx.VersionNumber"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -1671,6 +1880,13 @@
             "id": "Reset filters",
             "message": "Reset filters",
             "translation": "Reset filters",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Home",
+            "message": "Home",
+            "translation": "Home",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1783,6 +1999,13 @@
             "fuzzy": true
         },
         {
+            "id": "Filename",
+            "message": "Filename",
+            "translation": "Filename",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Type",
             "message": "Type",
             "translation": "Type",
@@ -1800,6 +2023,13 @@
             "id": "Size",
             "message": "Size",
             "translation": "Size",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This document type has no fields.",
+            "message": "This document type has no fields.",
+            "translation": "This document type has no fields.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1839,6 +2069,20 @@
             "fuzzy": true
         },
         {
+            "id": "Start",
+            "message": "Start",
+            "translation": "Start",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "End",
+            "message": "End",
+            "translation": "End",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Greater than",
             "message": "Greater than",
             "translation": "Greater than",
@@ -1849,6 +2093,20 @@
             "id": "Less than",
             "message": "Less than",
             "translation": "Less than",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "After",
+            "message": "After",
+            "translation": "After",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Before",
+            "message": "Before",
+            "translation": "Before",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1971,7 +2229,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "destDir.Data.Name"
+                    "expr": "parent.Data.Name"
                 }
             ],
             "fuzzy": true
@@ -1997,6 +2255,20 @@
             "id": "Rename file",
             "message": "Rename file",
             "translation": "Rename file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Rename folder",
+            "message": "Rename folder",
+            "translation": "Rename folder",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Current name",
+            "message": "Current name",
+            "translation": "Current name",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2102,9 +2374,16 @@
             "fuzzy": true
         },
         {
-            "id": "Could not extract all files from archive.",
-            "message": "Could not extract all files from archive.",
-            "translation": "Could not extract all files from archive.",
+            "id": "The archive could not be unzipped. No files were added.",
+            "message": "The archive could not be unzipped. No files were added.",
+            "translation": "The archive could not be unzipped. No files were added.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Archive unzipped, but it could not be deleted.",
+            "message": "Archive unzipped, but it could not be deleted.",
+            "translation": "Archive unzipped, but it could not be deleted.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2272,6 +2551,23 @@
             "fuzzy": true
         },
         {
+            "id": "Move folder to «{Name}»",
+            "message": "Move folder to «{Name}»",
+            "translation": "Move folder to «{Name}»",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "currentDir.Data.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Parent folder",
             "message": "Parent folder",
             "translation": "Parent folder",
@@ -2279,9 +2575,9 @@
             "fuzzy": true
         },
         {
-            "id": "Home",
-            "message": "Home",
-            "translation": "Home",
+            "id": "No subfolders available.",
+            "message": "No subfolders available.",
+            "translation": "No subfolders available.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2328,6 +2624,13 @@
             "fuzzy": true
         },
         {
+            "id": "The organization already has this plan.",
+            "message": "The organization already has this plan.",
+            "translation": "The organization already has this plan.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Please accept that paid plans are charged by invoice.",
             "message": "Please accept that paid plans are charged by invoice.",
             "translation": "Please accept that paid plans are charged by invoice.",
@@ -2359,16 +2662,41 @@
             "fuzzy": true
         },
         {
-            "id": "Change plan",
-            "message": "Change plan",
-            "translation": "Change plan",
+            "id": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
+            "message": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
+            "translation": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Pro_1",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fileutil.FormatSize(quota.LimitBytesForPlan(plan.Pro, 1))"
+                },
+                {
+                    "id": "Unlimited_1",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fileutil.FormatSize(quota.LimitBytesForPlan(plan.Unlimited, 1))"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "You cannot switch back to the Trial afterwards.",
+            "message": "You cannot switch back to the Trial afterwards.",
+            "translation": "You cannot switch back to the Trial afterwards.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "A full Session is required.",
-            "message": "A full Session is required.",
-            "translation": "A full Session is required.",
+            "id": "Change plan",
+            "message": "Change plan",
+            "translation": "Change plan",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2429,9 +2757,9 @@
             "fuzzy": true
         },
         {
-            "id": "Copy the secret now. It will not be shown again.",
-            "message": "Copy the secret now. It will not be shown again.",
-            "translation": "Copy the secret now. It will not be shown again.",
+            "id": "Copy the token now. It will not be shown again.",
+            "message": "Copy the token now. It will not be shown again.",
+            "translation": "Copy the token now. It will not be shown again.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2457,9 +2785,9 @@
             "fuzzy": true
         },
         {
-            "id": "Secret length",
-            "message": "Secret length",
-            "translation": "Secret length",
+            "id": "Secret length (characters)",
+            "message": "Secret length (characters)",
+            "translation": "Secret length (characters)",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2523,6 +2851,13 @@
             "id": "Create WebDAV credential",
             "message": "Create WebDAV credential",
             "translation": "Create WebDAV credential",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Copy the secret now. It will not be shown again.",
+            "message": "Copy the secret now. It will not be shown again.",
+            "translation": "Copy the secret now. It will not be shown again.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2833,6 +3168,13 @@
             "fuzzy": true
         },
         {
+            "id": "1 backup code left",
+            "message": "1 backup code left",
+            "translation": "1 backup code left",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Not initialized",
             "message": "Not initialized",
             "translation": "Not initialized",
@@ -2868,9 +3210,9 @@
             "fuzzy": true
         },
         {
-            "id": "You've signed in with a temporary password. Please set a password to secure your account and use the app.",
-            "message": "You've signed in with a temporary password. Please set a password to secure your account and use the app.",
-            "translation": "You've signed in with a temporary password. Please set a password to secure your account and use the app.",
+            "id": "Set a password to secure your account.",
+            "message": "Set a password to secure your account.",
+            "translation": "Set a password to secure your account.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2899,13 +3241,6 @@
             "id": "The app is unlocked and not protected by a passphrase.",
             "message": "The app is unlocked and not protected by a passphrase.",
             "translation": "The app is unlocked and not protected by a passphrase.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set passphrase",
-            "message": "Set passphrase",
-            "translation": "Set passphrase",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2944,6 +3279,13 @@
             "id": "Passkey",
             "message": "Passkey",
             "translation": "Passkey",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Maximum file size",
+            "message": "Maximum file size",
+            "translation": "Maximum file size",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3011,6 +3353,13 @@
             "fuzzy": true
         },
         {
+            "id": "No credentials match the filter.",
+            "message": "No credentials match the filter.",
+            "translation": "No credentials match the filter.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Copy MCP URL",
             "message": "Copy MCP URL",
             "translation": "Copy MCP URL",
@@ -3071,6 +3420,31 @@
             "fuzzy": true
         },
         {
+            "id": "{Mode} · Last used: {LastUsedAt}",
+            "message": "{Mode} · Last used: {LastUsedAt}",
+            "translation": "{Mode} · Last used: {LastUsedAt}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Mode",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "mode"
+                },
+                {
+                    "id": "LastUsedAt",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "formatCredentialTime(ctx, *credentialx.LastUsedAt)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "{Mode} · Revoked: {RevokedAt}",
             "message": "{Mode} · Revoked: {RevokedAt}",
             "translation": "{Mode} · Revoked: {RevokedAt}",
@@ -3103,10 +3477,20 @@
             "fuzzy": true
         },
         {
-            "id": "Revoke this MCP credential?",
-            "message": "Revoke this MCP credential?",
-            "translation": "Revoke this MCP credential?",
+            "id": "Revoke «{Label}»? Its MCP client will lose access immediately.",
+            "message": "Revoke «{Label}»? Its MCP client will lose access immediately.",
+            "translation": "Revoke «{Label}»? Its MCP client will lose access immediately.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "credentialx.Label"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -3138,9 +3522,100 @@
             "fuzzy": true
         },
         {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": "Optional",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": "Required",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign in with a passkey",
+            "message": "Sign in with a passkey",
+            "translation": "Sign in with a passkey",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup and deletion",
+            "message": "Backup and deletion",
+            "translation": "Backup and deletion",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Organization",
             "message": "Organization",
             "translation": "Organization",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Permanent deletion",
+            "message": "Permanent deletion",
+            "translation": "Permanent deletion",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Allowed",
+            "message": "Allowed",
+            "translation": "Allowed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Users can permanently delete files that are in the Trash of their Spaces.",
+            "message": "Users can permanently delete files that are in the Trash of their Spaces.",
+            "translation": "Users can permanently delete files that are in the Trash of their Spaces.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Disable permanent deletion",
+            "message": "Disable permanent deletion",
+            "translation": "Disable permanent deletion",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not allowed",
+            "message": "Not allowed",
+            "translation": "Not allowed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Deleted files stay in the Trash and can always be restored.",
+            "message": "Deleted files stay in the Trash and can always be restored.",
+            "translation": "Deleted files stay in the Trash and can always be restored.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Enable permanent deletion",
+            "message": "Enable permanent deletion",
+            "translation": "Enable permanent deletion",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.",
+            "message": "Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.",
+            "translation": "Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Trash",
+            "message": "Trash",
+            "translation": "Trash",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3396,20 +3871,6 @@
             "fuzzy": true
         },
         {
-            "id": "Required",
-            "message": "Required",
-            "translation": "Required",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Optional",
-            "message": "Optional",
-            "translation": "Optional",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
             "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
             "translation": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
@@ -3462,10 +3923,20 @@
             "fuzzy": true
         },
         {
-            "id": "Delete this organization? All accounts owned by it will be deleted globally.",
-            "message": "Delete this organization? All accounts owned by it will be deleted globally.",
-            "translation": "Delete this organization? All accounts owned by it will be deleted globally.",
+            "id": "Delete the organization «{Name}»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.",
+            "message": "Delete the organization «{Name}»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.",
+            "translation": "Delete the organization «{Name}»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantx.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -3490,9 +3961,16 @@
             "fuzzy": true
         },
         {
-            "id": "Storage quota reached. Uploads are not possible.",
-            "message": "Storage quota reached. Uploads are not possible.",
-            "translation": "Storage quota reached. Uploads are not possible.",
+            "id": "Uploads are not possible. Ask an owner of the organization for more storage.",
+            "message": "Uploads are not possible. Ask an owner of the organization for more storage.",
+            "translation": "Uploads are not possible. Ask an owner of the organization for more storage.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Uploads are not possible. Permanently delete files or change the plan.",
+            "message": "Uploads are not possible. Permanently delete files or change the plan.",
+            "translation": "Uploads are not possible. Permanently delete files or change the plan.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3522,6 +4000,30 @@
             "message": "Delete this passkey?",
             "translation": "Delete this passkey?",
             "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Rename organization",
+            "message": "Rename organization",
+            "translation": "Rename organization",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization renamed to «{Name}».",
+            "message": "Organization renamed to «{Name}».",
+            "translation": "Organization renamed to «{Name}».",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantm.Name()"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -3560,6 +4062,23 @@
             "fuzzy": true
         },
         {
+            "id": "{PublicOriginRequiredText}",
+            "message": "{PublicOriginRequiredText}",
+            "translation": "{PublicOriginRequiredText}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "PublicOriginRequiredText",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "publicOriginRequiredText()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Please enter a valid issuer URL that starts with https://.",
             "message": "Please enter a valid issuer URL that starts with https://.",
             "translation": "Please enter a valid issuer URL that starts with https://.",
@@ -3570,6 +4089,20 @@
             "id": "SSO connection saved.",
             "message": "SSO connection saved.",
             "translation": "SSO connection saved.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Files can now be deleted permanently.",
+            "message": "Files can now be deleted permanently.",
+            "translation": "Files can now be deleted permanently.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Files can no longer be deleted permanently.",
+            "message": "Files can no longer be deleted permanently.",
+            "translation": "Files can no longer be deleted permanently.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3810,10 +4343,20 @@
             "fuzzy": true
         },
         {
-            "id": "Revoke this WebDAV credential?",
-            "message": "Revoke this WebDAV credential?",
-            "translation": "Revoke this WebDAV credential?",
+            "id": "Revoke «{Label}»? Its device will lose access immediately.",
+            "message": "Revoke «{Label}»? Its device will lose access immediately.",
+            "translation": "Revoke «{Label}»? Its device will lose access immediately.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "credentialx.Label"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -3831,31 +4374,23 @@
             "fuzzy": true
         },
         {
-            "id": "Attribute updated.",
-            "message": "Attribute updated.",
-            "translation": "Attribute updated.",
+            "id": "Attribute added.",
+            "message": "Attribute added.",
+            "translation": "Attribute added.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Please create a field first.",
-            "message": "Please create a field first.",
-            "translation": "Please create a field first.",
-            "comment": "TODO link",
+            "id": "Delete this attribute? Values on files are kept.",
+            "message": "Delete this attribute? Values on files are kept.",
+            "translation": "Delete this attribute? Values on files are kept.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Delete this attribute?",
-            "message": "Delete this attribute?",
-            "translation": "Delete this attribute?",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Add list attribute (tag group)",
-            "message": "Add list attribute (tag group)",
-            "translation": "Add list attribute (tag group)",
+            "id": "Add tag group attribute",
+            "message": "Add tag group attribute",
+            "translation": "Add tag group attribute",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3867,17 +4402,45 @@
             "fuzzy": true
         },
         {
-            "id": "Delete this document type?",
-            "message": "Delete this document type?",
-            "translation": "Delete this document type?",
+            "id": "Delete the document type «{Name}»?",
+            "message": "Delete the document type «{Name}»?",
+            "translation": "Delete the document type «{Name}»?",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "documentType.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
-            "id": "Add attribute",
-            "message": "Add attribute",
-            "translation": "Add attribute",
+            "id": "Delete the document type «{Name}»? It will be removed from all files that use it ({FileCount}). Their tags and field values stay.",
+            "message": "Delete the document type «{Name}»? It will be removed from all files that use it ({FileCount}). Their tags and field values stay.",
+            "translation": "Delete the document type «{Name}»? It will be removed from all files that use it ({FileCount}). Their tags and field values stay.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "documentType.Name"
+                },
+                {
+                    "id": "FileCount",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "fileCount"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -3898,16 +4461,9 @@
             "fuzzy": true
         },
         {
-            "id": "No tag groups available yet.",
-            "message": "No tag groups available yet.",
-            "translation": "No tag groups available yet.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Please create a tag group first.",
-            "message": "Please create a tag group first.",
-            "translation": "Please create a tag group first.",
+            "id": "No unassigned tag groups available.",
+            "message": "No unassigned tag groups available.",
+            "translation": "No unassigned tag groups available.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3954,9 +4510,23 @@
             "fuzzy": true
         },
         {
+            "id": "Import from library",
+            "message": "Import from library",
+            "translation": "Import from library",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Edit field attribute",
             "message": "Edit field attribute",
             "translation": "Edit field attribute",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Attribute updated.",
+            "message": "Attribute updated.",
+            "translation": "Attribute updated.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3992,13 +4562,6 @@
             "fuzzy": true
         },
         {
-            "id": "Import from library",
-            "message": "Import from library",
-            "translation": "Import from library",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Import",
             "message": "Import",
             "translation": "Import",
@@ -4006,9 +4569,9 @@
             "fuzzy": true
         },
         {
-            "id": "Import is only available for empty Spaces.",
-            "message": "Import is only available for empty Spaces.",
-            "translation": "Import is only available for empty Spaces.",
+            "id": "Import is only available for Spaces without document types, tags, and fields.",
+            "message": "Import is only available for Spaces without document types, tags, and fields.",
+            "translation": "Import is only available for Spaces without document types, tags, and fields.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4079,20 +4642,6 @@
             "fuzzy": true
         },
         {
-            "id": "Assign file",
-            "message": "Assign file",
-            "translation": "Assign file",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Assign",
-            "message": "Assign",
-            "translation": "Assign",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "No new files found.",
             "message": "No new files found.",
             "translation": "No new files found.",
@@ -4128,6 +4677,13 @@
             "fuzzy": true
         },
         {
+            "id": "Delete this file? You can restore it from the Trash.",
+            "message": "Delete this file? You can restore it from the Trash.",
+            "translation": "Delete this file? You can restore it from the Trash.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Mark as done",
             "message": "Mark as done",
             "translation": "Mark as done",
@@ -4135,10 +4691,20 @@
             "fuzzy": true
         },
         {
-            "id": "Text recognition (OCR) cannot be applied because the file is too large, suggestions are based on the filename only.",
-            "message": "Text recognition (OCR) cannot be applied because the file is too large, suggestions are based on the filename only.",
-            "translation": "Text recognition (OCR) cannot be applied because the file is too large, suggestions are based on the filename only.",
+            "id": "Text recognition (OCR) is not possible for files larger than {MaxFileSizeMiB} MiB. Suggestions are based on the filename only.",
+            "message": "Text recognition (OCR) is not possible for files larger than {MaxFileSizeMiB} MiB. Suggestions are based on the filename only.",
+            "translation": "Text recognition (OCR) is not possible for files larger than {MaxFileSizeMiB} MiB. Suggestions are based on the filename only.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "MaxFileSizeMiB",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "ocrutil.MaxFileSizeMiB()"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -4170,13 +4736,6 @@
             "fuzzy": true
         },
         {
-            "id": "Inbox",
-            "message": "Inbox",
-            "translation": "Inbox",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Search in «Inbox»",
             "message": "Search in «Inbox»",
             "translation": "Search in «Inbox»",
@@ -4194,6 +4753,13 @@
             "id": "File is not in the Inbox.",
             "message": "File is not in the Inbox.",
             "translation": "File is not in the Inbox.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No matching folders.",
+            "message": "No matching folders.",
+            "translation": "No matching folders.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4232,9 +4798,9 @@
             "fuzzy": true
         },
         {
-            "id": "No other Inbox is available. You need write access to another Space, or its Inbox must accept transfers.",
-            "message": "No other Inbox is available. You need write access to another Space, or its Inbox must accept transfers.",
-            "translation": "No other Inbox is available. You need write access to another Space, or its Inbox must accept transfers.",
+            "id": "No other Inbox is available. You must be a member of another Space, or its Inbox must accept transfers.",
+            "message": "No other Inbox is available. You must be a member of another Space, or its Inbox must accept transfers.",
+            "translation": "No other Inbox is available. You must be a member of another Space, or its Inbox must accept transfers.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4253,9 +4819,9 @@
             "fuzzy": true
         },
         {
-            "id": "You can choose other Spaces in this organization where you have write access, or whose Inboxes accept transfers.",
-            "message": "You can choose other Spaces in this organization where you have write access, or whose Inboxes accept transfers.",
-            "translation": "You can choose other Spaces in this organization where you have write access, or whose Inboxes accept transfers.",
+            "id": "You can choose other Spaces of this organization that you are a member of, or whose Inboxes accept transfers.",
+            "message": "You can choose other Spaces of this organization that you are a member of, or whose Inboxes accept transfers.",
+            "translation": "You can choose other Spaces of this organization that you are a member of, or whose Inboxes accept transfers.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4274,9 +4840,9 @@
             "fuzzy": true
         },
         {
-            "id": "Moving clears the document type, tags, and custom fields. Versions and notes are kept.",
-            "message": "Moving clears the document type, tags, and custom fields. Versions and notes are kept.",
-            "translation": "Moving clears the document type, tags, and custom fields. Versions and notes are kept.",
+            "id": "Moving clears the document type, tags, and fields. Versions and notes are kept.",
+            "message": "Moving clears the document type, tags, and fields. Versions and notes are kept.",
+            "translation": "Moving clears the document type, tags, and fields. Versions and notes are kept.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4291,6 +4857,13 @@
             "id": "Assign user to Space",
             "message": "Assign user to Space",
             "translation": "Assign user to Space",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Assign",
+            "message": "Assign",
+            "translation": "Assign",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4316,31 +4889,16 @@
             "fuzzy": true
         },
         {
-            "id": "Could not load users.",
-            "message": "Could not load users.",
-            "translation": "Could not load users.",
+            "id": "All users of the organization are already assigned.",
+            "message": "All users of the organization are already assigned.",
+            "translation": "All users of the organization are already assigned.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Please reload the page and try again.",
-            "message": "Please reload the page and try again.",
-            "translation": "Please reload the page and try again.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "No unassigned users available.",
-            "message": "No unassigned users available.",
-            "translation": "No unassigned users available.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Please create a user in the organization user management first.",
-            "message": "Please create a user in the organization user management first.",
-            "translation": "Please create a user in the organization user management first.",
-            "comment": "TODO link",
+            "id": "Organization owners can create users.",
+            "message": "Organization owners can create users.",
+            "translation": "Organization owners can create users.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4387,6 +4945,13 @@
             "fuzzy": true
         },
         {
+            "id": "You are not allowed to unassign users from Spaces because you aren't the owner.",
+            "message": "You are not allowed to unassign users from Spaces because you aren't the owner.",
+            "translation": "You are not allowed to unassign users from Spaces because you aren't the owner.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "User unassigned from Space.",
             "message": "User unassigned from Space.",
             "translation": "User unassigned from Space.",
@@ -4394,10 +4959,45 @@
             "fuzzy": true
         },
         {
-            "id": "Unassign this user from the Space?",
-            "message": "Unassign this user from the Space?",
-            "translation": "Unassign this user from the Space?",
+            "id": "Unassign «{Name}» from this Space?",
+            "message": "Unassign «{Name}» from this Space?",
+            "translation": "Unassign «{Name}» from this Space?",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "usermodel.NewUser(userAssignment.Edges.User).Name()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "{NameSecondLine} · {SupportingText}",
+            "message": "{NameSecondLine} · {SupportingText}",
+            "translation": "{NameSecondLine} · {SupportingText}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "NameSecondLine",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "widget.Tu(userm.NameSecondLine())"
+                },
+                {
+                    "id": "SupportingText",
+                    "string": "%[2]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 2,
+                    "expr": "supportingText"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -4415,10 +5015,37 @@
             "fuzzy": true
         },
         {
-            "id": "Delete this tag? It will be unassigned from all files.",
-            "message": "Delete this tag? It will be unassigned from all files.",
-            "translation": "Delete this tag? It will be unassigned from all files.",
+            "id": "Delete the tag «{Name}»? It will be unassigned from all files.",
+            "message": "Delete the tag «{Name}»? It will be unassigned from all files.",
+            "translation": "Delete the tag «{Name}»? It will be unassigned from all files.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Delete the tag group «{Name}» with all its tags? They will be unassigned from all files.",
+            "message": "Delete the tag group «{Name}» with all its tags? They will be unassigned from all files.",
+            "translation": "Delete the tag group «{Name}» with all its tags? They will be unassigned from all files.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -4468,14 +5095,6 @@
                     "expr": "childCount"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "Create tag",
-            "message": "Create tag",
-            "translation": "Create tag",
-            "comment": "group not possible",
-            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -4577,6 +5196,13 @@
             "fuzzy": true
         },
         {
+            "id": "Edit user",
+            "message": "Edit user",
+            "translation": "Edit user",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
             "message": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
             "translation": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
@@ -4605,17 +5231,37 @@
             "fuzzy": true
         },
         {
-            "id": "Remove this user from the organization?",
-            "message": "Remove this user from the organization?",
-            "translation": "Remove this user from the organization?",
+            "id": "Remove «{Name}» from the organization?",
+            "message": "Remove «{Name}» from the organization?",
+            "translation": "Remove «{Name}» from the organization?",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "usermodel.NewUser(userx).Name()"
+                }
+            ],
             "fuzzy": true
         },
         {
-            "id": "Remove this user from the organization and delete their account globally?",
-            "message": "Remove this user from the organization and delete their account globally?",
-            "translation": "Remove this user from the organization and delete their account globally?",
+            "id": "Remove «{Name}» from the organization and delete their account globally?",
+            "message": "Remove «{Name}» from the organization and delete their account globally?",
+            "translation": "Remove «{Name}» from the organization and delete their account globally?",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "usermodel.NewUser(userx).Name()"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -4633,42 +5279,10 @@
             "fuzzy": true
         },
         {
-            "id": "Member account",
-            "message": "Member account",
-            "translation": "Member account",
+            "id": "Account of another organization",
+            "message": "Account of another organization",
+            "translation": "Account of another organization",
             "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Owned account",
-            "message": "Owned account",
-            "translation": "Owned account",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "{NameSecondLine} · {OwnershipText}",
-            "message": "{NameSecondLine} · {OwnershipText}",
-            "translation": "{NameSecondLine} · {OwnershipText}",
-            "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "NameSecondLine",
-                    "string": "%[1]s",
-                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "argNum": 1,
-                    "expr": "widget.Tu(userm.NameSecondLine())"
-                },
-                {
-                    "id": "OwnershipText",
-                    "string": "%[2]s",
-                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "argNum": 2,
-                    "expr": "ownershipText"
-                }
-            ],
             "fuzzy": true
         },
         {
@@ -4679,17 +5293,58 @@
             "fuzzy": true
         },
         {
-            "id": "The page will be refreshed automatically once the upload is finished.",
-            "message": "The page will be refreshed automatically once the upload is finished.",
-            "translation": "The page will be refreshed automatically once the upload is finished.",
+            "id": "You can select a Space when the upload is finished. If nothing happens, open the files again.",
+            "message": "You can select a Space when the upload is finished. If nothing happens, open the files again.",
+            "translation": "You can select a Space when the upload is finished. If nothing happens, open the files again.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Please try again once you created a Space or were invited to join one.",
-            "message": "Please try again once you created a Space or were invited to join one.",
-            "translation": "Please try again once you created a Space or were invited to join one.",
+            "id": "The files are no longer available.",
+            "message": "The files are no longer available.",
+            "translation": "The files are no longer available.",
             "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Files are kept for {Minutes} minutes until you select a Space. Please open or share them again.",
+            "message": "Files are kept for {Minutes} minutes until you select a Space. Please open or share them again.",
+            "translation": "Files are kept for {Minutes} minutes until you select a Space. Please open or share them again.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Minutes",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "int(sharedUploadLifetime.Minutes())"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
+            "message": "Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
+            "translation": "Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Select a Space within {Minutes} minutes.",
+            "message": "Select a Space within {Minutes} minutes.",
+            "translation": "Select a Space within {Minutes} minutes.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Minutes",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "int(sharedUploadLifetime.Minutes())"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -4714,16 +5369,43 @@
             "fuzzy": true
         },
         {
-            "id": "Malformed upload body.",
-            "message": "Malformed upload body.",
-            "translation": "Malformed upload body.",
+            "id": "You can share at most {MaxSharedUploadFiles} files at once.",
+            "message": "You can share at most {MaxSharedUploadFiles} files at once.",
+            "translation": "You can share at most {MaxSharedUploadFiles} files at once.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "MaxSharedUploadFiles",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "maxSharedUploadFiles"
+                }
+            ],
             "fuzzy": true
         },
         {
-            "id": "Upload is too large.",
-            "message": "Upload is too large.",
-            "translation": "Upload is too large.",
+            "id": "The files are larger than {Limit} in total.",
+            "message": "The files are larger than {Limit} in total.",
+            "translation": "The files are larger than {Limit} in total.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Limit",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fileutil.FormatSize(maxBytesErr.Limit)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Malformed upload body.",
+            "message": "Malformed upload body.",
+            "translation": "Malformed upload body.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4751,15 +5433,8 @@
         {
             "id": [
                 "title",
-                "Import URL"
+                "Import file from URL"
             ],
-            "message": "Import URL",
-            "translation": "Import URL",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Import file from URL",
             "message": "Import file from URL",
             "translation": "Import file from URL",
             "translatorComment": "Copied from source.",
@@ -4825,10 +5500,45 @@
             "fuzzy": true
         },
         {
-            "id": "Delete this field?",
-            "message": "Delete this field?",
-            "translation": "Delete this field?",
+            "id": "Delete the field «{Name}»?",
+            "message": "Delete the field «{Name}»?",
+            "translation": "Delete the field «{Name}»?",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Delete the field «{Name}»? Its value will be removed from all files that use it ({FileCount}). This cannot be undone.",
+            "message": "Delete the field «{Name}»? Its value will be removed from all files that use it ({FileCount}). This cannot be undone.",
+            "translation": "Delete the field «{Name}»? Its value will be removed from all files that use it ({FileCount}). This cannot be undone.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                },
+                {
+                    "id": "FileCount",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "fileCount"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -4944,10 +5654,20 @@
             "fuzzy": true
         },
         {
-            "id": "Delete this Space?",
-            "message": "Delete this Space?",
-            "translation": "Delete this Space?",
+            "id": "Delete the Space «{Name}»? Its documents will no longer be accessible.",
+            "message": "Delete the Space «{Name}»? Its documents will no longer be accessible.",
+            "translation": "Delete the Space «{Name}»? Its documents will no longer be accessible.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "spacem.Data.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -4979,6 +5699,23 @@
             "message": "Create and assign tag",
             "translation": "Create and assign tag",
             "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Tag group «{Name}» created.",
+            "message": "Tag group «{Name}» created.",
+            "translation": "Tag group «{Name}» created.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -5219,17 +5956,27 @@
             "fuzzy": true
         },
         {
-            "id": "Deselect group",
-            "message": "Deselect group",
-            "translation": "Deselect group",
+            "id": "Remove from group",
+            "message": "Remove from group",
+            "translation": "Remove from group",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Delete this tag entirely? It will be unassigned from all files, not only from this one.",
-            "message": "Delete this tag entirely? It will be unassigned from all files, not only from this one.",
-            "translation": "Delete this tag entirely? It will be unassigned from all files, not only from this one.",
+            "id": "Delete the tag «{Name}» entirely? It will be unassigned from all files, not only from this one.",
+            "message": "Delete the tag «{Name}» entirely? It will be unassigned from all files, not only from this one.",
+            "translation": "Delete the tag «{Name}» entirely? It will be unassigned from all files, not only from this one.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -5250,9 +5997,43 @@
             "fuzzy": true
         },
         {
-            "id": "Created at",
-            "message": "Created at",
-            "translation": "Created at",
+            "id": "«{Name}» deleted permanently.",
+            "message": "«{Name}» deleted permanently.",
+            "translation": "«{Name}» deleted permanently.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Delete «{Name}» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.",
+            "message": "Delete «{Name}» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.",
+            "translation": "Delete «{Name}» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Trash emptied.",
+            "message": "Trash emptied.",
+            "translation": "Trash emptied.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5292,16 +6073,89 @@
             "fuzzy": true
         },
         {
-            "id": "File restored.",
-            "message": "File restored.",
-            "translation": "File restored.",
+            "id": "«{Name}» restored to the Inbox.",
+            "message": "«{Name}» restored to the Inbox.",
+            "translation": "«{Name}» restored to the Inbox.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» restored.",
+            "message": "«{Name}» restored.",
+            "translation": "«{Name}» restored.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» restored to «{Name_1}».",
+            "message": "«{Name}» restored to «{Name_1}».",
+            "translation": "«{Name}» restored to «{Name_1}».",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                },
+                {
+                    "id": "Name_1",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "parentx.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
             "id": "Restore",
             "message": "Restore",
             "translation": "Restore",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete permanently",
+            "message": "Delete permanently",
+            "translation": "Delete permanently",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Your organization does not allow deleting files permanently.",
+            "message": "Your organization does not allow deleting files permanently.",
+            "translation": "Your organization does not allow deleting files permanently.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The file is not in the Trash anymore.",
+            "message": "The file is not in the Trash anymore.",
+            "translation": "The file is not in the Trash anymore.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5313,51 +6167,52 @@
             "fuzzy": true
         },
         {
-            "id": "Folder deleted",
-            "message": "Folder deleted",
-            "translation": "Folder deleted",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Folder deleted: {LanguageBCP47}",
-            "message": "Folder deleted: {LanguageBCP47}",
-            "translation": "Folder deleted: {LanguageBCP47}",
+            "id": "Deleted: {DeletedAt} by {Name}",
+            "message": "Deleted: {DeletedAt} by {Name}",
+            "translation": "Deleted: {DeletedAt} by {Name}",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "DeletedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "deletedAtDate.String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "deletedAt"
+                },
+                {
+                    "id": "Name",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "usermodel.NewUser(filex.Edges.Deleter).Name()"
                 }
             ],
             "fuzzy": true
         },
         {
-            "id": "Deleted: {LanguageBCP47}",
-            "message": "Deleted: {LanguageBCP47}",
-            "translation": "Deleted: {LanguageBCP47}",
+            "id": "Empty Trash",
+            "message": "Empty Trash",
+            "translation": "Empty Trash",
             "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "LanguageBCP47",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "deletedAtDate.String(ctx.MainCtx().LanguageBCP47)"
-                }
-            ],
             "fuzzy": true
         },
         {
-            "id": "Trash",
-            "message": "Trash",
-            "translation": "Trash",
+            "id": "Delete all files in the Trash of this Space ({FileCount}) permanently? This cannot be undone.",
+            "message": "Delete all files in the Trash of this Space ({FileCount}) permanently? This cannot be undone.",
+            "translation": "Delete all files in the Trash of this Space ({FileCount}) permanently? This cannot be undone.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "FileCount",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "fileCount"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -5399,6 +6254,129 @@
             "id": "System extraction",
             "message": "System extraction",
             "translation": "System extraction",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "«{Label}» is required.",
+            "message": "«{Label}» is required.",
+            "translation": "«{Label}» is required.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter a valid email address.",
+            "message": "Please enter a valid email address.",
+            "translation": "Please enter a valid email address.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "«{Label}» must be at least {Param}.",
+            "message": "«{Label}» must be at least {Param}.",
+            "translation": "«{Label}» must be at least {Param}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                },
+                {
+                    "id": "Param",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fieldErr.Param()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Label}» can have at most {Param} characters.",
+            "message": "«{Label}» can have at most {Param} characters.",
+            "translation": "«{Label}» can have at most {Param} characters.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                },
+                {
+                    "id": "Param",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fieldErr.Param()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Label}» must be at most {Param}.",
+            "message": "«{Label}» must be at most {Param}.",
+            "translation": "«{Label}» must be at most {Param}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                },
+                {
+                    "id": "Param",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fieldErr.Param()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Label}» is invalid.",
+            "message": "«{Label}» is invalid.",
+            "translation": "«{Label}» is invalid.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Upload is too large.",
+            "message": "Upload is too large.",
+            "translation": "Upload is too large.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5455,6 +6433,37 @@
             "id": "Only organization owners can manage users and settings.",
             "message": "Only organization owners can manage users and settings.",
             "translation": "Only organization owners can manage users and settings.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not possible, the file is larger than {MaxFileSizeMiB} MiB",
+            "message": "Not possible, the file is larger than {MaxFileSizeMiB} MiB",
+            "translation": "Not possible, the file is larger than {MaxFileSizeMiB} MiB",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "MaxFileSizeMiB",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "ocrutil.MaxFileSizeMiB()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Failed",
+            "message": "Failed",
+            "translation": "Failed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Pending",
+            "message": "Pending",
+            "translation": "Pending",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5551,6 +6560,23 @@
             "fuzzy": true
         },
         {
+            "id": "Maximum file size: {MaxUploadSizeBytes}.",
+            "message": "Maximum file size: {MaxUploadSizeBytes}.",
+            "translation": "Maximum file size: {MaxUploadSizeBytes}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "MaxUploadSizeBytes",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fileutil.FormatSize(qq.MaxUploadSizeBytes)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Suggestion",
             "message": "Suggestion",
             "translation": "Suggestion",
@@ -5568,6 +6594,13 @@
             "id": "required",
             "message": "required",
             "translation": "required",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Actions",
+            "message": "Actions",
+            "translation": "Actions",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5614,9 +6647,9 @@
             "fuzzy": true
         },
         {
-            "id": "Too many unlock attempts. Please try again later.",
-            "message": "Too many unlock attempts. Please try again later.",
-            "translation": "Too many unlock attempts. Please try again later.",
+            "id": "Too many unlock attempts. Please try again in a minute.",
+            "message": "Too many unlock attempts. Please try again in a minute.",
+            "translation": "Too many unlock attempts. Please try again in a minute.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -5628,16 +6661,9 @@
             "fuzzy": true
         },
         {
-            "id": "Actions",
-            "message": "Actions",
-            "translation": "Actions",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Open main menu",
-            "message": "Open main menu",
-            "translation": "Open main menu",
+            "id": "Main menu",
+            "message": "Main menu",
+            "translation": "Main menu",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -6034,13 +7060,6 @@
             "fuzzy": true
         },
         {
-            "id": "Failed",
-            "message": "Failed",
-            "translation": "Failed",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Field",
             "message": "Field",
             "translation": "Field",
@@ -6058,13 +7077,6 @@
             "id": "File type",
             "message": "File type",
             "translation": "File type",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Filename",
-            "message": "Filename",
-            "translation": "Filename",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -6419,13 +7431,6 @@
             "fuzzy": true
         },
         {
-            "id": "Pending",
-            "message": "Pending",
-            "translation": "Pending",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Poland",
             "message": "Poland",
             "translation": "Poland",
@@ -6499,6 +7504,13 @@
             "id": "Search query",
             "message": "Search query",
             "translation": "Search query",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Secret length",
+            "message": "Secret length",
+            "translation": "Secret length",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -6797,6 +7809,1248 @@
             "fuzzy": true
         },
         {
+            "id": "Please accept the terms of service and privacy policy.",
+            "message": "Please accept the terms of service and privacy policy.",
+            "translation": "Please accept the terms of service and privacy policy.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "For registrations outside Switzerland, please provide an organization name. Individuals can only register from Switzerland.",
+            "message": "For registrations outside Switzerland, please provide an organization name. Individuals can only register from Switzerland.",
+            "translation": "For registrations outside Switzerland, please provide an organization name. Individuals can only register from Switzerland.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Too many registration attempts. Please try again in an hour.",
+            "message": "Too many registration attempts. Please try again in an hour.",
+            "translation": "Too many registration attempts. Please try again in an hour.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign up is disabled.",
+            "message": "Sign up is disabled.",
+            "translation": "Sign up is disabled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign up is temporarily unavailable.",
+            "message": "Sign up is temporarily unavailable.",
+            "translation": "Sign up is temporarily unavailable.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization deleted.",
+            "message": "Organization deleted.",
+            "translation": "Organization deleted.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Name} ({Count})",
+            "message": "{Name} ({Count})",
+            "translation": "{Name} ({Count})",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Count",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "count"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "{TextPart}, deleted on {Date}",
+            "message": "{TextPart}, deleted on {Date}",
+            "translation": "{TextPart}, deleted on {Date}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                },
+                {
+                    "id": "Date",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "date"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Actual size {Size}",
+            "message": "Actual size {Size}",
+            "translation": "Actual size {Size}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "All organizations",
+            "message": "All organizations",
+            "translation": "All organizations",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "An account with email {TextPart} already exists.",
+            "message": "An account with email {TextPart} already exists.",
+            "translation": "An account with email {TextPart} already exists.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Automatic recovery requires a temporary object in this organization's storage.",
+            "message": "Automatic recovery requires a temporary object in this organization's storage.",
+            "translation": "Automatic recovery requires a temporary object in this organization's storage.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Back to organizations",
+            "message": "Back to organizations",
+            "translation": "Back to organizations",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup account email is missing.",
+            "message": "Backup account email is missing.",
+            "translation": "Backup account email is missing.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup blob does not match its stored file.",
+            "message": "Backup blob does not match its stored file.",
+            "translation": "Backup blob does not match its stored file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup blob not found for stored file.",
+            "message": "Backup blob not found for stored file.",
+            "translation": "Backup blob not found for stored file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup contains an invalid entry.",
+            "message": "Backup contains an invalid entry.",
+            "translation": "Backup contains an invalid entry.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup contains an invalid storage filename.",
+            "message": "Backup contains an invalid storage filename.",
+            "translation": "Backup contains an invalid storage filename.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup contains duplicate entries.",
+            "message": "Backup contains duplicate entries.",
+            "translation": "Backup contains duplicate entries.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup entry {Name} is invalid.",
+            "message": "Backup entry {Name} is invalid.",
+            "translation": "Backup entry {Name} is invalid.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Backup entry {Name} is missing.",
+            "message": "Backup entry {Name} is missing.",
+            "translation": "Backup entry {Name} is missing.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Backup entry {Name} is too large.",
+            "message": "Backup entry {Name} is too large.",
+            "translation": "Backup entry {Name} is too large.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Backup file",
+            "message": "Backup file",
+            "translation": "Backup file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup file is empty.",
+            "message": "Backup file is empty.",
+            "translation": "Backup file is empty.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup has too many entries.",
+            "message": "Backup has too many entries.",
+            "translation": "Backup has too many entries.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup is not a valid ZIP archive.",
+            "message": "Backup is not a valid ZIP archive.",
+            "translation": "Backup is not a valid ZIP archive.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup is too large. Maximum allowed size is {Size}.",
+            "message": "Backup is too large. Maximum allowed size is {Size}.",
+            "translation": "Backup is too large. Maximum allowed size is {Size}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Backup restored as organization «{Name}».",
+            "message": "Backup restored as organization «{Name}».",
+            "translation": "Backup restored as organization «{Name}».",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Backup user email is missing.",
+            "message": "Backup user email is missing.",
+            "translation": "Backup user email is missing.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Changing plans is disabled.",
+            "message": "Changing plans is disabled.",
+            "translation": "Changing plans is disabled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Check files",
+            "message": "Check files",
+            "translation": "Check files",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Check your emails",
+            "message": "Check your emails",
+            "translation": "Check your emails",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Checked {Count} stored files with {Requests} list requests in {Duration}. Object contents are not verified.",
+            "message": "Checked {Count} stored files with {Requests} list requests in {Duration}. Object contents are not verified.",
+            "translation": "Checked {Count} stored files with {Requests} list requests in {Duration}. Object contents are not verified.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                },
+                {
+                    "id": "Requests",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "requests"
+                },
+                {
+                    "id": "Duration",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "duration"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Create organization",
+            "message": "Create organization",
+            "translation": "Create organization",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete the organization «{Name}»? All accounts owned by it will be deleted globally.",
+            "message": "Delete the organization «{Name}»? All accounts owned by it will be deleted globally.",
+            "translation": "Delete the organization «{Name}»? All accounts owned by it will be deleted globally.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Delete «{Name}» permanently, with all its versions, notes, tags, and fields? This cannot be undone.",
+            "message": "Delete «{Name}» permanently, with all its versions, notes, tags, and fields? This cannot be undone.",
+            "translation": "Delete «{Name}» permanently, with all its versions, notes, tags, and fields? This cannot be undone.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Deleted Space «{Name}»",
+            "message": "Deleted Space «{Name}»",
+            "translation": "Deleted Space «{Name}»",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Deleting organizations is disabled.",
+            "message": "Deleting organizations is disabled.",
+            "translation": "Deleting organizations is disabled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Document deleted permanently.",
+            "message": "Document deleted permanently.",
+            "translation": "Document deleted permanently.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Edit upload limit",
+            "message": "Edit upload limit",
+            "translation": "Edit upload limit",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Expanded backup is too large.",
+            "message": "Expanded backup is too large.",
+            "translation": "Expanded backup is too large.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Expected size {Size}",
+            "message": "Expected size {Size}",
+            "translation": "Expected size {Size}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "File check",
+            "message": "File check",
+            "translation": "File check",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "File check: {Name}",
+            "message": "File check: {Name}",
+            "translation": "File check: {Name}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "File recovered from its temporary object.",
+            "message": "File recovered from its temporary object.",
+            "translation": "File recovered from its temporary object.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Files: {TextPart}",
+            "message": "Files: {TextPart}",
+            "translation": "Files: {TextPart}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Filter organizations by user logins",
+            "message": "Filter organizations by user logins",
+            "translation": "Filter organizations by user logins",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Important",
+            "message": "Important",
+            "translation": "Important",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Initial user email: {TextPart}",
+            "message": "Initial user email: {TextPart}",
+            "translation": "Initial user email: {TextPart}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Initialized: {TextPart}",
+            "message": "Initialized: {TextPart}",
+            "translation": "Initialized: {TextPart}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Maintenance mode: {TextPart}",
+            "message": "Maintenance mode: {TextPart}",
+            "translation": "Maintenance mode: {TextPart}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Invalid page range.",
+            "message": "Invalid page range.",
+            "translation": "Invalid page range.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Missing in storage",
+            "message": "Missing in storage",
+            "translation": "Missing in storage",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Most files first",
+            "message": "Most files first",
+            "translation": "Most files first",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Most storage used first",
+            "message": "Most storage used first",
+            "translation": "Most storage used first",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No account context available.",
+            "message": "No account context available.",
+            "translation": "No account context available.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No checksum or original upload size is recorded. The storage size was not corrected.",
+            "message": "No checksum or original upload size is recorded. The storage size was not corrected.",
+            "translation": "No checksum or original upload size is recorded. The storage size was not corrected.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No content or storage hash was recorded for this file. Its uploaded content cannot be verified automatically.",
+            "message": "No content or storage hash was recorded for this file. Its uploaded content cannot be verified automatically.",
+            "translation": "No content or storage hash was recorded for this file. Its uploaded content cannot be verified automatically.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No issues found.",
+            "message": "No issues found.",
+            "translation": "No issues found.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No organizations found.",
+            "message": "No organizations found.",
+            "translation": "No organizations found.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No temporary object",
+            "message": "No temporary object",
+            "translation": "No temporary object",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not a document version, for example a preview",
+            "message": "Not a document version, for example a preview",
+            "translation": "Not a document version, for example a preview",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not moved to final destination",
+            "message": "Not moved to final destination",
+            "translation": "Not moved to final destination",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Object {Name}",
+            "message": "Object {Name}",
+            "translation": "Object {Name}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Only documents in the Trash can be deleted permanently.",
+            "message": "Only documents in the Trash can be deleted permanently.",
+            "translation": "Only documents in the Trash can be deleted permanently.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Only restore backups from trustworthy sources. Backup files, especially the database, can be corrupted or malicious. Users from this backup must not already exist in this system. Restore fails if an account with the same email already exists.",
+            "message": "Only restore backups from trustworthy sources. Backup files, especially the database, can be corrupted or malicious. Users from this backup must not already exist in this system. Restore fails if an account with the same email already exists.",
+            "translation": "Only restore backups from trustworthy sources. Backup files, especially the database, can be corrupted or malicious. Users from this backup must not already exist in this system. Restore fails if an account with the same email already exists.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization ID is required.",
+            "message": "Organization ID is required.",
+            "translation": "Organization ID is required.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization backup restore is disabled.",
+            "message": "Organization backup restore is disabled.",
+            "translation": "Organization backup restore is disabled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization backups are disabled.",
+            "message": "Organization backups are disabled.",
+            "translation": "Organization backups are disabled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization created. The owner receives the password by email.",
+            "message": "Organization created. The owner receives the password by email.",
+            "translation": "Organization created. The owner receives the password by email.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization is not initialized yet.",
+            "message": "Organization is not initialized yet.",
+            "translation": "Organization is not initialized yet.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organizations",
+            "message": "Organizations",
+            "translation": "Organizations",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organizations ({Count})",
+            "message": "Organizations ({Count})",
+            "translation": "Organizations ({Count})",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Plan changed to «{Name}».",
+            "message": "Plan changed to «{Name}».",
+            "translation": "Plan changed to «{Name}».",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Plan: {TextPart}",
+            "message": "Plan: {TextPart}",
+            "translation": "Plan: {TextPart}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Please open this page from SimpleDMS.",
+            "message": "Please open this page from SimpleDMS.",
+            "translation": "Please open this page from SimpleDMS.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select a backup ZIP file.",
+            "message": "Please select a backup ZIP file.",
+            "translation": "Please select a backup ZIP file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Recorded storage size corrected.",
+            "message": "Recorded storage size corrected.",
+            "translation": "Recorded storage size corrected.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Recover from temporary object",
+            "message": "Recover from temporary object",
+            "translation": "Recover from temporary object",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Restore backup",
+            "message": "Restore backup",
+            "translation": "Restore backup",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Size differs from upload",
+            "message": "Size differs from upload",
+            "translation": "Size differs from upload",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Sort organizations",
+            "message": "Sort organizations",
+            "translation": "Sort organizations",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Space «{Name}»",
+            "message": "Space «{Name}»",
+            "translation": "Space «{Name}»",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Spaces: {TextPart}",
+            "message": "Spaces: {TextPart}",
+            "translation": "Spaces: {TextPart}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Storage available: {Size}",
+            "message": "Storage available: {Size}",
+            "translation": "Storage available: {Size}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Storage used: {Size}",
+            "message": "Storage used: {Size}",
+            "translation": "Storage used: {Size}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Stored file {Id}",
+            "message": "Stored file {Id}",
+            "translation": "Stored file {Id}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Id",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "id"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Stored file not found.",
+            "message": "Stored file not found.",
+            "translation": "Stored file not found.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Stored outside of organization storage",
+            "message": "Stored outside of organization storage",
+            "translation": "Stored outside of organization storage",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Temporary object exists",
+            "message": "Temporary object exists",
+            "translation": "Temporary object exists",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The backup cannot be created because files are missing or damaged in the storage ({Count}). Please contact support.",
+            "message": "The backup cannot be created because files are missing or damaged in the storage ({Count}). Please contact support.",
+            "translation": "The backup cannot be created because files are missing or damaged in the storage ({Count}). Please contact support.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The content of these files is not available anymore. Downloads and backups fail.",
+            "message": "The content of these files is not available anymore. Downloads and backups fail.",
+            "translation": "The content of these files is not available anymore. Downloads and backups fail.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The file belongs to a different storage location.",
+            "message": "The file belongs to a different storage location.",
+            "translation": "The file belongs to a different storage location.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The file content does not match the recorded content hash. The file was not repaired.",
+            "message": "The file content does not match the recorded content hash. The file was not repaired.",
+            "translation": "The file content does not match the recorded content hash. The file was not repaired.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The issue does not exist anymore. Reload the page to see the current state.",
+            "message": "The issue does not exist anymore. Reload the page to see the current state.",
+            "translation": "The issue does not exist anymore. Reload the page to see the current state.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The object could not be verified. The size was not corrected.",
+            "message": "The object could not be verified. The size was not corrected.",
+            "translation": "The object could not be verified. The size was not corrected.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.",
+            "message": "The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.",
+            "translation": "The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The object's decompressed size is {Count} bytes, but the recorded upload size is {Requests} bytes. The file was not repaired.",
+            "message": "The object's decompressed size is {Count} bytes, but the recorded upload size is {Requests} bytes. The file was not repaired.",
+            "translation": "The object's decompressed size is {Count} bytes, but the recorded upload size is {Requests} bytes. The file was not repaired.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                },
+                {
+                    "id": "Requests",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "requests"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The stored file changed. Reload the page and try again.",
+            "message": "The stored file changed. Reload the page and try again.",
+            "translation": "The stored file changed. Reload the page and try again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The temporary object could not be verified. The file was not recovered.",
+            "message": "The temporary object could not be verified. The file was not recovered.",
+            "translation": "The temporary object could not be verified. The file was not recovered.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The temporary object does not exist anymore.",
+            "message": "The temporary object does not exist anymore.",
+            "translation": "The temporary object does not exist anymore.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
+            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
+            "translation": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
+            "message": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
+            "translation": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
+            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
+            "translation": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Unnamed organization",
+            "message": "Unnamed organization",
+            "translation": "Unnamed organization",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Unsupported backup format version.",
+            "message": "Unsupported backup format version.",
+            "translation": "Unsupported backup format version.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Upload limit: {Size}",
+            "message": "Upload limit: {Size}",
+            "translation": "Upload limit: {Size}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Users: {TextPart}",
+            "message": "Users: {TextPart}",
+            "translation": "Users: {TextPart}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Verify content and correct size",
+            "message": "Verify content and correct size",
+            "translation": "Verify content and correct size",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Version {Version} of «{Name}»",
+            "message": "Version {Version} of «{Name}»",
+            "translation": "Version {Version} of «{Name}»",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Version",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "version"
+                },
+                {
+                    "id": "Name",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "We sent you an email with a temporary password. Use it to sign in with your email address.",
+            "message": "We sent you an email with a temporary password. Use it to sign in with your email address.",
+            "translation": "We sent you an email with a temporary password. Use it to sign in with your email address.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "With user logins",
+            "message": "With user logins",
+            "translation": "With user logins",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Yes ({Date})",
+            "message": "Yes ({Date})",
+            "translation": "Yes ({Date})",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Date",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "date"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "You are not allowed to delete this organization.",
+            "message": "You are not allowed to delete this organization.",
+            "translation": "You are not allowed to delete this organization.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You are not allowed to download this organization backup.",
+            "message": "You are not allowed to download this organization backup.",
+            "translation": "You are not allowed to download this organization backup.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to change plans.",
+            "message": "You must be an admin to change plans.",
+            "translation": "You must be an admin to change plans.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to check files.",
+            "message": "You must be an admin to check files.",
+            "translation": "You must be an admin to check files.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to manage organizations.",
+            "message": "You must be an admin to manage organizations.",
+            "translation": "You must be an admin to manage organizations.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to repair files.",
+            "message": "You must be an admin to repair files.",
+            "translation": "You must be an admin to repair files.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to restore organization backups.",
+            "message": "You must be an admin to restore organization backups.",
+            "translation": "You must be an admin to restore organization backups.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be signed in to change plans.",
+            "message": "You must be signed in to change plans.",
+            "translation": "You must be signed in to change plans.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "ZIP file, at most 512 MiB",
+            "message": "ZIP file, at most 512 MiB",
+            "translation": "ZIP file, at most 512 MiB",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Legal",
             "message": "Legal",
             "translation": "Legal",
@@ -6828,6 +9082,209 @@
             "id": "Client id",
             "message": "Client id",
             "translation": "Client id",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Primary navigation",
+            "message": "Primary navigation",
+            "translation": "Primary navigation",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Your browser cannot play this video.",
+            "message": "Your browser cannot play this video.",
+            "translation": "Your browser cannot play this video.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Your browser cannot play this audio file.",
+            "message": "Your browser cannot play this audio file.",
+            "translation": "Your browser cannot play this audio file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Archives cannot be previewed. Download the file to open it.",
+            "message": "Archives cannot be previewed. Download the file to open it.",
+            "translation": "Archives cannot be previewed. Download the file to open it.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This file type cannot be previewed. Download the file to open it.",
+            "message": "This file type cannot be previewed. Download the file to open it.",
+            "translation": "This file type cannot be previewed. Download the file to open it.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Upload failed.",
+            "message": "Upload failed.",
+            "translation": "Upload failed.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The request timed out. Please try again.",
+            "message": "The request timed out. Please try again.",
+            "translation": "The request timed out. Please try again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "At least 12 characters",
+            "message": "At least 12 characters",
+            "translation": "At least 12 characters",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Separate multiple domains with commas",
+            "message": "Separate multiple domains with commas",
+            "translation": "Separate multiple domains with commas",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The backup codes could not be shown. Please regenerate them.",
+            "message": "The backup codes could not be shown. Please regenerate them.",
+            "translation": "The backup codes could not be shown. Please regenerate them.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This browser does not support passkeys.",
+            "message": "This browser does not support passkeys.",
+            "translation": "This browser does not support passkeys.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey sign-in was cancelled.",
+            "message": "Passkey sign-in was cancelled.",
+            "translation": "Passkey sign-in was cancelled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey sign-in failed. Please try again.",
+            "message": "Passkey sign-in failed. Please try again.",
+            "translation": "Passkey sign-in failed. Please try again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey registered.",
+            "message": "Passkey registered.",
+            "translation": "Passkey registered.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This device already has a passkey for your account.",
+            "message": "This device already has a passkey for your account.",
+            "translation": "This device already has a passkey for your account.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey registration was cancelled.",
+            "message": "Passkey registration was cancelled.",
+            "translation": "Passkey registration was cancelled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey registration failed. Please try again.",
+            "message": "Passkey registration failed. Please try again.",
+            "translation": "Passkey registration failed. Please try again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select a tag group.",
+            "message": "Please select a tag group.",
+            "translation": "Please select a tag group.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select a field.",
+            "message": "Please select a field.",
+            "translation": "Please select a field.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select at least one document type.",
+            "message": "Please select at least one document type.",
+            "translation": "Please select at least one document type.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select a user.",
+            "message": "Please select a user.",
+            "translation": "Please select a user.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select a Space.",
+            "message": "Please select a Space.",
+            "translation": "Please select a Space.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You are signed out when you close the browser, after 12 hours at the latest. MCP credentials are not available.",
+            "message": "You are signed out when you close the browser, after 12 hours at the latest. MCP credentials are not available.",
+            "translation": "You are signed out when you close the browser, after 12 hours at the latest. MCP credentials are not available.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "All users of the organization can send files from their Inboxes to this Space, even if they are not assigned to it.",
+            "message": "All users of the organization can send files from their Inboxes to this Space, even if they are not assigned to it.",
+            "translation": "All users of the organization can send files from their Inboxes to this Space, even if they are not assigned to it.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Address of the identity provider that starts with https://, for example https://login.example.com",
+            "message": "Address of the identity provider that starts with https://, for example https://login.example.com",
+            "translation": "Address of the identity provider that starts with https://, for example https://login.example.com",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Must be entered again for every change",
+            "message": "Must be entered again for every change",
+            "translation": "Must be entered again for every change",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "For numbers and amounts, for example km or CHF",
+            "message": "For numbers and amounts, for example km or CHF",
+            "translation": "For numbers and amounts, for example km or CHF",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The app then starts without being unlocked.",
+            "message": "The app then starts without being unlocked.",
+            "translation": "The app then starts without being unlocked.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Unlimited [plan]",
+            "message": "Unlimited [plan]",
+            "translation": "Unlimited [plan]",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -7091,6 +9548,31 @@
             "fuzzy": true
         },
         {
+            "id": "The organization «{TenantName}» was registered by {AccountEmail}.",
+            "message": "The organization «{TenantName}» was registered by {AccountEmail}.",
+            "translation": "The organization «{TenantName}» was registered by {AccountEmail}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "AccountEmail",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "accountEmail"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "This is an automated message, please do not reply.",
             "message": "This is an automated message, please do not reply.",
             "translation": "This is an automated message, please do not reply.",
@@ -7297,9 +9779,9 @@
             "fuzzy": true
         },
         {
-            "id": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
-            "message": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
-            "translation": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "id": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
+            "message": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
+            "translation": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
@@ -7311,20 +9793,20 @@
                     "expr": "tenantName"
                 },
                 {
-                    "id": "PreviousPlan",
+                    "id": "Stringctx",
                     "string": "%[2]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "previousPlan"
+                    "expr": "wx.T(previousPlan.FormLabel()).String(ctx)"
                 },
                 {
-                    "id": "Plan",
+                    "id": "Stringctx_1",
                     "string": "%[3]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 3,
-                    "expr": "plan"
+                    "expr": "wx.T(newPlan.FormLabel()).String(ctx)"
                 },
                 {
                     "id": "ChangedBy",
@@ -7335,13 +9817,6 @@
                     "expr": "changedBy"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "02-01-2006 at 15:04 o'clock",
-            "message": "02-01-2006 at 15:04 o'clock",
-            "translation": "02-01-2006 at 15:04 o'clock",
-            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -7383,6 +9858,13 @@
             "fuzzy": true
         },
         {
+            "id": "If you did not request this, you can ignore this email.",
+            "message": "If you did not request this, you can ignore this email.",
+            "translation": "If you did not request this, you can ignore this email.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Sign in with the account of your organization.",
             "message": "Sign in with the account of your organization.",
             "translation": "Sign in with the account of your organization.",
@@ -7390,9 +9872,9 @@
             "fuzzy": true
         },
         {
-            "id": "«{Name}» invited you to the tenant «{Name_1}».",
-            "message": "«{Name}» invited you to the tenant «{Name_1}».",
-            "translation": "«{Name}» invited you to the tenant «{Name_1}».",
+            "id": "«{Name}» invited you to the organization «{Name_1}».",
+            "message": "«{Name}» invited you to the organization «{Name_1}».",
+            "translation": "«{Name}» invited you to the organization «{Name_1}».",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
@@ -7409,7 +9891,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "tenant.NewTenant(ctx.TenantCtx().Tenant).Name()"
+                    "expr": "tenant.NewTenant(inviterCtx.TenantCtx().Tenant).Name()"
                 }
             ],
             "fuzzy": true
@@ -7467,6 +9949,30 @@
             "fuzzy": true
         },
         {
+            "id": "Sign in again without «Temporary session» to manage MCP credentials.",
+            "message": "Sign in again without «Temporary session» to manage MCP credentials.",
+            "translation": "Sign in again without «Temporary session» to manage MCP credentials.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter a client label with at most {MaxLabelLength} characters.",
+            "message": "Please enter a client label with at most {MaxLabelLength} characters.",
+            "translation": "Please enter a client label with at most {MaxLabelLength} characters.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "MaxLabelLength",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "maxLabelLength"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "An account with this email address already exists. Please sign in or reset your password.",
             "message": "An account with this email address already exists. Please sign in or reset your password.",
             "translation": "An account with this email address already exists. Please sign in or reset your password.",
@@ -7502,9 +10008,9 @@
             "fuzzy": true
         },
         {
-            "id": "Old passphrase is required.",
-            "message": "Old passphrase is required.",
-            "translation": "Old passphrase is required.",
+            "id": "Current passphrase is required.",
+            "message": "Current passphrase is required.",
+            "translation": "Current passphrase is required.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8080,6 +10586,23 @@
             "fuzzy": true
         },
         {
+            "id": "1 email could not be sent after {MaxMailAttempts} attempts.",
+            "message": "1 email could not be sent after {MaxMailAttempts} attempts.",
+            "translation": "1 email could not be sent after {MaxMailAttempts} attempts.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "MaxMailAttempts",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "maxMailAttempts"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "TLS",
             "message": "TLS",
             "translation": "TLS",
@@ -8201,16 +10724,16 @@
             "fuzzy": true
         },
         {
-            "id": "Not reachable",
-            "message": "Not reachable",
-            "translation": "Not reachable",
+            "id": "Check failed",
+            "message": "Check failed",
+            "translation": "Check failed",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "{ServiceName} is not reachable: {Error}",
-            "message": "{ServiceName} is not reachable: {Error}",
-            "translation": "{ServiceName} is not reachable: {Error}",
+            "id": "{ServiceName} check failed: {Error}",
+            "message": "{ServiceName} check failed: {Error}",
+            "translation": "{ServiceName} check failed: {Error}",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
@@ -8274,20 +10797,6 @@
             "id": "Enabled",
             "message": "Enabled",
             "translation": "Enabled",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Allowed",
-            "message": "Allowed",
-            "translation": "Allowed",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Not allowed",
-            "message": "Not allowed",
-            "translation": "Not allowed",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8509,6 +11018,13 @@
             "fuzzy": true
         },
         {
+            "id": "Please enter a name.",
+            "message": "Please enter a name.",
+            "translation": "Please enter a name.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "message": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "translation": "A user with this email address already exists, please contact support if you want to add this user anyway.",
@@ -8516,9 +11032,9 @@
             "fuzzy": true
         },
         {
-            "id": "You cannot delete your own user in organization management.",
-            "message": "You cannot delete your own user in organization management.",
-            "translation": "You cannot delete your own user in organization management.",
+            "id": "You cannot change your own role. Another owner has to do it.",
+            "message": "You cannot change your own role. Another owner has to do it.",
+            "translation": "You cannot change your own role. Another owner has to do it.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8526,6 +11042,13 @@
             "id": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
             "message": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
             "translation": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You cannot delete your own user in organization management.",
+            "message": "You cannot delete your own user in organization management.",
+            "translation": "You cannot delete your own user in organization management.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8586,9 +11109,9 @@
             "fuzzy": true
         },
         {
-            "id": "A similar entity already exists.",
-            "message": "A similar entity already exists.",
-            "translation": "A similar entity already exists.",
+            "id": "An entry with this name already exists.",
+            "message": "An entry with this name already exists.",
+            "translation": "An entry with this name already exists.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8632,10 +11155,20 @@
             "fuzzy": true
         },
         {
-            "id": "Please select at least one document type.",
-            "message": "Please select at least one document type.",
-            "translation": "Please select at least one document type.",
+            "id": "Document type «{Name}» already exists.",
+            "message": "Document type «{Name}» already exists.",
+            "translation": "Document type «{Name}» already exists.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -8788,6 +11321,13 @@
             "id": "Could not delete source file.",
             "message": "Could not delete source file.",
             "translation": "Could not delete source file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Source and target files are required.",
+            "message": "Source and target files are required.",
+            "translation": "Source and target files are required.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8953,23 +11493,9 @@
             "fuzzy": true
         },
         {
-            "id": "The provided filename is not allowed.",
-            "message": "The provided filename is not allowed.",
-            "translation": "The provided filename is not allowed.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Parent is not a folder.",
             "message": "Parent is not a folder.",
             "translation": "Parent is not a folder.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "A folder with this name already exists.",
-            "message": "A folder with this name already exists.",
-            "translation": "A folder with this name already exists.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -8981,13 +11507,6 @@
             "fuzzy": true
         },
         {
-            "id": "Invalid filename.",
-            "message": "Invalid filename.",
-            "translation": "Invalid filename.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Cannot move a folder into itself.",
             "message": "Cannot move a folder into itself.",
             "translation": "Cannot move a folder into itself.",
@@ -8995,9 +11514,9 @@
             "fuzzy": true
         },
         {
-            "id": "Destination is current location.",
-            "message": "Destination is current location.",
-            "translation": "Destination is current location.",
+            "id": "This is already the current location.",
+            "message": "This is already the current location.",
+            "translation": "This is already the current location.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9009,16 +11528,9 @@
             "fuzzy": true
         },
         {
-            "id": "New filename is empty.",
-            "message": "New filename is empty.",
-            "translation": "New filename is empty.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "New filename is the same as old.",
-            "message": "New filename is the same as old.",
-            "translation": "New filename is the same as old.",
+            "id": "The name has not changed.",
+            "message": "The name has not changed.",
+            "translation": "The name has not changed.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9037,6 +11549,30 @@
             "message": "Could not load path of file.",
             "translation": "Could not load path of file.",
             "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This name is not allowed. Use up to 255 characters, without / \\ : * ? \" \u003c \u003e |.",
+            "message": "This name is not allowed. Use up to 255 characters, without / \\ : * ? \" \u003c \u003e |.",
+            "translation": "This name is not allowed. Use up to 255 characters, without / \\ : * ? \" \u003c \u003e |.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» already exists.",
+            "message": "«{Name}» already exists.",
+            "translation": "«{Name}» already exists.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -9071,13 +11607,6 @@
             "id": "Storage path is empty.",
             "message": "Storage path is empty.",
             "translation": "Storage path is empty.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "File already exists.",
-            "message": "File already exists.",
-            "translation": "File already exists.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9165,16 +11694,12 @@
             "fuzzy": true
         },
         {
-            "id": "Could not verify storage limit.",
-            "message": "Could not verify storage limit.",
-            "translation": "Could not verify storage limit.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Storage limit reached for this organization. Used: {FormatSizeusedBytes} of {FormatSizelimitBytes}.",
-            "message": "Storage limit reached for this organization. Used: {FormatSizeusedBytes} of {FormatSizelimitBytes}.",
-            "translation": "Storage limit reached for this organization. Used: {FormatSizeusedBytes} of {FormatSizelimitBytes}.",
+            "id": [
+                "storageLimitMessage",
+                "There is not enough storage left. The organization uses {FormatSizeusedBytes} of {FormatSizelimitBytes}. Permanently delete files or ask an owner to change the plan."
+            ],
+            "message": "There is not enough storage left. The organization uses {FormatSizeusedBytes} of {FormatSizelimitBytes}. Permanently delete files or ask an owner to change the plan.",
+            "translation": "There is not enough storage left. The organization uses {FormatSizeusedBytes} of {FormatSizelimitBytes}. Permanently delete files or ask an owner to change the plan.",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
@@ -9194,6 +11719,13 @@
                     "expr": "fileutil.FormatSize(limitBytes)"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Could not verify storage limit.",
+            "message": "Could not verify storage limit.",
+            "translation": "Could not verify storage limit.",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -9827,6 +12359,13 @@
             "fuzzy": true
         },
         {
+            "id": "Tag group is still in use.",
+            "message": "Tag group is still in use.",
+            "translation": "Tag group is still in use.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "File or Tag not found.",
             "message": "File or Tag not found.",
             "translation": "File or Tag not found.",
@@ -9848,6 +12387,20 @@
             "fuzzy": true
         },
         {
+            "id": "Error",
+            "message": "Error",
+            "translation": "Error",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Go to dashboard",
+            "message": "Go to dashboard",
+            "translation": "Go to dashboard",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "System administrator sign-in is required.",
             "message": "System administrator sign-in is required.",
             "translation": "System administrator sign-in is required.",
@@ -9855,16 +12408,23 @@
             "fuzzy": true
         },
         {
-            "id": "Cannot delete an entity still in use.",
-            "message": "Cannot delete an entity still in use.",
-            "translation": "Cannot delete an entity still in use.",
+            "id": "Page not found.",
+            "message": "Page not found.",
+            "translation": "Page not found.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "A database constraint violation happened. Please contact the support.",
-            "message": "A database constraint violation happened. Please contact the support.",
-            "translation": "A database constraint violation happened. Please contact the support.",
+            "id": "This entry is still in use and cannot be deleted.",
+            "message": "This entry is still in use and cannot be deleted.",
+            "translation": "This entry is still in use and cannot be deleted.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The changes could not be saved. Please contact support.",
+            "message": "The changes could not be saved. Please contact support.",
+            "translation": "The changes could not be saved. Please contact support.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9879,6 +12439,13 @@
             "id": "Could not parse url.",
             "message": "Could not parse url.",
             "translation": "Could not parse url.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Your session has expired. Please reload the page and sign in again.",
+            "message": "Your session has expired. Please reload the page and sign in again.",
+            "translation": "Your session has expired. Please reload the page and sign in again.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9918,9 +12485,9 @@
             "fuzzy": true
         },
         {
-            "id": "Maintenance mode is enabled. Please wait until the app is ready again.",
-            "message": "Maintenance mode is enabled. Please wait until the app is ready again.",
-            "translation": "Maintenance mode is enabled. Please wait until the app is ready again.",
+            "id": "The app is locked until an administrator enters the passphrase.",
+            "message": "The app is locked until an administrator enters the passphrase.",
+            "translation": "The app is locked until an administrator enters the passphrase.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9995,9 +12562,16 @@
             "fuzzy": true
         },
         {
-            "id": "Invalid page or search range.",
-            "message": "Invalid page or search range.",
-            "translation": "Invalid page or search range.",
+            "id": "Search with at most 300 characters and 16 sources.",
+            "message": "Search with at most 300 characters and 16 sources.",
+            "translation": "Search with at most 300 characters and 16 sources.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Offset must be 0 or more and length from 1 to 50000 characters.",
+            "message": "Offset must be 0 or more and length from 1 to 50000 characters.",
+            "translation": "Offset must be 0 or more and length from 1 to 50000 characters.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -10005,20 +12579,6 @@
             "id": "Invalid folder ID.",
             "message": "Invalid folder ID.",
             "translation": "Invalid folder ID.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Parent directory ID and name are required.",
-            "message": "Parent directory ID and name are required.",
-            "translation": "Parent directory ID and name are required.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Invalid filing input.",
-            "message": "Invalid filing input.",
-            "translation": "Invalid filing input.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -10037,9 +12597,9 @@
             "fuzzy": true
         },
         {
-            "id": "Invalid page range.",
-            "message": "Invalid page range.",
-            "translation": "Invalid page range.",
+            "id": "Offset must be from 0 to 1000000 and limit from 1 to 100.",
+            "message": "Offset must be from 0 to 1000000 and limit from 1 to 100.",
+            "translation": "Offset must be from 0 to 1000000 and limit from 1 to 100.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -10107,10 +12667,20 @@
             "fuzzy": true
         },
         {
-            "id": "A public metadata ID is required.",
-            "message": "A public metadata ID is required.",
-            "translation": "A public metadata ID is required.",
+            "id": "{Label} is required.",
+            "message": "{Label} is required.",
+            "translation": "{Label} is required.",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -10156,9 +12726,9 @@
             "fuzzy": true
         },
         {
-            "id": "Invalid note text range.",
-            "message": "Invalid note text range.",
-            "translation": "Invalid note text range.",
+            "id": "Offset must be from 0 to 1000000 and length from 1 to 50000 characters.",
+            "message": "Offset must be from 0 to 1000000 and length from 1 to 50000 characters.",
+            "translation": "Offset must be from 0 to 1000000 and length from 1 to 50000 characters.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -10170,9 +12740,9 @@
             "fuzzy": true
         },
         {
-            "id": "Note title or body is too long.",
-            "message": "Note title or body is too long.",
-            "translation": "Note title or body is too long.",
+            "id": "The title can have up to 300 characters and the body up to 50000.",
+            "message": "The title can have up to 300 characters and the body up to 50000.",
+            "translation": "The title can have up to 300 characters and the body up to 50000.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -10184,16 +12754,16 @@
             "fuzzy": true
         },
         {
-            "id": "MCP",
-            "message": "MCP",
-            "translation": "MCP",
+            "id": "Switch section",
+            "message": "Switch section",
+            "translation": "Switch section",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Error",
-            "message": "Error",
-            "translation": "Error",
+            "id": "MCP",
+            "message": "MCP",
+            "translation": "MCP",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },

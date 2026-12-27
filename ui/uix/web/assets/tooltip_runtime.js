@@ -19,6 +19,9 @@
 	};
 	const findTrigger = target => {
 		const trigger = target instanceof Element ? target.closest('[data-tooltip]') : null;
+		// A menu lies inside the button that opens it, but the tooltip describes only the button.
+		const popover = target instanceof Element ? target.closest('[popover]') : null;
+		if (popover && trigger !== popover && trigger?.contains(popover)) return null;
 		return trigger?.dataset.tooltip.trim() ? trigger : null;
 	};
 	const hide = () => {

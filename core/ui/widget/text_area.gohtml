@@ -15,6 +15,7 @@
 						{{ if eq .StyleType 0 }}min-h-[12rem]{{ else if eq .StyleType 2 }}min-h-full [field-sizing:content] resize-none{{ end }}"
 					placeholder=" " {{/* necessary for floating label positioning, as in TextField */}}
 					{{ if .IsReadonly }}readonly{{ end }}
+					{{ if .IsRequired }}required{{ end }}
 					{{ if .HasAutofocus }}autofocus{{ end }}
 				>{{ .Value }}</textarea>
 				{{/* Must follow the textarea for the peer selectors to work. */}}
@@ -39,6 +40,7 @@
 		rows="{{ .GetRows }}"
 		class="{{ .GetClass }}"
 		{{ if .IsReadonly }}readonly{{ end }}
+		{{ if .IsRequired }}required{{ end }}
 		{{ if .HasAutofocus }}autofocus{{ end }}
 	>{{ .Value }}</textarea>
 	{{ end }}

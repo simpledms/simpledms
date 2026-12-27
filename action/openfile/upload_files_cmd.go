@@ -19,11 +19,16 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
 	"github.com/simpledms/simpledms/util/uploadx"
 )
 
-const maxSharedUploadFiles = 16
+const (
+	maxSharedUploadFiles = 16
+	// time to select a Space, afterwards the files are deleted
+	sharedUploadLifetime = 15 * time.Minute
+)
 
 type UploadFilesCmd struct {
 	infra   *common.Infra
@@ -132,14 +137,17 @@ func (qq *UploadFilesCmd) processSharedFiles(rw httpx.ResponseWriter, req *httpx
 
 		if qi >= maxSharedUploadFiles {
 			_ = part.Close()
-			return "", e.NewHTTPErrorf(http.StatusBadRequest, "Malformed upload body.")
+			return "", e.NewHTTPErrorf(
+				http.StatusBadRequest,
+				"You can share at most %d files at once.",
+				maxSharedUploadFiles,
+			)
 		}
 
 		// don't use len(files) in case a file goes wrong and there are some incomplete leftovers...
 		qi++
 
-		// TODO to long? user has 15 minutes to select a space
-		expiresAt := time.Now().Add(15 * time.Minute)
+		expiresAt := time.Now().Add(sharedUploadLifetime)
 
 		prepared, err := txx.WithMainWriteTx(ctx, func(writeTx *entmain.Tx) (*filesystem.PreparedAccountUpload, error) {
 			return qq.infra.FileSystem().PrepareTemporaryAccountUpload(
@@ -179,7 +187,11 @@ func (qq *UploadFilesCmd) processSharedFiles(rw httpx.ResponseWriter, req *httpx
 func sharedMultipartReadError(err error) error {
 	var maxBytesErr *http.MaxBytesError
 	if errors.As(err, &maxBytesErr) {
-		return e.NewHTTPErrorf(http.StatusRequestEntityTooLarge, "Upload is too large.")
+		return e.NewHTTPErrorf(
+			http.StatusRequestEntityTooLarge,
+			"The files are larger than %s in total.",
+			fileutil.FormatSize(maxBytesErr.Limit),
+		)
 	}
 	return e.NewHTTPErrorf(http.StatusBadRequest, "Malformed upload body.")
 }

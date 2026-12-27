@@ -62,7 +62,7 @@ func (qq *SSOSignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx
 		signInRateLimitWindow,
 		signInRateLimitPerIP,
 	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again shortly.")
+		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 
 	organizationID, err := qq.connectionService.OrganizationIDByEmail(ctx, ctx.VisitorCtx().MainTx, data.Email)

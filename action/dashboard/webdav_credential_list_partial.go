@@ -106,23 +106,38 @@ func (qq *WebDAVCredentialListPartial) Widget(
 		return nil, err
 	}
 
+	emptyState := &widget.EmptyState{
+		Icon:        widget.NewIcon("vpn_key"),
+		Headline:    widget.T("No WebDAV credentials yet."),
+		Description: widget.T("Create a device credential to upload or read files over WebDAV."),
+		Actions: []widget.IWidget{
+			&widget.Button{
+				Icon:  widget.NewIcon("add"),
+				Label: widget.T("Create WebDAV credential"),
+				HTMXAttrs: qq.actions.CreateWebDAVCredentialCmd.ModalLinkAttrs(
+					qq.actions.CreateWebDAVCredentialCmd.Data("", ""),
+				),
+			},
+		},
+	}
+	if len(credentials) == 0 {
+		isFiltered, err := ctx.MainCtx().MainTx.WebDAVCredential.Query().
+			Where(webdavcredential.AccountID(ctx.MainCtx().Account.ID)).
+			Exist(ctx)
+		if err != nil {
+			log.Println(err)
+			return nil, err
+		}
+		if isFiltered {
+			emptyState.Headline = widget.T("No credentials match the filter.")
+			emptyState.Description = nil
+		}
+	}
+
 	// ScrollableContent contains the empty state margin; directly inside the full-height
 	// container, the margin would collapse through it and cause overflow.
 	var content widget.IWidget = &widget.ScrollableContent{
-		Children: &widget.EmptyState{
-			Icon:        widget.NewIcon("vpn_key"),
-			Headline:    widget.T("No WebDAV credentials yet."),
-			Description: widget.T("Create a device credential to upload or read files over WebDAV."),
-			Actions: []widget.IWidget{
-				&widget.Button{
-					Icon:  widget.NewIcon("add"),
-					Label: widget.T("Create WebDAV credential"),
-					HTMXAttrs: qq.actions.CreateWebDAVCredentialCmd.ModalLinkAttrs(
-						qq.actions.CreateWebDAVCredentialCmd.Data("", ""),
-					),
-				},
-			},
-		},
+		Children: emptyState,
 	}
 	if len(credentials) > 0 {
 		content = qq.tabbedCredentials(ctx, req, data, credentials, destinations)
@@ -292,8 +307,11 @@ func (qq *WebDAVCredentialListPartial) credentialListItem(
 							credentialx.PublicID.String(),
 							0,
 						)),
-						HxConfirm: widget.T("Revoke this WebDAV credential?").String(ctx),
-						HxSwap:    "none",
+						HxConfirm: widget.Tf(
+							"Revoke «%s»? Its device will lose access immediately.",
+							credentialx.Label,
+						).String(ctx),
+						HxSwap: "none",
 					},
 				},
 			},

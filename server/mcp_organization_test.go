@@ -86,11 +86,11 @@ func TestMCPOrganization(t *testing.T) {
 	assertOrganizationUnchanged(t, client, fixture.fileID, before, notesBefore)
 	assertMCPToolErrorCode(t, client, "rename_file", map[string]any{
 		"file_id": fixture.fileID, "new_filename": "renamed.txt",
-	}, "invalid_input", "same")
+	}, "invalid_input", "not changed")
 	for _, name := range []string{".", "../escape.txt", "nested/name.txt"} {
 		assertMCPToolErrorCode(t, client, "rename_file", map[string]any{
 			"file_id": fixture.fileID, "new_filename": name,
-		}, "invalid_input", "filename")
+		}, "invalid_input", "not allowed")
 	}
 
 	assertMCPToolErrorCode(t, client, "move_file", map[string]any{
@@ -134,7 +134,7 @@ func TestMCPOrganization(t *testing.T) {
 	assertMCPToolErrorCode(t, client, "move_file", map[string]any{
 		"file_id": otherID, "destination_directory_id": dirB,
 		"filename": "other.txt", "new_directory_name": "new-child",
-	}, "invalid_input", "already exists")
+	}, "conflict", "already exists")
 	if got := callMCP(t, client, "get_file", map[string]any{"file_id": otherID}); got["parent_id"] != dirA {
 		t.Fatalf("failed child creation partially moved its file: %v", got)
 	}

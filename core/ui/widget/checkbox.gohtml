@@ -23,11 +23,17 @@
 						value="{{ .GetValue }}"
                         {{ if .IsRequired }}required{{ end }}
                         {{ if .IsChecked }}checked{{ end }}
+                        {{ if .SupportingText }}aria-describedby="{{ .GetID }}-supporting-text"{{ end }}
 				/>
 			</div>
 		</div>
 		<div class="text-on-surface">
             {{ render .GetContext .GetLabel }}
+			{{- with .SupportingText }}
+				<div id="{{ $.GetID }}-supporting-text" class="body-sm text-on-surface-variant">
+					{{- render $.GetContext . -}}
+				</div>
+			{{- end }}
 		</div>
 		<script defer>
 			(function () {

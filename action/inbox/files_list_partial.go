@@ -516,7 +516,7 @@ func (qq *FilesListPartial) fileListViewMenu(
 	}{
 		{filelistpreference.FileListColumnName, widget.T("Name")},
 		{filelistpreference.FileListColumnSource, widget.T("Source")},
-		{filelistpreference.FileListColumnOriginalFilename, widget.T("Original filename")},
+		{filelistpreference.FileListColumnOriginalFilename, widget.T("Filename")},
 		{filelistpreference.FileListColumnDocumentType, widget.T("Type")},
 		{filelistpreference.FileListColumnMetadata, widget.T("Metadata")},
 		{filelistpreference.FileListColumnDate, widget.T("Date")},

@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"reflect"
 	"regexp"
 	"strings"
 
@@ -182,21 +183,6 @@ func FormDataX[T any](
 	if !skipValidation {
 		// withRequiredStructEnabled becomes default in v11
 		validatorx := validator.New(validator.WithRequiredStructEnabled())
-		/*
-			enx := en.New()
-			dex := de.New()
-			translator := ut.New(enx, dex, enx)
-			// FIXME use from account
-			ctx.IsTenantCtx()
-			translatorx, _ := translator.GetTranslator(dex.Locale()) // found not checked because we have fallback
-
-			if err := en_translations.RegisterDefaultTranslations(validatorx, translatorx); err != nil {
-				log.Println(err)
-			}
-			// if err := de_translations.RegisterDefaultTranslations(validatorx, translatorx); err != nil {
-			// log.Println(err)
-			// }
-		*/
 
 		validationErrsUntyped := validatorx.Struct(data)
 		if validationErrsUntyped != nil {
@@ -208,22 +194,14 @@ func FormDataX[T any](
 			}
 
 			var validationErrs validator.ValidationErrors
-			if errors.As(validationErrsUntyped, &validationErrs) {
+			if errors.As(validationErrsUntyped, &validationErrs) && len(validationErrs) > 0 {
 				for _, erry := range validationErrs {
 					log.Printf("form validation failed: field=%s rule=%s", erry.StructField(), erry.Tag())
 				}
 
-				// TODO is it a good choice to only show first error?
-				//		more might be overwhelming, but is it guaranteed that the first one
-				//		is the most relevant?
-				/*
-					errMessage := wx.T("Form validation failed.").String(ctx)
-					if len(validationErrs) > 0 {
-						errMessage = validationErrs[0].Translate(translatorx)
-					}
-				*/
-
-				// return nil, e.NewHTTPErrorf(http.StatusBadRequest, errMessage)
+				// only the first error, which belongs to the topmost invalid field; more might
+				// be overwhelming
+				return nil, newFormValidationError(reflect.TypeOf(data).Elem(), validationErrs[0])
 			}
 
 			return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Form validation failed.")

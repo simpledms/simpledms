@@ -4,6 +4,7 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/ui/util"
 )
 
@@ -29,13 +30,24 @@ func (qq *ContextMenuWidget) Widget(ctx ctxx.Context, documentType *enttenant.Do
 		),
 	}
 
+	deleteConfirm := widget.Tf("Delete the document type «%s»?", documentType.Name)
+	fileCount := ctx.SpaceCtx().TTx.File.Query().
+		Where(file.DocumentTypeID(documentType.ID)).
+		CountX(ctx)
+	if fileCount > 0 {
+		deleteConfirm = widget.Tf(
+			"Delete the document type «%s»? It will be removed from all files that use it (%d). "+
+				"Their tags and field values stay.",
+			documentType.Name, fileCount,
+		)
+	}
 	deleteItem := &widget.MenuItem{
 		LeadingIcon: "delete",
 		Label:       widget.T("Delete"),
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost:    qq.actions.DeleteCmd.Endpoint(),
 			HxVals:    util.JSON(qq.actions.DeleteCmd.Data(documentType.ID)),
-			HxConfirm: widget.T("Delete this document type?").String(ctx),
+			HxConfirm: deleteConfirm.String(ctx),
 			HxSwap:    "none",
 			// HxTarget:  "#" + qq.actions.ListDir.WrapperID(),
 		},

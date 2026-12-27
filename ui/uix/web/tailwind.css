@@ -877,6 +877,19 @@ body {
 	}
 }
 
+/* A list item, card, or menu item shows the focus of the link or radio button it holds around its
+   whole surface: the outline of a link in it would be cut off, and a radio button is hidden. It
+   is drawn inside, since lists and menus clip what lies outside their items. */
+@layer components {
+  .js-focus-surface:is(:focus-visible, :has(.js-focus-proxy:focus-visible)) {
+    outline: 3px solid rgb(var(--md-sys-color-secondary));
+    outline-offset: -3px;
+  }
+  .js-focus-proxy:focus-visible {
+    outline: none;
+  }
+}
+
 /* A table on a pane, see Table. Its rows are spaced by 1px, in which the lines between them run. The
    lines are inset by the corner radius of the rows, so that they end where a hovered or selected
    row starts to round. Hover and selection color the cells instead of the row, whose background
@@ -973,6 +986,21 @@ body {
       background-image: linear-gradient(rgb(var(--row-content) / 0.1) 0 0);
     }
 
+    /* A shadow on the cells follows their rounded corners, which an outline of the row doesn't. */
+    & .js-table-row:has(.js-focus-proxy:focus-visible) > td {
+      --focus-color: rgb(var(--md-sys-color-secondary));
+      box-shadow: inset 0 3px var(--focus-color), inset 0 -3px var(--focus-color);
+
+      &:first-child {
+        box-shadow: inset 3px 0 var(--focus-color), inset 0 3px var(--focus-color),
+          inset 0 -3px var(--focus-color);
+      }
+      &:last-child {
+        box-shadow: inset -3px 0 var(--focus-color), inset 0 3px var(--focus-color),
+          inset 0 -3px var(--focus-color);
+      }
+    }
+
     & .js-table-narrow {
       display: none;
     }
@@ -994,6 +1022,9 @@ body {
         }
         & td:first-child {
           border-radius: var(--row-radius);
+        }
+        & .js-table-row:has(.js-focus-proxy:focus-visible) > td:first-child {
+          box-shadow: inset 0 0 0 3px var(--focus-color);
         }
         & .js-table-narrow {
           display: block;

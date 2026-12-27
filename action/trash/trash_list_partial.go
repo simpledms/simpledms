@@ -15,6 +15,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/entx"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
+	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/uix/route"
@@ -86,16 +87,10 @@ func (qq *TrashListPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 }
 
 func (qq *TrashListPartial) Widget(ctx ctxx.Context, data *TrashListPartialData) renderable.Renderable {
-	ctxWithDeleted := schema.SkipSoftDelete(ctx)
-
-	deletedFiles := ctx.TenantCtx().TTx.File.Query().
-		Where(
-			file.SpaceID(ctx.SpaceCtx().Space.ID),
-			file.DeletedAtNotNil(),
-			file.IsDirectory(false),
-		).
+	deletedFiles := qq.filesQuery(ctx).
+		WithDeleter().
 		Order(file.ByDeletedAt(sql.OrderDesc())).
-		AllX(ctxWithDeleted)
+		AllX(schema.SkipSoftDelete(ctx))
 
 	var listItems []widget.IWidget
 	for _, filex := range deletedFiles {
@@ -124,6 +119,7 @@ func (qq *TrashListPartial) Widget(ctx ctxx.Context, data *TrashListPartialData)
 			HxPost: qq.Endpoint(),
 			HxTrigger: event.HxTrigger(
 				event.FileRestored,
+				event.FileDeletedPermanently,
 			),
 			HxTarget: "#innerContent",
 			HxSwap:   "innerHTML",
@@ -131,53 +127,44 @@ func (qq *TrashListPartial) Widget(ctx ctxx.Context, data *TrashListPartialData)
 	}
 }
 
-func (qq *TrashListPartial) listItem(ctx ctxx.Context, filex *enttenant.File, isSelected bool) *widget.ListItem {
-	icon := widget.NewIcon("description")
-	headline := widget.Tu(filex.Name)
+func (qq *TrashListPartial) filesQuery(ctx ctxx.Context) *enttenant.FileQuery {
+	return ctx.TenantCtx().TTx.File.Query().
+		Where(
+			file.SpaceID(ctx.SpaceCtx().Space.ID),
+			file.DeletedAtNotNil(),
+			file.IsDirectory(false),
+		)
+}
 
-	if filex.IsDirectory {
-		icon = widget.NewIcon("folder")
-	} else {
-		filem := filemodel.NewFile(filex)
-		headline = widget.Tu(filem.FilenameInApp(ctx, false))
-	}
-
-	var deletedAt *widget.Text
-	if filex.DeletedAt.IsZero() {
-		if filex.IsDirectory {
-			deletedAt = widget.T("Folder deleted")
-		} else {
-			deletedAt = widget.T("Deleted")
-		}
-	} else {
-		deletedAtDate := timex.NewDate(filex.DeletedAt)
-		if filex.IsDirectory {
-			deletedAt = widget.Tf("Folder deleted: %s",
-				deletedAtDate.String(ctx.MainCtx().LanguageBCP47))
-		} else {
-			deletedAt = widget.Tf("Deleted: %s",
-				deletedAtDate.String(ctx.MainCtx().LanguageBCP47))
-		}
-	}
-
-	item := &widget.ListItem{
+func (qq *TrashListPartial) listItem(
+	ctx ctxx.Context,
+	filex *enttenant.File,
+	isSelected bool,
+) *widget.ListItem {
+	return &widget.ListItem{
 		RadioGroupName: "trashListRadioGroup",
 		RadioValue:     filex.PublicID.String(),
-		Leading:        icon.SmallPadding(),
-		Headline:       headline,
-		SupportingText: deletedAt,
+		Leading:        widget.NewIcon("description").SmallPadding(),
+		Headline:       widget.Tu(filemodel.NewFile(filex).FilenameInApp(ctx, false)),
+		SupportingText: qq.deletedText(ctx, filex),
 		IsSelected:     isSelected,
-	}
-
-	if !filex.IsDirectory {
-		item.ContextMenu = qq.actions.TrashContextMenuWidget.Widget(ctx, filex)
-		item.HTMXAttrs = widget.HTMXAttrs{
-			HxTarget:  "#details",
-			HxSwap:    "outerHTML",
-			HxGet:     route.TrashFile(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.PublicID.String()),
+		ContextMenu:    qq.actions.TrashContextMenuWidget.Widget(ctx, filex),
+		HTMXAttrs: widget.HTMXAttrs{
+			HxTarget: "#details",
+			HxSwap:   "outerHTML",
+			HxGet: route.TrashFile(
+				ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.PublicID.String(),
+			),
 			HxHeaders: autil.PreserveStateHeader(),
-		}
+		},
 	}
+}
 
-	return item
+func (qq *TrashListPartial) deletedText(ctx ctxx.Context, filex *enttenant.File) *widget.Text {
+	deletedAtDate := timex.NewDate(filex.DeletedAt)
+	deletedAt := deletedAtDate.String(ctx.MainCtx().LanguageBCP47)
+	if filex.Edges.Deleter == nil {
+		return widget.Tf("Deleted: %s", deletedAt)
+	}
+	return widget.Tf("Deleted: %s by %s", deletedAt, usermodel.NewUser(filex.Edges.Deleter).Name())
 }

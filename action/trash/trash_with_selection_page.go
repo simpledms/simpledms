@@ -9,6 +9,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
+	trashmodel "github.com/simpledms/simpledms/model/tenant/trash"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/uix/partial"
@@ -82,7 +83,7 @@ func (qq *TrashWithSelectionPage) widget(
 
 	listDetailLayout := &widget.ListDetailLayout{
 		Widget: widget.Widget[widget.ListDetailLayout]{ID: "trashLayout"},
-		AppBar: qq.appBar(ctx),
+		AppBar: qq.actions.TrashRootPage.appBar(ctx),
 		List:   qq.actions.TrashListPartial.Widget(ctx, qq.actions.TrashListPartial.Data(filex.Data.PublicID.String())),
 		Detail: filePreview,
 	}
@@ -94,23 +95,12 @@ func (qq *TrashWithSelectionPage) widget(
 	return mainLayout
 }
 
-func (qq *TrashWithSelectionPage) appBar(ctx ctxx.Context) *widget.AppBar {
-	return &widget.AppBar{
-		Leading:          widget.NewIcon("delete"),
-		LeadingAltMobile: partial.NewNavigationRailToggle(),
-		Title:            widget.T("Trash"),
-	}
-}
-
 func (qq *TrashWithSelectionPage) filePreview(
 	ctx ctxx.Context,
 	state *FileTabsPartialState,
 	filex *filemodel.File,
 ) *widget.DetailsWithSheet {
-	title := widget.T("Preview")
-	if ctx.SpaceCtx().Space.IsFolderMode {
-		title = widget.Tu(filex.Data.Name)
-	}
+	title := widget.Tu(filex.Data.Name)
 
 	fileDetailsSideSheet := qq.actions.FileDetailsSideSheetPartial.Widget(
 		ctx,
@@ -136,7 +126,7 @@ func (qq *TrashWithSelectionPage) filePreview(
 }
 
 func (qq *TrashWithSelectionPage) previewAppBar(ctx ctxx.Context, title *widget.Text, filex *filemodel.File) *widget.AppBar {
-	return &widget.AppBar{
+	appBar := &widget.AppBar{
 		Leading: &widget.IconButton{
 			Icon:    "close",
 			Tooltip: widget.T("Close preview"),
@@ -177,4 +167,12 @@ func (qq *TrashWithSelectionPage) previewAppBar(ctx ctxx.Context, title *widget.
 			},
 		},
 	}
+	if trashmodel.IsPermanentDeletionAllowed(ctx.TenantCtx().Tenant) {
+		appBar.Actions = append(appBar.Actions, &widget.IconButton{
+			Icon:      "delete_forever",
+			Tooltip:   widget.T("Delete permanently"),
+			HTMXAttrs: qq.actions.DeletePermanentlyCmd.HTMXAttrs(ctx, filex.Data),
+		})
+	}
+	return appBar
 }

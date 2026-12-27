@@ -27,7 +27,7 @@ func (qq *noteTools) listDocumentNotes(
 	input DocumentNoteListInput,
 ) (DocumentNoteListData, error) {
 	result := DocumentNoteListData{FileID: input.FileID, Notes: []DocumentNoteData{}}
-	if err := nilableMetadataReferenceError(input.FileID); err != nil {
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
 		return result, err
 	}
 	limit, err := pageLimit(input.Offset, input.Limit)
@@ -74,7 +74,10 @@ func (qq *noteTools) getDocumentNote(
 		length = *input.Length
 	}
 	if input.Offset < 0 || input.Offset > 1000000 || length < 1 || length > 50000 {
-		return DocumentNoteData{}, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid note text range.")
+		return DocumentNoteData{}, e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Offset must be from 0 to 1000000 and length from 1 to 50000 characters.",
+		)
 	}
 	doc, note, err := filemodel.NewDocumentNotes().Get(ctx, input.FileID, input.NoteID)
 	if err != nil {
@@ -144,7 +147,7 @@ func nilableDocumentNoteReferenceError(input DocumentNoteInput) error {
 
 func nilableDocumentNoteTextError(title, body string) error {
 	if utf8.RuneCountInString(title) > 300 || utf8.RuneCountInString(body) > 50000 {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Note title or body is too long.")
+		return e.NewHTTPErrorf(http.StatusBadRequest, "The title can have up to 300 characters and the body up to 50000.")
 	}
 	return nil
 }
@@ -155,7 +158,7 @@ func (qq *noteTools) createDocumentNote(
 	cred *entmain.MCPCredential,
 	input CreateDocumentNoteInput,
 ) (DocumentNoteData, error) {
-	if err := nilableMetadataReferenceError(input.FileID); err != nil {
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
 		return DocumentNoteData{}, err
 	}
 	if err := nilableDocumentNoteTextError(input.Title, input.Body); err != nil {

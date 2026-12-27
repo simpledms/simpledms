@@ -54,6 +54,8 @@ func (Tenant) Fields() []ent.Field {
 		// optional because done during in initialization
 		field.Bytes("x25519_identity_encrypted").Optional().Sensitive().GoType(entx.EncryptedX25519Identity{}),
 		field.Time("maintenance_mode_enabled_at").Optional().Nillable(),
+		// nil, the default, means that users can delete files in the Trash permanently
+		field.Time("permanent_deletion_disabled_at").Optional().Nillable(),
 
 		field.Time("initialized_at").Optional().Nillable(),
 		// TODO add retries, last try, etc.?

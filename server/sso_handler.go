@@ -593,7 +593,7 @@ func (qq *ssoHandler) allow(
 		if qq.sessionCheckRateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
 			return true
 		}
-		http.Error(rw, "Too many sign-in attempts. Please try again shortly.", http.StatusTooManyRequests)
+		http.Error(rw, "Too many sign-in attempts. Please try again in a minute.", http.StatusTooManyRequests)
 		return false
 	}
 	key := "sso-ip:" + clientNetwork(req)

@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -16,11 +17,11 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// The router turns every e.HTTPError into one error snackbar that auto-dismisses after the
-// default timeout, translated into the visitor's language, and into a JSON message for
+// The router turns every e.HTTPError into one error snackbar that auto-dismisses after 10
+// seconds, translated into the visitor's language, and into a JSON message for
 // clients that accept JSON.
 
-var defaultSnackbarTimeout = regexp.MustCompile(`simpledmsMountSnackbar\(\s*document\.getElementById\('[^']*'\),\s*5000\s*,\s*\)`)
+var errorSnackbarTimeout = regexp.MustCompile(`simpledmsMountSnackbar\(\s*document\.getElementById\('[^']*'\),\s*10000\s*,\s*\)`)
 
 func TestHTTPErrorSnackbarIsTranslatedForTxAndManualTxHandlers(t *testing.T) {
 	h := newActionTestHarness(t)
@@ -211,8 +212,8 @@ func assertErrorSnackbar(
 	if !strings.Contains(body, wantText) {
 		t.Fatalf("expected snackbar text %q, got: %s", wantText, body)
 	}
-	if !defaultSnackbarTimeout.MatchString(body) {
-		t.Fatalf("expected default auto-dismiss timeout of 5000 ms, got: %s", body)
+	if !errorSnackbarTimeout.MatchString(body) {
+		t.Fatalf("expected auto-dismiss timeout of 10000 ms, got: %s", body)
 	}
 }
 
@@ -229,8 +230,11 @@ func assertJSONErrorMessage(
 	if got := response.Header().Get("Content-Type"); got != "application/json" {
 		t.Fatalf("expected JSON content type, got %q", got)
 	}
-	want := `{"message":"` + wantMessage + `"}`
-	if got := response.Body.String(); got != want {
-		t.Fatalf("expected body %s, got %s", want, got)
+	var body struct{ Message string }
+	if err := json.Unmarshal(response.Body.Bytes(), &body); err != nil {
+		t.Fatalf("decode %s: %v", response.Body.String(), err)
+	}
+	if body.Message != wantMessage {
+		t.Fatalf("expected message %q, got %q", wantMessage, body.Message)
 	}
 }

@@ -69,7 +69,7 @@ func (qq *FilingService) FileInboxDocument(
 		filename = filex.Name
 	}
 	if filename == "." || filepath.Clean(filename) != filename || !filenamex.IsAllowed(filename) {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
+		return nil, filesystem.NewFilenameError()
 	}
 	if newDirectoryName == "" {
 		conflict, err := ctx.TenantCtx().TTx.File.Query().Where(

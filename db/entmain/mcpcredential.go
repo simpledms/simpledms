@@ -38,6 +38,8 @@ type MCPCredential struct {
 	CreatedAt time.Time `json:"created_at,omitempty"`
 	// RevokedAt holds the value of the "revoked_at" field.
 	RevokedAt *time.Time `json:"revoked_at,omitempty"`
+	// LastUsedAt holds the value of the "last_used_at" field.
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the MCPCredentialQuery when eager-loading is set.
 	Edges        MCPCredentialEdges `json:"edges"`
@@ -90,7 +92,7 @@ func (*MCPCredential) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullInt64)
 		case mcpcredential.FieldLabel, mcpcredential.FieldSecretHash:
 			values[i] = new(sql.NullString)
-		case mcpcredential.FieldCreatedAt, mcpcredential.FieldRevokedAt:
+		case mcpcredential.FieldCreatedAt, mcpcredential.FieldRevokedAt, mcpcredential.FieldLastUsedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -168,6 +170,13 @@ func (_m *MCPCredential) assignValues(columns []string, values []any) error {
 				_m.RevokedAt = new(time.Time)
 				*_m.RevokedAt = value.Time
 			}
+		case mcpcredential.FieldLastUsedAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field last_used_at", values[i])
+			} else if value.Valid {
+				_m.LastUsedAt = new(time.Time)
+				*_m.LastUsedAt = value.Time
+			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
 		}
@@ -239,6 +248,11 @@ func (_m *MCPCredential) String() string {
 	builder.WriteString(", ")
 	if v := _m.RevokedAt; v != nil {
 		builder.WriteString("revoked_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := _m.LastUsedAt; v != nil {
+		builder.WriteString("last_used_at=")
 		builder.WriteString(v.Format(time.ANSIC))
 	}
 	builder.WriteByte(')')

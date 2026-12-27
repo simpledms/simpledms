@@ -7,7 +7,7 @@
 		{{ if .HTMXAttrs.IsPageLink }}<a{{ else }}<button{{ end }}
 				class="flex center-aligned size-12 rounded-full cursor-pointer"
 				data-tooltip="{{ render .GetContext .Tooltip }}"
-				{{ with .Label }}aria-label="{{ render $.GetContext . }}"{{ end }}
+				{{ with .GetAccessibleName }}aria-label="{{ render $.GetContext . }}"{{ end }}
 				{{ if .IsToggle }}
 					id="{{ .GetID }}-button"
 					aria-pressed="{{ .IsSelected }}"
@@ -28,7 +28,7 @@
 		>
 			{{/* Standard icon buttons use the same color role for the icon and its state layer. */}}
 			<div class="{{ if .IsSelected }}state-layer-primary text-primary{{ else }}state-layer-on-surface-variant text-on-surface-variant{{ end }} flex center-aligned size-10!">
-				<i class="size-6 material-symbols-outlined {{ if .IsSelected }}fill{{ end }}">{{ .Icon }}</i>
+				<i aria-hidden="true" class="size-6 material-symbols-outlined {{ if .IsSelected }}fill{{ end }}">{{ .Icon }}</i>
 			</div>
 
 			{{ render .GetContext .Children }}
@@ -55,11 +55,21 @@
 							menu.hidePopover();
 						}, 1)
 					}
-					menu.addEventListener('toggle', (e) => {
+					let closeOnEscape = (e) => {
+						if (e.key !== 'Escape') return;
+						e.preventDefault();
+						e.stopPropagation();
+						menu.hidePopover();
+						elem.querySelector('[popovertarget]').focus();
+					}
+					{{/* synchronous unlike toggle: Escape must work immediately after opening */}}
+					menu.addEventListener('beforetoggle', (e) => {
 						if (e.newState === 'open') {
+							document.addEventListener('keydown', closeOnEscape, true);
 							document.addEventListener('click', closePopover, true);
 							document.addEventListener('contextmenu', closePopover, true); // right click
 						} else {
+							document.removeEventListener('keydown', closeOnEscape, true);
 							document.removeEventListener('click', closePopover, true);
 							document.removeEventListener('contextmenu', closePopover, true);
 						}

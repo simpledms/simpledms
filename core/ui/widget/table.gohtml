@@ -41,7 +41,7 @@
 		{{ if .ContextMenu }}data-context-menu{{ end }}
 		class="js-table-row {{ if .IsSelected }}js-table-row-selected{{ end }} {{ if .HTMXAttrs.IsLink }}cursor-pointer{{ else if .ContextMenu }}cursor-context-menu{{ end }}"
 		{{ if .IsSelectable }}onclick="window.simpledmsSelectTableRow(this)"{{ end }}
-		{{ template "HTMXAttrs" .HTMXAttrs }}>
+		{{ template "HTMXAttrs" (.HTMXAttrs.WithRole "row") }}>
 		{{ range $index, $cell := .Cells }}
 			<td class="{{ if eq $index 0 }}body-lg{{ else }}body-md{{ end }} {{ if $cell.IsEndAligned }}text-right tabular-nums{{ end }}"
 				{{ if gt $cell.ColSpan 0 }}colspan="{{ $cell.ColSpan }}"{{ end }}>
@@ -51,7 +51,13 @@
 						<div class="js-table-secondary flex shrink-0">{{ render $.GetContext . }}</div>
 					{{ end }}
 					<div class="min-w-0 grow">
-						<div class="truncate">{{ render $.GetContext $cell.Child }}</div>
+						<div class="truncate">
+							{{- if and (eq $index 0) $.HTMXAttrs.IsPageLink -}}
+								<a class="js-focus-proxy" {{ template "rowLinkAttrs" $.HTMXAttrs }}>{{ render $.GetContext $cell.Child }}</a>
+							{{- else -}}
+								{{ render $.GetContext $cell.Child }}
+							{{- end -}}
+						</div>
 						{{ with $cell.NarrowSupportingText }}
 							<div class="js-table-narrow js-table-secondary body-sm truncate">{{ render $.GetContext . }}</div>
 						{{ end }}

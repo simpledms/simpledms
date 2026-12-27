@@ -165,7 +165,7 @@ func (qq *FilterTabsPartial) badge(
 		count = len(state.FileTypes)
 		changedEvent = event.FileTypeFilterChanged
 	case filterTabFields:
-		count = len(state.PropertyValues)
+		count = state.PropertyFilterCount()
 		changedEvent = event.PropertyFilterChanged
 	case filterTabTags:
 		count = len(state.CheckedTagIDs)

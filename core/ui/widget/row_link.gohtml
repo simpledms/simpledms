@@ -1,0 +1,4 @@
+{{- /* gotype: github.com/simpledms/simpledms/core/ui/widget.HTMXAttrs */ -}}
+{{/* The attributes of the link inside a list item, table row, or card that loads its target on click;
+	the element with the HTMX attributes sends the request. */}}
+{{- define "rowLinkAttrs" }}href="{{ .GetHxGet }}" hx-boost="false" draggable="false" onclick="window.simpledmsFollowRowLink(event)"{{ end }}

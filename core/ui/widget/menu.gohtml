@@ -47,7 +47,7 @@
 			an IconButton), so they also get keyboard activation. Listeners on the menu replace
 			a script per item. */}}
 			hx-on:click="event.stopPropagation()"
-			hx-on:keydown="if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-menu-option][tabindex]')) { event.preventDefault(); event.target.click(); }"
+			hx-on:keydown="window.simpledmsHandleMenuKey(event)"
 			hx-ext="morph">
 		{{/* if flex is set on <menu> it is rendered always independent of popover open or not */}}
 		<div class="flex flex-col"{{ if .LazyItems }} {{ template "HTMXAttrs" .GetLazyItemsHTMXAttrs }}{{ end }}>

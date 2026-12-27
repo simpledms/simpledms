@@ -47,14 +47,14 @@ func (qq *PasskeySignInBeginCmd) Handler(rw httpx.ResponseWriter, req *httpx.Req
 		passkeyBeginRateLimitWindow,
 		passkeyBeginRateLimitPerIP,
 	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again shortly.")
+		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again in a minute.")
 	}
 	if !qq.requestRateLimiter.Allow(
 		"passkey-begin-global",
 		passkeyBeginRateLimitWindow,
 		passkeyBeginRateLimitGlobal,
 	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again shortly.")
+		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again in a minute.")
 	}
 
 	result, err := qq.passkeyService.BeginDiscoverableSignIn(ctx, req)

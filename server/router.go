@@ -191,8 +191,29 @@ func (qq *Router) registerSignInPage(handlerFn handlerFn) {
 			qq.wrapTx(handlerFn, true)(rw, req)
 			return
 		}
-		rw.WriteHeader(http.StatusNotFound)
+		qq.handleNotFound(rw, req)
 	})
+}
+
+func (qq *Router) handleNotFound(rw http.ResponseWriter, req *http.Request) {
+	if !isPageVisit(req) {
+		rw.WriteHeader(http.StatusNotFound)
+		return
+	}
+	mainTx, err := qq.mainDB.Tx(req.Context(), true)
+	if err != nil {
+		log.Println(err)
+		rw.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	defer rollbackResponseTransaction(mainTx)
+	qq.renderError(
+		httpx.NewResponseWriter(rw),
+		httpx.NewRequest(req),
+		qq.newVisitorContext(req, mainTx),
+		http.StatusNotFound,
+		"Page not found.",
+	)
 }
 
 // RegisterPublicPage registers a page that is reachable with and without being signed in.
@@ -546,18 +567,49 @@ func (qq *Router) handleManualError(
 ) {
 	var httpErr *e.HTTPError
 	if errors.As(err, &httpErr) {
-		rw.WriteHeader(httpErr.StatusCode())
-		rw.AddRenderables(
-			wx.NewSnackbarf(httpErr.MessageFormat(), httpErr.MessageArgs()...).SetIsError(true),
+		qq.renderError(
+			rw, req, ctx, httpErr.StatusCode(), httpErr.MessageFormat(), httpErr.MessageArgs()...,
 		)
 	} else {
 		log.Printf("request failed: %T", err)
-		rw.WriteHeader(http.StatusInternalServerError)
-		rw.AddRenderables(wx.NewSnackbarf(unexpectedErrorMessage).SetIsError(true))
+		qq.renderError(rw, req, ctx, http.StatusInternalServerError, unexpectedErrorMessage)
 	}
-	if renderErr := qq.infra.Renderer().Render(rw, ctx); renderErr != nil {
-		log.Println(renderErr)
+}
+
+// renderError shows the message as snackbar on the current page, or as a page of its own if the
+// browser opens the URL directly and has no page that could show a snackbar.
+func (qq *Router) renderError(
+	rw httpx.ResponseWriter,
+	req *httpx.Request,
+	ctx ctxx.Context,
+	statusCode int,
+	messageFormat string,
+	messageArgs ...any,
+) {
+	if isPageVisit(req.Request) {
+		// Set explicitly because the header is written before the content type can be detected.
+		rw.Header().Set("Content-Type", "text/html; charset=utf-8")
+		rw.WriteHeader(statusCode)
+		page := newErrorPage(ctx, wx.Tf(messageFormat, messageArgs...))
+		if err := qq.infra.Renderer().Render(rw, ctx, page); err != nil {
+			log.Println(err)
+		}
+		return
 	}
+
+	rw.WriteHeader(statusCode)
+	rw.AddRenderables(wx.NewSnackbarf(messageFormat, messageArgs...).SetIsError(true))
+	if err := qq.infra.Renderer().Render(rw, ctx); err != nil {
+		log.Println(err)
+	}
+}
+
+func isPageVisit(req *http.Request) bool {
+	destination := req.Header.Get("Sec-Fetch-Dest")
+	return req.Method == http.MethodGet &&
+		req.Header.Get("HX-Request") == "" &&
+		(destination == "" || destination == "document") &&
+		strings.Contains(req.Header.Get("Accept"), "text/html")
 }
 
 func isTWARequest(req *http.Request) bool {
@@ -620,21 +672,20 @@ func (qq *Router) handleError(
 			} else {
 				errx = entTenantCErr.Unwrap()
 			}
-			var sqlErr *sqlite3.Error // was *sqlite.Error
+			var sqlErr sqlite3.Error // a value, the driver doesn't return a pointer
 			if errors.As(errx, &sqlErr) {
 				switch sqlErr.ExtendedCode { // has Code and ExtendedCode
 				// case sqlitelib.SQLITE_CONSTRAINT_UNIQUE:
 				case sqlite3.ErrConstraintUnique:
-					// TODO good error message?
 					entErr = e.NewHTTPErrorf(
 						http.StatusBadRequest,
-						"A similar entity already exists.",
+						"An entry with this name already exists.",
 					)
 				// case sqlitelib.SQLITE_CONSTRAINT_FOREIGNKEY:
 				case sqlite3.ErrConstraintForeignKey:
 					entErr = e.NewHTTPErrorf(
 						http.StatusBadRequest,
-						"Cannot delete an entity still in use.",
+						"This entry is still in use and cannot be deleted.",
 					)
 				}
 				/*
@@ -656,7 +707,7 @@ func (qq *Router) handleError(
 				log.Printf("unhandled database constraint: %T", errx)
 				entErr = e.NewHTTPErrorf(
 					http.StatusInternalServerError,
-					"A database constraint violation happened. Please contact the support.",
+					"The changes could not be saved. Please contact support.",
 				)
 			}
 		}
@@ -679,46 +730,39 @@ func (qq *Router) handleError(
 		}
 	}
 
-	shouldRenderError := true
 	if strings.Contains(req.Header.Get("Accept"), "application/json") {
 		statusCode := http.StatusInternalServerError
 		message := unexpectedErrorMessage
+		localizedMessage := wx.T(unexpectedErrorMessage)
 		if isHTTPErr {
 			statusCode = httpErr.StatusCode()
 			message = httpErr.Message()
+			localizedMessage = wx.Tf(httpErr.MessageFormat(), httpErr.MessageArgs()...)
 		} else {
 			log.Printf("request failed: %T", err)
 		}
 
+		// message stays English for API clients, localizedMessage is for scripts of the user
+		// interface, such as passkey.js
 		data, err := json.Marshal(struct {
-			Message string `json:"message"`
+			Message          string `json:"message"`
+			LocalizedMessage string `json:"localizedMessage"`
 		}{
-			Message: message,
+			Message:          message,
+			LocalizedMessage: localizedMessage.String(ctx),
 		})
 		if err != nil {
 			log.Println(err)
 		}
 		rw.Header().Set("Content-Type", "application/json")
 		rw.WriteData(data, statusCode)
-		shouldRenderError = false
 	} else if isHTTPErr {
-		rw.WriteHeader(httpErr.StatusCode())
-		rw.AddRenderables(
-			wx.NewSnackbarf(httpErr.MessageFormat(), httpErr.MessageArgs()...).SetIsError(true),
+		qq.renderError(
+			rw, req, ctx, httpErr.StatusCode(), httpErr.MessageFormat(), httpErr.MessageArgs()...,
 		)
 	} else {
 		log.Printf("request failed: %T", err)
-		rw.WriteHeader(http.StatusInternalServerError)
-		rw.AddRenderables(wx.NewSnackbarf(unexpectedErrorMessage).SetIsError(true))
-	}
-
-	if shouldRenderError {
-		// render error messages in snackbars, no RenderX because of rollback
-		err = qq.infra.Renderer().Render(rw, ctx)
-		if err != nil {
-			log.Println(err)
-			// no return, rollback is important
-		}
+		qq.renderError(rw, req, ctx, http.StatusInternalServerError, unexpectedErrorMessage)
 	}
 
 	if err := mainTx.Rollback(); err != nil {
@@ -747,13 +791,13 @@ func (qq *Router) context(
 	if err != nil {
 		log.Println(err)
 		if errors.Is(err, ErrSessionNotFound) {
-			target := "/"
 			if qq.visitorOnlyPatterns[req.Pattern] {
 				// The cookie is gone, so the bookmarked page opens now.
-				target = req.URL.RequestURI()
+				http.Redirect(rw, req.Request, req.URL.RequestURI(), http.StatusSeeOther)
+				return visitorCtx, nil, true, nil
 			}
-			http.Redirect(rw, req.Request, target, http.StatusSeeOther)
-			return visitorCtx, nil, true, nil
+			isRedirected, err := redirectToSignIn(rw, req)
+			return visitorCtx, nil, isRedirected, err
 		}
 		return visitorCtx, nil, false, err
 	}
@@ -763,8 +807,8 @@ func (qq *Router) context(
 			return visitorCtx, nil, false, nil
 		} else {
 			// no cookie set
-			http.Redirect(rw, req.Request, "/", http.StatusSeeOther)
-			return visitorCtx, nil, true, nil
+			isRedirected, err := redirectToSignIn(rw, req)
+			return visitorCtx, nil, isRedirected, err
 		}
 	}
 	if qq.isVisitorOnly(req.Request) {
@@ -862,6 +906,24 @@ func (qq *Router) context(
 	// resolver used by non-browser callers. Space.Policy enforces Space access.
 	ctx, err := execution.NewScopeResolver().Resolve(mainCtx, tenantTx, tenantx, spaceID, isReadOnly)
 	return ctx, tenantTx, false, err
+}
+
+// redirectToSignIn handles a request without a valid Session. HTMX follows a redirect without
+// telling the user, so a form would close as if it had been saved; it gets an error instead,
+// which keeps what the user entered.
+func redirectToSignIn(rw httpx.ResponseWriter, req *httpx.Request) (bool, error) {
+	if req.Header.Get("HX-Request") == "" {
+		http.Redirect(rw, req.Request, "/", http.StatusSeeOther)
+		return true, nil
+	}
+	if req.Method == http.MethodGet {
+		rw.Header().Set("HX-Redirect", "/")
+		return true, nil
+	}
+	return false, e.NewHTTPErrorf(
+		http.StatusUnauthorized,
+		"Your session has expired. Please reload the page and sign in again.",
+	)
 }
 
 // redirectToSSOSessionCheck lets the provider confirm the user of an SSO session regularly, so

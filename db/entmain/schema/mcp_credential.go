@@ -31,6 +31,7 @@ func (MCPCredential) Fields() []ent.Field {
 		field.String("secret_hash").Sensitive().Immutable(),
 		field.Time("created_at").Default(time.Now).Immutable(),
 		field.Time("revoked_at").Optional().Nillable(),
+		field.Time("last_used_at").Optional().Nillable(),
 	}
 }
 

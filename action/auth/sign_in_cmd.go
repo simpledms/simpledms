@@ -67,7 +67,7 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 		signInRateLimitWindow,
 		signInRateLimitPerIP,
 	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again shortly.")
+		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 
 	// not perfect, a real user can be locked out...
@@ -76,7 +76,7 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 		signInRateLimitWindow,
 		signInRateLimitPerEmail,
 	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again shortly.")
+		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 
 	// not checked if tenant is already initialized because tenant is independent of user;

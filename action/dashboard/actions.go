@@ -33,6 +33,8 @@ type Actions struct {
 	OrganizationSettingsPage          *OrganizationSettingsPage
 	OrganizationUsagePage             *OrganizationUsagePage
 	ToggleTenantPasskeyEnforcementCmd *ToggleTenantPasskeyEnforcementCmd
+	RenameOrganizationCmd             *RenameOrganizationCmd
+	SetPermanentDeletionCmd           *SetPermanentDeletionCmd
 	SaveSSOConnectionCmd              *SaveSSOConnectionCmd
 	ToggleSSORequirementCmd           *ToggleSSORequirementCmd
 	DeleteSSOConnectionCmd            *DeleteSSOConnectionCmd
@@ -80,6 +82,8 @@ func NewActions(
 		OrganizationSettingsPage:          NewOrganizationSettingsPage(infra, actions),
 		OrganizationUsagePage:             NewOrganizationUsagePage(infra),
 		ToggleTenantPasskeyEnforcementCmd: NewToggleTenantPasskeyEnforcementCmd(infra, actions),
+		RenameOrganizationCmd:             NewRenameOrganizationCmd(infra, actions),
+		SetPermanentDeletionCmd:           NewSetPermanentDeletionCmd(infra, actions),
 		SaveSSOConnectionCmd:              NewSaveSSOConnectionCmd(infra, actions, connectionService),
 		ToggleSSORequirementCmd:           NewToggleSSORequirementCmd(infra, actions, connectionService),
 		DeleteSSOConnectionCmd:            NewDeleteSSOConnectionCmd(infra, actions, connectionService),

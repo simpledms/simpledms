@@ -78,7 +78,7 @@ func (qq *FileMetadataPartial) Widget(ctx ctxx.Context, data *FileMetadataPartia
 		})
 	}
 
-	appendTime("Created at", filex.Data.CreatedAt)
+	appendTime("Uploaded at", filex.Data.CreatedAt)
 	if filex.Data.ModifiedAt != nil {
 		appendTime("Modified at", *filex.Data.ModifiedAt)
 	}

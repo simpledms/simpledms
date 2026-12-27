@@ -49,15 +49,15 @@ func NewHandler(config Config) *Handler {
 	registerRead(server, handler, "get_file", "Read a live file's metadata.", documents.getFile)
 	registerRead(
 		server, handler, "read_file_text",
-		"Read bounded existing OCR text, as markdown with tables when available.",
+		"Read bounded existing OCR text, as markdown with tables when available. Without text, unavailable_reason says why.",
 		documents.readText,
 	)
 	registerRead(
-		server, handler, "download_file", "Read original bytes as a bounded base64 chunk.",
+		server, handler, "download_file", "Read original bytes as a base64 chunk of at most 1 MiB.",
 		documents.downloadFile,
 	)
 	registerStorageWrite(
-		server, handler, "upload_file", "Upload one document into Inbox.", documents.uploadFile,
+		server, handler, "upload_file", "Upload one document into Inbox, at most 10 MiB.", documents.uploadFile,
 	)
 	registerRead(server, handler, "list_tags", "List existing Tags.", metadata.listTags)
 	registerRead(server, handler, "list_properties", "List existing fields.", metadata.listProperties)
@@ -217,7 +217,7 @@ func (qq *Handler) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 		scheme = "https"
 	}
 	if !qq.config.DevMode && scheme != "https" {
-		rw.WriteHeader(http.StatusForbidden)
+		http.Error(rw, "HTTPS is required.", http.StatusForbidden)
 		return
 	}
 	if origin := req.Header.Get("Origin"); origin != "" {
@@ -357,12 +357,14 @@ func registerTool[I, O any](
 	fn func(context.Context, *ctxx.SpaceContext, *entmain.MCPCredential, I) (O, error),
 ) {
 	closedWorld := false
+	isDestructive := !isReadOnly && !isAdditiveTool(name)
 	sdk.AddTool(server, &sdk.Tool{
 		Name:        name,
 		Description: description,
 		Annotations: &sdk.ToolAnnotations{
-			ReadOnlyHint:  isReadOnly,
-			OpenWorldHint: &closedWorld,
+			ReadOnlyHint:    isReadOnly,
+			DestructiveHint: &isDestructive,
+			OpenWorldHint:   &closedWorld,
 		},
 	}, func(ctx context.Context, req *sdk.CallToolRequest, input I) (*sdk.CallToolResult, O, error) {
 		var output O
@@ -393,6 +395,17 @@ func registerTool[I, O any](
 		}
 		return nil, output, nil
 	})
+}
+
+// isAdditiveTool reports whether a write tool only adds something. Clients may ask for
+// confirmation before all other writes.
+func isAdditiveTool(name string) bool {
+	for _, prefix := range []string{"assign_", "create_", "import_", "upload_"} {
+		if strings.HasPrefix(name, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 func safeError(err error) error {

@@ -7,6 +7,7 @@ import (
 
 	"entgo.io/ent/dialect/sql"
 
+	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
@@ -131,7 +132,7 @@ func fileTableAttributeValueFor(
 ) *fileTableAttributeValue {
 	if attributex.Type == attributetype.Field && attributex.Edges.Property != nil {
 		return &fileTableAttributeValue{
-			label: attributex.Edges.Property.Name,
+			label: autil.PropertyLabel(attributex.Edges.Property),
 			value: propertyValues[fileID][attributex.PropertyID],
 		}
 	}
@@ -315,12 +316,13 @@ func fileTableProperties(ctx ctxx.Context, fileIDs []int64, propertyIDs []int64)
 		if result[assignment.FileID] == nil {
 			result[assignment.FileID] = map[int64]string{}
 		}
-		result[assignment.FileID][assignment.PropertyID] = fileTablePropertyValue(ctx, assignment)
+		result[assignment.FileID][assignment.PropertyID] = FilePropertyValueText(ctx, assignment)
 	}
 	return result
 }
 
-func fileTablePropertyValue(ctx ctxx.Context, assignment *enttenant.FilePropertyAssignment) string {
+// FilePropertyValueText requires that the property of the assignment is loaded.
+func FilePropertyValueText(ctx ctxx.Context, assignment *enttenant.FilePropertyAssignment) string {
 	switch assignment.Edges.Property.Type {
 	case fieldtype.Text:
 		return assignment.TextValue

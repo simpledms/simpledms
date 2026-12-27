@@ -64,7 +64,7 @@ func (qq *FileTableColumns) Columns() []*widget.TableColumn {
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnOriginalFilename) {
 		columns = append(columns, &widget.TableColumn{
-			Label: widget.T("Original filename"),
+			Label: widget.T("Filename"),
 			Width: "14rem",
 		})
 	}
@@ -101,7 +101,7 @@ func (qq *FileTableColumns) Columns() []*widget.TableColumn {
 	}
 	for _, propertyx := range qq.propertyColumns {
 		columns = append(columns, &widget.TableColumn{
-			Label: widget.Tu(propertyx.Name),
+			Label: widget.Tu(autil.PropertyLabel(propertyx)),
 			Width: "10rem",
 		})
 	}
@@ -134,8 +134,12 @@ func (qq *FileTableColumns) Cells(
 		hasData = true
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnSource) {
-		cells = append(cells, &widget.TableCell{Child: autil.FileSourceLabel(filex.Source)})
-		hasData = true
+		if filex.IsDirectory {
+			addCell("")
+		} else {
+			cells = append(cells, &widget.TableCell{Child: autil.FileSourceLabel(filex.Source)})
+			hasData = true
+		}
 	}
 	if qq.preferences.HasBuiltInColumn(filelistpreference.FileListColumnOriginalFilename) {
 		addCell(filex.Name)

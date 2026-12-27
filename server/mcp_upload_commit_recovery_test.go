@@ -48,7 +48,7 @@ func TestMCPUploadEnforcesTenantStorageQuotaAndRecoversAfterUsageIsCleared(t *te
 		t.Fatal(marshalErr)
 	}
 	if !strings.Contains(string(payload), "invalid_input") ||
-		!strings.Contains(string(payload), "Storage limit reached") {
+		!strings.Contains(string(payload), "not enough storage left") {
 		t.Fatalf("quota error = %s", payload)
 	}
 	if count := f.db.ReadOnlyConn.File.Query().Where(file.Name("quota-rejected.txt")).CountX(

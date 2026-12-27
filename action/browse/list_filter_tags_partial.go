@@ -103,7 +103,7 @@ func (qq *ListFilterTagsPartial) Widget(
 
 		// TODO indicate if a composed tag, by color?
 		chip := &widget.FilterChip{
-			Label:       widget.Tf(tagx.Name),
+			Label:       widget.Tu(tagx.Name),
 			LeadingIcon: icon,
 			IsChecked:   slices.Contains(checkedTagIDs, int(tagx.ID)), // TODO cast okay?
 			HTMXAttrs: widget.HTMXAttrs{

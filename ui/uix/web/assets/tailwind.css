@@ -218,6 +218,17 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
   .absolute {
     position: absolute;
   }
@@ -417,6 +428,9 @@
   .block {
     display: block;
   }
+  .contents {
+    display: contents;
+  }
   .flex {
     display: flex;
   }
@@ -453,6 +467,23 @@
     }
     &:active, .group:active & {
       background-color: rgb(var(--md-sys-color-inverse-primary) / 0.10);
+    }
+  }
+  .state-layer-on-error-container {
+    height: inherit;
+    width: inherit;
+    border-radius: inherit;
+    overflow: auto;
+    @media (hover: hover) {
+      &:hover, .group:hover & {
+        background-color: rgb(var(--md-sys-color-on-error-container) / 0.08);
+      }
+    }
+    &:focus, &:focus-within, .group:focus &, .group:focus-within & {
+      background-color: rgb(var(--md-sys-color-on-error-container) / 0.10);
+    }
+    &:active, .group:active & {
+      background-color: rgb(var(--md-sys-color-on-error-container) / 0.10);
     }
   }
   .state-layer-on-primary-container {
@@ -647,9 +678,6 @@
   }
   .max-h-14 {
     max-height: calc(var(--spacing) * 14);
-  }
-  .max-h-\[4\.25rem\] {
-    max-height: 4.25rem;
   }
   .max-h-\[inherit\] {
     max-height: inherit;
@@ -1215,6 +1243,9 @@
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
   }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
@@ -3385,6 +3416,13 @@ body {
   }
 }
 @layer components {
+  .js-focus-surface:is(:focus-visible, :has(.js-focus-proxy:focus-visible)) {
+    outline: 3px solid rgb(var(--md-sys-color-secondary));
+    outline-offset: -3px;
+  }
+  .js-focus-proxy:focus-visible {
+    outline: none;
+  }
   .js-table {
     container: table / inline-size;
     --row-radius: 1rem;
@@ -3466,6 +3504,16 @@ body {
     & .js-table-row.cursor-pointer:is(:focus-within, :active) > td {
       background-image: linear-gradient(rgb(var(--row-content) / 0.1) 0 0);
     }
+    & .js-table-row:has(.js-focus-proxy:focus-visible) > td {
+      --focus-color: rgb(var(--md-sys-color-secondary));
+      box-shadow: inset 0 3px var(--focus-color), inset 0 -3px var(--focus-color);
+      &:first-child {
+        box-shadow: inset 3px 0 var(--focus-color), inset 0 3px var(--focus-color), inset 0 -3px var(--focus-color);
+      }
+      &:last-child {
+        box-shadow: inset -3px 0 var(--focus-color), inset 0 3px var(--focus-color), inset 0 -3px var(--focus-color);
+      }
+    }
     & .js-table-narrow {
       display: none;
     }
@@ -3485,6 +3533,9 @@ body {
         }
         & td:first-child {
           border-radius: var(--row-radius);
+        }
+        & .js-table-row:has(.js-focus-proxy:focus-visible) > td:first-child {
+          box-shadow: inset 0 0 0 3px var(--focus-color);
         }
         & .js-table-narrow {
           display: block;

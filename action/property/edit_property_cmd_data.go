@@ -5,5 +5,5 @@ type EditPropertyCmdData struct {
 	Name       string `validate:"required"`
 	// don't allow to change type because that would mess with (corrupt)
 	// values if already assigned to files
-	Unit string // TODO show only for Types where it makes sense
+	Unit string `form_supporting_text:"For numbers and amounts, for example km or CHF"`
 }

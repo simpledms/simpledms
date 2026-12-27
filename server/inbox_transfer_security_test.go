@@ -258,7 +258,7 @@ func TestInboxTransferHTTPRechecksAuthorizationAfterDialogSelection(t *testing.T
 			rr := request(h.actions.Inbox.TransferFileCmd.Endpoint(), form)
 			if revocation == "tenant membership" {
 				// Losing the only active tenant membership invalidates the Session.
-				if rr.Code != http.StatusSeeOther || rr.Header().Get("Location") != "/" {
+				if rr.Code != http.StatusUnauthorized {
 					t.Fatalf("revoked tenant Session: %d %v %s",
 						rr.Code, rr.Header(), rr.Body.String())
 				}

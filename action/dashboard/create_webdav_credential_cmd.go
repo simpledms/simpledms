@@ -186,7 +186,7 @@ func (qq *CreateWebDAVCredentialCmd) FormHandler(
 				DefaultValue: data.Label,
 			},
 			&widget.TextField{
-				Label:          widget.T("Secret length"),
+				Label:          widget.T("Secret length (characters)"),
 				SupportingText: widget.T("Reduce the secret length only if your device limits the maximum password length."),
 				Name:           "SecretLength",
 				Type:           "number",

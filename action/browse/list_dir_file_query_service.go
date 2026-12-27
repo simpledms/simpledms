@@ -47,7 +47,8 @@ func (qq *ListDirFileQueryService) Query(
 
 	// TODO find a better solution; not really robust
 	if ctx.SpaceCtx().Space.IsFolderMode && state.DocumentTypeID == 0 &&
-		len(state.CheckedTagIDs) == 0 && len(state.FileTypes) == 0 && state.SearchQuery == "" {
+		len(state.CheckedTagIDs) == 0 && state.PropertyFilterCount() == 0 &&
+		len(state.FileTypes) == 0 && state.SearchQuery == "" {
 		state.IsRecursive = false
 		state.HideDirectories = false
 	} else {

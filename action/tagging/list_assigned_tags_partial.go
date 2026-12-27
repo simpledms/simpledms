@@ -159,7 +159,7 @@ func (qq *ListAssignedTagsPartial) Chips(
 			Widget: widget.Widget[widget.Chip]{
 				ID: chipID,
 			},
-			Label: widget.T(tagging.NewTag(tagx).String()),
+			Label: widget.Tu(tagging.NewTag(tagx).String()),
 			Trailing: (&widget.Button{
 				Icon: widget.NewIcon("close"),
 				HTMXAttrs: widget.HTMXAttrs{

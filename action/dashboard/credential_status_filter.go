@@ -147,7 +147,13 @@ func newCredentialStatusFilterChip(
 						"_appendQueryParamSliceValue('credential_status', '" +
 						credentialStatusActive + "'); } " +
 						"_appendQueryParamSliceValue('credential_status', '" + status + "'); " +
-						"} else { _deleteQueryParamSliceValue('credential_status', '" + status + "'); } " +
+						"} else { _deleteQueryParamSliceValue('credential_status', '" + status + "'); " +
+						// Without a selection, the list shows active credentials.
+						"const chips = [...this.closest('dialog')" +
+						".querySelectorAll('[name=CredentialStatusValues]')]; " +
+						"if (!chips.some(chip => chip.checked)) { " +
+						"chips.find(chip => chip.value === '" + credentialStatusActive +
+						"').checked = true; } } " +
 						"this.dispatchEvent(new CustomEvent('" +
 						changedEvent.String() + "', { bubbles: true }))",
 				),

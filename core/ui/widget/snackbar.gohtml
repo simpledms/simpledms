@@ -33,15 +33,20 @@
 	{{ $ctx := .GetContext }}
 	<div id="{{ .GetID }}" hx-swap-oob="beforeend:dialog[open]:first-child.js-dialog:not(:has(dialog[open].js-dialog)),body:not(:has(dialog[open].js-dialog))">
 		{{/* snackbar class is used as selector */}}
-		<div popover="manual" class="js-snackbar bottom-24 flex top-auto group mx-auto left-4 right-4 max-w-md
-	bg-inverse-surface drop-shadow rounded-xs p-0 hover:cursor-pointer {{ .GetClass }}"
+		{{/* snackbar_runtime.js builds the same markup for messages of the browser */}}
+		<div popover="manual" role="{{ .GetRole }}" class="js-snackbar bottom-24 flex top-auto group mx-auto left-4 right-4 max-w-md
+	drop-shadow rounded-xs p-0 hover:cursor-pointer {{ if .IsError }}bg-error-container{{ else }}bg-inverse-surface{{ end }}"
 			onclick="this.remove(); document.getElementById('{{ .GetID }}')?.remove();">
-			<div class="state-layer-inverse-primary flex min-h-12 max-h-[4.25rem] items-center justify-center gap-x-4 px-4">
-				<div class="text-inverse-on-surface body-md group-hover:text-inverse-primary">
+			<div class="flex min-h-12 items-center justify-center gap-x-4 px-4 py-3.5
+				{{ if .IsError }}state-layer-on-error-container text-on-error-container{{ else }}state-layer-inverse-primary text-inverse-on-surface{{ end }}">
+				{{ if .IsError }}
+					<i aria-hidden="true" class="material-symbols-outlined size-6 shrink-0">error</i>
+				{{ end }}
+				<div class="body-md {{ if not .IsError }}group-hover:text-inverse-primary{{ end }}">
 					{{ render .GetContext .SupportingText }}
 				</div>
 				{{ with .GetAction }}
-					<div class="text-inverse-primary label-lg">{{/* m3: Label */}}
+					<div class="label-lg shrink-0 {{ if $.IsError }}underline{{ else }}text-inverse-primary{{ end }}">{{/* m3: Label */}}
 						{{ render $ctx . }}
 					</div>
 				{{ end }}

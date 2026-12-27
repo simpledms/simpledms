@@ -7,9 +7,15 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/account"
+	"github.com/simpledms/simpledms/db/enttenant"
+	tenantprivacy "github.com/simpledms/simpledms/db/enttenant/privacy"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/storagetype"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	"github.com/simpledms/simpledms/ui/uix/route"
@@ -70,6 +76,48 @@ func TestOrganizationUsagePageShowsStorageQuotaToAllMembers(t *testing.T) {
 		}
 	})
 
+}
+
+// When the storage is full, owners can act themselves and members have to ask an owner.
+func TestOrganizationUsagePageSaysWhatToDoWhenStorageIsFull(t *testing.T) {
+	harness := newActionTestHarnessWithSaaS(t, true)
+	ownerAccount, tenantx := signUpAccount(t, harness, "usage-full-owner@example.com")
+	memberAccount := createTenantUser(t, harness, tenantx, "usage-full-member@example.com", tenantrole.User)
+	tenantDB := initTenantDB(t, harness, tenantx)
+	harness.router.RegisterPage(
+		route.OrganizationUsageRoute(),
+		harness.actions.Dashboard.OrganizationUsagePage.Handler,
+	)
+	err := withTenantContext(t, harness, ownerAccount, tenantx, tenantDB, func(
+		_ *entmain.Tx, _ *enttenant.Tx, tenantCtx *ctxx.TenantContext,
+	) error {
+		quota := filesystem.NewStorageQuota(true).LimitBytesForPlan(tenantx.Plan, 2)
+		return tenantCtx.TTx.StoredFile.Create().
+			SetFilename("full.pdf").
+			SetSize(quota).
+			SetSizeInStorage(quota).
+			SetStorageType(storagetype.Local).
+			SetStoragePath("test").
+			SetStorageFilename("full.pdf").
+			SetTemporaryStoragePath("test").
+			SetTemporaryStorageFilename("full.pdf").
+			SetUploadSucceededAt(time.Now()).
+			Exec(tenantprivacy.DecisionContext(tenantCtx, tenantprivacy.Allow))
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	usageURL := route.OrganizationUsage(tenantx.PublicID.String())
+	owner := getOrganizationUsagePage(t, harness, ownerAccount.ID, usageURL, http.StatusOK)
+	if !strings.Contains(owner, "Permanently delete files or change the plan.") {
+		t.Error("the owner is not told how to get more storage")
+	}
+	member := getOrganizationUsagePage(t, harness, memberAccount.ID, usageURL, http.StatusOK)
+	if !strings.Contains(member, "Ask an owner of the organization for more storage.") ||
+		strings.Contains(member, "change the plan") {
+		t.Error("the member is not told to ask an owner")
+	}
 }
 
 // The storage quota is enforced in SaaS mode only, thus there is no Usage page otherwise.

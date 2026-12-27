@@ -54,7 +54,7 @@ test.describe("frame layout", () => {
 		// it opened on its own, together with the page
 		expect(await takeViewTransitions(page)).toEqual([]);
 
-		await filters.getByRole("button", { name: "close", exact: true }).click();
+		await filters.getByRole("button", { name: "Close dialog", exact: true }).click();
 		await expect(filters).toBeHidden();
 		expect(await takeViewTransitions(page)).toEqual(["layout-transition"]);
 
@@ -111,7 +111,7 @@ test.describe("frame layout", () => {
 		await recordViewTransitions(page);
 		await createSpaceAndSelect(page, `E2E Motion ${uniqueSuffix()}`);
 		const filters = dockedSideSheet(page, "filtersDialog");
-		await filters.getByRole("button", { name: "close", exact: true }).click();
+		await filters.getByRole("button", { name: "Close dialog", exact: true }).click();
 		await expect(filters).toBeHidden();
 		expect(await takeViewTransitions(page)).toEqual([]);
 	});
@@ -126,7 +126,7 @@ test.describe("frame layout", () => {
 		await expect(dockedSideSheet(page, "fileDetailsSideSheet")).toBeVisible();
 		expect(await takeViewTransitions(page)).toHaveLength(1);
 
-		await page.locator(".js-detail").getByRole("link", { name: "close", exact: true }).click();
+		await page.locator(".js-detail").getByRole("link", { name: "Close preview", exact: true }).click();
 		await expect(dockedSideSheet(page, "filtersDialog")).toBeVisible();
 		await expect(page.locator(".js-side-sheet-placeholder")).toHaveCount(0);
 		await expect(page.locator(".js-detail-content > *")).toHaveCount(0);

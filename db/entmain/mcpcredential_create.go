@@ -109,6 +109,20 @@ func (_c *MCPCredentialCreate) SetNillableRevokedAt(v *time.Time) *MCPCredential
 	return _c
 }
 
+// SetLastUsedAt sets the "last_used_at" field.
+func (_c *MCPCredentialCreate) SetLastUsedAt(v time.Time) *MCPCredentialCreate {
+	_c.mutation.SetLastUsedAt(v)
+	return _c
+}
+
+// SetNillableLastUsedAt sets the "last_used_at" field if the given value is not nil.
+func (_c *MCPCredentialCreate) SetNillableLastUsedAt(v *time.Time) *MCPCredentialCreate {
+	if v != nil {
+		_c.SetLastUsedAt(*v)
+	}
+	return _c
+}
+
 // SetID sets the "id" field.
 func (_c *MCPCredentialCreate) SetID(v int64) *MCPCredentialCreate {
 	_c.mutation.SetID(v)
@@ -279,6 +293,10 @@ func (_c *MCPCredentialCreate) createSpec() (*MCPCredential, *sqlgraph.CreateSpe
 	if value, ok := _c.mutation.RevokedAt(); ok {
 		_spec.SetField(mcpcredential.FieldRevokedAt, field.TypeTime, value)
 		_node.RevokedAt = &value
+	}
+	if value, ok := _c.mutation.LastUsedAt(); ok {
+		_spec.SetField(mcpcredential.FieldLastUsedAt, field.TypeTime, value)
+		_node.LastUsedAt = &value
 	}
 	if nodes := _c.mutation.AccountIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{

@@ -71,7 +71,7 @@ func (qq *AttributesPartial) Widget(ctx ctxx.Context, data *AttributesPartialDat
 		),
 	})
 	items = append(items, &widget.ListItem{
-		Headline: widget.T("Add list attribute (tag group)"),
+		Headline: widget.T("Add tag group attribute"),
 		Type:     widget.ListItemTypeHelper,
 		Leading:  widget.NewIcon("add"),
 		HTMXAttrs: qq.actions.CreateAttributeCmd.ModalLinkAttrs(
@@ -88,7 +88,7 @@ func (qq *AttributesPartial) Widget(ctx ctxx.Context, data *AttributesPartialDat
 				supportingText = widget.Tuf("%s, %s", supportingText.String(ctx), widget.T("name-giving").String(ctx))
 			}
 			items = append(items, &widget.ListItem{
-				Headline:       widget.Tu(attributex.Edges.Property.Name),
+				Headline:       widget.Tu(autil.PropertyLabel(attributex.Edges.Property)),
 				SupportingText: supportingText,
 				Leading:        widget.NewIcon("list_alt"), // TODO okay?
 				ContextMenu:    NewAttributeContextMenuWidget(qq.actions).Widget(ctx, attributex),

@@ -138,7 +138,7 @@ func (qq *SystemConfig) ChangePassphrase(
 		return e.NewHTTPErrorf(http.StatusBadRequest, "New passphrase does not match confirmation.")
 	}
 	if qq.data.IsIdentityEncryptedWithPassphrase && currentPassphrase == "" {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Old passphrase is required.")
+		return e.NewHTTPErrorf(http.StatusBadRequest, "Current passphrase is required.")
 	}
 
 	var mainX25519Identity *age.X25519Identity

@@ -4,28 +4,22 @@ import (
 	"fmt"
 )
 
-const (
-	_  = iota
-	kB = 1 << (10 * iota)
-	MB
-	GB
-	TB
-)
-
 // FormatSize formats the given size in bytes to a human-readable string
-// with appropriate unit suffix (B, kB, MB, GB, TB)
+// with appropriate unit suffix (B, KiB, MiB, GiB, TiB)
 func FormatSize(bytes int64) string {
-	if bytes < kB {
+	if bytes < 1024 {
 		return fmt.Sprintf("%d B", bytes)
 	}
-	if bytes < MB {
-		return fmt.Sprintf("%.1f kB", float64(bytes)/float64(kB))
+
+	size := float64(bytes) / 1024
+	unit := "KiB"
+	for _, nextUnit := range []string{"MiB", "GiB", "TiB"} {
+		// From here on, one decimal place would round up to 1024.0.
+		if size < 1023.95 {
+			break
+		}
+		size /= 1024
+		unit = nextUnit
 	}
-	if bytes < GB {
-		return fmt.Sprintf("%.1f MB", float64(bytes)/float64(MB))
-	}
-	if bytes < TB {
-		return fmt.Sprintf("%.1f GB", float64(bytes)/float64(GB))
-	}
-	return fmt.Sprintf("%.1f TB", float64(bytes)/float64(TB))
+	return fmt.Sprintf("%.1f %s", size, unit)
 }

@@ -45,7 +45,7 @@ func (qq *ListDirPartialState) hasActiveSearch() bool {
 // search is not part of the filters because it has its own field in the app bar
 func (qq *ListDirPartialState) hasActiveFilter() bool {
 	return qq.DocumentTypeID != 0 || len(qq.CheckedTagIDs) > 0 ||
-		len(qq.PropertyValues) > 0 || len(qq.FileTypes) > 0
+		qq.PropertyFilterCount() > 0 || len(qq.FileTypes) > 0
 }
 
 func (qq *ListDirPartialState) resetFilters() {

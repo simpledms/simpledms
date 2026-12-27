@@ -48,6 +48,7 @@ func CreateResetPasswordTemplate(ctx ctxx.Context, tmpPassword string, expiresAt
 		ExpiryBlock{ExpiresAt: expiresAt},
 		NoteBlock{Text: wx.T("Your old password will still work until you change it.").String(ctx)},
 		TextBlock{Text: wx.T(changePasswordReminder).String(ctx)},
+		TextBlock{Text: wx.T("If you did not request this, you can ignore this email.").String(ctx)},
 	}
 	if signInURL != "" {
 		content = append(content, ActionLinkBlock{
@@ -64,12 +65,16 @@ func CreateResetPasswordTemplate(ctx ctxx.Context, tmpPassword string, expiresAt
 	}
 }
 
-func CreateUserTemplate(ctx ctxx.Context, tmpPassword string, expiresAt, signInURL string) EmailTemplate {
+func CreateUserTemplate(
+	ctx ctxx.Context,
+	invitation *wx.Text,
+	tmpPassword, expiresAt, signInURL string,
+) EmailTemplate {
 	title := wx.T("Welcome to SimpleDMS").String(ctx)
 	heading := title
 	footer := wx.T("This is an automated message, please do not reply.").String(ctx)
 
-	content := []ContentBlock{invitationBlock(ctx)}
+	content := []ContentBlock{TextBlock{Text: invitation.String(ctx)}}
 
 	/*
 		if customMessage != "" {
@@ -100,13 +105,15 @@ func CreateUserTemplate(ctx ctxx.Context, tmpPassword string, expiresAt, signInU
 }
 
 // CreateSSOUserTemplate creates an invitation without a password.
-func CreateSSOUserTemplate(ctx ctxx.Context, ssoSignInURL string) EmailTemplate {
+func CreateSSOUserTemplate(
+	ctx ctxx.Context, invitation *wx.Text, ssoSignInURL string,
+) EmailTemplate {
 	title := wx.T("Welcome to SimpleDMS").String(ctx)
 	return EmailTemplate{
 		Title:   title,
 		Heading: title,
 		Content: []ContentBlock{
-			invitationBlock(ctx),
+			TextBlock{Text: invitation.String(ctx)},
 			TextBlock{Text: wx.T("Sign in with the account of your organization.").String(ctx)},
 			ActionLinkBlock{
 				Label: wx.T("Sign in with SSO").String(ctx),
@@ -117,17 +124,16 @@ func CreateSSOUserTemplate(ctx ctxx.Context, ssoSignInURL string) EmailTemplate 
 	}
 }
 
-func invitationBlock(ctx ctxx.Context) TextBlock {
-	accountm := account.NewAccount(ctx.MainCtx().Account)
-	if ctx.IsTenantCtx() {
-		return TextBlock{Text: wx.Tf(
-			"«%s» invited you to the tenant «%s».",
+// invitationText names the inviting account, so it needs the context of that account. The context
+// of the recipient only decides the language.
+func invitationText(inviterCtx ctxx.Context) *wx.Text {
+	accountm := account.NewAccount(inviterCtx.MainCtx().Account)
+	if inviterCtx.IsTenantCtx() {
+		return wx.Tf(
+			"«%s» invited you to the organization «%s».",
 			accountm.Name(),
-			tenant.NewTenant(ctx.TenantCtx().Tenant).Name(),
-		).String(ctx)}
+			tenant.NewTenant(inviterCtx.TenantCtx().Tenant).Name(),
+		)
 	}
-	return TextBlock{Text: wx.Tf(
-		"«%s» invited you.",
-		accountm.Name(),
-	).String(ctx)}
+	return wx.Tf("«%s» invited you.", accountm.Name())
 }

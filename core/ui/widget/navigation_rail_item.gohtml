@@ -4,7 +4,7 @@
 	<div class="relative rounded-full w-14 h-8 {{ if .IsActive }}bg-secondary-container{{ end }}">
 		<div class="state-layer-on-surface flex">
 			<span class="relative size-6 flex center-aligned m-auto">
-				<i class="material-symbols-outlined
+				<i aria-hidden="true" class="material-symbols-outlined
 					{{- if .IsActive }} fill text-on-secondary-container{{ else }} text-on-surface-variant group-hover/navdest:text-on-surface group-focus/navdest:text-on-surface group-active/navdest:text-on-surface{{ end }}"
 				>{{ .Icon }}</i>
 				{{ if .HasSmallBadge }}
@@ -39,7 +39,7 @@
 		{{ if .IsActive }}bg-secondary-container text-on-secondary-container{{ else }}text-on-surface-variant{{ end }}">
 		<div class="{{ if .IsActive }}state-layer-on-secondary-container{{ else }}state-layer-on-surface{{ end }} flex items-center px-4 gap-x-3">
 			<span class="relative size-6 flex center-aligned">
-				<i class="material-symbols-outlined {{ if .IsActive }}fill text-on-secondary-container{{ else }}text-on-surface-variant{{ end }}">{{ .Icon }}</i>
+				<i aria-hidden="true" class="material-symbols-outlined {{ if .IsActive }}fill text-on-secondary-container{{ else }}text-on-surface-variant{{ end }}">{{ .Icon }}</i>
 				{{ if .HasSmallBadge }}
 					<span class="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-error" aria-hidden="true"></span>
 				{{ end }}
@@ -71,16 +71,16 @@
 			<button type="button" class="js-navigation-rail-group-toggle block w-full rounded-full text-left" aria-expanded="{{ .GetDefaultAriaExpanded }}" aria-controls="{{ .GetDOMID }}-children">
 				<div class="h-14 w-full rounded-full">
 					<div class="state-layer-on-surface flex items-center px-4 gap-x-3">
-						<i class="material-symbols-outlined {{ if .IsActiveInTree }}text-secondary{{ end }}">{{ .Icon }}</i>
+						<i aria-hidden="true" class="material-symbols-outlined {{ if .IsActiveInTree }}text-secondary{{ end }}">{{ .Icon }}</i>
 						<span class="label-lg grow {{ if .IsActiveInTree }}text-secondary{{ else }}text-on-surface{{ end }}">{{ .Label }}</span>
-						<i class="js-navigation-rail-group-icon material-symbols-outlined text-on-surface-variant">{{ if .IsCollapsedByDefault }}keyboard_arrow_down{{ else }}keyboard_arrow_up{{ end }}</i>
+						<i aria-hidden="true" class="js-navigation-rail-group-icon material-symbols-outlined text-on-surface-variant">{{ if .IsCollapsedByDefault }}keyboard_arrow_down{{ else }}keyboard_arrow_up{{ end }}</i>
 					</div>
 				</div>
 			</button>
 		{{ else }}
 			<div class="h-14 w-full rounded-full">
 				<div class="state-layer-on-surface flex items-center px-4 gap-x-3">
-					<i class="material-symbols-outlined {{ if .IsActiveInTree }}text-secondary{{ end }}">{{ .Icon }}</i>
+					<i aria-hidden="true" class="material-symbols-outlined {{ if .IsActiveInTree }}text-secondary{{ end }}">{{ .Icon }}</i>
 					<span class="label-lg grow {{ if .IsActiveInTree }}text-secondary{{ else }}text-on-surface{{ end }}">{{ .Label }}</span>
 				</div>
 			</div>

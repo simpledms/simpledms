@@ -8,6 +8,7 @@ type Link struct {
 	PopoverTarget string
 	SubmitForm    bool // TODO name? // not used as of Aug 16 2024
 	Child         IWidget
+	Label         *Text // accessible name, for links without visible text
 	IsResponsive  bool
 	WrapAnywhere  bool
 

@@ -269,13 +269,7 @@ func (qq *DashboardCardsPartial) SystemGrids(ctx ctxx.Context) []*widget.Grid {
 
 	return []*widget.Grid{{
 		Heading:  widget.H(widget.HeadingTypeTitleMd, widget.T("System")), // TODO admin, system or app?
-		Children: []*widget.Card{qq.appStatusCard(ctx)},
-		Actions: &widget.Row{
-			Wrap: true,
-			Children: []*widget.Button{
-				qq.manageUploadLimitBtn(ctx),
-			},
-		},
+		Children: []*widget.Card{qq.appStatusCard(ctx), qq.uploadLimitCard(ctx)},
 	}}
 }
 
@@ -315,9 +309,13 @@ func (qq *DashboardCardsPartial) setupRequiredWidget(ctx ctxx.Context) *widget.C
 }
 
 func (qq *DashboardCardsPartial) recoveryCodesLeftCard(ctx ctxx.Context, recoveryCodesCount int) *widget.Card {
+	headline := widget.Tf("%d backup codes left", recoveryCodesCount)
+	if recoveryCodesCount == 1 {
+		headline = widget.T("1 backup code left")
+	}
 	return &widget.Card{
 		Style:    widget.CardStyleFilled,
-		Headline: widget.H(widget.HeadingTypeTitleLg, widget.Tf("%d backup codes left", recoveryCodesCount)),
+		Headline: widget.H(widget.HeadingTypeTitleLg, headline),
 		Subhead:  widget.T("Passkeys"),
 	}
 }
@@ -411,7 +409,7 @@ func (qq *DashboardCardsPartial) setPasswordCard(ctx ctxx.Context) *widget.Card 
 		Style:          widget.CardStyleFilled,
 		Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("No password set")),
 		Subhead:        widget.T("Account"),
-		SupportingText: widget.T("You've signed in with a temporary password. Please set a password to secure your account and use the app."),
+		SupportingText: widget.T("Set a password to secure your account."),
 		Actions: []*widget.Button{
 			{
 				Label:     widget.T("Set password now"),
@@ -543,13 +541,20 @@ func (qq *DashboardCardsPartial) passkeyCredentialCard(
 	}
 }
 
-func (qq *DashboardCardsPartial) manageUploadLimitBtn(ctx ctxx.Context) *widget.Button {
-	return &widget.Button{
-		Label:     widget.T("Manage upload limit"),
-		StyleType: widget.ButtonStyleTypeOutlined,
-		HTMXAttrs: qq.actions.AdminActions.SetGlobalUploadLimitForm.ModalLinkAttrs(
-			qq.actions.AdminActions.SetGlobalUploadLimitForm.Data(),
-			"",
-		),
+func (qq *DashboardCardsPartial) uploadLimitCard(ctx ctxx.Context) *widget.Card {
+	data := qq.actions.AdminActions.SetGlobalUploadLimitForm.Data()
+	limit := widget.T("Unlimited")
+	if !data.IsUnlimited {
+		limit = widget.Tuf("%d MiB", data.MaxUploadSizeMib)
+	}
+	return &widget.Card{
+		Style:    widget.CardStyleFilled,
+		Subhead:  widget.T("Maximum file size"),
+		Headline: widget.H(widget.HeadingTypeTitleLg, limit),
+		Actions: []*widget.Button{{
+			Label:     widget.T("Manage upload limit"),
+			StyleType: widget.ButtonStyleTypeOutlined,
+			HTMXAttrs: qq.actions.AdminActions.SetGlobalUploadLimitForm.ModalLinkAttrs(data, ""),
+		}},
 	}
 }

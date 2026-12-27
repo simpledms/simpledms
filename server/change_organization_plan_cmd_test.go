@@ -133,6 +133,12 @@ func TestChangeOrganizationPlanCmdRequiresAcceptingInvoiceChargesForPaidPlans(t 
 		t.Fatalf("expected the plan dialog to ask for accepting invoice charges, got %d", dialogRR.Code)
 	}
 
+	for _, want := range []string{"5.0 GiB of storage per user", "You cannot switch back to the Trial"} {
+		if !strings.Contains(dialogRR.Body.String(), want) {
+			t.Fatalf("expected the plan dialog to state %q", want)
+		}
+	}
+
 	for _, paidPlan := range []plan.Plan{plan.Pro, plan.Unlimited} {
 		rr := postChangeOrganizationPlanForm(t, harness, ownerAccount.ID, tenantID, url.Values{"Plan": {paidPlan.String()}})
 		if rr.Code != http.StatusBadRequest {
@@ -152,6 +158,10 @@ func TestChangeOrganizationPlanCmdRequiresAcceptingInvoiceChargesForPaidPlans(t 
 	tenantAfterAcceptance := harness.mainDB.ReadWriteConn.Tenant.GetX(context.Background(), tenantx.ID)
 	if tenantAfterAcceptance.Plan != plan.Pro {
 		t.Fatalf("expected plan %s, got %s", plan.Pro, tenantAfterAcceptance.Plan)
+	}
+	if rr := postChangeOrganizationPlan(t, harness, ownerAccount.ID, tenantID, plan.Pro.String()); rr.Code != http.StatusBadRequest ||
+		!strings.Contains(rr.Body.String(), "The organization already has this plan.") {
+		t.Fatalf("choosing the current plan: status %d, want 400 with a reason", rr.Code)
 	}
 	if acceptedAt := tenantAfterAcceptance.InvoiceChargesAcceptedAt; acceptedAt == nil || acceptedAt.Before(beforeAcceptance) {
 		t.Fatalf("acceptance time not recorded: %v", acceptedAt)

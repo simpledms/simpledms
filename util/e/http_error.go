@@ -30,7 +30,7 @@ func NewHTTPErrorf(statusCode int, format string, args ...any) *HTTPError {
 	// from treating this function as a printf wrapper and reporting them.
 	messageStr := format
 	if len(args) > 0 {
-		messageStr = fmt.Sprintf(messageStr, args...)
+		messageStr = fmt.Sprintf(messageStr, untranslatedArgs(args)...)
 	}
 
 	// message to lower, remove dots at end replace . with ,
@@ -45,6 +45,18 @@ func NewHTTPErrorf(statusCode int, format string, args ...any) *HTTPError {
 		message:    messageStr,
 		statusCode: statusCode,
 	}
+}
+
+// untranslatedArgs replaces translatable arguments, such as a widget.Text with a field label, by
+// their source text. The snackbar translates them together with MessageFormat().
+func untranslatedArgs(args []any) []any {
+	untranslated := slices.Clone(args)
+	for i, arg := range untranslated {
+		if text, ok := arg.(interface{ StringUntranslated() string }); ok {
+			untranslated[i] = text.StringUntranslated()
+		}
+	}
+	return untranslated
 }
 
 func (qq *HTTPError) Error() string {

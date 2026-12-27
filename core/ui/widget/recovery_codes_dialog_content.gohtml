@@ -97,23 +97,6 @@
 				});
 			}
 
-			async function copyToClipboard(text) {
-				if (navigator.clipboard && window.isSecureContext) {
-					await navigator.clipboard.writeText(text);
-					return;
-				}
-
-				const fallbackTextarea = document.createElement('textarea');
-				fallbackTextarea.value = text;
-				fallbackTextarea.setAttribute('readonly', 'readonly');
-				fallbackTextarea.style.position = 'fixed';
-				fallbackTextarea.style.opacity = '0';
-				document.body.appendChild(fallbackTextarea);
-				fallbackTextarea.select();
-				document.execCommand('copy');
-				fallbackTextarea.remove();
-			}
-
 			function notify(message) {
 				if (window.simpledmsShowClientSnackbar) {
 					window.simpledmsShowClientSnackbar(message);
@@ -141,13 +124,8 @@
 				notify(printOpenedMessage);
 			});
 
-			copyButton.addEventListener('click', async function() {
-				try {
-					await copyToClipboard(codesText);
-					notify(copiedMessage);
-				} catch (err) {
-					notify(copyFailedMessage);
-				}
+			copyButton.addEventListener('click', function() {
+				window.simpledmsCopyTextToClipboard(codesText, copiedMessage, copyFailedMessage);
 			});
 
 			downloadButton.addEventListener('click', function() {

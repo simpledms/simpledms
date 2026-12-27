@@ -3,13 +3,37 @@ package browse
 import (
 	"fmt"
 	"net/http"
+	"net/url"
+	"strings"
 
+	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/core/ui/widget"
+	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/model/main/common/fieldtype"
 	propertymodel "github.com/simpledms/simpledms/model/tenant/property"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/httpx"
 )
+
+// filteredBrowseLocation returns the URL of the file list with the changed state. It keeps an open
+// file, whose URL the browser reports as current URL.
+func filteredBrowseLocation(
+	req *httpx.Request,
+	ctx ctxx.Context,
+	state *ListDirPartialState,
+	currentDirID string,
+) string {
+	tenantID := ctx.TenantCtx().TenantID
+	spaceID := ctx.SpaceCtx().SpaceID
+	if current, err := url.Parse(req.Header.Get("HX-Current-URL")); err == nil {
+		if _, selectedFileID, found := strings.Cut(current.Path, "/file/"); found {
+			return route.BrowseFileWithState(state)(tenantID, spaceID, currentDirID, selectedFileID)
+		}
+	}
+	return route.BrowseWithState(state)(tenantID, spaceID, currentDirID)
+}
 
 func fieldByProperty(
 	propertyx *enttenant.Property,
@@ -28,7 +52,7 @@ func fieldByProperty(
 			Widget: widget.Widget[widget.TextField]{
 				ID: fieldID,
 			},
-			Label:        widget.Tu(propertyx.Name),
+			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "TextValue",
 			Type:         "text",
 			DefaultValue: defaultValue,
@@ -42,7 +66,7 @@ func fieldByProperty(
 			Widget: widget.Widget[widget.TextField]{
 				ID: fieldID,
 			},
-			Label:        widget.Tu(propertyx.Name),
+			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "NumberValue",
 			Type:         "number",
 			DefaultValue: defaultValue,
@@ -58,7 +82,7 @@ func fieldByProperty(
 			Widget: widget.Widget[widget.TextField]{
 				ID: fieldID,
 			},
-			Label:        widget.Tu(propertyx.Name),
+			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "MoneyValue",
 			Type:         "number",
 			Step:         "0.01",
@@ -74,7 +98,7 @@ func fieldByProperty(
 			Widget: widget.Widget[widget.TextField]{
 				ID: fieldID,
 			},
-			Label:        widget.Tu(propertyx.Name),
+			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "DateValue",
 			Type:         "date",
 			DefaultValue: defaultValue,
@@ -91,13 +115,28 @@ func fieldByProperty(
 			isChecked = nilableAssignment.BoolValue
 		}
 		return &widget.Checkbox{
-			Label:     widget.Tu(propertyx.Name),
+			Label:     widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:      "CheckboxValue",
 			IsChecked: isChecked,
 			HTMXAttrs: htmxAttrsFn("change"),
 		}, true
 	}
 	return nil, false
+}
+
+// isFilePropertyCleared reports whether the user emptied an input that has no empty value.
+// Decoding turns the missing number into zero, which would be saved as an actual value.
+func isFilePropertyCleared(propertyType fieldtype.FieldType, form url.Values) bool {
+	switch propertyType {
+	case fieldtype.Number:
+		return form.Get("NumberValue") == ""
+	case fieldtype.Money:
+		return form.Get("MoneyValue") == ""
+	case fieldtype.Date:
+		return form.Get("DateValue") == ""
+	default:
+		return false
+	}
 }
 
 func filePropertyValuesFromAdd(data *AddFilePropertyValueCmdFormData) filePropertyValues {

@@ -18,5 +18,5 @@ func (qq *NavigationRailToggle) GetTooltip() *Text {
 	if qq.Tooltip != nil {
 		return qq.Tooltip
 	}
-	return T("Open main menu")
+	return T("Main menu")
 }

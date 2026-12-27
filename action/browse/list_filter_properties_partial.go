@@ -11,6 +11,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/documenttype"
+	"github.com/simpledms/simpledms/db/enttenant/property"
 	"github.com/simpledms/simpledms/model/main/common/fieldtype"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
@@ -68,7 +69,7 @@ func (qq *ListFilterPropertiesPartial) Widget(
 	// TODO only available ones?
 	var propertiesx []*enttenant.Property
 	if data.DocumentTypeID == 0 {
-		propertiesx = ctx.SpaceCtx().Space.QueryProperties().AllX(ctx)
+		propertiesx = ctx.SpaceCtx().Space.QueryProperties().Order(property.ByName()).AllX(ctx)
 	} else {
 		// TODO is this okay? or inefficient
 		propertiesx = ctx.SpaceCtx().Space.
@@ -76,9 +77,15 @@ func (qq *ListFilterPropertiesPartial) Widget(
 			Where(documenttype.ID(data.DocumentTypeID)).
 			QueryAttributes().
 			QueryProperty().
+			Order(property.ByName()).
 			AllX(ctx)
 	}
 
+	if len(propertiesx) == 0 && data.DocumentTypeID != 0 {
+		return &widget.EmptyState{
+			Headline: widget.T("This document type has no fields."),
+		}
+	}
 	if len(propertiesx) == 0 {
 		return &widget.EmptyState{
 			Headline: widget.T("No fields available yet."),
@@ -257,7 +264,7 @@ func (qq *ListFilterPropertiesPartial) renderTextFilter(propertyx *enttenant.Pro
 		// if modal gets closed before delay; input necessary for use as sidebar when change
 		// should get applied directly
 		HTMXAttrs:    attrsFn("change, input delay:1000ms"),
-		Label:        widget.Tu(propertyx.Name),
+		Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 		Name:         "Value",
 		Type:         "text",
 		DefaultValue: value.Value,
@@ -331,7 +338,7 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 						ID: containerID + "-start",
 					},
 					HTMXAttrs:    attrsFn("change"),
-					Label:        widget.Tu("Start"),
+					Label:        widget.T("Start"),
 					Name:         "ValueStart",
 					Type:         fieldType,
 					DefaultValue: startValue,
@@ -341,7 +348,7 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 						ID: containerID + "-end",
 					},
 					HTMXAttrs:    attrsFn("change"),
-					Label:        widget.Tu("End"),
+					Label:        widget.T("End"),
 					Name:         "ValueEnd",
 					Type:         fieldType,
 					DefaultValue: endValue,
@@ -354,7 +361,7 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 				ID: containerID + "-value",
 			},
 			HTMXAttrs:    attrsFn("change, input delay:1000ms"),
-			Label:        widget.Tu(propertyx.Name),
+			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "Value",
 			Type:         fieldType,
 			Step:         fieldStep,
@@ -377,7 +384,11 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 	}
 }
 
-func (qq *ListFilterPropertiesPartial) operatorRadioGroup(value PropertyFilterValue, attrsFn func(string) widget.HTMXAttrs, includeBetween bool) widget.IWidget {
+func (qq *ListFilterPropertiesPartial) operatorRadioGroup(value PropertyFilterValue, attrsFn func(string) widget.HTMXAttrs, isDate bool) widget.IWidget {
+	greaterLabel, lessLabel := widget.T("Greater than"), widget.T("Less than")
+	if isDate {
+		greaterLabel, lessLabel = widget.T("After"), widget.T("Before")
+	}
 	operators := []*widget.FilterChip{
 		{
 			Type:      widget.FilterChipTypeRadio,
@@ -389,7 +400,7 @@ func (qq *ListFilterPropertiesPartial) operatorRadioGroup(value PropertyFilterVa
 		},
 		{
 			Type:      widget.FilterChipTypeRadio,
-			Label:     widget.T("Greater than"),
+			Label:     greaterLabel,
 			Name:      "Operator",
 			Value:     operatorValueGreaterThan.String(),
 			IsChecked: operatorValueGreaterThan.Equals(value.Operator),
@@ -397,7 +408,7 @@ func (qq *ListFilterPropertiesPartial) operatorRadioGroup(value PropertyFilterVa
 		},
 		{
 			Type:      widget.FilterChipTypeRadio,
-			Label:     widget.T("Less than"),
+			Label:     lessLabel,
 			Name:      "Operator",
 			Value:     operatorValueLessThan.String(),
 			IsChecked: operatorValueLessThan.Equals(value.Operator),
@@ -405,7 +416,7 @@ func (qq *ListFilterPropertiesPartial) operatorRadioGroup(value PropertyFilterVa
 		},
 	}
 
-	if includeBetween {
+	if isDate {
 		operators = append(operators, &widget.FilterChip{
 			Type:      widget.FilterChipTypeRadio,
 			Label:     widget.T("Between"),

@@ -7,9 +7,13 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/attribute"
+	"github.com/simpledms/simpledms/db/enttenant/property"
 	documenttypemodel "github.com/simpledms/simpledms/model/tenant/documenttype"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -72,7 +76,7 @@ func (qq *AddPropertyAttributeCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 	return qq.infra.Renderer().Render(
 		rw,
 		ctx,
-		widget.NewSnackbarf("Attribute updated."),
+		widget.NewSnackbarf("Attribute added."),
 	)
 }
 
@@ -107,6 +111,43 @@ func (qq *AddPropertyAttributeCmd) Form(
 	wrapper actionx.ResponseWrapper,
 	hxTarget string,
 ) renderable.Renderable {
+	addedPropertyIDs := ctx.SpaceCtx().TTx.Attribute.Query().
+		Where(
+			attribute.SpaceID(ctx.SpaceCtx().Space.ID),
+			attribute.DocumentTypeID(data.DocumentTypeID),
+		).
+		QueryProperty().
+		IDsX(ctx)
+	properties := ctx.SpaceCtx().Space.QueryProperties().
+		Where(property.IDNotIn(addedPropertyIDs...)).
+		Order(property.ByName()).
+		AllX(ctx)
+	if len(properties) == 0 {
+		return autil.WrapWidgetWithID(
+			widget.T("Add field attribute"),
+			nil,
+			&widget.EmptyState{
+				Headline: widget.T("No unassigned fields available."),
+				Actions: []widget.IWidget{
+					&widget.Button{
+						Label: widget.T("Manage fields"),
+						Icon:  widget.NewIcon("tune"),
+						HTMXAttrs: widget.HTMXAttrs{
+							HxGet: route.ManageProperties(
+								ctx.SpaceCtx().TenantID, ctx.SpaceCtx().SpaceID,
+							),
+							HxOn: event.CloseDialog.HxOn("click"),
+						},
+					},
+				},
+			},
+			wrapper,
+			widget.DialogLayoutStable,
+			qq.popoverID(),
+			"",
+		)
+	}
+
 	form := &widget.Form{
 		Widget: widget.Widget[widget.Form]{
 			ID: qq.formID(),
@@ -120,7 +161,7 @@ func (qq *AddPropertyAttributeCmd) Form(
 				GapY: true,
 				Child: []widget.IWidget{
 					widget.NewFormFields(ctx, data),
-					qq.propertyList(ctx, hxTarget),
+					qq.propertyList(properties),
 				},
 			},
 		},
@@ -146,47 +187,29 @@ func (qq *AddPropertyAttributeCmd) formID() string {
 	return "addPropertyAttributeForm"
 }
 
-func (qq *AddPropertyAttributeCmd) propertyList(ctx ctxx.Context, hxTarget string) widget.IWidget {
-	propertyListItems := qq.propertyListItems(ctx, hxTarget)
+func (qq *AddPropertyAttributeCmd) propertyList(properties []*enttenant.Property) widget.IWidget {
+	// TODO implement pagination
+	var items []*widget.ListItem
+	for _, propertyx := range properties {
+		items = append(items, &widget.ListItem{
+			RadioGroupName: "PropertyID",
+			RadioValue:     fmt.Sprintf("%d", propertyx.ID),
+			Headline:       widget.Tu(autil.PropertyLabel(propertyx)),
+			SupportingText: widget.T(propertyx.Type.String()),
+			Leading:        widget.NewIcon("tune"),
+		})
+	}
 
 	return &widget.ScrollableContent{
 		Widget: widget.Widget[widget.ScrollableContent]{
 			ID: qq.propertyListID(),
 		},
 		Children: &widget.List{
-			Children: propertyListItems,
+			Children: items,
 		},
 	}
 }
 
 func (qq *AddPropertyAttributeCmd) propertyListID() string {
 	return "propertyList"
-}
-
-func (qq *AddPropertyAttributeCmd) propertyListItems(ctx ctxx.Context, target string) interface{} {
-	// TODO implement pagination
-
-	var items []*widget.ListItem
-
-	properties := ctx.SpaceCtx().Space.QueryProperties().AllX(ctx)
-
-	if len(properties) == 0 {
-		items = append(items, &widget.ListItem{
-			Headline:       widget.T("No fields available yet."),
-			SupportingText: widget.T("Please create a field first."), // TODO link
-		})
-		return items
-	}
-
-	for _, propertyx := range properties {
-		items = append(items, &widget.ListItem{
-			RadioGroupName: "PropertyID",
-			RadioValue:     fmt.Sprintf("%d", propertyx.ID),
-			Headline:       widget.Tu(propertyx.Name),
-			SupportingText: widget.T(propertyx.Type.String()),
-			Leading:        widget.NewIcon("tune"),
-		})
-	}
-
-	return items
 }

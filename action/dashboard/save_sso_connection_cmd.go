@@ -47,6 +47,14 @@ func NewSaveSSOConnectionCmd(
 	}
 }
 
+// publicOriginRequiredText is shown instead of the setup, because the provider needs the public
+// address of SimpleDMS.
+func publicOriginRequiredText() *widget.Text {
+	return widget.T(
+		"SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
+	)
+}
+
 func (qq *SaveSSOConnectionCmd) Data(issuer, clientID string) *SaveSSOConnectionCmdData {
 	return &SaveSSOConnectionCmdData{
 		Issuer:   issuer,
@@ -63,10 +71,7 @@ func (qq *SaveSSOConnectionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Requ
 		return err
 	}
 	if qq.infra.SystemConfig().PublicOrigin() == "" {
-		return e.NewHTTPErrorf(
-			http.StatusBadRequest,
-			"SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
-		)
+		return e.NewHTTPErrorf(http.StatusBadRequest, "%s", publicOriginRequiredText())
 	}
 
 	issuer := strings.TrimSpace(data.Issuer)

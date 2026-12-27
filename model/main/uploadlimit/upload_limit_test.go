@@ -27,7 +27,7 @@ func TestUploadLimitFromForm(t *testing.T) {
 	if uploadLimit.Bytes() != 2*bytesPerMiB {
 		t.Fatalf("expected %d bytes, got %d", 2*bytesPerMiB, uploadLimit.Bytes())
 	}
-	if uploadLimit.LabelWithUnlimited("unlimited") != "2.0 MB (2 MiB)" {
+	if uploadLimit.LabelWithUnlimited("unlimited") != "2 MiB" {
 		t.Fatalf("unexpected label: %q", uploadLimit.LabelWithUnlimited("unlimited"))
 	}
 }

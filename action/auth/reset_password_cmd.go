@@ -73,7 +73,7 @@ func (qq *ResetPasswordCmd) Handler(
 	) {
 		return e.NewHTTPErrorf(
 			http.StatusTooManyRequests,
-			"Too many password reset requests. Please try again shortly.",
+			"Too many password reset requests. Please try again in 10 minutes.",
 		)
 	}
 	if !qq.requestRateLimiter.Allow(
@@ -83,7 +83,7 @@ func (qq *ResetPasswordCmd) Handler(
 	) {
 		return e.NewHTTPErrorf(
 			http.StatusTooManyRequests,
-			"Too many password reset requests. Please try again shortly.",
+			"Too many password reset requests. Please try again in 10 minutes.",
 		)
 	}
 	confirmationSnackbar := widget.NewSnackbarf(

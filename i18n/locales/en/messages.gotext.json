@@ -434,6 +434,34 @@
 			"translation": "Client ID",
 			"translatorComment": "Translated from English by Claude",
 			"fuzzy": true
+		},
+		{
+			"id": "Delete on success",
+			"message": "Delete on success",
+			"translation": "Delete archive after unzipping",
+			"translatorComment": "Translated from English by Claude",
+			"fuzzy": true
+		},
+		{
+			"id": "Is name giving",
+			"message": "Is name giving",
+			"translation": "Use value in the file name",
+			"translatorComment": "Translated from English by Claude",
+			"fuzzy": true
+		},
+		{
+			"id": "Czech republic",
+			"message": "Czech republic",
+			"translation": "Czech Republic",
+			"translatorComment": "Translated from English by Claude",
+			"fuzzy": true
+		},
+		{
+			"id": "Unlimited [plan]",
+			"message": "Unlimited [plan]",
+			"translation": "Unlimited",
+			"translatorComment": "Translated from English by Claude",
+			"fuzzy": true
 		}
 	]
 }

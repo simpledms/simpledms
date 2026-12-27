@@ -89,30 +89,30 @@
 							},
 							'expired-callback': () => {
 								this.tokenReady = false;
-								this.showMessage(this.dataset.expiredMessage);
+								this.showMessage(this.dataset.expiredMessage, {isError: true});
 							},
 							'error-callback': () => {
 								this.tokenReady = false;
-								this.showMessage(this.dataset.errorMessage);
+								this.showMessage(this.dataset.errorMessage, {isError: true});
 							},
 							'timeout-callback': () => {
 								this.tokenReady = false;
-								this.showMessage(this.dataset.timeoutMessage);
+								this.showMessage(this.dataset.timeoutMessage, {isError: true});
 							},
 						});
 					}).catch(() => {
 						if (!lifecycle.signal.aborted && this.isConnected) {
-							this.showMessage(this.dataset.unavailableMessage);
+							this.showMessage(this.dataset.unavailableMessage, {isError: true});
 						}
 					});
 				}
 
-				showMessage(message) {
+				showMessage(message, options) {
 					if (!this.lifecycle || this.lifecycle.signal.aborted || !this.isConnected) return;
 					const show = () => {
 						if (this.isConnected && (!this.tokenReady || this.pending) &&
 							typeof window.simpledmsShowClientSnackbar === 'function') {
-							this.dismissMessage = window.simpledmsShowClientSnackbar(message);
+							this.dismissMessage = window.simpledmsShowClientSnackbar(message, options);
 						}
 					};
 					if (typeof window.simpledmsShowClientSnackbar === 'function') {

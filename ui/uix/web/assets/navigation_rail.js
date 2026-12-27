@@ -6,10 +6,25 @@ import { Idiomorph } from './vendor/idiomorph/dist/idiomorph-ext.esm.js';
 	}
 	window.__simpleDMSNavigationRailRuntimeLoaded = true;
 
+	// Fields that save themselves are reloaded after each save. A field that the user is still
+	// editing must keep its value until it was sent, otherwise the edit gets lost.
+	const unsavedFields = new WeakSet();
+	const isSelfSavingField = (elem) => elem instanceof Element
+		&& elem.matches('input[hx-post]:not([type=checkbox], [type=radio]), textarea[hx-post]');
+	document.addEventListener('input', (e) => {
+		if (isSelfSavingField(e.target)) unsavedFields.add(e.target);
+	}, true);
+	document.addEventListener('htmx:beforeSend', (e) => unsavedFields.delete(e.detail.elt));
+	const isBeingEdited = (oldNode, newNode) => isSelfSavingField(oldNode)
+		&& (unsavedFields.has(oldNode) || oldNode === document.activeElement)
+		&& oldNode.getAttribute('hx-post') === newNode.getAttribute('hx-post')
+		&& oldNode.getAttribute('hx-vals') === newNode.getAttribute('hx-vals');
+
 	// Morph server-owned destinations normally, but carry client-owned expansion
 	// into the incoming nodes before layout can observe a collapsed rail.
 	Idiomorph.defaults.callbacks.beforeNodeMorphed = (oldNode, newNode) => {
 		if (!(oldNode instanceof Element) || !(newNode instanceof Element)) return;
+		if (isBeingEdited(oldNode, newNode)) return false;
 		if (oldNode.matches('.js-navigation-rail')) {
 			newNode.classList.toggle('navigation-rail-expanded',
 				oldNode.classList.contains('navigation-rail-expanded'));

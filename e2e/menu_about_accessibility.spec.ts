@@ -7,13 +7,13 @@ test.describe("menu, about, and access control", () => {
 
 	test("shows core menu entries on dashboard, users, and spaces", async ({ page }) => {
 		await page.goto("/dashboard/");
-		await expectVisibleMenuEntries(page, ["business Organization", "Sign out", "About SimpleDMS"]);
+		await expectVisibleMenuEntries(page, ["Organization", "Sign out", "About SimpleDMS"]);
 
 		await goToUsers(page);
-		await expectVisibleMenuEntries(page, ["business Organization", "Sign out", "About SimpleDMS"]);
+		await expectVisibleMenuEntries(page, ["Organization", "Sign out", "About SimpleDMS"]);
 
 		await goToSpaces(page);
-		await expectVisibleMenuEntries(page, ["business Organization", "Sign out", "About SimpleDMS"]);
+		await expectVisibleMenuEntries(page, ["Organization", "Sign out", "About SimpleDMS"]);
 	});
 
 	test("renders about page legal and attribution links", async ({ page }) => {

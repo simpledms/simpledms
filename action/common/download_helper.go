@@ -1,11 +1,9 @@
 package common
 
 import (
-	"fmt"
 	"io"
 	"log"
 	"net/http"
-	"net/url"
 
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ctxx"
@@ -43,11 +41,7 @@ func StreamDownload(
 	if isInline {
 		rw.Header().Set("Content-Disposition", "inline")
 	} else {
-		rw.Header().Set("Content-Disposition", fmt.Sprintf(
-			"attachment; filename=\"%s\"; filename*=UTF-8''%s",
-			url.QueryEscape(filex.Data.Name),
-			url.QueryEscape(filex.Data.Name),
-		))
+		rw.Header().Set("Content-Disposition", httpx.AttachmentDisposition(filex.Data.Name))
 	}
 
 	mimeType := mimetypex.Resolve(currentVersion.Data.MimeType, currentVersion.Data.Filename)

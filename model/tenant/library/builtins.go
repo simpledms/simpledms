@@ -204,6 +204,7 @@ var builtinTemplates = []BuiltinTemplate{
 			{Key: "meeting_status_draft", Name: "Draft", Type: tagtype.Simple, GroupKey: "meeting_status"},
 			{Key: "meeting_status_final", Name: "Final", Type: tagtype.Simple, GroupKey: "meeting_status"},
 			{Key: "person", Name: "Person", Type: tagtype.Group},
+			{Key: "participant", Name: "Participants", Type: tagtype.Group},
 		},
 		Attributes: []BuiltinAttribute{
 			{Type: attributetype.Field, FieldKey: "title", IsNameGiving: true},
@@ -211,7 +212,7 @@ var builtinTemplates = []BuiltinTemplate{
 			{Type: attributetype.Tag, TagKey: "meeting_type", Name: "Type"},
 			{Type: attributetype.Tag, TagKey: "meeting_status", Name: "Status", IsNameGiving: true},
 			{Type: attributetype.Tag, TagKey: "person", Name: "Organizer", IsNameGiving: true},
-			{Type: attributetype.Tag, TagKey: "person", Name: "Participants", IsNameGiving: true},
+			{Type: attributetype.Tag, TagKey: "participant", Name: "Participants", IsNameGiving: true},
 		},
 	},
 	{

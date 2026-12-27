@@ -28,6 +28,8 @@ type Tx struct {
 	FileSearch *FileSearchClient
 	// FileVersion is the client for interacting with the FileVersion builders.
 	FileVersion *FileVersionClient
+	// ObjectRemoval is the client for interacting with the ObjectRemoval builders.
+	ObjectRemoval *ObjectRemovalClient
 	// PreviewConversion is the client for interacting with the PreviewConversion builders.
 	PreviewConversion *PreviewConversionClient
 	// Property is the client for interacting with the Property builders.
@@ -188,6 +190,7 @@ func (tx *Tx) init() {
 	tx.FilePropertyAssignment = NewFilePropertyAssignmentClient(tx.config)
 	tx.FileSearch = NewFileSearchClient(tx.config)
 	tx.FileVersion = NewFileVersionClient(tx.config)
+	tx.ObjectRemoval = NewObjectRemovalClient(tx.config)
 	tx.PreviewConversion = NewPreviewConversionClient(tx.config)
 	tx.Property = NewPropertyClient(tx.config)
 	tx.ResolvedTagAssignment = NewResolvedTagAssignmentClient(tx.config)

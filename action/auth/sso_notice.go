@@ -74,7 +74,7 @@ func (qq SSONotice) nilableSnackbar() *widget.Snackbar {
 	case SSONoticeAdminNotAllowed:
 		snackbar = widget.NewSnackbarf("This account cannot sign in with SSO. Please use your password or passkey.")
 	case SSONoticeRateLimited:
-		snackbar = widget.NewSnackbarf("Too many sign-in attempts. Please try again shortly.")
+		snackbar = widget.NewSnackbarf("Too many sign-in attempts. Please try again in a minute.")
 	default:
 		return nil
 	}

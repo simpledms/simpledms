@@ -22,7 +22,7 @@
 			{{ if .IsSecondary }}state-layer-on-secondary-container{{ end }}
 			{{ if .IsTertiary }}state-layer-on-tertiary-container{{ end }}
 		">
-			<i class="material-symbols-outlined">{{ .Icon }}</i>
+			<i aria-hidden="true" class="material-symbols-outlined">{{ .Icon }}</i>
 		</div>
 	</button>
 		{{/*
@@ -57,7 +57,7 @@
 			{{ if .IsSecondary }}state-layer-on-secondary-container{{ end }}
 			{{ if .IsTertiary }}state-layer-on-tertiary-container{{ end }}
 		">
-			<i class="material-symbols-outlined">{{ .Icon }}</i>
+			<i aria-hidden="true" class="material-symbols-outlined">{{ .Icon }}</i>
 			{{ if $label }}
 				<span class="label-lg truncate">{{ $label }}</span>
 			{{ end }}

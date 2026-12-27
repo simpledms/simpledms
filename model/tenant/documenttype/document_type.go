@@ -1,12 +1,14 @@
 package documenttype
 
 import (
+	"log"
 	"net/http"
 
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/attribute"
 	documenttypequery "github.com/simpledms/simpledms/db/enttenant/documenttype"
+	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/enttenant/property"
 	"github.com/simpledms/simpledms/db/enttenant/tag"
 	"github.com/simpledms/simpledms/model/main/common/attributetype"
@@ -30,6 +32,9 @@ func Create(
 	spaceID int64,
 	name string,
 ) (*DocumentType, error) {
+	if err := requireUnusedName(ctx, spaceID, 0, name); err != nil {
+		return nil, err
+	}
 	documentTypex, err := ctx.SpaceCtx().TTx.DocumentType.
 		Create().
 		SetName(name).
@@ -40,6 +45,33 @@ func Create(
 	}
 
 	return NewDocumentType(documentTypex), nil
+}
+
+// requireUnusedName has no unique index as backup because Spaces created before this rule can
+// contain repeated names. documentTypeID is zero for a new document type.
+func requireUnusedName(
+	ctx ctxx.Context,
+	spaceID int64,
+	documentTypeID int64,
+	name string,
+) error {
+	isUsed, err := ctx.TenantCtx().TTx.DocumentType.Query().
+		Where(
+			documenttypequery.SpaceID(spaceID),
+			documenttypequery.IDNEQ(documentTypeID),
+			documenttypequery.Name(name),
+		).
+		Exist(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	if isUsed {
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest, "Document type «%s» already exists.", name,
+		)
+	}
+	return nil
 }
 
 func QueryByID(
@@ -61,6 +93,9 @@ func QueryByID(
 }
 
 func (qq *DocumentType) Rename(ctx ctxx.Context, newName string) error {
+	if err := requireUnusedName(ctx, qq.Data.SpaceID, qq.Data.ID, newName); err != nil {
+		return err
+	}
 	documentTypex, err := ctx.TenantCtx().TTx.DocumentType.
 		UpdateOneID(qq.Data.ID).
 		Where(documenttypequery.SpaceID(qq.Data.SpaceID)).
@@ -75,7 +110,29 @@ func (qq *DocumentType) Rename(ctx ctxx.Context, newName string) error {
 	return nil
 }
 
+// Delete removes the document type from all files, including files in the Trash. The files keep
+// their tags and field values.
 func (qq *DocumentType) Delete(ctx ctxx.Context) error {
+	tx := ctx.TenantCtx().TTx
+	if err := tx.File.Update().
+		Where(file.DocumentTypeID(qq.Data.ID)).
+		ClearDocumentTypeID().
+		Exec(ctx); err != nil {
+		log.Println(err)
+		return err
+	}
+	if _, err := tx.Attribute.Delete().
+		Where(attribute.DocumentTypeID(qq.Data.ID)).
+		Exec(ctx); err != nil {
+		log.Println(err)
+		return err
+	}
+	return qq.DeleteUnused(ctx)
+}
+
+// DeleteUnused deletes the document type only if it has no attributes and no file uses it. Unlike
+// Delete, it never changes files to force the deletion.
+func (qq *DocumentType) DeleteUnused(ctx ctxx.Context) error {
 	return ctx.TenantCtx().TTx.DocumentType.
 		DeleteOneID(qq.Data.ID).
 		Where(documenttypequery.SpaceID(qq.Data.SpaceID)).
@@ -85,7 +142,10 @@ func (qq *DocumentType) Delete(ctx ctxx.Context) error {
 func ImportFromLibrary(ctx ctxx.Context, templateKeys []string) error {
 	service := library.NewService()
 	if service.SpaceHasMetadata(ctx) {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Import is only available for empty Spaces.")
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Import is only available for Spaces without document types, tags, and fields.",
+		)
 	}
 
 	if len(templateKeys) == 0 {

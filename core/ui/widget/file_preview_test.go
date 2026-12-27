@@ -19,7 +19,9 @@ func TestFilePreviewUsesFilenameWhenMimeTypeIsMissing(t *testing.T) {
 		t.Fatalf("GetMimeType() = %q, want %q", got, want)
 	}
 
-	tmpl := template.Must(template.ParseFiles("file_preview.gohtml"))
+	tmpl := template.Must(template.New("").Funcs(template.FuncMap{
+		"tr": func(_ any, text string) string { return text },
+	}).ParseFiles("file_preview.gohtml"))
 	var output bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&output, "FilePreview", preview); err != nil {
 		t.Fatalf("render FilePreview: %v", err)

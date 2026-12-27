@@ -16,6 +16,7 @@ type TextArea struct {
 	Rows         int
 	StyleType    TextAreaStyleType
 	IsReadonly   bool
+	IsRequired   bool
 	HasAutofocus bool
 	// Label provides a visible floating label and an accessible name.
 	Label *Text

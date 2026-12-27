@@ -3,6 +3,7 @@ package browse
 import (
 	"log"
 
+	acommon "github.com/simpledms/simpledms/action/common"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -55,7 +56,7 @@ func (qq *FilePropertiesPartial) Handler(rw httpx.ResponseWriter, req *httpx.Req
 }
 
 func (qq *FilePropertiesPartial) Widget(ctx ctxx.Context, data *FilePropertiesPartialData) *widget.ScrollableContent {
-	filex := qq.infra.FileRepo.GetX(ctx, data.FileID)
+	filex := qq.infra.FileRepo.GetWithDeletedX(ctx, data.FileID)
 
 	assignments := ctx.SpaceCtx().TTx.FilePropertyAssignment.Query().
 		Where(filepropertyassignment.FileID(filex.Data.ID)).
@@ -65,6 +66,10 @@ func (qq *FilePropertiesPartial) Widget(ctx ctxx.Context, data *FilePropertiesPa
 			},
 		).
 		AllX(ctx)
+
+	if !filex.Data.DeletedAt.IsZero() {
+		return qq.readOnlyWidget(ctx, assignments)
+	}
 
 	addFieldButton := &widget.Button{
 		Label:     widget.T("Add field"),
@@ -116,6 +121,37 @@ func (qq *FilePropertiesPartial) Widget(ctx ctxx.Context, data *FilePropertiesPa
 	}
 }
 
+// readOnlyWidget shows the fields of a file in Trash.
+func (qq *FilePropertiesPartial) readOnlyWidget(
+	ctx ctxx.Context,
+	assignments []*enttenant.FilePropertyAssignment,
+) *widget.ScrollableContent {
+	var children widget.IWidget = &widget.EmptyState{
+		Headline: widget.T("No fields assigned yet."),
+	}
+	if len(assignments) > 0 {
+		var items []*widget.ListItem
+		for _, assignment := range assignments {
+			if assignment.Edges.Property == nil {
+				continue
+			}
+			items = append(items, &widget.ListItem{
+				Headline:       widget.Tu(autil.PropertyLabel(assignment.Edges.Property)),
+				SupportingText: widget.Tu(acommon.FilePropertyValueText(ctx, assignment)),
+			})
+		}
+		children = &widget.List{Children: items}
+	}
+	return &widget.ScrollableContent{
+		Widget: widget.Widget[widget.ScrollableContent]{
+			ID: qq.ID(),
+		},
+		GapY:     true,
+		Children: children,
+		MarginY:  true,
+	}
+}
+
 func (qq *FilePropertiesPartial) ID() string {
 	return "fileProperties"
 }
@@ -154,7 +190,7 @@ func (qq *FilePropertiesPartial) propertyAssignmentBlock(
 				HxPost:    qq.actions.RemoveFilePropertyCmd.Endpoint(),
 				HxVals:    util.JSON(qq.actions.RemoveFilePropertyCmd.Data(filex.Data.PublicID.String(), propertyx.ID)),
 				HxSwap:    "none",
-				HxConfirm: widget.T("Remove this field value?").String(ctx),
+				HxConfirm: widget.Tf("Remove «%s» and its value from this file?", propertyx.Name).String(ctx),
 			},
 		},
 	}

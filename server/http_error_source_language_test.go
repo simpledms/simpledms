@@ -3,6 +3,7 @@ package server
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	autil "github.com/simpledms/simpledms/action/util"
@@ -14,8 +15,8 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// HTTP errors are created from their English source text: JSON clients receive English and
-// the snackbar is translated into the visitor's language by the router.
+// HTTP errors are created from their English source text: JSON clients receive English in
+// `message`. The router translates the snackbar and `localizedMessage` into the visitor's language.
 
 func TestFormValidationErrorIsCreatedFromEnglishSourceText(t *testing.T) {
 	h := newActionTestHarness(t)
@@ -29,14 +30,17 @@ func TestFormValidationErrorIsCreatedFromEnglishSourceText(t *testing.T) {
 	}
 
 	response := serveHTTPErrorRequest(h.router.wrapTx(handler, true), fixture.session, "")
-	assertErrorSnackbar(
-		t, response, http.StatusBadRequest, "Formularvalidierung fehlgeschlagen.",
-	)
+	assertErrorSnackbar(t, response, http.StatusBadRequest, "«Name» ist erforderlich.")
 
 	response = serveHTTPErrorRequest(
 		h.router.wrapTx(handler, true), fixture.session, "application/json",
 	)
-	assertJSONErrorMessage(t, response, http.StatusBadRequest, "Form validation failed.")
+	assertJSONErrorMessage(t, response, http.StatusBadRequest, "«Name» is required.")
+	if body := response.Body.String(); !strings.Contains(
+		body, `"localizedMessage":"«Name» ist erforderlich."`,
+	) {
+		t.Fatalf("JSON error lacks the translation: %s", body)
+	}
 }
 
 func TestLibraryImportIntoSpaceWithMetadataErrorIsCreatedFromEnglishSourceText(t *testing.T) {
@@ -69,12 +73,12 @@ func TestLibraryImportIntoSpaceWithMetadataErrorIsCreatedFromEnglishSourceText(t
 		t,
 		serveInSpace(""),
 		http.StatusBadRequest,
-		"Import ist nur für leere Spaces verfügbar.",
+		"Der Import ist nur für Spaces ohne Dokumenttypen, Tags und Felder verfügbar.",
 	)
 	assertJSONErrorMessage(
 		t,
 		serveInSpace("application/json"),
 		http.StatusBadRequest,
-		"Import is only available for empty Spaces.",
+		"Import is only available for Spaces without document types, tags, and fields.",
 	)
 }

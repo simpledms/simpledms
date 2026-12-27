@@ -350,6 +350,20 @@ func (_c *TenantCreate) SetNillableMaintenanceModeEnabledAt(v *time.Time) *Tenan
 	return _c
 }
 
+// SetPermanentDeletionDisabledAt sets the "permanent_deletion_disabled_at" field.
+func (_c *TenantCreate) SetPermanentDeletionDisabledAt(v time.Time) *TenantCreate {
+	_c.mutation.SetPermanentDeletionDisabledAt(v)
+	return _c
+}
+
+// SetNillablePermanentDeletionDisabledAt sets the "permanent_deletion_disabled_at" field if the given value is not nil.
+func (_c *TenantCreate) SetNillablePermanentDeletionDisabledAt(v *time.Time) *TenantCreate {
+	if v != nil {
+		_c.SetPermanentDeletionDisabledAt(*v)
+	}
+	return _c
+}
+
 // SetInitializedAt sets the "initialized_at" field.
 func (_c *TenantCreate) SetInitializedAt(v time.Time) *TenantCreate {
 	_c.mutation.SetInitializedAt(v)
@@ -766,6 +780,10 @@ func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.MaintenanceModeEnabledAt(); ok {
 		_spec.SetField(tenant.FieldMaintenanceModeEnabledAt, field.TypeTime, value)
 		_node.MaintenanceModeEnabledAt = &value
+	}
+	if value, ok := _c.mutation.PermanentDeletionDisabledAt(); ok {
+		_spec.SetField(tenant.FieldPermanentDeletionDisabledAt, field.TypeTime, value)
+		_node.PermanentDeletionDisabledAt = &value
 	}
 	if value, ok := _c.mutation.InitializedAt(); ok {
 		_spec.SetField(tenant.FieldInitializedAt, field.TypeTime, value)

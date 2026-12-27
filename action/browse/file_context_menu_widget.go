@@ -5,6 +5,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/ui/util"
 )
 
@@ -48,6 +49,17 @@ func (qq *FileContextMenuWidget) Widget(ctx ctxx.Context, filex *enttenant.File)
 		)
 	}
 
+	if !filex.IsDirectory {
+		menuItems = append(menuItems, &widget.MenuItem{
+			LeadingIcon: "download",
+			Label:       widget.T("Download"),
+			DownloadLinkURL: route.Download(
+				ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.PublicID.String(),
+			),
+			DownloadLinkFilename: filex.Name,
+		})
+	}
+
 	if filem.IsZIPArchive(ctx) {
 		menuItems = append(menuItems, &widget.MenuItem{
 			LeadingIcon: "unarchive",
@@ -59,9 +71,9 @@ func (qq *FileContextMenuWidget) Widget(ctx ctxx.Context, filex *enttenant.File)
 		})
 	}
 
-	deleteConfirm := widget.T("Delete this file? You can restore it from the Trash.")
+	deleteConfirm := widget.Tf("Delete «%s»? You can restore it from the Trash.", filex.Name)
 	if filex.IsDirectory {
-		deleteConfirm = widget.T("Delete this folder? Its files can be restored from the Trash.")
+		deleteConfirm = widget.Tf("Delete the folder «%s»? It cannot be restored.", filex.Name)
 	}
 
 	menuItems = append(menuItems,

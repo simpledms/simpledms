@@ -81,17 +81,27 @@
 				"application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
 					".docx"
 				],
-				"text/javascript": [
-					".js"
+				"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+					".xlsx"
+				],
+				"application/vnd.openxmlformats-officedocument.presentationml.presentation": [
+					".pptx"
+				],
+				"text/plain": [
+					".txt"
+				],
+				"text/csv": [
+					".csv"
+				],
+				"image/tiff": [
+					".tif",
+					".tiff"
 				],
 				"audio/mpeg": [
 					".mp3"
 				],
 				"video/mp4": [
 					".mp4"
-				],
-				"font/woff": [
-					".woff"
 				]
 			}
 		}

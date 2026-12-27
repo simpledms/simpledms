@@ -242,8 +242,8 @@ func assertNonmemberTransferDialog(
 	for _, want := range []string{
 		allowed.PublicID.String(), "&lt;script&gt;Receiving&lt;/script&gt;",
 		`name="DestinationSpaceID"`, `name="Message"`, "Message (optional)",
-		"Moving clears the document type, tags, and custom fields.",
-		"You can choose other Spaces in this organization where you have write access, " +
+		"Moving clears the document type, tags, and fields.",
+		"You can choose other Spaces of this organization that you are a member of, " +
 			"or whose Inboxes accept transfers.",
 		"Versions and notes are kept.", "you will lose access to this file", `hx-swap="none"`,
 	} {

@@ -31,11 +31,8 @@
 						'{{ .DialogID }}',
 					);
 				} catch (err) {
-					const message = err instanceof Error && err.message ? err.message : 'Passkey registration failed.';
-					error.textContent = message;
-					if (window.simpledmsShowClientSnackbar) {
-						window.simpledmsShowClientSnackbar(message);
-					}
+					error.textContent = err.message;
+					window.simpledmsShowClientSnackbar(err.message, {isError: true});
 				} finally {
 					if (submitButton) {
 						submitButton.disabled = false;

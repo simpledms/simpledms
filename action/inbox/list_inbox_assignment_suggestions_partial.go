@@ -121,6 +121,13 @@ func (qq *ListInboxAssignmentSuggestionsPartial) Widget(ctx ctxx.Context, fileID
 		))
 	}
 
+	if len(items) == 0 {
+		items = append(items, &widget.ListItem{
+			Headline: widget.T("No matching folders."),
+			Type:     widget.ListItemTypeHelper,
+		})
+	}
+
 	return &widget.List{
 		Children: items,
 	}

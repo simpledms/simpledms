@@ -34,17 +34,6 @@ func newMetadataTools() *metadataTools {
 	return &metadataTools{}
 }
 
-func metadataPage(input MetadataListInput) (int, error) {
-	limit := 50
-	if input.Limit != nil {
-		limit = *input.Limit
-	}
-	if limit < 1 || limit > 100 || input.Offset < 0 || input.Offset > 1000000 {
-		return 0, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid page range.")
-	}
-	return limit, nil
-}
-
 func requireMetadataPublicIDs(ctx *ctxx.SpaceContext) error {
 	ready, err := tenantdatamigration.MetadataPublicIDsReady(ctx, ctx.TTx.Client())
 	if err != nil {
@@ -66,7 +55,7 @@ func (qq *metadataTools) listTags(
 	if err := requireMetadataPublicIDs(ctx); err != nil {
 		return result, err
 	}
-	limit, err := metadataPage(input.MetadataListInput)
+	limit, err := pageLimit(input.Offset, input.Limit)
 	if err != nil {
 		return result, err
 	}
@@ -106,7 +95,7 @@ func (qq *metadataTools) listProperties(
 	if err := requireMetadataPublicIDs(ctx); err != nil {
 		return result, err
 	}
-	limit, err := metadataPage(input)
+	limit, err := pageLimit(input.Offset, input.Limit)
 	if err != nil {
 		return result, err
 	}
@@ -136,7 +125,7 @@ func (qq *metadataTools) listDocumentTypes(
 	if err := requireMetadataPublicIDs(ctx); err != nil {
 		return result, err
 	}
-	limit, err := metadataPage(input)
+	limit, err := pageLimit(input.Offset, input.Limit)
 	if err != nil {
 		return result, err
 	}
@@ -298,15 +287,16 @@ func nilableMetadataNameError(name string) error {
 	return nil
 }
 
-func nilableMetadataReferenceError(publicID string) error {
+// nilableReferenceError checks a public ID; label names it, such as "File ID".
+func nilableReferenceError(publicID, label string) error {
 	if publicID == "" || len(publicID) > 100 {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "A public metadata ID is required.")
+		return e.NewHTTPErrorf(http.StatusBadRequest, "%s is required.", label)
 	}
 	return nil
 }
 
 func scopedTag(ctx *ctxx.SpaceContext, publicID string) (*enttenant.Tag, error) {
-	if err := nilableMetadataReferenceError(publicID); err != nil {
+	if err := nilableReferenceError(publicID, "Tag ID"); err != nil {
 		return nil, err
 	}
 	tagx, err := ctx.Space.QueryTags().Where(tag.PublicID(entx.NewCIText(publicID))).
@@ -315,7 +305,7 @@ func scopedTag(ctx *ctxx.SpaceContext, publicID string) (*enttenant.Tag, error) 
 }
 
 func scopedProperty(ctx *ctxx.SpaceContext, publicID string) (*enttenant.Property, error) {
-	if err := nilableMetadataReferenceError(publicID); err != nil {
+	if err := nilableReferenceError(publicID, "Field ID"); err != nil {
 		return nil, err
 	}
 	propertyx, err := ctx.Space.QueryProperties().Where(
@@ -327,7 +317,7 @@ func scopedProperty(ctx *ctxx.SpaceContext, publicID string) (*enttenant.Propert
 func scopedDocumentType(
 	ctx *ctxx.SpaceContext, publicID string,
 ) (*documenttypemodel.DocumentType, error) {
-	if err := nilableMetadataReferenceError(publicID); err != nil {
+	if err := nilableReferenceError(publicID, "Document type ID"); err != nil {
 		return nil, err
 	}
 	documentTypex, err := ctx.Space.QueryDocumentTypes().Where(
@@ -470,7 +460,8 @@ func (qq *metadataTools) deleteProperty(
 	if err != nil {
 		return MetadataDeletionData{}, err
 	}
-	err = propertymodel.NewPropertyService().Delete(ctx, ctx.Space, propertyx.ID)
+	// see deleteTag
+	err = propertymodel.NewPropertyService().DeleteUnused(ctx, ctx.Space, propertyx.ID)
 	return MetadataDeletionData{Deleted: err == nil}, err
 }
 
@@ -510,14 +501,15 @@ func (qq *metadataTools) deleteDocumentType(
 	if err != nil {
 		return MetadataDeletionData{}, err
 	}
-	err = documentTypex.Delete(ctx)
+	// see deleteTag
+	err = documentTypex.DeleteUnused(ctx)
 	return MetadataDeletionData{Deleted: err == nil}, err
 }
 
 func (qq *metadataTools) createAndAssignTag(
 	_ context.Context, ctx *ctxx.SpaceContext, _ *entmain.MCPCredential, input CreateAndAssignTagInput,
 ) (TagAssignmentData, error) {
-	if err := nilableMetadataReferenceError(input.FileID); err != nil {
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
 		return TagAssignmentData{}, err
 	}
 	filex, err := filemodel.NewFileReader().Get(ctx, input.FileID)

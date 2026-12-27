@@ -6,16 +6,24 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### New
 
-- **Single sign-on.** Users can sign in with the identity provider that your organization already runs, such as Entra ID, Google Workspace, Okta or Keycloak. Owners connect it over OpenID Connect in the settings of the organization, test it, and can then require it. Each organization gets its own sign-in page. If you list your email domains, users are created on their first sign-in. Users who can only use SSO lose access to the web app within an hour after you disable them at the provider, as long as SimpleDMS can reach it. Their WebDAV and MCP credentials pause within 7 days. Self-hosters must set `SIMPLEDMS_PUBLIC_ORIGIN` to use SSO.
+- **Single sign-on (SSO).** Users can sign in with the identity provider that your organization already runs, such as Entra ID, Google Workspace, Okta or Keycloak. Owners connect it over OpenID Connect in the settings of the organization, test it, and can then require it for all accounts the organization owns. Each organization gets its own sign-in page. Users who can only use SSO lose access to the web app within an hour after you disable them at the provider, or within 12 hours if SimpleDMS cannot reach it. To set it up, register the redirect URI from the settings at the provider. Self-hosters must also set `SIMPLEDMS_PUBLIC_ORIGIN`, and the server must be able to reach the provider. Owners need a passkey on their account before they can require SSO.
+- **Automatic user creation.** Owners can list email domains whose users are created on their first SSO sign-in, so nobody has to create them by hand. Owners get an email about each new user and assign them to Spaces.
+- **New layout.** Navigation, lists, details and side sheets are separate rounded panes, in light and dark mode. They animate when they open and close, unless your device is set to reduce motion.
 - **Permanent deletion.** Files in the Trash can be deleted permanently, one by one or all at once with "Empty Trash". This frees storage and removes data you must not keep. Owners can turn it off for the whole organization with "Disable permanent deletion" in the settings.
 - **Editing users and the organization.** Owners can change the name and role of a user in the user's menu, and rename the organization in the settings. A new role no longer means deleting the user and creating them again.
 - **Keyboard use.** Files, Spaces, tables, menus, and the sort and view options can be reached with Tab and opened with Enter, so you can work without a mouse.
 - **Scanners that reuse a file name.** A scan sent over WebDAV under a name that is already in use is saved with a number, such as `scan (2).pdf`. Before, it was refused until somebody had filed the earlier one, and only the scanner showed the error. If a device sends the same scan twice, it is saved once as long as the first one is in the Inbox.
+- **French and Italian accounts.** Users can choose French or Italian under "Edit account", and owners when they create a user. The whole app and all emails then use that language. Before, only pages for signed-out visitors were available in French and Italian. Accounts that are created with SSO start in the language of the browser.
 - The menu of a file has a "Download" entry.
 - The list of MCP credentials shows when each one was last used.
 
 ### Improved
 
+- The file tables in Files and Inbox adapt to narrow windows and show the other values below the file name.
+- Tab rows fade out toward hidden tabs, keep the active tab in view and can be dragged with the mouse.
+- A search or filter without matches says so instead of calling the folder empty.
+- Users without a Space read that an owner has to assign them to one.
+- The app icon has rounded corners and adapts to the icon shape on Android.
 - Units appear next to field names in forms, filters, tables and lists.
 - File sizes use KiB, MiB, GiB and TiB.
 - Error messages have their own color, stay for 10 seconds, and also appear if the server cannot be reached.
@@ -50,6 +58,11 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - The operating system no longer offers SimpleDMS to open JavaScript and WOFF files. You can still upload them.
 - WebDAV clients get a success instead of status 409 when they upload to a used name, and status 429 with `Retry-After` instead of 401 after too many failed sign-ins.
 - MCP clients get the error code `conflict` instead of `invalid_input` when a file or folder name is taken.
+- MCP and WebDAV credentials of users who can only use SSO pause if the user has not signed in with SSO for 7 days. They work again after the next SSO sign-in. This applies to users who have signed in with SSO before and, if SSO is required, to all users. Owners are exempt.
+- With SSO, users who leave must also be deleted in SimpleDMS. Disabling them at the provider is not enough.
+- Database migrations run on startup. Back up your data before the upgrade.
+- If you use Xberg, update it to 1.5.4 and set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for its container. Keep Xberg on a private network, because it then accepts requests without a token.
+- Building from source requires Go 1.27.5.
 
 ### Fixed
 
@@ -67,6 +80,12 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Messages of actions that load a new page are shown, for example after signing in with a backup code.
 - The "Meeting notes" template keeps its "Participants" field.
 - Escape closes a menu right after it was opened.
+- New organizations are set up in the order in which they registered.
+- Filter chips wrap instead of being cut off.
+
+### Security
+
+- Go was updated to 1.27.5 and golang.org/x/net to 0.65.0, which fix known vulnerabilities.
 
 ## 1.19.0 (2026-12-03)
 

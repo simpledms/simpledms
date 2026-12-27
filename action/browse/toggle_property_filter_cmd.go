@@ -7,7 +7,6 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/ui/uix/event"
-	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -56,7 +55,9 @@ func (qq *TogglePropertyFilterCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 		})
 	}
 
-	rw.Header().Set("HX-Replace-Url", route.BrowseWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, data.CurrentDirID))
+	rw.Header().Set(
+		"HX-Replace-Url", filteredBrowseLocation(req, ctx, state, data.CurrentDirID),
+	)
 	// After-Swap because otherwise command triggered by event are executed too early and
 	// URL (HX-Current-URL) is not updated yet
 	rw.Header().Set("HX-Trigger-After-Swap", event.PropertyFilterChanged.String())

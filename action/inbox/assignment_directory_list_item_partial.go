@@ -70,7 +70,7 @@ func (qq *AssignmentDirectoryListItemPartial) Widget(
 	supportingText := strings.Join(breadcrumbElems, " » ")
 
 	return &widget.ListItem{
-		Headline:       widget.Tf(destDir.Name),
+		Headline:       widget.Tu(destDir.Name),
 		SupportingText: widget.Tu(supportingText),
 		HTMXAttrs: qq.actions.AssignFileCmd.ModalLinkAttrs(
 			qq.actions.AssignFileCmd.Data(destDir.PublicID.String(), fileToAssign.PublicID.String(), fileToAssign.Name),

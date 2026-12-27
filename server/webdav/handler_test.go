@@ -23,15 +23,13 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/storagetype"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
+	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 	"github.com/simpledms/simpledms/util/e"
 )
 
 func TestWebDAVQuotaHTTPStatusMapsTenantQuotaToInsufficientStorage(t *testing.T) {
-	quotaErr := e.NewHTTPErrorf(
-		http.StatusRequestEntityTooLarge,
-		"Storage limit reached for this organization. Used: 1 B of 1 B.",
-	)
+	quotaErr := filesystem.NewStorageLimitError(1, 1)
 	if got := webDAVHTTPStatus(quotaErr); got != http.StatusInsufficientStorage {
 		t.Fatalf("expected quota status %d, got %d", http.StatusInsufficientStorage, got)
 	}

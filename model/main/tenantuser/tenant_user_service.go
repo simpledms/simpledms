@@ -166,6 +166,104 @@ func createOwnedUser(
 	return accountx, nil
 }
 
+// Edit changes the role and the name of a user. The acting owner cannot change their own role, so
+// an organization always keeps an owner.
+func Edit(
+	ctx ctxx.Context,
+	tenantID int64,
+	userPublicID string,
+	role tenantrole.TenantRole,
+	firstName string,
+	lastName string,
+) error {
+	userx, err := NewEntTenantUserRepository().UserByPublicID(ctx, userPublicID)
+	if err != nil {
+		if enttenant.IsNotFound(err) {
+			return e.NewHTTPErrorf(http.StatusNotFound, "User not found.")
+		}
+		log.Println(err)
+		return err
+	}
+	assignment, err := tenantmembership.NewEntAccountLifecycleRepository().
+		TenantAccountAssignmentByTenantAndAccount(ctx, tenantID, userx.AccountID)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+
+	if role != userx.Role {
+		if userx.AccountID == ctx.MainCtx().Account.ID {
+			return e.NewHTTPErrorf(
+				http.StatusConflict,
+				"You cannot change your own role. Another owner has to do it.",
+			)
+		}
+		if err := changeRole(ctx, tenantID, userx, assignment, role); err != nil {
+			return err
+		}
+	}
+
+	err = userx.Update().SetFirstName(firstName).SetLastName(lastName).Exec(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	// Only the organization that owns an account can change the name of the account itself.
+	if !assignment.IsOwningTenant {
+		return nil
+	}
+	err = ctx.MainCtx().MainTx.Account.UpdateOneID(userx.AccountID).
+		SetFirstName(firstName).
+		SetLastName(lastName).
+		Exec(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
+}
+
+// changeRole keeps the user in the organization database and the assignment in the main database
+// in sync.
+func changeRole(
+	ctx ctxx.Context,
+	tenantID int64,
+	userx *enttenant.User,
+	assignment *entmain.TenantAccountAssignment,
+	role tenantrole.TenantRole,
+) error {
+	if userx.Role == tenantrole.Owner {
+		if err := ensureSSOFallbackWithout(ctx, tenantID, userx.AccountID); err != nil {
+			return err
+		}
+	}
+	if err := userx.Update().SetRole(role).Exec(ctx); err != nil {
+		log.Println(err)
+		return err
+	}
+	if err := assignment.Update().SetRole(role).Exec(ctx); err != nil {
+		log.Println(err)
+		return err
+	}
+	return nil
+}
+
+func ensureSSOFallbackWithout(ctx ctxx.Context, tenantID int64, accountID int64) error {
+	err := sso.NewConnectionService().EnsureFallbackWithout(
+		ctx,
+		ctx.MainCtx().MainTx,
+		tenantID,
+		accountID,
+	)
+	if errors.Is(err, sso.ErrNoFallback) {
+		return e.NewHTTPErrorf(
+			http.StatusConflict,
+			"Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+		)
+	}
+	return err
+}
+
 func Delete(
 	ctx ctxx.Context,
 	tenantID int64,
@@ -187,19 +285,7 @@ func Delete(
 		)
 	}
 
-	err = sso.NewConnectionService().EnsureFallbackWithout(
-		ctx,
-		ctx.MainCtx().MainTx,
-		tenantID,
-		userx.AccountID,
-	)
-	if errors.Is(err, sso.ErrNoFallback) {
-		return nil, e.NewHTTPErrorf(
-			http.StatusConflict,
-			"Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
-		)
-	}
-	if err != nil {
+	if err := ensureSSOFallbackWithout(ctx, tenantID, userx.AccountID); err != nil {
 		return nil, err
 	}
 

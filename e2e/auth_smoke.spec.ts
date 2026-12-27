@@ -27,7 +27,7 @@ test.describe("authenticated smoke", () => {
 		// the passphrase is set in the System section's settings
 		await page.getByRole("link", { name: /^System\b/ }).click();
 		await expect(page).toHaveURL(/\/dashboard\/system\/$/);
-		await page.getByRole("button", { name: "Open main menu", exact: true }).first().click();
+		await page.getByRole("button", { name: "Main menu", exact: true }).first().click();
 		await page.getByRole("link", { name: "Settings", exact: true }).click();
 		await expect(page).toHaveURL(/\/dashboard\/system-settings\/$/);
 		await expect(page.getByRole("link", { name: "Set passphrase" })).toBeVisible();
@@ -48,12 +48,13 @@ test.describe("authenticated smoke", () => {
 	test("opens and closes passphrase dialog", async ({ page }) => {
 		await page.goto("/dashboard/system-settings/");
 		await page.getByRole("link", { name: "Set passphrase" }).click();
-		await expect(page.getByRole("heading", { name: "Change passphrase" })).toBeVisible();
-		await expect(page.getByRole("textbox", { name: "Current passphrase (optional)" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Set passphrase" })).toBeVisible();
+		// there is no passphrase yet
+		await expect(page.getByRole("textbox", { name: /Current passphrase/ })).toHaveCount(0);
 		await expect(page.getByRole("textbox", { name: "New passphrase", exact: true })).toBeVisible();
 		await expect(page.getByRole("textbox", { name: "Confirm new passphrase" })).toBeVisible();
 		await page.getByRole("button", { name: "Close" }).click();
-		await expect(page.getByRole("heading", { name: "Change passphrase" })).toBeHidden();
+		await expect(page.getByRole("heading", { name: "Set passphrase" })).toBeHidden();
 	});
 
 	test("navigates to spaces page and shows empty state", async ({ page }) => {
@@ -63,6 +64,6 @@ test.describe("authenticated smoke", () => {
 		await selectNavigationSection(page, "Organization");
 		await expect(page).toHaveURL(/\/org\/[^/]+\/spaces\/$/);
 		await expect(page.getByRole("heading", { name: /Spaces/ })).toBeVisible();
-		await expect(page.getByRole("link", { name: "add Create Space", exact: true })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Create Space", exact: true })).toBeVisible();
 	});
 });

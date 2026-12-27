@@ -85,32 +85,36 @@ func (qq *AddFilePropertyValueDialog) Form(
 	switch propertyx.Type {
 	case fieldtype.Text:
 		valueField = &widget.TextField{
-			Label: widget.Tu(propertyx.Name),
-			Name:  "TextValue",
-			Type:  "text",
+			Label:      widget.Tu(autil.PropertyLabel(propertyx)),
+			Name:       "TextValue",
+			Type:       "text",
+			IsRequired: true,
 		}
 	case fieldtype.Number:
 		valueField = &widget.TextField{
-			Label: widget.Tu(propertyx.Name),
-			Name:  "NumberValue",
-			Type:  "number",
+			Label:      widget.Tu(autil.PropertyLabel(propertyx)),
+			Name:       "NumberValue",
+			Type:       "number",
+			IsRequired: true,
 		}
 	case fieldtype.Money:
 		valueField = &widget.TextField{
-			Label: widget.Tu(propertyx.Name),
-			Name:  "MoneyValue",
-			Type:  "number",
-			Step:  "0.01",
+			Label:      widget.Tu(autil.PropertyLabel(propertyx)),
+			Name:       "MoneyValue",
+			Type:       "number",
+			Step:       "0.01",
+			IsRequired: true,
 		}
 	case fieldtype.Date:
 		valueField = &widget.TextField{
-			Label: widget.Tu(propertyx.Name),
-			Name:  "DateValue",
-			Type:  "date",
+			Label:      widget.Tu(autil.PropertyLabel(propertyx)),
+			Name:       "DateValue",
+			Type:       "date",
+			IsRequired: true,
 		}
 	case fieldtype.Checkbox:
 		valueField = &widget.Checkbox{
-			Label: widget.Tu(propertyx.Name),
+			Label: widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:  "CheckboxValue",
 		}
 	default:

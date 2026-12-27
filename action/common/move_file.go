@@ -177,7 +177,7 @@ func (qq *MoveFile) Form(
 					widget.NewFormFields(ctx, data),
 					&widget.Container{
 						Child: []widget.IWidget{
-							widget.NewLabel(widget.LabelTypeMd, widget.T("Original filename")),
+							widget.NewLabel(widget.LabelTypeMd, widget.T("Current name")),
 							widget.NewBody(widget.BodyTypeSm, widget.Tu(filex.Data.Name)),
 						},
 					},
@@ -211,9 +211,14 @@ func (qq *MoveFile) Form(
 
 	// fileParentName := filex.QueryParent().OnlyX(ctx).Name
 
+	headline := widget.Tf("Move file to «%s»", currentDir.Data.Name)
+	if filex.Data.IsDirectory {
+		headline = widget.Tf("Move folder to «%s»", currentDir.Data.Name)
+	}
+
 	return autil.WrapWidgetWithID(
 		// fmt.Sprintf("Move «%s» from «%s» to «%s»", filex.Name, fileParentName, currentDir.Name),
-		widget.Tf("Move file to «%s»", currentDir.Data.Name),
+		headline,
 		widget.T("Move"),
 		container,
 		wrapper,
@@ -325,6 +330,17 @@ func (qq *MoveFile) formFilesListItems(
 		childDirParentFullPaths = qq.infra.FileSystem().FileTree().FullPathsByFileIDX(ctx, childDirIDs)
 	}
 
+	if len(childDirs) == 0 && offset == 0 {
+		headline := widget.T("No subfolders available.")
+		if searchQuery != "" {
+			headline = widget.T("No matches found.")
+		}
+		fileListItems = append(fileListItems, &widget.ListItem{
+			Headline: headline,
+			Type:     widget.ListItemTypeHelper,
+		})
+	}
+
 	for _, childDir := range childDirs {
 		if childDir.ID == filex.Data.ID {
 			// cannot be moved to itself
@@ -347,7 +363,7 @@ func (qq *MoveFile) formFilesListItems(
 			&widget.ListItem{
 				// BackgroundColor: "beige",
 				Leading:        widget.NewIcon("folder").SmallPadding().HorizontalPadding(),
-				Headline:       widget.T(childDir.Name),
+				Headline:       widget.Tu(childDir.Name),
 				SupportingText: widget.Tu(supportingText),
 				HTMXAttrs: widget.HTMXAttrs{
 					HxPost:    qq.FormEndpointWithParams(actionx.ResponseWrapperDialog, hxTargetForm),

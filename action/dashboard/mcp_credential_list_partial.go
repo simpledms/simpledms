@@ -3,7 +3,6 @@ package dashboard
 import (
 	"html/template"
 	"log"
-	"net/http"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
@@ -11,10 +10,10 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/mcpcredential"
+	mcpcredentialmodel "github.com/simpledms/simpledms/model/main/mcpcredential"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
-	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -74,7 +73,7 @@ func (qq *MCPCredentialListPartial) Widget(
 	data *MCPCredentialListPartialData,
 ) (*widget.Container, error) {
 	if ctx.VisitorCtx().IsTemporarySession {
-		return nil, e.NewHTTPErrorf(http.StatusForbidden, "A full Session is required.")
+		return nil, mcpcredentialmodel.NewTemporarySessionError()
 	}
 	showActive, showRevoked, err := data.statusFilter()
 	if err != nil {
@@ -95,23 +94,38 @@ func (qq *MCPCredentialListPartial) Widget(
 		return nil, err
 	}
 
+	emptyState := &widget.EmptyState{
+		Icon:        widget.NewIcon("smart_toy"),
+		Headline:    widget.T("No MCP credentials yet."),
+		Description: widget.T("Create a credential to connect an MCP client to a Space."),
+		Actions: []widget.IWidget{
+			&widget.Button{
+				Icon:  widget.NewIcon("add"),
+				Label: widget.T("Create MCP credential"),
+				HTMXAttrs: qq.actions.CreateMCPCredentialCmd.ModalLinkAttrs(
+					qq.actions.CreateMCPCredentialCmd.Data(""),
+				),
+			},
+		},
+	}
+	if len(credentials) == 0 {
+		isFiltered, err := ctx.MainCtx().MainTx.MCPCredential.Query().
+			Where(mcpcredential.AccountID(ctx.MainCtx().Account.ID)).
+			Exist(ctx)
+		if err != nil {
+			log.Println(err)
+			return nil, err
+		}
+		if isFiltered {
+			emptyState.Headline = widget.T("No credentials match the filter.")
+			emptyState.Description = nil
+		}
+	}
+
 	// ScrollableContent contains the empty state margin; directly inside the full-height
 	// container, the margin would collapse through it and cause overflow.
 	var content widget.IWidget = &widget.ScrollableContent{
-		Children: &widget.EmptyState{
-			Icon:        widget.NewIcon("smart_toy"),
-			Headline:    widget.T("No MCP credentials yet."),
-			Description: widget.T("Create a credential to connect an MCP client to a Space."),
-			Actions: []widget.IWidget{
-				&widget.Button{
-					Icon:  widget.NewIcon("add"),
-					Label: widget.T("Create MCP credential"),
-					HTMXAttrs: qq.actions.CreateMCPCredentialCmd.ModalLinkAttrs(
-						qq.actions.CreateMCPCredentialCmd.Data(""),
-					),
-				},
-			},
-		},
+		Children: emptyState,
 	}
 	if len(credentials) > 0 {
 		destinations, err := webDAVCredentialDestinations(ctx)
@@ -254,6 +268,13 @@ func (qq *MCPCredentialListPartial) credentialListItem(
 		mode,
 		formatCredentialTime(ctx, credentialx.CreatedAt),
 	)
+	if credentialx.LastUsedAt != nil {
+		supportingText = widget.Tf(
+			"%s · Last used: %s",
+			mode,
+			formatCredentialTime(ctx, *credentialx.LastUsedAt),
+		)
+	}
 	var contextMenu *widget.Menu
 	if credentialx.RevokedAt != nil {
 		supportingText = widget.Tf(
@@ -284,8 +305,11 @@ func (qq *MCPCredentialListPartial) credentialListItem(
 						HxVals: util.JSON(qq.actions.RevokeMCPCredentialCmd.Data(
 							credentialx.PublicID.String(),
 						)),
-						HxConfirm: widget.T("Revoke this MCP credential?").String(ctx),
-						HxSwap:    "none",
+						HxConfirm: widget.Tf(
+							"Revoke «%s»? Its MCP client will lose access immediately.",
+							credentialx.Label,
+						).String(ctx),
+						HxSwap: "none",
 					},
 				},
 			},

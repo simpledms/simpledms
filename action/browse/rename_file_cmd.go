@@ -52,6 +52,15 @@ func (qq *RenameFileCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 		return err
 	}
 
+	filex, err := qq.infra.FileRepo.Get(ctx, data.FileID)
+	if err != nil {
+		return err
+	}
+	headline := widget.T("Rename file")
+	if filex.Data.IsDirectory {
+		headline = widget.T("Rename folder")
+	}
+
 	wrapper := req.URL.Query().Get("wrapper")
 
 	form := &widget.Form{
@@ -68,7 +77,7 @@ func (qq *RenameFileCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 		Child: []widget.IWidget{
 			&widget.Container{
 				Child: []widget.IWidget{
-					widget.NewLabel(widget.LabelTypeMd, widget.T("Original filename")),
+					widget.NewLabel(widget.LabelTypeMd, widget.T("Current name")),
 					widget.NewBody(widget.BodyTypeSm, widget.Tu(data.NewFilename)),
 				},
 			},
@@ -78,7 +87,7 @@ func (qq *RenameFileCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 
 	qq.infra.Renderer().RenderX(rw, ctx,
 		autil.WrapWidgetWithID(
-			widget.T("Rename file"),
+			headline,
 			widget.T("Rename"),
 			container,
 			actionx.ResponseWrapper(wrapper),

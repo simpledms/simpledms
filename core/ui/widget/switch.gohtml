@@ -41,11 +41,11 @@
 					transition-all peer-checked:left-6 peer-checked:size-6 peer-checked:bg-on-primary
 					peer-disabled:opacity-[0.38]">
 				{{- with .UncheckedIcon }}
-					<i class="material-symbols-outlined text-[1rem] leading-none text-surface-container-highest
+					<i aria-hidden="true" class="material-symbols-outlined text-[1rem] leading-none text-surface-container-highest
 							group-has-[:checked]/switch:hidden">{{ .Name }}</i>
 				{{- end }}
 				{{- with .CheckedIcon }}
-					<i class="material-symbols-outlined hidden text-[1rem] leading-none text-primary
+					<i aria-hidden="true" class="material-symbols-outlined hidden text-[1rem] leading-none text-primary
 							group-has-[:checked]/switch:block">{{ .Name }}</i>
 				{{- end }}
 			</span>

@@ -608,7 +608,7 @@ and delete marker; missing objects remain an idempotent success.
 
 ### Alias Is Not A File
 
-Rule: A WebDAVResource is visible only to same-credential PUT conflict and MOVE.
+Rule: A WebDAVResource is visible only to PUT and MOVE of the same credential.
 It is never exposed by DAV discovery/read operations.
 
 Why: The alias supports client protocol patterns without creating a remote file
@@ -618,18 +618,23 @@ Enforced in: alias queries and context-gated custom filesystem.
 
 Minimum regression tests: active alias is hidden from PROPFIND/HEAD/GET.
 
-### Active Same-Path Retry Conflicts
+### Repeated Name Creates A Numbered File
 
-Rule: A repeated PUT from the same credential to the same active DAV path returns
-409 before body read while its linked file remains in Inbox. It never replaces or
-duplicates the file.
+Rule: A PUT to a path that the same credential used before creates a new Inbox file with a
+numbered name, also while the earlier file is still in the Inbox. The path then belongs to the new
+file. If the content equals that of the earlier file and it is still in the Inbox, the PUT succeeds
+without creating a second file. A PUT to a path whose upload is still running returns 409 before
+the body is read. MOVE to a used name follows the same rules.
 
-Why: A client may retry after finalization when the success response was lost.
+Why: Scanners reuse file names, and a refused scan is lost without anyone noticing. A client may
+also send a file again because the success response was lost.
 
-Enforced in: partial unique alias index and reservation transaction.
+Enforced in: `webDAVRequestContext.releaseAlias`, `webDAVUploadFile.isRepeatedUpload`, and the
+partial unique alias index.
 
-Minimum regression tests: response-loss retry conflicts and the original File
-remains unchanged.
+Minimum regression tests: `TestWebDAVPutWithUsedNameCreatesNumberedFile`,
+`TestWebDAVRepeatedPutOfSameContentCreatesNoDuplicate`, and
+`TestWebDAVMoveToUsedNameNumbersFileAndNeverOverwrites`.
 
 Different credentials may use the same DAV path independently.
 

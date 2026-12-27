@@ -306,13 +306,7 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 			element.Attributes["name"] = attrName
 
 			isRequired := element.Validation.Contains("required")
-			// alt library would be https://github.com/gobeam/stringy, but already falls apart with
-			// Delimited method because it doesn't accept space as delimiter;
-			// IMPORTANT duplicate code in extract_form_fields.go
-			label := strcase.ToDelimited(element.Name, ' ')
-			labelRunes := []rune(label)
-			labelRunes[0] = unicode.ToUpper(labelRunes[0])
-			label = string(labelRunes)
+			label := LabelFromIdentifier(element.Name)
 			if !isRequired && kind != reflect.Bool {
 				// TODO translation, but not important, same in DE and EN
 				// 		new elements use wx.T() for label
@@ -325,6 +319,12 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 			var nilableLeadingIcon *Icon
 			if element.LeadingIcon != "" {
 				nilableLeadingIcon = NewIcon(element.LeadingIcon)
+			}
+
+			// the texts are listed in i18n/template_messages.go for translation
+			var nilableSupportingText *Text
+			if supportingText := structField.Tag("form_supporting_text"); supportingText != "" {
+				nilableSupportingText = T(supportingText)
 			}
 
 			elementTag := structField.Tag("form_element")
@@ -351,14 +351,15 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 					element.Attributes["type"] = attrType
 
 					element.Widget = &TextField{
-						Label:        T(element.Name), // FIXME might also be user defined (properties)...
-						Name:         attrName,
-						Type:         attrType,
-						Step:         "",
-						IsRequired:   isRequired,
-						LeadingIcon:  nilableLeadingIcon,
-						DefaultValue: defaultValue,
-						HasAutofocus: hasAutofocus,
+						Label:          T(element.Name), // FIXME might also be user defined (properties)...
+						Name:           attrName,
+						Type:           attrType,
+						Step:           "",
+						IsRequired:     isRequired,
+						LeadingIcon:    nilableLeadingIcon,
+						DefaultValue:   defaultValue,
+						HasAutofocus:   hasAutofocus,
+						SupportingText: nilableSupportingText,
 						// Attributes:   element.Attributes,
 						// Validation:   element.Validation,
 					}
@@ -375,12 +376,14 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 						element.Attributes["step"] = "1"
 
 						element.Widget = &TextField{
-							Label:        T(element.Name), // FIXME might also be user defined (properties)...
-							Name:         attrName,
-							Type:         attrType,
-							Step:         "1",
-							LeadingIcon:  nilableLeadingIcon,
-							DefaultValue: defaultValue,
+							Label:          T(element.Name), // FIXME might also be user defined (properties)...
+							Name:           attrName,
+							Type:           attrType,
+							Step:           "1",
+							IsRequired:     isRequired,
+							LeadingIcon:    nilableLeadingIcon,
+							DefaultValue:   defaultValue,
+							SupportingText: nilableSupportingText,
 							// Attributes:   element.Attributes,
 							// Validation:   element.Validation,
 						}
@@ -401,12 +404,14 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 					element.Attributes["step"] = "0.01" // TODO should be more flexible
 
 					element.Widget = &TextField{
-						Label:        T(element.Name), // FIXME might also be user defined (properties)...
-						Name:         attrName,
-						Type:         "number",
-						Step:         "0.01",
-						LeadingIcon:  nilableLeadingIcon,
-						DefaultValue: defaultValue,
+						Label:          T(element.Name), // FIXME might also be user defined (properties)...
+						Name:           attrName,
+						Type:           "number",
+						Step:           "0.01",
+						IsRequired:     isRequired,
+						LeadingIcon:    nilableLeadingIcon,
+						DefaultValue:   defaultValue,
+						SupportingText: nilableSupportingText,
 						// Attributes:   element.Attributes,
 						// Validation:   element.Validation,
 					}
@@ -419,11 +424,12 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 					// TODO replace with Switch
 					element.Widget = &Checkbox{
 						// use T(label) and not element.Name because element.Name is already translated
-						Label:      labelx,
-						Name:       attrName,
-						Value:      "true",
-						IsChecked:  value.(bool),
-						IsRequired: isRequired,
+						Label:          labelx,
+						Name:           attrName,
+						Value:          "true",
+						IsChecked:      value.(bool),
+						IsRequired:     isRequired,
+						SupportingText: nilableSupportingText,
 					}
 				case reflect.Struct, reflect.Pointer:
 					typexString := typex.String()
@@ -489,6 +495,18 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 
 	return elements
 
+}
+
+// LabelFromIdentifier returns the catalog key of a struct field or enum value, for example
+// "Czech republic" for CzechRepublic.
+//
+// IMPORTANT duplicate code in extract_form_fields.go
+func LabelFromIdentifier(identifier string) string {
+	// alt library would be https://github.com/gobeam/stringy, but already falls apart with
+	// Delimited method because it doesn't accept space as delimiter;
+	labelRunes := []rune(strcase.ToDelimited(identifier, ' '))
+	labelRunes[0] = unicode.ToUpper(labelRunes[0])
+	return string(labelRunes)
 }
 
 func enum(ctx ctxx.Context, element *formElement, kind reflect.Kind, value interface{}, typex reflect.Type, isHidden bool, allowedValues []string) {
@@ -570,8 +588,13 @@ func enum(ctx ctxx.Context, element *formElement, kind reflect.Kind, value inter
 			continue // do not add named null values if required
 		}
 
+		label := LabelFromIdentifier(text.String())
+		if labeler, ok := elemx.Interface().(formLabeler); ok {
+			label = labeler.FormLabel()
+		}
+
 		child := &formElement{
-			Name:    T(text.String()).String(ctx),
+			Name:    T(label).String(ctx),
 			Element: "option",
 			Attributes: formAttributes{
 				// "value": strconv.Itoa(qi),

@@ -51,6 +51,11 @@ func (qq HTMXAttrs) IsLink() bool {
 	return isLink
 }
 
+func (qq HTMXAttrs) WithRole(role string) HTMXAttrs {
+	qq.Role = role
+	return qq
+}
+
 // used to create a real `a` element, in some cases a child
 // TODO is this a good name, or would IsRoute be better?
 func (qq HTMXAttrs) IsPageLink() bool {

@@ -120,7 +120,7 @@ for (const device of devices) {
 			expect(properties.properties.some((item: { name: string }) => item.name === text.name)).toBeTruthy();
 
 			await page.goto(inboxURL.replace(/\/inbox\/$/, "/fields/"));
-			await expect(page.getByRole("heading", { name: renamed, exact: true })).toBeVisible();
+			await expect(page.getByRole("heading", { name: `${renamed} (CHF)`, exact: true })).toBeVisible();
 			await expect(page.getByRole("heading", { name: text.name, exact: true })).toBeVisible();
 			await page.goto(inboxURL.replace(/\/inbox\/$/, "/tags/"));
 			await expect(page.getByText(`${tag.name} edited`, { exact: true })).toBeVisible();
@@ -140,7 +140,9 @@ for (const device of devices) {
 			await page.goto(rootURL);
 			const filteredDialog = await openFiltersTab(page, "Fields");
 			await filteredDialog.getByText(renamed, { exact: true }).click();
-			const moneyInput = filteredDialog.getByRole("spinbutton", { name: renamed, exact: true });
+			const moneyInput = filteredDialog.getByRole("spinbutton", {
+				name: `${renamed} (CHF)`, exact: true,
+			});
 			await expect(moneyInput).toBeVisible();
 			await filteredDialog.getByText("Equals", { exact: true }).click();
 			const moneyResponses = Promise.all([
@@ -249,16 +251,16 @@ for (const device of devices) {
 			const noteDialog = page.getByRole("dialog").filter({ has: page.getByRole("heading", { name: "Add note", exact: true }) });
 			await noteDialog.getByRole("textbox", { name: "Title", exact: true }).fill("Browser correction");
 			await noteDialog.getByRole("textbox", { name: "Note", exact: true }).fill("Browser-edited note");
-			await noteDialog.getByRole("button", { name: "Save", exact: true }).click();
+			await noteDialog.getByRole("button", { name: "Add", exact: true }).click();
 			await expect(details).toContainText("Browser-edited note");
 			const current = await tool(page, token, "list_document_notes", {
 				file_id: uploaded.file_id, show_history: false, limit: 20,
 			});
 			expect(current.notes.some((note: { body: string }) => note.body === "Browser-edited note")).toBeTruthy();
 			await details.getByRole("tab", { name: "Info", exact: true }).click();
-			await details.getByRole("button", { name: "close", exact: true }).click();
+			await details.getByRole("button", { name: "Close dialog", exact: true }).click();
 			const downloadPromise = page.waitForEvent("download");
-			await page.getByRole("link", { name: "download", exact: true }).first().click();
+			await page.getByRole("link", { name: "Download", exact: true }).first().click();
 			const browserDownload = await downloadPromise;
 			expect((await readFile((await browserDownload.path())!)).equals(bytes)).toBeTruthy();
 			await page.goto(inboxURL);
@@ -275,7 +277,7 @@ for (const device of devices) {
 					has: page.getByRole("heading", { name: "Details", exact: true }),
 				});
 				if (await detailsSheet.isVisible()) {
-					await detailsSheet.getByRole("button", { name: "close", exact: true }).click();
+					await detailsSheet.getByRole("button", { name: "Close dialog", exact: true }).click();
 				}
 				await expect(page.getByText(directoryName, { exact: true }).last()).toBeVisible();
 			}

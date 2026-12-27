@@ -10,6 +10,9 @@ const (
 	MaxFileSizeMiBEnvVar        = "SIMPLEDMS_OCR_MAX_FILE_SIZE_MIB"
 	DefaultMaxFileSizeMiB int64 = 25
 	bytesPerMiB           int64 = 1024 * 1024
+
+	// MaxAttempts is also part of the pending conditions in db/enttenant/schema/file.go.
+	MaxAttempts = 3
 )
 
 // unsafe because it should not be used directly

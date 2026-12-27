@@ -166,7 +166,11 @@ func (qq *FileMetadataPartial) nilableOCRStatusMessage(hasOCRSuccess bool, fileS
 	}
 
 	if ocrutil.IsFileTooLarge(fileSize) {
-		return widget.T("Text recognition (OCR) cannot be applied because the file is too large, suggestions are based on the filename only.")
+		return widget.Tf(
+			"Text recognition (OCR) is not possible for files larger than %d MiB. "+
+				"Suggestions are based on the filename only.",
+			ocrutil.MaxFileSizeMiB(),
+		)
 	}
 
 	return widget.T("Text recognition (OCR) is not ready yet, suggestions are based on the filename only.")
@@ -181,7 +185,9 @@ func (qq *FileMetadataPartial) statusMessages(
 	hasDuplicates bool,
 ) []widget.IWidget {
 	var messages []widget.IWidget
-	if ocrStatusMessage := qq.nilableOCRStatusMessage(hasOCRSuccess, fileSize); ocrStatusMessage != nil {
+	ocrStatusMessage := qq.nilableOCRStatusMessage(hasOCRSuccess, fileSize)
+	// Without an OCR service, the message would never go away.
+	if ocrStatusMessage != nil && qq.infra.SystemConfig().OCR().IsConfigured() {
 		messages = append(messages, widget.NewBody(widget.BodyTypeSm, ocrStatusMessage))
 	}
 	if duplicateStatusMessage != nil {

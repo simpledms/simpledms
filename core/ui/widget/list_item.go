@@ -91,6 +91,12 @@ func (qq *ListItem) IsTypeHelper() bool {
 	return qq.Type == ListItemTypeHelper
 }
 
+// IsKeyTarget reports whether the item itself takes the keyboard focus, because it has neither a
+// link nor a summary that does.
+func (qq *ListItem) IsKeyTarget() bool {
+	return qq.HTMXAttrs.IsLink() && !qq.HTMXAttrs.IsPageLink() && !qq.IsCollapsible
+}
+
 func (qq *ListItem) IsTypeRadio() bool {
 	return qq.RadioGroupName != ""
 	// return qq.Type == ListItemTypeRadio

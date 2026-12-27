@@ -33,6 +33,8 @@ import (
 	"github.com/simpledms/simpledms/util/e"
 )
 
+const maxLabelLength = 100
+
 type CredentialService struct {
 	connectionService *sso.ConnectionService
 }
@@ -45,9 +47,12 @@ func NewCredentialService() *CredentialService {
 func (qq *CredentialService) Create(
 	ctx *ctxx.MainContext, tenantID, spaceID, label string, isReadOnly bool,
 ) (string, error) {
+	if ctx.IsTemporarySession {
+		return "", NewTemporarySessionError()
+	}
 	label = strings.TrimSpace(label)
-	if ctx.IsTemporarySession || !isValidLabel(label) {
-		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Form validation failed.")
+	if !isValidLabel(label) {
+		return "", newInvalidLabelError()
 	}
 	spaceCtx, tenantTx, err := qq.Scope(ctx, tenantID, spaceID)
 	if err != nil {
@@ -86,7 +91,7 @@ func (qq *CredentialService) Create(
 
 func (qq *CredentialService) Revoke(ctx *ctxx.MainContext, publicID string) (bool, error) {
 	if ctx.IsTemporarySession {
-		return false, e.NewHTTPErrorf(http.StatusForbidden, "You are not allowed to access this organization.")
+		return false, NewTemporarySessionError()
 	}
 	credential, err := ctx.MainTx.MCPCredential.Query().Where(
 		mcpcredential.PublicID(entx.NewCIText(publicID)),
@@ -116,11 +121,11 @@ func (qq *CredentialService) EditLabel(
 	label string,
 ) error {
 	if ctx.IsTemporarySession {
-		return e.NewHTTPErrorf(http.StatusForbidden, "You are not allowed to access this organization.")
+		return NewTemporarySessionError()
 	}
 	label = strings.TrimSpace(label)
 	if !isValidLabel(label) {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Form validation failed.")
+		return newInvalidLabelError()
 	}
 	credential, err := ctx.MainTx.MCPCredential.Query().Where(
 		mcpcredential.PublicID(entx.NewCIText(publicID)),
@@ -278,7 +283,26 @@ func (qq *CredentialService) execute(
 		log.Println(err)
 		return false, err
 	}
+	qq.touchLastUsed(ctx, mainDB, credential)
 	return true, nil
+}
+
+// touchLastUsed writes at most every 15 minutes. A failure does not affect the operation.
+func (qq *CredentialService) touchLastUsed(
+	ctx context.Context,
+	mainDB *sqlx.MainDB,
+	credential *entmain.MCPCredential,
+) {
+	now := time.Now()
+	if credential.LastUsedAt != nil && credential.LastUsedAt.After(now.Add(-15*time.Minute)) {
+		return
+	}
+	err := mainDB.ReadWriteConn.MCPCredential.UpdateOneID(credential.ID).
+		SetLastUsedAt(now).
+		Exec(privacy.DecisionContext(ctx, privacy.Allow))
+	if err != nil && !entmain.IsNotFound(err) {
+		log.Println(err)
+	}
 }
 
 // AuthorizeFinalization rechecks that a credential can write under the fresh main write lock.
@@ -363,5 +387,5 @@ func destinationLookupError(err error) error {
 }
 
 func isValidLabel(label string) bool {
-	return label != "" && utf8.RuneCountInString(label) <= 100
+	return label != "" && utf8.RuneCountInString(label) <= maxLabelLength
 }

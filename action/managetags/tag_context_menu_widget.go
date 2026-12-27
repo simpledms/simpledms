@@ -26,20 +26,23 @@ func NewTagContextMenuWidget(actions *Actions) *TagContextMenuWidget {
 
 // TODO should also work without file
 func (qq *TagContextMenuWidget) Widget(ctx ctxx.Context, tagx *enttenant.Tag) *widget.Menu {
+	deleteConfirm := widget.Tf("Delete the tag «%s»? It will be unassigned from all files.", tagx.Name)
+	if tagx.Type == tagtype.Group {
+		deleteConfirm = widget.Tf(
+			"Delete the tag group «%s» with all its tags? They will be unassigned from all files.",
+			tagx.Name,
+		)
+	}
 	deleteLink := &widget.MenuItem{
 		LeadingIcon: "delete",
 		Label:       widget.T("Delete"),
 		HTMXAttrs: widget.HTMXAttrs{
-			HxPost: qq.actions.Tagging.DeleteTagCmd.Endpoint(),
-			HxSwap: "none",
-			HxVals: util.JSON(qq.actions.Tagging.DeleteTagCmd.Data(tagx.ID)),
-			HxConfirm: widget.T(
-				"Delete this tag? It will be unassigned from all files.",
-			).String(ctx),
+			HxPost:    qq.actions.Tagging.DeleteTagCmd.Endpoint(),
+			HxSwap:    "none",
+			HxVals:    util.JSON(qq.actions.Tagging.DeleteTagCmd.Data(tagx.ID)),
+			HxConfirm: deleteConfirm.String(ctx),
 		},
 	}
-
-	// TODO handle Deletion for groups...
 
 	menuItems := []*widget.MenuItem{
 		{

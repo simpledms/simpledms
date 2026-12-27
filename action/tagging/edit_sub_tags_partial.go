@@ -202,7 +202,7 @@ func (qq *EditSubTagsPartial) listItem(
 	)
 
 	var icon *widget.Icon
-	var supportingText string
+	var supportingText *widget.Text
 	var trailing widget.IWidget
 	var isCollapsible bool
 
@@ -214,14 +214,6 @@ func (qq *EditSubTagsPartial) listItem(
 		// note_stack
 		icon = widget.NewIcon("folder_special")
 
-		childTagsStr := fmt.Sprintf(
-			"%d child tag",
-			len(subTagWithChildren.Edges.Children),
-		)
-		if len(subTagWithChildren.Edges.Children) > 1 || len(subTagWithChildren.Edges.Children) == 0 {
-			childTagsStr += "s"
-		}
-
 		selectedCount := 0
 		for _, childTag := range subTagWithChildren.Edges.Children {
 			if isCheckedFn(childTag.ID) {
@@ -230,17 +222,12 @@ func (qq *EditSubTagsPartial) listItem(
 		}
 		// TODO doesn't get updated on change; impl a web component?
 		// TODO selected can be better indicated by color of icon or a badge?
-		selectedStr := fmt.Sprintf(
-			"%d selected",
-			selectedCount,
-		)
-
 		// TODO indicate if children are checked with checkbox? via bg color?
-		supportingText = fmt.Sprintf(
-			"Group, %s, %s",
-			childTagsStr,
-			selectedStr,
-		)
+		childCount := len(subTagWithChildren.Edges.Children)
+		supportingText = widget.Tf("Group, %d tags, %d selected", childCount, selectedCount)
+		if childCount == 1 {
+			supportingText = widget.Tf("Group, %d tag, %d selected", childCount, selectedCount)
+		}
 		trailing = widget.NewIcon("keyboard_arrow_down")
 
 		// children are eagerly loaded
@@ -291,8 +278,8 @@ func (qq *EditSubTagsPartial) listItem(
 		},
 		HTMXAttrs:      htmxAttrs, // TODO or ContentOnly?
 		Leading:        icon,
-		Headline:       widget.T(subTagWithChildren.Name),
-		SupportingText: widget.Tu(supportingText),
+		Headline:       widget.Tu(subTagWithChildren.Name),
+		SupportingText: supportingText,
 		Trailing:       trailing,
 		IsCollapsible:  isCollapsible,
 		Child:          childItems,

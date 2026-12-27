@@ -24,7 +24,7 @@ async function showHistory(page: Page) {
 }
 
 async function expandNavigation(page: Page) {
-	const toggle = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+	const toggle = page.getByRole("button", { name: "Main menu", exact: true }).first();
 	await expandMenu(toggle);
 }
 
@@ -46,7 +46,7 @@ async function createSpaceAndSelect(page: Page, name: string) {
 
 async function uploadFileWithToolbar(page: Page, file: string) {
 	if ((page.viewportSize()?.width ?? 0) < 768) {
-		const toggle = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+		const toggle = page.getByRole("button", { name: "Main menu", exact: true }).first();
 		if (await toggle.getAttribute("aria-expanded") === "true") await toggle.click();
 	} else {
 		await expandNavigation(page);
@@ -56,6 +56,11 @@ async function uploadFileWithToolbar(page: Page, file: string) {
 	await dialog.locator("input[type=file]").first().setInputFiles(file);
 	await expect(dialog.getByText("Upload complete")).toBeVisible();
 	await cancelDialog(dialog);
+}
+
+// An empty list offers a second button with the same name.
+function toolbarAddNote(page: Page) {
+	return page.locator('button[data-tooltip="Add note"]');
 }
 
 async function selectNotes(page: Page) {
@@ -107,7 +112,7 @@ async function setupDocument(page: Page, inbox = false) {
 	await expect(entries(page)).toHaveCount(0);
 	await expect(history(page)).toHaveAttribute("aria-pressed", "false");
 	await expect(history(page)).toHaveText("history");
-	await expect(page.getByRole("button", { name: "Add note", exact: true })).toHaveText("add");
+	await expect(toolbarAddNote(page)).toHaveText("add");
 	await expect(page.locator("#documentNotes").getByRole("switch")).toHaveCount(0);
 	return { browseURL, listURL };
 }
@@ -132,7 +137,7 @@ async function openNoteDialog(page: Page, action: string, entry?: Locator) {
 	if (entry) {
 		await entry.getByRole("link", { name: action, exact: true }).click();
 	} else {
-		await page.getByRole("button", { name: action, exact: true }).click();
+		await toolbarAddNote(page).click();
 	}
 	const heading = action === "Add note" ? action : `${action} note`;
 	const dialog = page.getByRole("dialog").filter({
@@ -158,7 +163,7 @@ async function saveNote(
 	await titleInput.fill(title);
 	await dialog.getByRole("textbox", { name: "Note", exact: true }).fill(text);
 	await dialog.getByRole("button", {
-		name: action === "Replace" ? "Replace" : "Save", exact: true,
+		name: noteSubmitLabel(action), exact: true,
 	}).click();
 	await expect(dialog).not.toBeVisible();
 	await expect(note(page, text)).toHaveCount(1);
@@ -171,8 +176,13 @@ async function saveNote(
 	return page.locator(`[id="${id}"]`);
 }
 
+function noteSubmitLabel(action: string) {
+	if (action === "Add note") return "Add";
+	return action === "Replace" ? "Replace" : "Save";
+}
+
 async function cancelDialog(dialog: Locator) {
-	await dialog.getByRole("button", { name: /^(close|Cancel)$/i }).first().click();
+	await dialog.getByRole("button", { name: /^(Close|Close dialog|Cancel)$/ }).first().click();
 	await expect(dialog).not.toBeVisible();
 }
 
@@ -252,7 +262,8 @@ for (const device of [
 			const emptyHeading = page.getByRole("heading", { name: "No notes available.", exact: true });
 			await expect(emptyHeading).toBeVisible();
 			await expectNoOverflow(page);
-			await page.getByRole("button", { name: "add Add note", exact: true }).click();
+			await page.locator("#documentNotes").getByRole("button", { name: "Add note", exact: true })
+				.last().click();
 			const dialog = page.getByRole("dialog").filter({
 				has: page.getByRole("heading", { name: "Add note", exact: true }),
 			});
@@ -260,7 +271,7 @@ for (const device of [
 			await dialog.getByRole("textbox", { name: "Title", exact: true }).fill("Review decision");
 			await dialog.getByRole("textbox", { name: "Note", exact: true }).fill("First note");
 			await expect(dialog.locator("label:has(#documentNoteBody) > span")).toBeVisible();
-			await dialog.getByRole("button", { name: "Save", exact: true }).click();
+			await dialog.getByRole("button", { name: "Add", exact: true }).click();
 			await expect(emptyHeading).toHaveCount(0);
 			await expect(note(page, "First note")).toBeVisible();
 			const summary = note(page, "First note").getByRole("button").first().locator("div");
@@ -340,8 +351,7 @@ for (const device of [
 
 		test("places add before history in the Notes toolbar", async ({ page }) => {
 			await setupDocument(page);
-			const addBox = await page.getByRole("button", { name: "Add note", exact: true })
-				.boundingBox();
+			const addBox = await toolbarAddNote(page).boundingBox();
 			const historyBox = await history(page).boundingBox();
 			expect(addBox).not.toBeNull();
 			expect(historyBox).not.toBeNull();
@@ -377,7 +387,7 @@ for (const device of [
 						await expect(history(page).locator(":scope > div"))
 							.toHaveCSS("background-color", `rgba(${color}, 0.08)`);
 					}
-					await expect(page.getByRole("button", { name: "Add note", exact: true }).locator("i"))
+					await expect(toolbarAddNote(page).locator("i"))
 						.toHaveCSS("color", `rgb(${colors.neutral})`);
 				}
 			});
@@ -457,11 +467,18 @@ for (const device of [
 					await dialog.getByRole("textbox", { name: "Title", exact: true }).fill("Valid title");
 					await input.fill(invalid);
 					await dialog.getByRole("button", {
-						name: action === "Replace" ? "Replace" : "Save", exact: true,
+						name: noteSubmitLabel(action), exact: true,
 					}).click();
 					await expect(dialog).toBeVisible();
-					await expect(page.getByText(/note.*(required|empty|whitespace)|enter.*note/i)
-						.first()).toBeVisible();
+					if (invalid === "") {
+						// the browser asks for the missing text
+						expect(await input.evaluate((element: HTMLTextAreaElement) =>
+							element.validity.valueMissing)).toBe(true);
+						await expect(input).toBeFocused();
+					} else {
+						await expect(page.getByText("Note text must not be empty.", { exact: true }))
+							.toBeVisible();
+					}
 					await cancelDialog(dialog);
 					await expect(entries(page)).toHaveCount(1);
 					await expect(original).toContainText("Original remains current");
@@ -472,7 +489,7 @@ for (const device of [
 				await dialog.getByRole("textbox", { name: "Title", exact: true }).fill("   ");
 				await dialog.getByRole("textbox", { name: "Note", exact: true }).fill("Valid body");
 				await dialog.getByRole("button", {
-					name: action === "Replace" ? "Replace" : "Save", exact: true,
+					name: noteSubmitLabel(action), exact: true,
 				}).click();
 				await expect(dialog).toBeVisible();
 				await expect(page.getByText("Note title must not be empty.", { exact: true })).toBeVisible();
@@ -722,7 +739,7 @@ for (const device of [
 				else await label.click();
 				await expect(confirmation).not.toBeChecked();
 				await dialog.getByRole("heading", { name: fileName, exact: true }).click();
-				await dialog.getByRole("checkbox", { name: /metadata.*lost/i }).check();
+				await dialog.getByRole("checkbox", { name: /older versions of the Inbox file will be deleted/ }).check();
 				return dialog;
 			};
 			await cancelDialog(await openMerge());

@@ -63,7 +63,7 @@ func (qq *webDAVResponseRecorder) flush(op *webDAVOperation) {
 	if status != http.StatusNoContent {
 		body := qq.body.Bytes()
 		if op.err != nil && status >= 400 {
-			body = []byte(http.StatusText(status))
+			body = []byte(webDAVErrorText(op.err))
 		}
 		_, _ = qq.rw.Write(body)
 	}

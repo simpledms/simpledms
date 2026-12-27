@@ -22,7 +22,7 @@ var (
 		{Name: "email", Type: field.TypeString},
 		{Name: "first_name", Type: field.TypeString},
 		{Name: "last_name", Type: field.TypeString},
-		{Name: "language", Type: field.TypeEnum, Enums: []string{"Unknown", "German", "English"}},
+		{Name: "language", Type: field.TypeEnum, Enums: []string{"Unknown", "German", "English", "French", "Italian"}},
 		{Name: "file_list_preferences", Type: field.TypeJSON, Default: "{}"},
 		{Name: "subscribed_to_newsletter_at", Type: field.TypeTime, Nullable: true},
 		{Name: "password_salt", Type: field.TypeString, Default: ""},
@@ -67,6 +67,7 @@ var (
 		{Name: "secret_hash", Type: field.TypeString},
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "revoked_at", Type: field.TypeTime, Nullable: true},
+		{Name: "last_used_at", Type: field.TypeTime, Nullable: true},
 		{Name: "account_id", Type: field.TypeInt64},
 		{Name: "tenant_id", Type: field.TypeInt64},
 	}
@@ -78,13 +79,13 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "mcp_credentials_accounts_account",
-				Columns:    []*schema.Column{McpCredentialsColumns[8]},
+				Columns:    []*schema.Column{McpCredentialsColumns[9]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.Cascade,
 			},
 			{
 				Symbol:     "mcp_credentials_tenants_tenant",
-				Columns:    []*schema.Column{McpCredentialsColumns[9]},
+				Columns:    []*schema.Column{McpCredentialsColumns[10]},
 				RefColumns: []*schema.Column{TenantsColumns[0]},
 				OnDelete:   schema.Cascade,
 			},
@@ -93,7 +94,7 @@ var (
 			{
 				Name:    "mcpcredential_account_id_created_at",
 				Unique:  false,
-				Columns: []*schema.Column{McpCredentialsColumns[8], McpCredentialsColumns[6]},
+				Columns: []*schema.Column{McpCredentialsColumns[9], McpCredentialsColumns[6]},
 			},
 		},
 	}
@@ -498,6 +499,7 @@ var (
 		{Name: "max_upload_size_mib_override", Type: field.TypeInt64, Nullable: true},
 		{Name: "x25519_identity_encrypted", Type: field.TypeBytes, Nullable: true},
 		{Name: "maintenance_mode_enabled_at", Type: field.TypeTime, Nullable: true},
+		{Name: "permanent_deletion_disabled_at", Type: field.TypeTime, Nullable: true},
 		{Name: "initialized_at", Type: field.TypeTime, Nullable: true},
 		{Name: "created_by", Type: field.TypeInt64, Nullable: true},
 		{Name: "updated_by", Type: field.TypeInt64, Nullable: true},
@@ -511,19 +513,19 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "tenants_accounts_creator",
-				Columns:    []*schema.Column{TenantsColumns[25]},
-				RefColumns: []*schema.Column{AccountsColumns[0]},
-				OnDelete:   schema.NoAction,
-			},
-			{
-				Symbol:     "tenants_accounts_updater",
 				Columns:    []*schema.Column{TenantsColumns[26]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
-				Symbol:     "tenants_accounts_deleter",
+				Symbol:     "tenants_accounts_updater",
 				Columns:    []*schema.Column{TenantsColumns[27]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "tenants_accounts_deleter",
+				Columns:    []*schema.Column{TenantsColumns[28]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},

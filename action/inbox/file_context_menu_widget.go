@@ -4,6 +4,7 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/ui/util"
 )
 
@@ -44,6 +45,14 @@ func (qq *FileContextMenuWidget) Widget(ctx ctxx.Context, filex *enttenant.File)
 			},
 		},
 		&widget.MenuItem{
+			LeadingIcon: "download",
+			Label:       widget.T("Download"),
+			DownloadLinkURL: route.Download(
+				ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.PublicID.String(),
+			),
+			DownloadLinkFilename: filex.Name,
+		},
+		&widget.MenuItem{
 			IsDivider: true,
 		},
 		&widget.MenuItem{
@@ -54,8 +63,8 @@ func (qq *FileContextMenuWidget) Widget(ctx ctxx.Context, filex *enttenant.File)
 				HxSwap: "none",
 				HxVals: util.JSON(qq.actions.Browse.DeleteFileCmd.Data(filex.PublicID.String())),
 				// HxTarget:  "#" + qq.actions.ListDir.WrapperID(),
-				HxConfirm: widget.T(
-					"Delete this file? You can restore it from the Trash.",
+				HxConfirm: widget.Tf(
+					"Delete «%s»? You can restore it from the Trash.", filex.Name,
 				).String(ctx),
 			},
 		},

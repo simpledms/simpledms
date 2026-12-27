@@ -16,10 +16,12 @@ import (
 	"golang.org/x/net/webdav"
 
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	tenantprivacy "github.com/simpledms/simpledms/db/enttenant/privacy"
 	enttenantschema "github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/enttenant/space"
+	"github.com/simpledms/simpledms/db/enttenant/storedfile"
 	enttenantwebdavresource "github.com/simpledms/simpledms/db/enttenant/webdavresource"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
@@ -36,12 +38,14 @@ type webDAVUploadFile struct {
 	resourceID int64
 	prepared   *filesystem.PreparedUpload
 	uploadCtx  *ctxx.SpaceContext
-	pipeReader *io.PipeReader
-	pipeWriter *io.PipeWriter
-	done       chan error
-	nextBeat   time.Time
-	written    int64
-	closed     bool
+	// see webDAVReservation
+	nilablePreviousAlias *enttenant.WebDAVResource
+	pipeReader           *io.PipeReader
+	pipeWriter           *io.PipeWriter
+	done                 chan error
+	nextBeat             time.Time
+	written              int64
+	closed               bool
 }
 
 func (qq *webDAVUploadFile) upload() {
@@ -66,15 +70,21 @@ func (qq *webDAVUploadFile) upload() {
 
 	result, err := qq.uploadPreparedFile()
 	if err == nil && qq.requestCtx.contentLength > 0 && result.FileSize != qq.requestCtx.contentLength {
-		err = webDAVStatusError{status: http.StatusBadRequest, msg: "upload size mismatch"}
+		err = webDAVStatusError{status: http.StatusBadRequest, msg: "The upload is incomplete."}
 	}
+	isRepeated := false
 	if err == nil {
-		err = qq.finalize(result)
+		isRepeated, err = qq.finalize(result)
 	}
-	if err == nil {
-		isFinalized = true
-		qq.refineMimeType()
+	if err != nil {
+		return
 	}
+	isFinalized = true
+	if isRepeated {
+		qq.removeUpload()
+		return
+	}
+	qq.refineMimeType()
 }
 
 func (qq *webDAVUploadFile) setUploadError(err error) {
@@ -97,7 +107,10 @@ func (qq *webDAVUploadFile) uploadPreparedFile() (*filesystem.PreparedUploadResu
 	)
 }
 
-func (qq *webDAVUploadFile) finalize(result *filesystem.PreparedUploadResult) error {
+// finalize turns the upload into an Inbox file. It reports true without creating one if the client
+// sent the same file again, for example because it didn't get the response of the first upload.
+func (qq *webDAVUploadFile) finalize(result *filesystem.PreparedUploadResult) (bool, error) {
+	isRepeated := false
 	err := qq.requestCtx.handler.withFinalizationContexts(
 		qq.requestCtx,
 		qq.requestCtx.credential,
@@ -105,6 +118,15 @@ func (qq *webDAVUploadFile) finalize(result *filesystem.PreparedUploadResult) er
 		qq.requestCtx.spacePublicID,
 		qq.resourceID,
 		func(spaceCtx *ctxx.SpaceContext) error {
+			var err error
+			isRepeated, err = qq.isRepeatedUpload(spaceCtx, result)
+			if err != nil {
+				return err
+			}
+			if isRepeated {
+				return qq.restorePreviousAlias(spaceCtx)
+			}
+
 			filename, err := uniqueInboxFilename(spaceCtx, qq.prepared.OriginalFilename)
 			if err != nil {
 				return err
@@ -125,10 +147,45 @@ func (qq *webDAVUploadFile) finalize(result *filesystem.PreparedUploadResult) er
 				Exec(spaceCtx)
 		},
 	)
-	if err != nil {
+	return isRepeated, err
+}
+
+func (qq *webDAVUploadFile) isRepeatedUpload(
+	spaceCtx *ctxx.SpaceContext,
+	result *filesystem.PreparedUploadResult,
+) (bool, error) {
+	if qq.nilablePreviousAlias == nil || qq.nilablePreviousAlias.FileID == nil {
+		return false, nil
+	}
+	return spaceCtx.TTx.File.Query().
+		Where(
+			file.ID(*qq.nilablePreviousAlias.FileID),
+			file.SpaceID(spaceCtx.Space.ID),
+			file.IsInInbox(true),
+			file.DeletedAtIsNil(),
+			file.HasVersionsWith(storedfile.ContentSha256(result.ContentSHA256)),
+		).
+		Exist(spaceCtx)
+}
+
+// restorePreviousAlias gives the path back to the file that already has the content, and hands
+// the reservation of the repeated upload over to cleanup.
+func (qq *webDAVUploadFile) restorePreviousAlias(spaceCtx *ctxx.SpaceContext) error {
+	if err := spaceCtx.TTx.WebDAVResource.UpdateOneID(qq.resourceID).
+		SetState(webdavresourcemodel.CleanupPending).
+		Exec(spaceCtx); err != nil {
 		return err
 	}
-	return nil
+	previous := qq.nilablePreviousAlias
+	return spaceCtx.TTx.WebDAVResource.Create().
+		SetCredentialPublicID(previous.CredentialPublicID).
+		SetSpaceID(previous.SpaceID).
+		SetDavPath(previous.DavPath).
+		SetState(webdavresourcemodel.Active).
+		SetNillableFileID(previous.FileID).
+		SetNillableStoredFileID(previous.StoredFileID).
+		SetNillableFinalizedAt(previous.FinalizedAt).
+		Exec(spaceCtx)
 }
 
 // refineMimeType runs after the finalization commit; like the browser and MCP ingestion, a
@@ -164,6 +221,12 @@ func (qq *webDAVUploadFile) cleanupFailedUpload() {
 	if !marked {
 		return
 	}
+	qq.removeUpload()
+}
+
+// removeUpload removes the bytes and the hidden state of an upload that is marked for cleanup. The
+// scheduler retries what fails.
+func (qq *webDAVUploadFile) removeUpload() {
 	if err := qq.requestCtx.handler.infra.FileSystem().RemoveTemporaryObject(
 		qq.requestCtx,
 		qq.prepared.TemporaryStoragePath,
@@ -252,7 +315,7 @@ func (qq *webDAVUploadFile) refreshResourceHeartbeat(now time.Time) error {
 		return err
 	}
 	if touched != 1 {
-		return webDAVStatusError{status: http.StatusConflict, msg: "reservation inactive"}
+		return webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadInterrupted}
 	}
 	qq.nextBeat = now.Add(webDAVResourceHeartbeatInterval)
 	return nil

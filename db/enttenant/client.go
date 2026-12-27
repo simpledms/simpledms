@@ -21,6 +21,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/enttenant/filepropertyassignment"
 	"github.com/simpledms/simpledms/db/enttenant/fileversion"
+	"github.com/simpledms/simpledms/db/enttenant/objectremoval"
 	enttenantpreviewconversion "github.com/simpledms/simpledms/db/enttenant/previewconversion"
 	"github.com/simpledms/simpledms/db/enttenant/property"
 	"github.com/simpledms/simpledms/db/enttenant/space"
@@ -54,6 +55,8 @@ type Client struct {
 	FileSearch *FileSearchClient
 	// FileVersion is the client for interacting with the FileVersion builders.
 	FileVersion *FileVersionClient
+	// ObjectRemoval is the client for interacting with the ObjectRemoval builders.
+	ObjectRemoval *ObjectRemovalClient
 	// PreviewConversion is the client for interacting with the PreviewConversion builders.
 	PreviewConversion *PreviewConversionClient
 	// Property is the client for interacting with the Property builders.
@@ -94,6 +97,7 @@ func (c *Client) init() {
 	c.FilePropertyAssignment = NewFilePropertyAssignmentClient(c.config)
 	c.FileSearch = NewFileSearchClient(c.config)
 	c.FileVersion = NewFileVersionClient(c.config)
+	c.ObjectRemoval = NewObjectRemovalClient(c.config)
 	c.PreviewConversion = NewPreviewConversionClient(c.config)
 	c.Property = NewPropertyClient(c.config)
 	c.ResolvedTagAssignment = NewResolvedTagAssignmentClient(c.config)
@@ -204,6 +208,7 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		FilePropertyAssignment: NewFilePropertyAssignmentClient(cfg),
 		FileSearch:             NewFileSearchClient(cfg),
 		FileVersion:            NewFileVersionClient(cfg),
+		ObjectRemoval:          NewObjectRemovalClient(cfg),
 		PreviewConversion:      NewPreviewConversionClient(cfg),
 		Property:               NewPropertyClient(cfg),
 		ResolvedTagAssignment:  NewResolvedTagAssignmentClient(cfg),
@@ -241,6 +246,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		FilePropertyAssignment: NewFilePropertyAssignmentClient(cfg),
 		FileSearch:             NewFileSearchClient(cfg),
 		FileVersion:            NewFileVersionClient(cfg),
+		ObjectRemoval:          NewObjectRemovalClient(cfg),
 		PreviewConversion:      NewPreviewConversionClient(cfg),
 		Property:               NewPropertyClient(cfg),
 		ResolvedTagAssignment:  NewResolvedTagAssignmentClient(cfg),
@@ -282,9 +288,9 @@ func (c *Client) Close() error {
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
 		c.Attribute, c.DocumentNote, c.DocumentType, c.File, c.FilePropertyAssignment,
-		c.FileVersion, c.PreviewConversion, c.Property, c.Space, c.SpaceUserAssignment,
-		c.StoredFile, c.Tag, c.TagAssignment, c.TenantDataMigration, c.User,
-		c.WebDAVResource,
+		c.FileVersion, c.ObjectRemoval, c.PreviewConversion, c.Property, c.Space,
+		c.SpaceUserAssignment, c.StoredFile, c.Tag, c.TagAssignment,
+		c.TenantDataMigration, c.User, c.WebDAVResource,
 	} {
 		n.Use(hooks...)
 	}
@@ -295,7 +301,7 @@ func (c *Client) Use(hooks ...Hook) {
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
 		c.Attribute, c.DocumentNote, c.DocumentType, c.File, c.FilePropertyAssignment,
-		c.FileSearch, c.FileVersion, c.PreviewConversion, c.Property,
+		c.FileSearch, c.FileVersion, c.ObjectRemoval, c.PreviewConversion, c.Property,
 		c.ResolvedTagAssignment, c.Space, c.SpaceUserAssignment, c.StoredFile, c.Tag,
 		c.TagAssignment, c.TenantDataMigration, c.User, c.WebDAVResource,
 	} {
@@ -318,6 +324,8 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.FilePropertyAssignment.mutate(ctx, m)
 	case *FileVersionMutation:
 		return c.FileVersion.mutate(ctx, m)
+	case *ObjectRemovalMutation:
+		return c.ObjectRemoval.mutate(ctx, m)
 	case *PreviewConversionMutation:
 		return c.PreviewConversion.mutate(ctx, m)
 	case *PropertyMutation:
@@ -1654,6 +1662,139 @@ func (c *FileVersionClient) mutate(ctx context.Context, m *FileVersionMutation) 
 		return (&FileVersionDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
 	default:
 		return nil, fmt.Errorf("enttenant: unknown FileVersion mutation op: %q", m.Op())
+	}
+}
+
+// ObjectRemovalClient is a client for the ObjectRemoval schema.
+type ObjectRemovalClient struct {
+	config
+}
+
+// NewObjectRemovalClient returns a client for the ObjectRemoval from the given config.
+func NewObjectRemovalClient(c config) *ObjectRemovalClient {
+	return &ObjectRemovalClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `objectremoval.Hooks(f(g(h())))`.
+func (c *ObjectRemovalClient) Use(hooks ...Hook) {
+	c.hooks.ObjectRemoval = append(c.hooks.ObjectRemoval, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `objectremoval.Intercept(f(g(h())))`.
+func (c *ObjectRemovalClient) Intercept(interceptors ...Interceptor) {
+	c.inters.ObjectRemoval = append(c.inters.ObjectRemoval, interceptors...)
+}
+
+// Create returns a builder for creating a ObjectRemoval entity.
+func (c *ObjectRemovalClient) Create() *ObjectRemovalCreate {
+	mutation := newObjectRemovalMutation(c.config, OpCreate)
+	return &ObjectRemovalCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of ObjectRemoval entities.
+func (c *ObjectRemovalClient) CreateBulk(builders ...*ObjectRemovalCreate) *ObjectRemovalCreateBulk {
+	return &ObjectRemovalCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *ObjectRemovalClient) MapCreateBulk(slice any, setFunc func(*ObjectRemovalCreate, int)) *ObjectRemovalCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &ObjectRemovalCreateBulk{err: fmt.Errorf("calling to ObjectRemovalClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*ObjectRemovalCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &ObjectRemovalCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for ObjectRemoval.
+func (c *ObjectRemovalClient) Update() *ObjectRemovalUpdate {
+	mutation := newObjectRemovalMutation(c.config, OpUpdate)
+	return &ObjectRemovalUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *ObjectRemovalClient) UpdateOne(_m *ObjectRemoval) *ObjectRemovalUpdateOne {
+	mutation := newObjectRemovalMutation(c.config, OpUpdateOne, withObjectRemoval(_m))
+	return &ObjectRemovalUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *ObjectRemovalClient) UpdateOneID(id int64) *ObjectRemovalUpdateOne {
+	mutation := newObjectRemovalMutation(c.config, OpUpdateOne, withObjectRemovalID(id))
+	return &ObjectRemovalUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for ObjectRemoval.
+func (c *ObjectRemovalClient) Delete() *ObjectRemovalDelete {
+	mutation := newObjectRemovalMutation(c.config, OpDelete)
+	return &ObjectRemovalDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *ObjectRemovalClient) DeleteOne(_m *ObjectRemoval) *ObjectRemovalDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *ObjectRemovalClient) DeleteOneID(id int64) *ObjectRemovalDeleteOne {
+	builder := c.Delete().Where(objectremoval.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &ObjectRemovalDeleteOne{builder}
+}
+
+// Query returns a query builder for ObjectRemoval.
+func (c *ObjectRemovalClient) Query() *ObjectRemovalQuery {
+	return &ObjectRemovalQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeObjectRemoval},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a ObjectRemoval entity by its id.
+func (c *ObjectRemovalClient) Get(ctx context.Context, id int64) (*ObjectRemoval, error) {
+	return c.Query().Where(objectremoval.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *ObjectRemovalClient) GetX(ctx context.Context, id int64) *ObjectRemoval {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// Hooks returns the client hooks.
+func (c *ObjectRemovalClient) Hooks() []Hook {
+	return c.hooks.ObjectRemoval
+}
+
+// Interceptors returns the client interceptors.
+func (c *ObjectRemovalClient) Interceptors() []Interceptor {
+	return c.inters.ObjectRemoval
+}
+
+func (c *ObjectRemovalClient) mutate(ctx context.Context, m *ObjectRemovalMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&ObjectRemovalCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&ObjectRemovalUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&ObjectRemovalUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&ObjectRemovalDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("enttenant: unknown ObjectRemoval mutation op: %q", m.Op())
 	}
 }
 
@@ -3657,15 +3798,15 @@ func (c *WebDAVResourceClient) mutate(ctx context.Context, m *WebDAVResourceMuta
 type (
 	hooks struct {
 		Attribute, DocumentNote, DocumentType, File, FilePropertyAssignment,
-		FileVersion, PreviewConversion, Property, Space, SpaceUserAssignment,
-		StoredFile, Tag, TagAssignment, TenantDataMigration, User,
+		FileVersion, ObjectRemoval, PreviewConversion, Property, Space,
+		SpaceUserAssignment, StoredFile, Tag, TagAssignment, TenantDataMigration, User,
 		WebDAVResource []ent.Hook
 	}
 	inters struct {
 		Attribute, DocumentNote, DocumentType, File, FilePropertyAssignment, FileSearch,
-		FileVersion, PreviewConversion, Property, ResolvedTagAssignment, Space,
-		SpaceUserAssignment, StoredFile, Tag, TagAssignment, TenantDataMigration, User,
-		WebDAVResource []ent.Interceptor
+		FileVersion, ObjectRemoval, PreviewConversion, Property, ResolvedTagAssignment,
+		Space, SpaceUserAssignment, StoredFile, Tag, TagAssignment,
+		TenantDataMigration, User, WebDAVResource []ent.Interceptor
 	}
 )
 

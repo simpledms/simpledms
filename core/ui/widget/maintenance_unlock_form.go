@@ -19,7 +19,7 @@ func NewMaintenanceUnlockForm() *MaintenanceUnlockForm {
 		RequiredMessage:  T("Passphrase is required."),
 		InvalidMessage:   T("Invalid passphrase."),
 		FailureMessage:   T("Something went wrong. Please try again."),
-		RateLimitMessage: T("Too many unlock attempts. Please try again later."),
+		RateLimitMessage: T("Too many unlock attempts. Please try again in a minute."),
 		StartupMessage:   T("Application unlocked. Starting up."),
 	}
 }

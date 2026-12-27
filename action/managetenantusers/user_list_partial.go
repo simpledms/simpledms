@@ -86,18 +86,17 @@ func (qq *UserListPartial) Widget(ctx ctxx.Context, state *UserListPartialState)
 
 		leading := widget.NewIcon("person")
 		if userx.Role == tenantrole.Owner {
-			// TODO add tooltip...
 			leading = widget.NewIcon("manage_accounts")
 		}
 
-		ownershipText := widget.T("Member account")
-		if isOwningTenantAssignment {
-			ownershipText = widget.T("Owned account")
-		}
-
-		supportingText := ownershipText
+		supportingText := widget.T(userx.Role.String())
 		if userm.NameSecondLine() != "" {
-			supportingText = widget.Tf("%s · %s", widget.Tu(userm.NameSecondLine()), ownershipText)
+			supportingText = widget.Tf("%s · %s", widget.Tu(userm.NameSecondLine()), supportingText)
+		}
+		if !isOwningTenantAssignment {
+			supportingText = widget.Tf(
+				"%s · %s", supportingText, widget.T("Account of another organization"),
+			)
 		}
 
 		listItems = append(listItems, &widget.ListItem{
@@ -121,6 +120,7 @@ func (qq *UserListPartial) Widget(ctx ctxx.Context, state *UserListPartialState)
 			HxTrigger: event.HxTrigger(
 				event.UserCreated,
 				event.UserDeleted,
+				event.UserUpdated,
 				event.AccountUpdated,
 			),
 			HxPost:   qq.Endpoint(),

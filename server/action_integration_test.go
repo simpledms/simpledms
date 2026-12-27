@@ -1495,7 +1495,7 @@ func TestPasskeyRecoverySignInCmdNotifiesAccountOwnerByEmail(t *testing.T) {
 		t.Fatalf("expected backup code notification, got subject %q", mails[0].Subject)
 	}
 	for _, body := range []string{mails[0].Body, mails[0].HTMLBody} {
-		for _, want := range []string{"1 backup codes left", "regenerate your backup codes"} {
+		for _, want := range []string{"1 backup code left", "regenerate your backup codes"} {
 			if !strings.Contains(body, want) {
 				t.Errorf("expected notification to contain %q; body:\n%s", want, body)
 			}
@@ -1609,11 +1609,8 @@ func TestTemporarySetupSessionExpiresAtDeletableAt(t *testing.T) {
 	rr := httptest.NewRecorder()
 	harness.router.ServeHTTP(rr, req)
 
-	if rr.Code != http.StatusSeeOther {
-		t.Fatalf("expected status %d, got %d", http.StatusSeeOther, rr.Code)
-	}
-	if location := rr.Header().Get("Location"); location != "/" {
-		t.Fatalf("expected redirect location %q, got %q", "/", location)
+	if rr.Code != http.StatusUnauthorized {
+		t.Fatalf("expected status %d, got %d", http.StatusUnauthorized, rr.Code)
 	}
 }
 
@@ -1869,7 +1866,7 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 	}
 }
 
-func TestPasskeyRegisterBeginCmdRedirectsWhenUnauthenticated(t *testing.T) {
+func TestPasskeyRegisterBeginCmdRejectsUnauthenticatedRequest(t *testing.T) {
 	harness := newActionTestHarness(t)
 
 	unauthenticatedReq := httptest.NewRequest(http.MethodPost, "/-/auth/passkey-register-begin-cmd", nil)
@@ -1878,8 +1875,8 @@ func TestPasskeyRegisterBeginCmdRedirectsWhenUnauthenticated(t *testing.T) {
 	unauthenticatedRR := httptest.NewRecorder()
 	harness.router.ServeHTTP(unauthenticatedRR, unauthenticatedReq)
 
-	if unauthenticatedRR.Code != http.StatusSeeOther {
-		t.Fatalf("expected status %d, got %d", http.StatusSeeOther, unauthenticatedRR.Code)
+	if unauthenticatedRR.Code != http.StatusUnauthorized {
+		t.Fatalf("expected status %d, got %d", http.StatusUnauthorized, unauthenticatedRR.Code)
 	}
 }
 
@@ -2647,7 +2644,7 @@ func TestSystemPageAndNavigationRenderForAdmin(t *testing.T) {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, statusRR.Code)
 	}
 	// the section selector's label is the current System page, its dropdown the other sections
-	for _, want := range []string{`aria-label="Select Space"`, `class="js-combobox-current`} {
+	for _, want := range []string{`aria-label="Switch section"`, `class="js-combobox-current`} {
 		if !strings.Contains(statusRR.Body.String(), want) {
 			t.Fatalf("expected system navigation to render %s, body was: %s", want, statusRR.Body.String())
 		}

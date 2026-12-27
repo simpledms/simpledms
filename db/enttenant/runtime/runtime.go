@@ -13,6 +13,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/filepropertyassignment"
 	"github.com/simpledms/simpledms/db/enttenant/filesearch"
 	"github.com/simpledms/simpledms/db/enttenant/fileversion"
+	"github.com/simpledms/simpledms/db/enttenant/objectremoval"
 	enttenantpreviewconversion "github.com/simpledms/simpledms/db/enttenant/previewconversion"
 	"github.com/simpledms/simpledms/db/enttenant/property"
 	"github.com/simpledms/simpledms/db/enttenant/resolvedtagassignment"
@@ -194,6 +195,16 @@ func init() {
 	fileversionDescVersionNumber := fileversionFields[3].Descriptor()
 	// fileversion.DefaultVersionNumber holds the default value on creation for the version_number field.
 	fileversion.DefaultVersionNumber = fileversionDescVersionNumber.Default.(int)
+	objectremovalFields := schema.ObjectRemoval{}.Fields()
+	_ = objectremovalFields
+	// objectremovalDescObjectName is the schema descriptor for object_name field.
+	objectremovalDescObjectName := objectremovalFields[1].Descriptor()
+	// objectremoval.ObjectNameValidator is a validator for the "object_name" field. It is called by the builders before save.
+	objectremoval.ObjectNameValidator = objectremovalDescObjectName.Validators[0].(func(string) error)
+	// objectremovalDescCreatedAt is the schema descriptor for created_at field.
+	objectremovalDescCreatedAt := objectremovalFields[2].Descriptor()
+	// objectremoval.DefaultCreatedAt holds the default value on creation for the created_at field.
+	objectremoval.DefaultCreatedAt = objectremovalDescCreatedAt.Default.(func() time.Time)
 	enttenantpreviewconversionMixin := schema.PreviewConversion{}.Mixin()
 	enttenantpreviewconversion.Policy = privacy.NewPolicies(schema.PreviewConversion{})
 	enttenantpreviewconversion.Hooks[0] = func(next ent.Mutator) ent.Mutator {

@@ -40,8 +40,7 @@ func newWebDAVClientRateLimiter(maxKeys int) *webDAVRateLimiter {
 	return limiter
 }
 
-// recordFailedAttempt remembers a failed authentication; blocked reports whether
-// too many failures happened recently.
+// recordFailedAttempt remembers a failed authentication, see retryAfter.
 func (qq *webDAVRateLimiter) recordFailedAttempt(remoteAddr string, username string) {
 	key := webDAVRateLimitKey(remoteAddr, username)
 	if key == "" {
@@ -61,22 +60,27 @@ func (qq *webDAVRateLimiter) recordFailedAttempt(remoteAddr string, username str
 	qq.evictLocked(now)
 }
 
-func (qq *webDAVRateLimiter) blocked(remoteAddr string, username string) bool {
+// retryAfter reports how long a client is blocked after too many recent failures, or zero.
+func (qq *webDAVRateLimiter) retryAfter(remoteAddr string, username string) time.Duration {
 	key := webDAVRateLimitKey(remoteAddr, username)
 	if key == "" {
-		return false
+		return 0
 	}
 
 	qq.mu.Lock()
 	defer qq.mu.Unlock()
 
-	recentFailures := qq.recentFailuresLocked(key, time.Now())
+	now := time.Now()
+	recentFailures := qq.recentFailuresLocked(key, now)
 	if len(recentFailures) == 0 {
 		delete(qq.attempts, key)
-		return false
+		return 0
 	}
 	qq.attempts[key] = recentFailures
-	return len(recentFailures) >= qq.maxFailures
+	if len(recentFailures) < qq.maxFailures {
+		return 0
+	}
+	return recentFailures[0].Add(webDAVRateLimitWindow).Sub(now)
 }
 
 func (qq *webDAVRateLimiter) recentFailuresLocked(key string, now time.Time) []time.Time {

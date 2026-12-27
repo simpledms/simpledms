@@ -107,6 +107,14 @@ func (qq *DuplicateMatchesPartial) contentWithStatus(
 		listItems = append(listItems, qq.matchListItem(ctx, match))
 	}
 
+	message := widget.Tf(
+		"This file already exists in the following %d locations:",
+		len(result.Matches),
+	)
+	if len(result.Matches) == 1 {
+		message = widget.T("This file already exists in the following location:")
+	}
+
 	return &widget.Column{
 		GapYSize:   widget.Gap2,
 		AutoHeight: true,
@@ -117,10 +125,7 @@ func (qq *DuplicateMatchesPartial) contentWithStatus(
 			},
 			widget.NewBody(
 				widget.BodyTypeMd,
-				widget.Tf(
-					"This file already exists in the following %d locations:",
-					len(result.Matches),
-				),
+				message,
 			),
 			&widget.List{
 				Children: listItems,
@@ -133,16 +138,17 @@ func (qq *DuplicateMatchesPartial) matchListItem(
 	ctx ctxx.Context,
 	match *filemodel.DuplicateMatch,
 ) *widget.ListItem {
+	location := route.BrowseFile(
+		match.TenantPublicID, match.SpacePublicID, match.ParentDirPublicID, match.FilePublicID,
+	)
+	if match.IsInInbox {
+		location = route.Inbox(match.TenantPublicID, match.SpacePublicID, match.FilePublicID)
+	}
 	return &widget.ListItem{
 		Headline:       widget.Tu(match.FileName),
 		SupportingText: qq.matchSupportingText(ctx, match),
 		HTMXAttrs: widget.HTMXAttrs{
-			HxGet: route.BrowseFile(
-				match.TenantPublicID,
-				match.SpacePublicID,
-				match.ParentDirPublicID,
-				match.FilePublicID,
-			),
+			HxGet: location,
 		},
 	}
 }
@@ -154,7 +160,9 @@ func (qq *DuplicateMatchesPartial) matchSupportingText(
 	parts := []string{
 		widget.Tf("Space: %s", widget.Tu(match.SpaceName)).String(ctx),
 	}
-	if !match.ParentDirIsRoot {
+	if match.IsInInbox {
+		parts = append(parts, widget.T("Inbox").String(ctx))
+	} else if !match.ParentDirIsRoot {
 		parts = append(parts, widget.Tf("Folder: %s", widget.Tu(match.ParentDirName)).String(ctx))
 	}
 	parts = append(

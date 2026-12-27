@@ -59,10 +59,11 @@ func TestReserveUploadReturnsContextThatOpensFreshTransactions(t *testing.T) {
 	if !ok {
 		t.Fatal("invalid test path")
 	}
-	_, _, uploadCtx, err := requestCtx.reserveUpload(pathx)
+	reservation, err := requestCtx.reserveUpload(pathx)
 	if err != nil {
 		t.Fatalf("reserve upload: %v", err)
 	}
+	uploadCtx := reservation.uploadCtx
 
 	countSpaces := func(ctx *ctxx.SpaceContext) (int, error) {
 		return ctx.TTx.Space.Query().Count(ctx)

@@ -16,6 +16,7 @@ import (
 	accountmodel "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/sso"
 	tenantmodel "github.com/simpledms/simpledms/model/main/tenant"
+	trashmodel "github.com/simpledms/simpledms/model/tenant/trash"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
@@ -74,6 +75,7 @@ func (qq *OrganizationSettingsPage) Widget(ctx ctxx.Context) renderable.Renderab
 					HxTrigger: event.HxTrigger(
 						event.AccountUpdated,
 						event.OrganizationPlanChanged,
+						event.OrganizationUpdated,
 						event.SSOConnectionChanged,
 					),
 					HxTarget:  "#organizationSettings",
@@ -100,38 +102,44 @@ func (qq *OrganizationSettingsPage) appBar(ctx ctxx.Context) *widget.AppBar {
 }
 
 func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
-	var grids []*widget.Grid
 	tenantx := ctx.TenantCtx().Tenant
+	grids := []*widget.Grid{qq.organizationGrid(tenantx)}
 
 	if grid, ok := qq.subscriptionGrid(tenantx); ok {
 		grids = append(grids, grid)
 	}
 
 	if button, ok := qq.passkeyEnforcementBtn(ctx, tenantx); ok {
+		status := widget.T("Optional")
+		if tenantx.PasskeyAuthEnforced {
+			status = widget.T("Required")
+		}
 		grids = append(grids, &widget.Grid{
 			Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Passkeys")),
 			Children: []*widget.Card{{
 				Style:    widget.CardStyleFilled,
-				Headline: widget.H(widget.HeadingTypeTitleLg, widget.T("Passkeys")),
+				Subhead:  widget.T("Sign in with a passkey"),
+				Headline: widget.H(widget.HeadingTypeTitleLg, status),
 				Actions:  []*widget.Button{button},
 			}},
 		})
 	}
+	grids = append(grids, qq.trashGrid(ctx, tenantx))
 
 	if grid, ok := qq.ssoGrid(ctx); ok {
 		grids = append(grids, grid)
 	}
 
 	var actions []widget.IWidget
-	if button, ok := qq.deleteTenantBtn(ctx, tenantx); ok {
+	if button, ok := qq.downloadTenantBackupLink(ctx, tenantx); ok {
 		actions = append(actions, button)
 	}
-	if button, ok := qq.downloadTenantBackupLink(ctx, tenantx); ok {
+	if button, ok := qq.deleteTenantBtn(ctx, tenantx); ok {
 		actions = append(actions, button)
 	}
 	if len(actions) > 0 {
 		grids = append(grids, &widget.Grid{
-			Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Organization")),
+			Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Backup and deletion")),
 			Actions: &widget.Row{
 				Wrap:     true,
 				Children: actions,
@@ -140,6 +148,60 @@ func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
 	}
 
 	return grids
+}
+
+func (qq *OrganizationSettingsPage) organizationGrid(tenantx *entmain.Tenant) *widget.Grid {
+	return &widget.Grid{
+		Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Organization")),
+		Children: []*widget.Card{{
+			Style:    widget.CardStyleFilled,
+			Subhead:  widget.T("Name"),
+			Headline: widget.H(widget.HeadingTypeTitleLg, widget.Tu(tenantx.Name)),
+			Actions: []*widget.Button{{
+				Label:     widget.T("Rename"),
+				StyleType: widget.ButtonStyleTypeOutlined,
+				HTMXAttrs: qq.actions.RenameOrganizationCmd.ModalLinkAttrs(
+					qq.actions.RenameOrganizationCmd.Data(tenantx.Name), "",
+				),
+			}},
+		}},
+	}
+}
+
+// trashGrid lets the owner decide whether users can permanently delete files.
+func (qq *OrganizationSettingsPage) trashGrid(ctx ctxx.Context, tenantx *entmain.Tenant) *widget.Grid {
+	isAllowed := trashmodel.IsPermanentDeletionAllowed(tenantx)
+	card := &widget.Card{
+		Style:    widget.CardStyleFilled,
+		Subhead:  widget.T("Permanent deletion"),
+		Headline: widget.H(widget.HeadingTypeTitleLg, widget.T("Allowed")),
+		SupportingText: widget.T(
+			"Users can permanently delete files that are in the Trash of their Spaces.",
+		),
+	}
+	attrs := widget.HTMXAttrs{
+		HxPost: qq.actions.SetPermanentDeletionCmd.Endpoint(),
+		HxVals: util.JSON(qq.actions.SetPermanentDeletionCmd.Data(!isAllowed)),
+		HxSwap: "none",
+	}
+	buttonLabel := widget.T("Disable permanent deletion")
+	if !isAllowed {
+		card.Headline = widget.H(widget.HeadingTypeTitleLg, widget.T("Not allowed"))
+		card.SupportingText = widget.T("Deleted files stay in the Trash and can always be restored.")
+		buttonLabel = widget.T("Enable permanent deletion")
+		attrs.HxConfirm = widget.T(
+			"Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.",
+		).String(ctx)
+	}
+	card.Actions = []*widget.Button{{
+		Label:     buttonLabel,
+		StyleType: widget.ButtonStyleTypeOutlined,
+		HTMXAttrs: attrs,
+	}}
+	return &widget.Grid{
+		Heading:  widget.H(widget.HeadingTypeTitleMd, widget.T("Trash")),
+		Children: []*widget.Card{card},
+	}
 }
 
 // subscriptionGrid shows the plan, which sets the storage quota in SaaS mode, and lets the
@@ -153,7 +215,7 @@ func (qq *OrganizationSettingsPage) subscriptionGrid(tenantx *entmain.Tenant) (*
 		Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Subscription")),
 		Children: []*widget.Card{{
 			Style:    widget.CardStyleFilled,
-			Headline: widget.H(widget.HeadingTypeTitleLg, widget.Tu(tenantx.Plan.String())),
+			Headline: widget.H(widget.HeadingTypeTitleLg, widget.T(tenantx.Plan.FormLabel())),
 			Subhead:  widget.T("Plan"),
 			Actions: []*widget.Button{{
 				Label:     widget.T("Change plan"),
@@ -234,6 +296,10 @@ func (qq *OrganizationSettingsPage) ssoGrid(ctx ctxx.Context) (*widget.Grid, boo
 	if !isConfigured {
 		grid.Children = cards
 		card.Headline = widget.H(widget.HeadingTypeTitleLg, widget.T("Not set up"))
+		if systemConfig.PublicOrigin() == "" {
+			card.SupportingText = publicOriginRequiredText()
+			return grid, true
+		}
 		card.Content = &widget.Column{GapYSize: widget.Gap4, AutoHeight: true, NoOverflowHidden: true, Children: values}
 		card.Actions = []*widget.Button{qq.saveSSOConnectionBtn(widget.T("Set up SSO"), "", "")}
 		return grid, true
@@ -468,8 +534,9 @@ func (qq *OrganizationSettingsPage) deleteTenantBtn(
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost: endpoint,
 			HxVals: util.JSON(map[string]any{"TenantID": tenantx.PublicID.String()}),
-			HxConfirm: widget.T(
-				"Delete this organization? All accounts owned by it will be deleted globally.",
+			HxConfirm: widget.Tf(
+				"Delete the organization «%s»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.",
+				tenantx.Name,
 			).String(ctx),
 		},
 	}, true

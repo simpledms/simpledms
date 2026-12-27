@@ -56,6 +56,9 @@ func (qq *FileVersionUploadDialog) Handler(rw httpx.ResponseWriter, req *httpx.R
 				Endpoint:           qq.actions.UploadFileVersionCmd.Endpoint(),
 				FileID:             data.FileID,
 				MaxUploadSizeBytes: maxUploadSizeBytes,
+				Hint: widget.T(
+					"The file is renamed to the name of the new version.",
+				),
 			},
 		},
 	)

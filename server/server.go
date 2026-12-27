@@ -180,7 +180,7 @@ func newMaintenanceModeHandler(
 		if !isAllowed {
 			rw.Header().Set("Retry-After", strconv.Itoa(retryAfter))
 			rw.WriteHeader(http.StatusTooManyRequests)
-			_, _ = rw.Write([]byte("Too many unlock attempts. Please try again shortly."))
+			_, _ = rw.Write([]byte("Too many unlock attempts. Please try again in a minute."))
 			return
 		}
 
@@ -268,9 +268,7 @@ func newMaintenancePageHandler(
 		)
 
 		titlex := widget.Tuf("%s | SimpleDMS", widget.T("Maintenance mode").String(visitorCtx))
-		statusMessage := widget.T(
-			"Maintenance mode is enabled. Please wait until the app is ready again.",
-		)
+		statusMessage := widget.T("The app is locked until an administrator enters the passphrase.")
 		switch state {
 		case maintenanceStateUnlocking:
 			statusMessage = widget.T("Unlocking application. Please wait.")
@@ -278,7 +276,7 @@ func newMaintenancePageHandler(
 			statusMessage = widget.T("Application unlocked. Starting up.")
 		}
 		children := []widget.IWidget{
-			widget.H(widget.HeadingTypeHeadlineMd, titlex),
+			widget.H(widget.HeadingTypeHeadlineMd, widget.T("Maintenance mode")),
 			statusMessage.SetWrap(),
 			// wx.T("This page automatically refreshes every 60 seconds.").SetWrap(),
 		}

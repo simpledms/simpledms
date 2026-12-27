@@ -17,6 +17,7 @@ const (
 
 	AccountUpdated                Event = "accountUpdated"
 	OrganizationPlanChanged       Event = "organizationPlanChanged"
+	OrganizationUpdated           Event = "organizationUpdated"
 	SSOConnectionChanged          Event = "ssoConnectionChanged"
 	AccountDeleted                Event = "accountDeleted"
 	WebDAVCredentialFilterChanged Event = "webDAVCredentialFilterChanged"
@@ -50,12 +51,14 @@ const (
 	MCPCredentialChanged       Event = "mcpCredentialChanged"
 	WebDAVCredentialChanged    Event = "webDAVCredentialChanged"
 
-	FileUpdated        Event = "fileUpdated"
-	FileDeleted        Event = "fileDeleted"
-	FileRestored       Event = "fileRestored"
-	FileMoved          Event = "fileMoved"
-	FileUploaded       Event = "fileUploaded" // used in JS, FileUpload widget
-	ZIPArchiveUnzipped Event = "zipArchiveUnzipped"
+	FileUpdated  Event = "fileUpdated"
+	FileDeleted  Event = "fileDeleted"
+	FileRestored Event = "fileRestored"
+
+	FileDeletedPermanently Event = "fileDeletedPermanently"
+	FileMoved              Event = "fileMoved"
+	FileUploaded           Event = "fileUploaded" // used in JS, FileUpload widget
+	ZIPArchiveUnzipped     Event = "zipArchiveUnzipped"
 
 	SortByUpdated Event = "sortByUpdated"
 
@@ -80,6 +83,7 @@ const (
 
 	UserCreated Event = "userCreated"
 	UserDeleted Event = "userDeleted"
+	UserUpdated Event = "userUpdated"
 
 	UserAssignedToSpace     Event = "userAssignedToSpace"
 	UserUnassignedFromSpace Event = "userUnassignedFromSpace"

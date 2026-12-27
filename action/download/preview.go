@@ -1,10 +1,8 @@
 package download
 
 import (
-	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -144,11 +142,7 @@ func (qq *Preview) streamPDF(
 		rw.Header().Set("Content-Length", strconv.FormatInt(preview.Size, 10))
 	}
 	if attachment {
-		rw.Header().Set("Content-Disposition", fmt.Sprintf(
-			"attachment; filename=\"%s\"; filename*=UTF-8''%s",
-			url.QueryEscape(filename),
-			url.QueryEscape(filename),
-		))
+		rw.Header().Set("Content-Disposition", httpx.AttachmentDisposition(filename))
 	} else {
 		rw.Header().Set("Content-Disposition", "inline")
 	}

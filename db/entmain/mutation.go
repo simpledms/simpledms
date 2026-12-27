@@ -2663,6 +2663,7 @@ type MCPCredentialMutation struct {
 	secret_hash     *string
 	created_at      *time.Time
 	revoked_at      *time.Time
+	last_used_at    *time.Time
 	clearedFields   map[string]struct{}
 	account         *int64
 	clearedaccount  bool
@@ -3114,6 +3115,55 @@ func (m *MCPCredentialMutation) ResetRevokedAt() {
 	delete(m.clearedFields, mcpcredential.FieldRevokedAt)
 }
 
+// SetLastUsedAt sets the "last_used_at" field.
+func (m *MCPCredentialMutation) SetLastUsedAt(t time.Time) {
+	m.last_used_at = &t
+}
+
+// LastUsedAt returns the value of the "last_used_at" field in the mutation.
+func (m *MCPCredentialMutation) LastUsedAt() (r time.Time, exists bool) {
+	v := m.last_used_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldLastUsedAt returns the old "last_used_at" field's value of the MCPCredential entity.
+// If the MCPCredential object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *MCPCredentialMutation) OldLastUsedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldLastUsedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldLastUsedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldLastUsedAt: %w", err)
+	}
+	return oldValue.LastUsedAt, nil
+}
+
+// ClearLastUsedAt clears the value of the "last_used_at" field.
+func (m *MCPCredentialMutation) ClearLastUsedAt() {
+	m.last_used_at = nil
+	m.clearedFields[mcpcredential.FieldLastUsedAt] = struct{}{}
+}
+
+// LastUsedAtCleared returns if the "last_used_at" field was cleared in this mutation.
+func (m *MCPCredentialMutation) LastUsedAtCleared() bool {
+	_, ok := m.clearedFields[mcpcredential.FieldLastUsedAt]
+	return ok
+}
+
+// ResetLastUsedAt resets all changes to the "last_used_at" field.
+func (m *MCPCredentialMutation) ResetLastUsedAt() {
+	m.last_used_at = nil
+	delete(m.clearedFields, mcpcredential.FieldLastUsedAt)
+}
+
 // ClearAccount clears the "account" edge to the Account entity.
 func (m *MCPCredentialMutation) ClearAccount() {
 	m.clearedaccount = true
@@ -3202,7 +3252,7 @@ func (m *MCPCredentialMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *MCPCredentialMutation) Fields() []string {
-	fields := make([]string, 0, 9)
+	fields := make([]string, 0, 10)
 	if m.public_id != nil {
 		fields = append(fields, mcpcredential.FieldPublicID)
 	}
@@ -3230,6 +3280,9 @@ func (m *MCPCredentialMutation) Fields() []string {
 	if m.revoked_at != nil {
 		fields = append(fields, mcpcredential.FieldRevokedAt)
 	}
+	if m.last_used_at != nil {
+		fields = append(fields, mcpcredential.FieldLastUsedAt)
+	}
 	return fields
 }
 
@@ -3256,6 +3309,8 @@ func (m *MCPCredentialMutation) Field(name string) (ent.Value, bool) {
 		return m.CreatedAt()
 	case mcpcredential.FieldRevokedAt:
 		return m.RevokedAt()
+	case mcpcredential.FieldLastUsedAt:
+		return m.LastUsedAt()
 	}
 	return nil, false
 }
@@ -3283,6 +3338,8 @@ func (m *MCPCredentialMutation) OldField(ctx context.Context, name string) (ent.
 		return m.OldCreatedAt(ctx)
 	case mcpcredential.FieldRevokedAt:
 		return m.OldRevokedAt(ctx)
+	case mcpcredential.FieldLastUsedAt:
+		return m.OldLastUsedAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown MCPCredential field %s", name)
 }
@@ -3355,6 +3412,13 @@ func (m *MCPCredentialMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetRevokedAt(v)
 		return nil
+	case mcpcredential.FieldLastUsedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetLastUsedAt(v)
+		return nil
 	}
 	return fmt.Errorf("unknown MCPCredential field %s", name)
 }
@@ -3391,6 +3455,9 @@ func (m *MCPCredentialMutation) ClearedFields() []string {
 	if m.FieldCleared(mcpcredential.FieldRevokedAt) {
 		fields = append(fields, mcpcredential.FieldRevokedAt)
 	}
+	if m.FieldCleared(mcpcredential.FieldLastUsedAt) {
+		fields = append(fields, mcpcredential.FieldLastUsedAt)
+	}
 	return fields
 }
 
@@ -3407,6 +3474,9 @@ func (m *MCPCredentialMutation) ClearField(name string) error {
 	switch name {
 	case mcpcredential.FieldRevokedAt:
 		m.ClearRevokedAt()
+		return nil
+	case mcpcredential.FieldLastUsedAt:
+		m.ClearLastUsedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown MCPCredential nullable field %s", name)
@@ -3442,6 +3512,9 @@ func (m *MCPCredentialMutation) ResetField(name string) error {
 		return nil
 	case mcpcredential.FieldRevokedAt:
 		m.ResetRevokedAt()
+		return nil
+	case mcpcredential.FieldLastUsedAt:
+		m.ResetLastUsedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown MCPCredential field %s", name)
@@ -13803,6 +13876,7 @@ type TenantMutation struct {
 	addmax_upload_size_mib_override *int64
 	x25519_identity_encrypted       *entx.EncryptedX25519Identity
 	maintenance_mode_enabled_at     *time.Time
+	permanent_deletion_disabled_at  *time.Time
 	initialized_at                  *time.Time
 	clearedFields                   map[string]struct{}
 	creator                         *int64
@@ -14989,6 +15063,55 @@ func (m *TenantMutation) ResetMaintenanceModeEnabledAt() {
 	delete(m.clearedFields, tenant.FieldMaintenanceModeEnabledAt)
 }
 
+// SetPermanentDeletionDisabledAt sets the "permanent_deletion_disabled_at" field.
+func (m *TenantMutation) SetPermanentDeletionDisabledAt(t time.Time) {
+	m.permanent_deletion_disabled_at = &t
+}
+
+// PermanentDeletionDisabledAt returns the value of the "permanent_deletion_disabled_at" field in the mutation.
+func (m *TenantMutation) PermanentDeletionDisabledAt() (r time.Time, exists bool) {
+	v := m.permanent_deletion_disabled_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldPermanentDeletionDisabledAt returns the old "permanent_deletion_disabled_at" field's value of the Tenant entity.
+// If the Tenant object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TenantMutation) OldPermanentDeletionDisabledAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldPermanentDeletionDisabledAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldPermanentDeletionDisabledAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldPermanentDeletionDisabledAt: %w", err)
+	}
+	return oldValue.PermanentDeletionDisabledAt, nil
+}
+
+// ClearPermanentDeletionDisabledAt clears the value of the "permanent_deletion_disabled_at" field.
+func (m *TenantMutation) ClearPermanentDeletionDisabledAt() {
+	m.permanent_deletion_disabled_at = nil
+	m.clearedFields[tenant.FieldPermanentDeletionDisabledAt] = struct{}{}
+}
+
+// PermanentDeletionDisabledAtCleared returns if the "permanent_deletion_disabled_at" field was cleared in this mutation.
+func (m *TenantMutation) PermanentDeletionDisabledAtCleared() bool {
+	_, ok := m.clearedFields[tenant.FieldPermanentDeletionDisabledAt]
+	return ok
+}
+
+// ResetPermanentDeletionDisabledAt resets all changes to the "permanent_deletion_disabled_at" field.
+func (m *TenantMutation) ResetPermanentDeletionDisabledAt() {
+	m.permanent_deletion_disabled_at = nil
+	delete(m.clearedFields, tenant.FieldPermanentDeletionDisabledAt)
+}
+
 // SetInitializedAt sets the "initialized_at" field.
 func (m *TenantMutation) SetInitializedAt(t time.Time) {
 	m.initialized_at = &t
@@ -15339,7 +15462,7 @@ func (m *TenantMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TenantMutation) Fields() []string {
-	fields := make([]string, 0, 27)
+	fields := make([]string, 0, 28)
 	if m.created_at != nil {
 		fields = append(fields, tenant.FieldCreatedAt)
 	}
@@ -15418,6 +15541,9 @@ func (m *TenantMutation) Fields() []string {
 	if m.maintenance_mode_enabled_at != nil {
 		fields = append(fields, tenant.FieldMaintenanceModeEnabledAt)
 	}
+	if m.permanent_deletion_disabled_at != nil {
+		fields = append(fields, tenant.FieldPermanentDeletionDisabledAt)
+	}
 	if m.initialized_at != nil {
 		fields = append(fields, tenant.FieldInitializedAt)
 	}
@@ -15481,6 +15607,8 @@ func (m *TenantMutation) Field(name string) (ent.Value, bool) {
 		return m.X25519IdentityEncrypted()
 	case tenant.FieldMaintenanceModeEnabledAt:
 		return m.MaintenanceModeEnabledAt()
+	case tenant.FieldPermanentDeletionDisabledAt:
+		return m.PermanentDeletionDisabledAt()
 	case tenant.FieldInitializedAt:
 		return m.InitializedAt()
 	}
@@ -15544,6 +15672,8 @@ func (m *TenantMutation) OldField(ctx context.Context, name string) (ent.Value, 
 		return m.OldX25519IdentityEncrypted(ctx)
 	case tenant.FieldMaintenanceModeEnabledAt:
 		return m.OldMaintenanceModeEnabledAt(ctx)
+	case tenant.FieldPermanentDeletionDisabledAt:
+		return m.OldPermanentDeletionDisabledAt(ctx)
 	case tenant.FieldInitializedAt:
 		return m.OldInitializedAt(ctx)
 	}
@@ -15737,6 +15867,13 @@ func (m *TenantMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetMaintenanceModeEnabledAt(v)
 		return nil
+	case tenant.FieldPermanentDeletionDisabledAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetPermanentDeletionDisabledAt(v)
+		return nil
 	case tenant.FieldInitializedAt:
 		v, ok := value.(time.Time)
 		if !ok {
@@ -15813,6 +15950,9 @@ func (m *TenantMutation) ClearedFields() []string {
 	if m.FieldCleared(tenant.FieldMaintenanceModeEnabledAt) {
 		fields = append(fields, tenant.FieldMaintenanceModeEnabledAt)
 	}
+	if m.FieldCleared(tenant.FieldPermanentDeletionDisabledAt) {
+		fields = append(fields, tenant.FieldPermanentDeletionDisabledAt)
+	}
 	if m.FieldCleared(tenant.FieldInitializedAt) {
 		fields = append(fields, tenant.FieldInitializedAt)
 	}
@@ -15853,6 +15993,9 @@ func (m *TenantMutation) ClearField(name string) error {
 		return nil
 	case tenant.FieldMaintenanceModeEnabledAt:
 		m.ClearMaintenanceModeEnabledAt()
+		return nil
+	case tenant.FieldPermanentDeletionDisabledAt:
+		m.ClearPermanentDeletionDisabledAt()
 		return nil
 	case tenant.FieldInitializedAt:
 		m.ClearInitializedAt()
@@ -15942,6 +16085,9 @@ func (m *TenantMutation) ResetField(name string) error {
 		return nil
 	case tenant.FieldMaintenanceModeEnabledAt:
 		m.ResetMaintenanceModeEnabledAt()
+		return nil
+	case tenant.FieldPermanentDeletionDisabledAt:
+		m.ResetPermanentDeletionDisabledAt()
 		return nil
 	case tenant.FieldInitializedAt:
 		m.ResetInitializedAt()

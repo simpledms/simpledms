@@ -231,7 +231,7 @@ var (
 // LanguageValidator is a validator for the "language" field enum values. It is called by the builders before save.
 func LanguageValidator(l language.Language) error {
 	switch l.String() {
-	case "Unknown", "German", "English":
+	case "Unknown", "German", "English", "French", "Italian":
 		return nil
 	default:
 		return fmt.Errorf("account: invalid enum value for language field: %q", l)

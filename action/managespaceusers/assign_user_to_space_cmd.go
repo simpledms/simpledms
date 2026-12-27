@@ -8,11 +8,14 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/model/main/common/spacerole"
+	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	spacemodel "github.com/simpledms/simpledms/model/tenant/space"
 	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -77,15 +80,18 @@ func (qq *AssignUserToSpaceCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.
 		return err
 	}
 
-	hxTarget := req.URL.Query().Get("hx-target")
-	wrapper := req.URL.Query().Get("wrapper")
+	unassignedUsers, err := qq.spaceRepository.UnassignedUsers(ctx, ctx.SpaceCtx().Space.ID)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
 
 	return qq.infra.Renderer().Render(rw, ctx,
 		qq.Form(
 			ctx,
 			data,
-			actionx.ResponseWrapper(wrapper),
-			hxTarget,
+			unassignedUsers,
+			actionx.ResponseWrapper(req.URL.Query().Get("wrapper")),
 		),
 	)
 }
@@ -93,9 +99,21 @@ func (qq *AssignUserToSpaceCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.
 func (qq *AssignUserToSpaceCmd) Form(
 	ctx ctxx.Context,
 	data *AssignUserToSpaceCmdFormData,
+	unassignedUsers []*enttenant.User,
 	wrapper actionx.ResponseWrapper,
-	hxTarget string,
 ) renderable.Renderable {
+	if len(unassignedUsers) == 0 {
+		return autil.WrapWidgetWithID(
+			widget.T("Assign user to Space"),
+			nil,
+			qq.emptyState(ctx),
+			wrapper,
+			widget.DialogLayoutStable,
+			qq.popoverID(),
+			"",
+		)
+	}
+
 	if data.Role == spacerole.SpaceRole(0) {
 		data.Role = spacerole.User
 	}
@@ -113,7 +131,7 @@ func (qq *AssignUserToSpaceCmd) Form(
 				GapY: true,
 				Child: []widget.IWidget{
 					widget.NewFormFields(ctx, data),
-					qq.userList(ctx),
+					qq.userList(unassignedUsers),
 				},
 			},
 		},
@@ -138,47 +156,30 @@ func (qq *AssignUserToSpaceCmd) formID() string {
 	return "assignUserToSpaceForm"
 }
 
-func (qq *AssignUserToSpaceCmd) userList(ctx ctxx.Context) widget.IWidget {
-	listItems := qq.userListItems(ctx)
-
-	return &widget.ScrollableContent{
-		Widget: widget.Widget[widget.ScrollableContent]{
-			ID: qq.userListID(),
-		},
-		Children: &widget.List{
-			Children: listItems,
-		},
+func (qq *AssignUserToSpaceCmd) emptyState(ctx ctxx.Context) *widget.EmptyState {
+	emptyState := &widget.EmptyState{
+		Headline: widget.T("All users of the organization are already assigned."),
 	}
-}
-
-func (qq *AssignUserToSpaceCmd) userListID() string {
-	return "userList"
-}
-
-func (qq *AssignUserToSpaceCmd) userListItems(ctx ctxx.Context) interface{} {
-	// TODO implement pagination?
-
-	var items []*widget.ListItem
-
-	unassignedUsers, err := qq.spaceRepository.UnassignedUsers(ctx, ctx.SpaceCtx().Space.ID)
-	if err != nil {
-		log.Println(err)
-		return []*widget.ListItem{
-			{
-				Headline:       widget.T("Could not load users."),
-				SupportingText: widget.T("Please reload the page and try again."),
+	if ctx.TenantCtx().User.Role != tenantrole.Owner {
+		emptyState.Description = widget.T("Organization owners can create users.")
+		return emptyState
+	}
+	emptyState.Actions = []widget.IWidget{
+		&widget.Button{
+			Label: widget.T("Manage users"),
+			Icon:  widget.NewIcon("person"),
+			HTMXAttrs: widget.HTMXAttrs{
+				HxGet: route.ManageUsersOfTenant(ctx.TenantCtx().TenantID),
+				HxOn:  event.CloseDialog.HxOn("click"),
 			},
-		}
+		},
 	}
+	return emptyState
+}
 
-	if len(unassignedUsers) == 0 {
-		items = append(items, &widget.ListItem{
-			Headline:       widget.T("No unassigned users available."),
-			SupportingText: widget.T("Please create a user in the organization user management first."), // TODO link
-		})
-		return items
-	}
-
+func (qq *AssignUserToSpaceCmd) userList(unassignedUsers []*enttenant.User) widget.IWidget {
+	// TODO implement pagination?
+	var items []*widget.ListItem
 	for _, unassignedUser := range unassignedUsers {
 		userm := usermodel.NewUser(unassignedUser)
 		items = append(items, &widget.ListItem{
@@ -190,5 +191,16 @@ func (qq *AssignUserToSpaceCmd) userListItems(ctx ctxx.Context) interface{} {
 		})
 	}
 
-	return items
+	return &widget.ScrollableContent{
+		Widget: widget.Widget[widget.ScrollableContent]{
+			ID: qq.userListID(),
+		},
+		Children: &widget.List{
+			Children: items,
+		},
+	}
+}
+
+func (qq *AssignUserToSpaceCmd) userListID() string {
+	return "userList"
 }

@@ -7,6 +7,8 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/i18n"
+	"github.com/simpledms/simpledms/model/main/common/plan"
+	"github.com/simpledms/simpledms/util/timex"
 )
 
 // TODO good location?
@@ -22,12 +24,14 @@ func (qq *Mailer) TenantRegistered(
 	adminx *entmain.Account,
 	tenantName, accountEmail string,
 ) {
+	ctx = qq.recipientLanguageCtx(ctx, adminx)
+
 	subject := wx.T("New organization registration").String(ctx)
 	template := EmailTemplate{
 		Title:   subject,
 		Heading: subject,
 		Content: []ContentBlock{
-			TextBlock{Text: wx.Tuf("The organization «%s» was registered by %s.", tenantName, accountEmail).String(ctx)},
+			TextBlock{Text: wx.Tf("The organization «%s» was registered by %s.", tenantName, accountEmail).String(ctx)},
 		},
 		Footer: wx.T("This is an automated message, please do not reply.").String(ctx),
 	}
@@ -62,6 +66,8 @@ func (qq *Mailer) ResetPassword(
 	expiresAt time.Time,
 	signInURL string,
 ) {
+	ctx = qq.recipientLanguageCtx(ctx, accountx)
+
 	// wx.T for translations
 	subject := wx.T("SimpleDMS password reset").String(ctx)
 	template := CreateResetPasswordTemplate(
@@ -80,15 +86,23 @@ func (qq *Mailer) CreateUser(
 	expiresAt time.Time,
 	signInURL string,
 ) {
+	invitation := invitationText(ctx)
+	ctx = qq.recipientLanguageCtx(ctx, accountx)
+
 	subject := wx.T("Welcome to SimpleDMS").String(ctx)
-	template := CreateUserTemplate(ctx, tmpPassword, qq.formatExpiresAt(ctx, expiresAt), signInURL)
+	template := CreateUserTemplate(
+		ctx, invitation, tmpPassword, qq.formatExpiresAt(ctx, expiresAt), signInURL,
+	)
 	qq.queueMail(ctx, accountx, subject, template)
 }
 
 // CreateSSOUser invites a user whose organization requires SSO, so there is no password.
 func (qq *Mailer) CreateSSOUser(ctx ctxx.Context, accountx *entmain.Account, ssoSignInURL string) {
+	invitation := invitationText(ctx)
+	ctx = qq.recipientLanguageCtx(ctx, accountx)
+
 	subject := wx.T("Welcome to SimpleDMS").String(ctx)
-	qq.queueMail(ctx, accountx, subject, CreateSSOUserTemplate(ctx, ssoSignInURL))
+	qq.queueMail(ctx, accountx, subject, CreateSSOUserTemplate(ctx, invitation, ssoSignInURL))
 }
 
 // SSOUserCreated tells an owner that the identity provider signed in a new user, who has no access
@@ -194,6 +208,11 @@ func (qq *Mailer) RecoveryCodeSignIn(
 	// The person signing in may not be the owner, so use the owner's language.
 	ctx = qq.recipientLanguageCtx(ctx, accountx)
 
+	codesLeft := wx.Tf("%d backup codes left", recoveryCodesCount)
+	if recoveryCodesCount == 1 {
+		codesLeft = wx.T("1 backup code left")
+	}
+
 	subject := wx.T("Backup code used to sign in").String(ctx)
 	template := EmailTemplate{
 		Title:   subject,
@@ -202,7 +221,7 @@ func (qq *Mailer) RecoveryCodeSignIn(
 			TextBlock{Text: wx.T(
 				"Your account was signed in with a backup code. Each backup code can be used only once.",
 			).String(ctx)},
-			TextBlock{Text: wx.Tf("%d backup codes left", recoveryCodesCount).String(ctx)},
+			TextBlock{Text: codesLeft.String(ctx)},
 			NoteBlock{Text: wx.T(
 				"If you did not sign in, immediately regenerate your backup codes and delete any passkeys you do not recognize.",
 			).String(ctx)},
@@ -219,8 +238,8 @@ func (qq *Mailer) OrganizationPlanChanged(
 	ctx ctxx.Context,
 	receiver *entmain.Account,
 	tenantName string,
-	previousPlan string,
-	plan string,
+	previousPlan plan.Plan,
+	newPlan plan.Plan,
 	changedBy string,
 ) {
 	ctx = qq.recipientLanguageCtx(ctx, receiver)
@@ -233,8 +252,8 @@ func (qq *Mailer) OrganizationPlanChanged(
 			TextBlock{Text: wx.Tf(
 				"The plan of the organization «%s» was changed from %s to %s by %s.",
 				tenantName,
-				previousPlan,
-				plan,
+				wx.T(previousPlan.FormLabel()).String(ctx),
+				wx.T(newPlan.FormLabel()).String(ctx),
 				changedBy,
 			).String(ctx)},
 		},
@@ -253,8 +272,10 @@ func (qq *Mailer) recipientLanguageCtx(ctx ctxx.Context, accountx *entmain.Accou
 }
 
 func (qq *Mailer) formatExpiresAt(ctx ctxx.Context, expiresAt time.Time) string {
-	layout := wx.T("02-01-2006 at 15:04 o'clock").String(ctx)
-	return expiresAt.In(ctx.VisitorCtx().Location).Format(layout)
+	expiresAt = expiresAt.In(ctx.VisitorCtx().Location)
+	// The recipient can be in another time zone than the person who triggered the mail.
+	return timex.NewDateTime(expiresAt).String(ctx.VisitorCtx().LanguageBCP47) +
+		" (" + expiresAt.Format("MST") + ")"
 }
 
 // queueMail stores the mail with HTML and plain text versions of template for sending.

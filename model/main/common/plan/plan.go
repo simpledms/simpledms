@@ -9,3 +9,12 @@ const (
 	Pro
 	Unlimited
 )
+
+// FormLabel names the plan as on the website. "Unlimited" is a product name here and stays as
+// it is, unlike the label of an upload limit.
+func (qq Plan) FormLabel() string {
+	if qq == Unlimited {
+		return "Unlimited [plan]"
+	}
+	return qq.String()
+}

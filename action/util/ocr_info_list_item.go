@@ -6,12 +6,12 @@ import "github.com/simpledms/simpledms/core/ui/widget"
 func OCRInfoListItem(
 	headline *widget.Text,
 	hasSuccess bool,
-	succeededAt *widget.Text,
+	status *widget.Text,
 	dialogAttrs widget.HTMXAttrs,
 ) *widget.ListItem {
 	item := &widget.ListItem{
 		Headline:       headline,
-		SupportingText: succeededAt,
+		SupportingText: status,
 	}
 	if !hasSuccess {
 		return item

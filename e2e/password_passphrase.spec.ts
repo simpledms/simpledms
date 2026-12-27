@@ -24,10 +24,10 @@ test.describe("password and passphrase", () => {
 		await page.getByRole("link", { name: "Set passphrase" }).click();
 		await page.getByRole("textbox", { name: "New passphrase", exact: true }).fill("passphrase-123");
 		await page.getByRole("textbox", { name: "Confirm new passphrase" }).fill("passphrase-321");
-		await page.getByRole("button", { name: "Save" }).click();
+		await page.getByRole("button", { name: "Set passphrase" }).click();
 
 		await expect(page.getByText("New passphrase does not match confirmation.")).toBeVisible();
-		await expect(page.getByRole("heading", { name: "Change passphrase" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Set passphrase" })).toBeVisible();
 	});
 
 	test("returns focus to passphrase trigger after closing dialog", async ({ page }) => {
@@ -63,7 +63,7 @@ test.describe("password and passphrase", () => {
 		await page.getByRole("textbox", { name: "Confirm new passphrase" }).fill("demo-passphrase");
 		// A reload before the response would cancel the request, so that nothing is saved.
 		const savedResponse = page.waitForResponse((response) => response.url().includes("change-passphrase-cmd"));
-		await page.getByRole("button", { name: "Save" }).click();
+		await page.getByRole("button", { name: "Set passphrase" }).click();
 		expect((await savedResponse).ok()).toBe(true);
 		await page.reload();
 

@@ -4,13 +4,16 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"io"
 	"log"
+	"math"
 	"net"
 	"net/http"
 	"net/netip"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -37,8 +40,10 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/language"
 	"github.com/simpledms/simpledms/model/main/sso"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
+	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -111,7 +116,7 @@ func (qq *Handler) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	endpointPrefix := "/webdav/" + tenantPublicID + "/" + spacePublicID
 
 	if !qq.isSecureWebDAVRequest(req) {
-		writeWebDAVText(rw, http.StatusForbidden, "Forbidden")
+		writeWebDAVText(rw, http.StatusForbidden, "WebDAV requires HTTPS.")
 		return
 	}
 
@@ -210,7 +215,7 @@ func (qq *Handler) prepareWebDAVRequest(
 	permissions := requestCtx.credential.Permissions
 	pathx, ok := parseWebDAVPath(req, endpointPrefix, qq.filesFolderNames)
 	if !ok {
-		writeWebDAVText(rw, webDAVInvalidPathStatus(req.Method), http.StatusText(webDAVInvalidPathStatus(req.Method)))
+		writeWebDAVError(rw, webDAVInvalidPathError(req.Method))
 		return false
 	}
 	if req.Method == http.MethodOptions {
@@ -230,12 +235,11 @@ func (qq *Handler) prepareWebDAVRequest(
 		return false
 	}
 	if err := qq.preflightWebDAVRequest(req, endpointPrefix, pathx, requestCtx); err != nil {
-		status := webDAVHTTPStatus(err)
 		if errors.Is(err, errWebDAVInfiniteDepth) {
 			writeWebDAVFiniteDepthRequired(rw)
 			return false
 		}
-		writeWebDAVText(rw, status, http.StatusText(status))
+		writeWebDAVError(rw, err)
 		return false
 	}
 	if req.Method == http.MethodPut && pathx.isFile && req.ContentLength == 0 {
@@ -251,8 +255,13 @@ func (qq *Handler) authenticatedWebDAVCredential(
 ) (*credentialmodel.AuthRecord, bool) {
 	username, secret, ok := req.BasicAuth()
 	rateLimitAddr := qq.webDAVRateLimitRemoteAddr(req)
-	if !ok || username == "" || qq.limiter.blocked(rateLimitAddr, username) {
+	if !ok || username == "" {
 		writeWebDAVChallenge(rw)
+		return nil, false
+	}
+	if wait := qq.limiter.retryAfter(rateLimitAddr, username); wait > 0 {
+		rw.Header().Set("Retry-After", strconv.Itoa(int(math.Ceil(wait.Seconds()))))
+		writeWebDAVText(rw, http.StatusTooManyRequests, "Too many failed sign-ins. Please wait.")
 		return nil, false
 	}
 
@@ -260,7 +269,7 @@ func (qq *Handler) authenticatedWebDAVCredential(
 	// misconfigured device does not lock out the others behind a shared address. Only
 	// unknown usernames skip the expensive hash; usernames are random, so the faster
 	// refusal reveals nothing useful.
-	isClientOverBudget := qq.clientLimiter.blocked(rateLimitAddr, "")
+	isClientOverBudget := qq.clientLimiter.retryAfter(rateLimitAddr, "") > 0
 	credentialx, ok, err := qq.authenticateWebDAVCredential(req.Context(), username, secret, isClientOverBudget)
 	if err != nil {
 		log.Println(err)
@@ -462,7 +471,7 @@ func (qq *Handler) withFinalizationContexts(
 		return err
 	}
 	if touched != 1 {
-		return webDAVStatusError{status: http.StatusForbidden, msg: "credential inactive"}
+		return webDAVStatusError{status: http.StatusForbidden, msg: "This credential is not active."}
 	}
 
 	spaceCtx, tenantTx, err := qq.webDAVSpaceContext(
@@ -490,7 +499,7 @@ func (qq *Handler) withFinalizationContexts(
 				return err
 			}
 			if touched != 1 {
-				return webDAVStatusError{status: http.StatusConflict, msg: "reservation inactive"}
+				return webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadInterrupted}
 			}
 			return nil
 		},
@@ -517,7 +526,7 @@ func (qq *Handler) withFinalizationContexts(
 		return err
 	}
 	if !active {
-		return webDAVStatusError{status: http.StatusConflict, msg: "reservation inactive"}
+		return webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadInterrupted}
 	}
 
 	if err := fn(spaceCtx); err != nil {
@@ -680,7 +689,7 @@ func (qq *Handler) preflightWebDAVRequest(
 	requestCtx *webDAVRequestContext,
 ) error {
 	if pathx.isFiles && !isWebDAVReadMethod(req.Method) {
-		return webDAVStatusError{status: http.StatusForbidden, msg: "files folder is read-only"}
+		return webDAVStatusError{status: http.StatusForbidden, msg: "The Files folder is read-only."}
 	}
 	switch req.Method {
 	case "PROPFIND":
@@ -696,7 +705,7 @@ func (qq *Handler) preflightWebDAVRequest(
 		// response, which can no longer report a lookup failure.
 		permissions := requestCtx.credential.Permissions
 		if pathx.isFile && !permissions.CanReadInbox {
-			return webDAVStatusError{status: http.StatusNotFound, msg: "not found"}
+			return webDAVStatusError{status: http.StatusNotFound, msg: "Not found"}
 		}
 		isListing := depth == "1"
 		if pathx.isFile || (pathx.isFiles && len(pathx.segments) > 0) {
@@ -717,18 +726,24 @@ func (qq *Handler) preflightWebDAVRequest(
 		req.Body = http.MaxBytesReader(nil, req.Body, webDAVMaxXMLBytes)
 	case "PUT":
 		if !pathx.isFile {
-			return webDAVStatusError{status: http.StatusMethodNotAllowed, msg: "put requires file"}
+			return webDAVStatusError{status: http.StatusMethodNotAllowed, msg: webDAVUploadPathRule}
 		}
 		if maxBytes := qq.infra.SystemConfig().MaxUploadSizeBytes(); maxBytes > 0 && req.ContentLength > maxBytes {
-			return webDAVStatusError{status: http.StatusRequestEntityTooLarge, msg: "upload too large"}
+			return webDAVStatusError{
+				status: http.StatusRequestEntityTooLarge,
+				msg: fmt.Sprintf(
+					"Upload is too large. Maximum allowed size is %s.",
+					fileutil.FormatSize(maxBytes),
+				),
+			}
 		}
 	case "MOVE":
 		if !pathx.isFile {
-			return webDAVStatusError{status: http.StatusMethodNotAllowed, msg: "move requires file"}
+			return webDAVStatusError{status: http.StatusMethodNotAllowed, msg: webDAVRenamePathRule}
 		}
 		destinationPath, ok := parseWebDAVDestination(req, endpointPrefix, qq.filesFolderNames)
 		if !ok || !destinationPath.isFile {
-			return webDAVStatusError{status: http.StatusConflict, msg: "invalid destination"}
+			return webDAVStatusError{status: http.StatusConflict, msg: webDAVRenamePathRule}
 		}
 	}
 	return nil
@@ -766,8 +781,7 @@ func (qq *Handler) serveWebDAVRead(
 	}
 	entry, err := requestCtx.reader.entry(pathx)
 	if err != nil {
-		status := webDAVHTTPStatus(webDAVReadError(err))
-		writeWebDAVText(rw, status, http.StatusText(status))
+		writeWebDAVError(rw, webDAVReadError(err))
 		return
 	}
 	if entry.info.isDir {
@@ -790,7 +804,7 @@ func (qq *Handler) serveWebDAVRead(
 
 func webDAVReadError(err error) error {
 	if errors.Is(err, os.ErrNotExist) || errors.Is(err, os.ErrInvalid) {
-		return webDAVStatusError{status: http.StatusNotFound, msg: "not found"}
+		return webDAVStatusError{status: http.StatusNotFound, msg: "Not found"}
 	}
 	log.Println(err)
 	return err
@@ -854,6 +868,28 @@ func writeWebDAVText(rw http.ResponseWriter, status int, msg string) {
 	_, _ = io.WriteString(rw, msg)
 }
 
+func writeWebDAVError(rw http.ResponseWriter, err error) {
+	writeWebDAVText(rw, webDAVHTTPStatus(err), webDAVErrorText(err))
+}
+
+// webDAVErrorText says what the client did wrong, since many devices show the response. Failures of
+// the server keep their details to themselves.
+func webDAVErrorText(err error) string {
+	status := webDAVHTTPStatus(err)
+	var statusErr webDAVStatusError
+	var httpErr *e.HTTPError
+	switch {
+	case status >= http.StatusInternalServerError && status != http.StatusInsufficientStorage:
+		return http.StatusText(status)
+	case errors.As(err, &statusErr):
+		return statusErr.msg
+	case errors.As(err, &httpErr):
+		return httpErr.Message()
+	default:
+		return http.StatusText(status)
+	}
+}
+
 func webDAVHTTPStatus(err error) int {
 	var statusErr webDAVStatusError
 	if errors.As(err, &statusErr) {
@@ -861,7 +897,7 @@ func webDAVHTTPStatus(err error) int {
 	}
 	var httpErr *e.HTTPError
 	if errors.As(err, &httpErr) {
-		if isTenantQuotaError(httpErr) {
+		if filesystem.IsStorageLimitError(httpErr) {
 			return http.StatusInsufficientStorage
 		}
 		if httpErr.StatusCode() == http.StatusRequestEntityTooLarge {
@@ -877,16 +913,15 @@ func webDAVHTTPStatus(err error) int {
 	return http.StatusInternalServerError
 }
 
-func isTenantQuotaError(err *e.HTTPError) bool {
-	return err.StatusCode() == http.StatusRequestEntityTooLarge &&
-		strings.HasPrefix(err.Message(), "Storage limit reached for this organization.")
-}
-
-func webDAVInvalidPathStatus(method string) int {
-	if method == "PUT" || method == "MOVE" || method == "LOCK" || method == "UNLOCK" {
-		return http.StatusConflict
+func webDAVInvalidPathError(method string) error {
+	switch method {
+	case "PUT", "LOCK", "UNLOCK":
+		return webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadPathRule}
+	case "MOVE":
+		return webDAVStatusError{status: http.StatusConflict, msg: webDAVRenamePathRule}
+	default:
+		return webDAVStatusError{status: http.StatusNotFound, msg: "Not found"}
 	}
-	return http.StatusNotFound
 }
 
 func webDAVMethodAllowed(method string, permissions credentialmodel.Permissions) bool {

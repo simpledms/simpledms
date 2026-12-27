@@ -178,6 +178,11 @@ func MaintenanceModeEnabledAt(v time.Time) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldMaintenanceModeEnabledAt, v))
 }
 
+// PermanentDeletionDisabledAt applies equality check predicate on the "permanent_deletion_disabled_at" field. It's identical to PermanentDeletionDisabledAtEQ.
+func PermanentDeletionDisabledAt(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldPermanentDeletionDisabledAt, v))
+}
+
 // InitializedAt applies equality check predicate on the "initialized_at" field. It's identical to InitializedAtEQ.
 func InitializedAt(v time.Time) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldInitializedAt, v))
@@ -1396,6 +1401,56 @@ func MaintenanceModeEnabledAtIsNil() predicate.Tenant {
 // MaintenanceModeEnabledAtNotNil applies the NotNil predicate on the "maintenance_mode_enabled_at" field.
 func MaintenanceModeEnabledAtNotNil() predicate.Tenant {
 	return predicate.Tenant(sql.FieldNotNull(FieldMaintenanceModeEnabledAt))
+}
+
+// PermanentDeletionDisabledAtEQ applies the EQ predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldPermanentDeletionDisabledAt, v))
+}
+
+// PermanentDeletionDisabledAtNEQ applies the NEQ predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtNEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNEQ(FieldPermanentDeletionDisabledAt, v))
+}
+
+// PermanentDeletionDisabledAtIn applies the In predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldIn(FieldPermanentDeletionDisabledAt, vs...))
+}
+
+// PermanentDeletionDisabledAtNotIn applies the NotIn predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtNotIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotIn(FieldPermanentDeletionDisabledAt, vs...))
+}
+
+// PermanentDeletionDisabledAtGT applies the GT predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtGT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGT(FieldPermanentDeletionDisabledAt, v))
+}
+
+// PermanentDeletionDisabledAtGTE applies the GTE predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtGTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGTE(FieldPermanentDeletionDisabledAt, v))
+}
+
+// PermanentDeletionDisabledAtLT applies the LT predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtLT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLT(FieldPermanentDeletionDisabledAt, v))
+}
+
+// PermanentDeletionDisabledAtLTE applies the LTE predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtLTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLTE(FieldPermanentDeletionDisabledAt, v))
+}
+
+// PermanentDeletionDisabledAtIsNil applies the IsNil predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtIsNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldIsNull(FieldPermanentDeletionDisabledAt))
+}
+
+// PermanentDeletionDisabledAtNotNil applies the NotNil predicate on the "permanent_deletion_disabled_at" field.
+func PermanentDeletionDisabledAtNotNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotNull(FieldPermanentDeletionDisabledAt))
 }
 
 // InitializedAtEQ applies the EQ predicate on the "initialized_at" field.

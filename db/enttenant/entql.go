@@ -10,6 +10,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/filepropertyassignment"
 	"github.com/simpledms/simpledms/db/enttenant/filesearch"
 	"github.com/simpledms/simpledms/db/enttenant/fileversion"
+	"github.com/simpledms/simpledms/db/enttenant/objectremoval"
 	"github.com/simpledms/simpledms/db/enttenant/predicate"
 	enttenantpreviewconversion "github.com/simpledms/simpledms/db/enttenant/previewconversion"
 	"github.com/simpledms/simpledms/db/enttenant/property"
@@ -31,7 +32,7 @@ import (
 
 // schemaGraph holds a representation of ent/schema at runtime.
 var schemaGraph = func() *sqlgraph.Schema {
-	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 18)}
+	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 19)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   attribute.Table,
@@ -194,6 +195,21 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[7] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
+			Table:   objectremoval.Table,
+			Columns: objectremoval.Columns,
+			ID: &sqlgraph.FieldSpec{
+				Type:   field.TypeInt64,
+				Column: objectremoval.FieldID,
+			},
+		},
+		Type: "ObjectRemoval",
+		Fields: map[string]*sqlgraph.FieldSpec{
+			objectremoval.FieldObjectName: {Type: field.TypeString, Column: objectremoval.FieldObjectName},
+			objectremoval.FieldCreatedAt:  {Type: field.TypeTime, Column: objectremoval.FieldCreatedAt},
+		},
+	}
+	graph.Nodes[8] = &sqlgraph.Node{
+		NodeSpec: sqlgraph.NodeSpec{
 			Table:   enttenantpreviewconversion.Table,
 			Columns: enttenantpreviewconversion.Columns,
 			ID: &sqlgraph.FieldSpec{
@@ -217,7 +233,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			enttenantpreviewconversion.FieldFailureCategory:     {Type: field.TypeString, Column: enttenantpreviewconversion.FieldFailureCategory},
 		},
 	}
-	graph.Nodes[8] = &sqlgraph.Node{
+	graph.Nodes[9] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   property.Table,
 			Columns: property.Columns,
@@ -235,7 +251,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			property.FieldUnit:     {Type: field.TypeString, Column: property.FieldUnit},
 		},
 	}
-	graph.Nodes[9] = &sqlgraph.Node{
+	graph.Nodes[10] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:       resolvedtagassignment.Table,
 			Columns:     resolvedtagassignment.Columns,
@@ -248,7 +264,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			resolvedtagassignment.FieldSpaceID: {Type: field.TypeInt64, Column: resolvedtagassignment.FieldSpaceID},
 		},
 	}
-	graph.Nodes[10] = &sqlgraph.Node{
+	graph.Nodes[11] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   space.Table,
 			Columns: space.Columns,
@@ -269,7 +285,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			space.FieldIsFolderMode:          {Type: field.TypeBool, Column: space.FieldIsFolderMode},
 		},
 	}
-	graph.Nodes[11] = &sqlgraph.Node{
+	graph.Nodes[12] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   spaceuserassignment.Table,
 			Columns: spaceuserassignment.Columns,
@@ -290,7 +306,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			spaceuserassignment.FieldIsDefault: {Type: field.TypeBool, Column: spaceuserassignment.FieldIsDefault},
 		},
 	}
-	graph.Nodes[12] = &sqlgraph.Node{
+	graph.Nodes[13] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   storedfile.Table,
 			Columns: storedfile.Columns,
@@ -328,7 +344,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			storedfile.FieldDeletedTemporaryFileAt:      {Type: field.TypeTime, Column: storedfile.FieldDeletedTemporaryFileAt},
 		},
 	}
-	graph.Nodes[13] = &sqlgraph.Node{
+	graph.Nodes[14] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   tag.Table,
 			Columns: tag.Columns,
@@ -348,7 +364,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tag.FieldGroupID:  {Type: field.TypeInt64, Column: tag.FieldGroupID},
 		},
 	}
-	graph.Nodes[14] = &sqlgraph.Node{
+	graph.Nodes[15] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   tagassignment.Table,
 			Columns: tagassignment.Columns,
@@ -364,7 +380,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tagassignment.FieldTagID:   {Type: field.TypeInt64, Column: tagassignment.FieldTagID},
 		},
 	}
-	graph.Nodes[15] = &sqlgraph.Node{
+	graph.Nodes[16] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   tenantdatamigration.Table,
 			Columns: tenantdatamigration.Columns,
@@ -387,7 +403,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tenantdatamigration.FieldLeaseExpiresAt:  {Type: field.TypeTime, Column: tenantdatamigration.FieldLeaseExpiresAt},
 		},
 	}
-	graph.Nodes[16] = &sqlgraph.Node{
+	graph.Nodes[17] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   user.Table,
 			Columns: user.Columns,
@@ -414,7 +430,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			user.FieldDescription: {Type: field.TypeString, Column: user.FieldDescription},
 		},
 	}
-	graph.Nodes[17] = &sqlgraph.Node{
+	graph.Nodes[18] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   enttenantwebdavresource.Table,
 			Columns: enttenantwebdavresource.Columns,
@@ -2322,6 +2338,56 @@ func (f *FileVersionFilter) WhereHasStoredFileWith(preds ...predicate.StoredFile
 }
 
 // addPredicate implements the predicateAdder interface.
+func (_q *ObjectRemovalQuery) addPredicate(pred func(s *sql.Selector)) {
+	_q.predicates = append(_q.predicates, pred)
+}
+
+// Filter returns a Filter implementation to apply filters on the ObjectRemovalQuery builder.
+func (_q *ObjectRemovalQuery) Filter() *ObjectRemovalFilter {
+	return &ObjectRemovalFilter{config: _q.config, predicateAdder: _q}
+}
+
+// addPredicate implements the predicateAdder interface.
+func (m *ObjectRemovalMutation) addPredicate(pred func(s *sql.Selector)) {
+	m.predicates = append(m.predicates, pred)
+}
+
+// Filter returns an entql.Where implementation to apply filters on the ObjectRemovalMutation builder.
+func (m *ObjectRemovalMutation) Filter() *ObjectRemovalFilter {
+	return &ObjectRemovalFilter{config: m.config, predicateAdder: m}
+}
+
+// ObjectRemovalFilter provides a generic filtering capability at runtime for ObjectRemovalQuery.
+type ObjectRemovalFilter struct {
+	predicateAdder
+	config
+}
+
+// Where applies the entql predicate on the query filter.
+func (f *ObjectRemovalFilter) Where(p entql.P) {
+	f.addPredicate(func(s *sql.Selector) {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[7].Type, p, s); err != nil {
+			s.AddError(err)
+		}
+	})
+}
+
+// WhereID applies the entql int64 predicate on the id field.
+func (f *ObjectRemovalFilter) WhereID(p entql.Int64P) {
+	f.Where(p.Field(objectremoval.FieldID))
+}
+
+// WhereObjectName applies the entql string predicate on the object_name field.
+func (f *ObjectRemovalFilter) WhereObjectName(p entql.StringP) {
+	f.Where(p.Field(objectremoval.FieldObjectName))
+}
+
+// WhereCreatedAt applies the entql time.Time predicate on the created_at field.
+func (f *ObjectRemovalFilter) WhereCreatedAt(p entql.TimeP) {
+	f.Where(p.Field(objectremoval.FieldCreatedAt))
+}
+
+// addPredicate implements the predicateAdder interface.
 func (_q *PreviewConversionQuery) addPredicate(pred func(s *sql.Selector)) {
 	_q.predicates = append(_q.predicates, pred)
 }
@@ -2350,7 +2416,7 @@ type PreviewConversionFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *PreviewConversionFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[7].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[8].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2506,7 +2572,7 @@ type PropertyFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *PropertyFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[8].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[9].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2603,7 +2669,7 @@ type ResolvedTagAssignmentFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *ResolvedTagAssignmentFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[9].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[10].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2653,7 +2719,7 @@ type SpaceFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SpaceFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[10].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[11].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2831,7 +2897,7 @@ type SpaceUserAssignmentFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SpaceUserAssignmentFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[11].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[12].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2967,7 +3033,7 @@ type StoredFileFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *StoredFileFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[12].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[13].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3188,7 +3254,7 @@ type TagFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TagFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[13].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[14].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3361,7 +3427,7 @@ type TagAssignmentFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TagAssignmentFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[14].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[15].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3458,7 +3524,7 @@ type TenantDataMigrationFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TenantDataMigrationFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[15].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[16].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3548,7 +3614,7 @@ type UserFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *UserFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[16].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[17].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3686,7 +3752,7 @@ type WebDAVResourceFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *WebDAVResourceFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[17].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[18].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})

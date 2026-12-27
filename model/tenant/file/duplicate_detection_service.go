@@ -97,6 +97,7 @@ func (qq *DuplicateDetectionService) FindDuplicates(
 			ParentDirIsRoot:   parentDir.IsRootDir,
 			FilePublicID:      filex.PublicID.String(),
 			FileName:          filex.Name,
+			IsInInbox:         filex.IsInInbox,
 			VersionNumber:     version.VersionNumber,
 			IsCurrentVersion:  latestVersionByFileID[filex.ID] == version.VersionNumber,
 			UploadedAt:        storedFilex.CreatedAt,

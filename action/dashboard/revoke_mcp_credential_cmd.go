@@ -1,8 +1,6 @@
 package dashboard
 
 import (
-	"net/http"
-
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -10,7 +8,6 @@ import (
 	"github.com/simpledms/simpledms/model/main/mcpcredential"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
-	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -43,7 +40,7 @@ func (qq *RevokeMCPCredentialCmd) Handler(
 	ctx ctxx.Context,
 ) error {
 	if ctx.VisitorCtx().IsTemporarySession {
-		return e.NewHTTPErrorf(http.StatusForbidden, "A full Session is required.")
+		return mcpcredential.NewTemporarySessionError()
 	}
 	data, err := autil.FormData[RevokeMCPCredentialCmdData](rw, req, ctx)
 	if err != nil {

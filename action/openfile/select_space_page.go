@@ -6,6 +6,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"time"
 
 	acommon "github.com/simpledms/simpledms/action/common"
 	autil "github.com/simpledms/simpledms/action/util"
@@ -14,10 +15,12 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
+	"github.com/simpledms/simpledms/db/entmain/temporaryfile"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/ui/renderable"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
 	"github.com/simpledms/simpledms/ui/util"
+	"github.com/simpledms/simpledms/util/collatex"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -62,22 +65,13 @@ func (qq *SelectSpacePage) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 }
 
 func (qq *SelectSpacePage) WaitWidget(ctx ctxx.Context, uploadToken string, state *SelectSpacePageState) renderable.Renderable {
-	fabs := []*widget.FloatingActionButton{}
-
-	// TODO make clear if nothing happens, if there are no files...
-	return &widget.MainLayout{
-		Navigation: partial2.NewNavigationRail(ctx, qq.infra, "upload", fabs),
-		Content: &widget.ListDetailLayout{ // TODO implement a FullPageLayout instead
-			AppBar: qq.appBar(ctx),
-			List: []widget.IWidget{
-				&widget.EmptyState{
-					Icon:        widget.NewIcon("upload"),
-					Headline:    widget.T("Uploading files, please wait a moment."),
-					Description: widget.T("The page will be refreshed automatically once the upload is finished."),
-				},
-			},
-		},
-	}
+	return qq.layout(ctx, &widget.EmptyState{
+		Icon:     widget.NewIcon("upload"),
+		Headline: widget.T("Uploading files, please wait a moment."),
+		Description: widget.T(
+			"You can select a Space when the upload is finished. If nothing happens, open the files again.",
+		),
+	})
 }
 
 func (qq *SelectSpacePage) Widget(
@@ -85,10 +79,24 @@ func (qq *SelectSpacePage) Widget(
 	uploadToken string,
 	state *SelectSpacePageState,
 ) (renderable.Renderable, error) {
-	// TODO show files or just stats (number of files and total size)?
 	// TODO redirect to inbox of space (preselect first file)
 
 	// TODO autoselect space if just one?
+
+	filenames, err := qq.filenames(ctx, uploadToken)
+	if err != nil {
+		return nil, err
+	}
+	if len(filenames) == 0 {
+		return qq.layout(ctx, &widget.EmptyState{
+			Icon:     widget.NewIcon("upload"),
+			Headline: widget.T("The files are no longer available."),
+			Description: widget.Tf(
+				"Files are kept for %d minutes until you select a Space. Please open or share them again.",
+				int(sharedUploadLifetime.Minutes()),
+			),
+		}), nil
+	}
 
 	var spaceItems []*widget.ListItem
 
@@ -98,13 +106,14 @@ func (qq *SelectSpacePage) Widget(
 	}
 
 	// same order as the Space selector in the navigation rail
+	compareNames := collatex.NewCompare(ctx.MainCtx().LanguageBCP47)
 	tenants := slices.SortedFunc(maps.Keys(spacesByTenant), func(a, b *entmain.Tenant) int {
-		return strings.Compare(a.Name, b.Name)
+		return compareNames(a.Name, b.Name)
 	})
 	for _, tenantx := range tenants {
 		spaces := slices.SortedFunc(
 			slices.Values(spacesByTenant[tenantx]),
-			func(a, b *enttenant.Space) int { return strings.Compare(a.Name, b.Name) },
+			func(a, b *enttenant.Space) int { return compareNames(a.Name, b.Name) },
 		)
 		for _, spacex := range spaces {
 			spaceItems = append(spaceItems, &widget.ListItem{
@@ -122,26 +131,55 @@ func (qq *SelectSpacePage) Widget(
 	}
 	// organizations are named only beside their Spaces, so the message is shown once
 	if len(spaceItems) == 0 {
-		spaceItems = append(spaceItems, &widget.ListItem{
-			Type:           widget.ListItemTypeHelper,
-			Headline:       widget.T("No Spaces available yet."),
-			SupportingText: widget.T("Please try again once you created a Space or were invited to join one."),
-		})
+		return qq.layout(ctx, &widget.EmptyState{
+			Icon:     widget.NewIcon("workspaces"),
+			Headline: widget.T("No Spaces available yet."),
+			Description: widget.T(
+				"Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
+			),
+		}), nil
 	}
 
-	var fabs []*widget.FloatingActionButton
+	files := &widget.ListItem{
+		Type:     widget.ListItemTypeHelper,
+		Headline: widget.Tu(strings.Join(filenames, ", ")),
+		SupportingText: widget.Tf(
+			"Select a Space within %d minutes.",
+			int(sharedUploadLifetime.Minutes()),
+		),
+	}
+	return qq.layout(ctx, &widget.List{
+		Children: append([]*widget.ListItem{files}, spaceItems...),
+	}), nil
+}
 
-	mainLayout := &widget.MainLayout{
-		Navigation: partial2.NewNavigationRail(ctx, qq.infra, "upload", fabs),
-		Content: &widget.ListDetailLayout{
+// filenames returns the names of the files that are waiting for a Space, see ConsumeUploadsCmd.
+func (qq *SelectSpacePage) filenames(ctx ctxx.Context, uploadToken string) ([]string, error) {
+	filenames, err := ctx.MainCtx().MainTx.TemporaryFile.Query().
+		Where(
+			temporaryfile.OwnerID(ctx.MainCtx().Account.ID),
+			temporaryfile.UploadToken(uploadToken),
+			temporaryfile.ConvertedToStoredFileAtIsNil(),
+			temporaryfile.ExpiresAtGT(time.Now()),
+		).
+		Order(temporaryfile.ByID()).
+		Select(temporaryfile.FieldFilename).
+		Strings(ctx)
+	if err != nil {
+		log.Println(err)
+		return nil, err
+	}
+	return filenames, nil
+}
+
+func (qq *SelectSpacePage) layout(ctx ctxx.Context, list widget.IWidget) *widget.MainLayout {
+	return &widget.MainLayout{
+		Navigation: partial2.NewNavigationRail(ctx, qq.infra, "upload", nil),
+		Content: &widget.ListDetailLayout{ // TODO implement a FullPageLayout instead
 			AppBar: qq.appBar(ctx),
-			List: &widget.List{
-				Children: spaceItems,
-			},
+			List:   list,
 		},
 	}
-
-	return mainLayout, nil
 }
 
 func (qq *SelectSpacePage) appBar(ctx ctxx.Context) *widget.AppBar {

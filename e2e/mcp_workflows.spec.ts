@@ -70,7 +70,7 @@ for (const device of [
 			// Credentials are grouped in one tab per Space.
 			await page.getByRole("tab", { name: new RegExp(spaceName) }).click();
 			const renamed = `${label} renamed`;
-			await openCredentialAction(page, label, "edit Edit");
+			await openCredentialAction(page, label, "Edit");
 			const edit = page.getByRole("dialog").filter({ hasText: "Client label" });
 			await edit.getByRole("textbox", { name: "Client label", exact: true }).fill(renamed);
 			await edit.getByRole("button", { name: "Save", exact: true }).click();
@@ -80,7 +80,7 @@ for (const device of [
 			await expect(credential).toBeVisible();
 			expect((await rpc(page.request, token, "tools/list", {})).ok()).toBeTruthy();
 			page.once("dialog", (dialog) => dialog.accept());
-			await openCredentialAction(page, renamed, "block Revoke");
+			await openCredentialAction(page, renamed, "Revoke");
 			// Revoked credentials are hidden by the default active-only filter.
 			await expect(credential).toHaveCount(0);
 			// the filter side sheet is open by default where side sheets fit beside the content
@@ -91,7 +91,7 @@ for (const device of [
 			await filter.getByText("Revoked", { exact: true }).click();
 			await expect(page).toHaveURL(/credential_status=revoked/);
 			// The side sheet covers the tabs on mobile.
-			await filter.getByRole("button", { name: "close", exact: true }).click();
+			await filter.getByRole("button", { name: "Close dialog", exact: true }).click();
 			await page.getByRole("tab", { name: new RegExp(spaceName) }).click();
 			await expect(credential.getByText(/Revoked:/)).toBeVisible();
 			expect((await rpc(page.request, token, "tools/list", {})).status()).toBe(401);
@@ -149,9 +149,9 @@ for (const device of [
 			await details.getByRole("tab", { name: "Info", exact: true }).click();
 			await expect(details.getByRole("listitem").filter({ hasText: "Source" })
 				.getByText("MCP", { exact: true })).toBeVisible();
-			await details.getByRole("button", { name: "close", exact: true }).click();
+			await details.getByRole("button", { name: "Close dialog", exact: true }).click();
 			const downloadPromise = page.waitForEvent("download");
-			await page.getByRole("link", { name: "download", exact: true }).first().click();
+			await page.getByRole("link", { name: "Download", exact: true }).first().click();
 			const download = await downloadPromise;
 			expect((await readFile((await download.path())!)).toString()).toBe(content);
 		});
@@ -239,9 +239,9 @@ for (const device of [
 
 			await page.goto(uploaded.url);
 			const details = await openFileDetails(page);
-			await expect(details.getByRole("checkbox", { name: "Invoice close", exact: true }))
+			await expect(details.getByRole("checkbox", { name: "Invoice", exact: true }))
 				.toBeChecked();
-			await expect(details.getByRole("checkbox", { name: "label Open", exact: true }))
+			await expect(details.getByRole("checkbox", { name: "Open", exact: true }))
 				.toBeChecked();
 			const reference = page.getByRole("textbox", { name: "Invoice number", exact: true });
 			await expect(reference).toHaveValue("MCP-1");
@@ -261,6 +261,8 @@ for (const device of [
 			await details.getByRole("tab", { name: "Fields", exact: true }).click();
 			const numberField = page.getByRole("spinbutton", { name: numberName, exact: true });
 			await expect(numberField).toHaveValue("0");
+			// htmx binds the new field only after it settled
+			await expect(page.locator(".htmx-settling")).toHaveCount(0);
 			const numberSaved = page.waitForResponse((response) =>
 				response.url().includes("/set-file-property-cmd") &&
 				(response.request().postData() ?? "").includes("NumberValue=7"));

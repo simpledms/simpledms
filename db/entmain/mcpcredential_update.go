@@ -63,6 +63,26 @@ func (_u *MCPCredentialUpdate) ClearRevokedAt() *MCPCredentialUpdate {
 	return _u
 }
 
+// SetLastUsedAt sets the "last_used_at" field.
+func (_u *MCPCredentialUpdate) SetLastUsedAt(v time.Time) *MCPCredentialUpdate {
+	_u.mutation.SetLastUsedAt(v)
+	return _u
+}
+
+// SetNillableLastUsedAt sets the "last_used_at" field if the given value is not nil.
+func (_u *MCPCredentialUpdate) SetNillableLastUsedAt(v *time.Time) *MCPCredentialUpdate {
+	if v != nil {
+		_u.SetLastUsedAt(*v)
+	}
+	return _u
+}
+
+// ClearLastUsedAt clears the value of the "last_used_at" field.
+func (_u *MCPCredentialUpdate) ClearLastUsedAt() *MCPCredentialUpdate {
+	_u.mutation.ClearLastUsedAt()
+	return _u
+}
+
 // Mutation returns the MCPCredentialMutation object of the builder.
 func (_u *MCPCredentialUpdate) Mutation() *MCPCredentialMutation {
 	return _u.mutation
@@ -138,6 +158,12 @@ func (_u *MCPCredentialUpdate) sqlSave(ctx context.Context) (_node int, err erro
 	if _u.mutation.RevokedAtCleared() {
 		_spec.ClearField(mcpcredential.FieldRevokedAt, field.TypeTime)
 	}
+	if value, ok := _u.mutation.LastUsedAt(); ok {
+		_spec.SetField(mcpcredential.FieldLastUsedAt, field.TypeTime, value)
+	}
+	if _u.mutation.LastUsedAtCleared() {
+		_spec.ClearField(mcpcredential.FieldLastUsedAt, field.TypeTime)
+	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -191,6 +217,26 @@ func (_u *MCPCredentialUpdateOne) SetNillableRevokedAt(v *time.Time) *MCPCredent
 // ClearRevokedAt clears the value of the "revoked_at" field.
 func (_u *MCPCredentialUpdateOne) ClearRevokedAt() *MCPCredentialUpdateOne {
 	_u.mutation.ClearRevokedAt()
+	return _u
+}
+
+// SetLastUsedAt sets the "last_used_at" field.
+func (_u *MCPCredentialUpdateOne) SetLastUsedAt(v time.Time) *MCPCredentialUpdateOne {
+	_u.mutation.SetLastUsedAt(v)
+	return _u
+}
+
+// SetNillableLastUsedAt sets the "last_used_at" field if the given value is not nil.
+func (_u *MCPCredentialUpdateOne) SetNillableLastUsedAt(v *time.Time) *MCPCredentialUpdateOne {
+	if v != nil {
+		_u.SetLastUsedAt(*v)
+	}
+	return _u
+}
+
+// ClearLastUsedAt clears the value of the "last_used_at" field.
+func (_u *MCPCredentialUpdateOne) ClearLastUsedAt() *MCPCredentialUpdateOne {
+	_u.mutation.ClearLastUsedAt()
 	return _u
 }
 
@@ -298,6 +344,12 @@ func (_u *MCPCredentialUpdateOne) sqlSave(ctx context.Context) (_node *MCPCreden
 	}
 	if _u.mutation.RevokedAtCleared() {
 		_spec.ClearField(mcpcredential.FieldRevokedAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.LastUsedAt(); ok {
+		_spec.SetField(mcpcredential.FieldLastUsedAt, field.TypeTime, value)
+	}
+	if _u.mutation.LastUsedAtCleared() {
+		_spec.ClearField(mcpcredential.FieldLastUsedAt, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &MCPCredential{config: _u.config}

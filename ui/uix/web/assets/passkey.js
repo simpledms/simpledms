@@ -87,6 +87,33 @@
 		return decoded
 	}
 
+	// PasskeyError carries a translated message for the user. Other errors, such as those of the
+	// browser, have a technical message and are replaced by a general one.
+	class PasskeyError extends Error {}
+
+	function passkeyMessage(key) {
+		return document.getElementById("passkey-runtime-messages")?.dataset[key] || ""
+	}
+
+	function passkeyErrorMessage(err, messageKeys) {
+		if (err instanceof PasskeyError && err.message) {
+			return err.message
+		}
+		const errorName = err instanceof DOMException ? err.name : ""
+		if (errorName === "NotAllowedError" || errorName === "AbortError") {
+			return passkeyMessage(messageKeys.cancelled)
+		}
+		if (errorName === "InvalidStateError" && messageKeys.alreadyRegistered) {
+			return passkeyMessage(messageKeys.alreadyRegistered)
+		}
+		console.error(err)
+		return passkeyMessage(messageKeys.failed)
+	}
+
+	function showPasskeyError(message) {
+		window.simpledmsShowClientSnackbar(message, { isError: true })
+	}
+
 	async function passkeyRequest(url, payload = {}) {
 		const response = await fetch(url, {
 			method: "POST",
@@ -101,19 +128,10 @@
 		const contentType = response.headers.get("content-type") || ""
 
 		if (!response.ok) {
-			let errMsg = `Passkey request failed (${response.status}).`
-			if (contentType.includes("application/json")) {
-				const json = await response.json().catch(() => ({}))
-				if (json && typeof json.message === "string" && json.message.length > 0) {
-					errMsg = json.message
-				}
-			} else {
-				const text = await response.text().catch(() => "")
-				if (text.length > 0) {
-					errMsg = text
-				}
-			}
-			throw new Error(errMsg)
+			const json = contentType.includes("application/json")
+				? await response.json().catch(() => ({}))
+				: {}
+			throw new PasskeyError(json.localizedMessage || json.message || "")
 		}
 
 		if (contentType.includes("application/json")) {
@@ -125,7 +143,7 @@
 
 	function ensurePasskeySupport() {
 		if (!window.PublicKeyCredential || !navigator.credentials) {
-			throw new Error("Passkeys are not supported in this browser.")
+			throw new PasskeyError(passkeyMessage("passkeysUnsupported"))
 		}
 	}
 
@@ -137,24 +155,10 @@
 		)
 	}
 
-	function passkeyRuntimeMessage(key, fallback) {
-		var messages = document.getElementById("passkey-runtime-messages")
-		if (!messages || !messages.dataset) {
-			return fallback
-		}
-
-		var value = messages.dataset[key]
-		if (typeof value === "string" && value.length > 0) {
-			return value
-		}
-
-		return fallback
-	}
-
 	window.simpledmsShowRecoveryCodes = function(recoveryCodesToken) {
 		const htmxInstance = window.htmx
 		if (!htmxInstance || typeof htmxInstance.ajax !== "function") {
-			return Promise.reject(new Error("The backup codes dialog is unavailable. Please reload the page and try again."))
+			return Promise.reject(new PasskeyError(passkeyMessage("backupCodesUnavailable")))
 		}
 
 		const existingDialog = document.getElementById("passkeyRecoveryCodesDialog")
@@ -174,7 +178,7 @@
 			.then(() => {
 				const dialog = document.getElementById("passkeyRecoveryCodesDialog")
 				if (!dialog) {
-					throw new Error("The backup codes dialog is unavailable.")
+					throw new PasskeyError(passkeyMessage("backupCodesUnavailable"))
 				}
 
 				return new Promise((resolve) => {
@@ -205,7 +209,7 @@
 			})
 
 			if (!assertion) {
-				throw new Error("Passkey sign-in was cancelled.")
+				throw new PasskeyError(passkeyMessage("signInCancelled"))
 			}
 
 			const finishPayload = await passkeyRequest("/-/auth/passkey-sign-in-finish-cmd", {
@@ -220,7 +224,7 @@
 
 			window.location.reload()
 		} catch (err) {
-			window.simpledmsShowClientSnackbar(err instanceof Error ? err.message : "Passkey sign-in failed.")
+			showPasskeyError(passkeyErrorMessage(err, { cancelled: "signInCancelled", failed: "signInFailed" }))
 		}
 	}
 
@@ -235,7 +239,7 @@
 			})
 
 			if (!attestation) {
-				throw new Error("Passkey registration was cancelled.")
+				throw new PasskeyError(passkeyMessage("registrationCancelled"))
 			}
 
 			const finishPayload = await passkeyRequest("/-/auth/passkey-register-finish-cmd", {
@@ -254,47 +258,34 @@
 			dispatchAccountUpdated()
 
 			if (typeof finishPayload.recoveryCodesToken !== "string" || finishPayload.recoveryCodesToken.length === 0) {
-				throw new Error("The backup codes could not be loaded. Please regenerate them.")
+				throw new PasskeyError(passkeyMessage("backupCodesUnavailable"))
 			}
 			await window.simpledmsShowRecoveryCodes(finishPayload.recoveryCodesToken)
-			window.simpledmsShowClientSnackbar("Passkey registered.")
+			window.simpledmsShowClientSnackbar(passkeyMessage("registered"))
 		} catch (err) {
-			if (err instanceof Error) {
-				throw err
-			}
-			throw new Error("Passkey registration failed.")
+			throw new PasskeyError(passkeyErrorMessage(err, {
+				alreadyRegistered: "alreadyRegistered",
+				cancelled: "registrationCancelled",
+				failed: "registrationFailed",
+			}))
 		}
 	}
 
-		document.body.addEventListener("passkeyRecoveryCodesGenerated", async function(e) {
+	document.body.addEventListener("passkeyRecoveryCodesGenerated", async function(e) {
 		const detail = e && e.detail ? e.detail : {}
 		const value = detail && typeof detail.value === "object" && detail.value !== null ? detail.value : detail
 		const recoveryCodesToken = typeof value.recoveryCodesToken === "string" ? value.recoveryCodesToken : ""
-		const noBackupCodesReturnedMessage = passkeyRuntimeMessage(
-			"noBackupCodesReturned",
-			"No backup codes were returned.",
-		)
-		const backupCodesRegeneratedMessage = passkeyRuntimeMessage(
-			"backupCodesRegenerated",
-			"The backup codes were regenerated.",
-		)
-		const couldNotRegenerateBackupCodesMessage = passkeyRuntimeMessage(
-			"couldNotRegenerateBackupCodes",
-			"Could not regenerate backup codes.",
-		)
 
 		if (recoveryCodesToken.length === 0) {
-			window.simpledmsShowClientSnackbar(noBackupCodesReturnedMessage)
+			showPasskeyError(passkeyMessage("noBackupCodesReturned"))
 			return
 		}
 
 		try {
 			await window.simpledmsShowRecoveryCodes(recoveryCodesToken)
-			window.simpledmsShowClientSnackbar(backupCodesRegeneratedMessage)
+			window.simpledmsShowClientSnackbar(passkeyMessage("backupCodesRegenerated"))
 		} catch (err) {
-			window.simpledmsShowClientSnackbar(
-				err instanceof Error ? err.message : couldNotRegenerateBackupCodesMessage,
-			)
+			showPasskeyError(passkeyErrorMessage(err, { failed: "couldNotRegenerateBackupCodes" }))
 		}
 	})
 })()

@@ -13,6 +13,7 @@ type DuplicateMatch struct {
 	ParentDirIsRoot   bool
 	FilePublicID      string
 	FileName          string
+	IsInInbox         bool
 	VersionNumber     int
 	IsCurrentVersion  bool
 	UploadedAt        time.Time

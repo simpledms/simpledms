@@ -24,10 +24,6 @@ type Snackbar struct {
 	IsError                      bool
 	isAutoDismissDisabled        bool
 	customAutoDismissTimeoutInMs int64
-	// TODO Action
-	// TODO error, primary, secondary, tertiary
-	// 		in material guidelines it's always default?
-	// Type    string
 }
 
 // f is necessary for IDE support
@@ -54,15 +50,12 @@ func (qq *Snackbar) GetAction() *Link {
 	return qq.Action
 }
 
-func (qq *Snackbar) GetClass() string {
-	return ""
-	/*
-		classes := []string{"snackbar", "active"}
-		if qq.IsError {
-			classes = append(classes, "error")
-		}
-		return strings.Join(classes, " ")
-	*/
+// GetRole lets screen readers interrupt for errors and read confirmations when idle.
+func (qq *Snackbar) GetRole() string {
+	if qq.IsError {
+		return "alert"
+	}
+	return "status"
 }
 
 func (qq *Snackbar) GetAutoDismissTimeout() int64 {
@@ -72,7 +65,8 @@ func (qq *Snackbar) GetAutoDismissTimeout() int64 {
 	if qq.customAutoDismissTimeoutInMs > 0 {
 		return qq.customAutoDismissTimeoutInMs
 	}
-	if qq.Action != nil {
+	// errors take longer to read and to act on than confirmations
+	if qq.Action != nil || qq.IsError {
 		return 10000
 	}
 	// TODO calculate based on content length

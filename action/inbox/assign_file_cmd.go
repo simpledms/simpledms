@@ -31,8 +31,8 @@ func NewAssignFileCmd(infra *common.Infra, actions *Actions) *AssignFileCmd {
 	formHelper := autil.NewFormHelperX[AssignFileCmdData](
 		infra,
 		config,
-		widget.T("Assign file"),
-		widget.T("Assign"),
+		widget.T("Move file"),
+		widget.T("Move"),
 	)
 	return &AssignFileCmd{
 		infra:      infra,
@@ -64,7 +64,7 @@ func (qq *AssignFileCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 		Child: []widget.IWidget{
 			&widget.Container{
 				Child: []widget.IWidget{
-					widget.NewLabel(widget.LabelTypeMd, widget.T("Original filename")),
+					widget.NewLabel(widget.LabelTypeMd, widget.T("Current name")),
 					widget.NewBody(widget.BodyTypeSm, widget.Tu(data.Filename)),
 				},
 			},
@@ -85,8 +85,8 @@ func (qq *AssignFileCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 
 	qq.infra.Renderer().RenderX(rw, ctx,
 		autil.WrapWidgetWithID(
-			widget.T("Assign file"),
-			widget.T("Assign"),
+			widget.T("Move file"),
+			widget.T("Move"),
 			container,
 			actionx.ResponseWrapper(wrapper),
 			widget.DialogLayoutDefault,

@@ -194,8 +194,7 @@ func (qq *DocumentNotesPartial) noteContent(
 		}
 		if note.DeletedAt != nil {
 			entry.Status = widget.T("Deleted")
-			entry.Metadata = append(entry.Metadata, widget.T("Deleted"))
-			entry.Metadata = append(entry.Metadata, widget.Tu(
+			entry.Metadata = append(entry.Metadata, widget.Tf("Deleted: %s",
 				timex.NewDateTime(*note.DeletedAt).String(ctx.MainCtx().LanguageBCP47)))
 		}
 		if note.ReplacedByID != 0 {
@@ -260,9 +259,9 @@ func (qq *DocumentNotesPartial) entry(
 			},
 			Position: widget.PositionLeft,
 			Items: []*widget.MenuItem{
-				qq.menuItem(doc.PublicID.String(), id, "edit", widget.T("Edit")),
-				qq.menuItem(doc.PublicID.String(), id, "replace", widget.T("Replace")),
-				qq.menuItem(doc.PublicID.String(), id, "delete", widget.T("Delete")),
+				qq.menuItem(doc.PublicID.String(), id, "edit", "edit", widget.T("Edit")),
+				qq.menuItem(doc.PublicID.String(), id, "replace", "edit_square", widget.T("Replace")),
+				qq.menuItem(doc.PublicID.String(), id, "delete", "delete", widget.T("Delete")),
 			},
 		}
 		item.ContextMenu = menu
@@ -271,10 +270,11 @@ func (qq *DocumentNotesPartial) entry(
 }
 
 func (qq *DocumentNotesPartial) menuItem(
-	fileID, noteID, operation string, label *widget.Text,
+	fileID, noteID, operation, icon string, label *widget.Text,
 ) *widget.MenuItem {
 	return &widget.MenuItem{
-		Label: label,
+		LeadingIcon: icon,
+		Label:       label,
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost:        qq.actions.DocumentNoteDialog.Endpoint(),
 			HxVals:        util.JSON(qq.actions.DocumentNoteDialog.Data(fileID, noteID, operation)),

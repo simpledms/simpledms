@@ -13,7 +13,6 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/storedfile"
 	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/util/e"
-	"github.com/simpledms/simpledms/util/fileutil"
 )
 
 const tenantQuotaTrialBytes int64 = 1 * 1024 * 1024 * 1024
@@ -58,12 +57,7 @@ func (qq *StorageQuota) EnsureTenantStorageLimit(ctx ctxx.Context, incomingUploa
 	}
 
 	if qq.exceedsStorageLimit(usedBytes, incomingUploadedBytes, limitBytes) {
-		return e.NewHTTPErrorf(
-			http.StatusRequestEntityTooLarge,
-			"Storage limit reached for this organization. Used: %s of %s.",
-			fileutil.FormatSize(usedBytes),
-			fileutil.FormatSize(limitBytes),
-		)
+		return NewStorageLimitError(usedBytes, limitBytes)
 	}
 
 	return nil

@@ -2,7 +2,7 @@ package partial
 
 import (
 	"log"
-	"sort"
+	"slices"
 
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -18,6 +18,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	route2 "github.com/simpledms/simpledms/ui/uix/route"
+	"github.com/simpledms/simpledms/util/collatex"
 )
 
 // fab must be injected because it differs on each page...
@@ -38,7 +39,8 @@ func NewNavigationRail(
 			HxSelect:  "#" + widget.NavigationRailID,
 			HxSwap:    "outerHTML",
 			HxTrigger: event.HxTrigger(event.SpaceCreated, event.SpaceUpdated, event.SpaceDeleted,
-				event.AccountUpdated, event.UserAssignedToSpace, event.UserUnassignedFromSpace),
+				event.AccountUpdated, event.OrganizationUpdated, event.UserAssignedToSpace,
+				event.UserUnassignedFromSpace),
 			// Requery the actual page so its context, active destination and FABs survive.
 			HxOn: &widget.HxOn{
 				Event: "htmx:config-request",
@@ -498,7 +500,7 @@ func sectionCombobox(
 
 	combobox := &widget.Combobox{
 		Input: &widget.Input{ //nolint:staticcheck // Combobox requires this legacy input type.
-			Label:        widget.T("Select Space"),
+			Label:        widget.T("Switch section"),
 			TrailingIcon: widget.NewIcon("expand_more"),
 		},
 		Menu: &widget.Menu{
@@ -598,7 +600,8 @@ func organizationMenuItems(
 			HTMXAttrs: widget.HTMXAttrs{HxGet: route2.SpacesRoot(tenantID)},
 		}
 	}
-	sort.Slice(spaces, func(i, j int) bool { return spaces[i].Name < spaces[j].Name })
+	compareNames := collatex.NewCompare(ctx.MainCtx().LanguageBCP47)
+	slices.SortFunc(spaces, func(a, b *enttenant.Space) int { return compareNames(a.Name, b.Name) })
 	for _, spacex := range spaces {
 		spaceID := spacex.PublicID.String()
 		group.spaces = append(group.spaces, &widget.MenuItem{

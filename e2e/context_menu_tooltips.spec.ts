@@ -9,7 +9,7 @@ import {
 } from "./helpers";
 
 async function expandNavigation(page: Page) {
-	const toggle = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+	const toggle = page.getByRole("button", { name: "Main menu", exact: true }).first();
 	await expandMenu(toggle);
 }
 
@@ -82,7 +82,7 @@ for (const touch of [false, true]) {
 			const card = await createSpace(page);
 			await checkMenu(page, card, touch);
 			await card.getByRole("button", { name: "Actions", exact: true }).click();
-			await card.getByRole("link", { name: "label Tags", exact: true }).click();
+			await card.getByRole("link", { name: "Tags", exact: true }).click();
 
 			await page.getByRole("link", { name: /Create tag or group/ }).first().click();
 			await page.getByRole("textbox", { name: "Name", exact: true }).fill("Parent group");
@@ -104,7 +104,7 @@ for (const touch of [false, true]) {
 			await checkMenu(page, child, touch);
 			await expect(group.locator("details").first()).toHaveAttribute("open");
 			await child.getByRole("button", { name: "Actions", exact: true }).click();
-			await child.getByRole("link", { name: "edit Edit", exact: true }).click();
+			await child.getByRole("link", { name: "Edit", exact: true }).click();
 			await page.getByRole("textbox", { name: "Name", exact: true }).fill("Renamed child");
 			await page.getByRole("button", { name: "Save", exact: true }).click();
 			await expect(group.getByRole("heading", { name: "Renamed child", exact: true })).toBeVisible();
@@ -118,7 +118,7 @@ for (const touch of [false, true]) {
 				fixturePath("upload-alpha.txt"), fixturePath("upload-beta.txt"),
 			]);
 			await expect(upload.getByText("Upload complete")).toBeVisible();
-			await upload.getByRole("button", { name: "close", exact: true }).click();
+			await upload.getByRole("button", { name: "Close dialog", exact: true }).click();
 			const file = page.getByRole("listitem").filter({
 				has: page.getByRole("heading", { name: "upload-alpha.txt", exact: true }),
 			});
@@ -240,7 +240,7 @@ test.describe("plain tooltips", () => {
 		await trigger.click();
 		await expect(tooltip).not.toBeVisible();
 		await page.getByRole("menu").filter({ visible: true })
-			.getByRole("link", { name: "edit Edit", exact: true }).click();
+			.getByRole("link", { name: "Edit", exact: true }).click();
 		const dialog = page.getByRole("dialog");
 		await expect(dialog).toBeVisible();
 		// Exercise unusual text and pre-existing descriptions on a real dialog control.

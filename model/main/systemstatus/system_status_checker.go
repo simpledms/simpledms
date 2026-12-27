@@ -500,13 +500,15 @@ func (qq *SystemStatusChecker) mailStatus(
 		)
 	}
 	if failedMailCount > 0 {
+		finding := widget.Tf(
+			"%d emails could not be sent after %d attempts.", failedMailCount, maxMailAttempts,
+		)
+		if failedMailCount == 1 {
+			finding = widget.Tf("1 email could not be sent after %d attempts.", maxMailAttempts)
+		}
 		status.AddFinding(
 			StatusLevelWarning,
-			widget.Tf(
-				"%d emails could not be sent after %d attempts.",
-				failedMailCount,
-				maxMailAttempts,
-			),
+			finding,
 		)
 	}
 
@@ -607,10 +609,10 @@ func (qq *SystemStatusChecker) addConnection(
 		if errors.Is(err, context.DeadlineExceeded) {
 			err = fmt.Errorf("no response within %s", probeTimeout)
 		}
-		status.AddSetting(label, widget.T("Not reachable"))
+		status.AddSetting(label, widget.T("Check failed"))
 		status.AddFinding(
 			StatusLevelError,
-			widget.Tf("%s is not reachable: %s", serviceName, err.Error()),
+			widget.Tf("%s check failed: %s", serviceName, err.Error()),
 		)
 		return
 	}

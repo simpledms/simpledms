@@ -59,7 +59,7 @@ func (qq *CreateMCPCredentialCmd) Handler(
 	ctx ctxx.Context,
 ) error {
 	if ctx.VisitorCtx().IsTemporarySession {
-		return e.NewHTTPErrorf(http.StatusForbidden, "A full Session is required.")
+		return mcpcredential.NewTemporarySessionError()
 	}
 	data, err := autil.FormData[CreateMCPCredentialCmdData](rw, req, ctx)
 	if err != nil {
@@ -96,7 +96,7 @@ func (qq *CreateMCPCredentialCmd) FormHandler(
 	ctx ctxx.Context,
 ) error {
 	if ctx.VisitorCtx().IsTemporarySession {
-		return e.NewHTTPErrorf(http.StatusForbidden, "A full Session is required.")
+		return mcpcredential.NewTemporarySessionError()
 	}
 	data, err := autil.FormDataX[CreateMCPCredentialCmdData](rw, req, ctx, true)
 	if err != nil {
@@ -187,7 +187,7 @@ func (qq *CreateMCPCredentialCmd) secretDialog(
 			NoOverflowHidden: true,
 			AutoHeight:       true,
 			Children: []widget.IWidget{
-				widget.T("Copy the secret now. It will not be shown again.").SetWrap(),
+				widget.T("Copy the token now. It will not be shown again.").SetWrap(),
 				credentialValue(ctx, "MCP URL", mcpCredentialURL(qq.infra.SystemConfig(), req)),
 				credentialValue(ctx, "Token", token),
 			},

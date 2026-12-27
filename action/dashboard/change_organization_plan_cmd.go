@@ -71,7 +71,7 @@ func (qq *ChangeOrganizationPlanCmd) Handler(rw httpx.ResponseWriter, req *httpx
 	tenantx := ctx.TenantCtx().Tenant
 	previousPlan := tenantx.Plan
 	if previousPlan == targetPlan {
-		return nil
+		return e.NewHTTPErrorf(http.StatusBadRequest, "The organization already has this plan.")
 	}
 
 	mainCtx := ctx.MainCtx()
@@ -90,18 +90,22 @@ func (qq *ChangeOrganizationPlanCmd) Handler(rw httpx.ResponseWriter, req *httpx
 	// Both mails are queued in the transaction of the change, so none is sent without it.
 	owner := mainCtx.Account
 	mailx := mailer.NewMailer()
-	mailx.OrganizationPlanChanged(ctx, owner, tenantx.Name, previousPlan.String(), targetPlan.String(), owner.Email.String())
+	mailx.OrganizationPlanChanged(
+		ctx, owner, tenantx.Name, previousPlan, targetPlan, owner.Email.String(),
+	)
 	admin, err := firstSystemAdmin(ctx)
 	if err != nil {
 		log.Println(err)
 		return err
 	}
 	if admin != nil && admin.ID != owner.ID {
-		mailx.OrganizationPlanChanged(ctx, admin, tenantx.Name, previousPlan.String(), targetPlan.String(), owner.Email.String())
+		mailx.OrganizationPlanChanged(
+			ctx, admin, tenantx.Name, previousPlan, targetPlan, owner.Email.String(),
+		)
 	}
 
 	rw.Header().Set("HX-Trigger", event.OrganizationPlanChanged.String())
-	planName := targetPlan.String()
+	planName := widget.T(targetPlan.FormLabel()).String(ctx)
 	rw.AddRenderables(widget.NewSnackbarf("Plan changed to %s.", planName))
 	return nil
 }

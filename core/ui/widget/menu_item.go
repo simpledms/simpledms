@@ -49,6 +49,22 @@ func (qq *MenuItem) IsTypeCheckbox() bool {
 	return qq.CheckboxName != ""
 }
 
+// IsKeyTarget reports whether the item takes the keyboard focus; a download is a link that does.
+func (qq *MenuItem) IsKeyTarget() bool {
+	return !qq.IsDisabled &&
+		(qq.HTMXAttrs.IsLink() || qq.HxOn != nil || qq.IsTypeRadio() || qq.IsTypeCheckbox())
+}
+
+func (qq *MenuItem) GetRole() string {
+	if qq.IsTypeRadio() {
+		return "menuitemradio"
+	}
+	if qq.IsTypeCheckbox() {
+		return "menuitemcheckbox"
+	}
+	return qq.Role
+}
+
 func (qq *MenuItem) GetTrailingIcon() string {
 	if qq.TrailingIcon != "" {
 		return qq.TrailingIcon

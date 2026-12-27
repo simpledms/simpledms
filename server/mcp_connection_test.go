@@ -55,6 +55,17 @@ func TestMCPConnectionScopesReadsAndRevocation(t *testing.T) {
 		}, tool.Name)
 		if tool.Annotations == nil || tool.Annotations.ReadOnlyHint != wantReadOnly {
 			t.Errorf("wrong read-only annotation: %s", tool.Name)
+			continue
+		}
+		// Clients may ask for confirmation before tools that change or remove something.
+		wantDestructive := !wantReadOnly && !slices.Contains([]string{
+			"assign_sub_tag", "assign_tag", "create_and_assign_tag", "create_directory",
+			"create_document_note", "create_document_type", "create_document_type_property_attribute",
+			"create_document_type_tag_attribute", "create_property", "create_tag",
+			"import_document_types", "upload_file",
+		}, tool.Name)
+		if hint := tool.Annotations.DestructiveHint; hint == nil || *hint != wantDestructive {
+			t.Errorf("wrong destructive annotation: %s", tool.Name)
 		}
 	}
 	slices.Sort(names)
@@ -264,6 +275,21 @@ func TestMCPConnectionSetupSessionAndReadOnlyExecution(t *testing.T) {
 	}
 }
 
+func TestMCPCredentialListShowsLastUse(t *testing.T) {
+	h := newActionTestHarness(t)
+	f := newMCPFixture(t, h, "last-use")
+	server := httptest.NewServer(h.router)
+	t.Cleanup(server.Close)
+	listEndpoint := h.actions.Dashboard.MCPCredentialListPartial.Endpoint()
+	if list := f.browser(listEndpoint, nil); strings.Contains(list.Body.String(), "Last used:") {
+		t.Fatal("unused credential shows a last use")
+	}
+
+	callMCP(t, f.connect(t, server.URL+"/mcp"), "get_file", map[string]any{"file_id": f.fileID})
+
+	assertContains(t, f.browser(listEndpoint, nil).Body.String(), "Last used:")
+}
+
 func TestMCPConnectionDocumentStatesAndUnavailableTenant(t *testing.T) {
 	h := newActionTestHarness(t)
 	f := newMCPFixture(t, h, "states")
@@ -284,8 +310,8 @@ func TestMCPConnectionDocumentStatesAndUnavailableTenant(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := callMCP(t, client, "read_file_text", map[string]any{"file_id": f.fileID})
-	if text["available"] != false || text["text"] != "" {
-		t.Fatalf("unavailable OCR exposed stale content: %v", text)
+	if text["available"] != false || text["text"] != "" || text["unavailable_reason"] == nil {
+		t.Fatalf("unavailable OCR exposed stale content or gives no reason: %v", text)
 	}
 	root := callMCP(t, client, "get_file", map[string]any{"file_id": rootID})
 	if root["is_directory"] != true {
@@ -370,7 +396,7 @@ func TestMCPCredentialStatusFilter(t *testing.T) {
 	}
 	revokedBefore := f.browserAt(revokedURL, listEndpoint, nil)
 	if revokedBefore.Code != http.StatusOK ||
-		!strings.Contains(revokedBefore.Body.String(), "No MCP credentials yet.") {
+		!strings.Contains(revokedBefore.Body.String(), "No credentials match the filter.") {
 		t.Fatalf("revoked filter must not list active credential: %d", revokedBefore.Code)
 	}
 
@@ -380,7 +406,7 @@ func TestMCPCredentialStatusFilter(t *testing.T) {
 		t.Fatalf("revoke: %d %s", revoke.Code, revoke.Body.String())
 	}
 	activeAfter := f.browser(listEndpoint, nil)
-	if !strings.Contains(activeAfter.Body.String(), "No MCP credentials yet.") {
+	if !strings.Contains(activeAfter.Body.String(), "No credentials match the filter.") {
 		t.Fatal("default filter must hide revoked credential")
 	}
 	revokedAfter := f.browserAt(revokedURL, listEndpoint, nil)
@@ -508,7 +534,7 @@ func TestMCPCredentialCreateSelectsSpaceTab(t *testing.T) {
 		"Destination": {f.tenant.PublicID.String() + ":" + otherSpaceID},
 	})
 	body := created.Body.String()
-	if created.Code != http.StatusOK || !strings.Contains(body, "Copy the secret now") ||
+	if created.Code != http.StatusOK || !strings.Contains(body, "Copy the token now") ||
 		strings.Count(body, "<dialog") != 1 {
 		t.Fatalf("expected one-time credential secret dialog, status %d", created.Code)
 	}

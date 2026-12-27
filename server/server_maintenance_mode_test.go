@@ -138,7 +138,7 @@ func TestMaintenancePageUnlockFormRendering(t *testing.T) {
 			assertMaintenanceCommandCacheHeaders(t, rr)
 			body := rr.Body.String()
 			if !strings.Contains(body, "Maintenance mode") ||
-				!strings.Contains(body, "Maintenance mode is enabled.") {
+				!strings.Contains(body, "The app is locked") {
 				t.Fatalf("expected ordinary maintenance content, body was %q", body)
 			}
 
@@ -185,7 +185,7 @@ func TestMaintenanceUnlockFormTranslations(t *testing.T) {
 				"Passphrase is required.",
 				"Invalid passphrase.",
 				"Something went wrong. Please try again.",
-				"Too many unlock attempts. Please try again later.",
+				"Too many unlock attempts. Please try again in a minute.",
 				"Application unlocked. Starting up.",
 			},
 		},
@@ -197,7 +197,7 @@ func TestMaintenanceUnlockFormTranslations(t *testing.T) {
 				"Passphrase ist erforderlich.",
 				"Ungültige Passphrase.",
 				"Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
-				"Zu viele Entsperrversuche. Bitte versuche es später erneut.",
+				"Zu viele Entsperrversuche. Bitte versuche es in einer Minute erneut.",
 				"Anwendung entsperrt. Start wird fortgesetzt.",
 			},
 		},
@@ -209,7 +209,7 @@ func TestMaintenanceUnlockFormTranslations(t *testing.T) {
 				"La phrase secrète est requise.",
 				"Phrase secrète invalide.",
 				"Une erreur s'est produite. Veuillez réessayer.",
-				"Trop de tentatives de déverrouillage. Veuillez réessayer plus tard.",
+				"Trop de tentatives de déverrouillage. Veuillez réessayer dans une minute.",
 				"Application déverrouillée. Démarrage en cours.",
 			},
 		},
@@ -221,7 +221,7 @@ func TestMaintenanceUnlockFormTranslations(t *testing.T) {
 				"La passphrase è obbligatoria.",
 				"Passphrase non valida.",
 				"Qualcosa è andato storto. Riprova per favore.",
-				"Troppi tentativi di sblocco. Riprova più tardi.",
+				"Troppi tentativi di sblocco. Riprova tra un minuto.",
 				"Applicazione sbloccata. Avvio in corso.",
 			},
 		},
@@ -505,7 +505,7 @@ func TestMaintenanceUnlockCmdRateLimitsAttempts(t *testing.T) {
 	if rr.Header().Get("Retry-After") == "" {
 		t.Fatal("expected Retry-After header")
 	}
-	if rr.Body.String() != "Too many unlock attempts. Please try again shortly." {
+	if rr.Body.String() != "Too many unlock attempts. Please try again in a minute." {
 		t.Fatalf("unexpected rate-limit body %q", rr.Body.String())
 	}
 	if encryptor.NilableX25519MainIdentity != nil || stopCalls.Load() != 0 {
@@ -627,7 +627,7 @@ func TestMaintenanceUnlockInFlightHidesFormAndRejectsDuplicateRequests(t *testin
 			}
 		}
 	}
-	const lockedMessage = "Maintenance mode is enabled. Please wait until the app is ready again."
+	const lockedMessage = "The app is locked until an administrator enters the passphrase."
 
 	// An incomplete body has not reached the decryption guard, so it must not
 	// prevent another client from seeing the initial unlock form.

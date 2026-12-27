@@ -170,7 +170,7 @@ test.describe("maintenance screen unlock", () => {
 		await input.fill(wrongPassphrase);
 		await input.press("Enter");
 		await expect(alert)
-			.toHaveText("Too many unlock attempts. Please try again later.");
+			.toHaveText("Too many unlock attempts. Please try again in a minute.");
 		await expect(alert).not.toContainText("rate-limit details");
 		await expect(input).toHaveValue("");
 		await expect(input).toBeFocused();

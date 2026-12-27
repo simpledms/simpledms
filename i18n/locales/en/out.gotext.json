@@ -7,6 +7,26 @@
             "translation": "Change passphrase"
         },
         {
+            "id": "Set passphrase",
+            "message": "Set passphrase",
+            "translation": ""
+        },
+        {
+            "id": "After every restart, the app stays locked until someone enters the passphrase at {AbsoluteURLunlock}. Without the passphrase, all files are lost.",
+            "message": "After every restart, the app stays locked until someone enters the passphrase at {AbsoluteURLunlock}. Without the passphrase, all files are lost.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "AbsoluteURLunlock",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "qq.infra.SystemConfig().AbsoluteURL(\"/?unlock\")"
+                }
+            ]
+        },
+        {
             "id": "You must be signed in to change the passphrase.",
             "message": "You must be signed in to change the passphrase.",
             "translation": ""
@@ -20,6 +40,11 @@
             "id": "Passphrase changed.",
             "message": "Passphrase changed.",
             "translation": "Passphrase changed."
+        },
+        {
+            "id": "Passphrase set.",
+            "message": "Passphrase set.",
+            "translation": ""
         },
         {
             "id": "Remove passphrase",
@@ -287,6 +312,11 @@
             ]
         },
         {
+            "id": "Signed in. 1 backup code left.",
+            "message": "Signed in. 1 backup code left.",
+            "translation": ""
+        },
+        {
             "id": "You must be signed in to register a passkey.",
             "message": "You must be signed in to register a passkey.",
             "translation": ""
@@ -302,8 +332,8 @@
             "translation": ""
         },
         {
-            "id": "Too many passkey requests. Please try again shortly.",
-            "message": "Too many passkey requests. Please try again shortly.",
+            "id": "Too many passkey requests. Please try again in a minute.",
+            "message": "Too many passkey requests. Please try again in a minute.",
             "translation": ""
         },
         {
@@ -347,8 +377,8 @@
             "translation": "Reset"
         },
         {
-            "id": "Too many password reset requests. Please try again shortly.",
-            "message": "Too many password reset requests. Please try again shortly.",
+            "id": "Too many password reset requests. Please try again in 10 minutes.",
+            "message": "Too many password reset requests. Please try again in 10 minutes.",
             "translation": ""
         },
         {
@@ -382,8 +412,8 @@
             "translation": ""
         },
         {
-            "id": "Too many sign-in attempts. Please try again shortly.",
-            "message": "Too many sign-in attempts. Please try again shortly.",
+            "id": "Too many sign-in attempts. Please try again in a minute.",
+            "message": "Too many sign-in attempts. Please try again in a minute.",
             "translation": ""
         },
         {
@@ -567,8 +597,8 @@
             "translation": ""
         },
         {
-            "id": "Folder isn't empty.",
-            "message": "Folder isn't empty.",
+            "id": "The folder isn't empty. Move or delete its contents first.",
+            "message": "The folder isn't empty. Move or delete its contents first.",
             "translation": ""
         },
         {
@@ -760,6 +790,21 @@
             "translation": ""
         },
         {
+            "id": "Deleted: {LanguageBCP47}",
+            "message": "Deleted: {LanguageBCP47}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "LanguageBCP47",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "timex.NewDateTime(*note.DeletedAt).String(ctx.MainCtx().LanguageBCP47)"
+                }
+            ]
+        },
+        {
             "id": "Replaced",
             "message": "Replaced",
             "translation": ""
@@ -830,11 +875,6 @@
             "translation": ""
         },
         {
-            "id": "Duplicates found",
-            "message": "Duplicates found",
-            "translation": ""
-        },
-        {
             "id": "This file already exists in the following {Matches} locations:",
             "message": "This file already exists in the following {Matches} locations:",
             "translation": "",
@@ -850,6 +890,16 @@
             ]
         },
         {
+            "id": "This file already exists in the following location:",
+            "message": "This file already exists in the following location:",
+            "translation": ""
+        },
+        {
+            "id": "Duplicates found",
+            "message": "Duplicates found",
+            "translation": ""
+        },
+        {
             "id": "Space: {SpaceName}",
             "message": "Space: {SpaceName}",
             "translation": "",
@@ -863,6 +913,11 @@
                     "expr": "widget.Tu(match.SpaceName)"
                 }
             ]
+        },
+        {
+            "id": "Inbox",
+            "message": "Inbox",
+            "translation": ""
         },
         {
             "id": "Folder: {ParentDirName}",
@@ -930,8 +985,18 @@
             "translation": ""
         },
         {
+            "id": "Create tag",
+            "message": "Create tag",
+            "translation": ""
+        },
+        {
             "id": "Move",
             "message": "Move",
+            "translation": ""
+        },
+        {
+            "id": "Download",
+            "message": "Download",
             "translation": ""
         },
         {
@@ -940,14 +1005,34 @@
             "translation": ""
         },
         {
-            "id": "Delete this file? You can restore it from the Trash.",
-            "message": "Delete this file? You can restore it from the Trash.",
-            "translation": ""
+            "id": "Delete «{Name}»? You can restore it from the Trash.",
+            "message": "Delete «{Name}»? You can restore it from the Trash.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ]
         },
         {
-            "id": "Delete this folder? Its files can be restored from the Trash.",
-            "message": "Delete this folder? Its files can be restored from the Trash.",
-            "translation": ""
+            "id": "Delete the folder «{Name}»? It cannot be restored.",
+            "message": "Delete the folder «{Name}»? It cannot be restored.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ]
         },
         {
             "id": "Details",
@@ -995,18 +1080,63 @@
             "translation": ""
         },
         {
-            "id": "OCR succeeded at",
-            "message": "OCR succeeded at",
+            "id": "Text recognition (OCR)",
+            "message": "Text recognition (OCR)",
             "translation": ""
         },
         {
-            "id": "Markdown extracted at",
-            "message": "Markdown extracted at",
+            "id": "Text extraction with tables (Markdown)",
+            "message": "Text extraction with tables (Markdown)",
             "translation": ""
         },
         {
             "id": "Deleted at",
             "message": "Deleted at",
+            "translation": ""
+        },
+        {
+            "id": "{DirCount} folders",
+            "message": "{DirCount} folders",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "DirCount",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "dirCount"
+                }
+            ]
+        },
+        {
+            "id": "1 folder",
+            "message": "1 folder",
+            "translation": ""
+        },
+        {
+            "id": "{FileCount} files",
+            "message": "{FileCount} files",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "FileCount",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "fileCount"
+                }
+            ]
+        },
+        {
+            "id": "1 file",
+            "message": "1 file",
+            "translation": ""
+        },
+        {
+            "id": "Empty folder",
+            "message": "Empty folder",
             "translation": ""
         },
         {
@@ -1050,11 +1180,6 @@
             "translation": "Retry PDF generation"
         },
         {
-            "id": "Download",
-            "message": "Download",
-            "translation": ""
-        },
-        {
             "id": "PDF preview is unavailable because Gotenberg is not configured.",
             "message": "PDF preview is unavailable because Gotenberg is not configured.",
             "translation": "PDF preview is unavailable because Gotenberg is not configured."
@@ -1095,9 +1220,19 @@
             "translation": ""
         },
         {
-            "id": "Remove this field value?",
-            "message": "Remove this field value?",
-            "translation": ""
+            "id": "Remove «{Name}» and its value from this file?",
+            "message": "Remove «{Name}» and its value from this file?",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ]
         },
         {
             "id": "Metadata",
@@ -1149,23 +1284,38 @@
             "translation": ""
         },
         {
-            "id": "Please confirm that the source file metadata will be lost.",
-            "message": "Please confirm that the source file metadata will be lost.",
+            "id": "Please confirm that data of the Inbox file will be deleted.",
+            "message": "Please confirm that data of the Inbox file will be deleted.",
             "translation": ""
         },
         {
-            "id": "Source and target files are required.",
-            "message": "Source and target files are required.",
+            "id": "Please select a file.",
+            "message": "Please select a file.",
             "translation": ""
         },
         {
-            "id": "Added new version from Inbox.",
-            "message": "Added new version from Inbox.",
+            "id": "New version of «{Name}» added from the Inbox.",
+            "message": "New version of «{Name}» added from the Inbox.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "mergedFile.Name"
+                }
+            ]
+        },
+        {
+            "id": "The file is renamed to the name of the Inbox file.",
+            "message": "The file is renamed to the name of the Inbox file.",
             "translation": ""
         },
         {
-            "id": "I understand that the Inbox file's metadata (document type, tags, fields) will be lost when merged. Notes and their history will be preserved.",
-            "message": "I understand that the Inbox file's metadata (document type, tags, fields) will be lost when merged. Notes and their history will be preserved.",
+            "id": "I understand that the document type, tags, fields and older versions of the Inbox file will be deleted. Its notes will be kept.",
+            "message": "I understand that the document type, tags, fields and older versions of the Inbox file will be deleted. Its notes will be kept.",
             "translation": ""
         },
         {
@@ -1199,6 +1349,11 @@
             "translation": ""
         },
         {
+            "id": "The Inbox is empty.",
+            "message": "The Inbox is empty.",
+            "translation": ""
+        },
+        {
             "id": "Missing version number.",
             "message": "Missing version number.",
             "translation": ""
@@ -1219,6 +1374,11 @@
             "translation": ""
         },
         {
+            "id": "The file is renamed to the name of the new version.",
+            "message": "The file is renamed to the name of the new version.",
+            "translation": ""
+        },
+        {
             "id": "No versions available yet.",
             "message": "No versions available yet.",
             "translation": ""
@@ -1227,6 +1387,21 @@
             "id": "Upload a new version to get started.",
             "message": "Upload a new version to get started.",
             "translation": ""
+        },
+        {
+            "id": "Version {VersionNumber} (current)",
+            "message": "Version {VersionNumber} (current)",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "VersionNumber",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "versionx.VersionNumber"
+                }
+            ]
         },
         {
             "id": "Add new version",
@@ -1248,6 +1423,11 @@
         {
             "id": "Reset filters",
             "message": "Reset filters",
+            "translation": ""
+        },
+        {
+            "id": "Home",
+            "message": "Home",
             "translation": ""
         },
         {
@@ -1331,6 +1511,11 @@
             "translation": ""
         },
         {
+            "id": "Filename",
+            "message": "Filename",
+            "translation": ""
+        },
+        {
             "id": "Type",
             "message": "Type",
             "translation": ""
@@ -1343,6 +1528,11 @@
         {
             "id": "Size",
             "message": "Size",
+            "translation": ""
+        },
+        {
+            "id": "This document type has no fields.",
+            "message": "This document type has no fields.",
             "translation": ""
         },
         {
@@ -1371,6 +1561,16 @@
             "translation": ""
         },
         {
+            "id": "Start",
+            "message": "Start",
+            "translation": ""
+        },
+        {
+            "id": "End",
+            "message": "End",
+            "translation": ""
+        },
+        {
             "id": "Greater than",
             "message": "Greater than",
             "translation": ""
@@ -1378,6 +1578,16 @@
         {
             "id": "Less than",
             "message": "Less than",
+            "translation": ""
+        },
+        {
+            "id": "After",
+            "message": "After",
+            "translation": ""
+        },
+        {
+            "id": "Before",
+            "message": "Before",
             "translation": ""
         },
         {
@@ -1476,7 +1686,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "destDir.Data.Name"
+                    "expr": "parent.Data.Name"
                 }
             ]
         },
@@ -1498,6 +1708,16 @@
         {
             "id": "Rename file",
             "message": "Rename file",
+            "translation": ""
+        },
+        {
+            "id": "Rename folder",
+            "message": "Rename folder",
+            "translation": ""
+        },
+        {
+            "id": "Current name",
+            "message": "Current name",
             "translation": ""
         },
         {
@@ -1576,8 +1796,13 @@
             "translation": ""
         },
         {
-            "id": "Could not extract all files from archive.",
-            "message": "Could not extract all files from archive.",
+            "id": "The archive could not be unzipped. No files were added.",
+            "message": "The archive could not be unzipped. No files were added.",
+            "translation": ""
+        },
+        {
+            "id": "Archive unzipped, but it could not be deleted.",
+            "message": "Archive unzipped, but it could not be deleted.",
             "translation": ""
         },
         {
@@ -1706,13 +1931,28 @@
             ]
         },
         {
+            "id": "Move folder to «{Name}»",
+            "message": "Move folder to «{Name}»",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "currentDir.Data.Name"
+                }
+            ]
+        },
+        {
             "id": "Parent folder",
             "message": "Parent folder",
             "translation": ""
         },
         {
-            "id": "Home",
-            "message": "Home",
+            "id": "No subfolders available.",
+            "message": "No subfolders available.",
             "translation": ""
         },
         {
@@ -1746,6 +1986,11 @@
             "translation": ""
         },
         {
+            "id": "The organization already has this plan.",
+            "message": "The organization already has this plan.",
+            "translation": ""
+        },
+        {
             "id": "Please accept that paid plans are charged by invoice.",
             "message": "Please accept that paid plans are charged by invoice.",
             "translation": ""
@@ -1771,13 +2016,36 @@
             "translation": ""
         },
         {
-            "id": "Change plan",
-            "message": "Change plan",
+            "id": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
+            "message": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Pro_1",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fileutil.FormatSize(quota.LimitBytesForPlan(plan.Pro, 1))"
+                },
+                {
+                    "id": "Unlimited_1",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fileutil.FormatSize(quota.LimitBytesForPlan(plan.Unlimited, 1))"
+                }
+            ]
+        },
+        {
+            "id": "You cannot switch back to the Trial afterwards.",
+            "message": "You cannot switch back to the Trial afterwards.",
             "translation": ""
         },
         {
-            "id": "A full Session is required.",
-            "message": "A full Session is required.",
+            "id": "Change plan",
+            "message": "Change plan",
             "translation": ""
         },
         {
@@ -1821,8 +2089,8 @@
             "translation": ""
         },
         {
-            "id": "Copy the secret now. It will not be shown again.",
-            "message": "Copy the secret now. It will not be shown again.",
+            "id": "Copy the token now. It will not be shown again.",
+            "message": "Copy the token now. It will not be shown again.",
             "translation": ""
         },
         {
@@ -1841,8 +2109,8 @@
             "translation": ""
         },
         {
-            "id": "Secret length",
-            "message": "Secret length",
+            "id": "Secret length (characters)",
+            "message": "Secret length (characters)",
             "translation": ""
         },
         {
@@ -1888,6 +2156,11 @@
         {
             "id": "Create WebDAV credential",
             "message": "Create WebDAV credential",
+            "translation": ""
+        },
+        {
+            "id": "Copy the secret now. It will not be shown again.",
+            "message": "Copy the secret now. It will not be shown again.",
             "translation": ""
         },
         {
@@ -2135,6 +2408,11 @@
             ]
         },
         {
+            "id": "1 backup code left",
+            "message": "1 backup code left",
+            "translation": ""
+        },
+        {
             "id": "Not initialized",
             "message": "Not initialized",
             "translation": ""
@@ -2160,8 +2438,8 @@
             "translation": ""
         },
         {
-            "id": "You've signed in with a temporary password. Please set a password to secure your account and use the app.",
-            "message": "You've signed in with a temporary password. Please set a password to secure your account and use the app.",
+            "id": "Set a password to secure your account.",
+            "message": "Set a password to secure your account.",
             "translation": ""
         },
         {
@@ -2182,11 +2460,6 @@
         {
             "id": "The app is unlocked and not protected by a passphrase.",
             "message": "The app is unlocked and not protected by a passphrase.",
-            "translation": ""
-        },
-        {
-            "id": "Set passphrase",
-            "message": "Set passphrase",
             "translation": ""
         },
         {
@@ -2217,6 +2490,11 @@
         {
             "id": "Passkey",
             "message": "Passkey",
+            "translation": ""
+        },
+        {
+            "id": "Maximum file size",
+            "message": "Maximum file size",
             "translation": ""
         },
         {
@@ -2262,6 +2540,11 @@
         {
             "id": "Create a credential to connect an MCP client to a Space.",
             "message": "Create a credential to connect an MCP client to a Space.",
+            "translation": ""
+        },
+        {
+            "id": "No credentials match the filter.",
+            "message": "No credentials match the filter.",
             "translation": ""
         },
         {
@@ -2313,6 +2596,29 @@
             ]
         },
         {
+            "id": "{Mode} · Last used: {LastUsedAt}",
+            "message": "{Mode} · Last used: {LastUsedAt}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Mode",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "mode"
+                },
+                {
+                    "id": "LastUsedAt",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "formatCredentialTime(ctx, *credentialx.LastUsedAt)"
+                }
+            ]
+        },
+        {
             "id": "{Mode} · Revoked: {RevokedAt}",
             "message": "{Mode} · Revoked: {RevokedAt}",
             "translation": "",
@@ -2341,9 +2647,19 @@
             "translation": ""
         },
         {
-            "id": "Revoke this MCP credential?",
-            "message": "Revoke this MCP credential?",
-            "translation": ""
+            "id": "Revoke «{Label}»? Its MCP client will lose access immediately.",
+            "message": "Revoke «{Label}»? Its MCP client will lose access immediately.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "credentialx.Label"
+                }
+            ]
         },
         {
             "id": "MCP credentials",
@@ -2366,8 +2682,73 @@
             "translation": ""
         },
         {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": ""
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": ""
+        },
+        {
+            "id": "Sign in with a passkey",
+            "message": "Sign in with a passkey",
+            "translation": ""
+        },
+        {
+            "id": "Backup and deletion",
+            "message": "Backup and deletion",
+            "translation": ""
+        },
+        {
             "id": "Organization",
             "message": "Organization",
+            "translation": ""
+        },
+        {
+            "id": "Permanent deletion",
+            "message": "Permanent deletion",
+            "translation": ""
+        },
+        {
+            "id": "Allowed",
+            "message": "Allowed",
+            "translation": ""
+        },
+        {
+            "id": "Users can permanently delete files that are in the Trash of their Spaces.",
+            "message": "Users can permanently delete files that are in the Trash of their Spaces.",
+            "translation": ""
+        },
+        {
+            "id": "Disable permanent deletion",
+            "message": "Disable permanent deletion",
+            "translation": ""
+        },
+        {
+            "id": "Not allowed",
+            "message": "Not allowed",
+            "translation": ""
+        },
+        {
+            "id": "Deleted files stay in the Trash and can always be restored.",
+            "message": "Deleted files stay in the Trash and can always be restored.",
+            "translation": ""
+        },
+        {
+            "id": "Enable permanent deletion",
+            "message": "Enable permanent deletion",
+            "translation": ""
+        },
+        {
+            "id": "Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.",
+            "message": "Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.",
+            "translation": ""
+        },
+        {
+            "id": "Trash",
+            "message": "Trash",
             "translation": ""
         },
         {
@@ -2556,16 +2937,6 @@
             "translation": ""
         },
         {
-            "id": "Required",
-            "message": "Required",
-            "translation": ""
-        },
-        {
-            "id": "Optional",
-            "message": "Optional",
-            "translation": ""
-        },
-        {
             "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
             "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
             "translation": "",
@@ -2606,9 +2977,19 @@
             "translation": ""
         },
         {
-            "id": "Delete this organization? All accounts owned by it will be deleted globally.",
-            "message": "Delete this organization? All accounts owned by it will be deleted globally.",
-            "translation": ""
+            "id": "Delete the organization «{Name}»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.",
+            "message": "Delete the organization «{Name}»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantx.Name"
+                }
+            ]
         },
         {
             "id": "Download backup",
@@ -2626,8 +3007,13 @@
             "translation": ""
         },
         {
-            "id": "Storage quota reached. Uploads are not possible.",
-            "message": "Storage quota reached. Uploads are not possible.",
+            "id": "Uploads are not possible. Ask an owner of the organization for more storage.",
+            "message": "Uploads are not possible. Ask an owner of the organization for more storage.",
+            "translation": ""
+        },
+        {
+            "id": "Uploads are not possible. Permanently delete files or change the plan.",
+            "message": "Uploads are not possible. Permanently delete files or change the plan.",
             "translation": ""
         },
         {
@@ -2649,6 +3035,26 @@
             "id": "Delete this passkey?",
             "message": "Delete this passkey?",
             "translation": ""
+        },
+        {
+            "id": "Rename organization",
+            "message": "Rename organization",
+            "translation": ""
+        },
+        {
+            "id": "Organization renamed to «{Name}».",
+            "message": "Organization renamed to «{Name}».",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantm.Name()"
+                }
+            ]
         },
         {
             "id": "MCP credential revoked.",
@@ -2676,6 +3082,21 @@
             "translation": ""
         },
         {
+            "id": "{PublicOriginRequiredText}",
+            "message": "{PublicOriginRequiredText}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "PublicOriginRequiredText",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "publicOriginRequiredText()"
+                }
+            ]
+        },
+        {
             "id": "Please enter a valid issuer URL that starts with https://.",
             "message": "Please enter a valid issuer URL that starts with https://.",
             "translation": ""
@@ -2683,6 +3104,16 @@
         {
             "id": "SSO connection saved.",
             "message": "SSO connection saved.",
+            "translation": ""
+        },
+        {
+            "id": "Files can now be deleted permanently.",
+            "message": "Files can now be deleted permanently.",
+            "translation": ""
+        },
+        {
+            "id": "Files can no longer be deleted permanently.",
+            "message": "Files can no longer be deleted permanently.",
             "translation": ""
         },
         {
@@ -2870,9 +3301,19 @@
             ]
         },
         {
-            "id": "Revoke this WebDAV credential?",
-            "message": "Revoke this WebDAV credential?",
-            "translation": ""
+            "id": "Revoke «{Label}»? Its device will lose access immediately.",
+            "message": "Revoke «{Label}»? Its device will lose access immediately.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "credentialx.Label"
+                }
+            ]
         },
         {
             "id": "WebDAV credentials",
@@ -2885,24 +3326,18 @@
             "translation": ""
         },
         {
-            "id": "Attribute updated.",
-            "message": "Attribute updated.",
+            "id": "Attribute added.",
+            "message": "Attribute added.",
             "translation": ""
         },
         {
-            "id": "Please create a field first.",
-            "message": "Please create a field first.",
-            "translation": "",
-            "comment": "TODO link"
-        },
-        {
-            "id": "Delete this attribute?",
-            "message": "Delete this attribute?",
+            "id": "Delete this attribute? Values on files are kept.",
+            "message": "Delete this attribute? Values on files are kept.",
             "translation": ""
         },
         {
-            "id": "Add list attribute (tag group)",
-            "message": "Add list attribute (tag group)",
+            "id": "Add tag group attribute",
+            "message": "Add tag group attribute",
             "translation": ""
         },
         {
@@ -2911,14 +3346,42 @@
             "translation": ""
         },
         {
-            "id": "Delete this document type?",
-            "message": "Delete this document type?",
-            "translation": ""
+            "id": "Delete the document type «{Name}»?",
+            "message": "Delete the document type «{Name}»?",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "documentType.Name"
+                }
+            ]
         },
         {
-            "id": "Add attribute",
-            "message": "Add attribute",
-            "translation": ""
+            "id": "Delete the document type «{Name}»? It will be removed from all files that use it ({FileCount}). Their tags and field values stay.",
+            "message": "Delete the document type «{Name}»? It will be removed from all files that use it ({FileCount}). Their tags and field values stay.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "documentType.Name"
+                },
+                {
+                    "id": "FileCount",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "fileCount"
+                }
+            ]
         },
         {
             "id": "Attribute «{Name}» created.",
@@ -2936,13 +3399,8 @@
             ]
         },
         {
-            "id": "No tag groups available yet.",
-            "message": "No tag groups available yet.",
-            "translation": ""
-        },
-        {
-            "id": "Please create a tag group first.",
-            "message": "Please create a tag group first.",
+            "id": "No unassigned tag groups available.",
+            "message": "No unassigned tag groups available.",
             "translation": ""
         },
         {
@@ -2976,8 +3434,18 @@
             "translation": ""
         },
         {
+            "id": "Import from library",
+            "message": "Import from library",
+            "translation": ""
+        },
+        {
             "id": "Edit field attribute",
             "message": "Edit field attribute",
+            "translation": ""
+        },
+        {
+            "id": "Attribute updated.",
+            "message": "Attribute updated.",
             "translation": ""
         },
         {
@@ -3006,18 +3474,13 @@
             "translation": ""
         },
         {
-            "id": "Import from library",
-            "message": "Import from library",
-            "translation": ""
-        },
-        {
             "id": "Import",
             "message": "Import",
             "translation": ""
         },
         {
-            "id": "Import is only available for empty Spaces.",
-            "message": "Import is only available for empty Spaces.",
+            "id": "Import is only available for Spaces without document types, tags, and fields.",
+            "message": "Import is only available for Spaces without document types, tags, and fields.",
             "translation": ""
         },
         {
@@ -3071,16 +3534,6 @@
             "translation": ""
         },
         {
-            "id": "Assign file",
-            "message": "Assign file",
-            "translation": ""
-        },
-        {
-            "id": "Assign",
-            "message": "Assign",
-            "translation": ""
-        },
-        {
             "id": "No new files found.",
             "message": "No new files found.",
             "translation": ""
@@ -3106,14 +3559,29 @@
             "translation": ""
         },
         {
+            "id": "Delete this file? You can restore it from the Trash.",
+            "message": "Delete this file? You can restore it from the Trash.",
+            "translation": ""
+        },
+        {
             "id": "Mark as done",
             "message": "Mark as done",
             "translation": ""
         },
         {
-            "id": "Text recognition (OCR) cannot be applied because the file is too large, suggestions are based on the filename only.",
-            "message": "Text recognition (OCR) cannot be applied because the file is too large, suggestions are based on the filename only.",
-            "translation": ""
+            "id": "Text recognition (OCR) is not possible for files larger than {MaxFileSizeMiB} MiB. Suggestions are based on the filename only.",
+            "message": "Text recognition (OCR) is not possible for files larger than {MaxFileSizeMiB} MiB. Suggestions are based on the filename only.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "MaxFileSizeMiB",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "ocrutil.MaxFileSizeMiB()"
+                }
+            ]
         },
         {
             "id": "Text recognition (OCR) is not ready yet, suggestions are based on the filename only.",
@@ -3136,11 +3604,6 @@
             "translation": ""
         },
         {
-            "id": "Inbox",
-            "message": "Inbox",
-            "translation": ""
-        },
-        {
             "id": "Search in «Inbox»",
             "message": "Search in «Inbox»",
             "translation": ""
@@ -3153,6 +3616,11 @@
         {
             "id": "File is not in the Inbox.",
             "message": "File is not in the Inbox.",
+            "translation": ""
+        },
+        {
+            "id": "No matching folders.",
+            "message": "No matching folders.",
             "translation": ""
         },
         {
@@ -3186,8 +3654,8 @@
             ]
         },
         {
-            "id": "No other Inbox is available. You need write access to another Space, or its Inbox must accept transfers.",
-            "message": "No other Inbox is available. You need write access to another Space, or its Inbox must accept transfers.",
+            "id": "No other Inbox is available. You must be a member of another Space, or its Inbox must accept transfers.",
+            "message": "No other Inbox is available. You must be a member of another Space, or its Inbox must accept transfers.",
             "translation": ""
         },
         {
@@ -3201,8 +3669,8 @@
             "translation": ""
         },
         {
-            "id": "You can choose other Spaces in this organization where you have write access, or whose Inboxes accept transfers.",
-            "message": "You can choose other Spaces in this organization where you have write access, or whose Inboxes accept transfers.",
+            "id": "You can choose other Spaces of this organization that you are a member of, or whose Inboxes accept transfers.",
+            "message": "You can choose other Spaces of this organization that you are a member of, or whose Inboxes accept transfers.",
             "translation": ""
         },
         {
@@ -3216,8 +3684,8 @@
             "translation": ""
         },
         {
-            "id": "Moving clears the document type, tags, and custom fields. Versions and notes are kept.",
-            "message": "Moving clears the document type, tags, and custom fields. Versions and notes are kept.",
+            "id": "Moving clears the document type, tags, and fields. Versions and notes are kept.",
+            "message": "Moving clears the document type, tags, and fields. Versions and notes are kept.",
             "translation": ""
         },
         {
@@ -3228,6 +3696,11 @@
         {
             "id": "Assign user to Space",
             "message": "Assign user to Space",
+            "translation": ""
+        },
+        {
+            "id": "Assign",
+            "message": "Assign",
             "translation": ""
         },
         {
@@ -3246,25 +3719,14 @@
             "translation": ""
         },
         {
-            "id": "Could not load users.",
-            "message": "Could not load users.",
+            "id": "All users of the organization are already assigned.",
+            "message": "All users of the organization are already assigned.",
             "translation": ""
         },
         {
-            "id": "Please reload the page and try again.",
-            "message": "Please reload the page and try again.",
+            "id": "Organization owners can create users.",
+            "message": "Organization owners can create users.",
             "translation": ""
-        },
-        {
-            "id": "No unassigned users available.",
-            "message": "No unassigned users available.",
-            "translation": ""
-        },
-        {
-            "id": "Please create a user in the organization user management first.",
-            "message": "Please create a user in the organization user management first.",
-            "translation": "",
-            "comment": "TODO link"
         },
         {
             "id": "Users",
@@ -3297,14 +3759,52 @@
             "translation": ""
         },
         {
+            "id": "You are not allowed to unassign users from Spaces because you aren't the owner.",
+            "message": "You are not allowed to unassign users from Spaces because you aren't the owner.",
+            "translation": ""
+        },
+        {
             "id": "User unassigned from Space.",
             "message": "User unassigned from Space.",
             "translation": ""
         },
         {
-            "id": "Unassign this user from the Space?",
-            "message": "Unassign this user from the Space?",
-            "translation": ""
+            "id": "Unassign «{Name}» from this Space?",
+            "message": "Unassign «{Name}» from this Space?",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "usermodel.NewUser(userAssignment.Edges.User).Name()"
+                }
+            ]
+        },
+        {
+            "id": "{NameSecondLine} · {SupportingText}",
+            "message": "{NameSecondLine} · {SupportingText}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "NameSecondLine",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "widget.Tu(userm.NameSecondLine())"
+                },
+                {
+                    "id": "SupportingText",
+                    "string": "%[2]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 2,
+                    "expr": "supportingText"
+                }
+            ]
         },
         {
             "id": "No users assigned yet.",
@@ -3317,9 +3817,34 @@
             "translation": ""
         },
         {
-            "id": "Delete this tag? It will be unassigned from all files.",
-            "message": "Delete this tag? It will be unassigned from all files.",
-            "translation": ""
+            "id": "Delete the tag «{Name}»? It will be unassigned from all files.",
+            "message": "Delete the tag «{Name}»? It will be unassigned from all files.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ]
+        },
+        {
+            "id": "Delete the tag group «{Name}» with all its tags? They will be unassigned from all files.",
+            "message": "Delete the tag group «{Name}» with all its tags? They will be unassigned from all files.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ]
         },
         {
             "id": "Assign tags",
@@ -3361,12 +3886,6 @@
                     "expr": "childCount"
                 }
             ]
-        },
-        {
-            "id": "Create tag",
-            "message": "Create tag",
-            "translation": "",
-            "comment": "group not possible"
         },
         {
             "id": "Super tag",
@@ -3439,6 +3958,11 @@
             "translation": ""
         },
         {
+            "id": "Edit user",
+            "message": "Edit user",
+            "translation": ""
+        },
+        {
             "id": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
             "message": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
             "translation": ""
@@ -3459,14 +3983,34 @@
             "translation": ""
         },
         {
-            "id": "Remove this user from the organization?",
-            "message": "Remove this user from the organization?",
-            "translation": ""
+            "id": "Remove «{Name}» from the organization?",
+            "message": "Remove «{Name}» from the organization?",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "usermodel.NewUser(userx).Name()"
+                }
+            ]
         },
         {
-            "id": "Remove this user from the organization and delete their account globally?",
-            "message": "Remove this user from the organization and delete their account globally?",
-            "translation": ""
+            "id": "Remove «{Name}» from the organization and delete their account globally?",
+            "message": "Remove «{Name}» from the organization and delete their account globally?",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "usermodel.NewUser(userx).Name()"
+                }
+            ]
         },
         {
             "id": "Reset SSO link",
@@ -3479,37 +4023,9 @@
             "translation": ""
         },
         {
-            "id": "Member account",
-            "message": "Member account",
+            "id": "Account of another organization",
+            "message": "Account of another organization",
             "translation": ""
-        },
-        {
-            "id": "Owned account",
-            "message": "Owned account",
-            "translation": ""
-        },
-        {
-            "id": "{NameSecondLine} · {OwnershipText}",
-            "message": "{NameSecondLine} · {OwnershipText}",
-            "translation": "",
-            "placeholders": [
-                {
-                    "id": "NameSecondLine",
-                    "string": "%[1]s",
-                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "argNum": 1,
-                    "expr": "widget.Tu(userm.NameSecondLine())"
-                },
-                {
-                    "id": "OwnershipText",
-                    "string": "%[2]s",
-                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
-                    "argNum": 2,
-                    "expr": "ownershipText"
-                }
-            ]
         },
         {
             "id": "Uploading files, please wait a moment.",
@@ -3517,14 +4033,49 @@
             "translation": ""
         },
         {
-            "id": "The page will be refreshed automatically once the upload is finished.",
-            "message": "The page will be refreshed automatically once the upload is finished.",
+            "id": "You can select a Space when the upload is finished. If nothing happens, open the files again.",
+            "message": "You can select a Space when the upload is finished. If nothing happens, open the files again.",
             "translation": ""
         },
         {
-            "id": "Please try again once you created a Space or were invited to join one.",
-            "message": "Please try again once you created a Space or were invited to join one.",
+            "id": "The files are no longer available.",
+            "message": "The files are no longer available.",
             "translation": ""
+        },
+        {
+            "id": "Files are kept for {Minutes} minutes until you select a Space. Please open or share them again.",
+            "message": "Files are kept for {Minutes} minutes until you select a Space. Please open or share them again.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Minutes",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "int(sharedUploadLifetime.Minutes())"
+                }
+            ]
+        },
+        {
+            "id": "Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
+            "message": "Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
+            "translation": ""
+        },
+        {
+            "id": "Select a Space within {Minutes} minutes.",
+            "message": "Select a Space within {Minutes} minutes.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Minutes",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "int(sharedUploadLifetime.Minutes())"
+                }
+            ]
         },
         {
             "id": "Select Space",
@@ -3542,13 +4093,38 @@
             "translation": ""
         },
         {
-            "id": "Malformed upload body.",
-            "message": "Malformed upload body.",
-            "translation": ""
+            "id": "You can share at most {MaxSharedUploadFiles} files at once.",
+            "message": "You can share at most {MaxSharedUploadFiles} files at once.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "MaxSharedUploadFiles",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "maxSharedUploadFiles"
+                }
+            ]
         },
         {
-            "id": "Upload is too large.",
-            "message": "Upload is too large.",
+            "id": "The files are larger than {Limit} in total.",
+            "message": "The files are larger than {Limit} in total.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Limit",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fileutil.FormatSize(maxBytesErr.Limit)"
+                }
+            ]
+        },
+        {
+            "id": "Malformed upload body.",
+            "message": "Malformed upload body.",
             "translation": ""
         },
         {
@@ -3569,13 +4145,8 @@
         {
             "id": [
                 "title",
-                "Import URL"
+                "Import file from URL"
             ],
-            "message": "Import URL",
-            "translation": ""
-        },
-        {
-            "id": "Import file from URL",
             "message": "Import file from URL",
             "translation": ""
         },
@@ -3625,9 +4196,42 @@
             "translation": ""
         },
         {
-            "id": "Delete this field?",
-            "message": "Delete this field?",
-            "translation": ""
+            "id": "Delete the field «{Name}»?",
+            "message": "Delete the field «{Name}»?",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ]
+        },
+        {
+            "id": "Delete the field «{Name}»? Its value will be removed from all files that use it ({FileCount}). This cannot be undone.",
+            "message": "Delete the field «{Name}»? Its value will be removed from all files that use it ({FileCount}). This cannot be undone.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                },
+                {
+                    "id": "FileCount",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "fileCount"
+                }
+            ]
         },
         {
             "id": "Space «{Name}» created.",
@@ -3718,9 +4322,19 @@
             "translation": ""
         },
         {
-            "id": "Delete this Space?",
-            "message": "Delete this Space?",
-            "translation": ""
+            "id": "Delete the Space «{Name}»? Its documents will no longer be accessible.",
+            "message": "Delete the Space «{Name}»? Its documents will no longer be accessible.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "spacem.Data.Name"
+                }
+            ]
         },
         {
             "id": "The requested page could not be loaded.",
@@ -3746,6 +4360,21 @@
             "id": "Create and assign tag",
             "message": "Create and assign tag",
             "translation": ""
+        },
+        {
+            "id": "Tag group «{Name}» created.",
+            "message": "Tag group «{Name}» created.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ]
         },
         {
             "id": "«{Name}» created and assigned.",
@@ -3951,14 +4580,24 @@
             ]
         },
         {
-            "id": "Deselect group",
-            "message": "Deselect group",
+            "id": "Remove from group",
+            "message": "Remove from group",
             "translation": ""
         },
         {
-            "id": "Delete this tag entirely? It will be unassigned from all files, not only from this one.",
-            "message": "Delete this tag entirely? It will be unassigned from all files, not only from this one.",
-            "translation": ""
+            "id": "Delete the tag «{Name}» entirely? It will be unassigned from all files, not only from this one.",
+            "message": "Delete the tag «{Name}» entirely? It will be unassigned from all files, not only from this one.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tagx.Name"
+                }
+            ]
         },
         {
             "id": "«{Name}» unassigned.",
@@ -3976,8 +4615,38 @@
             ]
         },
         {
-            "id": "Created at",
-            "message": "Created at",
+            "id": "«{Name}» deleted permanently.",
+            "message": "«{Name}» deleted permanently.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ]
+        },
+        {
+            "id": "Delete «{Name}» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.",
+            "message": "Delete «{Name}» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ]
+        },
+        {
+            "id": "Trash emptied.",
+            "message": "Trash emptied.",
             "translation": ""
         },
         {
@@ -4006,13 +4675,76 @@
             "translation": ""
         },
         {
-            "id": "File restored.",
-            "message": "File restored.",
-            "translation": ""
+            "id": "«{Name}» restored to the Inbox.",
+            "message": "«{Name}» restored to the Inbox.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ]
+        },
+        {
+            "id": "«{Name}» restored.",
+            "message": "«{Name}» restored.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                }
+            ]
+        },
+        {
+            "id": "«{Name}» restored to «{Name_1}».",
+            "message": "«{Name}» restored to «{Name_1}».",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filex.Name"
+                },
+                {
+                    "id": "Name_1",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "parentx.Name"
+                }
+            ]
         },
         {
             "id": "Restore",
             "message": "Restore",
+            "translation": ""
+        },
+        {
+            "id": "Delete permanently",
+            "message": "Delete permanently",
+            "translation": ""
+        },
+        {
+            "id": "Your organization does not allow deleting files permanently.",
+            "message": "Your organization does not allow deleting files permanently.",
+            "translation": ""
+        },
+        {
+            "id": "The file is not in the Trash anymore.",
+            "message": "The file is not in the Trash anymore.",
             "translation": ""
         },
         {
@@ -4021,44 +4753,47 @@
             "translation": ""
         },
         {
-            "id": "Folder deleted",
-            "message": "Folder deleted",
-            "translation": ""
-        },
-        {
-            "id": "Folder deleted: {LanguageBCP47}",
-            "message": "Folder deleted: {LanguageBCP47}",
+            "id": "Deleted: {DeletedAt} by {Name}",
+            "message": "Deleted: {DeletedAt} by {Name}",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "DeletedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "deletedAtDate.String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "deletedAt"
+                },
+                {
+                    "id": "Name",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "usermodel.NewUser(filex.Edges.Deleter).Name()"
                 }
             ]
         },
         {
-            "id": "Deleted: {LanguageBCP47}",
-            "message": "Deleted: {LanguageBCP47}",
+            "id": "Empty Trash",
+            "message": "Empty Trash",
+            "translation": ""
+        },
+        {
+            "id": "Delete all files in the Trash of this Space ({FileCount}) permanently? This cannot be undone.",
+            "message": "Delete all files in the Trash of this Space ({FileCount}) permanently? This cannot be undone.",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
+                    "id": "FileCount",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "deletedAtDate.String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "fileCount"
                 }
             ]
-        },
-        {
-            "id": "Trash",
-            "message": "Trash",
-            "translation": ""
         },
         {
             "id": "File preview is not available for folders.",
@@ -4088,6 +4823,115 @@
         {
             "id": "System extraction",
             "message": "System extraction",
+            "translation": ""
+        },
+        {
+            "id": "«{Label}» is required.",
+            "message": "«{Label}» is required.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ]
+        },
+        {
+            "id": "Please enter a valid email address.",
+            "message": "Please enter a valid email address.",
+            "translation": ""
+        },
+        {
+            "id": "«{Label}» must be at least {Param}.",
+            "message": "«{Label}» must be at least {Param}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                },
+                {
+                    "id": "Param",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fieldErr.Param()"
+                }
+            ]
+        },
+        {
+            "id": "«{Label}» can have at most {Param} characters.",
+            "message": "«{Label}» can have at most {Param} characters.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                },
+                {
+                    "id": "Param",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fieldErr.Param()"
+                }
+            ]
+        },
+        {
+            "id": "«{Label}» must be at most {Param}.",
+            "message": "«{Label}» must be at most {Param}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                },
+                {
+                    "id": "Param",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "fieldErr.Param()"
+                }
+            ]
+        },
+        {
+            "id": "«{Label}» is invalid.",
+            "message": "«{Label}» is invalid.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "underlyingType": "*github.com/simpledms/simpledms/core/ui/widget.Text",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ]
+        },
+        {
+            "id": "Upload is too large.",
+            "message": "Upload is too large.",
             "translation": ""
         },
         {
@@ -4128,6 +4972,31 @@
         {
             "id": "Only organization owners can manage users and settings.",
             "message": "Only organization owners can manage users and settings.",
+            "translation": ""
+        },
+        {
+            "id": "Not possible, the file is larger than {MaxFileSizeMiB} MiB",
+            "message": "Not possible, the file is larger than {MaxFileSizeMiB} MiB",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "MaxFileSizeMiB",
+                    "string": "%[1]d",
+                    "type": "int64",
+                    "underlyingType": "int64",
+                    "argNum": 1,
+                    "expr": "ocrutil.MaxFileSizeMiB()"
+                }
+            ]
+        },
+        {
+            "id": "Failed",
+            "message": "Failed",
+            "translation": ""
+        },
+        {
+            "id": "Pending",
+            "message": "Pending",
             "translation": ""
         },
         {
@@ -4197,6 +5066,21 @@
             "translation": ""
         },
         {
+            "id": "Maximum file size: {MaxUploadSizeBytes}.",
+            "message": "Maximum file size: {MaxUploadSizeBytes}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "MaxUploadSizeBytes",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fileutil.FormatSize(qq.MaxUploadSizeBytes)"
+                }
+            ]
+        },
+        {
             "id": "Suggestion",
             "message": "Suggestion",
             "translation": ""
@@ -4209,6 +5093,11 @@
         {
             "id": "required",
             "message": "required",
+            "translation": ""
+        },
+        {
+            "id": "Actions",
+            "message": "Actions",
             "translation": ""
         },
         {
@@ -4242,8 +5131,8 @@
             "translation": "Something went wrong. Please try again."
         },
         {
-            "id": "Too many unlock attempts. Please try again later.",
-            "message": "Too many unlock attempts. Please try again later.",
+            "id": "Too many unlock attempts. Please try again in a minute.",
+            "message": "Too many unlock attempts. Please try again in a minute.",
             "translation": ""
         },
         {
@@ -4252,13 +5141,8 @@
             "translation": ""
         },
         {
-            "id": "Actions",
-            "message": "Actions",
-            "translation": ""
-        },
-        {
-            "id": "Open main menu",
-            "message": "Open main menu",
+            "id": "Main menu",
+            "message": "Main menu",
             "translation": ""
         },
         {
@@ -4494,7 +5378,9 @@
         {
             "id": "Czech republic",
             "message": "Czech republic",
-            "translation": ""
+            "translation": "Czech Republic",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Date value",
@@ -4504,7 +5390,9 @@
         {
             "id": "Delete on success",
             "message": "Delete on success",
-            "translation": ""
+            "translation": "Delete archive after unzipping",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Denmark",
@@ -4542,11 +5430,6 @@
             "translation": ""
         },
         {
-            "id": "Failed",
-            "message": "Failed",
-            "translation": ""
-        },
-        {
             "id": "Field",
             "message": "Field",
             "translation": ""
@@ -4559,11 +5442,6 @@
         {
             "id": "File type",
             "message": "File type",
-            "translation": ""
-        },
-        {
-            "id": "Filename",
-            "message": "Filename",
             "translation": ""
         },
         {
@@ -4634,7 +5512,9 @@
         {
             "id": "Is name giving",
             "message": "Is name giving",
-            "translation": ""
+            "translation": "Use value in the file name",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         },
         {
             "id": "Is required",
@@ -4817,11 +5697,6 @@
             "translation": ""
         },
         {
-            "id": "Pending",
-            "message": "Pending",
-            "translation": ""
-        },
-        {
             "id": "Poland",
             "message": "Poland",
             "translation": ""
@@ -4874,6 +5749,11 @@
         {
             "id": "Search query",
             "message": "Search query",
+            "translation": ""
+        },
+        {
+            "id": "Secret length",
+            "message": "Secret length",
             "translation": ""
         },
         {
@@ -5087,6 +5967,1004 @@
             "translation": "Registration successful, please check your emails for your password."
         },
         {
+            "id": "Please accept the terms of service and privacy policy.",
+            "message": "Please accept the terms of service and privacy policy.",
+            "translation": ""
+        },
+        {
+            "id": "For registrations outside Switzerland, please provide an organization name. Individuals can only register from Switzerland.",
+            "message": "For registrations outside Switzerland, please provide an organization name. Individuals can only register from Switzerland.",
+            "translation": ""
+        },
+        {
+            "id": "Too many registration attempts. Please try again in an hour.",
+            "message": "Too many registration attempts. Please try again in an hour.",
+            "translation": ""
+        },
+        {
+            "id": "Sign up is disabled.",
+            "message": "Sign up is disabled.",
+            "translation": ""
+        },
+        {
+            "id": "Sign up is temporarily unavailable.",
+            "message": "Sign up is temporarily unavailable.",
+            "translation": ""
+        },
+        {
+            "id": "Organization deleted.",
+            "message": "Organization deleted.",
+            "translation": ""
+        },
+        {
+            "id": "{Name} ({Count})",
+            "message": "{Name} ({Count})",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Count",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "count"
+                }
+            ]
+        },
+        {
+            "id": "{TextPart}, deleted on {Date}",
+            "message": "{TextPart}, deleted on {Date}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                },
+                {
+                    "id": "Date",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "date"
+                }
+            ]
+        },
+        {
+            "id": "Actual size {Size}",
+            "message": "Actual size {Size}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ]
+        },
+        {
+            "id": "All organizations",
+            "message": "All organizations",
+            "translation": ""
+        },
+        {
+            "id": "An account with email {TextPart} already exists.",
+            "message": "An account with email {TextPart} already exists.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Automatic recovery requires a temporary object in this organization's storage.",
+            "message": "Automatic recovery requires a temporary object in this organization's storage.",
+            "translation": ""
+        },
+        {
+            "id": "Back to organizations",
+            "message": "Back to organizations",
+            "translation": ""
+        },
+        {
+            "id": "Backup account email is missing.",
+            "message": "Backup account email is missing.",
+            "translation": ""
+        },
+        {
+            "id": "Backup blob does not match its stored file.",
+            "message": "Backup blob does not match its stored file.",
+            "translation": ""
+        },
+        {
+            "id": "Backup blob not found for stored file.",
+            "message": "Backup blob not found for stored file.",
+            "translation": ""
+        },
+        {
+            "id": "Backup contains an invalid entry.",
+            "message": "Backup contains an invalid entry.",
+            "translation": ""
+        },
+        {
+            "id": "Backup contains an invalid storage filename.",
+            "message": "Backup contains an invalid storage filename.",
+            "translation": ""
+        },
+        {
+            "id": "Backup contains duplicate entries.",
+            "message": "Backup contains duplicate entries.",
+            "translation": ""
+        },
+        {
+            "id": "Backup entry {Name} is invalid.",
+            "message": "Backup entry {Name} is invalid.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Backup entry {Name} is missing.",
+            "message": "Backup entry {Name} is missing.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Backup entry {Name} is too large.",
+            "message": "Backup entry {Name} is too large.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Backup file",
+            "message": "Backup file",
+            "translation": ""
+        },
+        {
+            "id": "Backup file is empty.",
+            "message": "Backup file is empty.",
+            "translation": ""
+        },
+        {
+            "id": "Backup has too many entries.",
+            "message": "Backup has too many entries.",
+            "translation": ""
+        },
+        {
+            "id": "Backup is not a valid ZIP archive.",
+            "message": "Backup is not a valid ZIP archive.",
+            "translation": ""
+        },
+        {
+            "id": "Backup is too large. Maximum allowed size is {Size}.",
+            "message": "Backup is too large. Maximum allowed size is {Size}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ]
+        },
+        {
+            "id": "Backup restored as organization «{Name}».",
+            "message": "Backup restored as organization «{Name}».",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Backup user email is missing.",
+            "message": "Backup user email is missing.",
+            "translation": ""
+        },
+        {
+            "id": "Changing plans is disabled.",
+            "message": "Changing plans is disabled.",
+            "translation": ""
+        },
+        {
+            "id": "Check files",
+            "message": "Check files",
+            "translation": ""
+        },
+        {
+            "id": "Check your emails",
+            "message": "Check your emails",
+            "translation": ""
+        },
+        {
+            "id": "Checked {Count} stored files with {Requests} list requests in {Duration}. Object contents are not verified.",
+            "message": "Checked {Count} stored files with {Requests} list requests in {Duration}. Object contents are not verified.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                },
+                {
+                    "id": "Requests",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "requests"
+                },
+                {
+                    "id": "Duration",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "duration"
+                }
+            ]
+        },
+        {
+            "id": "Create organization",
+            "message": "Create organization",
+            "translation": ""
+        },
+        {
+            "id": "Delete the organization «{Name}»? All accounts owned by it will be deleted globally.",
+            "message": "Delete the organization «{Name}»? All accounts owned by it will be deleted globally.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Delete «{Name}» permanently, with all its versions, notes, tags, and fields? This cannot be undone.",
+            "message": "Delete «{Name}» permanently, with all its versions, notes, tags, and fields? This cannot be undone.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Deleted Space «{Name}»",
+            "message": "Deleted Space «{Name}»",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Deleting organizations is disabled.",
+            "message": "Deleting organizations is disabled.",
+            "translation": ""
+        },
+        {
+            "id": "Document deleted permanently.",
+            "message": "Document deleted permanently.",
+            "translation": ""
+        },
+        {
+            "id": "Edit upload limit",
+            "message": "Edit upload limit",
+            "translation": ""
+        },
+        {
+            "id": "Expanded backup is too large.",
+            "message": "Expanded backup is too large.",
+            "translation": ""
+        },
+        {
+            "id": "Expected size {Size}",
+            "message": "Expected size {Size}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ]
+        },
+        {
+            "id": "File check",
+            "message": "File check",
+            "translation": ""
+        },
+        {
+            "id": "File check: {Name}",
+            "message": "File check: {Name}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "File recovered from its temporary object.",
+            "message": "File recovered from its temporary object.",
+            "translation": ""
+        },
+        {
+            "id": "Files: {TextPart}",
+            "message": "Files: {TextPart}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Filter organizations by user logins",
+            "message": "Filter organizations by user logins",
+            "translation": ""
+        },
+        {
+            "id": "Important",
+            "message": "Important",
+            "translation": ""
+        },
+        {
+            "id": "Initial user email: {TextPart}",
+            "message": "Initial user email: {TextPart}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Initialized: {TextPart}",
+            "message": "Initialized: {TextPart}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Maintenance mode: {TextPart}",
+            "message": "Maintenance mode: {TextPart}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Invalid page range.",
+            "message": "Invalid page range.",
+            "translation": ""
+        },
+        {
+            "id": "Missing in storage",
+            "message": "Missing in storage",
+            "translation": ""
+        },
+        {
+            "id": "Most files first",
+            "message": "Most files first",
+            "translation": ""
+        },
+        {
+            "id": "Most storage used first",
+            "message": "Most storage used first",
+            "translation": ""
+        },
+        {
+            "id": "No account context available.",
+            "message": "No account context available.",
+            "translation": ""
+        },
+        {
+            "id": "No checksum or original upload size is recorded. The storage size was not corrected.",
+            "message": "No checksum or original upload size is recorded. The storage size was not corrected.",
+            "translation": ""
+        },
+        {
+            "id": "No content or storage hash was recorded for this file. Its uploaded content cannot be verified automatically.",
+            "message": "No content or storage hash was recorded for this file. Its uploaded content cannot be verified automatically.",
+            "translation": ""
+        },
+        {
+            "id": "No issues found.",
+            "message": "No issues found.",
+            "translation": ""
+        },
+        {
+            "id": "No organizations found.",
+            "message": "No organizations found.",
+            "translation": ""
+        },
+        {
+            "id": "No temporary object",
+            "message": "No temporary object",
+            "translation": ""
+        },
+        {
+            "id": "Not a document version, for example a preview",
+            "message": "Not a document version, for example a preview",
+            "translation": ""
+        },
+        {
+            "id": "Not moved to final destination",
+            "message": "Not moved to final destination",
+            "translation": ""
+        },
+        {
+            "id": "Object {Name}",
+            "message": "Object {Name}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Only documents in the Trash can be deleted permanently.",
+            "message": "Only documents in the Trash can be deleted permanently.",
+            "translation": ""
+        },
+        {
+            "id": "Only restore backups from trustworthy sources. Backup files, especially the database, can be corrupted or malicious. Users from this backup must not already exist in this system. Restore fails if an account with the same email already exists.",
+            "message": "Only restore backups from trustworthy sources. Backup files, especially the database, can be corrupted or malicious. Users from this backup must not already exist in this system. Restore fails if an account with the same email already exists.",
+            "translation": ""
+        },
+        {
+            "id": "Organization ID is required.",
+            "message": "Organization ID is required.",
+            "translation": ""
+        },
+        {
+            "id": "Organization backup restore is disabled.",
+            "message": "Organization backup restore is disabled.",
+            "translation": ""
+        },
+        {
+            "id": "Organization backups are disabled.",
+            "message": "Organization backups are disabled.",
+            "translation": ""
+        },
+        {
+            "id": "Organization created. The owner receives the password by email.",
+            "message": "Organization created. The owner receives the password by email.",
+            "translation": ""
+        },
+        {
+            "id": "Organization is not initialized yet.",
+            "message": "Organization is not initialized yet.",
+            "translation": ""
+        },
+        {
+            "id": "Organizations",
+            "message": "Organizations",
+            "translation": ""
+        },
+        {
+            "id": "Organizations ({Count})",
+            "message": "Organizations ({Count})",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                }
+            ]
+        },
+        {
+            "id": "Plan changed to «{Name}».",
+            "message": "Plan changed to «{Name}».",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Plan: {TextPart}",
+            "message": "Plan: {TextPart}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Please open this page from SimpleDMS.",
+            "message": "Please open this page from SimpleDMS.",
+            "translation": ""
+        },
+        {
+            "id": "Please select a backup ZIP file.",
+            "message": "Please select a backup ZIP file.",
+            "translation": ""
+        },
+        {
+            "id": "Recorded storage size corrected.",
+            "message": "Recorded storage size corrected.",
+            "translation": ""
+        },
+        {
+            "id": "Recover from temporary object",
+            "message": "Recover from temporary object",
+            "translation": ""
+        },
+        {
+            "id": "Restore backup",
+            "message": "Restore backup",
+            "translation": ""
+        },
+        {
+            "id": "Size differs from upload",
+            "message": "Size differs from upload",
+            "translation": ""
+        },
+        {
+            "id": "Sort organizations",
+            "message": "Sort organizations",
+            "translation": ""
+        },
+        {
+            "id": "Space «{Name}»",
+            "message": "Space «{Name}»",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "Spaces: {TextPart}",
+            "message": "Spaces: {TextPart}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Storage available: {Size}",
+            "message": "Storage available: {Size}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ]
+        },
+        {
+            "id": "Storage used: {Size}",
+            "message": "Storage used: {Size}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ]
+        },
+        {
+            "id": "Stored file {Id}",
+            "message": "Stored file {Id}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Id",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "id"
+                }
+            ]
+        },
+        {
+            "id": "Stored file not found.",
+            "message": "Stored file not found.",
+            "translation": ""
+        },
+        {
+            "id": "Stored outside of organization storage",
+            "message": "Stored outside of organization storage",
+            "translation": ""
+        },
+        {
+            "id": "Temporary object exists",
+            "message": "Temporary object exists",
+            "translation": ""
+        },
+        {
+            "id": "The backup cannot be created because files are missing or damaged in the storage ({Count}). Please contact support.",
+            "message": "The backup cannot be created because files are missing or damaged in the storage ({Count}). Please contact support.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                }
+            ]
+        },
+        {
+            "id": "The content of these files is not available anymore. Downloads and backups fail.",
+            "message": "The content of these files is not available anymore. Downloads and backups fail.",
+            "translation": ""
+        },
+        {
+            "id": "The file belongs to a different storage location.",
+            "message": "The file belongs to a different storage location.",
+            "translation": ""
+        },
+        {
+            "id": "The file content does not match the recorded content hash. The file was not repaired.",
+            "message": "The file content does not match the recorded content hash. The file was not repaired.",
+            "translation": ""
+        },
+        {
+            "id": "The issue does not exist anymore. Reload the page to see the current state.",
+            "message": "The issue does not exist anymore. Reload the page to see the current state.",
+            "translation": ""
+        },
+        {
+            "id": "The object could not be verified. The size was not corrected.",
+            "message": "The object could not be verified. The size was not corrected.",
+            "translation": ""
+        },
+        {
+            "id": "The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.",
+            "message": "The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.",
+            "translation": ""
+        },
+        {
+            "id": "The object's decompressed size is {Count} bytes, but the recorded upload size is {Requests} bytes. The file was not repaired.",
+            "message": "The object's decompressed size is {Count} bytes, but the recorded upload size is {Requests} bytes. The file was not repaired.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Count",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "count"
+                },
+                {
+                    "id": "Requests",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "requests"
+                }
+            ]
+        },
+        {
+            "id": "The stored file changed. Reload the page and try again.",
+            "message": "The stored file changed. Reload the page and try again.",
+            "translation": ""
+        },
+        {
+            "id": "The temporary object could not be verified. The file was not recovered.",
+            "message": "The temporary object could not be verified. The file was not recovered.",
+            "translation": ""
+        },
+        {
+            "id": "The temporary object does not exist anymore.",
+            "message": "The temporary object does not exist anymore.",
+            "translation": ""
+        },
+        {
+            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
+            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
+            "translation": ""
+        },
+        {
+            "id": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
+            "message": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
+            "translation": ""
+        },
+        {
+            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
+            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
+            "translation": ""
+        },
+        {
+            "id": "Unnamed organization",
+            "message": "Unnamed organization",
+            "translation": ""
+        },
+        {
+            "id": "Unsupported backup format version.",
+            "message": "Unsupported backup format version.",
+            "translation": ""
+        },
+        {
+            "id": "Upload limit: {Size}",
+            "message": "Upload limit: {Size}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "size"
+                }
+            ]
+        },
+        {
+            "id": "Users: {TextPart}",
+            "message": "Users: {TextPart}",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TextPart",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "textPart"
+                }
+            ]
+        },
+        {
+            "id": "Verify content and correct size",
+            "message": "Verify content and correct size",
+            "translation": ""
+        },
+        {
+            "id": "Version {Version} of «{Name}»",
+            "message": "Version {Version} of «{Name}»",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Version",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "version"
+                },
+                {
+                    "id": "Name",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
+            "id": "We sent you an email with a temporary password. Use it to sign in with your email address.",
+            "message": "We sent you an email with a temporary password. Use it to sign in with your email address.",
+            "translation": ""
+        },
+        {
+            "id": "With user logins",
+            "message": "With user logins",
+            "translation": ""
+        },
+        {
+            "id": "Yes ({Date})",
+            "message": "Yes ({Date})",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Date",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "date"
+                }
+            ]
+        },
+        {
+            "id": "You are not allowed to delete this organization.",
+            "message": "You are not allowed to delete this organization.",
+            "translation": ""
+        },
+        {
+            "id": "You are not allowed to download this organization backup.",
+            "message": "You are not allowed to download this organization backup.",
+            "translation": ""
+        },
+        {
+            "id": "You must be an admin to change plans.",
+            "message": "You must be an admin to change plans.",
+            "translation": ""
+        },
+        {
+            "id": "You must be an admin to check files.",
+            "message": "You must be an admin to check files.",
+            "translation": ""
+        },
+        {
+            "id": "You must be an admin to manage organizations.",
+            "message": "You must be an admin to manage organizations.",
+            "translation": ""
+        },
+        {
+            "id": "You must be an admin to repair files.",
+            "message": "You must be an admin to repair files.",
+            "translation": ""
+        },
+        {
+            "id": "You must be an admin to restore organization backups.",
+            "message": "You must be an admin to restore organization backups.",
+            "translation": ""
+        },
+        {
+            "id": "You must be signed in to change plans.",
+            "message": "You must be signed in to change plans.",
+            "translation": ""
+        },
+        {
+            "id": "ZIP file, at most 512 MiB",
+            "message": "ZIP file, at most 512 MiB",
+            "translation": ""
+        },
+        {
             "id": "Legal",
             "message": "Legal",
             "translation": ""
@@ -5110,6 +6988,153 @@
             "id": "Client id",
             "message": "Client id",
             "translation": "Client ID",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Primary navigation",
+            "message": "Primary navigation",
+            "translation": ""
+        },
+        {
+            "id": "Your browser cannot play this video.",
+            "message": "Your browser cannot play this video.",
+            "translation": ""
+        },
+        {
+            "id": "Your browser cannot play this audio file.",
+            "message": "Your browser cannot play this audio file.",
+            "translation": ""
+        },
+        {
+            "id": "Archives cannot be previewed. Download the file to open it.",
+            "message": "Archives cannot be previewed. Download the file to open it.",
+            "translation": ""
+        },
+        {
+            "id": "This file type cannot be previewed. Download the file to open it.",
+            "message": "This file type cannot be previewed. Download the file to open it.",
+            "translation": ""
+        },
+        {
+            "id": "Upload failed.",
+            "message": "Upload failed.",
+            "translation": ""
+        },
+        {
+            "id": "The request timed out. Please try again.",
+            "message": "The request timed out. Please try again.",
+            "translation": ""
+        },
+        {
+            "id": "At least 12 characters",
+            "message": "At least 12 characters",
+            "translation": ""
+        },
+        {
+            "id": "Separate multiple domains with commas",
+            "message": "Separate multiple domains with commas",
+            "translation": ""
+        },
+        {
+            "id": "The backup codes could not be shown. Please regenerate them.",
+            "message": "The backup codes could not be shown. Please regenerate them.",
+            "translation": ""
+        },
+        {
+            "id": "This browser does not support passkeys.",
+            "message": "This browser does not support passkeys.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey sign-in was cancelled.",
+            "message": "Passkey sign-in was cancelled.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey sign-in failed. Please try again.",
+            "message": "Passkey sign-in failed. Please try again.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey registered.",
+            "message": "Passkey registered.",
+            "translation": ""
+        },
+        {
+            "id": "This device already has a passkey for your account.",
+            "message": "This device already has a passkey for your account.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey registration was cancelled.",
+            "message": "Passkey registration was cancelled.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey registration failed. Please try again.",
+            "message": "Passkey registration failed. Please try again.",
+            "translation": ""
+        },
+        {
+            "id": "Please select a tag group.",
+            "message": "Please select a tag group.",
+            "translation": ""
+        },
+        {
+            "id": "Please select a field.",
+            "message": "Please select a field.",
+            "translation": ""
+        },
+        {
+            "id": "Please select at least one document type.",
+            "message": "Please select at least one document type.",
+            "translation": ""
+        },
+        {
+            "id": "Please select a user.",
+            "message": "Please select a user.",
+            "translation": ""
+        },
+        {
+            "id": "Please select a Space.",
+            "message": "Please select a Space.",
+            "translation": ""
+        },
+        {
+            "id": "You are signed out when you close the browser, after 12 hours at the latest. MCP credentials are not available.",
+            "message": "You are signed out when you close the browser, after 12 hours at the latest. MCP credentials are not available.",
+            "translation": ""
+        },
+        {
+            "id": "All users of the organization can send files from their Inboxes to this Space, even if they are not assigned to it.",
+            "message": "All users of the organization can send files from their Inboxes to this Space, even if they are not assigned to it.",
+            "translation": ""
+        },
+        {
+            "id": "Address of the identity provider that starts with https://, for example https://login.example.com",
+            "message": "Address of the identity provider that starts with https://, for example https://login.example.com",
+            "translation": ""
+        },
+        {
+            "id": "Must be entered again for every change",
+            "message": "Must be entered again for every change",
+            "translation": ""
+        },
+        {
+            "id": "For numbers and amounts, for example km or CHF",
+            "message": "For numbers and amounts, for example km or CHF",
+            "translation": ""
+        },
+        {
+            "id": "The app then starts without being unlocked.",
+            "message": "The app then starts without being unlocked.",
+            "translation": ""
+        },
+        {
+            "id": "Unlimited [plan]",
+            "message": "Unlimited [plan]",
+            "translation": "Unlimited",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -5299,6 +7324,29 @@
             "translation": ""
         },
         {
+            "id": "The organization «{TenantName}» was registered by {AccountEmail}.",
+            "message": "The organization «{TenantName}» was registered by {AccountEmail}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "AccountEmail",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "accountEmail"
+                }
+            ]
+        },
+        {
             "id": "This is an automated message, please do not reply.",
             "message": "This is an automated message, please do not reply.",
             "translation": ""
@@ -5469,8 +7517,8 @@
             "translation": ""
         },
         {
-            "id": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
-            "message": "The plan of the organization «{TenantName}» was changed from {PreviousPlan} to {Plan} by {ChangedBy}.",
+            "id": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
+            "message": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
             "translation": "",
             "placeholders": [
                 {
@@ -5482,20 +7530,20 @@
                     "expr": "tenantName"
                 },
                 {
-                    "id": "PreviousPlan",
+                    "id": "Stringctx",
                     "string": "%[2]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "previousPlan"
+                    "expr": "wx.T(previousPlan.FormLabel()).String(ctx)"
                 },
                 {
-                    "id": "Plan",
+                    "id": "Stringctx_1",
                     "string": "%[3]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 3,
-                    "expr": "plan"
+                    "expr": "wx.T(newPlan.FormLabel()).String(ctx)"
                 },
                 {
                     "id": "ChangedBy",
@@ -5506,11 +7554,6 @@
                     "expr": "changedBy"
                 }
             ]
-        },
-        {
-            "id": "02-01-2006 at 15:04 o'clock",
-            "message": "02-01-2006 at 15:04 o'clock",
-            "translation": ""
         },
         {
             "id": "Your account has been created successfully.",
@@ -5541,13 +7584,18 @@
             "translation": ""
         },
         {
+            "id": "If you did not request this, you can ignore this email.",
+            "message": "If you did not request this, you can ignore this email.",
+            "translation": ""
+        },
+        {
             "id": "Sign in with the account of your organization.",
             "message": "Sign in with the account of your organization.",
             "translation": ""
         },
         {
-            "id": "«{Name}» invited you to the tenant «{Name_1}».",
-            "message": "«{Name}» invited you to the tenant «{Name_1}».",
+            "id": "«{Name}» invited you to the organization «{Name_1}».",
+            "message": "«{Name}» invited you to the organization «{Name_1}».",
             "translation": "",
             "placeholders": [
                 {
@@ -5564,7 +7612,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "tenant.NewTenant(ctx.TenantCtx().Tenant).Name()"
+                    "expr": "tenant.NewTenant(inviterCtx.TenantCtx().Tenant).Name()"
                 }
             ]
         },
@@ -5609,6 +7657,26 @@
             "translation": ""
         },
         {
+            "id": "Sign in again without «Temporary session» to manage MCP credentials.",
+            "message": "Sign in again without «Temporary session» to manage MCP credentials.",
+            "translation": ""
+        },
+        {
+            "id": "Please enter a client label with at most {MaxLabelLength} characters.",
+            "message": "Please enter a client label with at most {MaxLabelLength} characters.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "MaxLabelLength",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "maxLabelLength"
+                }
+            ]
+        },
+        {
             "id": "An account with this email address already exists. Please sign in or reset your password.",
             "message": "An account with this email address already exists. Please sign in or reset your password.",
             "translation": ""
@@ -5634,8 +7702,8 @@
             "translation": ""
         },
         {
-            "id": "Old passphrase is required.",
-            "message": "Old passphrase is required.",
+            "id": "Current passphrase is required.",
+            "message": "Current passphrase is required.",
             "translation": ""
         },
         {
@@ -6052,6 +8120,21 @@
             ]
         },
         {
+            "id": "1 email could not be sent after {MaxMailAttempts} attempts.",
+            "message": "1 email could not be sent after {MaxMailAttempts} attempts.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "MaxMailAttempts",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "maxMailAttempts"
+                }
+            ]
+        },
+        {
             "id": "TLS",
             "message": "TLS",
             "translation": ""
@@ -6147,13 +8230,13 @@
             ]
         },
         {
-            "id": "Not reachable",
-            "message": "Not reachable",
+            "id": "Check failed",
+            "message": "Check failed",
             "translation": ""
         },
         {
-            "id": "{ServiceName} is not reachable: {Error}",
-            "message": "{ServiceName} is not reachable: {Error}",
+            "id": "{ServiceName} check failed: {Error}",
+            "message": "{ServiceName} check failed: {Error}",
             "translation": "",
             "placeholders": [
                 {
@@ -6207,16 +8290,6 @@
         {
             "id": "Enabled",
             "message": "Enabled",
-            "translation": ""
-        },
-        {
-            "id": "Allowed",
-            "message": "Allowed",
-            "translation": ""
-        },
-        {
-            "id": "Not allowed",
-            "message": "Not allowed",
             "translation": ""
         },
         {
@@ -6375,18 +8448,28 @@
             "translation": ""
         },
         {
+            "id": "Please enter a name.",
+            "message": "Please enter a name.",
+            "translation": ""
+        },
+        {
             "id": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "message": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "translation": ""
         },
         {
-            "id": "You cannot delete your own user in organization management.",
-            "message": "You cannot delete your own user in organization management.",
+            "id": "You cannot change your own role. Another owner has to do it.",
+            "message": "You cannot change your own role. Another owner has to do it.",
             "translation": ""
         },
         {
             "id": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
             "message": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
+            "translation": ""
+        },
+        {
+            "id": "You cannot delete your own user in organization management.",
+            "message": "You cannot delete your own user in organization management.",
             "translation": ""
         },
         {
@@ -6430,8 +8513,8 @@
             "translation": ""
         },
         {
-            "id": "A similar entity already exists.",
-            "message": "A similar entity already exists.",
+            "id": "An entry with this name already exists.",
+            "message": "An entry with this name already exists.",
             "translation": ""
         },
         {
@@ -6468,9 +8551,19 @@
             "translation": ""
         },
         {
-            "id": "Please select at least one document type.",
-            "message": "Please select at least one document type.",
-            "translation": ""
+            "id": "Document type «{Name}» already exists.",
+            "message": "Document type «{Name}» already exists.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
         },
         {
             "id": "Attribute must reference a Tag group.",
@@ -6585,6 +8678,11 @@
         {
             "id": "Could not delete source file.",
             "message": "Could not delete source file.",
+            "translation": ""
+        },
+        {
+            "id": "Source and target files are required.",
+            "message": "Source and target files are required.",
             "translation": ""
         },
         {
@@ -6703,18 +8801,8 @@
             "translation": ""
         },
         {
-            "id": "The provided filename is not allowed.",
-            "message": "The provided filename is not allowed.",
-            "translation": ""
-        },
-        {
             "id": "Parent is not a folder.",
             "message": "Parent is not a folder.",
-            "translation": ""
-        },
-        {
-            "id": "A folder with this name already exists.",
-            "message": "A folder with this name already exists.",
             "translation": ""
         },
         {
@@ -6723,18 +8811,13 @@
             "translation": ""
         },
         {
-            "id": "Invalid filename.",
-            "message": "Invalid filename.",
-            "translation": ""
-        },
-        {
             "id": "Cannot move a folder into itself.",
             "message": "Cannot move a folder into itself.",
             "translation": ""
         },
         {
-            "id": "Destination is current location.",
-            "message": "Destination is current location.",
+            "id": "This is already the current location.",
+            "message": "This is already the current location.",
             "translation": ""
         },
         {
@@ -6743,13 +8826,8 @@
             "translation": ""
         },
         {
-            "id": "New filename is empty.",
-            "message": "New filename is empty.",
-            "translation": ""
-        },
-        {
-            "id": "New filename is the same as old.",
-            "message": "New filename is the same as old.",
+            "id": "The name has not changed.",
+            "message": "The name has not changed.",
             "translation": ""
         },
         {
@@ -6764,6 +8842,26 @@
             "id": "Could not load path of file.",
             "message": "Could not load path of file.",
             "translation": ""
+        },
+        {
+            "id": "This name is not allowed. Use up to 255 characters, without / \\ : * ? \" \u003c \u003e |.",
+            "message": "This name is not allowed. Use up to 255 characters, without / \\ : * ? \" \u003c \u003e |.",
+            "translation": ""
+        },
+        {
+            "id": "«{Name}» already exists.",
+            "message": "«{Name}» already exists.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
         },
         {
             "id": "Could not get object name.",
@@ -6788,11 +8886,6 @@
         {
             "id": "Storage path is empty.",
             "message": "Storage path is empty.",
-            "translation": ""
-        },
-        {
-            "id": "File already exists.",
-            "message": "File already exists.",
             "translation": ""
         },
         {
@@ -6859,13 +8952,11 @@
             ]
         },
         {
-            "id": "Could not verify storage limit.",
-            "message": "Could not verify storage limit.",
-            "translation": ""
-        },
-        {
-            "id": "Storage limit reached for this organization. Used: {FormatSizeusedBytes} of {FormatSizelimitBytes}.",
-            "message": "Storage limit reached for this organization. Used: {FormatSizeusedBytes} of {FormatSizelimitBytes}.",
+            "id": [
+                "storageLimitMessage",
+                "There is not enough storage left. The organization uses {FormatSizeusedBytes} of {FormatSizelimitBytes}. Permanently delete files or ask an owner to change the plan."
+            ],
+            "message": "There is not enough storage left. The organization uses {FormatSizeusedBytes} of {FormatSizelimitBytes}. Permanently delete files or ask an owner to change the plan.",
             "translation": "",
             "placeholders": [
                 {
@@ -6885,6 +8976,11 @@
                     "expr": "fileutil.FormatSize(limitBytes)"
                 }
             ]
+        },
+        {
+            "id": "Could not verify storage limit.",
+            "message": "Could not verify storage limit.",
+            "translation": ""
         },
         {
             "id": "A file with this name already exists in the destination.",
@@ -7337,6 +9433,11 @@
             "translation": ""
         },
         {
+            "id": "Tag group is still in use.",
+            "message": "Tag group is still in use.",
+            "translation": ""
+        },
+        {
             "id": "File or Tag not found.",
             "message": "File or Tag not found.",
             "translation": ""
@@ -7352,18 +9453,33 @@
             "translation": ""
         },
         {
+            "id": "Error",
+            "message": "Error",
+            "translation": ""
+        },
+        {
+            "id": "Go to dashboard",
+            "message": "Go to dashboard",
+            "translation": ""
+        },
+        {
             "id": "System administrator sign-in is required.",
             "message": "System administrator sign-in is required.",
             "translation": ""
         },
         {
-            "id": "Cannot delete an entity still in use.",
-            "message": "Cannot delete an entity still in use.",
+            "id": "Page not found.",
+            "message": "Page not found.",
             "translation": ""
         },
         {
-            "id": "A database constraint violation happened. Please contact the support.",
-            "message": "A database constraint violation happened. Please contact the support.",
+            "id": "This entry is still in use and cannot be deleted.",
+            "message": "This entry is still in use and cannot be deleted.",
+            "translation": ""
+        },
+        {
+            "id": "The changes could not be saved. Please contact support.",
+            "message": "The changes could not be saved. Please contact support.",
             "translation": ""
         },
         {
@@ -7375,6 +9491,11 @@
             "id": "Could not parse url.",
             "message": "Could not parse url.",
             "translation": "Could not parse url."
+        },
+        {
+            "id": "Your session has expired. Please reload the page and sign in again.",
+            "message": "Your session has expired. Please reload the page and sign in again.",
+            "translation": ""
         },
         {
             "id": "Your identity provider has to confirm your sign-in. Please reload the page and try again.",
@@ -7402,9 +9523,9 @@
             "translation": "Maintenance mode"
         },
         {
-            "id": "Maintenance mode is enabled. Please wait until the app is ready again.",
-            "message": "Maintenance mode is enabled. Please wait until the app is ready again.",
-            "translation": "Maintenance mode is enabled. Please wait until the app is ready again."
+            "id": "The app is locked until an administrator enters the passphrase.",
+            "message": "The app is locked until an administrator enters the passphrase.",
+            "translation": ""
         },
         {
             "id": "Unlocking application. Please wait.",
@@ -7457,23 +9578,18 @@
             "translation": ""
         },
         {
-            "id": "Invalid page or search range.",
-            "message": "Invalid page or search range.",
+            "id": "Search with at most 300 characters and 16 sources.",
+            "message": "Search with at most 300 characters and 16 sources.",
+            "translation": ""
+        },
+        {
+            "id": "Offset must be 0 or more and length from 1 to 50000 characters.",
+            "message": "Offset must be 0 or more and length from 1 to 50000 characters.",
             "translation": ""
         },
         {
             "id": "Invalid folder ID.",
             "message": "Invalid folder ID.",
-            "translation": ""
-        },
-        {
-            "id": "Parent directory ID and name are required.",
-            "message": "Parent directory ID and name are required.",
-            "translation": ""
-        },
-        {
-            "id": "Invalid filing input.",
-            "message": "Invalid filing input.",
             "translation": ""
         },
         {
@@ -7487,8 +9603,8 @@
             "translation": ""
         },
         {
-            "id": "Invalid page range.",
-            "message": "Invalid page range.",
+            "id": "Offset must be from 0 to 1000000 and limit from 1 to 100.",
+            "message": "Offset must be from 0 to 1000000 and limit from 1 to 100.",
             "translation": ""
         },
         {
@@ -7537,9 +9653,19 @@
             "translation": ""
         },
         {
-            "id": "A public metadata ID is required.",
-            "message": "A public metadata ID is required.",
-            "translation": ""
+            "id": "{Label} is required.",
+            "message": "{Label} is required.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ]
         },
         {
             "id": "Invalid Tag type.",
@@ -7572,8 +9698,8 @@
             "translation": ""
         },
         {
-            "id": "Invalid note text range.",
-            "message": "Invalid note text range.",
+            "id": "Offset must be from 0 to 1000000 and length from 1 to 50000 characters.",
+            "message": "Offset must be from 0 to 1000000 and length from 1 to 50000 characters.",
             "translation": ""
         },
         {
@@ -7582,8 +9708,8 @@
             "translation": ""
         },
         {
-            "id": "Note title or body is too long.",
-            "message": "Note title or body is too long.",
+            "id": "The title can have up to 300 characters and the body up to 50000.",
+            "message": "The title can have up to 300 characters and the body up to 50000.",
             "translation": ""
         },
         {
@@ -7592,13 +9718,13 @@
             "translation": ""
         },
         {
-            "id": "MCP",
-            "message": "MCP",
+            "id": "Switch section",
+            "message": "Switch section",
             "translation": ""
         },
         {
-            "id": "Error",
-            "message": "Error",
+            "id": "MCP",
+            "message": "MCP",
             "translation": ""
         },
         {

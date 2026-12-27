@@ -69,12 +69,19 @@ func (qq *TagService) CreateAndAssignToFile(
 	return qq.AssignToFile(ctx, fileID, tagx.ID, spaceID)
 }
 
+// Delete unassigns the Tag from all files, including files in the Trash. Deleting a group also
+// deletes its Tags and removes the group from all document types.
 func (qq *TagService) Delete(ctx ctxx.Context, tagID int64) (string, error) {
 	tagx, err := qq.repository.TagByID(ctx, tagID)
 	if err != nil {
 		return "", err
 	}
 
+	if tagx.Type == tagtype.Group {
+		if err := qq.repository.DeleteGroupContent(ctx, tagID); err != nil {
+			return "", err
+		}
+	}
 	err = qq.repository.DeleteTag(ctx, tagID)
 	if err != nil {
 		return "", err
@@ -83,8 +90,8 @@ func (qq *TagService) Delete(ctx ctxx.Context, tagID int64) (string, error) {
 	return tagx.Name, nil
 }
 
-// DeleteUnused deletes a Tag only if no file has it assigned. Unlike Delete, it never removes
-// assignments to force the deletion.
+// DeleteUnused deletes a Tag only if no file has it assigned, and a group only if it is empty and
+// no document type uses it. Unlike Delete, it never removes assignments to force the deletion.
 func (qq *TagService) DeleteUnused(ctx ctxx.Context, tagID int64) (string, error) {
 	isAssigned, err := qq.repository.TagHasAssignments(ctx, tagID)
 	if err != nil {
@@ -93,6 +100,14 @@ func (qq *TagService) DeleteUnused(ctx ctxx.Context, tagID int64) (string, error
 	}
 	if isAssigned {
 		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Tag is still assigned to files.")
+	}
+	isGroupInUse, err := qq.repository.GroupIsInUse(ctx, tagID)
+	if err != nil {
+		log.Println(err)
+		return "", err
+	}
+	if isGroupInUse {
+		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Tag group is still in use.")
 	}
 	return qq.Delete(ctx, tagID)
 }

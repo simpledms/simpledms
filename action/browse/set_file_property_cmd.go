@@ -6,7 +6,6 @@ import (
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant/property"
-	"github.com/simpledms/simpledms/model/main/common/fieldtype"
 	propertymodel "github.com/simpledms/simpledms/model/tenant/property"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
@@ -56,10 +55,12 @@ func (qq *SetFilePropertyCmd) Handler(
 
 	propertyx := ctx.SpaceCtx().Space.QueryProperties().Where(property.ID(data.PropertyID)).OnlyX(ctx)
 	service := propertymodel.NewFilePropertyAssignmentService()
-	if propertyx.Type == fieldtype.Date && data.DateValue.IsZero() {
+	message := wx.NewSnackbarf("«%s» saved.", propertyx.Name)
+	if isFilePropertyCleared(propertyx.Type, req.PostForm) {
 		if _, _, err := service.Remove(ctx, filex.Data.ID, data.PropertyID); err != nil {
 			return err
 		}
+		message = wx.NewSnackbarf("«%s» removed.", propertyx.Name)
 	} else {
 		value, err := filePropertyValue(propertyx.Type, filePropertyValuesFromSet(data))
 		if err != nil {
@@ -73,7 +74,7 @@ func (qq *SetFilePropertyCmd) Handler(
 	rw.Header().Set("HX-Reswap", "none")
 	rw.Header().Set("HX-Trigger", event.FilePropertyUpdated.String())
 
-	rw.AddRenderables(wx.NewSnackbarf("«%s» saved.", propertyx.Name))
+	rw.AddRenderables(message)
 
 	return nil
 }

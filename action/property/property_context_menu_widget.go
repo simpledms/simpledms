@@ -4,6 +4,7 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/filepropertyassignment"
 	"github.com/simpledms/simpledms/ui/util"
 )
 
@@ -31,6 +32,17 @@ func (qq *PropertyContextMenuWidget) Widget(ctx ctxx.Context, propertyx *enttena
 		),
 	}
 
+	deleteConfirm := widget.Tf("Delete the field «%s»?", propertyx.Name)
+	fileCount := ctx.SpaceCtx().TTx.FilePropertyAssignment.Query().
+		Where(filepropertyassignment.PropertyID(propertyx.ID)).
+		CountX(ctx)
+	if fileCount > 0 {
+		deleteConfirm = widget.Tf(
+			"Delete the field «%s»? Its value will be removed from all files that use it (%d). "+
+				"This cannot be undone.",
+			propertyx.Name, fileCount,
+		)
+	}
 	deleteItem := &widget.MenuItem{
 		LeadingIcon: "delete",
 		Label:       widget.T("Delete"),
@@ -38,7 +50,7 @@ func (qq *PropertyContextMenuWidget) Widget(ctx ctxx.Context, propertyx *enttena
 			HxPost:    qq.actions.DeletePropertyCmd.Endpoint(),
 			HxSwap:    "none",
 			HxVals:    util.JSON(qq.actions.DeletePropertyCmd.Data(propertyx.ID)),
-			HxConfirm: widget.T("Delete this field?").String(ctx),
+			HxConfirm: deleteConfirm.String(ctx),
 		},
 	}
 

@@ -191,7 +191,7 @@ func (qq *FileListItemPartial) DirectoryListItemWithCounts(
 	}
 
 	icon := widget.NewIcon("folder")
-	headline := widget.T(filex.Name)
+	headline := widget.Tu(filex.Name)
 
 	// check if root dir
 	if filex.ParentID == 0 {
@@ -234,21 +234,21 @@ func (qq *FileListItemPartial) supportingTextDirectory(
 	}
 	hasChildren := false
 	if dirCount > 1 {
-		supportingTextArr = append(supportingTextArr, fmt.Sprintf("%d directories", dirCount))
+		supportingTextArr = append(supportingTextArr, widget.Tf("%d folders", dirCount).String(ctx))
 		hasChildren = true
 	} else if dirCount == 1 {
-		supportingTextArr = append(supportingTextArr, fmt.Sprintf("%d directory", dirCount))
+		supportingTextArr = append(supportingTextArr, widget.T("1 folder").String(ctx))
 		hasChildren = true
 	}
 	if fileCount > 1 {
-		supportingTextArr = append(supportingTextArr, fmt.Sprintf("%d files", fileCount))
+		supportingTextArr = append(supportingTextArr, widget.Tf("%d files", fileCount).String(ctx))
 		hasChildren = true
 	} else if fileCount == 1 {
-		supportingTextArr = append(supportingTextArr, fmt.Sprintf("%d file", fileCount))
+		supportingTextArr = append(supportingTextArr, widget.T("1 file").String(ctx))
 		hasChildren = true
 	}
 	if !hasChildren {
-		supportingTextArr = append(supportingTextArr, "Empty directory")
+		supportingTextArr = append(supportingTextArr, widget.T("Empty folder").String(ctx))
 	}
 
 	return strings.Join(supportingTextArr, ", ") // TODO add size?

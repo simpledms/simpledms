@@ -267,6 +267,30 @@ func (f FileVersionMutationRuleFunc) EvalMutation(ctx context.Context, m enttena
 	return Denyf("enttenant/privacy: unexpected mutation type %T, expect *enttenant.FileVersionMutation", m)
 }
 
+// The ObjectRemovalQueryRuleFunc type is an adapter to allow the use of ordinary
+// functions as a query rule.
+type ObjectRemovalQueryRuleFunc func(context.Context, *enttenant.ObjectRemovalQuery) error
+
+// EvalQuery return f(ctx, q).
+func (f ObjectRemovalQueryRuleFunc) EvalQuery(ctx context.Context, q enttenant.Query) error {
+	if q, ok := q.(*enttenant.ObjectRemovalQuery); ok {
+		return f(ctx, q)
+	}
+	return Denyf("enttenant/privacy: unexpected query type %T, expect *enttenant.ObjectRemovalQuery", q)
+}
+
+// The ObjectRemovalMutationRuleFunc type is an adapter to allow the use of ordinary
+// functions as a mutation rule.
+type ObjectRemovalMutationRuleFunc func(context.Context, *enttenant.ObjectRemovalMutation) error
+
+// EvalMutation calls f(ctx, m).
+func (f ObjectRemovalMutationRuleFunc) EvalMutation(ctx context.Context, m enttenant.Mutation) error {
+	if m, ok := m.(*enttenant.ObjectRemovalMutation); ok {
+		return f(ctx, m)
+	}
+	return Denyf("enttenant/privacy: unexpected mutation type %T, expect *enttenant.ObjectRemovalMutation", m)
+}
+
 // The PreviewConversionQueryRuleFunc type is an adapter to allow the use of ordinary
 // functions as a query rule.
 type PreviewConversionQueryRuleFunc func(context.Context, *enttenant.PreviewConversionQuery) error
@@ -568,6 +592,8 @@ func queryFilter(q enttenant.Query) (Filter, error) {
 		return q.Filter(), nil
 	case *enttenant.FileVersionQuery:
 		return q.Filter(), nil
+	case *enttenant.ObjectRemovalQuery:
+		return q.Filter(), nil
 	case *enttenant.PreviewConversionQuery:
 		return q.Filter(), nil
 	case *enttenant.PropertyQuery:
@@ -608,6 +634,8 @@ func mutationFilter(m enttenant.Mutation) (Filter, error) {
 	case *enttenant.FilePropertyAssignmentMutation:
 		return m.Filter(), nil
 	case *enttenant.FileVersionMutation:
+		return m.Filter(), nil
+	case *enttenant.ObjectRemovalMutation:
 		return m.Filter(), nil
 	case *enttenant.PreviewConversionMutation:
 		return m.Filter(), nil

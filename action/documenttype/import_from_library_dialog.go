@@ -57,8 +57,8 @@ func (qq *ImportFromLibraryDialog) Form(
 	if service.SpaceHasMetadata(ctx) {
 		return autil.WrapWidget(
 			widget.T("Import from library"),
-			widget.T("Import"),
-			widget.T("Import is only available for empty Spaces."),
+			nil,
+			widget.T("Import is only available for Spaces without document types, tags, and fields.").SetWrap(),
 			wrapper,
 			widget.DialogLayoutDefault,
 		)

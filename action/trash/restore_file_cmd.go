@@ -1,16 +1,19 @@
 package trash
 
 import (
+	"log"
 	"net/http"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/ui/uix/event"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -66,15 +69,17 @@ func (qq *RestoreFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 		return e.NewHTTPErrorf(http.StatusBadRequest, "File is not deleted.")
 	}
 
-	parentExists := false
-	if filex.ParentID != 0 {
-		parentExists = ctx.TenantCtx().TTx.File.Query().
-			Where(
-				file.ID(filex.ParentID),
-				file.SpaceID(ctx.SpaceCtx().Space.ID),
-			).
-			ExistX(ctx)
+	parentx, err := ctx.TenantCtx().TTx.File.Query().
+		Where(
+			file.ID(filex.ParentID),
+			file.SpaceID(ctx.SpaceCtx().Space.ID),
+		).
+		Only(ctx)
+	if err != nil && !enttenant.IsNotFound(err) {
+		log.Println(err)
+		return err
 	}
+	parentExists := err == nil
 
 	update := filex.Update().
 		ClearDeletedAt().
@@ -86,13 +91,27 @@ func (qq *RestoreFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 			SetParentID(ctx.SpaceCtx().SpaceRootDir().ID)
 	}
 
-	update.SaveX(ctx)
+	filex = update.SaveX(ctx)
 
-	if !parentExists {
-		rw.AddRenderables(widget.NewSnackbarf("The original parent folder is missing. Restored to Inbox."))
-	} else {
-		rw.AddRenderables(widget.NewSnackbarf("File restored."))
+	tenantID, spaceID, fileID := ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, data.FileID
+	var snackbar *widget.Snackbar
+	action := &widget.Link{
+		Href:  route.Inbox(tenantID, spaceID, fileID),
+		Child: widget.T("Open file"),
 	}
+	switch {
+	case !parentExists:
+		snackbar = widget.NewSnackbarf("The original parent folder is missing. Restored to Inbox.")
+	case filex.IsInInbox:
+		snackbar = widget.NewSnackbarf("«%s» restored to the Inbox.", filex.Name)
+	case parentx.IsRootDir:
+		snackbar = widget.NewSnackbarf("«%s» restored.", filex.Name)
+		action.Href = route.BrowseFile(tenantID, spaceID, parentx.PublicID.String(), fileID)
+	default:
+		snackbar = widget.NewSnackbarf("«%s» restored to «%s».", filex.Name, parentx.Name)
+		action.Href = route.BrowseFile(tenantID, spaceID, parentx.PublicID.String(), fileID)
+	}
+	rw.AddRenderables(snackbar.WithAction(action))
 
 	rw.Header().Set("HX-Trigger", event.FileRestored.String())
 	return nil

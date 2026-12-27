@@ -290,7 +290,7 @@ func TestSSOUserCreationUsesUserInfoAndBrowserLanguage(t *testing.T) {
 		t.Fatalf("expected name and language, got %+v", accountx)
 	}
 
-	// Neither a missing name nor a language without translation of the account keeps users out.
+	// Neither a missing name nor a language without translation keeps users out.
 	organization.provider.userInfo = nil
 	browser = newSSOTestBrowser(t, organization.harness)
 	callback = organization.provider.authorize(
@@ -298,7 +298,7 @@ func TestSSOUserCreationUsesUserInfoAndBrowserLanguage(t *testing.T) {
 		ssoClaims("nameless", "nameless@example.com"),
 	)
 	req = httptest.NewRequest(http.MethodGet, strings.TrimPrefix(callback, ssoTestOrigin), nil)
-	req.Header.Set("Accept-Language", "fr")
+	req.Header.Set("Accept-Language", "es")
 	requireSSODashboard(t, browser.do(req).Header().Get("Location"))
 	if got := organization.accounts("nameless@example.com")[0].Language; got != language.English {
 		t.Fatalf("expected English for a language accounts cannot use, got %s", got)

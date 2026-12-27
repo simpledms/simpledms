@@ -15,6 +15,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/filepropertyassignment"
 	"github.com/simpledms/simpledms/db/enttenant/filesearch"
 	"github.com/simpledms/simpledms/db/enttenant/fileversion"
+	"github.com/simpledms/simpledms/db/enttenant/objectremoval"
 	"github.com/simpledms/simpledms/db/enttenant/predicate"
 	enttenantpreviewconversion "github.com/simpledms/simpledms/db/enttenant/previewconversion"
 	"github.com/simpledms/simpledms/db/enttenant/property"
@@ -272,6 +273,33 @@ func (f TraverseFileVersion) Traverse(ctx context.Context, q enttenant.Query) er
 		return f(ctx, q)
 	}
 	return fmt.Errorf("unexpected query type %T. expect *enttenant.FileVersionQuery", q)
+}
+
+// The ObjectRemovalFunc type is an adapter to allow the use of ordinary function as a Querier.
+type ObjectRemovalFunc func(context.Context, *enttenant.ObjectRemovalQuery) (enttenant.Value, error)
+
+// Query calls f(ctx, q).
+func (f ObjectRemovalFunc) Query(ctx context.Context, q enttenant.Query) (enttenant.Value, error) {
+	if q, ok := q.(*enttenant.ObjectRemovalQuery); ok {
+		return f(ctx, q)
+	}
+	return nil, fmt.Errorf("unexpected query type %T. expect *enttenant.ObjectRemovalQuery", q)
+}
+
+// The TraverseObjectRemoval type is an adapter to allow the use of ordinary function as Traverser.
+type TraverseObjectRemoval func(context.Context, *enttenant.ObjectRemovalQuery) error
+
+// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
+func (f TraverseObjectRemoval) Intercept(next enttenant.Querier) enttenant.Querier {
+	return next
+}
+
+// Traverse calls f(ctx, q).
+func (f TraverseObjectRemoval) Traverse(ctx context.Context, q enttenant.Query) error {
+	if q, ok := q.(*enttenant.ObjectRemovalQuery); ok {
+		return f(ctx, q)
+	}
+	return fmt.Errorf("unexpected query type %T. expect *enttenant.ObjectRemovalQuery", q)
 }
 
 // The PreviewConversionFunc type is an adapter to allow the use of ordinary function as a Querier.
@@ -588,6 +616,8 @@ func NewQuery(q enttenant.Query) (Query, error) {
 		return &query[*enttenant.FileSearchQuery, predicate.FileSearch, filesearch.OrderOption]{typ: enttenant.TypeFileSearch, tq: q}, nil
 	case *enttenant.FileVersionQuery:
 		return &query[*enttenant.FileVersionQuery, predicate.FileVersion, fileversion.OrderOption]{typ: enttenant.TypeFileVersion, tq: q}, nil
+	case *enttenant.ObjectRemovalQuery:
+		return &query[*enttenant.ObjectRemovalQuery, predicate.ObjectRemoval, objectremoval.OrderOption]{typ: enttenant.TypeObjectRemoval, tq: q}, nil
 	case *enttenant.PreviewConversionQuery:
 		return &query[*enttenant.PreviewConversionQuery, predicate.PreviewConversion, enttenantpreviewconversion.OrderOption]{typ: enttenant.TypePreviewConversion, tq: q}, nil
 	case *enttenant.PropertyQuery:

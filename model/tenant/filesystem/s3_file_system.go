@@ -90,6 +90,10 @@ func (qq *S3FileSystem) AccountFileConversion() *AccountFileConversion {
 	return NewAccountFileConversion(qq)
 }
 
+func (qq *S3FileSystem) PermanentFileDeletion() *PermanentFileDeletion {
+	return NewPermanentFileDeletion(qq)
+}
+
 func (qq *S3FileSystem) TenantUsageBytes(ctx ctxx.Context) (int64, int64, error) {
 	return qq.storageQuota.TenantUsageBytes(ctx)
 }
@@ -439,7 +443,7 @@ func (qq *S3FileSystem) prepareFileUploadWithSource(
 		return nil, err
 	}
 	if checkExisting {
-		err := qq.ensureFileDoesNotExistInFolderMode(ctx, meta.originalFilename, parentDirFileID, isInInbox)
+		err := qq.ensureFilenameIsAvailable(ctx, meta.originalFilename, parentDirFileID, isInInbox)
 		if err != nil {
 			return nil, err
 		}
@@ -477,7 +481,7 @@ func (qq *S3FileSystem) PrepareFileVersionUpload(
 	}
 	// a new version may keep the name of the file it replaces
 	if meta.originalFilename != filex.Name {
-		err = qq.ensureFileDoesNotExistInFolderMode(ctx, meta.originalFilename, filex.ParentID, filex.IsInInbox)
+		err = qq.ensureFilenameIsAvailable(ctx, meta.originalFilename, filex.ParentID, filex.IsInInbox)
 		if err != nil {
 			return nil, err
 		}
@@ -498,7 +502,7 @@ func (qq *S3FileSystem) PrepareFileVersionUpload(
 func (qq *S3FileSystem) prepareUploadMetadata(ctx ctxx.Context, originalFilename string) (*uploadMetadata, error) {
 	if filepath.Clean(originalFilename) != originalFilename || !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
+		return nil, NewFilenameError()
 	}
 
 	tmpStoragePrefix := pathx.S3TemporaryStoragePrefix(ctx.TenantCtx().TenantID)
@@ -623,13 +627,15 @@ func (qq *S3FileSystem) createStoredFileForPreparedUpload(
 	return prepared, nil
 }
 
-func (qq *S3FileSystem) ensureFileDoesNotExistInFolderMode(
+func (qq *S3FileSystem) ensureFilenameIsAvailable(
 	ctx ctxx.Context,
 	filename string,
 	parentDirFileID int64,
 	isInInbox bool,
 ) error {
-	if !ctx.SpaceCtx().Space.IsFolderMode {
+	// A name is unique per folder. Spaces without folder mode keep all files in the root folder and
+	// allow repeated names only in the Inbox.
+	if isInInbox && !ctx.SpaceCtx().Space.IsFolderMode {
 		return nil
 	}
 
@@ -637,7 +643,7 @@ func (qq *S3FileSystem) ensureFileDoesNotExistInFolderMode(
 		Where(file.Name(filename), file.ParentID(parentDirFileID), file.IsInInbox(isInInbox)).
 		ExistX(ctx)
 	if fileExists {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "File already exists.")
+		return newNameTakenError(filename)
 	}
 
 	return nil
@@ -1179,7 +1185,7 @@ func (qq *S3FileSystem) saveFile(
 	originalFilename = filepath.Clean(originalFilename)
 	if !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
-		return nil, "", savedFileResult{}, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
+		return nil, "", savedFileResult{}, NewFilenameError()
 	}
 
 	fileExtension := filepath.Ext(originalFilename)
@@ -1441,7 +1447,7 @@ func (qq *S3FileSystem) PrepareTemporaryAccountUploadWithSource(
 	originalFilename = filepath.Clean(originalFilename)
 	if !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
+		return nil, NewFilenameError()
 	}
 
 	storageFilenameWithoutExt := fmt.Sprintf("%s-%06d", uploadToken, fileIndex)

@@ -19,6 +19,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/filepropertyassignment"
 	"github.com/simpledms/simpledms/db/enttenant/filesearch"
 	"github.com/simpledms/simpledms/db/enttenant/fileversion"
+	"github.com/simpledms/simpledms/db/enttenant/objectremoval"
 
 	enttenantpreviewconversion "github.com/simpledms/simpledms/db/enttenant/previewconversion"
 	"github.com/simpledms/simpledms/db/enttenant/property"
@@ -99,6 +100,7 @@ func checkColumn(t, c string) error {
 			filepropertyassignment.Table:     filepropertyassignment.ValidColumn,
 			filesearch.Table:                 filesearch.ValidColumn,
 			fileversion.Table:                fileversion.ValidColumn,
+			objectremoval.Table:              objectremoval.ValidColumn,
 			enttenantpreviewconversion.Table: enttenantpreviewconversion.ValidColumn,
 			property.Table:                   property.ValidColumn,
 			resolvedtagassignment.Table:      resolvedtagassignment.ValidColumn,

@@ -63,10 +63,13 @@ func (qq *FileVersionFromInboxDialog) Widget(
 	var formChildren []widget.IWidget
 
 	formChildren = append(formChildren,
+		widget.NewBody(
+			widget.BodyTypeMd, widget.T("The file is renamed to the name of the Inbox file."),
+		),
 		&widget.Checkbox{
 			Name: "ConfirmWarning",
-			Label: widget.T("I understand that the Inbox file's metadata (document type, tags, fields) " +
-				"will be lost when merged. Notes and their history will be preserved."),
+			Label: widget.T("I understand that the document type, tags, fields and older versions " +
+				"of the Inbox file will be deleted. Its notes will be kept."),
 			IsRequired: true,
 		},
 	)

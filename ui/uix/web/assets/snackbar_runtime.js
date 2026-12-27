@@ -76,25 +76,38 @@
 		return closeSnackbar;
 	};
 
-	// TODO not a nice solution, refactor, used only for passkeys integration
+	// Shows a message of the browser, such as a failed request; duplicates the markup of
+	// snackbar.gohtml.
 	window.simpledmsShowClientSnackbar = function(message, options) {
 		if (!message) {
 			return;
 		}
 
 		var opts = options || {};
+		var isError = opts.isError === true;
 		var wrapper = document.createElement("div");
 		wrapper.id = opts.id || ("simpledms-client-snackbar-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 
 		var snackbar = document.createElement("div");
 		snackbar.setAttribute("popover", "manual");
-		snackbar.className = "js-snackbar bottom-24 flex top-auto group mx-auto left-4 right-4 max-w-md bg-inverse-surface drop-shadow rounded-xs p-0 hover:cursor-pointer";
+		snackbar.setAttribute("role", isError ? "alert" : "status");
+		snackbar.className = "js-snackbar bottom-24 flex top-auto group mx-auto left-4 right-4 max-w-md drop-shadow rounded-xs p-0 hover:cursor-pointer " +
+			(isError ? "bg-error-container" : "bg-inverse-surface");
 
 		var inner = document.createElement("div");
-		inner.className = "state-layer-inverse-primary flex min-h-12 max-h-[4.25rem] items-center justify-center gap-x-4 px-4";
+		inner.className = "flex min-h-12 items-center justify-center gap-x-4 px-4 py-3.5 " +
+			(isError ? "state-layer-on-error-container text-on-error-container" : "state-layer-inverse-primary text-inverse-on-surface");
+
+		if (isError) {
+			var icon = document.createElement("i");
+			icon.setAttribute("aria-hidden", "true");
+			icon.className = "material-symbols-outlined size-6 shrink-0";
+			icon.textContent = "error";
+			inner.appendChild(icon);
+		}
 
 		var text = document.createElement("div");
-		text.className = "text-inverse-on-surface body-md group-hover:text-inverse-primary";
+		text.className = "body-md" + (isError ? "" : " group-hover:text-inverse-primary");
 		text.textContent = message;
 
 		inner.appendChild(text);
@@ -107,8 +120,49 @@
 		}
 		target.appendChild(wrapper);
 
-		return window.simpledmsMountSnackbar(wrapper, opts.autoDismissTimeoutInMs || 5000);
+		return window.simpledmsMountSnackbar(
+			wrapper,
+			opts.autoDismissTimeoutInMs || (isError ? 10000 : 5000),
+		);
 	};
+
+	// A redirect or refresh replaces the page before the snackbar of the response can be shown,
+	// so the next page shows it instead.
+	var pendingSnackbarKey = "simpledms:pending-snackbar";
+
+	document.addEventListener("htmx:beforeOnLoad", function(event) {
+		var xhr = event.detail.xhr;
+		if (!xhr.getResponseHeader("HX-Redirect") && !xhr.getResponseHeader("HX-Refresh")) {
+			return;
+		}
+		var snackbar = new DOMParser()
+			.parseFromString(xhr.responseText, "text/html")
+			.querySelector(".js-snackbar");
+		var text = snackbar && snackbar.querySelector(".body-md");
+		if (!text) {
+			return;
+		}
+		try {
+			sessionStorage.setItem(pendingSnackbarKey, JSON.stringify({
+				message: text.textContent.trim(),
+				isError: snackbar.getAttribute("role") === "alert",
+			}));
+		} catch (err) {
+			console.warn("could not keep the message for the next page", err);
+		}
+	});
+
+	document.addEventListener("DOMContentLoaded", function() {
+		try {
+			var pending = JSON.parse(sessionStorage.getItem(pendingSnackbarKey) || "null");
+			sessionStorage.removeItem(pendingSnackbarKey);
+			if (pending) {
+				window.simpledmsShowClientSnackbar(pending.message, { isError: pending.isError });
+			}
+		} catch (err) {
+			console.warn("could not show the message of the previous page", err);
+		}
+	});
 
 	async function copyTextToClipboard(value) {
 		if (navigator.clipboard && window.isSecureContext) {
@@ -125,7 +179,8 @@
 		textarea.setAttribute("readonly", "readonly");
 		textarea.style.position = "fixed";
 		textarea.style.opacity = "0";
-		document.body.appendChild(textarea);
+		// Everything outside of an open modal dialog is inert and cannot be selected.
+		snackbarTarget().appendChild(textarea);
 		textarea.select();
 		var copied = document.execCommand("copy");
 		textarea.remove();
@@ -138,7 +193,7 @@
 		copyTextToClipboard(value).then(function() {
 			window.simpledmsShowClientSnackbar(copiedMessage);
 		}).catch(function() {
-			window.simpledmsShowClientSnackbar(failedMessage);
+			window.simpledmsShowClientSnackbar(failedMessage, { isError: true });
 		});
 	};
 })();

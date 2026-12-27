@@ -126,6 +126,18 @@ func (qq *mcpFixture) browserAt(
 	return rr
 }
 
+// get returns the page at the URL.
+func (qq *mcpFixture) get(pageURL string) string {
+	req := httptest.NewRequest(http.MethodGet, pageURL, nil)
+	req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: qq.session})
+	rr := httptest.NewRecorder()
+	qq.h.router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusOK {
+		return rr.Result().Status + " " + rr.Header().Get("Location")
+	}
+	return rr.Body.String()
+}
+
 type mcpRoundTripFunc func(*http.Request) (*http.Response, error)
 
 func (fn mcpRoundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {

@@ -10,9 +10,11 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/common/plan"
+	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -68,19 +70,32 @@ func (qq *ChangeOrganizationPlanDialog) FormHandler(rw httpx.ResponseWriter, req
 		selectedPlan = plan.Pro
 	}
 
+	quota := filesystem.NewStorageQuota(true)
+	facts := []widget.IWidget{
+		widget.Tf(
+			"Pro includes %s of storage per user, Unlimited %s for the whole organization.",
+			fileutil.FormatSize(quota.LimitBytesForPlan(plan.Pro, 1)),
+			fileutil.FormatSize(quota.LimitBytesForPlan(plan.Unlimited, 1)),
+		).SetWrap(),
+	}
+	if ctx.TenantCtx().Tenant.Plan == plan.Trial {
+		facts = append(facts, widget.T("You cannot switch back to the Trial afterwards.").SetWrap())
+	}
+
 	form := &widget.Form{
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost: qq.actions.ChangeOrganizationPlanCmd.TenantEndpoint(ctx.TenantCtx().TenantID),
 			HxSwap: "none",
 		},
-		Children: []widget.IWidget{
+		Children: append(
+			facts,
 			widget.NewFormFields(ctx, &ChangeOrganizationPlanFormData{Plan: selectedPlan}),
-		},
+		),
 	}
 
 	return qq.infra.Renderer().Render(rw, ctx, autil.WrapWidget(
 		widget.T("Change plan"),
-		widget.T("Save"),
+		widget.T("Change plan"),
 		form,
 		actionx.ResponseWrapper(req.URL.Query().Get("wrapper")),
 		widget.DialogLayoutDefault,

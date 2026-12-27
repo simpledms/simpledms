@@ -58,7 +58,7 @@ func (qq *UnassignUserFromSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 	if ctx.SpaceCtx().UserRoleInSpace() != spacerole.Owner {
 		return e.NewHTTPErrorf(
 			http.StatusForbidden,
-			"You are not allowed to assign users to Spaces because you aren't the owner.",
+			"You are not allowed to unassign users from Spaces because you aren't the owner.",
 		)
 	}
 

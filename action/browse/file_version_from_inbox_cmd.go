@@ -48,11 +48,14 @@ func (qq *FileVersionFromInboxCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 	}
 
 	if !data.ConfirmWarning {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Please confirm that the source file metadata will be lost.")
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Please confirm that data of the Inbox file will be deleted.",
+		)
 	}
 
-	if data.TargetFileID == "" || data.SourceFileID == "" {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Source and target files are required.")
+	if data.SourceFileID == "" {
+		return e.NewHTTPErrorf(http.StatusBadRequest, "Please select a file.")
 	}
 
 	sourceFile, err := qq.actions.FileVersionFromInboxListPartial.findInboxFile(ctx, data.SourceFileID)
@@ -66,14 +69,14 @@ func (qq *FileVersionFromInboxCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 		return err
 	}
 
-	_, err = qq.service.MergeFromInbox(ctx, sourceFile, targetFile.Data)
+	mergedFile, err := qq.service.MergeFromInbox(ctx, sourceFile, targetFile.Data)
 	if err != nil {
 		log.Println(err)
 		return err
 	}
 
 	rw.AddRenderables(
-		wx.NewSnackbarf("Added new version from Inbox."),
+		wx.NewSnackbarf("New version of «%s» added from the Inbox.", mergedFile.Name),
 	)
 
 	// A merge changes the selection and preview together; one parent query owns the refresh.

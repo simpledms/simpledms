@@ -13,6 +13,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/documenttype"
+	"github.com/simpledms/simpledms/model/tenant/library"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/uix/route"
@@ -86,6 +87,26 @@ func (qq *DocumentTypesListPartial) Widget(ctx ctxx.Context, selectedTypeID int6
 	}
 
 	if len(items) == 0 {
+		emptyStateActions := []widget.IWidget{
+			&widget.Button{
+				Icon:  widget.NewIcon("add"),
+				Label: widget.T("Create document type"),
+				HTMXAttrs: qq.actions.CreateCmd.ModalLinkAttrs(
+					qq.actions.CreateCmd.Data(""),
+					"",
+				),
+			},
+		}
+		if !library.NewService().SpaceHasMetadata(ctx) {
+			emptyStateActions = append(emptyStateActions, &widget.Button{
+				Icon:  widget.NewIcon("download"),
+				Label: widget.T("Import from library"),
+				HTMXAttrs: qq.actions.ImportFromLibraryDialog.ModalLinkAttrs(
+					qq.actions.ImportFromLibraryDialog.Data(),
+					"",
+				),
+			})
+		}
 		return &widget.Container{
 			Widget: widget.Widget[widget.Container]{
 				ID: id,
@@ -93,16 +114,7 @@ func (qq *DocumentTypesListPartial) Widget(ctx ctxx.Context, selectedTypeID int6
 			Child: &widget.EmptyState{
 				Icon:     widget.NewIcon("category"),
 				Headline: widget.T("No document types available yet."),
-				Actions: []widget.IWidget{
-					&widget.Button{
-						Icon:  widget.NewIcon("add"),
-						Label: widget.T("Create document type"),
-						HTMXAttrs: qq.actions.CreateCmd.ModalLinkAttrs(
-							qq.actions.CreateCmd.Data(""),
-							"",
-						),
-					},
-				},
+				Actions:  emptyStateActions,
 			},
 			HTMXAttrs: htmxAttrs,
 		}

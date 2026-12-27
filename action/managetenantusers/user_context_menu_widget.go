@@ -5,6 +5,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/ui/util"
 )
 
@@ -28,23 +29,29 @@ func (qq *UserContextMenuWidget) Widget(
 		return nil
 	}
 	isOwnUser := userx.AccountID == ctx.MainCtx().Account.ID
-	if isOwnUser && !isLinkedToSSO {
-		return nil
-	}
 
 	// Member accounts are only removed from this organization; accounts owned by it are deleted.
 	icon := "person_remove"
 	label := widget.T("Remove")
-	hxConfirm := widget.T("Remove this user from the organization?").String(ctx)
+	hxConfirm := widget.Tf(
+		"Remove «%s» from the organization?", usermodel.NewUser(userx).Name(),
+	).String(ctx)
 	if isOwningTenantAssignment {
 		icon = "delete"
 		label = widget.T("Delete")
-		hxConfirm = widget.T(
-			"Remove this user from the organization and delete their account globally?",
+		hxConfirm = widget.Tf(
+			"Remove «%s» from the organization and delete their account globally?",
+			usermodel.NewUser(userx).Name(),
 		).String(ctx)
 	}
 
-	var items []*widget.MenuItem
+	items := []*widget.MenuItem{{
+		LeadingIcon: "edit",
+		Label:       widget.T("Edit"),
+		HTMXAttrs: qq.actions.EditUserCmd.ModalLinkAttrs(
+			qq.actions.EditUserCmd.Data(userx), "",
+		),
+	}}
 	if isLinkedToSSO {
 		items = append(items, &widget.MenuItem{
 			LeadingIcon: "link_off",

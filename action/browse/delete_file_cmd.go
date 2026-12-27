@@ -56,7 +56,7 @@ func (qq *DeleteFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 	// and harder to undo
 	if filex.IsDirectory && len(filex.Edges.Children) > 0 {
 		log.Println("Folder not empty")
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Folder isn't empty.")
+		return e.NewHTTPErrorf(http.StatusBadRequest, "The folder isn't empty. Move or delete its contents first.")
 	}
 
 	filex = filex.Update().

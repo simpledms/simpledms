@@ -49,14 +49,17 @@ func (qq *UsersOfSpaceListPartial) Widget(ctx ctxx.Context, state *UsersOfSpaceL
 	for _, assignment := range spaceAssignments {
 		leading := widget.NewIcon("person")
 		if assignment.Role == spacerole.Owner {
-			// TODO add tooltip...
 			leading = widget.NewIcon("manage_accounts")
 		}
 		userm := usermodel.NewUser(assignment.Edges.User)
+		supportingText := widget.T(assignment.Role.String())
+		if userm.NameSecondLine() != "" {
+			supportingText = widget.Tf("%s · %s", widget.Tu(userm.NameSecondLine()), supportingText)
+		}
 		listItems = append(listItems, &widget.ListItem{
 			Leading:        leading,
 			Headline:       widget.Tu(userm.Name()),
-			SupportingText: widget.Tu(userm.NameSecondLine()),
+			SupportingText: supportingText,
 			ContextMenu:    NewUserAssignmentContextMenuWidget(qq.actions).Widget(ctx, assignment),
 		})
 	}

@@ -29,6 +29,17 @@ func (qq *IconButton) HasMenu() bool {
 	return hasMenu
 }
 
+// GetAccessibleName prevents that screen readers announce the name of the icon.
+func (qq *IconButton) GetAccessibleName() *Text {
+	if qq.Label != nil {
+		return qq.Label
+	}
+	if qq.Tooltip == nil && qq.HasMenu() {
+		return T("Actions")
+	}
+	return qq.Tooltip
+}
+
 func (qq *IconButton) GetPopoverTarget() string {
 	if qq.PopoverTarget != "" {
 		return qq.PopoverTarget

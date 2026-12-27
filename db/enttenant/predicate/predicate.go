@@ -27,6 +27,9 @@ type FileSearch func(*sql.Selector)
 // FileVersion is the predicate function for fileversion builders.
 type FileVersion func(*sql.Selector)
 
+// ObjectRemoval is the predicate function for objectremoval builders.
+type ObjectRemoval func(*sql.Selector)
+
 // PreviewConversion is the predicate function for enttenantpreviewconversion builders.
 type PreviewConversion func(*sql.Selector)
 

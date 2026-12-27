@@ -19,6 +19,7 @@
     {{ $ctx := .GetContext }}
 
 	{{ if eq .Type "file" }}
+		<div class="w-full">
 		<div class="rounded-xs px-4 py-3 min-h-14 outline outline-1 outline-outline -outline-offset-1
 					focus-within:outline-primary focus-within:outline-2 focus-within:-outline-offset-2 mt-1.5 w-full">
 			<label class="block body-sm text-on-surface-variant mb-2">{{ render $ctx .Label }}</label>
@@ -27,12 +28,15 @@
 					{{ if ne .GetID "" }}id="{{ .GetID }}"{{ end }}
 					name="{{ .Name }}"
 					type="file"
+					{{ if .SupportingText }}aria-describedby="{{ .GetID }}-supporting-text"{{ end }}
 					{{ if .IsRequired }}required{{ end }}
 					{{ if .HasAutofocus }}autofocus{{ end }}
 					class="block w-full body-md text-on-surface file:mr-3 file:rounded-full file:border-0
 							file:bg-secondary-container file:px-4 file:py-2 file:text-on-secondary-container
 							file:label-large"
 			/>
+		</div>
+		{{ template "textFieldSupportingText" . }}
 		</div>
 	{{ else }}
 		{{/* offset is used to prevent that outline is cut off with overflow:scroll, for example in forms;
@@ -47,7 +51,7 @@
 
 			{{- with .LeadingIcon }}
 				<div class="absolute left-0 h-full text-on-surface-variant has-[:disabled]:text-on-surface/[0.38]">
-					<i class="material-symbols-outlined size-6">{{ render $ctx . }}</i>
+					<i aria-hidden="true" class="material-symbols-outlined size-6">{{ render $ctx . }}</i>
 				</div>
 			{{- end }}
 
@@ -99,9 +103,15 @@
             {{/* !!! IMPORTANT duplicated in FormFields !!! */}}
 			</label>
 		</div>
-		{{- with .SupportingText }}
-			<div id="{{ $.GetID }}-supporting-text" class="body-sm text-on-surface-variant px-4 pt-1">{{ render $ctx . }}</div>
-		{{- end }}
+		{{ template "textFieldSupportingText" . }}
 		</div>
 	{{ end }}
 {{ end }}
+
+{{- define "textFieldSupportingText" }}
+	{{- if .SupportingText }}
+		<div id="{{ .GetID }}-supporting-text" class="body-sm text-on-surface-variant px-4 pt-1">
+			{{- render .GetContext .SupportingText -}}
+		</div>
+	{{- end }}
+{{- end }}

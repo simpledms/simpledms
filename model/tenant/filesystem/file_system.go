@@ -94,7 +94,7 @@ func (qq *FileSystem) MakeDir(ctx ctxx.Context, parentDirID string, newDirName s
 	if newDirName == "." || filepath.Clean(newDirName) != newDirName ||
 		!filenamex.IsAllowed(newDirName) {
 		log.Println("filename is not allowed", newDirName)
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "The provided filename is not allowed.")
+		return nil, NewFilenameError()
 	}
 
 	parentDir, err := ctx.TenantCtx().TTx.File.Query().Where(
@@ -117,7 +117,7 @@ func (qq *FileSystem) MakeDir(ctx ctxx.Context, parentDirID string, newDirName s
 	}
 	if exists {
 		log.Println("duplicate file", newDirName)
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "A folder with this name already exists.")
+		return nil, newNameTakenError(newDirName)
 	}
 
 	// FIXME handle transaction or let indexer handle such situations?
@@ -154,7 +154,7 @@ func (qq *FileSystem) Move(
 	}
 	if newFilename != "" && (newFilename == "." ||
 		filepath.Clean(newFilename) != newFilename || !filenamex.IsAllowed(newFilename)) {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
+		return nil, NewFilenameError()
 	}
 	if filex.Data.ID == destDir.Data.ID {
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Cannot move a folder into itself.")
@@ -162,7 +162,7 @@ func (qq *FileSystem) Move(
 	// Inbox files may already reference the destination folder; filing them still
 	// changes their lifecycle even when no parent change is necessary.
 	if filex.Data.ParentID == destDir.Data.ID && !filex.Data.IsInInbox && dirNameToCreate == "" {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Destination is current location.")
+		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "This is already the current location.")
 	}
 
 	if dirNameToCreate != "" {
@@ -202,36 +202,41 @@ func (qq *FileSystem) Move(
 	filexx, err := fileUpdate.Save(ctx)
 	if err != nil {
 		log.Println(err)
+		if enttenant.IsConstraintError(err) {
+			if newFilename == "" {
+				newFilename = filex.Data.Name
+			}
+			return nil, newNameTakenError(newFilename)
+		}
 		return nil, err
 	}
-	filex = filemodel.NewFile(filexx)
 
-	// FIXME is overwrite automatically prevented by unique constraint? impl test
-	return filex, nil
+	return filemodel.NewFile(filexx), nil
 }
 
 func (qq *FileSystem) Rename(ctx ctxx.Context, filex *filemodel.File, newFilename string) (*filemodel.File, error) {
 	// TODO block in non folder mode?
 
 	if newFilename == "" {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "New filename is empty.")
+		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Please enter a name.")
 	}
 	if newFilename == "." || filepath.Clean(newFilename) != newFilename ||
 		!filenamex.IsAllowed(newFilename) {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
+		return nil, NewFilenameError()
 	}
 	if filex.Data.Name == newFilename {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "New filename is the same as old.")
+		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "The name has not changed.")
 	}
 
 	// returns new pointer, thus must be returned to caller
 	filexx, err := filex.Data.Update().SetName(newFilename).Save(ctx)
 	if err != nil {
 		log.Println(err)
+		if enttenant.IsConstraintError(err) {
+			return nil, newNameTakenError(newFilename)
+		}
 		return nil, err
 	}
-	filex = filemodel.NewFile(filexx)
 
-	// FIXME is overwrite automatically prevented by unique constraint? impl test
-	return filex, nil
+	return filemodel.NewFile(filexx), nil
 }

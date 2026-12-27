@@ -2,6 +2,7 @@ package browse
 
 import (
 	"archive/zip"
+	"errors"
 	"io"
 	"log"
 	"math"
@@ -240,7 +241,7 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 	}
 
 	if hasErr {
-		rw.AddRenderables(widget.NewSnackbarf("Could not extract all files from archive.").SetIsError(true))
+		rw.AddRenderables(widget.NewSnackbarf("The archive could not be unzipped. No files were added.").SetIsError(true))
 
 		for _, entry := range preparedEntries {
 			cleanup := entry.result != nil
@@ -260,7 +261,7 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 
 			for _, entry := range preparedEntries {
 				if entry.result == nil {
-					return nil, e.NewHTTPErrorf(http.StatusInternalServerError, "Could not extract all files from archive.")
+					return nil, e.NewHTTPErrorf(http.StatusInternalServerError, "The archive could not be unzipped. No files were added.")
 				}
 				err := qq.infra.FileSystem().FinalizePreparedUploadWithoutMime(writeCtx, entry.prepared, entry.result)
 				if err != nil {
@@ -275,17 +276,21 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 				cleanup := entry.result != nil
 				qq.infra.FileSystem().HandlePreparedUploadFailure(ctx.SpaceCtx(), entry.prepared, nil, cleanup)
 			}
-			hasErr = true
+			if _, isHTTPError := errors.AsType[*e.HTTPError](err); isHTTPError {
+				return err
+			}
+			return e.NewHTTPErrorf(
+				http.StatusInternalServerError,
+				"The archive could not be unzipped. No files were added.",
+			)
 		}
-		if !hasErr {
-			for _, entry := range preparedEntries {
-				if _, err := qq.infra.FileSystem().UpdateMimeTypeAfterFinalization(
-					ctx.SpaceCtx(),
-					true,
-					entry.prepared.StoredFileID,
-				); err != nil {
-					log.Println(err)
-				}
+		for _, entry := range preparedEntries {
+			if _, err := qq.infra.FileSystem().UpdateMimeTypeAfterFinalization(
+				ctx.SpaceCtx(),
+				true,
+				entry.prepared.StoredFileID,
+			); err != nil {
+				log.Println(err)
 			}
 		}
 	}
@@ -302,6 +307,9 @@ func (qq *UnzipArchiveCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 		if err != nil {
 			log.Println(err)
 			hasErr = true
+			rw.AddRenderables(
+				widget.NewSnackbarf("Archive unzipped, but it could not be deleted.").SetIsError(true),
+			)
 		}
 	}
 

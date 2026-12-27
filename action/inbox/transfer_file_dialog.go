@@ -56,7 +56,7 @@ func (qq *TransferFileDialog) Handler(
 	}
 	if len(destinations) == 0 {
 		dialog.Child = widget.NewBody(widget.BodyTypeMd,
-			widget.T("No other Inbox is available. You need write access to another Space, "+
+			widget.T("No other Inbox is available. You must be a member of another Space, "+
 				"or its Inbox must accept transfers."))
 		return qq.infra.Renderer().Render(rw, ctx, dialog)
 	}
@@ -93,7 +93,7 @@ func (qq *TransferFileDialog) Handler(
 				IsRequired: true,
 			},
 			widget.NewBody(widget.BodyTypeSm,
-				widget.T("You can choose other Spaces in this organization where you have write access, "+
+				widget.T("You can choose other Spaces of this organization that you are a member of, "+
 					"or whose Inboxes accept transfers.")),
 			&widget.TextArea{
 				Widget: widget.Widget[widget.TextArea]{
@@ -107,7 +107,7 @@ func (qq *TransferFileDialog) Handler(
 			widget.NewBody(widget.BodyTypeSm,
 				widget.T("Your message will be saved as a note with your name.")),
 			widget.NewBody(widget.BodyTypeMd,
-				widget.T("Moving clears the document type, tags, and custom fields. "+
+				widget.T("Moving clears the document type, tags, and fields. "+
 					"Versions and notes are kept.")),
 			widget.NewBody(widget.BodyTypeMd,
 				widget.T("If you cannot open the destination Space, "+

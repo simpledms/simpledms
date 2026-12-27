@@ -9,7 +9,7 @@ import {
 } from "./helpers";
 
 export async function openNavigation(page: Page) {
-	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+	const menu = page.getByRole("button", { name: "Main menu", exact: true }).first();
 	await expandMenu(menu);
 }
 
@@ -30,7 +30,7 @@ export async function prepareInbox(page: Page, spaceName: string, documentTypes:
 	await page.goto(inboxURL);
 	if ((page.viewportSize()?.width ?? 0) >= 768) await openNavigation(page);
 	else {
-		const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+		const menu = page.getByRole("button", { name: "Main menu", exact: true }).first();
 		if (await menu.getAttribute("aria-expanded") === "true") await menu.click();
 	}
 	await page.getByRole("link", { name: /Upload file/ }).first().click();

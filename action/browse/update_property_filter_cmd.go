@@ -9,7 +9,6 @@ import (
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/ui/uix/event"
-	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 	"github.com/simpledms/simpledms/util/timex"
@@ -88,7 +87,9 @@ func (qq *UpdatePropertyFilterCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 
 	state.PropertyValues[index] = valuex
 
-	rw.Header().Set("HX-Replace-Url", route.BrowseWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, data.CurrentDirID))
+	rw.Header().Set(
+		"HX-Replace-Url", filteredBrowseLocation(req, ctx, state, data.CurrentDirID),
+	)
 	rw.Header().Set("HX-Trigger-After-Swap", event.PropertyFilterChanged.String())
 
 	return nil

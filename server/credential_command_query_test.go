@@ -38,7 +38,7 @@ func TestCreateMCPCredentialReturnsSecretAndInvalidatesListForSeparateQuery(t *t
 		"Destination": {f.tenant.PublicID.String() + ":" + destinationSpaceID},
 	})
 	body := created.Body.String()
-	if created.Code != http.StatusOK || !strings.Contains(body, "Copy the secret now") ||
+	if created.Code != http.StatusOK || !strings.Contains(body, "Copy the token now") ||
 		strings.Count(body, "<dialog") != 1 {
 		t.Fatalf("expected one-time secret dialog, status %d", created.Code)
 	}

@@ -12,11 +12,11 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
+	"github.com/simpledms/simpledms/db/enttenant/predicate"
 	enttenantwebdavresource "github.com/simpledms/simpledms/db/enttenant/webdavresource"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/filesource"
 	credentialmodel "github.com/simpledms/simpledms/model/main/webdavcredential"
-	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 )
 
@@ -83,65 +83,45 @@ func (qq *webDAVRequestContext) directory(pathx webDAVPath) *webDAVDirectory {
 }
 
 func (qq *webDAVRequestContext) openUploadFile(pathx webDAVPath) (webdav.File, error) {
-	resourceID, prepared, uploadCtx, err := qq.reserveUpload(pathx)
+	reservation, err := qq.reserveUpload(pathx)
 	if err != nil {
 		qq.op.err = err
 		return nil, err
 	}
 	pipeReader, pipeWriter := io.Pipe()
 	uploadFile := &webDAVUploadFile{
-		requestCtx: qq,
-		resourceID: resourceID,
-		prepared:   prepared,
-		uploadCtx:  uploadCtx,
-		pipeReader: pipeReader,
-		pipeWriter: pipeWriter,
-		done:       make(chan error, 1),
+		requestCtx:           qq,
+		resourceID:           reservation.resourceID,
+		prepared:             reservation.prepared,
+		uploadCtx:            reservation.uploadCtx,
+		nilablePreviousAlias: reservation.nilablePreviousAlias,
+		pipeReader:           pipeReader,
+		pipeWriter:           pipeWriter,
+		done:                 make(chan error, 1),
 	}
 	go uploadFile.upload()
 	return uploadFile, nil
 }
 
-func (qq *webDAVRequestContext) reserveUpload(
-	pathx webDAVPath,
-) (int64, *filesystem.PreparedUpload, *ctxx.SpaceContext, error) {
+func (qq *webDAVRequestContext) reserveUpload(pathx webDAVPath) (*webDAVReservation, error) {
 	tenantTx, spaceCtx, err := qq.tenantWriteSpaceContext()
 	if err != nil {
-		return 0, nil, nil, err
+		return nil, err
 	}
 	committed := false
 	defer rollbackTenantTx(tenantTx, &committed)
 
-	if _, err := spaceCtx.TTx.WebDAVResource.Delete().
-		Where(
-			enttenantwebdavresource.CredentialPublicID(entx.NewCIText(qq.credential.PublicID)),
-			enttenantwebdavresource.SpaceID(spaceCtx.Space.ID),
-			enttenantwebdavresource.DavPath(pathx.canonical),
-			enttenantwebdavresource.StateEQ(webdavresourcemodel.Active),
-			enttenantwebdavresource.Or(
-				enttenantwebdavresource.Not(enttenantwebdavresource.HasFile()),
-				enttenantwebdavresource.HasFileWith(
-					file.Or(file.DeletedAtNotNil(), file.IsInInbox(false)),
-				),
-			),
-		).
-		Exec(spaceCtx); err != nil {
-		return 0, nil, nil, err
+	previousAlias, err := qq.releaseAlias(spaceCtx, pathx)
+	if err != nil {
+		return nil, err
 	}
 
-	conflict, err := spaceCtx.TTx.WebDAVResource.Query().
-		Where(
-			enttenantwebdavresource.CredentialPublicID(entx.NewCIText(qq.credential.PublicID)),
-			enttenantwebdavresource.SpaceID(spaceCtx.Space.ID),
-			enttenantwebdavresource.DavPath(pathx.canonical),
-			enttenantwebdavresource.StateIn(webdavresourcemodel.Uploading, webdavresourcemodel.Active),
-		).
-		Exist(spaceCtx)
+	isUploading, err := qq.isUploading(spaceCtx, pathx)
 	if err != nil {
-		return 0, nil, nil, err
+		return nil, err
 	}
-	if conflict {
-		return 0, nil, nil, webDAVStatusError{status: http.StatusConflict, msg: "active alias exists"}
+	if isUploading {
+		return nil, webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadRunning}
 	}
 
 	resourcex, err := spaceCtx.TTx.WebDAVResource.Create().
@@ -150,7 +130,7 @@ func (qq *webDAVRequestContext) reserveUpload(
 		SetDavPath(pathx.canonical).
 		Save(spaceCtx)
 	if err != nil {
-		return 0, nil, nil, webDAVStatusError{status: http.StatusConflict, msg: "alias reservation failed"}
+		return nil, webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadRunning}
 	}
 	prepared, err := qq.handler.infra.FileSystem().PrepareFileUploadIntentWithSource(
 		spaceCtx,
@@ -160,17 +140,71 @@ func (qq *webDAVRequestContext) reserveUpload(
 		filesource.WebDAV,
 	)
 	if err != nil {
-		return 0, nil, nil, err
+		return nil, err
 	}
 	resourcex, err = resourcex.Update().SetStoredFileID(prepared.StoredFileID).Save(spaceCtx)
 	if err != nil {
-		return 0, nil, nil, err
+		return nil, err
 	}
 	if err := tenantTx.Commit(); err != nil {
-		return 0, nil, nil, err
+		return nil, err
 	}
 	committed = true
-	return resourcex.ID, prepared, uploadPhaseContext(spaceCtx), nil
+	return &webDAVReservation{
+		resourceID:           resourcex.ID,
+		prepared:             prepared,
+		uploadCtx:            uploadPhaseContext(spaceCtx),
+		nilablePreviousAlias: previousAlias,
+	}, nil
+}
+
+// releaseAlias frees a path for the next file with the same name, since devices reuse names. The
+// file that had the path keeps its name and can no longer be renamed with MOVE. The released alias
+// is nil if the path was free.
+func (qq *webDAVRequestContext) releaseAlias(
+	spaceCtx *ctxx.SpaceContext,
+	pathx webDAVPath,
+) (*enttenant.WebDAVResource, error) {
+	alias, err := spaceCtx.TTx.WebDAVResource.Query().
+		Where(append(
+			qq.aliasScope(spaceCtx, pathx),
+			enttenantwebdavresource.StateEQ(webdavresourcemodel.Active),
+		)...).
+		Only(spaceCtx)
+	if err != nil {
+		if enttenant.IsNotFound(err) {
+			var nilableAlias *enttenant.WebDAVResource
+			return nilableAlias, nil
+		}
+		return nil, err
+	}
+	if err := spaceCtx.TTx.WebDAVResource.DeleteOne(alias).Exec(spaceCtx); err != nil {
+		return nil, err
+	}
+	return alias, nil
+}
+
+func (qq *webDAVRequestContext) isUploading(
+	spaceCtx *ctxx.SpaceContext,
+	pathx webDAVPath,
+) (bool, error) {
+	return spaceCtx.TTx.WebDAVResource.Query().
+		Where(append(
+			qq.aliasScope(spaceCtx, pathx),
+			enttenantwebdavresource.StateEQ(webdavresourcemodel.Uploading),
+		)...).
+		Exist(spaceCtx)
+}
+
+func (qq *webDAVRequestContext) aliasScope(
+	spaceCtx *ctxx.SpaceContext,
+	pathx webDAVPath,
+) []predicate.WebDAVResource {
+	return []predicate.WebDAVResource{
+		enttenantwebdavresource.CredentialPublicID(entx.NewCIText(qq.credential.PublicID)),
+		enttenantwebdavresource.SpaceID(spaceCtx.Space.ID),
+		enttenantwebdavresource.DavPath(pathx.canonical),
+	}
 }
 
 // uploadPhaseContext returns the reservation's identity for streaming and finalization
@@ -196,38 +230,29 @@ func (qq *webDAVRequestContext) renameActiveResource(oldPath webDAVPath, newPath
 	committed := false
 	defer rollbackTenantTx(tenantTx, &committed)
 
-	destinationActive, err := tenantTx.WebDAVResource.Query().
-		Where(
-			enttenantwebdavresource.CredentialPublicID(entx.NewCIText(qq.credential.PublicID)),
-			enttenantwebdavresource.SpaceID(spaceCtx.Space.ID),
-			enttenantwebdavresource.DavPath(newPath.canonical),
-			enttenantwebdavresource.StateIn(webdavresourcemodel.Uploading, webdavresourcemodel.Active),
-		).
-		Exist(spaceCtx)
+	isUploading, err := qq.isUploading(spaceCtx, newPath)
 	if err != nil {
 		return err
 	}
-	if destinationActive {
-		return webDAVStatusError{status: http.StatusConflict, msg: "destination active"}
+	if isUploading {
+		return webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadRunning}
 	}
 
 	resourcex, err := tenantTx.WebDAVResource.Query().
-		Where(
-			enttenantwebdavresource.CredentialPublicID(entx.NewCIText(qq.credential.PublicID)),
-			enttenantwebdavresource.SpaceID(spaceCtx.Space.ID),
-			enttenantwebdavresource.DavPath(oldPath.canonical),
+		Where(append(
+			qq.aliasScope(spaceCtx, oldPath),
 			enttenantwebdavresource.StateEQ(webdavresourcemodel.Active),
-		).
+		)...).
 		Only(spaceCtx)
 	if err != nil {
 		if enttenant.IsNotFound(err) {
-			return webDAVStatusError{status: http.StatusConflict, msg: "source inactive"}
+			return webDAVStatusError{status: http.StatusConflict, msg: webDAVRenameRefused}
 		}
 		return err
 	}
 	if resourcex.FileID == nil {
 		committed = releaseInactiveAlias(spaceCtx, tenantTx, resourcex.ID)
-		return webDAVStatusError{status: http.StatusConflict, msg: "source missing file"}
+		return webDAVStatusError{status: http.StatusConflict, msg: webDAVRenameRefused}
 	}
 	filex, err := tenantTx.File.Query().
 		Where(
@@ -240,9 +265,14 @@ func (qq *webDAVRequestContext) renameActiveResource(oldPath webDAVPath, newPath
 	if err != nil {
 		if enttenant.IsNotFound(err) {
 			committed = releaseInactiveAlias(spaceCtx, tenantTx, resourcex.ID)
-			return webDAVStatusError{status: http.StatusConflict, msg: "source left inbox"}
+			return webDAVStatusError{status: http.StatusConflict, msg: webDAVRenameRefused}
 		}
 		return err
+	}
+	if newPath.canonical != oldPath.canonical {
+		if _, err := qq.releaseAlias(spaceCtx, newPath); err != nil {
+			return err
+		}
 	}
 	filename, err := uniqueInboxFilename(spaceCtx, newPath.filename)
 	if err != nil {

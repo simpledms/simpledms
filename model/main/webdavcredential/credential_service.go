@@ -252,7 +252,7 @@ func (qq *CredentialService) revoke(
 func credentialConstraintError(err error) error {
 	log.Println(err)
 	if entmain.IsConstraintError(err) {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "A similar entity already exists.")
+		return e.NewHTTPErrorf(http.StatusBadRequest, "An entry with this name already exists.")
 	}
 	return err
 }

@@ -5,6 +5,7 @@ import (
 
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/attribute"
 	"github.com/simpledms/simpledms/db/enttenant/tag"
 	"github.com/simpledms/simpledms/db/enttenant/tagassignment"
 	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
@@ -88,6 +89,38 @@ func (qq *EntTagRepository) DeleteTag(ctx ctxx.Context, tagID int64) error {
 		log.Printf("delete Tag: %v", err)
 	}
 	return err
+}
+
+// DeleteGroupContent deletes the Tags of the group and its use in document types.
+func (qq *EntTagRepository) DeleteGroupContent(ctx ctxx.Context, groupTagID int64) error {
+	tx := ctx.TenantCtx().TTx
+	if _, err := tx.Attribute.Delete().
+		Where(attribute.TagID(groupTagID)).
+		Exec(ctx); err != nil {
+		log.Printf("remove deleted Tag group from document types: %v", err)
+		return err
+	}
+	tagIDs, err := tx.Tag.Query().Where(tag.GroupID(groupTagID)).IDs(ctx)
+	if err != nil {
+		log.Printf("query Tags of deleted group: %v", err)
+		return err
+	}
+	for _, tagID := range tagIDs {
+		if err := qq.DeleteTag(ctx, tagID); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// GroupIsInUse reports whether the group contains Tags or a document type uses it.
+func (qq *EntTagRepository) GroupIsInUse(ctx ctxx.Context, groupTagID int64) (bool, error) {
+	tx := ctx.TenantCtx().TTx
+	hasTags, err := tx.Tag.Query().Where(tag.GroupID(groupTagID)).Exist(ctx)
+	if err != nil || hasTags {
+		return hasTags, err
+	}
+	return tx.Attribute.Query().Where(attribute.TagID(groupTagID)).Exist(ctx)
 }
 
 func (qq *EntTagRepository) TagByID(ctx ctxx.Context, tagID int64) (*enttenant.Tag, error) {

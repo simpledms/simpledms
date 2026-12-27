@@ -60,7 +60,7 @@ func (qq *ListSubTagsPartial) Widget(subTagsWithParent []*enttenant.Tag) *widget
 	var listItems []*widget.ListItem
 
 	for _, subTag := range subTagsWithParent {
-		headline := widget.T(subTag.Name)
+		headline := widget.Tu(subTag.Name)
 		var supportingText *widget.Text
 		if subTag.Edges.Group != nil {
 			// headline = NewTextf("%s: %s", tagx.Edges.Parent.Name, headline.Data)

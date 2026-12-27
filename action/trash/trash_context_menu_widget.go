@@ -4,6 +4,7 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
+	trashmodel "github.com/simpledms/simpledms/model/tenant/trash"
 	"github.com/simpledms/simpledms/ui/util"
 )
 
@@ -29,6 +30,14 @@ func (qq *TrashContextMenuWidget) Widget(ctx ctxx.Context, filex *enttenant.File
 			HxVals: util.JSON(qq.actions.RestoreFileCmd.DataWithOptions(filex.PublicID.String())),
 		},
 	})
+
+	if trashmodel.IsPermanentDeletionAllowed(ctx.TenantCtx().Tenant) {
+		items = append(items, &widget.MenuItem{
+			LeadingIcon: "delete_forever",
+			Label:       widget.T("Delete permanently"),
+			HTMXAttrs:   qq.actions.DeletePermanentlyCmd.HTMXAttrs(ctx, filex),
+		})
+	}
 
 	return &widget.Menu{
 		Items: items,

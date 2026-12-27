@@ -22,6 +22,7 @@
 		padding was increased from spec, in spec it's 6, now we have 8; same is used in narrow layout
 	*/}}
 	<dialog id="{{ .GetID }}"
+		aria-labelledby="{{ .GetID }}-headline"
 		{{ template "HTMXAttrs" .HTMXAttrs }}
 		 class="
 		 	js-dialog {{ if .IsSideSheetLayout }}js-side-sheet-dialog{{ end }}

@@ -88,6 +88,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			mcpcredential.FieldSecretHash:    {Type: field.TypeString, Column: mcpcredential.FieldSecretHash},
 			mcpcredential.FieldCreatedAt:     {Type: field.TypeTime, Column: mcpcredential.FieldCreatedAt},
 			mcpcredential.FieldRevokedAt:     {Type: field.TypeTime, Column: mcpcredential.FieldRevokedAt},
+			mcpcredential.FieldLastUsedAt:    {Type: field.TypeTime, Column: mcpcredential.FieldLastUsedAt},
 		},
 	}
 	graph.Nodes[2] = &sqlgraph.Node{
@@ -302,33 +303,34 @@ var schemaGraph = func() *sqlgraph.Schema {
 		},
 		Type: "Tenant",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			tenant.FieldCreatedAt:                {Type: field.TypeTime, Column: tenant.FieldCreatedAt},
-			tenant.FieldCreatedBy:                {Type: field.TypeInt64, Column: tenant.FieldCreatedBy},
-			tenant.FieldUpdatedAt:                {Type: field.TypeTime, Column: tenant.FieldUpdatedAt},
-			tenant.FieldUpdatedBy:                {Type: field.TypeInt64, Column: tenant.FieldUpdatedBy},
-			tenant.FieldDeletedBy:                {Type: field.TypeInt64, Column: tenant.FieldDeletedBy},
-			tenant.FieldDeletedAt:                {Type: field.TypeTime, Column: tenant.FieldDeletedAt},
-			tenant.FieldPublicID:                 {Type: field.TypeString, Column: tenant.FieldPublicID},
-			tenant.FieldName:                     {Type: field.TypeString, Column: tenant.FieldName},
-			tenant.FieldFirstName:                {Type: field.TypeString, Column: tenant.FieldFirstName},
-			tenant.FieldLastName:                 {Type: field.TypeString, Column: tenant.FieldLastName},
-			tenant.FieldStreet:                   {Type: field.TypeString, Column: tenant.FieldStreet},
-			tenant.FieldHouseNumber:              {Type: field.TypeString, Column: tenant.FieldHouseNumber},
-			tenant.FieldAdditionalAddressInfo:    {Type: field.TypeString, Column: tenant.FieldAdditionalAddressInfo},
-			tenant.FieldPostalCode:               {Type: field.TypeString, Column: tenant.FieldPostalCode},
-			tenant.FieldCity:                     {Type: field.TypeString, Column: tenant.FieldCity},
-			tenant.FieldCountry:                  {Type: field.TypeEnum, Column: tenant.FieldCountry},
-			tenant.FieldPlan:                     {Type: field.TypeEnum, Column: tenant.FieldPlan},
-			tenant.FieldVatID:                    {Type: field.TypeString, Column: tenant.FieldVatID},
-			tenant.FieldInvoiceChargesAcceptedAt: {Type: field.TypeTime, Column: tenant.FieldInvoiceChargesAcceptedAt},
-			tenant.FieldTermsOfServiceAccepted:   {Type: field.TypeTime, Column: tenant.FieldTermsOfServiceAccepted},
-			tenant.FieldPrivacyPolicyAccepted:    {Type: field.TypeTime, Column: tenant.FieldPrivacyPolicyAccepted},
-			tenant.FieldTwoFactorAuthEnforced:    {Type: field.TypeBool, Column: tenant.FieldTwoFactorAuthEnforced},
-			tenant.FieldPasskeyAuthEnforced:      {Type: field.TypeBool, Column: tenant.FieldPasskeyAuthEnforced},
-			tenant.FieldMaxUploadSizeMibOverride: {Type: field.TypeInt64, Column: tenant.FieldMaxUploadSizeMibOverride},
-			tenant.FieldX25519IdentityEncrypted:  {Type: field.TypeBytes, Column: tenant.FieldX25519IdentityEncrypted},
-			tenant.FieldMaintenanceModeEnabledAt: {Type: field.TypeTime, Column: tenant.FieldMaintenanceModeEnabledAt},
-			tenant.FieldInitializedAt:            {Type: field.TypeTime, Column: tenant.FieldInitializedAt},
+			tenant.FieldCreatedAt:                   {Type: field.TypeTime, Column: tenant.FieldCreatedAt},
+			tenant.FieldCreatedBy:                   {Type: field.TypeInt64, Column: tenant.FieldCreatedBy},
+			tenant.FieldUpdatedAt:                   {Type: field.TypeTime, Column: tenant.FieldUpdatedAt},
+			tenant.FieldUpdatedBy:                   {Type: field.TypeInt64, Column: tenant.FieldUpdatedBy},
+			tenant.FieldDeletedBy:                   {Type: field.TypeInt64, Column: tenant.FieldDeletedBy},
+			tenant.FieldDeletedAt:                   {Type: field.TypeTime, Column: tenant.FieldDeletedAt},
+			tenant.FieldPublicID:                    {Type: field.TypeString, Column: tenant.FieldPublicID},
+			tenant.FieldName:                        {Type: field.TypeString, Column: tenant.FieldName},
+			tenant.FieldFirstName:                   {Type: field.TypeString, Column: tenant.FieldFirstName},
+			tenant.FieldLastName:                    {Type: field.TypeString, Column: tenant.FieldLastName},
+			tenant.FieldStreet:                      {Type: field.TypeString, Column: tenant.FieldStreet},
+			tenant.FieldHouseNumber:                 {Type: field.TypeString, Column: tenant.FieldHouseNumber},
+			tenant.FieldAdditionalAddressInfo:       {Type: field.TypeString, Column: tenant.FieldAdditionalAddressInfo},
+			tenant.FieldPostalCode:                  {Type: field.TypeString, Column: tenant.FieldPostalCode},
+			tenant.FieldCity:                        {Type: field.TypeString, Column: tenant.FieldCity},
+			tenant.FieldCountry:                     {Type: field.TypeEnum, Column: tenant.FieldCountry},
+			tenant.FieldPlan:                        {Type: field.TypeEnum, Column: tenant.FieldPlan},
+			tenant.FieldVatID:                       {Type: field.TypeString, Column: tenant.FieldVatID},
+			tenant.FieldInvoiceChargesAcceptedAt:    {Type: field.TypeTime, Column: tenant.FieldInvoiceChargesAcceptedAt},
+			tenant.FieldTermsOfServiceAccepted:      {Type: field.TypeTime, Column: tenant.FieldTermsOfServiceAccepted},
+			tenant.FieldPrivacyPolicyAccepted:       {Type: field.TypeTime, Column: tenant.FieldPrivacyPolicyAccepted},
+			tenant.FieldTwoFactorAuthEnforced:       {Type: field.TypeBool, Column: tenant.FieldTwoFactorAuthEnforced},
+			tenant.FieldPasskeyAuthEnforced:         {Type: field.TypeBool, Column: tenant.FieldPasskeyAuthEnforced},
+			tenant.FieldMaxUploadSizeMibOverride:    {Type: field.TypeInt64, Column: tenant.FieldMaxUploadSizeMibOverride},
+			tenant.FieldX25519IdentityEncrypted:     {Type: field.TypeBytes, Column: tenant.FieldX25519IdentityEncrypted},
+			tenant.FieldMaintenanceModeEnabledAt:    {Type: field.TypeTime, Column: tenant.FieldMaintenanceModeEnabledAt},
+			tenant.FieldPermanentDeletionDisabledAt: {Type: field.TypeTime, Column: tenant.FieldPermanentDeletionDisabledAt},
+			tenant.FieldInitializedAt:               {Type: field.TypeTime, Column: tenant.FieldInitializedAt},
 		},
 	}
 	graph.Nodes[10] = &sqlgraph.Node{
@@ -1303,6 +1305,11 @@ func (f *MCPCredentialFilter) WhereCreatedAt(p entql.TimeP) {
 // WhereRevokedAt applies the entql time.Time predicate on the revoked_at field.
 func (f *MCPCredentialFilter) WhereRevokedAt(p entql.TimeP) {
 	f.Where(p.Field(mcpcredential.FieldRevokedAt))
+}
+
+// WhereLastUsedAt applies the entql time.Time predicate on the last_used_at field.
+func (f *MCPCredentialFilter) WhereLastUsedAt(p entql.TimeP) {
+	f.Where(p.Field(mcpcredential.FieldLastUsedAt))
 }
 
 // WhereHasAccount applies a predicate to check if query has an edge account.
@@ -2625,6 +2632,11 @@ func (f *TenantFilter) WhereX25519IdentityEncrypted(p entql.BytesP) {
 // WhereMaintenanceModeEnabledAt applies the entql time.Time predicate on the maintenance_mode_enabled_at field.
 func (f *TenantFilter) WhereMaintenanceModeEnabledAt(p entql.TimeP) {
 	f.Where(p.Field(tenant.FieldMaintenanceModeEnabledAt))
+}
+
+// WherePermanentDeletionDisabledAt applies the entql time.Time predicate on the permanent_deletion_disabled_at field.
+func (f *TenantFilter) WherePermanentDeletionDisabledAt(p entql.TimeP) {
+	f.Where(p.Field(tenant.FieldPermanentDeletionDisabledAt))
 }
 
 // WhereInitializedAt applies the entql time.Time predicate on the initialized_at field.

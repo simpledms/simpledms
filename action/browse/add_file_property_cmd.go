@@ -137,8 +137,8 @@ func (qq *AddFilePropertyCmd) listContent(ctx ctxx.Context, data *AddFilePropert
 		var listItems []*widget.ListItem
 		for _, propertyx := range properties {
 			listItems = append(listItems, &widget.ListItem{
-				Headline:       widget.Tu(propertyx.Name),
-				SupportingText: widget.Tu(propertyx.Type.String()),
+				Headline:       widget.Tu(autil.PropertyLabel(propertyx)),
+				SupportingText: widget.T(propertyx.Type.String()),
 				Leading:        widget.NewIcon("tune"),
 				HTMXAttrs: qq.actions.AddFilePropertyValueDialog.ModalLinkAttrs(
 					qq.actions.AddFilePropertyValueDialog.Data(data.FileID, propertyx.ID),

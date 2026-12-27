@@ -18,12 +18,12 @@ test.describe("browse, upload, and filters", () => {
 		const dirName = `dir-${uniqueSuffix()}`;
 
 		await createSpaceAndSelect(page, spaceName, ["Invoice", "Receipt"]);
-		await page.getByRole("link", { name: "create_new_folder Create folder", exact: true }).first().click();
+		await page.getByRole("link", { name: "Create folder", exact: true }).first().click();
 		await page.getByRole("textbox", { name: "Folder name" }).fill(dirName);
 		await page.getByRole("button", { name: "Create", exact: true }).click();
 
 		await expect(page.getByRole("heading", { name: dirName })).toBeVisible();
-		await page.getByRole("link", { name: new RegExp(`folder ${dirName}`) }).click();
+		await page.getByRole("link", { name: new RegExp(dirName) }).click();
 		await expect(page).toHaveURL(/\/browse\/[^/]+$/);
 		await expect(page.getByRole("heading", { name: "No files or folders available yet." })).toBeVisible();
 	});
@@ -108,12 +108,12 @@ test.describe("browse, upload, and filters", () => {
 
 		await createSpaceAndSelect(page, spaceName, ["Invoice", "Receipt"]);
 		await uploadFileWithToolbar(page, fixturePath(fileName));
-		await page.getByRole("link", { name: new RegExp(`description ${fileName}`) }).click();
+		await page.getByRole("link", { name: new RegExp(fileName) }).click();
 		const details = await openFileDetails(page);
 		await details.getByRole("link", { name: "Invoice" }).click();
 		await expect(page.getByText("Document type selected.")).toBeVisible();
-		await page.getByRole("button", { name: "close" }).click();
-		await page.getByRole("link", { name: "close", exact: true }).click();
+		await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+		await page.getByRole("link", { name: "Close preview", exact: true }).click();
 
 		const filtersButtonIcon = page.locator("#filtersBtn i");
 		await expect(filtersButtonIcon).not.toHaveClass(/\bfill\b/);
@@ -128,7 +128,7 @@ test.describe("browse, upload, and filters", () => {
 		const documentTypeBadge = filters.locator("#filterTabBadge-document-type");
 		await expect(documentTypeBadge).toBeVisible();
 
-		await filters.getByRole("link", { name: /Receipt close/ }).click();
+		await filters.getByRole("link", { name: "Receipt", exact: true }).click();
 		await filters.getByRole("link", { name: "Invoice" }).click();
 		await expect(page.getByRole("heading", { name: fileName })).toBeVisible();
 

@@ -81,6 +81,18 @@ func (f FileVersionFunc) Mutate(ctx context.Context, m enttenant.Mutation) (entt
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *enttenant.FileVersionMutation", m)
 }
 
+// The ObjectRemovalFunc type is an adapter to allow the use of ordinary
+// function as ObjectRemoval mutator.
+type ObjectRemovalFunc func(context.Context, *enttenant.ObjectRemovalMutation) (enttenant.Value, error)
+
+// Mutate calls f(ctx, m).
+func (f ObjectRemovalFunc) Mutate(ctx context.Context, m enttenant.Mutation) (enttenant.Value, error) {
+	if mv, ok := m.(*enttenant.ObjectRemovalMutation); ok {
+		return f(ctx, mv)
+	}
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *enttenant.ObjectRemovalMutation", m)
+}
+
 // The PreviewConversionFunc type is an adapter to allow the use of ordinary
 // function as PreviewConversion mutator.
 type PreviewConversionFunc func(context.Context, *enttenant.PreviewConversionMutation) (enttenant.Value, error)

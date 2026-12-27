@@ -360,7 +360,7 @@ func (qq *FileAttributesPartial) tagGroupAttributeBlock(
 	var chips []widget.IWidget
 
 	chips = append(chips, &widget.AssistChip{
-		// Label:        wx.T("Add"),
+		Label:       widget.T("Create tag"),
 		LeadingIcon: "add",
 		HTMXAttrs: qq.actions.Tagging.AssignedTags.CreateAndAssignTagCmd.ModalLinkAttrs(
 			qq.actions.Tagging.AssignedTags.CreateAndAssignTagCmd.Data(filex.Data.PublicID.String(), attributex.TagID),

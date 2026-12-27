@@ -1,24 +1,33 @@
 {{- /*gotype: github.com/simpledms/simpledms/core/ui/widget.ListItem */}}
+{{- define "listItemTarget" }}
+	{{- if .HTMXAttrs.IsPageLink }}{{ template "HTMXAttrs" (.HTMXAttrs.WithRole "presentation") }}
+	{{- else }}{{ template "HTMXAttrs" .HTMXAttrs }}{{ if .IsKeyTarget }}
+		tabindex="0" onkeydown="window.simpledmsActivateOnKey(event)"{{ end }}
+	{{- end }}
+{{- end }}
+
 {{- define "listItem" }}
 	{{- if .IsTypeRadio }}
 		<label for="radio-{{ .GetID }}"
-			   class="@container/list-item group/list-item rounded-[inherit]
+			   class="js-focus-surface relative @container/list-item group/list-item rounded-[inherit]
 					state-layer-on-surface min-h-14 flex gap-x-4 flex-row items-center
 					has-[:checked]:bg-secondary-container
 					{{ if .HasSupportingText }}h-[4.5rem]{{ end }}
 					{{ if .HTMXAttrs.IsLink }}cursor-pointer{{ else if .ContextMenu }}cursor-context-menu{{ end }}"
 		>
+			{{/* An item that loads something is operated with its link; otherwise the radio button takes the focus. */}}
 			<input
-					class="hidden"
+					class="{{ if .HTMXAttrs.IsLink }}hidden{{ else }}js-focus-proxy sr-only{{ end }}"
 					type="radio"
 					name="{{ .RadioGroupName }}"
 					value="{{ .RadioValue }}"
 					id="radio-{{ .GetID }}"
                     {{ if .IsSelected }}checked{{ end }} />
 			<div class="flex grow gap-x-4 overflow-hidden items-center px-4 py-4
-				{{ if ne .ContextMenu nil }}select-none exp:select-auto{{ end }}"
+				{{ if ne .ContextMenu nil }}select-none exp:select-auto{{ end }}
+				{{ if .IsKeyTarget }}js-focus-proxy{{ end }}"
                     {{/* cannot be on <label> because request then fires twice, has something to do with radio input */}}
-                    {{ template "HTMXAttrs" .HTMXAttrs }}
+                    {{ template "listItemTarget" . }}
 			>
 				{{ if .Leading }}
 				<div class="flex group-has-[:checked]/list-item:text-on-secondary-container text-on-surface-variant">
@@ -29,11 +38,17 @@
 					{{ if .Content }}
 						{{ render .GetContext .Content }}
 					{{ else }}
-					<h6 class="body-lg whitespace-nowrap overflow-hidden text-ellipsis max-w-full
-						group-has-[:checked]/list-item:text-on-secondary-container text-on-surface"
-					>
-                        {{ render .GetContext .Headline }}
-					</h6>
+					{{ if .HTMXAttrs.IsPageLink }}
+					<a class="js-focus-proxy max-w-full" {{ template "rowLinkAttrs" .HTMXAttrs }}>
+					{{ end }}
+						<h6 class="body-lg whitespace-nowrap overflow-hidden text-ellipsis max-w-full
+							group-has-[:checked]/list-item:text-on-secondary-container text-on-surface"
+						>
+							{{ render .GetContext .Headline }}
+						</h6>
+					{{ if .HTMXAttrs.IsPageLink }}
+					</a>
+					{{ end }}
 					{{/* Two-line items (both variants) have a fixed height, so supporting text
 						must stay on one line; it would otherwise scroll inside the state layer. */}}
 					<div class="body-sm text-left whitespace-nowrap overflow-hidden text-ellipsis max-w-full
@@ -60,12 +75,11 @@
         {{ render .GetContext .ContextMenu }}
 	{{- else }}
 		<div
-				class="@container/list-item rounded-[inherit] state-layer-on-surface
+				class="js-focus-surface @container/list-item rounded-[inherit] state-layer-on-surface
 					min-h-14 flex gap-x-4 flex-row items-center
 					{{ if .HasSupportingText }}h-[4.5rem]{{ end }}
 					{{ if .HTMXAttrs.IsLink }}cursor-pointer{{ else if .ContextMenu }}cursor-context-menu{{ end }}"
-				{{ template "HTMXAttrs" .HTMXAttrs }}
-				{{/* if .HTMXAttrs.IsLink }}role="link"{{ end */}}
+				{{ template "listItemTarget" . }}
 		>
 			<div class="flex grow gap-x-4 overflow-hidden items-center px-4 py-4 {{ if ne .ContextMenu nil }}select-none exp:select-auto{{ end }}"
 			>
@@ -79,7 +93,7 @@
 						{{ render .GetContext .Content }}
 					{{ else }}
                     {{ if .HTMXAttrs.IsPageLink }}
-					<a class="js-semantic-link max-w-full" href="{{ .HTMXAttrs.GetHxGet }}">
+					<a class="js-focus-proxy max-w-full" {{ template "rowLinkAttrs" .HTMXAttrs }}>
                         {{ end }}
 						<h6 class="body-lg whitespace-nowrap overflow-hidden text-ellipsis max-w-full
 						{{ if .IsSelected }}text-on-secondary-container{{ else if .IsTypeHelper }}text-on-surface-variant{{ else }}text-on-surface{{ end }}">

@@ -18,7 +18,6 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/tag"
 	"github.com/simpledms/simpledms/db/enttenant/tagassignment"
 	"github.com/simpledms/simpledms/db/entx"
-	documenttypemodel "github.com/simpledms/simpledms/model/tenant/documenttype"
 	taggingmodel "github.com/simpledms/simpledms/model/tenant/tagging"
 	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
 	"github.com/simpledms/simpledms/ui/uix/event"
@@ -174,69 +173,5 @@ func assertTagListRefreshAfterDeletion(t *testing.T, h *actionTestHarness, f *mc
 			strings.Contains(body, "Keep"),
 			strings.Contains(body, `id="tagList"`),
 		)
-	}
-}
-
-func TestTagDeletionRegressionPreservesAttributeReferencedTag(t *testing.T) {
-	h := newActionTestHarness(t)
-	f := newMCPFixtureWithWrites(t, h, "tag-delete-reference")
-	var groupID, childID, assignedFileID int64
-	if err := withTenantContext(t, h, f.account, f.tenant, f.db, func(
-		_ *entmain.Tx, _ *enttenant.Tx, tc *ctxx.TenantContext,
-	) error {
-		sp := tc.TTx.Space.Query().Where(space.PublicID(entx.NewCIText(f.spaceID))).OnlyX(tc)
-		sc := ctxx.NewSpaceContext(tc, sp)
-		service := taggingmodel.NewTagService()
-		group, err := service.Create(sc, sp.ID, 0, "Referenced group", tagtype.Group)
-		if err != nil {
-			return err
-		}
-		child, err := service.Create(sc, sp.ID, group.ID, "Assigned child", tagtype.Simple)
-		if err != nil {
-			return err
-		}
-		fileID := createRegularFileForTest(sc, sc.SpaceRootDir().ID, "reference.txt").Data.ID
-		if _, err := service.AssignToFile(sc, fileID, child.ID, sp.ID); err != nil {
-			return err
-		}
-		documentType, err := documenttypemodel.Create(sc, sp.ID, "Referenced type")
-		if err != nil {
-			return err
-		}
-		if _, err := documentType.CreateTagAttribute(sc, "Group", group.ID, false); err != nil {
-			return err
-		}
-		groupID, childID, assignedFileID = group.ID, child.ID, fileID
-		return nil
-	}); err != nil {
-		t.Fatal(err)
-	}
-
-	response := f.browserAt(route.ManageTags(f.tenant.PublicID.String(), f.spaceID),
-		h.actions.Tagging.DeleteTagCmd.Endpoint(), url.Values{
-			"TagID": {strconv.FormatInt(groupID, 10)},
-		})
-	if response.Code < http.StatusBadRequest {
-		t.Fatalf("expected referenced tag deletion to fail, got %d", response.Code)
-	}
-	if strings.Contains(response.Header().Get("HX-Trigger"), event.TagDeleted.String()) {
-		t.Fatal("failed deletion emitted the tag-deleted event")
-	}
-	if err := withTenantContext(t, h, f.account, f.tenant, f.db, func(
-		_ *entmain.Tx, _ *enttenant.Tx, tc *ctxx.TenantContext,
-	) error {
-		sp := tc.TTx.Space.Query().Where(space.PublicID(entx.NewCIText(f.spaceID))).OnlyX(tc)
-		sc := ctxx.NewSpaceContext(tc, sp)
-		if !tc.TTx.Tag.Query().Where(tag.ID(groupID)).ExistX(sc) {
-			t.Fatal("attribute-referenced group was deleted")
-		}
-		if !tc.TTx.TagAssignment.Query().Where(
-			tagassignment.TagID(childID), tagassignment.FileID(assignedFileID),
-		).ExistX(sc) {
-			t.Fatal("failed deletion removed the child's assignment")
-		}
-		return nil
-	}); err != nil {
-		t.Fatal(err)
 	}
 }

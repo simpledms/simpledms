@@ -2,6 +2,7 @@
 {{- define "Link" }}
 	<a
 			href="{{ .Href }}"
+			{{ with .Label }}aria-label="{{ render $.GetContext . }}"{{ end }}
 			class="inline-flex items-center {{ if not .IsNoColor }}text-tertiary{{ end }}
 				{{ if .WrapAnywhere }}leading-normal{{ else }}leading-none{{ end }} {{ if .IsText }}hover:underline{{ end }} {{ if .IsCopyable }}break-all{{ end }}
 				{{ if .WrapAnywhere }}w-full min-w-0 max-w-full{{ end }}"

@@ -618,7 +618,7 @@ func (qq *PasskeyService) enforcePasskeyRateLimit(
 	}
 
 	if requestCount >= requestLimit {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again shortly.")
+		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again in a minute.")
 	}
 
 	return nil

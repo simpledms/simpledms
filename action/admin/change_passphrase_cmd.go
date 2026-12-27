@@ -36,6 +36,41 @@ func (qq *ChangePassphraseCmd) Data() *ChangePassphraseCmdData {
 	return &ChangePassphraseCmdData{}
 }
 
+// FormHandler asks for the current passphrase only if there is one.
+func (qq *ChangePassphraseCmd) FormHandler(
+	rw httpx.ResponseWriter,
+	req *httpx.Request,
+	ctx ctxx.Context,
+) error {
+	title := widget.T("Set passphrase")
+	var fields widget.IWidget = widget.NewFormFields(ctx, &SetPassphraseFormData{})
+	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
+		title = widget.T("Change passphrase")
+		fields = widget.NewFormFields(ctx, qq.Data())
+	}
+
+	form := &widget.Form{
+		HTMXAttrs: widget.HTMXAttrs{
+			HxPost: qq.Endpoint(),
+			HxSwap: "none",
+		},
+		Children: []widget.IWidget{
+			widget.Tf(
+				"After every restart, the app stays locked until someone enters the passphrase at %s. Without the passphrase, all files are lost.",
+				qq.infra.SystemConfig().AbsoluteURL("/?unlock"),
+			).SetWrap(),
+			fields,
+		},
+	}
+	return qq.infra.Renderer().Render(rw, ctx, autil.WrapWidget(
+		title,
+		title,
+		form,
+		actionx.ResponseWrapper(req.URL.Query().Get("wrapper")),
+		widget.DialogLayoutDefault,
+	))
+}
+
 func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	if !ctx.IsMainCtx() {
 		return e.NewHTTPErrorf(http.StatusUnauthorized, "You must be signed in to change the passphrase.")
@@ -49,6 +84,7 @@ func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 		return err
 	}
 
+	hadPassphrase := qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase()
 	err = qq.infra.SystemConfig().ChangePassphrase(
 		ctx,
 		data.CurrentPassphrase,
@@ -61,7 +97,11 @@ func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 	}
 
 	rw.Header().Set("HX-Trigger", event.AppPassphraseChanged.String())
-	rw.AddRenderables(widget.NewSnackbarf("Passphrase changed."))
+	if hadPassphrase {
+		rw.AddRenderables(widget.NewSnackbarf("Passphrase changed."))
+		return nil
+	}
+	rw.AddRenderables(widget.NewSnackbarf("Passphrase set."))
 
 	return nil
 }

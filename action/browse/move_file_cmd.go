@@ -61,6 +61,12 @@ func (qq *MoveFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx 
 		return err
 	}
 
+	parent, err := fileWithParent.Parent(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+
 	// show the appropriate link if either file or directory was moved
 	var action *widget.Link
 	if fileWithParent.Data.IsDirectory {
@@ -69,12 +75,6 @@ func (qq *MoveFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx 
 			Child: widget.T("Open folder"),
 		}
 	} else {
-		parent, err := fileWithParent.Parent(ctx)
-		if err != nil {
-			log.Println(err)
-			return err
-		}
-
 		action = &widget.Link{
 			Href:  route.BrowseFile(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, parent.Data.PublicID.String(), fileWithParent.Data.PublicID.String()),
 			Child: widget.T("Open file"),
@@ -82,6 +82,6 @@ func (qq *MoveFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx 
 	}
 
 	rw.Header().Set("HX-Trigger", event.FileMoved.String())
-	rw.AddRenderables(widget.NewSnackbarf("Moved to «%s».", destDir.Data.Name).WithAction(action))
+	rw.AddRenderables(widget.NewSnackbarf("Moved to «%s».", parent.Data.Name).WithAction(action))
 	return nil
 }

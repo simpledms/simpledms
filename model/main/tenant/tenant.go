@@ -424,6 +424,37 @@ func (qq *Tenant) Name() string {
 	return qq.Data.Name
 }
 
+func (qq *Tenant) Rename(ctx ctxx.Context, name string) error {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return e.NewHTTPErrorf(http.StatusBadRequest, "Please enter a name.")
+	}
+	tenantx, err := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID).SetName(name).Save(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	qq.Data = tenantx
+	return nil
+}
+
+// SetPermanentDeletionAllowed sets whether users may permanently delete files in the Trash.
+func (qq *Tenant) SetPermanentDeletionAllowed(ctx ctxx.Context, isAllowed bool) error {
+	update := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID)
+	if isAllowed {
+		update.ClearPermanentDeletionDisabledAt()
+	} else {
+		update.SetPermanentDeletionDisabledAt(time.Now())
+	}
+	tenantx, err := update.Save(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	qq.Data = tenantx
+	return nil
+}
+
 func (qq *Tenant) AddAccountAssignment(
 	ctx ctxx.Context,
 	accountm *accountm.Account,

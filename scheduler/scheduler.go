@@ -306,7 +306,7 @@ func (qq *Scheduler) applyOCRPendingFile(
 		//		that file is to large
 		err = tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
 			SetOcrContent("").
-			SetOcrRetryCount(3).
+			SetOcrRetryCount(ocrutil.MaxAttempts).
 			SetOcrLastTriedAt(time.Now()).
 			Exec(ctx)
 		if err != nil {
@@ -496,12 +496,12 @@ func (qq *Scheduler) saveOCRMarkdownTooLarge(
 	// retry count 3 marks the file as done, like applyOCRPendingFile does
 	update := tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
 		SetOcrMarkdown("").
-		SetOcrMarkdownRetryCount(3).
+		SetOcrMarkdownRetryCount(ocrutil.MaxAttempts).
 		SetOcrMarkdownLastTriedAt(now)
 	if qq.tikaClientNilable == nil && fileToProcess.OcrSuccessAt == nil {
 		update.
 			SetOcrContent("").
-			SetOcrRetryCount(3).
+			SetOcrRetryCount(ocrutil.MaxAttempts).
 			SetOcrLastTriedAt(now)
 	}
 	err := update.Exec(ctx)
@@ -1258,6 +1258,9 @@ func (qq *Scheduler) processFiles() {
 		qq.deleteTempAccountFiles(ctx)
 		qq.recoverStaleAccountConversions(ctx)
 		qq.recoverStaleTenantUploads(ctx)
+		// after copyTempFilesToFinalDest, which may still have copied an object that was queued
+		// for removal in the meantime
+		qq.removeObjectsOfDeletedFiles(ctx)
 		qq.releaseStaleWebDAVAliases(ctx)
 		if qq.shouldScanOrphanTemporaryObjects(time.Now()) {
 			qq.deleteOrphanTemporaryObjects(ctx)
@@ -1879,6 +1882,16 @@ func (qq *Scheduler) copyRetryDelayedIDs(tenantID int64, now time.Time) []int64 
 		delete(qq.copyRetryNotBefore, tenantID)
 	}
 	return delayedIDs
+}
+
+func (qq *Scheduler) removeObjectsOfDeletedFiles(ctx context.Context) {
+	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
+		err := qq.infra.FileSystem().PermanentFileDeletion().RemoveQueuedObjects(ctx, tenantDB)
+		if err != nil {
+			log.Println(err)
+		}
+		return true
+	})
 }
 
 func (qq *Scheduler) deleteProcessedTempFiles(ctx context.Context) {

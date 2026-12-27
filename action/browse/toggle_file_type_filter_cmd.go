@@ -1,14 +1,11 @@
 package browse
 
 import (
-	"net/url"
 	"slices"
-	"strings"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/ui/uix/event"
-	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -50,17 +47,9 @@ func (qq *ToggleFileTypeFilterCmd) Handler(
 		state.FileTypes = append(state.FileTypes, data.FileType)
 	}
 
-	tenantID := ctx.TenantCtx().TenantID
-	spaceID := ctx.SpaceCtx().SpaceID
-	location := route.BrowseWithState(state)(tenantID, spaceID, data.CurrentDirID)
-	if current, err := url.Parse(req.Header.Get("HX-Current-URL")); err == nil {
-		if _, selectedFileID, found := strings.Cut(current.Path, "/file/"); found {
-			location = route.BrowseFileWithState(state)(
-				tenantID, spaceID, data.CurrentDirID, selectedFileID,
-			)
-		}
-	}
-	rw.Header().Set("HX-Replace-Url", location)
+	rw.Header().Set(
+		"HX-Replace-Url", filteredBrowseLocation(req, ctx, state, data.CurrentDirID),
+	)
 	// Refresh islands after the URL contains the new selection.
 	rw.Header().Set("HX-Trigger-After-Swap", event.FileTypeFilterChanged.String())
 	return nil

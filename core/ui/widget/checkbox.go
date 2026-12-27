@@ -4,11 +4,13 @@ type Checkbox struct {
 	Widget[Checkbox]
 	HTMXAttrs
 
-	Label      *Text
-	Name       string
-	Value      string
-	IsChecked  bool
-	IsRequired bool // for forms
+	Label *Text
+	// explains the consequence if the label is not enough
+	SupportingText *Text
+	Name           string
+	Value          string
+	IsChecked      bool
+	IsRequired     bool // for forms
 
 	// not exported to not confuse user
 	isStateInherited bool

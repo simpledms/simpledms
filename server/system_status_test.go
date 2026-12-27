@@ -86,7 +86,7 @@ func TestSystemStatusPageAndRefreshRenderForAdmin(t *testing.T) {
 	assertSystemStatusRenderedSetting(t, pageRR.Body.String(), "Endpoint", storedConfig.S3Endpoint)
 	assertSystemStatusRenderedSetting(t, pageRR.Body.String(), "Bucket", "simpledms")
 	assertSystemStatusRenderedSetting(t, pageRR.Body.String(), "Connection", "Connected")
-	if strings.Contains(pageRR.Body.String(), "S3 is not reachable") {
+	if strings.Contains(pageRR.Body.String(), "S3 check failed") {
 		t.Fatalf("expected reachable storage, body was: %s", pageRR.Body.String())
 	}
 
@@ -436,7 +436,7 @@ func TestSystemStatusReportsServiceConnectionsAndHidesSecrets(t *testing.T) {
 	if previews.Level() != systemstatus.StatusLevelError {
 		t.Fatalf("expected unreachable Gotenberg to be an error, got %v", previews.Level())
 	}
-	assertSystemStatusFinding(t, status, previews, "Gotenberg is not reachable")
+	assertSystemStatusFinding(t, status, previews, "Gotenberg check failed")
 
 	general := findSystemStatusComponent(t, status, "General")
 	assertSystemStatusFinding(t, status, general, "relying party ID does not match")
@@ -481,7 +481,7 @@ func TestSystemStatusReportsMailsThatCouldNotBeSent(t *testing.T) {
 	mail := findSystemStatusComponent(t, status, "Email")
 	assertSystemStatusSetting(t, status, mail, "Emails waiting to be sent", "1")
 	assertSystemStatusSetting(t, status, mail, "Emails that could not be sent", "1")
-	assertSystemStatusFinding(t, status, mail, "1 emails could not be sent after 3 attempts.")
+	assertSystemStatusFinding(t, status, mail, "1 email could not be sent after 3 attempts.")
 }
 
 func TestSystemStatusWarnsBeforeCertificateExpires(t *testing.T) {

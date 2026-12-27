@@ -33,7 +33,7 @@ test.describe("file list table @state", () => {
 			await expect(nameCell).toContainText(/\d+(\.\d+)? k?B/);
 			await expect(table.locator(".js-table-row-selected")).toHaveCount(1);
 
-			await page.locator(".js-detail").getByRole("link", { name: "close", exact: true }).click();
+			await page.locator(".js-detail").getByRole("link", { name: "Close preview", exact: true }).click();
 			await expect(sizeHeader).toBeVisible();
 			await expect(table.locator(".js-table-row-selected")).toHaveCount(0);
 		} finally {

@@ -9,11 +9,14 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/attribute"
 	"github.com/simpledms/simpledms/db/enttenant/tag"
 	documenttypemodel "github.com/simpledms/simpledms/model/tenant/documenttype"
 	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
 	"github.com/simpledms/simpledms/ui/renderable"
 	"github.com/simpledms/simpledms/ui/uix/event"
+	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -34,7 +37,7 @@ func NewCreateAttributeCmd(infra *common.Infra, actions *Actions) *CreateAttribu
 	formHelper := autil.NewFormHelperX[CreateAttributeCmdData](
 		infra,
 		config,
-		widget.T("Add attribute"),
+		widget.T("Add tag group attribute"),
 		widget.T("Add"),
 	)
 	return &CreateAttributeCmd{
@@ -116,6 +119,43 @@ func (qq *CreateAttributeCmd) Form(
 	wrapper actionx.ResponseWrapper,
 	hxTarget string,
 ) renderable.Renderable {
+	addedTagIDs := ctx.SpaceCtx().TTx.Attribute.Query().
+		Where(
+			attribute.SpaceID(ctx.SpaceCtx().Space.ID),
+			attribute.DocumentTypeID(data.DocumentTypeID),
+		).
+		QueryTag().
+		IDsX(ctx)
+	tagGroups := ctx.SpaceCtx().Space.QueryTags().
+		Where(tag.TypeEQ(tagtype.Group), tag.IDNotIn(addedTagIDs...)).
+		Order(tag.ByName()).
+		AllX(ctx)
+	if len(tagGroups) == 0 {
+		return autil.WrapWidgetWithID(
+			widget.T("Add tag group attribute"),
+			nil,
+			&widget.EmptyState{
+				Headline: widget.T("No unassigned tag groups available."),
+				Actions: []widget.IWidget{
+					&widget.Button{
+						Label: widget.T("Manage tags"),
+						Icon:  widget.NewIcon("label"),
+						HTMXAttrs: widget.HTMXAttrs{
+							HxGet: route.ManageTags(
+								ctx.SpaceCtx().TenantID, ctx.SpaceCtx().SpaceID,
+							),
+							HxOn: event.CloseDialog.HxOn("click"),
+						},
+					},
+				},
+			},
+			wrapper,
+			widget.DialogLayoutStable,
+			qq.popoverID(),
+			"",
+		)
+	}
+
 	form := &widget.Form{
 		Widget: widget.Widget[widget.Form]{
 			ID: qq.formID(),
@@ -129,14 +169,14 @@ func (qq *CreateAttributeCmd) Form(
 				GapY: true,
 				Child: []widget.IWidget{
 					widget.NewFormFields(ctx, data),
-					qq.tagsList(ctx, hxTarget),
+					qq.tagsList(tagGroups),
 				},
 			},
 		},
 	}
 
 	return autil.WrapWidgetWithID(
-		widget.T("Add attribute"),
+		widget.T("Add tag group attribute"),
 		widget.T("Add"),
 		form,
 		wrapper,
@@ -155,39 +195,10 @@ func (qq *CreateAttributeCmd) formID() string {
 	return "createAttributeForm"
 }
 
-func (qq *CreateAttributeCmd) tagsList(ctx ctxx.Context, hxTarget string) widget.IWidget {
-	tagsListItems := qq.tagsListItems(ctx, hxTarget)
-
-	return &widget.ScrollableContent{
-		Widget: widget.Widget[widget.ScrollableContent]{
-			ID: qq.tagsListID(),
-		},
-		Children: &widget.List{
-			Children: tagsListItems,
-		},
-	}
-}
-
-func (qq *CreateAttributeCmd) tagsListID() string {
-	return "tagsList"
-}
-
-func (qq *CreateAttributeCmd) tagsListItems(ctx ctxx.Context, target string) interface{} {
+func (qq *CreateAttributeCmd) tagsList(tagGroups []*enttenant.Tag) widget.IWidget {
 	// TODO implement pagination
-
-	var items []*widget.ListItem
-
 	// TODO add value tags
-	tagGroups := ctx.SpaceCtx().Space.QueryTags().Where(tag.TypeEQ(tagtype.Group)).AllX(ctx)
-
-	if len(tagGroups) == 0 {
-		items = append(items, &widget.ListItem{
-			Headline:       widget.T("No tag groups available yet."),
-			SupportingText: widget.T("Please create a tag group first."),
-		})
-		return items
-	}
-
+	var items []*widget.ListItem
 	for _, tagGroup := range tagGroups {
 		icon := "label"
 		if tagGroup.Icon != "" {
@@ -201,5 +212,16 @@ func (qq *CreateAttributeCmd) tagsListItems(ctx ctxx.Context, target string) int
 		})
 	}
 
-	return items
+	return &widget.ScrollableContent{
+		Widget: widget.Widget[widget.ScrollableContent]{
+			ID: qq.tagsListID(),
+		},
+		Children: &widget.List{
+			Children: items,
+		},
+	}
+}
+
+func (qq *CreateAttributeCmd) tagsListID() string {
+	return "tagsList"
 }

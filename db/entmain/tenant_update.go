@@ -398,6 +398,26 @@ func (_u *TenantUpdate) ClearMaintenanceModeEnabledAt() *TenantUpdate {
 	return _u
 }
 
+// SetPermanentDeletionDisabledAt sets the "permanent_deletion_disabled_at" field.
+func (_u *TenantUpdate) SetPermanentDeletionDisabledAt(v time.Time) *TenantUpdate {
+	_u.mutation.SetPermanentDeletionDisabledAt(v)
+	return _u
+}
+
+// SetNillablePermanentDeletionDisabledAt sets the "permanent_deletion_disabled_at" field if the given value is not nil.
+func (_u *TenantUpdate) SetNillablePermanentDeletionDisabledAt(v *time.Time) *TenantUpdate {
+	if v != nil {
+		_u.SetPermanentDeletionDisabledAt(*v)
+	}
+	return _u
+}
+
+// ClearPermanentDeletionDisabledAt clears the value of the "permanent_deletion_disabled_at" field.
+func (_u *TenantUpdate) ClearPermanentDeletionDisabledAt() *TenantUpdate {
+	_u.mutation.ClearPermanentDeletionDisabledAt()
+	return _u
+}
+
 // SetInitializedAt sets the "initialized_at" field.
 func (_u *TenantUpdate) SetInitializedAt(v time.Time) *TenantUpdate {
 	_u.mutation.SetInitializedAt(v)
@@ -725,6 +745,12 @@ func (_u *TenantUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _u.mutation.MaintenanceModeEnabledAtCleared() {
 		_spec.ClearField(tenant.FieldMaintenanceModeEnabledAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.PermanentDeletionDisabledAt(); ok {
+		_spec.SetField(tenant.FieldPermanentDeletionDisabledAt, field.TypeTime, value)
+	}
+	if _u.mutation.PermanentDeletionDisabledAtCleared() {
+		_spec.ClearField(tenant.FieldPermanentDeletionDisabledAt, field.TypeTime)
 	}
 	if value, ok := _u.mutation.InitializedAt(); ok {
 		_spec.SetField(tenant.FieldInitializedAt, field.TypeTime, value)
@@ -1306,6 +1332,26 @@ func (_u *TenantUpdateOne) ClearMaintenanceModeEnabledAt() *TenantUpdateOne {
 	return _u
 }
 
+// SetPermanentDeletionDisabledAt sets the "permanent_deletion_disabled_at" field.
+func (_u *TenantUpdateOne) SetPermanentDeletionDisabledAt(v time.Time) *TenantUpdateOne {
+	_u.mutation.SetPermanentDeletionDisabledAt(v)
+	return _u
+}
+
+// SetNillablePermanentDeletionDisabledAt sets the "permanent_deletion_disabled_at" field if the given value is not nil.
+func (_u *TenantUpdateOne) SetNillablePermanentDeletionDisabledAt(v *time.Time) *TenantUpdateOne {
+	if v != nil {
+		_u.SetPermanentDeletionDisabledAt(*v)
+	}
+	return _u
+}
+
+// ClearPermanentDeletionDisabledAt clears the value of the "permanent_deletion_disabled_at" field.
+func (_u *TenantUpdateOne) ClearPermanentDeletionDisabledAt() *TenantUpdateOne {
+	_u.mutation.ClearPermanentDeletionDisabledAt()
+	return _u
+}
+
 // SetInitializedAt sets the "initialized_at" field.
 func (_u *TenantUpdateOne) SetInitializedAt(v time.Time) *TenantUpdateOne {
 	_u.mutation.SetInitializedAt(v)
@@ -1663,6 +1709,12 @@ func (_u *TenantUpdateOne) sqlSave(ctx context.Context) (_node *Tenant, err erro
 	}
 	if _u.mutation.MaintenanceModeEnabledAtCleared() {
 		_spec.ClearField(tenant.FieldMaintenanceModeEnabledAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.PermanentDeletionDisabledAt(); ok {
+		_spec.SetField(tenant.FieldPermanentDeletionDisabledAt, field.TypeTime, value)
+	}
+	if _u.mutation.PermanentDeletionDisabledAtCleared() {
+		_spec.ClearField(tenant.FieldPermanentDeletionDisabledAt, field.TypeTime)
 	}
 	if value, ok := _u.mutation.InitializedAt(); ok {
 		_spec.SetField(tenant.FieldInitializedAt, field.TypeTime, value)

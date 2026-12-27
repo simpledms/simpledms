@@ -58,19 +58,9 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 	filem := qq.infra.FileRepo.GetX(ctx, data.FileID) // TODO inject?
 	currentVersion := filem.CurrentVersionX(ctx)      //nolint:staticcheck // Widget has no error result.
 
-	ocrSucceededAt := widget.Tu("-")
-	hasOCRSuccess := filem.HasOCRSuccess(ctx)
-	if hasOCRSuccess {
-		ocrSucceededAt = widget.Tu(timex.NewDateTime(*filem.Data.OcrSuccessAt).String(ctx.MainCtx().LanguageBCP47))
-	}
-
-	markdownExtractedAt := widget.Tu("-")
 	hasMarkdownSuccess := filem.HasOCRMarkdownSuccess(ctx)
-	if hasMarkdownSuccess {
-		markdownExtractedAt = widget.Tu(
-			timex.NewDateTime(*filem.Data.OcrMarkdownSuccessAt).String(ctx.MainCtx().LanguageBCP47),
-		)
-	}
+	ocrConfig := qq.infra.SystemConfig().OCR()
+	fileSize := currentVersion.Data.Size
 
 	contentSHA256 := widget.Tu("-")
 	if currentVersion.Data.ContentSha256 != "" {
@@ -117,9 +107,15 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 			},
 		*/
 		autil.OCRInfoListItem(
-			widget.T("OCR succeeded at"),
-			hasOCRSuccess,
-			ocrSucceededAt,
+			widget.T("Text recognition (OCR)"),
+			filem.HasOCRSuccess(ctx),
+			autil.OCRStatus(
+				ctx,
+				ocrConfig.IsConfigured(),
+				filem.Data.OcrSuccessAt,
+				filem.Data.OcrRetryCount,
+				fileSize,
+			),
 			qq.actions.OCRContentDialog.ModalLinkAttrs(data.FileID),
 		),
 		// TODO last editied at/by (based on version)
@@ -127,11 +123,17 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 	}
 
 	// without Xberg, the row would always be empty
-	if hasMarkdownSuccess || strings.TrimSpace(qq.infra.SystemConfig().OCR().XbergURL) != "" {
+	if hasMarkdownSuccess || strings.TrimSpace(ocrConfig.XbergURL) != "" {
 		items = append(items, autil.OCRInfoListItem(
-			widget.T("Markdown extracted at"),
+			widget.T("Text extraction with tables (Markdown)"),
 			hasMarkdownSuccess,
-			markdownExtractedAt,
+			autil.OCRStatus(
+				ctx,
+				true,
+				filem.Data.OcrMarkdownSuccessAt,
+				filem.Data.OcrMarkdownRetryCount,
+				fileSize,
+			),
 			qq.actions.OCRContentDialog.MarkdownModalLinkAttrs(data.FileID),
 		))
 	}

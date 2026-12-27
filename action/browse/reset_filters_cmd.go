@@ -8,7 +8,6 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/ui/uix/event"
-	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -47,7 +46,9 @@ func (qq *ResetFiltersCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 	state := autil.StateX[ListDirPartialState](rw, req)
 	state.resetFilters()
 
-	rw.Header().Set("HX-Replace-Url", route.BrowseWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, data.CurrentDirID))
+	rw.Header().Set(
+		"HX-Replace-Url", filteredBrowseLocation(req, ctx, state, data.CurrentDirID),
+	)
 	// After-Swap because otherwise command triggered by event are executed to early and
 	// URL (HX-Current-URL) is not updated yet
 	rw.Header().Set("HX-Trigger-After-Swap", strings.Join([]string{

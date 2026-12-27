@@ -84,7 +84,11 @@ func (qq *PasskeyRecoverySignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 
 	recoveryCodesCount := len(updatedAccountx.PasskeyRecoveryCodeHashes)
 	mailer.NewMailer().RecoveryCodeSignIn(ctx, updatedAccountx, recoveryCodesCount)
-	rw.AddRenderables(widget.NewSnackbarf("Signed in. %d backup codes left.", recoveryCodesCount))
+	message := widget.NewSnackbarf("Signed in. %d backup codes left.", recoveryCodesCount)
+	if recoveryCodesCount == 1 {
+		message = widget.NewSnackbarf("Signed in. 1 backup code left.")
+	}
+	rw.AddRenderables(message)
 	rw.Header().Set("HX-Redirect", route.Dashboard())
 
 	return nil

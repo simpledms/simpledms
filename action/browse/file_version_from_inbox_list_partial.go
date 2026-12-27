@@ -113,9 +113,13 @@ func (qq *FileVersionFromInboxListPartial) listWrapper(ctx ctxx.Context, data *F
 
 func (qq *FileVersionFromInboxListPartial) listItems(ctx ctxx.Context, data *FileVersionFromInboxDialogData, files []*enttenant.File) []widget.IWidget {
 	if len(files) == 0 {
+		headline := widget.T("No matches found.")
+		if data.SearchQuery == "" {
+			headline = widget.T("The Inbox is empty.")
+		}
 		return []widget.IWidget{
 			&widget.ListItem{
-				Headline: widget.T("No matches found."),
+				Headline: headline,
 				Type:     widget.ListItemTypeHelper,
 			},
 		}
@@ -124,7 +128,7 @@ func (qq *FileVersionFromInboxListPartial) listItems(ctx ctxx.Context, data *Fil
 	items := make([]widget.IWidget, 0, len(files))
 	for _, filex := range files {
 		listItem := &widget.ListItem{
-			Headline:       widget.T(filex.Name),
+			Headline:       widget.Tu(filex.Name),
 			IsSelected:     filex.PublicID.String() == data.SourceFileID,
 			RadioGroupName: "SourceFileID",
 			RadioValue:     filex.PublicID.String(),

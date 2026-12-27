@@ -98,7 +98,7 @@ func (qq *DocumentNoteDialog) Handler(
 	var heading, submit *widget.Text
 	switch data.Operation {
 	case "create":
-		heading, submit = widget.T("Add note"), widget.T("Save")
+		heading, submit = widget.T("Add note"), widget.T("Add")
 	case "edit":
 		heading, submit = widget.T("Edit note"), widget.T("Save")
 	case "replace":
@@ -134,6 +134,7 @@ func (qq *DocumentNoteDialog) Handler(
 		text.Name = "Body"
 		text.Value = body
 		text.Label = widget.T("Note")
+		text.IsRequired = true
 		form.Children = []widget.IWidget{
 			titleField,
 			text,

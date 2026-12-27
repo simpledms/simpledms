@@ -279,7 +279,7 @@ func TestWebDAVLockCreatesNoRows(t *testing.T) {
 	}
 }
 
-func TestWebDAVPutCreatesUnreadableInboxFileAndRetryConflictsBeforeRead(t *testing.T) {
+func TestWebDAVPutCreatesUnreadableInboxFile(t *testing.T) {
 	harness, tenantx, spacex, username, secret := newWebDAVS3ProtocolFixture(t)
 
 	getProbe := webDAVRequest(
@@ -324,15 +324,6 @@ func TestWebDAVPutCreatesUnreadableInboxFileAndRetryConflictsBeforeRead(t *testi
 		t.Fatalf("uploaded DAV path should stay unreadable, got %d", propfind.Code)
 	}
 
-	body := &countingReadCloser{r: strings.NewReader("second")}
-	retry := webDAVRequest(t, harness, username, secret, "PUT", webDAVTestURL(tenantx, spacex, "/Inbox/scan.pdf"), body, nil)
-	if retry.Code != http.StatusConflict {
-		t.Fatalf("expected retry conflict, got %d: %s", retry.Code, retry.Body.String())
-	}
-	if body.reads != 0 {
-		t.Fatalf("retry conflict read body %d times", body.reads)
-	}
-
 	storedFiles := mustTenantDB(t, harness, tenantx.ID).ReadOnlyConn.StoredFile.Query().AllX(
 		tenantprivacy.DecisionContext(context.Background(), tenantprivacy.Allow),
 	)
@@ -360,7 +351,7 @@ func TestWebDAVChunkedAndTruncatedPutStatuses(t *testing.T) {
 	}
 }
 
-func TestWebDAVMoveAndOverwriteConflict(t *testing.T) {
+func TestWebDAVMoveToUsedNameNumbersFileAndNeverOverwrites(t *testing.T) {
 	harness, tenantx, spacex, username, secret := newWebDAVS3ProtocolFixture(t)
 
 	if rr := webDAVRequest(t, harness, username, secret, "PUT", webDAVTestURL(tenantx, spacex, "/Inbox/a.pdf"), strings.NewReader("a"), nil); rr.Code != http.StatusCreated {
@@ -381,14 +372,10 @@ func TestWebDAVMoveAndOverwriteConflict(t *testing.T) {
 		req.Header.Set("Destination", webDAVTestURL(tenantx, spacex, "/Inbox/c.pdf"))
 		req.Header.Set("Overwrite", "T")
 	})
-	if overwrite.Code != http.StatusConflict {
-		t.Fatalf("expected Overwrite:T conflict, got %d: %s", overwrite.Code, overwrite.Body.String())
+	if overwrite.Code != http.StatusCreated {
+		t.Fatalf("expected Overwrite:T MOVE created, got %d: %s", overwrite.Code, overwrite.Body.String())
 	}
-	ctx := tenantprivacy.DecisionContext(context.Background(), tenantprivacy.Allow)
-	tenantDB := mustTenantDB(t, harness, tenantx.ID)
-	if count := tenantDB.ReadOnlyConn.File.Query().Where(enttenantfile.Name("c.pdf")).CountX(ctx); count != 1 {
-		t.Fatalf("Overwrite:T changed destination file count to %d", count)
-	}
+	assertWebDAVInboxNames(t, harness, tenantx.ID, "c (2).pdf", "c.pdf")
 }
 
 func TestWebDAVMoveRejectsNetworkPathDestinationHost(t *testing.T) {

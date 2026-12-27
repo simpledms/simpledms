@@ -59,7 +59,7 @@ export async function goToSpaces(page: Page) {
 // selectNavigationSection switches the expanded rail to a section, such as Account or an
 // organization, through its selector; the rail must be expanded.
 export async function selectNavigationSection(page: Page, section: string) {
-	await page.getByRole("button", { name: "Select Space", exact: true }).first().click();
+	await page.getByRole("button", { name: "Switch section", exact: true }).first().click();
 	await page.getByRole("menu").getByText(section, { exact: true }).first().click();
 }
 
@@ -71,7 +71,7 @@ export async function goToUsers(page: Page) {
 }
 
 export async function openCreateSpaceDialog(page: Page) {
-	const emptyStateCreate = page.getByRole("button", { name: "add Create Space" });
+	const emptyStateCreate = page.getByRole("button", { name: "Create Space" });
 	if (await emptyStateCreate.count()) {
 		await emptyStateCreate.first().click();
 	} else {
@@ -127,14 +127,14 @@ export async function expandMenu(toggle: Locator) {
 }
 
 export async function uploadFileWithToolbar(page: Page, absoluteFilePath: string) {
-	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+	const menu = page.getByRole("button", { name: "Main menu", exact: true }).first();
 	await expandMenu(menu);
 	await page.getByRole("link", { name: /Upload file/ }).first().click();
 	const dialog = page.getByRole("dialog").filter({ hasText: "File upload" });
 	await expect(dialog).toBeVisible();
 	await dialog.locator("input[type=file]").first().setInputFiles(absoluteFilePath);
 	await expect(dialog.getByText("Upload complete")).toBeVisible();
-	await dialog.getByRole("button", { name: "close" }).click();
+	await dialog.getByRole("button", { name: "Close dialog", exact: true }).click();
 }
 
 export async function openSpaceMenu(page: Page) {
@@ -148,7 +148,7 @@ export async function openCreateUserDialog(page: Page) {
 
 export async function expectVisibleMenuEntries(page: Page, entries: string[]) {
 	// the rail stays expanded on the next page once expanded
-	const menu = page.getByRole("button", { name: "Open main menu", exact: true }).first();
+	const menu = page.getByRole("button", { name: "Main menu", exact: true }).first();
 	await expandMenu(menu);
 	const navigation = page.getByRole("navigation", { name: "Primary navigation" });
 	for (const entry of entries) {
@@ -188,7 +188,7 @@ export async function openFileDetails(page: Page) {
 		has: page.getByRole("heading", { name: "Details", exact: true }),
 	});
 	if (!isLargeScreen(page)) {
-		await page.getByRole("button", { name: "description", exact: true }).click();
+		await page.getByRole("button", { name: "Show details", exact: true }).click();
 	}
 	await expect(details).toBeVisible();
 	return details;

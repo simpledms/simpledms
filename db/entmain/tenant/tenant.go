@@ -71,6 +71,8 @@ const (
 	FieldX25519IdentityEncrypted = "x25519_identity_encrypted"
 	// FieldMaintenanceModeEnabledAt holds the string denoting the maintenance_mode_enabled_at field in the database.
 	FieldMaintenanceModeEnabledAt = "maintenance_mode_enabled_at"
+	// FieldPermanentDeletionDisabledAt holds the string denoting the permanent_deletion_disabled_at field in the database.
+	FieldPermanentDeletionDisabledAt = "permanent_deletion_disabled_at"
 	// FieldInitializedAt holds the string denoting the initialized_at field in the database.
 	FieldInitializedAt = "initialized_at"
 	// EdgeCreator holds the string denoting the creator edge name in mutations.
@@ -158,6 +160,7 @@ var Columns = []string{
 	FieldMaxUploadSizeMibOverride,
 	FieldX25519IdentityEncrypted,
 	FieldMaintenanceModeEnabledAt,
+	FieldPermanentDeletionDisabledAt,
 	FieldInitializedAt,
 }
 
@@ -366,6 +369,11 @@ func ByMaxUploadSizeMibOverride(opts ...sql.OrderTermOption) OrderOption {
 // ByMaintenanceModeEnabledAt orders the results by the maintenance_mode_enabled_at field.
 func ByMaintenanceModeEnabledAt(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldMaintenanceModeEnabledAt, opts...).ToFunc()
+}
+
+// ByPermanentDeletionDisabledAt orders the results by the permanent_deletion_disabled_at field.
+func ByPermanentDeletionDisabledAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPermanentDeletionDisabledAt, opts...).ToFunc()
 }
 
 // ByInitializedAt orders the results by the initialized_at field.

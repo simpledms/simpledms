@@ -7,8 +7,10 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	"github.com/simpledms/simpledms/ui/renderable"
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
+	route2 "github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -82,7 +84,21 @@ func (qq *OrganizationUsagePage) content(ctx ctxx.Context) (widget.IWidget, erro
 	}
 	// the same condition that rejects uploads, see StorageQuota.exceedsStorageLimit
 	if usedBytes >= limitBytes {
-		remaining.SupportingText = widget.T("Storage quota reached. Uploads are not possible.")
+		remaining.SupportingText = widget.T(
+			"Uploads are not possible. Ask an owner of the organization for more storage.",
+		)
+		if ctx.TenantCtx().User.Role == tenantrole.Owner {
+			remaining.SupportingText = widget.T(
+				"Uploads are not possible. Permanently delete files or change the plan.",
+			)
+			remaining.Actions = []*widget.Button{{
+				Label:     widget.T("Settings"),
+				StyleType: widget.ButtonStyleTypeOutlined,
+				HTMXAttrs: widget.HTMXAttrs{
+					HxGet: route2.OrganizationSettings(ctx.TenantCtx().TenantID),
+				},
+			}}
+		}
 	}
 
 	return []*widget.Grid{{

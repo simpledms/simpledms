@@ -284,7 +284,9 @@ func (qq *ListDirPartial) Widget(
 			pathFiles := qq.infra.FileSystem().FileTree().PathFilesByFileIDX(ctx, dirWithParent.Data.ID)
 			for qi, pathFile := range pathFiles {
 				var breadcrumbLabel widget.IWidget
+				var accessibleLabel *widget.Text
 				if qi == 0 {
+					accessibleLabel = widget.T("Home")
 					// TODO home Icon
 					breadcrumbLabel = &widget.Icon{
 						Name: "home",
@@ -297,6 +299,7 @@ func (qq *ListDirPartial) Widget(
 					breadcrumbs = append(breadcrumbs, &widget.Link{
 						Href:  route.Browse(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, pathFile.PublicID.String()),
 						Child: breadcrumbLabel,
+						Label: accessibleLabel,
 					})
 					breadcrumbs = append(breadcrumbs, widget.T("»")) // TODO use icon instead?
 				} else {
@@ -739,7 +742,7 @@ func (qq *ListDirPartial) fileListViewMenu(
 	}{
 		{filelistpreference.FileListColumnName, widget.T("Name")},
 		{filelistpreference.FileListColumnSource, widget.T("Source")},
-		{filelistpreference.FileListColumnOriginalFilename, widget.T("Original filename")},
+		{filelistpreference.FileListColumnOriginalFilename, widget.T("Filename")},
 		{filelistpreference.FileListColumnDocumentType, widget.T("Type")},
 		{filelistpreference.FileListColumnMetadata, widget.T("Metadata")},
 		{filelistpreference.FileListColumnDate, widget.T("Date")},
@@ -965,7 +968,8 @@ func (qq *ListDirPartial) applyPropertyFilter(ctx ctxx.Context, query *enttenant
 			continue
 		}
 		// An enabled but not yet configured UI filter must not change the query.
-		if propertyFilter.Operator == "" && propertyx.Type != fieldtype.Checkbox {
+		if propertyFilter.Value == "" ||
+			(propertyFilter.Operator == "" && propertyx.Type != fieldtype.Checkbox) {
 			continue
 		}
 		if propertyx.Type == fieldtype.Date && propertyFilter.Operator == "between" {

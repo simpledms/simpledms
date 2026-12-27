@@ -29,7 +29,7 @@
 				{{ if not .LeadingIcon }}pl-4{{ end }} {{ if not .Badge | and (ne .Label nil) }}pr-4{{ end }}"
 			>
 				{{ if .LeadingIcon }}
-					<i class="material-symbols-outlined icon-sm {{ if eq .Label nil }}pl-2{{ else }}pl-3{{ end }} pr-2">
+					<i {{ if .Label }}aria-hidden="true"{{ end }} class="material-symbols-outlined icon-sm {{ if eq .Label nil }}pl-2{{ else }}pl-3{{ end }} pr-2">
 						{{ .LeadingIcon }}
 					</i>
 				{{ end }}

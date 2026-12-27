@@ -55,7 +55,7 @@ func (qq *UploadFromURLPage) Handler(rw httpx.ResponseWriter, req *httpx.Request
 	permissionID := ""
 	fileName := ""
 	filePath := ""
-	title := "Import URL"
+	title := "Import file from URL"
 	if source == temporaryfilemodel.OpenCloudURLSource {
 		title = "Import file"
 		callbackOrigin, err = qq.uploadFromURLService.ValidateOpenCloudCallbackOrigin(state.CallbackOrigin)
@@ -175,7 +175,7 @@ func (qq *UploadFromURLPage) Widget(
 }
 
 func (qq *UploadFromURLPage) appBar(ctx ctxx.Context, source string) *widget.AppBar {
-	title := widget.T("Import URL")
+	title := widget.T("Import file from URL")
 	if source == temporaryfilemodel.OpenCloudURLSource {
 		title = widget.T("Import file")
 	}

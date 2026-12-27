@@ -97,7 +97,7 @@ func (qq *MoveTagToGroupCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Req
 
 	if tag.GroupID > 0 {
 		listItems = append(listItems, &widget.ListItem{
-			Headline: widget.T("Deselect group"),
+			Headline: widget.T("Remove from group"),
 			Type:     widget.ListItemTypeHelper,
 			HTMXAttrs: widget.HTMXAttrs{
 				HxPost: qq.Endpoint(),

@@ -4,8 +4,13 @@
 	<div
 			id="{{ .GetID }}"
 			{{ if .ContextMenu }}data-context-menu{{ end }}
-            {{ template "HTMXAttrs" .HTMXAttrs }}
-			class="h-full rounded-md text-on-surface
+            {{ if .HTMXAttrs.IsPageLink }}
+				{{ template "HTMXAttrs" (.HTMXAttrs.WithRole "presentation") }}
+            {{ else }}
+				{{ template "HTMXAttrs" .HTMXAttrs }}
+				{{ if .IsLink }}tabindex="0" onkeydown="window.simpledmsActivateOnKey(event)"{{ end }}
+            {{ end }}
+			class="js-focus-surface h-full rounded-md text-on-surface
 				{{- /* outline or border? */}}
 				{{ if .IsStyleOutlined }}bg-surface outline-outline-variant outline outline-1 -outline-offset-1{{ end }}
 				{{ if .IsStyleFilled }}bg-surface-container{{ end }}{{/* spec is -highest */}}
@@ -21,7 +26,11 @@
                         {{/* not sure if above or below headline, maybe as option? */}}
 						<div class="title-md text-on-surface-variant">{{ render $ctx . }}</div>
                     {{ end }}
-					<div>{{ render .GetContext .Headline }}</div>
+					{{ if .HTMXAttrs.IsPageLink }}
+						<a class="js-focus-proxy block" {{ template "rowLinkAttrs" .HTMXAttrs }}>{{ render .GetContext .Headline }}</a>
+					{{ else }}
+						<div>{{ render .GetContext .Headline }}</div>
+					{{ end }}
 					</div>
 					{{ if .ContextMenu }}
 						{{/* An icon-sized box: the 48px target (-m-3 on its trigger) overlaps the card's

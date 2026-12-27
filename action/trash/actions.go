@@ -20,7 +20,9 @@ type Actions struct {
 	FileTagsPartial             *FileTagsPartial
 	FileInfoPartial             *FileInfoPartial
 
-	RestoreFileCmd *RestoreFileCmd
+	RestoreFileCmd       *RestoreFileCmd
+	DeletePermanentlyCmd *DeletePermanentlyCmd
+	EmptyTrashCmd        *EmptyTrashCmd
 }
 
 func NewActions(infra *common.Infra, browseActions *browse.Actions) *Actions {
@@ -40,7 +42,9 @@ func NewActions(infra *common.Infra, browseActions *browse.Actions) *Actions {
 		FileTagsPartial:             NewFileTagsPartial(infra, actions),
 		FileInfoPartial:             NewFileInfoPartial(infra, actions),
 
-		RestoreFileCmd: NewRestoreFileCmd(infra, actions),
+		RestoreFileCmd:       NewRestoreFileCmd(infra, actions),
+		DeletePermanentlyCmd: NewDeletePermanentlyCmd(infra, actions),
+		EmptyTrashCmd:        NewEmptyTrashCmd(infra, actions),
 	}
 
 	return actions

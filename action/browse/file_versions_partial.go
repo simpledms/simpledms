@@ -57,7 +57,8 @@ func (qq *FileVersionsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 }
 
 func (qq *FileVersionsPartial) Widget(ctx ctxx.Context, data *FileVersionsPartialData) renderable.Renderable {
-	filex := qq.infra.FileRepo.GetX(ctx, data.FileID)
+	filex := qq.infra.FileRepo.GetWithDeletedX(ctx, data.FileID)
+	isDeleted := !filex.Data.DeletedAt.IsZero()
 	versions := filex.Data.QueryFileVersions().
 		Order(fileversion.ByVersionNumber(sql.OrderDesc())).
 		WithStoredFile().
@@ -73,10 +74,13 @@ func (qq *FileVersionsPartial) Widget(ctx ctxx.Context, data *FileVersionsPartia
 			Type:           widget.ListItemTypeHelper,
 		})
 	} else {
-		for _, versionx := range versions {
+		for i, versionx := range versions {
 			storedFile := versionx.Edges.StoredFile
 			versionm := storedfilemodel.NewStoredFile(storedFile)
-			versionLabel := fmt.Sprintf("Version %d", versionx.VersionNumber)
+			versionLabel := widget.Tf("Version %d", versionx.VersionNumber).String(ctx)
+			if i == 0 && len(versions) > 1 {
+				versionLabel = widget.Tf("Version %d (current)", versionx.VersionNumber).String(ctx)
+			}
 
 			var supportingParts []string
 			supportingParts = append(supportingParts, versionLabel)
@@ -89,15 +93,55 @@ func (qq *FileVersionsPartial) Widget(ctx ctxx.Context, data *FileVersionsPartia
 				Headline:       widget.Tu(timex.NewDateTime(versionm.Data.CreatedAt).String(ctx.MainCtx().LanguageBCP47)),
 				SupportingText: widget.Tu(strings.Join(supportingParts, " - ")),
 			}
-			listItem.HTMXAttrs = widget.HTMXAttrs{
-				HxPost:        qq.actions.FileVersionPreviewDialogPartial.Endpoint(),
-				HxVals:        util.JSON(qq.actions.FileVersionPreviewDialogPartial.Data(data.FileID, fmt.Sprintf("%d", versionx.VersionNumber))),
-				LoadInPopover: true,
+			if !isDeleted {
+				listItem.HTMXAttrs = widget.HTMXAttrs{
+					HxPost:        qq.actions.FileVersionPreviewDialogPartial.Endpoint(),
+					HxVals:        util.JSON(qq.actions.FileVersionPreviewDialogPartial.Data(data.FileID, fmt.Sprintf("%d", versionx.VersionNumber))),
+					LoadInPopover: true,
+				}
 			}
 
 			listItems = append(listItems, listItem)
 		}
 	}
+
+	var children []widget.IWidget
+	if !isDeleted {
+		children = append(children, &widget.Column{
+			AutoHeight: true,
+			GapYSize:   widget.Gap2,
+			// necessary that column doesn't get shrunk when available space is tight
+			// (version lists grows)
+			NoOverflowHidden: true,
+			Children: []widget.IWidget{
+				&widget.Button{
+					Icon:      widget.NewIcon("upload_file"),
+					Label:     widget.T("Add new version"),
+					StyleType: widget.ButtonStyleTypeOutlined,
+					HTMXAttrs: widget.HTMXAttrs{
+						HxPost:        qq.actions.FileVersionUploadDialogPartial.Endpoint(),
+						HxVals:        util.JSON(qq.actions.FileVersionUploadDialogPartial.Data(data.FileID)),
+						LoadInPopover: true,
+					},
+				},
+				&widget.Button{
+					Icon:      widget.NewIcon("merge"),
+					Label:     widget.T("Add new version from Inbox"),
+					StyleType: widget.ButtonStyleTypeOutlined,
+					HTMXAttrs: widget.HTMXAttrs{
+						HxPost:        qq.actions.FileVersionFromInboxDialog.Endpoint(),
+						HxVals:        util.JSON(qq.actions.FileVersionFromInboxDialog.Data(data.FileID, "", "")),
+						LoadInPopover: true,
+					},
+				},
+			},
+		})
+	}
+	children = append(children, &widget.ScrollableContent{
+		Children: &widget.List{
+			Children: listItems,
+		},
+	})
 
 	return &widget.Column{
 		Widget: widget.Widget[widget.Column]{
@@ -105,42 +149,7 @@ func (qq *FileVersionsPartial) Widget(ctx ctxx.Context, data *FileVersionsPartia
 		},
 		GapYSize: widget.Gap4,
 		MarginY:  widget.Margin4,
-		Children: []widget.IWidget{
-			&widget.Column{
-				AutoHeight: true,
-				GapYSize:   widget.Gap2,
-				// necessary that column doesn't get shrunk when available space is tight
-				// (version lists grows)
-				NoOverflowHidden: true,
-				Children: []widget.IWidget{
-					&widget.Button{
-						Icon:      widget.NewIcon("upload_file"),
-						Label:     widget.T("Add new version"),
-						StyleType: widget.ButtonStyleTypeOutlined,
-						HTMXAttrs: widget.HTMXAttrs{
-							HxPost:        qq.actions.FileVersionUploadDialogPartial.Endpoint(),
-							HxVals:        util.JSON(qq.actions.FileVersionUploadDialogPartial.Data(data.FileID)),
-							LoadInPopover: true,
-						},
-					},
-					&widget.Button{
-						Icon:      widget.NewIcon("merge"),
-						Label:     widget.T("Add new version from Inbox"),
-						StyleType: widget.ButtonStyleTypeOutlined,
-						HTMXAttrs: widget.HTMXAttrs{
-							HxPost:        qq.actions.FileVersionFromInboxDialog.Endpoint(),
-							HxVals:        util.JSON(qq.actions.FileVersionFromInboxDialog.Data(data.FileID, "", "")),
-							LoadInPopover: true,
-						},
-					},
-				},
-			},
-			&widget.ScrollableContent{
-				Children: &widget.List{
-					Children: listItems,
-				},
-			},
-		},
+		Children: children,
 	}
 }
 

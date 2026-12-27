@@ -8,5 +8,5 @@ import (
 // requires AcceptChargesByInvoice.
 type ChangeOrganizationPlanFormData struct {
 	Plan                   plan.Plan `validate:"required" form_allowed_values:"Pro,Unlimited"`
-	AcceptChargesByInvoice bool
+	AcceptChargesByInvoice bool      `validate:"required"`
 }

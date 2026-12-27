@@ -6,7 +6,6 @@ import (
 	"net/http"
 
 	"github.com/simpledms/simpledms/util/e"
-	"github.com/simpledms/simpledms/util/fileutil"
 )
 
 const bytesPerMiB int64 = 1024 * 1024
@@ -83,5 +82,5 @@ func (qq *UploadLimit) LabelWithUnlimited(unlimitedLabel string) string {
 		return unlimitedLabel
 	}
 
-	return fileutil.FormatSize(qq.Bytes()) + " (" + qq.MiBLabel() + ")"
+	return qq.MiBLabel()
 }

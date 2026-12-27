@@ -23,7 +23,7 @@ test.describe("authenticated extended", () => {
 	test("opens passphrase dialog only once", async ({ page }) => {
 		await page.goto("/dashboard/system-settings/");
 		await page.getByRole("link", { name: "Set passphrase" }).click();
-		await expect(page.getByRole("heading", { name: "Change passphrase" })).toHaveCount(1);
+		await expect(page.getByRole("heading", { name: "Set passphrase" })).toHaveCount(1);
 		await expect(page.getByRole("textbox", { name: "Confirm new passphrase" })).toHaveCount(1);
 	});
 });
@@ -42,6 +42,6 @@ test.describe("mobile viewport", () => {
 		await expect(page.getByRole("button", { name: "menu" })).toBeVisible();
 		await page.getByRole("button", { name: "menu" }).click();
 		// Spaces are chosen through the section selector of the expanded rail
-		await expect(page.getByRole("button", { name: "Select Space", exact: true })).toBeVisible();
+		await expect(page.getByRole("button", { name: "Switch section", exact: true })).toBeVisible();
 	});
 });

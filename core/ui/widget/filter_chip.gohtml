@@ -31,11 +31,11 @@
                         {{ if .IsChecked }}checked{{ end }}
 				/>
 				{{ with .LeadingIcon }}
-					<i class="material-symbols-outlined icon-sm px-2">{{ . }}</i>
+					<i aria-hidden="true" class="material-symbols-outlined icon-sm px-2">{{ . }}</i>
 				{{ end }}
                 {{ render .GetContext .Label }}
                 {{ with .TrailingIcon }}
-					<i class="material-symbols-outlined icon-sm px-2">{{ . }}</i>
+					<i aria-hidden="true" class="material-symbols-outlined icon-sm px-2">{{ . }}</i>
                 {{ end }}
 			</label>
 		</div>

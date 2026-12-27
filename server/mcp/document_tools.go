@@ -29,6 +29,8 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/filenamex"
+	"github.com/simpledms/simpledms/util/fileutil"
+	"github.com/simpledms/simpledms/util/ocrutil"
 )
 
 // documentTools exposes reading, uploading, filing, and organizing documents.
@@ -66,13 +68,15 @@ func (qq *documentTools) listInbox(
 	requestCtx context.Context, ctx *ctxx.SpaceContext, _ *entmain.MCPCredential, input InboxInput,
 ) (InboxData, error) {
 	result := InboxData{Files: []FileSummary{}}
-	limit := 50
-	if input.Limit != nil {
-		limit = *input.Limit
+	limit, err := pageLimit(input.Offset, input.Limit)
+	if err != nil {
+		return result, err
 	}
-	if limit < 1 || limit > 100 || input.Offset < 0 || input.Offset > 1000000 ||
-		utf8.RuneCountInString(input.Query) > 300 || len(input.Sources) > 16 {
-		return result, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid page or search range.")
+	if utf8.RuneCountInString(input.Query) > 300 || len(input.Sources) > 16 {
+		return result, e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Search with at most 300 characters and 16 sources.",
+		)
 	}
 	query, err := filemodel.NewInboxQuery().Query(ctx, input.Query, input.Sort, input.Sources)
 	if err != nil {
@@ -178,8 +182,8 @@ func (qq *documentTools) fileData(
 func (qq *documentTools) getFile(
 	requestCtx context.Context, ctx *ctxx.SpaceContext, _ *entmain.MCPCredential, input FileInput,
 ) (FileData, error) {
-	if input.FileID == "" || len(input.FileID) > 100 {
-		return FileData{}, e.NewHTTPErrorf(http.StatusBadRequest, "File ID is required.")
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
+		return FileData{}, err
 	}
 	filex, err := filemodel.NewFileReader().Get(ctx, input.FileID)
 	if err != nil {
@@ -196,9 +200,14 @@ func (qq *documentTools) readText(
 	if input.Length != nil {
 		length = *input.Length
 	}
-	if input.FileID == "" || len(input.FileID) > 100 || input.Offset < 0 ||
-		length < 1 || length > 50000 {
-		return result, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid text range.")
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
+		return result, err
+	}
+	if input.Offset < 0 || length < 1 || length > 50000 {
+		return result, e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Offset must be 0 or more and length from 1 to 50000 characters.",
+		)
 	}
 	reader := filemodel.NewFileReader()
 	filex, err := reader.Get(ctx, input.FileID)
@@ -214,7 +223,11 @@ func (qq *documentTools) readText(
 	}
 	result.VersionNumber = data.VersionNumber
 	result.Available = data.OCRAvailable
-	if result.Available {
+	if !result.Available {
+		result.UnavailableReason = string(ocrutil.NewStatus(
+			qq.infra.SystemConfig().OCR().IsConfigured(), false, filex.OcrRetryCount, data.Size,
+		))
+	} else {
 		text, isMarkdown := filemodel.NewFile(filex).LLMText(ctx)
 		result.Format = TextFormatText
 		if isMarkdown {
@@ -313,12 +326,11 @@ func (qq *documentTools) createDirectory(
 	_ *entmain.MCPCredential,
 	input CreateDirectoryInput,
 ) (DirectoryMutationData, error) {
-	if input.ParentDirectoryID == "" || len(input.ParentDirectoryID) > 100 ||
-		input.Name == "" || utf8.RuneCountInString(input.Name) > 255 {
-		return DirectoryMutationData{}, e.NewHTTPErrorf(
-			http.StatusBadRequest,
-			"Parent directory ID and name are required.",
-		)
+	if err := nilableReferenceError(input.ParentDirectoryID, "Parent directory ID"); err != nil {
+		return DirectoryMutationData{}, err
+	}
+	if input.Name == "" || utf8.RuneCountInString(input.Name) > 255 {
+		return DirectoryMutationData{}, filesystem.NewFilenameError()
 	}
 	directory, err := filingmodel.NewFilingService(qq.infra.FileSystem()).CreateDirectory(
 		ctx, input.ParentDirectoryID, input.Name,
@@ -339,11 +351,17 @@ func (qq *documentTools) fileInboxDocument(
 	_ *entmain.MCPCredential,
 	input FileInboxDocumentInput,
 ) (FilingData, error) {
-	if input.FileID == "" || len(input.FileID) > 100 ||
-		input.DestinationDirectoryID == "" || len(input.DestinationDirectoryID) > 100 ||
-		utf8.RuneCountInString(input.Filename) > 255 ||
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
+		return FilingData{}, err
+	}
+	if err := nilableReferenceError(
+		input.DestinationDirectoryID, "Destination directory ID",
+	); err != nil {
+		return FilingData{}, err
+	}
+	if utf8.RuneCountInString(input.Filename) > 255 ||
 		utf8.RuneCountInString(input.NewDirectoryName) > 255 {
-		return FilingData{}, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filing input.")
+		return FilingData{}, filesystem.NewFilenameError()
 	}
 	filex, err := filingmodel.NewFilingService(qq.infra.FileSystem()).FileInboxDocument(
 		ctx,
@@ -364,8 +382,8 @@ func (qq *documentTools) markInboxFileDone(
 	_ *entmain.MCPCredential,
 	input FileInput,
 ) (FilingData, error) {
-	if input.FileID == "" || len(input.FileID) > 100 {
-		return FilingData{}, e.NewHTTPErrorf(http.StatusBadRequest, "File ID is required.")
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
+		return FilingData{}, err
 	}
 	filex, err := filingmodel.NewFilingService(qq.infra.FileSystem()).CompleteInboxFile(
 		ctx, input.FileID,
@@ -493,7 +511,10 @@ func pageLimit(offset int, requested *int) (int, error) {
 		limit = *requested
 	}
 	if offset < 0 || offset > 1000000 || limit < 1 || limit > 100 {
-		return 0, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid page range.")
+		return 0, e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Offset must be from 0 to 1000000 and limit from 1 to 100.",
+		)
 	}
 	return limit, nil
 }
@@ -548,7 +569,7 @@ func (qq *documentTools) uploadFile(
 	var result UploadFileData
 	if input.Filename == "." || filepath.Clean(input.Filename) != input.Filename ||
 		!filenamex.IsAllowed(input.Filename) {
-		return result, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid filename.")
+		return result, filesystem.NewFilenameError()
 	}
 	if input.ContentBase64 == "" {
 		return result, e.NewHTTPErrorf(http.StatusBadRequest, "Upload is empty.")
@@ -566,7 +587,7 @@ func (qq *documentTools) uploadFile(
 		limit = *configuredLimit
 	}
 	if len(input.ContentBase64) > base64.StdEncoding.EncodedLen(int(limit)) {
-		return result, e.NewHTTPErrorf(http.StatusRequestEntityTooLarge, "Upload is too large.")
+		return result, uploadTooLargeError(limit)
 	}
 
 	decoded := base64.NewDecoder(
@@ -580,7 +601,7 @@ func (qq *documentTools) uploadFile(
 		return result, e.NewHTTPErrorf(http.StatusBadRequest, "Upload is empty.")
 	}
 	if expectedBytes > limit {
-		return result, e.NewHTTPErrorf(http.StatusRequestEntityTooLarge, "Upload is too large.")
+		return result, uploadTooLargeError(limit)
 	}
 
 	mainCheck := func(checkCtx context.Context, tx *entmain.Tx) error {
@@ -610,13 +631,21 @@ func (qq *documentTools) uploadFile(
 	}, nil
 }
 
+func uploadTooLargeError(maxUploadSizeBytes int64) error {
+	return e.NewHTTPErrorf(
+		http.StatusRequestEntityTooLarge,
+		"Upload is too large. Maximum allowed size is %s.",
+		fileutil.FormatSize(maxUploadSizeBytes),
+	)
+}
+
 func (qq *documentTools) renameFile(
 	_ context.Context,
 	ctx *ctxx.SpaceContext,
 	_ *entmain.MCPCredential,
 	input RenameFileInput,
 ) (FilingData, error) {
-	if err := nilableMetadataReferenceError(input.FileID); err != nil {
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
 		return FilingData{}, err
 	}
 	filex, err := filesystem.NewFileOrganizationService(qq.infra.FileSystem()).Rename(
@@ -634,10 +663,12 @@ func (qq *documentTools) moveFile(
 	_ *entmain.MCPCredential,
 	input MoveFileInput,
 ) (FilingData, error) {
-	if err := nilableMetadataReferenceError(input.FileID); err != nil {
+	if err := nilableReferenceError(input.FileID, "File ID"); err != nil {
 		return FilingData{}, err
 	}
-	if err := nilableMetadataReferenceError(input.DestinationDirectoryID); err != nil {
+	if err := nilableReferenceError(
+		input.DestinationDirectoryID, "Destination directory ID",
+	); err != nil {
 		return FilingData{}, err
 	}
 	filex, err := filesystem.NewFileOrganizationService(qq.infra.FileSystem()).Move(

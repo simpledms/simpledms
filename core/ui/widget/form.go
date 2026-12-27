@@ -13,6 +13,15 @@ type Form struct {
 	submitButton *Button
 }
 
+// GetSubmitAttrs names the trigger, because elements with a request and no trigger are links.
+func (qq *Form) GetSubmitAttrs() HTMXAttrs {
+	attrs := qq.HTMXAttrs
+	if attrs.HxTrigger == "" {
+		attrs.HxTrigger = "submit"
+	}
+	return attrs
+}
+
 func (qq *Form) GetSubmitButton() *Button {
 	if qq.SubmitLabel == nil {
 		return nil

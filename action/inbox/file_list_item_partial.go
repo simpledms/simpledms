@@ -93,7 +93,7 @@ func (qq *FileListItemPartial) Widget(
 	return &widget.ListItem{
 		RadioGroupName: "fileListRadioGroup",
 		Leading:        widget.NewIcon("description").SmallPadding(),
-		Headline:       widget.T(fileWithChildren.Name),
+		Headline:       widget.Tu(fileWithChildren.Name),
 		SupportingText: supportingText,
 		HTMXAttrs:      htmxAttrs,
 		// Trailing:   trailing,

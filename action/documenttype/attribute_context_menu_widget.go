@@ -58,7 +58,7 @@ func (qq *AttributeContextMenuWidget) Widget(ctx ctxx.Context, attributex *entte
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost:    qq.actions.DeleteAttributeCmd.Endpoint(),
 			HxVals:    util.JSON(qq.actions.DeleteAttributeCmd.Data(attributex.ID)),
-			HxConfirm: widget.T("Delete this attribute?").String(ctx),
+			HxConfirm: widget.T("Delete this attribute? Values on files are kept.").String(ctx),
 			HxSwap:    "none",
 			// HxTarget:  "#" + qq.actions.ListDir.WrapperID(),
 		},

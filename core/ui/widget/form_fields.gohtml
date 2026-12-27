@@ -122,7 +122,7 @@ to much logic in form.gohtml
 								<option value="{{ index $option.Attributes "value" }}" {{ if index $option.Attributes "selected" }}selected{{ end }}>{{ $option.Name }}</option>
 							{{ end }}
 						</select>
-						<i class="material-symbols-outlined pointer-events-none absolute right-0 inset-y-0
+						<i aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute right-0 inset-y-0
 							flex items-center text-on-surface-variant" aria-hidden="true">arrow_drop_down</i>
 					{{- else if eq $attrType "autocomplete" }}
 						<input placeholder="FIXME" type="text" id="{{ $field.Element }}-{{ $field.Type }}-input"  />
