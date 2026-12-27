@@ -13764,6 +13764,20 @@
             "translation": "Plage de pagination invalide.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "The root folder cannot be deleted.",
+            "message": "The root folder cannot be deleted.",
+            "translation": "Le dossier racine ne peut pas être supprimé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The root folder cannot be renamed.",
+            "message": "The root folder cannot be renamed.",
+            "translation": "Le dossier racine ne peut pas être renommé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

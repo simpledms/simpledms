@@ -7,6 +7,14 @@
       "created_at": "2026-01-17T16:46:18Z",
       "repoId": 1107567154,
       "pullRequestNo": 5
+    },
+    {
+      "name": "Cosmess",
+      "id": 36869385,
+      "comment_id": 483067,
+      "created_at": "2026-12-26T20:46:58Z",
+      "repoId": 1107567154,
+      "securityAdvisory": "GHSA-6vjq-rgq5-hw7m"
     }
   ]
 }

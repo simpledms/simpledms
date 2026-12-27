@@ -14115,6 +14115,20 @@
             "translation": "Ungültiger Paginierungsbereich.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "The root folder cannot be deleted.",
+            "message": "The root folder cannot be deleted.",
+            "translation": "Der Stammordner kann nicht gelöscht werden.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The root folder cannot be renamed.",
+            "message": "The root folder cannot be renamed.",
+            "translation": "Der Stammordner kann nicht umbenannt werden.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

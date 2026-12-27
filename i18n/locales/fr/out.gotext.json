@@ -811,6 +811,13 @@
             "fuzzy": true
         },
         {
+            "id": "The root folder cannot be deleted.",
+            "message": "The root folder cannot be deleted.",
+            "translation": "Le dossier racine ne peut pas être supprimé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "The folder isn't empty. Move or delete its contents first.",
             "message": "The folder isn't empty. Move or delete its contents first.",
             "translation": "Le dossier n'est pas vide. Déplacez ou supprimez d'abord son contenu.",
@@ -4868,6 +4875,13 @@
             "fuzzy": true
         },
         {
+            "id": "User assigned to Space.",
+            "message": "User assigned to Space.",
+            "translation": "Utilisateur attribué au Space.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "No Space selected. Please select a Space first.",
             "message": "No Space selected. Please select a Space first.",
             "translation": "Aucun Space sélectionné. Veuillez d'abord sélectionner un Space.",
@@ -4878,13 +4892,6 @@
             "id": "You are not allowed to assign users to Spaces because you aren't the owner.",
             "message": "You are not allowed to assign users to Spaces because you aren't the owner.",
             "translation": "Vous n'êtes pas autorisé à attribuer des utilisateurs à des Spaces car vous n'êtes pas le propriétaire.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "User assigned to Space.",
-            "message": "User assigned to Space.",
-            "translation": "Utilisateur attribué au Space.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -11522,6 +11529,13 @@
             "id": "Cannot move a folder into one of its subfolders.",
             "message": "Cannot move a folder into one of its subfolders.",
             "translation": "Impossible de déplacer un dossier dans l'un de ses sous-dossiers.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The root folder cannot be renamed.",
+            "message": "The root folder cannot be renamed.",
+            "translation": "Le dossier racine ne peut pas être renommé.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },

@@ -217,6 +217,9 @@ func (qq *FileSystem) Move(
 func (qq *FileSystem) Rename(ctx ctxx.Context, filex *filemodel.File, newFilename string) (*filemodel.File, error) {
 	// TODO block in non folder mode?
 
+	if filex.Data.IsRootDir {
+		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "The root folder cannot be renamed.")
+	}
 	if newFilename == "" {
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Please enter a name.")
 	}

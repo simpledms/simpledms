@@ -17,6 +17,8 @@ import (
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/spacerole"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/ui/uix/route"
+	"github.com/simpledms/simpledms/util/cookiex"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -169,6 +171,89 @@ func TestSpaceUser_AssignUserToSpaceCmd_RequiresOwnerRole(t *testing.T) {
 	}
 	if !strings.Contains(httpErr.Error(), "you are not allowed to assign users to spaces because you aren't the owner") {
 		t.Fatalf("expected owner-only error, got %q", httpErr.Error())
+	}
+}
+
+// The form lists the names and email addresses of all users outside the Space, so hiding the
+// button from members is not enough.
+func TestAssignUserToSpaceFormRequiresSpaceOwner(t *testing.T) {
+	harness := newActionTestHarness(t)
+
+	ownerAccount, tenantx := signUpAccount(t, harness, "owner@example.com")
+	memberAccount := createTenantUser(t, harness, tenantx, "member@example.com", tenantrole.User)
+	outsiderAccount := createTenantUser(
+		t, harness, tenantx, "outsider@example.com", tenantrole.User,
+	)
+	tenantDB := initTenantDB(t, harness, tenantx)
+
+	var spaceID string
+	err := withTenantContext(t, harness, ownerAccount, tenantx, tenantDB, func(
+		_ *entmain.Tx, _ *enttenant.Tx, tenantCtx *ctxx.TenantContext,
+	) error {
+		memberUser := ensureTenantUserForAccount(t, tenantCtx, memberAccount, tenantrole.User)
+		ensureTenantUserForAccount(t, tenantCtx, outsiderAccount, tenantrole.User)
+
+		spaceName := "Assign Form Space"
+		createSpaceViaCmd(t, harness.actions, tenantCtx, spaceName)
+		spacex := tenantCtx.TTx.Space.Query().Where(space.Name(spaceName)).OnlyX(tenantCtx)
+		spaceID = spacex.PublicID.String()
+
+		spaceCtx := ctxx.NewSpaceContext(tenantCtx, spacex)
+		return spaceCtx.TTx.SpaceUserAssignment.Create().
+			SetSpaceID(spacex.ID).
+			SetUserID(memberUser.ID).
+			SetRole(spacerole.User).
+			Exec(spaceCtx)
+	})
+	if err != nil {
+		t.Fatalf("setup failed: %v", err)
+	}
+
+	for _, tc := range []struct {
+		name          string
+		accountID     int64
+		wantStatus    int
+		wantsOutsider bool
+	}{
+		{
+			name:          "owner",
+			accountID:     ownerAccount.ID,
+			wantStatus:    http.StatusOK,
+			wantsOutsider: true,
+		},
+		{
+			name:          "member",
+			accountID:     memberAccount.ID,
+			wantStatus:    http.StatusForbidden,
+			wantsOutsider: false,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(
+				http.MethodPost,
+				harness.actions.ManageSpaceUsers.AssignUserToSpaceCmd.FormEndpoint(),
+				nil,
+			)
+			req.Header.Set("HX-Request", "true")
+			req.Header.Set(
+				"HX-Current-URL",
+				route.ManageUsersOfSpace(tenantx.PublicID.String(), spaceID),
+			)
+			req.AddCookie(&http.Cookie{
+				Name:  cookiex.SessionCookieName(),
+				Value: createSessionForAccountForRulesTest(t, harness, tc.accountID),
+			})
+			rr := httptest.NewRecorder()
+			harness.router.ServeHTTP(rr, req)
+
+			if rr.Code != tc.wantStatus {
+				t.Errorf("status = %d, want %d", rr.Code, tc.wantStatus)
+			}
+			hasOutsider := strings.Contains(rr.Body.String(), "outsider@example.com")
+			if hasOutsider != tc.wantsOutsider {
+				t.Errorf("lists user outside the Space = %t, want %t", hasOutsider, tc.wantsOutsider)
+			}
+		})
 	}
 }
 

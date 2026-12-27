@@ -82,9 +82,11 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Escape closes a menu right after it was opened.
 - New organizations are set up in the order in which they registered.
 - Filter chips wrap instead of being cut off.
+- The root folder of a Space can no longer be deleted or renamed by a direct request. Deleting it made an empty Space unusable.
 
 ### Security
 
+- Members of a Space could request the names and email addresses of all users in the organization who are not in that Space. Now only owners can (GHSA-6vjq-rgq5-hw7m, reported by Cosmess).
 - Go was updated to 1.27.5 and golang.org/x/net to 0.65.0, which fix known vulnerabilities.
 
 ## 1.19.0 (2026-12-03)

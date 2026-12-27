@@ -52,6 +52,10 @@ func (qq *DeleteFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 	filex := ctx.SpaceCtx().Space.QueryFiles().WithChildren().Where(file.PublicID(entx.NewCIText(data.FileID))).OnlyX(ctx)
 	// fileInfo := ctx.TenantCtx().TTx.FileInfoPartial.Query().Where(fileinfo.PublicFileID(data.FileID)).OnlyX(ctx)
 
+	if filex.IsRootDir {
+		return e.NewHTTPErrorf(http.StatusBadRequest, "The root folder cannot be deleted.")
+	}
+
 	// only delete empry dirs, otherwise we have to iterate recursively over all files... also risky for user
 	// and harder to undo
 	if filex.IsDirectory && len(filex.Edges.Children) > 0 {

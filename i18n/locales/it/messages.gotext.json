@@ -13766,6 +13766,20 @@
             "translation": "Intervallo di paginazione non valido.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
+        },
+        {
+            "id": "The root folder cannot be deleted.",
+            "message": "The root folder cannot be deleted.",
+            "translation": "La cartella principale non può essere eliminata.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The root folder cannot be renamed.",
+            "message": "The root folder cannot be renamed.",
+            "translation": "La cartella principale non può essere rinominata.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
         }
     ]
 }

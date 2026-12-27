@@ -55,11 +55,8 @@ func (qq *AssignUserToSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Requ
 		return err
 	}
 
-	if !ctx.IsSpaceCtx() {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "No Space selected. Please select a Space first.")
-	}
-	if ctx.SpaceCtx().UserRoleInSpace() != spacerole.Owner {
-		return e.NewHTTPErrorf(http.StatusForbidden, "You are not allowed to assign users to Spaces because you aren't the owner.")
+	if err := qq.requireSpaceOwner(ctx); err != nil {
+		return err
 	}
 
 	err = spacemodel.NewSpace(ctx.SpaceCtx().Space).AssignUser(ctx, data.UserID, data.Role)
@@ -80,6 +77,11 @@ func (qq *AssignUserToSpaceCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.
 		return err
 	}
 
+	// The form lists the names and email addresses of all users outside the Space.
+	if err := qq.requireSpaceOwner(ctx); err != nil {
+		return err
+	}
+
 	unassignedUsers, err := qq.spaceRepository.UnassignedUsers(ctx, ctx.SpaceCtx().Space.ID)
 	if err != nil {
 		log.Println(err)
@@ -94,6 +96,22 @@ func (qq *AssignUserToSpaceCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.
 			actionx.ResponseWrapper(req.URL.Query().Get("wrapper")),
 		),
 	)
+}
+
+func (qq *AssignUserToSpaceCmd) requireSpaceOwner(ctx ctxx.Context) error {
+	if !ctx.IsSpaceCtx() {
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"No Space selected. Please select a Space first.",
+		)
+	}
+	if ctx.SpaceCtx().UserRoleInSpace() != spacerole.Owner {
+		return e.NewHTTPErrorf(
+			http.StatusForbidden,
+			"You are not allowed to assign users to Spaces because you aren't the owner.",
+		)
+	}
+	return nil
 }
 
 func (qq *AssignUserToSpaceCmd) Form(

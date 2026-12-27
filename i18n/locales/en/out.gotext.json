@@ -597,6 +597,11 @@
             "translation": ""
         },
         {
+            "id": "The root folder cannot be deleted.",
+            "message": "The root folder cannot be deleted.",
+            "translation": ""
+        },
+        {
             "id": "The folder isn't empty. Move or delete its contents first.",
             "message": "The folder isn't empty. Move or delete its contents first.",
             "translation": ""
@@ -3704,6 +3709,11 @@
             "translation": ""
         },
         {
+            "id": "User assigned to Space.",
+            "message": "User assigned to Space.",
+            "translation": ""
+        },
+        {
             "id": "No Space selected. Please select a Space first.",
             "message": "No Space selected. Please select a Space first.",
             "translation": ""
@@ -3711,11 +3721,6 @@
         {
             "id": "You are not allowed to assign users to Spaces because you aren't the owner.",
             "message": "You are not allowed to assign users to Spaces because you aren't the owner.",
-            "translation": ""
-        },
-        {
-            "id": "User assigned to Space.",
-            "message": "User assigned to Space.",
             "translation": ""
         },
         {
@@ -8823,6 +8828,11 @@
         {
             "id": "Cannot move a folder into one of its subfolders.",
             "message": "Cannot move a folder into one of its subfolders.",
+            "translation": ""
+        },
+        {
+            "id": "The root folder cannot be renamed.",
+            "message": "The root folder cannot be renamed.",
             "translation": ""
         },
         {
