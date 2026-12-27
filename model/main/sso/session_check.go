@@ -49,7 +49,7 @@ func (qq SessionCheck) IsOverdue() bool {
 // LocalPath returns the path and query of a page to return to, or an empty string if the target
 // could lead to another site.
 func LocalPath(target string) string {
-	if !strings.HasPrefix(target, "/") {
+	if !isLocalURL(target) {
 		return ""
 	}
 	parsed, err := url.Parse(target)
@@ -62,4 +62,12 @@ func LocalPath(target string) string {
 		return ""
 	}
 	return path
+}
+
+// isLocalURL reports whether the target starts with a path. Browsers read "//" and "/\" as the
+// start of another host. CodeQL knows functions with this name as a check for redirects.
+func isLocalURL(target string) bool {
+	return strings.HasPrefix(target, "/") &&
+		!strings.HasPrefix(target, "//") &&
+		!strings.HasPrefix(target, "/\\")
 }

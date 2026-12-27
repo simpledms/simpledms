@@ -9,7 +9,7 @@ import (
 func TestLocalPathAcceptsItsOwnResult(t *testing.T) {
 	for _, target := range []string{
 		"/org/abc/spaces/?q=a%20b",
-		"/\\evil.example/",
+		"/org\\abc/",
 		"/" + strings.Repeat("ü", 700),
 	} {
 		path := LocalPath(target)
@@ -28,7 +28,10 @@ func TestLocalPathNeverLeavesTheSite(t *testing.T) {
 		"https://evil.example/":    "",
 		"//evil.example/":          "",
 		"////evil.example/":        "",
-		"/\\evil.example/":         "/%5Cevil.example/",
+		"/%2Fevil.example/":        "",
+		"/\\evil.example/":         "",
+		"/%5Cevil.example/":        "/%5Cevil.example/",
+		"/org\\abc/":               "/org%5Cabc/",
 		"/\tevil":                  "",
 		"javascript:alert(1)":      "",
 	} {
