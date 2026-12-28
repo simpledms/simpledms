@@ -3,11 +3,16 @@ package auth
 import (
 	"log"
 	"net/http"
+	"time"
 
+	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
+	"github.com/simpledms/simpledms/db/entmain/session"
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
+	"github.com/simpledms/simpledms/model/main/mailer"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
 	"github.com/simpledms/simpledms/model/main/sso"
 	tenantaccessmodel "github.com/simpledms/simpledms/model/main/tenantaccess"
@@ -15,6 +20,10 @@ import (
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
+
+// recentSignInWindow leaves time to register a passkey after signing in for it. The message of
+// EnsureRecentSignIn names it.
+const recentSignInWindow = 15 * time.Minute
 
 // CreateSSOSession signs in an account its organization's provider authenticated.
 func CreateSSOSession(
@@ -88,6 +97,83 @@ func createAccountSession(
 	}
 
 	return account.NewAccount(accountx).NilableRecordSuccessfulLogin(ctx)
+}
+
+// currentSessionValue identifies the session of the request.
+func currentSessionValue(req *httpx.Request) (string, error) {
+	cookie, err := req.Cookie(cookiex.SessionCookieName())
+	if err != nil {
+		log.Println(err)
+		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Invalid session cookie.")
+	}
+	return cookie.Value, nil
+}
+
+// ensureRecentSignInForPasskeys exempts accounts without backup codes. Whoever lost their passkey
+// and used the last code could not sign in again.
+func ensureRecentSignInForPasskeys(req *httpx.Request, ctx *ctxx.MainContext) error {
+	if ctx.Account.PasskeyLoginEnabled && len(ctx.Account.PasskeyRecoveryCodeHashes) == 0 {
+		return nil
+	}
+	return EnsureRecentSignIn(req, ctx)
+}
+
+// ensureRecentSignInToRemoveSignInMethod is for removing a passkey or a temporary password. It applies
+// only to accounts that could not get back in, because they have no password and SimpleDMS cannot mail
+// them a new one. Where it can, whoever lost their passkey and backup codes needs to remove the passkey.
+func ensureRecentSignInToRemoveSignInMethod(
+	req *httpx.Request,
+	ctx *ctxx.MainContext,
+	infra *common.Infra,
+) error {
+	if account.NewAccount(ctx.Account).HasPassword() || infra.SystemConfig().CanSendMails() {
+		return nil
+	}
+	return ensureRecentSignInForPasskeys(req, ctx)
+}
+
+// EnsureRecentSignIn keeps somebody with a stolen session from adding a way to sign in. With a
+// passkey, for example, they would sign the owner of the account out and turn the password off.
+func EnsureRecentSignIn(req *httpx.Request, ctx *ctxx.MainContext) error {
+	sessionValue, err := currentSessionValue(req)
+	if err != nil {
+		return err
+	}
+	isRecent, err := ctx.MainTx.Session.Query().
+		Where(
+			session.Value(sessionmodel.HashValue(sessionValue)),
+			session.CreatedAtGT(time.Now().Add(-recentSignInWindow)),
+		).
+		Exist(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	if !isRecent {
+		return e.NewHTTPErrorf(
+			http.StatusForbidden,
+			"Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+		)
+	}
+	return nil
+}
+
+// finishSignInMethodChange signs out the other sessions, so that a stolen one does not survive the
+// change, and mails the owner, who may not have made it.
+func finishSignInMethodChange(
+	req *httpx.Request,
+	ctx *ctxx.MainContext,
+	change *widget.Text,
+) error {
+	sessionValue, err := currentSessionValue(req)
+	if err != nil {
+		return err
+	}
+	if err := account.NewAccount(ctx.Account).SignOutOtherSessions(ctx, sessionValue); err != nil {
+		return err
+	}
+	mailer.NewMailer().SignInMethodChanged(ctx, ctx.Account, change)
+	return nil
 }
 
 // CanUseSSO reports whether the provider of an organization may sign the account in. Admins and

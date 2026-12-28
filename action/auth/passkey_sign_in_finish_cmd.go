@@ -14,9 +14,10 @@ import (
 )
 
 type PasskeySignInFinishCmd struct {
-	infra          *common.Infra
-	actions        *Actions
-	passkeyService *account2.PasskeyService
+	infra              *common.Infra
+	actions            *Actions
+	passkeyService     *account2.PasskeyService
+	requestRateLimiter *account2.RequestRateLimiter
 	*actionx.Config
 }
 
@@ -24,14 +25,16 @@ func NewPasskeySignInFinishCmd(
 	infra *common.Infra,
 	actions *Actions,
 	passkeyService *account2.PasskeyService,
+	requestRateLimiter *account2.RequestRateLimiter,
 ) *PasskeySignInFinishCmd {
 	config := actionx.NewConfig(actions.Route("passkey-sign-in-finish-cmd"), false).
 		EnablePublicAccess()
 	return &PasskeySignInFinishCmd{
-		infra:          infra,
-		actions:        actions,
-		passkeyService: passkeyService,
-		Config:         config,
+		infra:              infra,
+		actions:            actions,
+		passkeyService:     passkeyService,
+		requestRateLimiter: requestRateLimiter,
+		Config:             config,
 	}
 }
 
@@ -40,6 +43,11 @@ func (qq *PasskeySignInFinishCmd) Data() *PasskeySignInFinishCmdData {
 }
 
 func (qq *PasskeySignInFinishCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	err := limitPasskeyRequests(qq.requestRateLimiter, "passkey-sign-in-finish", req)
+	if err != nil {
+		return err
+	}
+
 	var requestBody struct {
 		ChallengeID string          `json:"challengeId"`
 		Credential  json.RawMessage `json:"credential"`

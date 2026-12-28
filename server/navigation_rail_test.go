@@ -419,10 +419,11 @@ func TestNavigationRailShowsOnlySetupEntriesWhenPasskeyEnrollmentRequired(t *tes
 	_, mainCtx, rollback := newNavigationRailMainContext(t, harness, email)
 	defer rollback()
 
-	normalRail := partial2.NewNavigationRail(mainCtx, harness.infra, "dashboard", nil)
-	assertNavigationRailLabelsContain(t, normalRail.GetItems(), "Account")
+	mainCtx.VisitorCtx().IsSSOSession = true
+	ssoRail := partial2.NewNavigationRail(mainCtx, harness.infra, "dashboard", nil)
+	assertNavigationRailLabelsContain(t, ssoRail.GetItems(), "Account")
 
-	mainCtx.VisitorCtx().IsTemporarySession = true
+	mainCtx.VisitorCtx().IsSSOSession = false
 	rail := partial2.NewNavigationRail(mainCtx, harness.infra, "dashboard", nil)
 	got := navigationRailLabels(rail.GetItems())
 	want := []string{"Dashboard"}

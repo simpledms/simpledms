@@ -1,11 +1,17 @@
 package managetenantusers
 
 import (
+	"log"
+
+	"github.com/simpledms/simpledms/action/auth"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/user"
+	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	tenantusermodel "github.com/simpledms/simpledms/model/main/tenantuser"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
@@ -50,6 +56,25 @@ func (qq *EditUserCmd) Handler(
 	if err != nil {
 		return err
 	}
+	if data.Role == tenantrole.Owner {
+		isOwner, err := ctx.TenantCtx().TTx.User.Query().
+			Where(
+				user.PublicID(entx.NewCIText(data.UserID)),
+				user.RoleEQ(tenantrole.Owner),
+			).
+			Exist(ctx)
+		if err != nil {
+			log.Println(err)
+			return err
+		}
+		if !isOwner {
+			// Owners can connect a provider that signs in all accounts of the organization.
+			if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
+				return err
+			}
+		}
+	}
+
 	err = tenantusermodel.Edit(
 		ctx,
 		ctx.TenantCtx().Tenant.ID,

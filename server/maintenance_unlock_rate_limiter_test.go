@@ -64,41 +64,51 @@ func TestMaintenanceUnlockRateLimiterUsesOnlyTrustedForwarding(t *testing.T) {
 	}
 }
 
-func TestMaintenanceUnlockRateLimiterBoundsClients(t *testing.T) {
+// One client has a whole IPv6 network. Counted by address, it could guess without a limit and
+// fill the limiter, so that nobody else could unlock the app.
+func TestMaintenanceUnlockRateLimiterCountsIPv6ClientsByNetwork(t *testing.T) {
 	limiter := newMaintenanceUnlockRateLimiter(nil)
 	now := time.Date(2026, time.September, 4, 12, 0, 0, 0, time.UTC)
-	limitedReq := httptest.NewRequest("POST", "/-/unlock-cmd", nil)
-	limitedReq.RemoteAddr = "192.0.2.10:1234"
-	for range maintenanceUnlockAttemptLimit {
-		if retryAfter, isAllowed := limiter.allow(limitedReq, now); !isAllowed {
-			t.Fatalf("expected initial client attempt allowed, retry after %d", retryAfter)
-		}
+	isAllowed := func(remoteAddr string) bool {
+		req := httptest.NewRequest("POST", "/-/unlock-cmd", nil)
+		req.RemoteAddr = remoteAddr
+		_, isAllowed := limiter.allow(req, now)
+		return isAllowed
 	}
 
-	for index := range maintenanceUnlockClientLimit - 2 {
+	for attempt := range maintenanceUnlockAttemptLimit {
+		if !isAllowed(fmt.Sprintf("[2001:db8::%x]:1234", attempt+1)) {
+			t.Fatalf("attempt %d: expected request to be allowed", attempt+1)
+		}
+	}
+	if isAllowed("[2001:db8::ffff]:1234") {
+		t.Fatal("expected a new address of the same network to be blocked")
+	}
+	if !isAllowed("[2001:db8:0:1::1]:1234") {
+		t.Fatal("expected another network to be allowed")
+	}
+}
+
+// Somebody with many networks must not keep the operator from unlocking the app.
+func TestMaintenanceUnlockRateLimiterStaysAvailableWhenFlooded(t *testing.T) {
+	limiter := newMaintenanceUnlockRateLimiter(nil)
+	now := time.Date(2026, time.September, 4, 12, 0, 0, 0, time.UTC)
+	allow := func(remoteAddr string) (int, bool) {
 		req := httptest.NewRequest("POST", "/-/unlock-cmd", nil)
-		req.RemoteAddr = fmt.Sprintf("[2001:db8::%x]:1234", index+1)
-		if retryAfter, isAllowed := limiter.allow(req, now); !isAllowed {
+		req.RemoteAddr = remoteAddr
+		return limiter.allow(req, now)
+	}
+
+	for index := range 5000 {
+		if retryAfter, isAllowed := allow(fmt.Sprintf("[2001:db8:0:%x::1]:1234", index+1)); !isAllowed {
 			t.Fatalf("client %d: expected request to be allowed, retry after %d", index, retryAfter)
 		}
 	}
-	for index := range maintenanceUnlockAttemptLimit {
-		req := httptest.NewRequest("POST", "/-/unlock-cmd", nil)
-		req.RemoteAddr = fmt.Sprintf("[2001:db9::%x]:1234", index+1)
-		if retryAfter, isAllowed := limiter.allow(req, now); !isAllowed {
-			t.Fatalf("overflow attempt %d: expected allowed, retry after %d", index, retryAfter)
+	for attempt := range maintenanceUnlockAttemptLimit + 1 {
+		_, isAllowed := allow("192.0.2.10:1234")
+		if isAllowed != (attempt < maintenanceUnlockAttemptLimit) {
+			t.Fatalf("attempt %d of the operator is allowed = %v", attempt+1, isAllowed)
 		}
-	}
-	overflowReq := httptest.NewRequest("POST", "/-/unlock-cmd", nil)
-	overflowReq.RemoteAddr = "[2001:db9::100]:1234"
-	if retryAfter, isAllowed := limiter.allow(overflowReq, now); isAllowed || retryAfter != 60 {
-		t.Fatalf("expected overflow bucket blocked, got allowed=%v retry=%d", isAllowed, retryAfter)
-	}
-	if len(limiter.attempts) != maintenanceUnlockClientLimit {
-		t.Fatalf("expected at most %d clients, got %d", maintenanceUnlockClientLimit, len(limiter.attempts))
-	}
-	if retryAfter, isAllowed := limiter.allow(limitedReq, now); isAllowed || retryAfter != 60 {
-		t.Fatalf("expected saturated table to preserve active limit, got allowed=%v retry=%d", isAllowed, retryAfter)
 	}
 }
 

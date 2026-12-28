@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 
+	"github.com/simpledms/simpledms/action/auth"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -72,6 +73,13 @@ func (qq *CreateUserCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 	}
 	if ctx.TenantCtx().User.Role != tenantrole.Owner {
 		return e.NewHTTPErrorf(http.StatusForbidden, "You are not allowed to create users because you are not the owner.")
+	}
+
+	if data.Role == tenantrole.Owner {
+		// Owners can connect a provider that signs in all accounts of the organization.
+		if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
+			return err
+		}
 	}
 
 	err = tenantusermodel.Create(

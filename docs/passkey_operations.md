@@ -28,11 +28,14 @@ If `SIMPLEDMS_WEBAUTHN_RP_ID` is empty, the RP ID is derived from the host in `S
 
 Goal: issue a new recovery-code set for a locked out user who has passkeys configured.
 
-1. Verify the operator has `Admin` or `Supporter` role.
+1. Verify the operator has `Admin` or `Supporter` role. Accounts of admins and supporters need an `Admin`.
+   The operator must have signed in within the last 15 minutes.
 2. Verify account ownership and identity using your support process.
-3. Submit `/-/auth/admin-passkey-recovery-cmd` with the target account email.
+3. Submit `/-/auth/admin-passkey-recovery-cmd` with the target account email. This signs the user out
+   on all devices.
 4. Communicate codes over an approved secure channel.
-5. Ask the user to sign in via recovery code and register a fresh passkey.
+5. Ask the user to sign in via recovery code and register a fresh passkey. The user also gets an
+   email that new backup codes were created.
 
 Audit signal:
 

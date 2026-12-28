@@ -774,6 +774,7 @@ func TestSaaSModeEndsSSOSessionsOfNewAdmins(t *testing.T) {
 func TestSaaSModeExemptsAdminsFromRequiredSSO(t *testing.T) {
 	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", ssoTestOrigin)
 	harness := newActionTestHarnessWithSaaS(t, true)
+	enableMailsForTest(t, harness)
 	organization := newSSOTestOrganization(t, harness, "owner@example.com")
 	requireSSOStatus(
 		t,
@@ -1214,11 +1215,11 @@ func TestSSONoticesReachSignedInUsers(t *testing.T) {
 	}
 
 	// Users who must set up a passkey first stay on the dashboard.
+	organization.createUser("other@example.com", tenantrole.User)
+	other := organization.accountByEmail("other@example.com")
 	harness.mainDB.ReadWriteConn.Tenant.UpdateOneID(organization.tenant.ID).
 		SetPasskeyAuthEnforced(true).
 		ExecX(context.Background())
-	organization.createUser("other@example.com", tenantrole.User)
-	other := organization.accountByEmail("other@example.com")
 	browser = newSSOTestBrowser(t, harness)
 	browser.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(t, harness, other.ID)
 	requireNotice(failedCallback, "SSO sign-in failed.")
@@ -1434,6 +1435,7 @@ func TestFormerOwnerKeepsOnlySSOSessions(t *testing.T) {
 
 func TestRequiredSSOSendsNoPasswords(t *testing.T) {
 	harness := newSSOTestHarness(t)
+	enableMailsForTest(t, harness)
 	organization := newSSOTestOrganization(t, harness, "owner@example.com")
 	organization.addUser("user@example.com", tenantrole.User)
 	organization.connect()

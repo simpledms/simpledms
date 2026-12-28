@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"net/netip"
 	"strings"
 	"sync"
 	"time"
@@ -47,9 +46,6 @@ type ssoHandler struct {
 	oidcClient        func() *sso.OIDCClient
 	connectionService *sso.ConnectionService
 	rateLimiter       *account.RequestRateLimiter
-	// Separate, because a limiter refuses new keys when it is full. Visitors with many addresses
-	// could otherwise block the session checks of all users.
-	sessionCheckRateLimiter *account.RequestRateLimiter
 }
 
 func newSSOHandler(router *Router) *ssoHandler {
@@ -60,9 +56,8 @@ func newSSOHandler(router *Router) *ssoHandler {
 			// In SaaS mode the organizations that configure providers are strangers.
 			return sso.NewOIDCClient(!router.infra.SystemConfig().IsSaaSModeEnabled())
 		}),
-		connectionService:       sso.NewConnectionService(),
-		rateLimiter:             account.NewRequestRateLimiter(),
-		sessionCheckRateLimiter: account.NewRequestRateLimiter(),
+		connectionService: sso.NewConnectionService(),
+		rateLimiter:       account.NewRequestRateLimiter(),
 	}
 }
 
@@ -591,13 +586,13 @@ func (qq *ssoHandler) allow(
 ) bool {
 	if isSessionCheck {
 		key := fmt.Sprintf("sso-account:%d", nilableAccount.Data.ID)
-		if qq.sessionCheckRateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
+		if qq.rateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
 			return true
 		}
 		qq.renderTooManySessionChecks(rw, req, nilableAccount)
 		return false
 	}
-	key := "sso-ip:" + clientNetwork(req)
+	key := "sso-ip:" + httpx.RateLimitClientKey(httpx.NewRequest(req).ClientIP())
 	if qq.rateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
 		return true
 	}
@@ -638,21 +633,6 @@ func (qq *ssoHandler) isFromOwnSite(req *http.Request) bool {
 		return site == "same-origin"
 	}
 	return strings.HasPrefix(req.Referer(), qq.router.infra.SystemConfig().AbsoluteURL("/"))
-}
-
-// clientNetwork returns the /64 network of IPv6 clients, because each of them has a whole one.
-// With single addresses one client could fill the limiter, which then refuses all other visitors.
-func clientNetwork(req *http.Request) string {
-	clientIP := httpx.NewRequest(req).ClientIP()
-	addr, err := netip.ParseAddr(clientIP)
-	if err != nil || !addr.Is6() {
-		return clientIP
-	}
-	prefix, err := addr.WithZone("").Prefix(64)
-	if err != nil {
-		return clientIP
-	}
-	return prefix.String()
 }
 
 func (qq *ssoHandler) redirectURL(organizationID string) string {

@@ -12,6 +12,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/entx"
+	tenantmodel "github.com/simpledms/simpledms/model/main/tenant"
 	"github.com/simpledms/simpledms/model/main/tenantaccess"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
@@ -92,9 +93,28 @@ func (qq *ToggleTenantPasskeyEnforcementCmd) Handler(
 		return e.NewHTTPErrorf(http.StatusForbidden, "Only owners can change passkey enforcement.")
 	}
 
+	if data.EnforcePasskeys && !mainCtx.IsSSOSession && !mainCtx.Account.PasskeyLoginEnabled {
+		// The policy would keep the owner from turning it off again.
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Please register a passkey for your account first.",
+		)
+	}
+
 	mainCtx.MainTx.Tenant.UpdateOneID(tenantx.ID).
 		SetPasskeyAuthEnforced(data.EnforcePasskeys).
 		SaveX(mainCtx)
+	if data.EnforcePasskeys && !tenantx.PasskeyAuthEnforced {
+		// Sessions do not tell who signed in with a password.
+		sessionHash, err := currentSessionHash(req)
+		if err != nil {
+			return err
+		}
+		err = tenantmodel.NewTenant(tenantx).SignOutMembers(mainCtx, sessionHash)
+		if err != nil {
+			return err
+		}
+	}
 
 	rw.Header().Set("HX-Trigger", event.AccountUpdated.String())
 	if data.EnforcePasskeys {

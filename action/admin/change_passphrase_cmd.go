@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/simpledms/simpledms/action/auth"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -47,6 +48,10 @@ func (qq *ChangePassphraseCmd) FormHandler(
 		return err
 	}
 
+	if err := qq.ensureRecentSignIn(req, ctx); err != nil {
+		return err
+	}
+
 	title := widget.T("Set passphrase")
 	var fields widget.IWidget = widget.NewFormFields(ctx, &SetPassphraseFormData{})
 	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
@@ -81,6 +86,10 @@ func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 		return err
 	}
 
+	if err := qq.ensureRecentSignIn(req, ctx); err != nil {
+		return err
+	}
+
 	data, err := autil.FormData[ChangePassphraseCmdData](rw, req, ctx)
 	if err != nil {
 		return err
@@ -106,6 +115,15 @@ func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 	rw.AddRenderables(widget.NewSnackbarf("Passphrase set."))
 
 	return nil
+}
+
+// ensureRecentSignIn keeps somebody with a stolen session from setting the first passphrase. Later,
+// the current one protects it.
+func (qq *ChangePassphraseCmd) ensureRecentSignIn(req *httpx.Request, ctx ctxx.Context) error {
+	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
+		return nil
+	}
+	return auth.EnsureRecentSignIn(req, ctx.MainCtx())
 }
 
 func (qq *ChangePassphraseCmd) requireAdmin(ctx ctxx.Context) error {

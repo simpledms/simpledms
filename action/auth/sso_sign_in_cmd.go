@@ -58,7 +58,7 @@ func (qq *SSOSignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx
 		return err
 	}
 	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("sso-sign-in-ip", clientIPFromRequest(req)),
+		rateLimitKey("sso-sign-in-ip", clientKeyFromRequest(req)),
 		signInRateLimitWindow,
 		signInRateLimitPerIP,
 	) {

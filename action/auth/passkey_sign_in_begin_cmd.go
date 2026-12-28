@@ -1,14 +1,11 @@
 package auth
 
 import (
-	"net/http"
-
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ctxx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/util/actionx"
-	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -42,19 +39,9 @@ func (qq *PasskeySignInBeginCmd) Data() *PasskeySignInBeginCmdData {
 }
 
 func (qq *PasskeySignInBeginCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("passkey-begin-ip", clientIPFromRequest(req)),
-		passkeyBeginRateLimitWindow,
-		passkeyBeginRateLimitPerIP,
-	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again in a minute.")
-	}
-	if !qq.requestRateLimiter.Allow(
-		"passkey-begin-global",
-		passkeyBeginRateLimitWindow,
-		passkeyBeginRateLimitGlobal,
-	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many passkey requests. Please try again in a minute.")
+	err := limitPasskeyRequests(qq.requestRateLimiter, "passkey-sign-in-begin", req)
+	if err != nil {
+		return err
 	}
 
 	result, err := qq.passkeyService.BeginDiscoverableSignIn(ctx, req)

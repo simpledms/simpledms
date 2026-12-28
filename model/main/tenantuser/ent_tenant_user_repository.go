@@ -6,6 +6,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/account"
+	"github.com/simpledms/simpledms/db/entmain/privacy"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/schema"
@@ -44,7 +45,8 @@ func (qq *EntTenantUserRepository) HasEverHadUser(
 		Exist(schema.SkipSoftDelete(ctx))
 }
 
-// OwnerAccounts returns the accounts of the organization's owners.
+// OwnerAccounts returns the accounts of the organization's owners. The privacy policy would hide
+// those that belong to another organization.
 func (qq *EntTenantUserRepository) OwnerAccounts(
 	ctx ctxx.Context,
 	tenantID int64,
@@ -58,7 +60,7 @@ func (qq *EntTenantUserRepository) OwnerAccounts(
 				tenantaccountassignment.ExpiresAtGT(time.Now()),
 			),
 		)).
-		All(ctx)
+		All(privacy.DecisionContext(ctx, privacy.Allow))
 }
 
 func (qq *EntTenantUserRepository) CreateAccount(

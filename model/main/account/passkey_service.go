@@ -3,7 +3,6 @@ package account
 import (
 	"bytes"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -21,6 +20,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/passkeycredential"
 	"github.com/simpledms/simpledms/db/entmain/webauthnchallenge"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/util"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -32,25 +32,21 @@ const (
 
 	passkeyRateLimitWindow = time.Minute
 
-	passkeyAuthenticationBeginLimit  = 40
-	passkeyAuthenticationFinishLimit = 80
-	passkeyRegistrationBeginLimit    = 20
-	passkeyRegistrationFinishLimit   = 40
+	passkeyAuthenticationBeginLimit = 40
+	passkeyRegistrationBeginLimit   = 20
 )
 
 type PasskeyService struct {
-	publicOrigin        string
-	rpID                string
-	rpName              string
-	recoveryRateLimiter *attemptRateLimiter
+	publicOrigin string
+	rpID         string
+	rpName       string
 }
 
 func NewPasskeyService(publicOrigin, rpID, rpName string) *PasskeyService {
 	return &PasskeyService{
-		publicOrigin:        strings.TrimSpace(publicOrigin),
-		rpID:                strings.TrimSpace(rpID),
-		rpName:              strings.TrimSpace(rpName),
-		recoveryRateLimiter: newAttemptRateLimiter(),
+		publicOrigin: strings.TrimSpace(publicOrigin),
+		rpID:         strings.TrimSpace(rpID),
+		rpName:       strings.TrimSpace(rpName),
 	}
 }
 
@@ -104,17 +100,6 @@ func (qq *PasskeyService) FinishDiscoverableSignIn(
 	challengeID string,
 	credentialJSON json.RawMessage,
 ) (*entmain.Account, error) {
-	err := qq.enforcePasskeyRateLimit(
-		ctx,
-		passkeyCeremonyAuthentication,
-		nil,
-		qq.passkeyClientKey(req),
-		passkeyAuthenticationFinishLimit,
-	)
-	if err != nil {
-		return nil, err
-	}
-
 	challengex, sessionData, err := qq.loadPasskeyChallenge(
 		ctx,
 		challengeID,
@@ -251,17 +236,6 @@ func (qq *PasskeyService) FinishRegistration(
 	credentialName string,
 ) ([]string, error) {
 	accountID := accountx.ID
-	err := qq.enforcePasskeyRateLimit(
-		ctx,
-		passkeyCeremonyRegistration,
-		&accountID,
-		qq.passkeyClientKey(req),
-		passkeyRegistrationFinishLimit,
-	)
-	if err != nil {
-		return nil, err
-	}
-
 	challengex, sessionData, err := qq.loadPasskeyChallenge(
 		ctx,
 		challengeID,
@@ -355,45 +329,48 @@ func (qq *PasskeyService) SignInWithRecoveryCode(
 	email string,
 	recoveryCode string,
 ) (*entmain.Account, error) {
-	invalidRecoveryErr := e.NewHTTPErrorf(http.StatusUnauthorized, "Invalid backup sign-in credentials.")
-
-	accountx, err := qq.AccountByEmail(ctx, email)
+	accountx, err := qq.accountForRecoveryCode(ctx, email)
 	if err != nil {
-		var httpErr *e.HTTPError
-		if !errors.As(err, &httpErr) || httpErr.StatusCode() != http.StatusBadRequest {
-			return nil, err
-		}
-		return nil, invalidRecoveryErr
-	}
-
-	accountm := NewAccount(accountx)
-	recoveryRateLimitKey := strings.ToLower(strings.TrimSpace(email))
-	if recoveryRateLimitKey != "" && !qq.recoveryRateLimiter.Allow(recoveryRateLimitKey, 10*time.Second) {
-		return nil, e.NewHTTPErrorf(
-			http.StatusTooManyRequests,
-			"Too many backup sign-in attempts. Please try again in 10 seconds.",
-		)
-	}
-	qq.recoveryRateLimiter.Record(recoveryRateLimitKey)
-
-	isPasskeyRequired, err := accountm.IsPasskeyLoginRequired(ctx)
-	if err != nil {
-		log.Println(err)
 		return nil, err
 	}
-	if !isPasskeyRequired {
-		return nil, invalidRecoveryErr
-	}
 
-	isValid, err := accountm.ConsumePasskeyRecoveryCode(ctx, recoveryCode)
+	isValid, err := NewAccount(accountx).ConsumePasskeyRecoveryCode(ctx, recoveryCode)
 	if err != nil {
 		log.Println(err)
 		return nil, err
 	}
 	if !isValid {
-		return nil, invalidRecoveryErr
+		return nil, e.NewHTTPErrorf(http.StatusUnauthorized, "Invalid backup sign-in credentials.")
 	}
 
+	return accountx, nil
+}
+
+// accountForRecoveryCode returns an empty account, which has no backup codes, if no account with a
+// passkey has the email. The caller checks the code all the same and so takes equally long.
+func (qq *PasskeyService) accountForRecoveryCode(
+	ctx ctxx.Context,
+	email string,
+) (*entmain.Account, error) {
+	accountx, err := ctx.VisitorCtx().MainTx.Account.Query().
+		Where(account.Email(entx.NewCIText(email))).
+		Only(ctx)
+	if err != nil {
+		if entmain.IsNotFound(err) {
+			return &entmain.Account{}, nil
+		}
+		log.Println(err)
+		return nil, err
+	}
+
+	isPasskeyRequired, err := NewAccount(accountx).IsPasskeyLoginRequired(ctx)
+	if err != nil {
+		log.Println(err)
+		return nil, err
+	}
+	if !isPasskeyRequired {
+		return &entmain.Account{}, nil
+	}
 	return accountx, nil
 }
 
@@ -405,6 +382,14 @@ func (qq *PasskeyService) AssistedRecoveryCodesForEmail(
 	targetAccountx, err := qq.AccountByEmail(ctx, targetEmail)
 	if err != nil {
 		return nil, nil, err
+	}
+
+	// Backup codes sign in as the target, so a supporter could become an admin with them.
+	if targetAccountx.Role != mainrole.User && ctx.MainCtx().Account.Role != mainrole.Admin {
+		return nil, nil, e.NewHTTPErrorf(
+			http.StatusForbidden,
+			"Only admins can run assisted passkey recovery for admins and supporters.",
+		)
 	}
 
 	hasPasskey, err := qq.HasPasskeyCredentials(ctx, targetAccountx.ID)
@@ -647,7 +632,7 @@ func (qq *PasskeyService) markPasskeyChallengeUsed(ctx ctxx.Context, challengex 
 }
 
 func (qq *PasskeyService) passkeyClientKey(req *httpx.Request) string {
-	return strings.ToLower(req.ClientIP())
+	return httpx.RateLimitClientKey(req.ClientIP())
 }
 
 func (qq *PasskeyService) nilableString(val string) *string {

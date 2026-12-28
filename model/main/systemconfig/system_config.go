@@ -320,6 +320,11 @@ func (qq *SystemConfig) Mailer() *appmodel.MailerConfig {
 	}
 }
 
+// CanSendMails is false on installations without a mail server. Mails wait there until there is one.
+func (qq *SystemConfig) CanSendMails() bool {
+	return qq.data.MailerHost != ""
+}
+
 func (qq *SystemConfig) OCR() *appmodel.OCRConfig {
 	return &appmodel.OCRConfig{
 		TikaURL:        qq.data.OcrTikaURL,

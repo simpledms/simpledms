@@ -156,17 +156,18 @@ replacement rather than addition of the unlock history entry.
 
 ## 12. Unlock attempts are bounded
 
-**Rule:** A client address receives at most five non-empty unlock attempts per rolling minute.
-Later attempts receive HTTP 429 with `Retry-After`. The limiter trusts forwarded addresses only
-from configured trusted proxies, keeps at most 4,096 client keys, and lives only as long as the
-maintenance handler. When dedicated client state is full, previously unseen addresses share one
-overflow limit instead of evicting active histories.
+**Rule:** A client address, or /64 network for IPv6, receives at most five non-empty unlock attempts
+per rolling minute. Later attempts receive HTTP 429 with `Retry-After`. The limiter trusts forwarded
+addresses only from configured trusted proxies, keeps at most 4,096 client keys, and lives only as
+long as the maintenance handler. When client state is full, the client whose last attempt is the
+oldest makes room for a new one.
 
 **Why:** Startup passphrase verification is expensive and must resist online guessing without
-allowing attacker-controlled addresses to grow process memory indefinitely.
+allowing attacker-controlled addresses to grow process memory indefinitely or to keep the operator
+from unlocking.
 
 **Enforced in:** `server/maintenance_unlock_rate_limiter.go` and the maintenance command handler.
 
 **Minimum regression tests:** Cover the rolling window, client isolation, trusted forwarding,
-bounded keys, overflow limiting without active-history eviction, concurrent verification, HTTP 429
-headers, and malformed or empty requests that do not consume attempts.
+bounded keys, new clients while the state is full, concurrent verification, HTTP 429 headers, and
+malformed or empty requests that do not consume attempts.

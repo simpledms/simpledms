@@ -29,6 +29,11 @@ func S3TemporaryStoragePrefix(tenantID string) string {
 	return filepath.Clean(fmt.Sprintf("%s/%s/tmp", S3TenantPrefix(), tenantID))
 }
 
+// S3TenantObjectsPrefix is the prefix of everything a tenant has in the storage.
+func S3TenantObjectsPrefix(tenantID string) string {
+	return fmt.Sprintf("%s/%s/", S3TenantPrefix(), tenantID)
+}
+
 func S3SqliteReplicationPrefix(tenantID string) string {
 	return filepath.Clean(fmt.Sprintf("%s/%s/sqlite", S3TenantPrefix(), tenantID))
 }
@@ -36,6 +41,11 @@ func S3SqliteReplicationPrefix(tenantID string) string {
 // used for selecting encryption key
 func S3AccountPrefix() string {
 	return filepath.Clean("accounts")
+}
+
+// S3AccountObjectsPrefix is the prefix of everything an account has in the storage.
+func S3AccountObjectsPrefix(accountID string) string {
+	return fmt.Sprintf("%s/%s/", S3AccountPrefix(), accountID)
 }
 
 func S3TemporaryAccountStoragePrefix(accountID string) string {

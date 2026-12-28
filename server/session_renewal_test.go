@@ -57,3 +57,26 @@ func TestWriteCommandRenewsDueSessionWithinItsTransaction(t *testing.T) {
 		t.Fatalf("expected renewed session expiry, got %s", renewed.ExpiresAt)
 	}
 }
+
+// A database error says nothing about the session, so it must not sign out users.
+func TestDatabaseErrorKeepsSession(t *testing.T) {
+	harness := newActionTestHarness(t)
+	accountx, _ := signUpAccount(t, harness, "user@example.com")
+	browser := newSSOTestBrowser(t, harness)
+	browser.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(
+		t, harness, accountx.ID,
+	)
+	_, err := harness.mainDB.ReadWriteConn.ExecContext(
+		t.Context(), "ALTER TABLE sessions RENAME TO unavailable",
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	rr := browser.post(harness.actions.Dashboard.DashboardCardsPartial.Endpoint(), "/", nil)
+
+	requireSSOStatus(t, rr, http.StatusInternalServerError)
+	if _, isSignedIn := browser.cookies[cookiex.SessionCookieName()]; !isSignedIn {
+		t.Fatal("the session cookie was deleted")
+	}
+}

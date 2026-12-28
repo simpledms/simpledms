@@ -799,8 +799,13 @@ func TestSignInCmdRateLimitedByEmail(t *testing.T) {
 		rr := httptest.NewRecorder()
 		harness.router.ServeHTTP(rr, req)
 
-		if rr.Code != http.StatusOK {
-			t.Fatalf("warm-up request %d expected status %d, got %d", qi, http.StatusOK, rr.Code)
+		// Quick retries are refused like those for an existing account, and count for the limit.
+		expectedStatus := http.StatusUnauthorized
+		if qi == 0 {
+			expectedStatus = http.StatusOK
+		}
+		if rr.Code != expectedStatus {
+			t.Fatalf("warm-up request %d expected status %d, got %d", qi, expectedStatus, rr.Code)
 		}
 	}
 
@@ -863,6 +868,7 @@ func TestSignInCmdRejectsPasswordWhenPasskeyEnabled(t *testing.T) {
 
 func TestResetPasswordCmdDoesNotEnumerateMissingAccount(t *testing.T) {
 	harness := newActionTestHarness(t)
+	enableMailsForTest(t, harness)
 
 	createAccount(t, harness.mainDB, "known-account@example.com", "supersecret")
 
@@ -930,6 +936,7 @@ func TestResetPasswordCmdDoesNotEnumerateMissingAccount(t *testing.T) {
 
 func TestResetPasswordCmdRateLimitedByIP(t *testing.T) {
 	harness := newActionTestHarness(t)
+	enableMailsForTest(t, harness)
 
 	for qi := 0; qi < 10; qi++ {
 		form := url.Values{}
@@ -970,6 +977,7 @@ func TestResetPasswordCmdRateLimitedByIP(t *testing.T) {
 
 func TestResetPasswordCmdRateLimitedByEmail(t *testing.T) {
 	harness := newActionTestHarness(t)
+	enableMailsForTest(t, harness)
 
 	for qi := 0; qi < 3; qi++ {
 		form := url.Values{}
@@ -1694,6 +1702,7 @@ func TestToggleTenantPasskeyEnforcementCmdUpdatesTenantPolicyForOwner(t *testing
 	initTenantDB(t, harness, tenantx)
 
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
+	accountx.Update().SetPasskeyLoginEnabled(true).ExecX(context.Background())
 
 	form := url.Values{}
 	form.Set("TenantID", tenantx.PublicID.String())
@@ -1791,6 +1800,7 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 	initTenantDB(t, harness, tenantx)
 
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
+	accountx.Update().SetPasskeyLoginEnabled(true).ExecX(context.Background())
 
 	fetchSettingsPage := func() string {
 		req := httptest.NewRequest(
@@ -1822,7 +1832,7 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 	}
 	if !strings.Contains(
 		bodyDisabled,
-		"Enable passkey enforcement for this organization? Members will need passkeys to sign in.",
+		"Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
 	) {
 		t.Fatalf("expected enable confirm text, body was: %s", bodyDisabled)
 	}
@@ -1846,13 +1856,6 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 	if updateRR.Code != http.StatusOK {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, updateRR.Code)
 	}
-
-	harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
-		SetAccountID(accountx.ID).
-		SetCredentialID([]byte("test-credential-id-dashboard-toggle")).
-		SetCredentialJSON([]byte(`{"id":"dashboard-toggle"}`)).
-		SetName("Browser Passkey").
-		SaveX(context.Background())
 
 	bodyEnabled := fetchSettingsPage()
 	if !strings.Contains(bodyEnabled, "Disable passkey enforcement") {
@@ -2115,36 +2118,35 @@ func TestPasskeySignInBeginCmdRateLimitScopedByClient(t *testing.T) {
 	}
 }
 
-func TestPasskeySignInBeginCmdRateLimitedGlobally(t *testing.T) {
+// With a limit for all visitors together, a few of them could keep everybody from signing in.
+func TestPasskeySignInBeginCmdStaysAvailableWhenOtherClientsAreRateLimited(t *testing.T) {
 	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", "http://localhost")
 	t.Setenv("SIMPLEDMS_WEBAUTHN_RP_ID", "localhost")
 
 	harness := newActionTestHarness(t)
-
-	for qi := 0; qi < 120; qi++ {
+	begin := func(remoteAddr string) int {
 		req := httptest.NewRequest(http.MethodPost, "http://localhost/-/auth/passkey-sign-in-begin-cmd", nil)
 		req.Host = "localhost"
 		req.Header.Set("HX-Request", "true")
-		req.RemoteAddr = fmt.Sprintf("198.51.100.%d:4321", qi+1)
-
+		req.RemoteAddr = remoteAddr
 		rr := httptest.NewRecorder()
 		harness.router.ServeHTTP(rr, req)
+		return rr.Code
+	}
 
-		if rr.Code != http.StatusOK {
-			t.Fatalf("warm-up request %d expected status %d, got %d", qi, http.StatusOK, rr.Code)
+	for client := range 5 {
+		remoteAddr := fmt.Sprintf("198.51.100.%d:4321", client+1)
+		attempts := 0
+		for begin(remoteAddr) != http.StatusTooManyRequests {
+			attempts++
+			if attempts > 100 {
+				t.Fatalf("client %d was never rate limited", client+1)
+			}
 		}
 	}
 
-	blockedReq := httptest.NewRequest(http.MethodPost, "http://localhost/-/auth/passkey-sign-in-begin-cmd", nil)
-	blockedReq.Host = "localhost"
-	blockedReq.Header.Set("HX-Request", "true")
-	blockedReq.RemoteAddr = "203.0.113.10:5432"
-
-	blockedRR := httptest.NewRecorder()
-	harness.router.ServeHTTP(blockedRR, blockedReq)
-
-	if blockedRR.Code != http.StatusTooManyRequests {
-		t.Fatalf("expected status %d, got %d", http.StatusTooManyRequests, blockedRR.Code)
+	if status := begin("203.0.113.10:5432"); status != http.StatusOK {
+		t.Fatalf("expected status %d for another client, got %d", http.StatusOK, status)
 	}
 }
 
@@ -2219,27 +2221,33 @@ func TestPasskeyRecoverySignInCmdDoesNotEnumerateAccounts(t *testing.T) {
 			form.Set("Email", tc.email)
 			form.Set("BackupCode", "WRNG-0000")
 
-			req := httptest.NewRequest(
-				http.MethodPost,
-				"/-/auth/passkey-recovery-sign-in-cmd",
-				strings.NewReader(form.Encode()),
-			)
-			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-			req.Header.Set("HX-Request", "true")
+			// The limit must not tell either whether the account exists.
+			for attempt, wantStatus := range []int{
+				http.StatusUnauthorized,
+				http.StatusTooManyRequests,
+			} {
+				req := httptest.NewRequest(
+					http.MethodPost,
+					"/-/auth/passkey-recovery-sign-in-cmd",
+					strings.NewReader(form.Encode()),
+				)
+				req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+				req.Header.Set("HX-Request", "true")
 
-			rr := httptest.NewRecorder()
-			harness.router.ServeHTTP(rr, req)
+				rr := httptest.NewRecorder()
+				harness.router.ServeHTTP(rr, req)
 
-			if rr.Code != http.StatusUnauthorized {
-				t.Fatalf("expected status %d, got %d", http.StatusUnauthorized, rr.Code)
-			}
+				if rr.Code != wantStatus {
+					t.Fatalf("attempt %d: expected status %d, got %d", attempt+1, wantStatus, rr.Code)
+				}
 
-			body := rr.Body.String()
-			if strings.Contains(body, "Account not found") {
-				t.Fatal("response leaked account existence")
-			}
-			if strings.Contains(body, "only available for passkey-enabled accounts") {
-				t.Fatal("response leaked passkey enrollment state")
+				body := rr.Body.String()
+				if strings.Contains(body, "Account not found") {
+					t.Fatal("response leaked account existence")
+				}
+				if strings.Contains(body, "only available for passkey-enabled accounts") {
+					t.Fatal("response leaked passkey enrollment state")
+				}
 			}
 		})
 	}

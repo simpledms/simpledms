@@ -18,6 +18,8 @@ import (
 	"github.com/golang-migrate/migrate/v4/source/iofs"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
+	"github.com/simpledms/simpledms/db/entmain/account"
+	"github.com/simpledms/simpledms/db/entmain/session"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant/migrate"
 	"github.com/simpledms/simpledms/db/enttenant/user"
@@ -46,6 +48,28 @@ func (qq *Tenant) IsOwner(account *accountm.Account) bool {
 		tenantaccountassignment.AccountID(account.Data.ID),
 		tenantaccountassignment.RoleEQ(tenantrole.Owner),
 	).ExistX(context.Background()) // TODO pass in ctx?
+}
+
+// SignOutMembers ends all sessions of the members except the one of the acting owner. It keeps SSO
+// sessions, because the identity provider decides on the second factor there.
+func (qq *Tenant) SignOutMembers(ctx ctxx.Context, currentSessionHash string) error {
+	_, err := ctx.MainCtx().MainTx.Session.Delete().
+		Where(
+			session.HasAccountWith(account.HasTenantAssignmentWith(
+				tenantaccountassignment.TenantID(qq.Data.ID),
+				tenantaccountassignment.Or(
+					tenantaccountassignment.ExpiresAtIsNil(),
+					tenantaccountassignment.ExpiresAtGT(time.Now()),
+				),
+			)),
+			session.Or(session.IsSSOSessionIsNil(), session.IsSSOSession(false)),
+			session.ValueNEQ(currentSessionHash),
+		).
+		Exec(ctx)
+	if err != nil {
+		log.Println(err)
+	}
+	return err
 }
 
 func (qq *Tenant) IsInitialized() bool {

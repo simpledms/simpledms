@@ -785,8 +785,7 @@ func (qq *Router) context(
 	isReadOnly bool,
 ) (ctxx.Context, *enttenant.Tx, bool, error) {
 	accountm, isAuthenticated, nilableSession, err := qq.authenticateAccount(rw, req, mainTx, isReadOnly)
-	isTemporarySession := nilableSession != nil && nilableSession.IsTemporarySession
-	visitorCtx.IsTemporarySession = isTemporarySession
+	visitorCtx.IsTemporarySession = nilableSession != nil && nilableSession.IsTemporarySession
 	visitorCtx.IsSSOSession = nilableSession != nil && nilableSession.IsSSOSession
 	if err != nil {
 		log.Println(err)
@@ -854,23 +853,21 @@ func (qq *Router) context(
 	}
 
 	mainCtx := ctxx.NewMainContext(visitorCtx, accountm.Data, qq.i18n, qq.mainDB, qq.tenantDBs, isReadOnly)
-	if isTemporarySession {
-		passkeyPolicy, err := accountm.PasskeyPolicy(mainCtx)
-		if err != nil {
-			log.Println(err)
-			return mainCtx, nil, false, err
-		}
-		isTenantPasskeyEnrollmentRequired := passkeyPolicy.IsTenantPasskeyEnrollmentRequired()
-
-		if isTenantPasskeyEnrollmentRequired && !qq.isSetupSessionPathAllowed(req.URL.Path) {
-			if req.Header.Get("HX-Request") != "" {
-				rw.Header().Set("HX-Redirect", route2.Dashboard())
-				return mainCtx, nil, true, nil
-			}
-
-			http.Redirect(rw, req.Request, route2.Dashboard(), http.StatusSeeOther)
+	isPasskeyEnrollmentRequired, err := accountm.IsTenantPasskeyEnrollmentRequired(mainCtx)
+	if err != nil {
+		log.Println(err)
+		return mainCtx, nil, false, err
+	}
+	// Commands for visitors stay closed, because they can do more for signed-in accounts.
+	isPublicPage := req.Method == http.MethodGet && qq.publicPaths[req.URL.Path]
+	if isPasskeyEnrollmentRequired && !qq.isSetupSessionPathAllowed(req.URL.Path) && !isPublicPage {
+		if req.Header.Get("HX-Request") != "" {
+			rw.Header().Set("HX-Redirect", route2.Dashboard())
 			return mainCtx, nil, true, nil
 		}
+
+		http.Redirect(rw, req.Request, route2.Dashboard(), http.StatusSeeOther)
+		return mainCtx, nil, true, nil
 	}
 	if tenantID == "" { // spaceID doesn't have to be checked, can only be set if Tenant is set
 		return mainCtx, nil, false, nil
@@ -1084,6 +1081,9 @@ func (qq *Router) authenticateAccount(
 		Only(req.Context())
 	if err != nil {
 		log.Println(err)
+		if !entmain.IsNotFound(err) {
+			return nil, false, nil, err
+		}
 		cookiex.InvalidateSessionCookie(
 			rw,
 			qq.infra.SystemConfig().AllowInsecureCookies(),

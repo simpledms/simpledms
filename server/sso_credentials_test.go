@@ -320,6 +320,7 @@ func TestCredentialPagesExplainSSOConfirmationToUsers(t *testing.T) {
 func TestUsersOfOptionalSSOCannotGoBackToPasswords(t *testing.T) {
 	organization := newSSODeviceTest(t)
 	harness := organization.harness
+	enableMailsForTest(t, harness)
 	organization.createUser("user@example.com", tenantrole.User)
 	userAccount := organization.accountByEmail("user@example.com")
 	for _, accountID := range []int64{organization.owner.ID, userAccount.ID} {

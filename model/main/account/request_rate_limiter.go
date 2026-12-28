@@ -9,60 +9,68 @@ import (
 const maxRequestRateLimitKeys = 4096
 
 type RequestRateLimiter struct {
-	mu        sync.Mutex
-	attempts  map[string][]time.Time
-	expiresAt map[string]time.Time
+	mu       sync.Mutex
+	attempts map[string]*requestAttempts
 }
 
 func NewRequestRateLimiter() *RequestRateLimiter {
 	return &RequestRateLimiter{
-		attempts:  make(map[string][]time.Time),
-		expiresAt: make(map[string]time.Time),
+		attempts: make(map[string]*requestAttempts),
 	}
 }
 
 func (qq *RequestRateLimiter) Allow(key string, window time.Duration, limit int) bool {
+	_, isAllowed := qq.AllowAt(time.Now(), key, window, limit)
+	return isAllowed
+}
+
+// AllowAt also returns how long a refused request has to wait.
+func (qq *RequestRateLimiter) AllowAt(
+	now time.Time,
+	key string,
+	window time.Duration,
+	limit int,
+) (time.Duration, bool) {
 	key = strings.TrimSpace(key)
 	if key == "" {
-		return true
+		return 0, true
 	}
 	if limit <= 0 {
-		return true
+		return 0, true
 	}
 
 	qq.mu.Lock()
 	defer qq.mu.Unlock()
 
-	now := time.Now()
-	cutoff := now.Add(-window)
-	if _, exists := qq.attempts[key]; !exists && len(qq.attempts) >= maxRequestRateLimitKeys {
-		for existingKey, expiresAt := range qq.expiresAt {
-			if !expiresAt.After(now) {
-				delete(qq.attempts, existingKey)
-				delete(qq.expiresAt, existingKey)
-			}
-		}
-		if len(qq.attempts) >= maxRequestRateLimitKeys {
-			return false
-		}
+	attempts, exists := qq.attempts[key]
+	if !exists {
+		qq.makeRoomLocked(now)
+		attempts = &requestAttempts{}
+		qq.attempts[key] = attempts
+	}
+	return attempts.allow(now, window, limit)
+}
+
+// makeRoomLocked evicts the key that was not used for the longest time if the limiter is full.
+// Refusing new keys instead would lock out all visitors who are not in it yet. To lift a limit,
+// somebody has to use as many other keys as fit between two attempts. An order that prefers keys at
+// their limit is weaker, because those can fill the limiter, and then no other key reaches its limit.
+func (qq *RequestRateLimiter) makeRoomLocked(now time.Time) {
+	if len(qq.attempts) < maxRequestRateLimitKeys {
+		return
 	}
 
-	history := qq.attempts[key]
-	filteredHistory := make([]time.Time, 0, len(history)+1)
-	for _, attemptedAt := range history {
-		if attemptedAt.After(cutoff) {
-			filteredHistory = append(filteredHistory, attemptedAt)
+	evictedKey := ""
+	for key, attempts := range qq.attempts {
+		if !attempts.expiresAt.After(now) {
+			delete(qq.attempts, key)
+			continue
+		}
+		if evictedKey == "" || attempts.lastUsedAt.Before(qq.attempts[evictedKey].lastUsedAt) {
+			evictedKey = key
 		}
 	}
-
-	if len(filteredHistory) >= limit {
-		qq.attempts[key] = filteredHistory
-		return false
+	if len(qq.attempts) >= maxRequestRateLimitKeys {
+		delete(qq.attempts, evictedKey)
 	}
-
-	filteredHistory = append(filteredHistory, now)
-	qq.attempts[key] = filteredHistory
-	qq.expiresAt[key] = now.Add(window)
-
-	return true
 }

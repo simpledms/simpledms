@@ -200,6 +200,13 @@
             "fuzzy": true
         },
         {
+            "id": "New backup codes were created for your account. The previous ones no longer work.",
+            "message": "New backup codes were created for your account. The previous ones no longer work.",
+            "translation": "De nouveaux codes de secours ont été créés pour votre compte. Les précédents ne fonctionnent plus.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Change password",
             "message": "Change password",
             "translation": "Changer le mot de passe",
@@ -221,9 +228,16 @@
             "fuzzy": true
         },
         {
-            "id": "Invalid session cookie.",
-            "message": "Invalid session cookie.",
-            "translation": "Cookie de session invalide.",
+            "id": "Too many attempts. Please try again in a minute.",
+            "message": "Too many attempts. Please try again in a minute.",
+            "translation": "Trop de tentatives. Veuillez réessayer dans une minute.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The password of your account was changed.",
+            "message": "The password of your account was changed.",
+            "translation": "Le mot de passe de votre compte a été modifié.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -252,6 +266,13 @@
             "id": "Passkeys cannot be removed because an organization requires passkey sign-in.",
             "message": "Passkeys cannot be removed because an organization requires passkey sign-in.",
             "translation": "Les Passkeys ne peuvent pas être supprimés, car une organisation exige la connexion avec Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "All passkeys were deleted from your account.",
+            "message": "All passkeys were deleted from your account.",
+            "translation": "Tous les Passkeys de votre compte ont été supprimés.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -287,6 +308,13 @@
             "id": "An organization requires passkey sign-in, so at least one passkey must remain.",
             "message": "An organization requires passkey sign-in, so at least one passkey must remain.",
             "translation": "Une organisation exige la connexion avec Passkey, donc au moins un Passkey doit rester.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A passkey was deleted from your account.",
+            "message": "A passkey was deleted from your account.",
+            "translation": "Un Passkey de votre compte a été supprimé.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -399,6 +427,20 @@
             "fuzzy": true
         },
         {
+            "id": "Too many sign-in attempts. Please try again in a minute.",
+            "message": "Too many sign-in attempts. Please try again in a minute.",
+            "translation": "Trop de tentatives de connexion. Veuillez réessayer dans une minute.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Too many backup sign-in attempts. Please try again in 10 seconds.",
+            "message": "Too many backup sign-in attempts. Please try again in 10 seconds.",
+            "translation": "Trop de tentatives de connexion avec un code de secours. Veuillez réessayer dans 10 secondes.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Signed in. {RecoveryCodesCount} backup codes left.",
             "message": "Signed in. {RecoveryCodesCount} backup codes left.",
             "translation": "Connecté. Il reste {RecoveryCodesCount} codes de secours.",
@@ -444,9 +486,9 @@
             "fuzzy": true
         },
         {
-            "id": "Too many passkey requests. Please try again in a minute.",
-            "message": "Too many passkey requests. Please try again in a minute.",
-            "translation": "Trop de requêtes Passkey. Veuillez réessayer dans une minute.",
+            "id": "A passkey was added to your account.",
+            "message": "A passkey was added to your account.",
+            "translation": "Un Passkey a été ajouté à votre compte.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -454,6 +496,13 @@
             "id": "Invalid passkey response payload.",
             "message": "Invalid passkey response payload.",
             "translation": "Données de réponse du Passkey invalides.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Too many passkey requests. Please try again in a minute.",
+            "message": "Too many passkey requests. Please try again in a minute.",
+            "translation": "Trop de requêtes Passkey. Veuillez réessayer dans une minute.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -507,6 +556,13 @@
             "fuzzy": true
         },
         {
+            "id": "Passwords cannot be reset because this server does not send emails. Please contact your administrator.",
+            "message": "Passwords cannot be reset because this server does not send emails. Please contact your administrator.",
+            "translation": "Les mots de passe ne peuvent pas être réinitialisés, car ce serveur n'envoie pas d'e-mails. Veuillez contacter votre administrateur.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Too many password reset requests. Please try again in 10 minutes.",
             "message": "Too many password reset requests. Please try again in 10 minutes.",
             "translation": "Trop de demandes de réinitialisation de mot de passe. Veuillez réessayer dans 10 minutes.",
@@ -518,6 +574,20 @@
             "message": "If an account with this email exists, a new temporary password was sent.",
             "translation": "Si un compte avec cet e-mail existe, un nouveau mot de passe temporaire a été envoyé.",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Invalid session cookie.",
+            "message": "Invalid session cookie.",
+            "translation": "Cookie de session invalide.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "translation": "Veuillez vous déconnecter, puis vous reconnecter. Cette action n'est possible que dans les 15 minutes qui suivent la connexion.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -556,13 +626,6 @@
             "fuzzy": true
         },
         {
-            "id": "Too many sign-in attempts. Please try again in a minute.",
-            "message": "Too many sign-in attempts. Please try again in a minute.",
-            "translation": "Trop de tentatives de connexion. Veuillez réessayer dans une minute.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Invalid credentials. Please try again.",
             "message": "Invalid credentials. Please try again.",
             "translation": "Identifiants invalides. Veuillez réessayer.",
@@ -580,6 +643,13 @@
             "id": "Signed in.",
             "message": "Signed in.",
             "translation": "Connecté.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Too many sign-in attempts. Please try again in 10 seconds.",
+            "message": "Too many sign-in attempts. Please try again in 10 seconds.",
+            "translation": "Trop de tentatives de connexion. Veuillez réessayer dans 10 secondes.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -3673,9 +3743,9 @@
             "fuzzy": true
         },
         {
-            "id": "Enable passkey enforcement for this organization? Members will need passkeys to sign in.",
-            "message": "Enable passkey enforcement for this organization? Members will need passkeys to sign in.",
-            "translation": "Exiger un Passkey dans cette organisation ? Les membres devront utiliser un Passkey pour se connecter.",
+            "id": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "message": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "translation": "Exiger un Passkey dans cette organisation ? Les membres auront besoin d'un Passkey pour continuer, et les autres Sessions sans SSO seront déconnectées.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4323,6 +4393,13 @@
             "id": "Only owners can change passkey enforcement.",
             "message": "Only owners can change passkey enforcement.",
             "translation": "Seuls les propriétaires peuvent modifier l'obligation d'utiliser un Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please register a passkey for your account first.",
+            "message": "Please register a passkey for your account first.",
+            "translation": "Veuillez d'abord enregistrer un Passkey pour votre compte.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -8038,6 +8115,13 @@
             "fuzzy": true
         },
         {
+            "id": "An organization can only be deleted permanently 30 days after it was deleted.",
+            "message": "An organization can only be deleted permanently 30 days after it was deleted.",
+            "translation": "Une organisation ne peut être supprimée définitivement que 30 jours après sa suppression.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "An account with email {TextPart} already exists.",
             "message": "An account with email {TextPart} already exists.",
             "translation": "Un compte avec l'adresse e-mail {TextPart} existe déjà.",
@@ -8228,6 +8312,23 @@
             "message": "Backup user email is missing.",
             "translation": "L'adresse e-mail d'un utilisateur manque dans la sauvegarde.",
             "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can be deleted permanently from: {Date}",
+            "message": "Can be deleted permanently from: {Date}",
+            "translation": "Suppression définitive possible à partir du : {Date}",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Date",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "date"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -8436,9 +8537,9 @@
             "fuzzy": true
         },
         {
-            "id": "Filter organizations by user logins",
-            "message": "Filter organizations by user logins",
-            "translation": "Filtrer les organisations selon les connexions des utilisateurs",
+            "id": "Filter organizations",
+            "message": "Filter organizations",
+            "translation": "Filtrer les organisations",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -8644,6 +8745,13 @@
             "fuzzy": true
         },
         {
+            "id": "Organization deleted permanently.",
+            "message": "Organization deleted permanently.",
+            "translation": "Organisation supprimée définitivement.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Organization is not initialized yet.",
             "message": "Organization is not initialized yet.",
             "translation": "L'organisation n'est pas encore initialisée.",
@@ -8670,6 +8778,23 @@
                     "underlyingType": "int",
                     "argNum": 1,
                     "expr": "count"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
+            "message": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
+            "translation": "Supprimer définitivement l'organisation «{Name}» avec tous ses fichiers et comptes ? Cette action est irréversible.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
                 }
             ],
             "fuzzy": true
@@ -9486,13 +9611,6 @@
             "fuzzy": true
         },
         {
-            "id": "Too many sign-in attempts. Please try again in 10 seconds.",
-            "message": "Too many sign-in attempts. Please try again in 10 seconds.",
-            "translation": "Trop de tentatives de connexion. Veuillez réessayer dans 10 secondes.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Could not generate backup codes.",
             "message": "Could not generate backup codes.",
             "translation": "Impossible de générer les codes de secours.",
@@ -9598,9 +9716,9 @@
             "fuzzy": true
         },
         {
-            "id": "Too many backup sign-in attempts. Please try again in 10 seconds.",
-            "message": "Too many backup sign-in attempts. Please try again in 10 seconds.",
-            "translation": "Trop de tentatives de connexion avec un code de secours. Veuillez réessayer dans 10 secondes.",
+            "id": "Only admins can run assisted passkey recovery for admins and supporters.",
+            "message": "Only admins can run assisted passkey recovery for admins and supporters.",
+            "translation": "Seuls les administrateurs peuvent exécuter la récupération assistée de Passkey pour les administrateurs et les supporters.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9930,6 +10048,20 @@
             "id": "If you did not sign in, immediately regenerate your backup codes and delete any passkeys you do not recognize.",
             "message": "If you did not sign in, immediately regenerate your backup codes and delete any passkeys you do not recognize.",
             "translation": "Si vous n'êtes pas à l'origine de cette connexion, régénérez immédiatement vos codes de secours et supprimez les Passkeys que vous ne reconnaissez pas.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign-in method changed",
+            "message": "Sign-in method changed",
+            "translation": "Méthode de connexion modifiée",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "If you did not expect this change, somebody else may have access to your account. Reset your password, or delete passkeys you do not recognize and regenerate your backup codes. If you can no longer sign in, contact your administrator.",
+            "message": "If you did not expect this change, somebody else may have access to your account. Reset your password, or delete passkeys you do not recognize and regenerate your backup codes. If you can no longer sign in, contact your administrator.",
+            "translation": "Si vous ne vous attendiez pas à cette modification, quelqu'un d'autre a peut-être accès à votre compte. Réinitialisez votre mot de passe, ou supprimez les Passkeys que vous ne reconnaissez pas et régénérez vos codes de secours. Si vous ne pouvez plus vous connecter, contactez votre administrateur.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },

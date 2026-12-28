@@ -49,6 +49,7 @@ func TestAccountMailsUseLanguageOfRecipient(t *testing.T) {
 
 	t.Run("password reset", func(t *testing.T) {
 		h := newActionTestHarness(t)
+		enableMailsForTest(t, h)
 		createAccount(t, h.mainDB, "german@example.com", "supersecret")
 		h.mainDB.ReadWriteConn.Account.Update().
 			SetLanguage(language.German).ExecX(context.Background())

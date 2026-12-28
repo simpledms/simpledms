@@ -3207,9 +3207,9 @@
             "fuzzy": true
         },
         {
-            "id": "Enable passkey enforcement for this organization? Members will need passkeys to sign in.",
-            "message": "Enable passkey enforcement for this organization? Members will need passkeys to sign in.",
-            "translation": "Exiger un Passkey dans cette organisation ? Les membres devront utiliser un Passkey pour se connecter.",
+            "id": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "message": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "translation": "Exiger un Passkey dans cette organisation ? Les membres auront besoin d'un Passkey pour continuer, et les autres Sessions sans SSO seront déconnectées.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9921,6 +9921,20 @@
             "fuzzy": true
         },
         {
+            "id": "Please register a passkey for your account first.",
+            "message": "Please register a passkey for your account first.",
+            "translation": "Veuillez d'abord enregistrer un Passkey pour votre compte.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "translation": "Veuillez vous déconnecter, puis vous reconnecter. Cette action n'est possible que dans les 15 minutes qui suivent la connexion.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
             "message": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
             "translation": "Veuillez d'abord enregistrer un Passkey pour votre compte. Vous en aurez besoin pour vous connecter si le fournisseur d'identité est en panne.",
@@ -13941,6 +13955,131 @@
             "message": "The root folder cannot be renamed.",
             "translation": "Le dossier racine ne peut pas être renommé.",
             "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign-in method changed",
+            "message": "Sign-in method changed",
+            "translation": "Méthode de connexion modifiée",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "If you did not expect this change, somebody else may have access to your account. Reset your password, or delete passkeys you do not recognize and regenerate your backup codes. If you can no longer sign in, contact your administrator.",
+            "message": "If you did not expect this change, somebody else may have access to your account. Reset your password, or delete passkeys you do not recognize and regenerate your backup codes. If you can no longer sign in, contact your administrator.",
+            "translation": "Si vous ne vous attendiez pas à cette modification, quelqu'un d'autre a peut-être accès à votre compte. Réinitialisez votre mot de passe, ou supprimez les Passkeys que vous ne reconnaissez pas et régénérez vos codes de secours. Si vous ne pouvez plus vous connecter, contactez votre administrateur.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A passkey was added to your account.",
+            "message": "A passkey was added to your account.",
+            "translation": "Un Passkey a été ajouté à votre compte.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "A passkey was deleted from your account.",
+            "message": "A passkey was deleted from your account.",
+            "translation": "Un Passkey de votre compte a été supprimé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "All passkeys were deleted from your account.",
+            "message": "All passkeys were deleted from your account.",
+            "translation": "Tous les Passkeys de votre compte ont été supprimés.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "New backup codes were created for your account. The previous ones no longer work.",
+            "message": "New backup codes were created for your account. The previous ones no longer work.",
+            "translation": "De nouveaux codes de secours ont été créés pour votre compte. Les précédents ne fonctionnent plus.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The password of your account was changed.",
+            "message": "The password of your account was changed.",
+            "translation": "Le mot de passe de votre compte a été modifié.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Too many attempts. Please try again in a minute.",
+            "message": "Too many attempts. Please try again in a minute.",
+            "translation": "Trop de tentatives. Veuillez réessayer dans une minute.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Only admins can run assisted passkey recovery for admins and supporters.",
+            "message": "Only admins can run assisted passkey recovery for admins and supporters.",
+            "translation": "Seuls les administrateurs peuvent exécuter la récupération assistée de Passkey pour les administrateurs et les supporters.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passwords cannot be reset because this server does not send emails. Please contact your administrator.",
+            "message": "Passwords cannot be reset because this server does not send emails. Please contact your administrator.",
+            "translation": "Les mots de passe ne peuvent pas être réinitialisés, car ce serveur n'envoie pas d'e-mails. Veuillez contacter votre administrateur.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "An organization can only be deleted permanently 30 days after it was deleted.",
+            "message": "An organization can only be deleted permanently 30 days after it was deleted.",
+            "translation": "Une organisation ne peut être supprimée définitivement que 30 jours après sa suppression.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can be deleted permanently from: {Date}",
+            "message": "Can be deleted permanently from: {Date}",
+            "translation": "Suppression définitive possible à partir du : {Date}",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Date",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "date"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Filter organizations",
+            "message": "Filter organizations",
+            "translation": "Filtrer les organisations",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization deleted permanently.",
+            "message": "Organization deleted permanently.",
+            "translation": "Organisation supprimée définitivement.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
+            "message": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
+            "translation": "Supprimer définitivement l'organisation «{Name}» avec tous ses fichiers et comptes ? Cette action est irréversible.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
             "fuzzy": true
         }
     ]

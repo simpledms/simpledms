@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/ui/uix/event"
@@ -46,7 +47,29 @@ func (qq *RegeneratePasskeyCodesCmd) Handler(rw httpx.ResponseWriter, req *httpx
 		return err
 	}
 
+	err = ensureSignInMethodAllowed(
+		mainCtx,
+		mainCtx.Account,
+		SignInMethodBackupCode,
+		qq.infra.SystemConfig().IsSaaSModeEnabled(),
+	)
+	if err != nil {
+		return err
+	}
+	if err := ensureRecentSignInForPasskeys(req, mainCtx); err != nil {
+		return err
+	}
+
 	recoveryCodes, err := qq.passkeyService.RegenerateRecoveryCodes(mainCtx, mainCtx.Account, 10)
+	if err != nil {
+		return err
+	}
+
+	err = finishSignInMethodChange(
+		req,
+		mainCtx,
+		widget.T("New backup codes were created for your account. The previous ones no longer work."),
+	)
 	if err != nil {
 		return err
 	}

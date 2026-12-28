@@ -148,18 +148,19 @@ func TestRouterResolvesClientIPOnlyThroughConfiguredProxies(t *testing.T) {
 }
 
 // Behind a reverse proxy, every request arrives from the proxy address. Rate limits must
-// use the forwarded client address, otherwise one client could lock out all sign-ins.
+// use the forwarded client address, otherwise one client could lock out all sign-ins. A client
+// with IPv6 has a whole network and could otherwise use a new address for each request.
 func TestAuthRateLimitsArePerClientBehindTrustedProxy(t *testing.T) {
 	for _, tc := range []struct {
-		name       string
-		newRequest func(harness *actionTestHarness, attempt int) *http.Request
+		name string
+		// Distinct emails keep the per-email limits out of this test.
+		newRequest func(harness *actionTestHarness, email string) *http.Request
 	}{
 		{
 			name: "password sign-in",
-			newRequest: func(harness *actionTestHarness, attempt int) *http.Request {
+			newRequest: func(harness *actionTestHarness, email string) *http.Request {
 				form := url.Values{}
-				// Distinct emails keep the per-email limit out of this test.
-				form.Set("Email", fmt.Sprintf("unknown-%d@example.com", attempt))
+				form.Set("Email", email)
 				form.Set("Password", "wrong-password")
 				req := httptest.NewRequest(
 					http.MethodPost,
@@ -171,8 +172,37 @@ func TestAuthRateLimitsArePerClientBehindTrustedProxy(t *testing.T) {
 			},
 		},
 		{
+			name: "password reset",
+			newRequest: func(harness *actionTestHarness, email string) *http.Request {
+				form := url.Values{}
+				form.Set("Email", email)
+				req := httptest.NewRequest(
+					http.MethodPost,
+					harness.actions.Auth.ResetPasswordCmd.Endpoint(),
+					strings.NewReader(form.Encode()),
+				)
+				req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+				return req
+			},
+		},
+		{
+			name: "backup code sign-in",
+			newRequest: func(harness *actionTestHarness, email string) *http.Request {
+				form := url.Values{}
+				form.Set("Email", email)
+				form.Set("BackupCode", "WRNG-0000")
+				req := httptest.NewRequest(
+					http.MethodPost,
+					harness.actions.Auth.PasskeyRecoverySignInCmd.Endpoint(),
+					strings.NewReader(form.Encode()),
+				)
+				req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+				return req
+			},
+		},
+		{
 			name: "passkey sign-in",
-			newRequest: func(harness *actionTestHarness, _ int) *http.Request {
+			newRequest: func(harness *actionTestHarness, _ string) *http.Request {
 				req := httptest.NewRequest(
 					http.MethodPost,
 					"http://localhost"+harness.actions.Auth.PasskeySignInBeginCmd.Endpoint(),
@@ -187,6 +217,7 @@ func TestAuthRateLimitsArePerClientBehindTrustedProxy(t *testing.T) {
 			t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", "http://localhost")
 			t.Setenv("SIMPLEDMS_WEBAUTHN_RP_ID", "localhost")
 			harness := newActionTestHarness(t)
+			enableMailsForTest(t, harness)
 			router := NewRouter(
 				harness.mainDB,
 				harness.tenantDBs,
@@ -197,8 +228,10 @@ func TestAuthRateLimitsArePerClientBehindTrustedProxy(t *testing.T) {
 			)
 			router.RegisterActions(harness.actions)
 
-			send := func(clientIP string, attempt int) int {
-				req := tc.newRequest(harness, attempt)
+			requestCount := 0
+			send := func(clientIP string) int {
+				requestCount++
+				req := tc.newRequest(harness, fmt.Sprintf("unknown-%d@example.com", requestCount))
 				req.RemoteAddr = "192.0.2.10:1234"
 				req.Header.Set("X-Forwarded-For", clientIP)
 				req.Header.Set("HX-Request", "true")
@@ -207,16 +240,24 @@ func TestAuthRateLimitsArePerClientBehindTrustedProxy(t *testing.T) {
 				return rr.Code
 			}
 
-			limited := false
-			for attempt := 0; attempt < 100 && !limited; attempt++ {
-				limited = send("203.0.113.1", attempt) == http.StatusTooManyRequests
+			requireRateLimit := func(clientIP func(attempt int) string, otherClientIP string) {
+				t.Helper()
+				limited := false
+				for attempt := 0; attempt < 100 && !limited; attempt++ {
+					limited = send(clientIP(attempt)) == http.StatusTooManyRequests
+				}
+				if !limited {
+					t.Fatalf("expected the attacking client %s to be rate limited", clientIP(0))
+				}
+				if send(otherClientIP) == http.StatusTooManyRequests {
+					t.Fatal("another client behind the same proxy must not share the rate limit")
+				}
 			}
-			if !limited {
-				t.Fatal("expected the attacking client to be rate limited")
-			}
-			if send("203.0.113.2", 0) == http.StatusTooManyRequests {
-				t.Fatal("another client behind the same proxy must not share the rate limit")
-			}
+
+			requireRateLimit(func(int) string { return "203.0.113.1" }, "203.0.113.2")
+			requireRateLimit(func(attempt int) string {
+				return fmt.Sprintf("2001:db8:1::%x", attempt+1)
+			}, "2001:db8:2::1")
 		})
 	}
 }

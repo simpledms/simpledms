@@ -9,26 +9,33 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/model/main/mailer"
+	sessionmodel "github.com/simpledms/simpledms/model/main/session"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
-	"github.com/simpledms/simpledms/util/cookiex"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
 type ChangePasswordCmd struct {
-	infra   *common.Infra
-	actions *Actions
+	infra              *common.Infra
+	actions            *Actions
+	requestRateLimiter *account.RequestRateLimiter
 	*actionx.Config
 	*autil.FormHelper[ChangePasswordCmdData]
 }
 
-func NewChangePasswordCmd(infra *common.Infra, actions *Actions) *ChangePasswordCmd {
+func NewChangePasswordCmd(
+	infra *common.Infra,
+	actions *Actions,
+	requestRateLimiter *account.RequestRateLimiter,
+) *ChangePasswordCmd {
 	config := actionx.NewConfig(actions.Route("change-password-cmd"), false)
 	return &ChangePasswordCmd{
-		infra:   infra,
-		actions: actions,
-		Config:  config,
+		infra:              infra,
+		actions:            actions,
+		requestRateLimiter: requestRateLimiter,
+		Config:             config,
 		FormHelper: autil.NewFormHelperX[ChangePasswordCmdData](
 			infra,
 			config,
@@ -64,10 +71,30 @@ func (qq *ChangePasswordCmd) Handler(
 	accountx := ctx.MainCtx().Account
 	accountm := account.NewAccount(accountx)
 
-	cookie, err := req.Cookie(cookiex.SessionCookieName())
+	err = ensureSignInMethodAllowed(
+		ctx,
+		accountx,
+		SignInMethodPassword,
+		qq.infra.SystemConfig().IsSaaSModeEnabled(),
+	)
 	if err != nil {
-		log.Println(err)
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid session cookie.")
+		return err
+	}
+	sessionValue, err := currentSessionValue(req)
+	if err != nil {
+		return err
+	}
+	// Whoever takes over a session must not be able to try out passwords. A limit for the account
+	// would also keep the owner from changing the password.
+	if !qq.requestRateLimiter.Allow(
+		rateLimitKey("change-password", sessionmodel.HashValue(sessionValue)),
+		signInRateLimitWindow,
+		changePasswordRateLimit,
+	) {
+		return e.NewHTTPErrorf(
+			http.StatusTooManyRequests,
+			"Too many attempts. Please try again in a minute.",
+		)
 	}
 
 	err = accountm.ChangePassword(
@@ -75,12 +102,17 @@ func (qq *ChangePasswordCmd) Handler(
 		data.CurrentOrTemporaryPassword,
 		data.NewPassword,
 		data.ConfirmPassword,
-		cookie.Value,
+		sessionValue,
 	)
 	if err != nil {
 		log.Println(err)
 		return err
 	}
+	mailer.NewMailer().SignInMethodChanged(
+		ctx,
+		accountx,
+		widget.T("The password of your account was changed."),
+	)
 
 	rw.Header().Set("HX-Reswap", "none")
 	rw.Header().Set("HX-Trigger", event.PasswordChanged.String())

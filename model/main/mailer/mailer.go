@@ -264,6 +264,31 @@ func (qq *Mailer) RecoveryCodeSignIn(
 	qq.queueMail(ctx, accountx, subject, template)
 }
 
+// SignInMethodChanged notifies the account owner so that a change by somebody else is noticed.
+func (qq *Mailer) SignInMethodChanged(
+	ctx ctxx.Context,
+	accountx *entmain.Account,
+	change *wx.Text,
+) {
+	// The person who made the change may not be the owner, so use the owner's language.
+	ctx = qq.recipientLanguageCtx(ctx, accountx)
+
+	subject := wx.T("Sign-in method changed").String(ctx)
+	template := EmailTemplate{
+		Title:   subject,
+		Heading: subject,
+		Content: []ContentBlock{
+			TextBlock{Text: change.String(ctx)},
+			NoteBlock{Text: wx.T(
+				"If you did not expect this change, somebody else may have access to your account. Reset your password, or delete passkeys you do not recognize and regenerate your backup codes. If you can no longer sign in, contact your administrator.",
+			).String(ctx)},
+		},
+		Footer: wx.T("This is an automated message, please do not reply.").String(ctx),
+	}
+
+	qq.queueMail(ctx, accountx, subject, template)
+}
+
 // OrganizationPlanChanged tells an owner and the system administrator that the plan, and with
 // it the storage quota, of an organization changed.
 func (qq *Mailer) OrganizationPlanChanged(

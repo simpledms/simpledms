@@ -63,7 +63,7 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 	}
 
 	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("sign-in-ip", clientIPFromRequest(req)),
+		rateLimitKey("sign-in-ip", clientKeyFromRequest(req)),
 		signInRateLimitWindow,
 		signInRateLimitPerIP,
 	) {
@@ -85,8 +85,7 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 	accountx, err := ctx.VisitorCtx().MainTx.Account.Query().Where(account.Email(entx.NewCIText(data.Email))).Only(ctx)
 	if err != nil {
 		if entmain.IsNotFound(err) {
-			rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
-			return nil
+			return qq.refuseUnknownAccount(rw, ctx, data)
 		}
 		log.Println(err)
 		return err
@@ -140,5 +139,31 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 	// Authentication transition: reload with the newly committed Session cookie.
 	rw.Header().Set("HX-Redirect", route.Dashboard())
 
+	return nil
+}
+
+// refuseUnknownAccount answers like an existing account does to a wrong password, with the same
+// limit and after the same time. Otherwise the form would tell which emails have an account.
+func (qq *SignInCmd) refuseUnknownAccount(
+	rw httpx.ResponseWriter,
+	ctx ctxx.Context,
+	data *SignInCmdData,
+) error {
+	if !qq.requestRateLimiter.Allow(
+		rateLimitKey("sign-in-unknown-email", normalizeRateLimitedEmail(data.Email)),
+		unknownEmailRateLimitWindow,
+		unknownEmailRateLimit,
+	) {
+		return e.NewHTTPErrorf(
+			http.StatusUnauthorized,
+			"Too many sign-in attempts. Please try again in 10 seconds.",
+		)
+	}
+
+	_, err := account2.NewAccount(&entmain.Account{}).IsAnyPasswordValid(ctx, data.Password)
+	if err != nil {
+		return err
+	}
+	rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
 	return nil
 }

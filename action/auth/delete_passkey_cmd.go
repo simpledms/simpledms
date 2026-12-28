@@ -87,9 +87,20 @@ func (qq *DeletePasskeyCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 		)
 	}
 
+	if passkeyCount <= 1 {
+		if err := ensureRecentSignInToRemoveSignInMethod(req, mainCtx, qq.infra); err != nil {
+			return err
+		}
+	}
+
 	mainCtx.MainTx.PasskeyCredential.DeleteOneID(credentialx.ID).ExecX(mainCtx)
 
 	_, err = accountm.DisablePasskeyLoginAndClearRecoveryCodesIfNoCredentials(mainCtx)
+	if err != nil {
+		return err
+	}
+
+	err = finishSignInMethodChange(req, mainCtx, wx.T("A passkey was deleted from your account."))
 	if err != nil {
 		return err
 	}

@@ -60,7 +60,20 @@ func (qq *ClearPasskeysCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Passkeys cannot be removed because an organization requires passkey sign-in.")
 	}
 
+	if err := ensureRecentSignInToRemoveSignInMethod(req, mainCtx, qq.infra); err != nil {
+		return err
+	}
+
 	err = accountm.ClearPasskeys(mainCtx)
+	if err != nil {
+		return err
+	}
+
+	err = finishSignInMethodChange(
+		req,
+		mainCtx,
+		wx.T("All passkeys were deleted from your account."),
+	)
 	if err != nil {
 		return err
 	}

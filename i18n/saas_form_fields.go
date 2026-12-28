@@ -40,6 +40,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("%s, deleted on %s", textPart, date)
 	pp.Sprintf("Actual size %s", size)
 	pp.Sprintf("All organizations")
+	pp.Sprintf("An organization can only be deleted permanently 30 days after it was deleted.")
 	pp.Sprintf("An account with email %s already exists.", textPart)
 	pp.Sprintf("Automatic recovery requires a temporary object in this organization's storage.")
 	pp.Sprintf("Back to organizations")
@@ -59,6 +60,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("Backup is too large. Maximum allowed size is %s.", size)
 	pp.Sprintf("Backup restored as organization «%s».", name)
 	pp.Sprintf("Backup user email is missing.")
+	pp.Sprintf("Can be deleted permanently from: %s", date)
 	pp.Sprintf("Changing plans is disabled.")
 	pp.Sprintf("Check files")
 	pp.Sprintf("Check your emails")
@@ -77,6 +79,7 @@ func saasTextsGotextHelper() {
 		name,
 	)
 	pp.Sprintf("Deleted Space «%s»", name)
+	pp.Sprintf("Deleted: %s", date)
 	pp.Sprintf("Deleting organizations is disabled.")
 	pp.Sprintf("Document deleted permanently.")
 	pp.Sprintf("Edit upload limit")
@@ -86,7 +89,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("File check: %s", name)
 	pp.Sprintf("File recovered from its temporary object.")
 	pp.Sprintf("Files: %s", textPart)
-	pp.Sprintf("Filter organizations by user logins")
+	pp.Sprintf("Filter organizations")
 	pp.Sprintf("Important")
 	pp.Sprintf("Initial user email: %s", textPart)
 	pp.Sprintf("Initialized: %s", textPart)
@@ -110,9 +113,14 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("Organization backup restore is disabled.")
 	pp.Sprintf("Organization backups are disabled.")
 	pp.Sprintf("Organization created. The owner receives the password by email.")
+	pp.Sprintf("Organization deleted permanently.")
 	pp.Sprintf("Organization is not initialized yet.")
 	pp.Sprintf("Organizations")
 	pp.Sprintf("Organizations (%d)", count)
+	pp.Sprintf(
+		"Permanently delete the organization «%s» with all its files and accounts? This cannot be undone.",
+		name,
+	)
 	pp.Sprintf("Plan changed to «%s».", name)
 	pp.Sprintf("Plan: %s", textPart)
 	pp.Sprintf("Please open this page from SimpleDMS.")

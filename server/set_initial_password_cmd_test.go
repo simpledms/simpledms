@@ -84,6 +84,9 @@ func TestSetInitialPasswordCmdOnlySetsMissingPassword(t *testing.T) {
 				otherSessionValue,
 				tc.wantOtherSessionAlive,
 			)
+			if tc.wantStatus == http.StatusOK {
+				requireSignInMethodMail(t, harness, accountx, "The password of your account was changed.")
+			}
 		})
 	}
 }

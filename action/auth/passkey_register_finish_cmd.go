@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/util/actionx"
@@ -13,10 +14,11 @@ import (
 )
 
 type PasskeyRegisterFinishCmd struct {
-	infra          *common.Infra
-	actions        *Actions
-	passkeyService *account2.PasskeyService
-	store          *account2.PasskeyRecoveryCodesStore
+	infra              *common.Infra
+	actions            *Actions
+	passkeyService     *account2.PasskeyService
+	store              *account2.PasskeyRecoveryCodesStore
+	requestRateLimiter *account2.RequestRateLimiter
 	*actionx.Config
 }
 
@@ -25,14 +27,16 @@ func NewPasskeyRegisterFinishCmd(
 	actions *Actions,
 	passkeyService *account2.PasskeyService,
 	store *account2.PasskeyRecoveryCodesStore,
+	requestRateLimiter *account2.RequestRateLimiter,
 ) *PasskeyRegisterFinishCmd {
 	config := actionx.NewConfig(actions.Route("passkey-register-finish-cmd"), false).EnableSetupSessionAccess()
 	return &PasskeyRegisterFinishCmd{
-		infra:          infra,
-		actions:        actions,
-		passkeyService: passkeyService,
-		store:          store,
-		Config:         config,
+		infra:              infra,
+		actions:            actions,
+		passkeyService:     passkeyService,
+		store:              store,
+		requestRateLimiter: requestRateLimiter,
+		Config:             config,
 	}
 }
 
@@ -42,6 +46,11 @@ func (qq *PasskeyRegisterFinishCmd) Data() *PasskeyRegisterFinishCmdData {
 
 func (qq *PasskeyRegisterFinishCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	mainCtx, err := qq.actions.RequireMainCtx(ctx, "You must be signed in to register a passkey.")
+	if err != nil {
+		return err
+	}
+
+	err = limitPasskeyRequests(qq.requestRateLimiter, "passkey-register-finish", req)
 	if err != nil {
 		return err
 	}
@@ -67,6 +76,11 @@ func (qq *PasskeyRegisterFinishCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 		requestBody.Credential,
 		requestBody.Name,
 	)
+	if err != nil {
+		return err
+	}
+
+	err = finishSignInMethodChange(req, mainCtx, widget.T("A passkey was added to your account."))
 	if err != nil {
 		return err
 	}

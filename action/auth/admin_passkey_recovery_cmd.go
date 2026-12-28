@@ -5,9 +5,11 @@ import (
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
+	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
+	"github.com/simpledms/simpledms/model/main/mailer"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -55,6 +57,11 @@ func (qq *AdminPasskeyRecoveryCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 		return err
 	}
 
+	// Admins can create backup codes for their own account, too.
+	if err := EnsureRecentSignIn(req, mainCtx); err != nil {
+		return err
+	}
+
 	data, err := autil.FormData[AdminPasskeyRecoveryCmdData](rw, req, mainCtx)
 	if err != nil {
 		return err
@@ -64,6 +71,17 @@ func (qq *AdminPasskeyRecoveryCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 	if err != nil {
 		return err
 	}
+
+	err = account2.NewAccount(targetAccountx).InvalidateSessions(mainCtx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	mailer.NewMailer().SignInMethodChanged(
+		mainCtx,
+		targetAccountx,
+		widget.T("New backup codes were created for your account. The previous ones no longer work."),
+	)
 
 	log.Printf(
 		"admin assisted passkey recovery actor_account_id=%d target_account_id=%d",

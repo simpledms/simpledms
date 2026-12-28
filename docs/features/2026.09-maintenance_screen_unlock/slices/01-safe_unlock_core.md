@@ -50,7 +50,7 @@ Out of scope:
 12. CLI-shaped handler tests, `go build ./cmd/unlocker`, and manual wrong-then-correct CLI smoke
     checks pass without refactoring the interactive CLI for tests.
 13. Each client address receives at most five non-empty attempts per rolling minute. The limiter
-    has bounded state, uses a conservative shared overflow limit when full, and uses trusted
+    has bounded state, lets older entries make room for new clients when full, and uses trusted
     forwarding only for configured proxies.
 14. `cmd/unlocker` preserves JSON-sensitive passphrases in its request body.
 

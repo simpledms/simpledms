@@ -4,6 +4,7 @@ import (
 	"log"
 	"strings"
 
+	"github.com/simpledms/simpledms/action/auth"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
@@ -165,6 +166,9 @@ func (qq *DashboardCardsPartial) OpenTaskCards(ctx ctxx.Context) []*widget.Card 
 
 func (qq *DashboardCardsPartial) signInRequirement(ctx ctxx.Context) sso.SignInRequirement {
 	mainCtx := ctx.MainCtx()
+	if !auth.CanUseSSO(mainCtx.Account, qq.infra.SystemConfig().IsSaaSModeEnabled()) {
+		return sso.SignInRequirement{}
+	}
 	requirement, err := sso.NewConnectionService().Requirement(ctx, mainCtx.MainTx, mainCtx.Account.ID)
 	if err != nil {
 		log.Println(err)
@@ -226,7 +230,7 @@ func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid,
 		}
 	}
 
-	if len(passkeyCredentials) > 0 {
+	if len(passkeyCredentials) > 0 && canUsePasskey {
 		accountCardsBtns = append(
 			accountCardsBtns,
 			&widget.Button{

@@ -16,6 +16,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - **French and Italian accounts.** Users can choose French or Italian under "Edit account", and owners when they create a user. The whole app and all emails then use that language. Before, only pages for signed-out visitors were available in French and Italian. Accounts that are created with SSO start in the language of the browser.
 - The menu of a file has a "Download" entry.
 - The list of MCP credentials shows when each one was last used.
+- You get an email when your password, your passkeys or your backup codes change.
 
 ### Improved
 
@@ -57,6 +58,10 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - German texts say "anmelden" instead of "einloggen" and "Eigentümer" instead of "Besitzer". French texts use "vous".
 - Two document types in a Space can no longer get the same name. Existing ones keep theirs.
 - The operating system no longer offers SimpleDMS to open JavaScript and WOFF files. You can still upload them.
+- Registering or deleting a passkey and regenerating backup codes sign you out on your other devices, so that a stolen session does not stay signed in.
+- You can register a passkey, regenerate backup codes, set a first password, add an owner, set the first app passphrase and save an SSO connection only within 15 minutes after signing in. Later, sign out and sign in again first.
+- Owners who do not use SSO need a passkey themselves before they can turn on passkey enforcement.
+- Turning on passkey enforcement signs out all members who do not use SSO. If an organization already enforces passkeys, members without one must register it before they can continue, also if they are still signed in.
 
 ### Fixed
 
@@ -78,11 +83,20 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - New organizations are set up in the order in which they registered.
 - Filter chips wrap instead of being cut off.
 - The root folder of a Space can no longer be deleted or renamed by a direct request. Deleting it made an empty Space unusable.
+- An expired temporary password no longer prevents you from changing your password.
+- If your organization requires a passkey, the backup codes stay open after you register it. Before, the next page replaced them at once.
+- A database error no longer signs you out.
+- On a server that sends no emails, "Reset password" says so and keeps the temporary password, instead of confirming an email that never arrives.
 
 ### Security
 
 - Members of a Space could request the names and email addresses of all users in the organization who are not in that Space. Now only owners can (GHSA-6vjq-rgq5-hw7m, reported by Cosmess).
 - Imports from a URL could reach services on the SimpleDMS server itself. The addresses that made this possible are now blocked (GHSA-fh4c-m64j-mvvw).
+- Wrong passwords, password resets and wrong backup codes no longer reveal through the message or the response time whether an email address has an account. Accounts that use a passkey or SSO still get the hint to use it.
+- Limits on sign-in attempts count all addresses of an IPv6 network (/64) as one client. Before, a client could get around them by changing its address.
+- Requests from a few addresses can no longer keep everybody else from signing in, or an operator from unlocking the app.
+- Backup codes, the last step of a passkey sign-in and password changes have limits for each client or session.
+- Supporters can no longer create backup codes for the accounts of admins and other supporters.
 - Go was updated to 1.27.5 and golang.org/x/net to 0.65.0, which fix known vulnerabilities.
 
 ### Breaking changes
@@ -96,7 +110,9 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 - Database migrations run on startup. Back up your data before the upgrade.
 - To use SSO, set `SIMPLEDMS_PUBLIC_ORIGIN`. The server must be able to reach the provider.
+- Behind a reverse proxy, check that `SIMPLEDMS_TRUSTED_PROXY_CIDRS` is set. Without it, all visitors count as one client for the limits on sign-in attempts.
 - SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.
+- Passkey recovery by an admin needs a sign-in within the last 15 minutes.
 - The Docker image is based on Debian 13 (trixie) instead of Debian 12. You only have to act if you build your own image on top of it.
 - Building from source requires Go 1.27.5.
 

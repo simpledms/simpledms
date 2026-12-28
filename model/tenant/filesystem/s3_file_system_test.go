@@ -5,12 +5,14 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/xml"
 	"errors"
 	"fmt"
 	"io"
 	"maps"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -243,6 +245,122 @@ func TestS3FileSystemRemoveObjectCompletelyDeletesRetainedVersions(t *testing.T)
 	defer mu.Unlock()
 	if fmt.Sprint(deletedVersions) != "[v1 marker1]" {
 		t.Fatalf("expected retained versions to be deleted, got %v", deletedVersions)
+	}
+}
+
+func TestS3FileSystemRemovesAllObjectsOfATenant(t *testing.T) {
+	const (
+		object   = `<Contents><Key>tenants/a/files/kept</Key></Contents>`
+		versions = `<Version><Key>tenants/a/files/kept</Key><VersionId>v1</VersionId></Version>
+<DeleteMarker><Key>tenants/a/files/kept</Key><VersionId>marker1</VersionId></DeleteMarker>`
+	)
+	for _, tc := range []struct {
+		name               string
+		supportsVersioning bool
+		deleteResult       string
+		ignoresDeletion    bool
+		keepsVersions      bool
+		wantDeleted        []string
+		wantErr            bool
+	}{
+		{
+			name: "with versions", supportsVersioning: true,
+			wantDeleted: []string{
+				"tenants/a/files/kept ", "tenants/a/files/kept v1", "tenants/a/files/kept marker1",
+			},
+		},
+		{
+			name: "kept versions", supportsVersioning: true,
+			deleteResult:  `<Error><Key>tenants/a/files/kept</Key><Code>InvalidArgument</Code></Error>`,
+			keepsVersions: true,
+			wantDeleted: []string{
+				"tenants/a/files/kept ", "tenants/a/files/kept v1", "tenants/a/files/kept marker1",
+			},
+			wantErr: true,
+		},
+		{
+			name:        "storage without versioning",
+			wantDeleted: []string{"tenants/a/files/kept "},
+		},
+		{
+			name:         "refused deletion",
+			deleteResult: `<Error><Key>tenants/a/files/kept</Key><Code>AccessDenied</Code></Error>`,
+			wantDeleted:  []string{"tenants/a/files/kept "},
+			wantErr:      true,
+		},
+		{
+			name:            "ignored deletion",
+			deleteResult:    `<Error><Key>tenants/a/files/kept</Key><Code>NoSuchVersion</Code></Error>`,
+			ignoresDeletion: true,
+			wantDeleted:     []string{"tenants/a/files/kept "},
+			wantErr:         true,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var deleted []string
+			server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+				query := req.URL.Query()
+				switch {
+				case req.Method == http.MethodPost && query.Has("delete"):
+					var body struct {
+						Object []struct{ Key, VersionId string }
+					}
+					if err := xml.NewDecoder(req.Body).Decode(&body); err != nil {
+						t.Error(err)
+					}
+					for _, objectx := range body.Object {
+						deleted = append(deleted, objectx.Key+" "+objectx.VersionId)
+					}
+					_, _ = fmt.Fprintf(rw, "<DeleteResult>%s</DeleteResult>", tc.deleteResult)
+				case req.Method != http.MethodGet || query.Get("prefix") != "tenants/a/":
+					t.Errorf("unexpected S3 request: %s %s", req.Method, req.URL)
+					rw.WriteHeader(http.StatusBadRequest)
+				case !query.Has("versions"):
+					contents := object
+					if len(deleted) > 0 && !tc.ignoresDeletion {
+						contents = ""
+					}
+					_, _ = fmt.Fprintf(rw, "<ListBucketResult>%s</ListBucketResult>", contents)
+				case tc.supportsVersioning:
+					contents := versions
+					if len(deleted) > 1 && !tc.keepsVersions {
+						contents = ""
+					}
+					_, _ = fmt.Fprintf(rw, "<ListVersionsResult>%s</ListVersionsResult>", contents)
+				default:
+					rw.WriteHeader(http.StatusNotImplemented)
+					_, _ = io.WriteString(rw, "<Error><Code>NotImplemented</Code></Error>")
+				}
+			}))
+			defer server.Close()
+			client, err := minio.New(strings.TrimPrefix(server.URL, "http://"), &minio.Options{
+				Creds:  credentials.NewStaticV4("access-key", "secret-key", ""),
+				Region: "us-east-1",
+			})
+			if err != nil {
+				t.Fatalf("create S3 client: %v", err)
+			}
+			fileSystemx := &S3FileSystem{client: client, bucketName: "bucket"}
+
+			err = fileSystemx.UnsafeRemoveTenantObjects(t.Context(), "a")
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("error = %v, want error %t", err, tc.wantErr)
+			}
+			if !slices.Equal(deleted, tc.wantDeleted) {
+				t.Fatalf("deleted %q, want %q", deleted, tc.wantDeleted)
+			}
+		})
+	}
+}
+
+// An empty ID would be the prefix of the objects of all tenants.
+func TestS3FileSystemRemovesNoObjectsWithoutAnID(t *testing.T) {
+	fileSystemx := &S3FileSystem{}
+	if err := fileSystemx.UnsafeRemoveTenantObjects(t.Context(), ""); err == nil {
+		t.Error("expected an error for a tenant without an ID")
+	}
+	if err := fileSystemx.UnsafeRemoveAccountObjects(t.Context(), ""); err == nil {
+		t.Error("expected an error for an account without an ID")
 	}
 }
 

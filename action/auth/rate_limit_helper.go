@@ -2,9 +2,12 @@ package auth
 
 import (
 	"fmt"
+	"net/http"
 	"strings"
 	"time"
 
+	"github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -12,16 +15,39 @@ const (
 	signInRateLimitWindow       = time.Minute
 	signInRateLimitPerIP        = 20
 	signInRateLimitPerEmail     = 8
+	unknownEmailRateLimitWindow = 10 * time.Second
+	unknownEmailRateLimit       = 1
+	changePasswordRateLimit     = 5
+	backupCodeRateLimitWindow   = 10 * time.Second
+	backupCodeRateLimitPerEmail = 1
 	resetRateLimitWindow        = 10 * time.Minute
 	resetRateLimitPerIP         = 10
 	resetRateLimitPerEmail      = 3
-	passkeyBeginRateLimitWindow = time.Minute
-	passkeyBeginRateLimitPerIP  = 40
-	passkeyBeginRateLimitGlobal = 120
+	passkeyRateLimitWindow      = time.Minute
+	passkeyRateLimitPerIP       = 40
 )
 
-func clientIPFromRequest(req *httpx.Request) string {
-	return strings.ToLower(req.ClientIP())
+func clientKeyFromRequest(req *httpx.Request) string {
+	return httpx.RateLimitClientKey(req.ClientIP())
+}
+
+// limitPasskeyRequests counts each step of signing in or registering a passkey on its own.
+func limitPasskeyRequests(
+	requestRateLimiter *account.RequestRateLimiter,
+	step string,
+	req *httpx.Request,
+) error {
+	if !requestRateLimiter.Allow(
+		rateLimitKey(step, clientKeyFromRequest(req)),
+		passkeyRateLimitWindow,
+		passkeyRateLimitPerIP,
+	) {
+		return e.NewHTTPErrorf(
+			http.StatusTooManyRequests,
+			"Too many passkey requests. Please try again in a minute.",
+		)
+	}
+	return nil
 }
 
 func normalizeRateLimitedEmail(email string) string {

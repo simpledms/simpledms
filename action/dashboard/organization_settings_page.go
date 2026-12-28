@@ -243,7 +243,9 @@ func (qq *OrganizationSettingsPage) passkeyEnforcementBtn(
 	}
 
 	buttonLabel := widget.T("Enable passkey enforcement")
-	confirmText := widget.T("Enable passkey enforcement for this organization? Members will need passkeys to sign in.")
+	confirmText := widget.T(
+		"Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+	)
 	if tenantx.PasskeyAuthEnforced {
 		buttonLabel = widget.T("Disable passkey enforcement")
 		confirmText = widget.T("Disable passkey enforcement for this organization? Members can use passwords again if allowed.")

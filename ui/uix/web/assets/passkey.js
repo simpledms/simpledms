@@ -255,12 +255,15 @@
 				}
 			}
 
-			dispatchAccountUpdated()
-
-			if (typeof finishPayload.recoveryCodesToken !== "string" || finishPayload.recoveryCodesToken.length === 0) {
-				throw new PasskeyError(passkeyMessage("backupCodesUnavailable"))
+			try {
+				if (typeof finishPayload.recoveryCodesToken !== "string" || finishPayload.recoveryCodesToken.length === 0) {
+					throw new PasskeyError(passkeyMessage("backupCodesUnavailable"))
+				}
+				await window.simpledmsShowRecoveryCodes(finishPayload.recoveryCodesToken)
+			} finally {
+				// The update can lead to another page, which would close the backup codes.
+				dispatchAccountUpdated()
 			}
-			await window.simpledmsShowRecoveryCodes(finishPayload.recoveryCodesToken)
 			window.simpledmsShowClientSnackbar(passkeyMessage("registered"))
 		} catch (err) {
 			throw new PasskeyError(passkeyErrorMessage(err, {

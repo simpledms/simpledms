@@ -40,6 +40,20 @@ func (qq *PasskeyRegisterBeginCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 		return err
 	}
 
+	err = ensureSignInMethodAllowed(
+		mainCtx,
+		mainCtx.Account,
+		SignInMethodPasskey,
+		qq.infra.SystemConfig().IsSaaSModeEnabled(),
+	)
+	if err != nil {
+		return err
+	}
+
+	if err := ensureRecentSignInForPasskeys(req, mainCtx); err != nil {
+		return err
+	}
+
 	result, err := qq.passkeyService.BeginRegistration(mainCtx, req, mainCtx.Account)
 	if err != nil {
 		return err

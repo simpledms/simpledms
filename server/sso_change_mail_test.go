@@ -79,3 +79,25 @@ func TestOwnersAreMailedAboutEveryChangeOfTheSSOConnection(t *testing.T) {
 		t.Error("a rejected change must not send a mail")
 	}
 }
+
+// An owner can have an account that belongs to another organization.
+func TestOwnersFromOtherOrganizationsAreMailedAboutSSOChanges(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	externalOwner, _ := signUpAccount(t, harness, "external@example.com")
+	assignAccountToTenant(
+		t, harness.mainDB, organization.tenant.ID, externalOwner.ID, tenantrole.Owner, false,
+	)
+	mailCount := func() int {
+		return harness.mainDB.ReadWriteConn.Mail.Query().
+			Where(mail.HasReceiverWith(account.ID(externalOwner.ID))).
+			CountX(context.Background())
+	}
+	countBefore := mailCount()
+
+	organization.connect()
+
+	if got := mailCount() - countBefore; got != 1 {
+		t.Fatalf("expected one mail for the external owner, got %d", got)
+	}
+}

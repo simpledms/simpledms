@@ -796,15 +796,9 @@ func isTenantPasskeyEnrollmentRequired(ctx ctxx.Context) bool {
 	if !ctx.IsMainCtx() {
 		return false
 	}
-	if !ctx.VisitorCtx().IsTemporarySession {
-		return false
-	}
-
-	accountm := account.NewAccount(ctx.MainCtx().Account)
-	passkeyPolicy, err := accountm.PasskeyPolicy(ctx)
+	isRequired, err := account.NewAccount(ctx.MainCtx().Account).IsTenantPasskeyEnrollmentRequired(ctx)
 	if err != nil {
 		log.Println(err)
-		passkeyPolicy = account.NewPasskeyPolicy(false, false, false)
 	}
-	return passkeyPolicy.IsTenantPasskeyEnrollmentRequired()
+	return isRequired
 }

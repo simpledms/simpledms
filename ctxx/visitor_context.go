@@ -25,7 +25,7 @@ type VisitorContext struct {
 	HTMXTriggerID string
 	HTMXTargetID  string
 	IsTWA         bool
-	// IsTemporarySession is true for setup sessions that have restricted navigation.
+	// IsTemporarySession is true if the session ends with the browser, after 12 hours at the latest.
 	IsTemporarySession bool
 	// IsSSOSession is true if the organization's identity provider signed the account in.
 	IsSSOSession  bool

@@ -6,25 +6,54 @@ import (
 	"time"
 )
 
-func TestRequestRateLimiterBoundsKeysWithoutEvictingBlockedEntries(t *testing.T) {
+// Refusing new keys would lock out all visitors who are not in the limiter yet.
+func TestRequestRateLimiterAcceptsNewKeysWhenFull(t *testing.T) {
 	limiter := NewRequestRateLimiter()
-	window := time.Hour
-	if !limiter.Allow("blocked", window, 1) || limiter.Allow("blocked", window, 1) {
-		t.Fatal("failed to establish a live blocked key")
-	}
-	for i := 0; i < maxRequestRateLimitKeys-1; i++ {
-		if !limiter.Allow(fmt.Sprintf("key-%d", i), window, 1) {
-			t.Fatalf("key %d was unexpectedly rejected", i)
+	for i := range maxRequestRateLimitKeys + 100 {
+		if !limiter.Allow(fmt.Sprintf("client-%d", i), time.Hour, 1) {
+			t.Fatalf("client %d was unexpectedly rejected", i)
 		}
-	}
-	if limiter.Allow("attacker-new-key", window, 1) {
-		t.Fatal("accepted a new key beyond the key cap")
-	}
-	if limiter.Allow("blocked", window, 1) {
-		t.Fatal("flooding evicted a still-blocked key")
 	}
 	if got := len(limiter.attempts); got != maxRequestRateLimitKeys {
 		t.Fatalf("tracked %d keys, want cap %d", got, maxRequestRateLimitKeys)
+	}
+}
+
+// Whoever is limited could otherwise lift the limit with requests that use other keys, either by
+// filling the limiter in advance or by flooding it between two attempts.
+func TestRequestRateLimiterKeepsLimitsWhenFlooded(t *testing.T) {
+	const limit = 3
+	for _, tc := range []struct {
+		name        string
+		filledKeys  int
+		keysBetween int
+		window      time.Duration
+		limit       int
+	}{
+		{"filled with keys at their limit", maxRequestRateLimitKeys, 1, time.Hour, 1},
+		{"filled with keys below their limit", maxRequestRateLimitKeys, 1, time.Hour, 20},
+		{"flooded with keys at their limit", 0, maxRequestRateLimitKeys - 1, time.Hour, 1},
+		{"flooded with keys below their limit", 0, maxRequestRateLimitKeys - 1, time.Hour, 20},
+		{"flooded with keys that expire earlier", 0, maxRequestRateLimitKeys - 1, time.Minute, 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			limiter := NewRequestRateLimiter()
+			usedKeys := 0
+			useOtherKeys := func(count int) {
+				for range count {
+					usedKeys++
+					limiter.Allow(fmt.Sprintf("other-%d", usedKeys), tc.window, tc.limit)
+				}
+			}
+			useOtherKeys(tc.filledKeys)
+			for attempt := range limit + 1 {
+				isAllowed := limiter.Allow("email", 10*time.Minute, limit)
+				if isAllowed != (attempt < limit) {
+					t.Fatalf("attempt %d is allowed = %v", attempt+1, isAllowed)
+				}
+				useOtherKeys(tc.keysBetween)
+			}
+		})
 	}
 }
 

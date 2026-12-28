@@ -1,6 +1,8 @@
 package auth
 
 import (
+	"net/http"
+
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -9,13 +11,15 @@ import (
 	"github.com/simpledms/simpledms/model/main/mailer"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
+	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
 type PasskeyRecoverySignInCmd struct {
-	infra          *common.Infra
-	actions        *Actions
-	passkeyService *account2.PasskeyService
+	infra              *common.Infra
+	actions            *Actions
+	passkeyService     *account2.PasskeyService
+	requestRateLimiter *account2.RequestRateLimiter
 	*actionx.Config
 	*autil.FormHelper[PasskeyRecoverySignInCmdData]
 }
@@ -24,14 +28,16 @@ func NewPasskeyRecoverySignInCmd(
 	infra *common.Infra,
 	actions *Actions,
 	passkeyService *account2.PasskeyService,
+	requestRateLimiter *account2.RequestRateLimiter,
 ) *PasskeyRecoverySignInCmd {
 	config := actionx.NewConfig(actions.Route("passkey-recovery-sign-in-cmd"), false).
 		EnablePublicAccess()
 	return &PasskeyRecoverySignInCmd{
-		infra:          infra,
-		actions:        actions,
-		passkeyService: passkeyService,
-		Config:         config,
+		infra:              infra,
+		actions:            actions,
+		passkeyService:     passkeyService,
+		requestRateLimiter: requestRateLimiter,
+		Config:             config,
 		FormHelper: autil.NewFormHelperX[PasskeyRecoverySignInCmdData](
 			infra,
 			config,
@@ -52,6 +58,24 @@ func (qq *PasskeyRecoverySignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 	data, err := autil.FormData[PasskeyRecoverySignInCmdData](rw, req, ctx)
 	if err != nil {
 		return err
+	}
+
+	if !qq.requestRateLimiter.Allow(
+		rateLimitKey("backup-code-ip", clientKeyFromRequest(req)),
+		signInRateLimitWindow,
+		signInRateLimitPerIP,
+	) {
+		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
+	}
+	if !qq.requestRateLimiter.Allow(
+		rateLimitKey("backup-code-email", normalizeRateLimitedEmail(data.Email)),
+		backupCodeRateLimitWindow,
+		backupCodeRateLimitPerEmail,
+	) {
+		return e.NewHTTPErrorf(
+			http.StatusTooManyRequests,
+			"Too many backup sign-in attempts. Please try again in 10 seconds.",
+		)
 	}
 
 	accountx, err := qq.passkeyService.SignInWithRecoveryCode(

@@ -123,10 +123,12 @@ infrastructure is not available before the application identity is loaded.
 6. Invalid input must produce a clear error without disclosing encrypted
    identity details or other internal errors.
 7. A failed attempt must leave the form available for another attempt.
-8. Each client address may make at most five non-empty unlock attempts in a
-   rolling one-minute window. Further attempts must return `429 Too Many
-   Requests` with a `Retry-After` header. When bounded client state is full,
-   previously unseen addresses share a conservative overflow limit.
+8. Each client address, or /64 network for IPv6, may make at most five
+   non-empty unlock attempts in a rolling one-minute window. Further attempts
+   must return `429 Too Many Requests` with a `Retry-After` header. When
+   bounded client state is full, the client whose last attempt is the oldest
+   makes room for a new one, so that nobody can keep the operator from
+   unlocking.
 
 ### Successful Unlock
 

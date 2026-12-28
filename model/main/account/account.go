@@ -129,16 +129,22 @@ func (qq *Account) authenticatePasswordSignIn(
 	}
 	qq.RecordLoginAttempt(ctx)
 
+	return qq.IsAnyPasswordValid(ctx, password)
+}
+
+// IsAnyPasswordValid reports whether password is the password or the temporary password. It always
+// calculates both hashes. Otherwise the time would tell whether the account has a temporary
+// password and thus whether it exists, because anybody can request one.
+func (qq *Account) IsAnyPasswordValid(ctx ctxx.Context, password string) (bool, error) {
+	isTemporaryPasswordValid, err := qq.isTemporaryPasswordValid(password)
 	if qq.IsPasswordValid(ctx, password) {
 		return true, nil
 	}
-
-	isValid, err := qq.isTemporaryPasswordValid(password)
 	if err != nil {
 		log.Println(err)
 		return false, err
 	}
-	return isValid, nil
+	return isTemporaryPasswordValid, nil
 }
 
 func (qq *Account) EnsureRecentLoginAttemptAllowed(
@@ -184,15 +190,17 @@ func (qq *Account) IsTenantPasskeyAuthEnforced(ctx ctxx.Context) (bool, error) {
 }
 
 func (qq *Account) isTenantPasskeyAuthEnforced(ctx ctxx.Context) (bool, error) {
-	return qq.Data.QueryTenantAssignment().
+	return ctx.VisitorCtx().MainTx.Tenant.Query().
 		Where(
-			tenantaccountassignment.Or(
-				tenantaccountassignment.ExpiresAtIsNil(),
-				tenantaccountassignment.ExpiresAtGT(time.Now()),
+			tenant.PasskeyAuthEnforced(true),
+			tenant.HasAccountAssignmentWith(
+				tenantaccountassignment.AccountID(qq.Data.ID),
+				tenantaccountassignment.Or(
+					tenantaccountassignment.ExpiresAtIsNil(),
+					tenantaccountassignment.ExpiresAtGT(time.Now()),
+				),
 			),
 		).
-		QueryTenant().
-		Where(tenant.PasskeyAuthEnforced(true)).
 		Exist(ctx)
 }
 
@@ -238,18 +246,11 @@ func (qq *Account) GenerateAndSetPasskeyRecoveryCodes(ctx ctxx.Context, count in
 	return recoveryCodes, nil
 }
 
+// ConsumePasskeyRecoveryCode calculates the hash also for an account without codes. Otherwise the
+// time would tell whether it has any.
 func (qq *Account) ConsumePasskeyRecoveryCode(ctx ctxx.Context, recoveryCode string) (bool, error) {
-	salt := qq.Data.PasskeyRecoveryCodeSalt
-	if salt == "" {
-		return false, nil
-	}
-
 	normalizedCode := qq.normalizePasskeyRecoveryCode(recoveryCode)
-	if normalizedCode == "" {
-		return false, nil
-	}
-
-	codeHash := accountutil.PasswordHash(normalizedCode, salt)
+	codeHash := accountutil.PasswordHash(normalizedCode, qq.Data.PasskeyRecoveryCodeSalt)
 	recoveryCodeHashes := qq.Data.PasskeyRecoveryCodeHashes
 
 	for qi, existingHash := range recoveryCodeHashes {
@@ -397,16 +398,15 @@ func (qq *Account) InvalidateSessions(ctx ctxx.Context) error {
 }
 
 func (qq *Account) isTemporaryPasswordValid(password string) (bool, error) {
-	if qq.Data.TemporaryPasswordHash == "" || qq.Data.TemporaryPasswordSalt == "" {
+	passwordHash := accountutil.PasswordHash(password, qq.Data.TemporaryPasswordSalt)
+	if passwordHash != qq.Data.TemporaryPasswordHash {
 		return false, nil
 	}
+	// Only somebody who knows the temporary password may learn that it existed.
 	if qq.Data.TemporaryPasswordExpiresAt.Before(time.Now()) {
-		// TODO detailed error message? probably leaks to much info
 		return false, e.NewHTTPErrorf(http.StatusUnauthorized, "Temporary password expired.")
 	}
-
-	passwordHash := accountutil.PasswordHash(password, qq.Data.TemporaryPasswordSalt)
-	return passwordHash == qq.Data.TemporaryPasswordHash, nil
+	return true, nil
 }
 
 func (qq *Account) GenerateTemporaryPassword(ctx context.Context) (string, time.Time, error) {
@@ -455,12 +455,11 @@ func (qq *Account) ChangePassword(
 	confirmPassword string,
 	currentSessionValue string,
 ) error {
-	isTemporaryPasswordValid, err := qq.isTemporaryPasswordValid(currentPassword)
+	isValid, err := qq.IsAnyPasswordValid(ctx, currentPassword)
 	if err != nil {
-		log.Println(err)
 		return err
 	}
-	if !qq.IsPasswordValid(ctx, currentPassword) && !isTemporaryPasswordValid {
+	if !isValid {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Current password is invalid.")
 	}
 
@@ -506,11 +505,16 @@ func (qq *Account) setPasswordAndSignOutOtherSessions(
 	confirmPassword string,
 	currentSessionValue string,
 ) error {
-	if strings.TrimSpace(currentSessionValue) == "" {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid session cookie.")
-	}
 	if err := qq.SetPassword(ctx, password, confirmPassword); err != nil {
 		return err
+	}
+	return qq.SignOutOtherSessions(ctx, currentSessionValue)
+}
+
+// SignOutOtherSessions keeps the session identified by currentSessionValue.
+func (qq *Account) SignOutOtherSessions(ctx ctxx.Context, currentSessionValue string) error {
+	if strings.TrimSpace(currentSessionValue) == "" {
+		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid session cookie.")
 	}
 
 	_, err := ctx.MainCtx().MainTx.Session.Delete().

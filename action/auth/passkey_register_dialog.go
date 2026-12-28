@@ -35,8 +35,11 @@ func (qq *PasskeyRegisterDialog) Handler(
 	req *httpx.Request,
 	ctx ctxx.Context,
 ) error {
-	_, err := qq.actions.RequireMainCtx(ctx, "You must be signed in to register a passkey.")
+	mainCtx, err := qq.actions.RequireMainCtx(ctx, "You must be signed in to register a passkey.")
 	if err != nil {
+		return err
+	}
+	if err := ensureRecentSignInForPasskeys(req, mainCtx); err != nil {
 		return err
 	}
 

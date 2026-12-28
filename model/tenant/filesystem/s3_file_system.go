@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -953,8 +954,7 @@ func (qq *S3FileSystem) RemoveObjectCompletely(ctx context.Context, objectName s
 		WithVersions: true,
 	}) {
 		if object.Err != nil {
-			code := minio.ToErrorResponse(object.Err).Code
-			if code == "NotImplemented" || code == "XNotImplemented" || code == "MethodNotAllowed" {
+			if isVersioningUnsupported(object.Err) {
 				return nil
 			}
 			return object.Err
@@ -984,6 +984,109 @@ func (qq *S3FileSystem) RemoveObjectCompletely(ctx context.Context, objectName s
 		}
 	}
 	return nil
+}
+
+// UnsafeRemoveTenantObjects removes everything a tenant has in the storage. It is unsafe because it
+// does not check whether anything still uses the objects.
+func (qq *S3FileSystem) UnsafeRemoveTenantObjects(ctx context.Context, tenantPublicID string) error {
+	if tenantPublicID == "" {
+		return errors.New("tenant has no public ID")
+	}
+	return qq.removeObjectsBelow(ctx, pathx.S3TenantObjectsPrefix(tenantPublicID))
+}
+
+// UnsafeRemoveAccountObjects removes everything an account has in the storage. It is unsafe because
+// it does not check whether anything still uses the objects.
+func (qq *S3FileSystem) UnsafeRemoveAccountObjects(ctx context.Context, accountPublicID string) error {
+	if accountPublicID == "" {
+		return errors.New("account has no public ID")
+	}
+	return qq.removeObjectsBelow(ctx, pathx.S3AccountObjectsPrefix(accountPublicID))
+}
+
+func (qq *S3FileSystem) removeObjectsBelow(ctx context.Context, prefix string) error {
+	for _, withVersions := range []bool{false, true} {
+		hasObjects, err := qq.hasObjectsBelow(ctx, prefix, withVersions)
+		if withVersions && isVersioningUnsupported(err) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if !hasObjects {
+			continue
+		}
+
+		err = qq.removeListedObjects(ctx, prefix, withVersions)
+		if err != nil {
+			return err
+		}
+		// The client ignores some errors of the storage.
+		hasObjects, err = qq.hasObjectsBelow(ctx, prefix, withVersions)
+		if err != nil {
+			return err
+		}
+		if hasObjects {
+			return fmt.Errorf("storage kept objects below %s", prefix)
+		}
+	}
+	return nil
+}
+
+func (qq *S3FileSystem) hasObjectsBelow(ctx context.Context, prefix string, withVersions bool) (bool, error) {
+	// stops the listing goroutine of minio when returning before the listing is drained
+	listCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	for object := range qq.client.ListObjectsIter(listCtx, qq.bucketName, minio.ListObjectsOptions{
+		Prefix:       prefix,
+		Recursive:    true,
+		WithVersions: withVersions,
+	}) {
+		return object.Err == nil, object.Err
+	}
+	return false, ctx.Err()
+}
+
+func (qq *S3FileSystem) removeListedObjects(ctx context.Context, prefix string, withVersions bool) error {
+	listCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	var listErr error
+	listedObjects := func(yield func(minio.ObjectInfo) bool) {
+		for object := range qq.client.ListObjectsIter(listCtx, qq.bucketName, minio.ListObjectsOptions{
+			Prefix:       prefix,
+			Recursive:    true,
+			WithVersions: withVersions,
+		}) {
+			if object.Err != nil {
+				listErr = object.Err
+				return
+			}
+			if !yield(object) {
+				return
+			}
+		}
+	}
+	results, err := qq.client.RemoveObjectsWithIter(
+		ctx, qq.bucketName, listedObjects, minio.RemoveObjectsOptions{},
+	)
+	if err != nil {
+		return err
+	}
+	var removeErr error
+	for result := range results {
+		if result.Err != nil {
+			removeErr = errors.Join(removeErr, result.Err)
+		}
+	}
+	return errors.Join(listErr, removeErr, ctx.Err())
+}
+
+func isVersioningUnsupported(err error) bool {
+	var response minio.ErrorResponse
+	return errors.As(err, &response) &&
+		slices.Contains([]string{"NotImplemented", "XNotImplemented", "MethodNotAllowed"}, response.Code)
 }
 
 func (qq *S3FileSystem) storedFileUploadHeartbeat(ctx ctxx.Context, storedFileID int64) func(time.Time) {
