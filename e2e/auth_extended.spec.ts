@@ -11,6 +11,23 @@ test("supports keyboard flow on sign in form", async ({ page }) => {
 	await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
 });
 
+for (const name of ["Sign in with SSO", "Forgot password?", "Use backup code"]) {
+	test(`presets the email from the sign in form in "${name}"`, async ({ page }) => {
+		const dialog = page.getByRole("dialog");
+		const dialogEmail = dialog.getByRole("textbox", { name: "Email" });
+
+		await page.goto("/");
+		const formEmail = page.getByRole("textbox", { name: "Email" });
+		for (const email of ["", "first@example.com", "second@example.com"]) {
+			await formEmail.fill(email);
+			await page.getByRole("link", { name }).click();
+			await expect(dialogEmail).toHaveValue(email);
+			await dialog.getByRole("button", { name: "Close" }).click();
+			await expect(dialog).toHaveCount(0);
+		}
+	});
+}
+
 test.describe("authenticated extended", () => {
 	test.use({ storageState: "e2e/.auth/admin.json" });
 

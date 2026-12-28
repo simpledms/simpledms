@@ -39,6 +39,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - The page for shared files lists them and says how long they are kept.
 - SimpleDMS can be chosen to open Excel, PowerPoint, text, CSV and TIFF files.
 - Tags can be unassigned from a file in the tag menu.
+- On the sign-in page, "Sign in with SSO", "Forgot password?" and "Use backup code" take over the email address you already entered.
 - User lists show the role as text.
 - Sign-in, Space, SSO, field and passphrase dialogs explain options that are easy to misunderstand.
 - Password fields state the minimum length.

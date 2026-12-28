@@ -80,18 +80,25 @@ func (qq *SignInPage) Widget(ctx ctxx.Context) *widget.NarrowLayout {
 		&widget.Button{
 			Label:     widget.T("Sign in with SSO"),
 			StyleType: widget.ButtonStyleTypeOutlined,
-			HTMXAttrs: qq.actions.SSOSignInCmd.ModalLinkAttrs(qq.actions.SSOSignInCmd.Data(""), ""),
+			HTMXAttrs: withEnteredEmail(
+				qq.actions.SSOSignInCmd.ModalLinkAttrs(qq.actions.SSOSignInCmd.Data(""), ""),
+			),
 		},
-		qq.actions.ResetPasswordCmd.ModalLink(
-			qq.actions.ResetPasswordCmd.Data(""),
-			widget.T("Forgot password?"),
-			"",
-		),
-		qq.actions.PasskeyRecoverySignInCmd.ModalLink(
-			qq.actions.PasskeyRecoverySignInCmd.Data("", ""),
-			widget.T("Use backup code"),
-			"",
-		),
+		&widget.Link{
+			HTMXAttrs: withEnteredEmail(
+				qq.actions.ResetPasswordCmd.ModalLinkAttrs(qq.actions.ResetPasswordCmd.Data(""), ""),
+			),
+			Child: widget.T("Forgot password?"),
+		},
+		&widget.Link{
+			HTMXAttrs: withEnteredEmail(
+				qq.actions.PasskeyRecoverySignInCmd.ModalLinkAttrs(
+					qq.actions.PasskeyRecoverySignInCmd.Data("", ""),
+					"",
+				),
+			),
+			Child: widget.T("Use backup code"),
+		},
 	)
 
 	column := &widget.Column{
@@ -111,6 +118,13 @@ func (qq *SignInPage) Widget(ctx ctxx.Context) *widget.NarrowLayout {
 		),
 		WithPoweredBy: !qq.infra.SystemConfig().CommercialLicenseEnabled(),
 	}
+}
+
+// withEnteredEmail presets a dialog with the email entered in the sign-in form above its control.
+func withEnteredEmail(attrs widget.HTMXAttrs) widget.HTMXAttrs {
+	attrs.HxVals = "" // would override the included field
+	attrs.HxInclude = "previous [name='Email']"
+	return attrs
 }
 
 func signInAppBar() *widget.AppBar {
