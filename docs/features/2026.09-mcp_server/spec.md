@@ -157,7 +157,7 @@ reference is resolved inside that Space; broader account membership cannot expan
   state. Edit tools require the boolean explicitly, including `false`. Protected/disabled/required
   flags remain descriptive where the UI provides no editing operation.
 - Deletion retains existing foreign-key restrictions. Tools do not clear classification, field
-  values, or dependent definitions to force a deletion. Duplicate/in-use constraint failures
+  values, composed Tags, or dependent definitions to force a deletion. Duplicate/in-use constraint failures
   return an ordinary metadata business error, with no raw SQL or partial success.
 - Template discovery returns existing library keys and localized names. Import accepts 1–64
   advertised keys and requires a Space with no metadata, as the UI does. Unknown keys fail before

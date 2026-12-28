@@ -2933,7 +2933,7 @@
         {
             "id": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
             "message": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
-            "translation": "Disattivare l’obbligo Passkey per questa organizzazione? I membri potranno di nuovo usare una password, se consentito.",
+            "translation": "Disattivare l'obbligo Passkey per questa organizzazione? I membri potranno di nuovo usare una password, se consentito.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -3209,7 +3209,7 @@
         {
             "id": "Enable passkey enforcement for this organization? Members will need passkeys to sign in.",
             "message": "Enable passkey enforcement for this organization? Members will need passkeys to sign in.",
-            "translation": "Attivare l’obbligo Passkey per questa organizzazione? I membri dovranno usare un Passkey per accedere.",
+            "translation": "Attivare l'obbligo Passkey per questa organizzazione? I membri dovranno usare un Passkey per accedere.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -5798,7 +5798,7 @@
         {
             "id": "Temporary session",
             "message": "Temporary session",
-            "translation": "Sessione temporanea",
+            "translation": "Session temporanea",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -9027,7 +9027,7 @@
         {
             "id": "The WebAuthn relying party ID does not match the public origin. Passkeys do not work.",
             "message": "The WebAuthn relying party ID does not match the public origin. Passkeys do not work.",
-            "translation": "L’ID della relying party WebAuthn non corrisponde all’origine pubblica. I Passkey non funzionano.",
+            "translation": "L'ID della relying party WebAuthn non corrisponde all'origine pubblica. I Passkey non funzionano.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9932,7 +9932,7 @@
         {
             "id": "Please test the SSO connection first.",
             "message": "Please test the SSO connection first.",
-            "translation": "Verifica prima la connessione SSO.",
+            "translation": "Testa prima la connessione SSO.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9960,7 +9960,7 @@
         {
             "id": "Require SSO",
             "message": "Require SSO",
-            "translation": "Richiedi SSO",
+            "translation": "Rendi obbligatorio l'SSO",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10051,7 +10051,7 @@
         {
             "id": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
             "message": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
-            "translation": "L'SSO richiede un indirizzo pubblico. Chiedi al tuo amministratore di impostare SIMPLEDMS_PUBLIC_ORIGIN.",
+            "translation": "L'SSO richiede un'origine pubblica. Chiedi al tuo amministratore di impostare SIMPLEDMS_PUBLIC_ORIGIN.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10065,7 +10065,7 @@
         {
             "id": "Test connection",
             "message": "Test connection",
-            "translation": "Verifica connessione",
+            "translation": "Testa connessione",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10114,7 +10114,7 @@
         {
             "id": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
             "message": "User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.",
-            "translation": "Utente creato. Il link per accedere con SSO è stato inviato via e-mail. I proprietari possono accedere a tutti gli Spaces senza ulteriori configurazioni.",
+            "translation": "Utente creato. Il link per accedere con SSO è stato inviato via e-mail. I proprietari possono accedere a tutti gli Space senza ulteriori configurazioni.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10135,7 +10135,7 @@
         {
             "id": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
             "message": "Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.",
-            "translation": "La tua organizzazione richiede l'SSO, quindi i proprietari devono mantenere un Passkey in caso di guasto del provider di identità.",
+            "translation": "La tua organizzazione richiede l'SSO, quindi i proprietari devono mantenere un Passkey da usare in caso di guasto del provider di identità.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10163,7 +10163,7 @@
         {
             "id": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
             "message": "Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.",
-            "translation": "La tua organizzazione richiede l'SSO. Prima un altro proprietario deve registrare un Passkey in caso di guasto del provider di identità.",
+            "translation": "La tua organizzazione richiede l'SSO. Prima un altro proprietario deve registrare un Passkey da usare in caso di guasto del provider di identità.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10236,7 +10236,7 @@
         {
             "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
             "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
-            "translation": "Richiedere l'SSO per questa organizzazione? Gli utenti non potranno più accedere con una password e le altre Session senza SSO verranno disconnesse. Le credenziali MCP e WebDAV degli utenti che non hanno effettuato l'accesso con SSO negli ultimi {CredentialConfirmationDays} giorni smetteranno di funzionare finché non lo faranno. I proprietari potranno ancora usare un Passkey e manterranno le loro credenziali.",
+            "translation": "Rendere obbligatorio l'SSO per questa organizzazione? Gli utenti non potranno più accedere con una password e le altre Session senza SSO verranno disconnesse. Le credenziali MCP e WebDAV degli utenti che non hanno effettuato l'accesso con SSO negli ultimi {CredentialConfirmationDays} giorni smetteranno di funzionare finché non lo faranno. I proprietari potranno ancora usare un Passkey e manterranno le loro credenziali.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -10368,7 +10368,7 @@
         {
             "id": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
             "message": "Users with the email domain {UserCreationDomains__} are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.",
-            "translation": "Gli utenti con il dominio e-mail {UserCreationDomains__} vengono creati quando accedono con SSO per la prima volta dalla pagina di accesso della tua organizzazione. Ricevi un'e-mail e li assegni agli Spaces. Gli utenti eliminati non vengono creati di nuovo.",
+            "translation": "Gli utenti con il dominio e-mail {UserCreationDomains__} vengono creati quando accedono con SSO per la prima volta dalla pagina di accesso della tua organizzazione. Riceverai un'e-mail e potrai assegnarli agli Space. Gli utenti eliminati non vengono creati di nuovo.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -10392,7 +10392,7 @@
         {
             "id": "Users who leave",
             "message": "Users who leave",
-            "translation": "Utenti che lasciano",
+            "translation": "Utenti che lasciano l'organizzazione",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10444,7 +10444,7 @@
         {
             "id": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
             "message": "When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.",
-            "translation": "Quando qualcuno lascia, eliminalo anche qui. Disattivarlo presso il provider di identità non basta.",
+            "translation": "Quando qualcuno lascia l'organizzazione, eliminalo anche qui. Disattivarlo presso il provider di identità non basta.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10465,7 +10465,7 @@
         {
             "id": "New user signed in with SSO",
             "message": "New user signed in with SSO",
-            "translation": "Nuovo utente ha effettuato l'accesso con SSO",
+            "translation": "Un nuovo utente ha effettuato l'accesso con SSO",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10518,7 +10518,7 @@
         {
             "id": "1 email could not be sent after {MaxMailAttempts} attempts.",
             "message": "1 email could not be sent after {MaxMailAttempts} attempts.",
-            "translation": "1 e-mail non è stata inviata dopo {MaxMailAttempts} tentativi.",
+            "translation": "Non è stato possibile inviare 1 e-mail dopo {MaxMailAttempts} tentativi.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -10993,7 +10993,7 @@
         {
             "id": "The changes could not be saved. Please contact support.",
             "message": "The changes could not be saved. Please contact support.",
-            "translation": "Non è stato possibile salvare le modifiche. Contatta l'assistenza.",
+            "translation": "Non è stato possibile salvare le modifiche. Contatta il supporto.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -11027,6 +11027,170 @@
                     "expr": "accountEmail"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "SimpleDMS could not be reached. Check your connection and try again.",
+            "message": "SimpleDMS could not be reached. Check your connection and try again.",
+            "translation": "Impossibile raggiungere SimpleDMS. Controlla la connessione e riprova.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Open / close",
+            "message": "Open / close",
+            "translation": "Apri / chiudi",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Collapsed sections don't get saved.",
+            "message": "Collapsed sections don't get saved.",
+            "translation": "Le sezioni compresse non vengono salvate.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Category",
+            "message": "Category",
+            "translation": "Categoria",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "message": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "translation": "La connessione SSO dell'organizzazione «{Name}» è stata rimossa da {String}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "message": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "translation": "La connessione SSO dell'organizzazione «{Name}» è stata salvata da {String}. Il provider di identità è {Issuer}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                },
+                {
+                    "id": "Issuer",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "issuer"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "L'SSO è ora facoltativo per l'organizzazione «{TenantName}». La modifica è stata effettuata da {ChangedBy}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "L'SSO è ora obbligatorio per l'organizzazione «{TenantName}». La modifica è stata effettuata da {ChangedBy}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "SSO connection changed",
+            "message": "SSO connection changed",
+            "translation": "Connessione SSO modificata",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "message": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "translation": "Se non ti aspettavi questa modifica, controlla subito le impostazioni SSO dell'organizzazione.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Open organization settings",
+            "message": "Open organization settings",
+            "translation": "Apri le impostazioni dell'organizzazione",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Tag is still part of a composed tag.",
+            "message": "Tag is still part of a composed tag.",
+            "translation": "Il Tag fa ancora parte di un Tag composto.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -11276,7 +11440,7 @@
         {
             "id": "Please accept the terms of service and privacy policy.",
             "message": "Please accept the terms of service and privacy policy.",
-            "translation": "Accetta le condizioni d'uso e l'informativa sulla privacy.",
+            "translation": "Accetta i termini di servizio e l'informativa sulla privacy.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -11804,7 +11968,7 @@
         {
             "id": "Delete «{Name}» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.",
             "message": "Delete «{Name}» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.",
-            "translation": "Eliminare definitivamente «{Name}»? Verranno eliminati anche tutte le versioni, i Tag, i valori dei campi e le note. Questa azione non può essere annullata.",
+            "translation": "Eliminare definitivamente «{Name}»? Anche tutte le sue versioni, i Tag, i valori dei campi e le note verranno eliminati. Questa azione non può essere annullata.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -12156,14 +12320,14 @@
         {
             "id": "Most files first",
             "message": "Most files first",
-            "translation": "Più file prima",
+            "translation": "Con più file prima",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
             "id": "Most storage used first",
             "message": "Most storage used first",
-            "translation": "Più spazio utilizzato prima",
+            "translation": "Con più spazio utilizzato prima",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -12264,7 +12428,7 @@
         {
             "id": "Not a document version, for example a preview",
             "message": "Not a document version, for example a preview",
-            "translation": "Non è una versione di un documento, ad esempio un’anteprima",
+            "translation": "Non è una versione di un documento, ad esempio un'anteprima",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -12593,7 +12757,7 @@
         {
             "id": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
             "message": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
-            "translation": "Pro include {Pro_1} di archiviazione per utente, Illimitato {Unlimited_1} per l'intera organizzazione.",
+            "translation": "Pro include {Pro_1} di archiviazione per utente, Unlimited {Unlimited_1} per l'intera organizzazione.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -12618,7 +12782,7 @@
         {
             "id": "Recorded storage size corrected.",
             "message": "Recorded storage size corrected.",
-            "translation": "Dimensione di archiviazione registrata corretta.",
+            "translation": "La dimensione di archiviazione registrata è stata corretta.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -12790,7 +12954,7 @@
         {
             "id": "Stored outside of organization storage",
             "message": "Stored outside of organization storage",
-            "translation": "Archiviato fuori dallo spazio dell'organizzazione",
+            "translation": "Salvato fuori dall'archiviazione dell'organizzazione",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -12870,7 +13034,7 @@
         {
             "id": "The backup cannot be created because files are missing or damaged in the storage ({Count}). Please contact support.",
             "message": "The backup cannot be created because files are missing or damaged in the storage ({Count}). Please contact support.",
-            "translation": "Il backup non può essere creato perché nell'archiviazione mancano file o sono danneggiati ({Count}). Contatta il supporto.",
+            "translation": "Il backup non può essere creato perché alcuni file nell'archiviazione mancano o sono danneggiati ({Count}). Contatta il supporto.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -12901,7 +13065,7 @@
         {
             "id": "The file belongs to a different storage location.",
             "message": "The file belongs to a different storage location.",
-            "translation": "Il file appartiene a un’altra posizione di archiviazione.",
+            "translation": "Il file appartiene a un'altra posizione di archiviazione.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13020,7 +13184,7 @@
         {
             "id": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
             "message": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
-            "translation": "Il piano dell'organizzazione «{TenantName}» è stato cambiato da {Stringctx} a {Stringctx_1} da {ChangedBy}.",
+            "translation": "Il piano dell'organizzazione «{TenantName}» è stato cambiato da {Stringctx} a {Stringctx_1}. La modifica è stata effettuata da {ChangedBy}.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -13096,7 +13260,7 @@
         {
             "id": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
             "message": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
-            "translation": "Questi file sono stati troncati o sostituiti nell’archiviazione, oppure la loro dimensione registrata è errata. Gli hash registrati devono corrispondere. Per i file meno recenti senza hash, può essere corretta solo la dimensione di archiviazione, dopo aver decodificato completamente il file e verificato la dimensione originale.",
+            "translation": "Questi file sono stati troncati o sostituiti nell'archiviazione, oppure la loro dimensione registrata è errata. Gli hash registrati devono corrispondere. Per i file meno recenti senza hash, può essere corretta solo la dimensione di archiviazione, dopo aver decodificato completamente il file e verificato la dimensione originale.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13159,7 +13323,7 @@
         {
             "id": "Too many registration attempts. Please try again in an hour.",
             "message": "Too many registration attempts. Please try again in an hour.",
-            "translation": "Troppi tentativi di registrazione. Riprova tra un’ora.",
+            "translation": "Troppi tentativi di registrazione. Riprova tra un'ora.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13187,7 +13351,7 @@
         {
             "id": "Unlimited [plan]",
             "message": "Unlimited [plan]",
-            "translation": "Illimitato",
+            "translation": "Unlimited",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13225,7 +13389,7 @@
         {
             "id": "Uploads are not possible. Ask an owner of the organization for more storage.",
             "message": "Uploads are not possible. Ask an owner of the organization for more storage.",
-            "translation": "I caricamenti non sono possibili. Chiedi più spazio a un proprietario dell'organizzazione.",
+            "translation": "I caricamenti non sono possibili. Chiedi più spazio di archiviazione a un proprietario dell'organizzazione.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13312,14 +13476,14 @@
         {
             "id": "We sent you an email with a temporary password. Use it to sign in with your email address.",
             "message": "We sent you an email with a temporary password. Use it to sign in with your email address.",
-            "translation": "Ti abbiamo inviato un’e-mail con una password temporanea. Usala per accedere con il tuo indirizzo e-mail.",
+            "translation": "Ti abbiamo inviato un'e-mail con una password temporanea. Usala per accedere con il tuo indirizzo e-mail.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
             "id": "With user logins",
             "message": "With user logins",
-            "translation": "Con accessi di utenti",
+            "translation": "Con accessi degli utenti",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13378,7 +13542,7 @@
         {
             "id": "You cannot switch back to the Trial afterwards.",
             "message": "You cannot switch back to the Trial afterwards.",
-            "translation": "In seguito non potrai tornare alla prova.",
+            "translation": "In seguito non potrai tornare al periodo di prova.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },

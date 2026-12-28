@@ -6,10 +6,10 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### New
 
-- **Single sign-on (SSO).** Users can sign in with the identity provider that your organization already runs, such as Entra ID, Google Workspace, Okta or Keycloak. Owners connect it over OpenID Connect in the settings of the organization, test it, and can then require it for all accounts the organization owns. Each organization gets its own sign-in page. Users who can only use SSO lose access to the web app within an hour after you disable them at the provider, or within 12 hours if SimpleDMS cannot reach it. To set it up, register the redirect URI from the settings at the provider. Self-hosters must also set `SIMPLEDMS_PUBLIC_ORIGIN`, and the server must be able to reach the provider. Owners need a passkey on their account before they can require SSO.
+- **Single sign-on (SSO).** Users can sign in with the identity provider that your organization already runs, such as Entra ID, Google Workspace, Okta or Keycloak. Owners connect it over OpenID Connect in the settings of the organization, register the redirect URI shown there at the provider, and test the connection. Each organization gets its own sign-in page. SSO becomes the only way to sign in for users who have used it once. Owners with a passkey can also require it for all accounts the organization owns. Users who can only use SSO lose access to the web app within an hour after you disable them at the provider, or within 12 hours if SimpleDMS cannot reach it. Their MCP and WebDAV credentials pause 7 days after the last SSO sign-in and work again after the next one. Owners can still sign in with a passkey, and their credentials do not pause. All owners get an email when the connection or the requirement changes. Users who leave must also be deleted in SimpleDMS.
 - **Automatic user creation.** Owners can list email domains whose users are created on their first SSO sign-in, so nobody has to create them by hand. Owners get an email about each new user and assign them to Spaces.
 - **New layout.** Navigation, lists, details and side sheets are separate rounded panes, in light and dark mode. They animate when they open and close, unless your device is set to reduce motion.
-- **Permanent deletion.** Files in the Trash can be deleted permanently, one by one or all at once with "Empty Trash". This frees storage and removes data you must not keep. Owners can turn it off for the whole organization with "Disable permanent deletion" in the settings.
+- **Permanent deletion.** Files in the Trash can be deleted permanently, one by one or all at once with "Empty Trash". This frees storage and removes data you must not keep. Everyone who can open a Space can do this by default. Owners can turn it off for the whole organization with "Disable permanent deletion" in the settings.
 - **Editing users and the organization.** Owners can change the name and role of a user in the user's menu, and rename the organization in the settings. A new role no longer means deleting the user and creating them again.
 - **Keyboard use.** Files, Spaces, tables, menus, and the sort and view options can be reached with Tab and opened with Enter, so you can work without a mouse.
 - **Scanners that reuse a file name.** A scan sent over WebDAV under a name that is already in use is saved with a number, such as `scan (2).pdf`. Before, it was refused until somebody had filed the earlier one, and only the scanner showed the error. If a device sends the same scan twice, it is saved once as long as the first one is in the Inbox.
@@ -24,6 +24,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - A search or filter without matches says so instead of calling the folder empty.
 - Users without a Space read that an owner has to assign them to one.
 - The app icon has rounded corners and adapts to the icon shape on Android.
+- Files, Spaces and table rows open in a new tab with Ctrl-click or Cmd-click.
 - Units appear next to field names in forms, filters, tables and lists.
 - File sizes use KiB, MiB, GiB and TiB.
 - Error messages have their own color, stay for 10 seconds, and also appear if the server cannot be reached.
@@ -31,14 +32,13 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Messages about a taken name, a name that is not allowed or an entry in use say so instead of "database constraint violation".
 - Messages after too many attempts say how long to wait.
 - Confirmations name the affected object and the consequence.
-- The Trash shows who deleted a file, and the message after restoring names the folder and opens the file.
+- The Trash shows who deleted a file, and the message after restoring names the folder and has a link to the file.
 - The current version of a file is marked, and the dialogs for a new version say that the file takes its name.
 - The upload dialog shows the maximum file size, and the system settings show the upload limit.
 - The details of a file say why it has no recognized text.
 - Duplicates that are in the Inbox are marked and open there.
 - The page for shared files lists them and says how long they are kept.
 - SimpleDMS can be chosen to open Excel, PowerPoint, text, CSV and TIFF files.
-- Tags can be unassigned from a file in the tag menu.
 - On the sign-in page, "Sign in with SSO", "Forgot password?" and "Use backup code" take over the email address you already entered.
 - User lists show the role as text.
 - Sign-in, Space, SSO, field and passphrase dialogs explain options that are easy to misunderstand.
@@ -51,19 +51,12 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Works differently
 
-- Deleting a document type, field or tag group in use is now possible. After you confirm, it is removed from all files that use it. MCP clients can still delete only unused ones.
+- Deleting a document type, field or tag group in use is now possible. After you confirm, it is removed from all files that use it. A field is deleted with its values and a tag group with its tags. MCP clients can still delete only unused ones.
 - Menus offer only the actions that you may carry out, so some entries are missing for users who are not owners.
 - The upload limit is changed with "Manage upload limit" on the "Maximum file size" card in the system settings.
 - German texts say "anmelden" instead of "einloggen" and "Eigentümer" instead of "Besitzer". French texts use "vous".
-- A second document type with the same name can no longer be created in a Space.
+- Two document types in a Space can no longer get the same name. Existing ones keep theirs.
 - The operating system no longer offers SimpleDMS to open JavaScript and WOFF files. You can still upload them.
-- WebDAV clients get a success instead of status 409 when they upload to a used name, and status 429 with `Retry-After` instead of 401 after too many failed sign-ins.
-- MCP clients get the error code `conflict` instead of `invalid_input` when a file or folder name is taken.
-- MCP and WebDAV credentials of users who can only use SSO pause if the user has not signed in with SSO for 7 days. They work again after the next SSO sign-in. This applies to users who have signed in with SSO before and, if SSO is required, to all users. Owners are exempt.
-- With SSO, users who leave must also be deleted in SimpleDMS. Disabling them at the provider is not enough.
-- Database migrations run on startup. Back up your data before the upgrade.
-- If you use Xberg, update it to 1.5.4 and set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for its container. Keep Xberg on a private network, because it then accepts requests without a token.
-- Building from source requires Go 1.27.5.
 
 ### Fixed
 
@@ -81,6 +74,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Messages of actions that load a new page are shown, for example after signing in with a backup code.
 - The "Meeting notes" template keeps its "Participants" field.
 - Escape closes a menu right after it was opened.
+- Dialogs no longer jump back to the first field if you go to the next one right after they open.
 - New organizations are set up in the order in which they registered.
 - Filter chips wrap instead of being cut off.
 - The root folder of a Space can no longer be deleted or renamed by a direct request. Deleting it made an empty Space unusable.
@@ -88,7 +82,23 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 ### Security
 
 - Members of a Space could request the names and email addresses of all users in the organization who are not in that Space. Now only owners can (GHSA-6vjq-rgq5-hw7m, reported by Cosmess).
+- Imports from a URL could reach services on the SimpleDMS server itself. The addresses that made this possible are now blocked (GHSA-fh4c-m64j-mvvw).
 - Go was updated to 1.27.5 and golang.org/x/net to 0.65.0, which fix known vulnerabilities.
+
+### Breaking changes
+
+- **WebDAV reports used names and blocked sign-ins differently.** An upload or a rename to a used name now succeeds and saves a numbered file. Before, it failed with status 409 while the earlier file was in the Inbox. After too many failed sign-ins, the answer is status 429 with `Retry-After` instead of 401. If your scripts check for 409 or 401 in these cases, adapt them.
+- **MCP reports used names as `conflict`.** This applies to `create_directory`, `upload_file`, the `filename` of `file_inbox_document` and the `new_directory_name` of `move_file` and `file_inbox_document`. Before, the code was `invalid_input`. If your client checks for it, adapt it.
+- **MCP refuses document types with a used name.** `create_document_type` and `rename_document_type` return `invalid_input` if the Space already has a document type with that name. Before, they created a second one. Look for an existing type with `list_document_types` first.
+- **MCP refuses to delete tags in a composed tag.** `delete_tag` returns `invalid_input` for them. Before, it deleted them and changed the composed tag without a warning. Remove the tag from the composed tag with `unassign_sub_tag` first.
+
+### Upgrade notes
+
+- Database migrations run on startup. Back up your data before the upgrade.
+- To use SSO, set `SIMPLEDMS_PUBLIC_ORIGIN`. The server must be able to reach the provider.
+- SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.
+- The Docker image is based on Debian 13 (trixie) instead of Debian 12. You only have to act if you build your own image on top of it.
+- Building from source requires Go 1.27.5.
 
 ## 1.19.0 (2026-12-03)
 

@@ -42,6 +42,11 @@ func (qq *ChangePassphraseCmd) FormHandler(
 	req *httpx.Request,
 	ctx ctxx.Context,
 ) error {
+	// the form tells whether a passphrase is set
+	if err := qq.requireAdmin(ctx); err != nil {
+		return err
+	}
+
 	title := widget.T("Set passphrase")
 	var fields widget.IWidget = widget.NewFormFields(ctx, &SetPassphraseFormData{})
 	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
@@ -72,11 +77,8 @@ func (qq *ChangePassphraseCmd) FormHandler(
 }
 
 func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	if !ctx.IsMainCtx() {
-		return e.NewHTTPErrorf(http.StatusUnauthorized, "You must be signed in to change the passphrase.")
-	}
-	if ctx.MainCtx().Account.Role != mainrole.Admin {
-		return e.NewHTTPErrorf(http.StatusForbidden, "You must be an admin to change the passphrase.")
+	if err := qq.requireAdmin(ctx); err != nil {
+		return err
 	}
 
 	data, err := autil.FormData[ChangePassphraseCmdData](rw, req, ctx)
@@ -103,5 +105,15 @@ func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 	}
 	rw.AddRenderables(widget.NewSnackbarf("Passphrase set."))
 
+	return nil
+}
+
+func (qq *ChangePassphraseCmd) requireAdmin(ctx ctxx.Context) error {
+	if !ctx.IsMainCtx() {
+		return e.NewHTTPErrorf(http.StatusUnauthorized, "You must be signed in to change the passphrase.")
+	}
+	if ctx.MainCtx().Account.Role != mainrole.Admin {
+		return e.NewHTTPErrorf(http.StatusForbidden, "You must be an admin to change the passphrase.")
+	}
 	return nil
 }

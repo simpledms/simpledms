@@ -106,7 +106,8 @@ func NewHandler(config Config) *Handler {
 	)
 	registerMetadataWrite(server, handler, "create_tag", "Create a Tag.", metadata.createTag)
 	registerMetadataWrite(server, handler, "edit_tag", "Rename a Tag.", metadata.editTag)
-	registerMetadataWrite(server, handler, "delete_tag", "Delete an unused Tag.", metadata.deleteTag)
+	registerMetadataWrite(server, handler, "delete_tag",
+		"Delete an unused Tag. Tags of documents and Tags in a composed Tag are refused.", metadata.deleteTag)
 	registerMetadataWrite(
 		server, handler, "create_property", "Create a field definition.", metadata.createProperty,
 	)

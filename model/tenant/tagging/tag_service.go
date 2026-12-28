@@ -90,8 +90,8 @@ func (qq *TagService) Delete(ctx ctxx.Context, tagID int64) (string, error) {
 	return tagx.Name, nil
 }
 
-// DeleteUnused deletes a Tag only if no file has it assigned, and a group only if it is empty and
-// no document type uses it. Unlike Delete, it never removes assignments to force the deletion.
+// DeleteUnused deletes a Tag only if no file has it assigned and no composed Tag contains it, and a
+// group only if it is empty and no document type uses it. Unlike Delete, it never removes assignments to force the deletion.
 func (qq *TagService) DeleteUnused(ctx ctxx.Context, tagID int64) (string, error) {
 	isAssigned, err := qq.repository.TagHasAssignments(ctx, tagID)
 	if err != nil {
@@ -100,6 +100,14 @@ func (qq *TagService) DeleteUnused(ctx ctxx.Context, tagID int64) (string, error
 	}
 	if isAssigned {
 		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Tag is still assigned to files.")
+	}
+	isSubTag, err := qq.repository.IsSubTag(ctx, tagID)
+	if err != nil {
+		log.Println(err)
+		return "", err
+	}
+	if isSubTag {
+		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Tag is still part of a composed tag.")
 	}
 	isGroupInUse, err := qq.repository.GroupIsInUse(ctx, tagID)
 	if err != nil {

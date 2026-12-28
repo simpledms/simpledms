@@ -648,7 +648,7 @@
         {
             "id": "Please wait for verification to complete.",
             "message": "Please wait for verification to complete.",
-            "translation": "Veuillez patienter jusqu’à la fin de la vérification.",
+            "translation": "Veuillez patienter jusqu'à la fin de la vérification.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -669,7 +669,7 @@
         {
             "id": "Registration is being submitted. Please wait.",
             "message": "Registration is being submitted. Please wait.",
-            "translation": "Votre inscription est en cours d’envoi. Veuillez patienter.",
+            "translation": "Votre inscription est en cours d'envoi. Veuillez patienter.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -858,7 +858,7 @@
         {
             "id": "If you cannot open the destination Space, you will lose access to this file after moving it.",
             "message": "If you cannot open the destination Space, you will lose access to this file after moving it.",
-            "translation": "Si vous ne pouvez pas ouvrir le Space de destination, vous perdrez l’accès à ce fichier après le déplacement.",
+            "translation": "Si vous ne pouvez pas ouvrir le Space de destination, vous perdrez l'accès à ce fichier après le déplacement.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -1896,7 +1896,7 @@
         {
             "id": "After registration, printable backup codes will be shown once. Save them before closing.",
             "message": "After registration, printable backup codes will be shown once. Save them before closing.",
-            "translation": "Après l’enregistrement, des codes de secours imprimables seront affichés une seule fois. Enregistrez-les avant de fermer.",
+            "translation": "Après l'enregistrement, des codes de secours imprimables seront affichés une seule fois. Enregistrez-les avant de fermer.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -2573,7 +2573,7 @@
         {
             "id": "Could not copy backup codes automatically.",
             "message": "Could not copy backup codes automatically.",
-            "translation": "Les codes de secours n’ont pas pu être copiés automatiquement.",
+            "translation": "Les codes de secours n'ont pas pu être copiés automatiquement.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -2629,7 +2629,7 @@
         {
             "id": "Could not generate session id.",
             "message": "Could not generate session id.",
-            "translation": "Impossible de générer l’identifiant de Session.",
+            "translation": "Impossible de générer l'identifiant de Session.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -3647,7 +3647,7 @@
         {
             "id": "Important: these backup codes are shown only once. Save, print, or download them now before closing this dialog.",
             "message": "Important: these backup codes are shown only once. Save, print, or download them now before closing this dialog.",
-            "translation": "Important : ces codes de secours ne sont affichés qu’une seule fois. Enregistrez-les, imprimez-les ou téléchargez-les maintenant avant de fermer cette fenêtre.",
+            "translation": "Important : ces codes de secours ne sont affichés qu'une seule fois. Enregistrez-les, imprimez-les ou téléchargez-les maintenant avant de fermer cette fenêtre.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4227,7 +4227,7 @@
         {
             "id": "No backup codes were returned.",
             "message": "No backup codes were returned.",
-            "translation": "Aucun code de secours n’a été renvoyé.",
+            "translation": "Aucun code de secours n'a été renvoyé.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4437,7 +4437,7 @@
         {
             "id": "Only admins and supporters can run assisted passkey recovery.",
             "message": "Only admins and supporters can run assisted passkey recovery.",
-            "translation": "Seuls les admins et les supporters peuvent exécuter la récupération assistée de Passkey.",
+            "translation": "Seuls les administrateurs et les supporters peuvent exécuter la récupération assistée de Passkey.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -5289,7 +5289,7 @@
         {
             "id": "Set up a second passkey on another device as backup in case one device is lost.",
             "message": "Set up a second passkey on another device as backup in case one device is lost.",
-            "translation": "Configurez un deuxième Passkey sur un autre appareil comme secours en cas de perte d’un appareil.",
+            "translation": "Configurez un deuxième Passkey sur un autre appareil comme secours en cas de perte d'un appareil.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -6294,7 +6294,7 @@
         {
             "id": "You need at least one passkey before creating backup codes.",
             "message": "You need at least one passkey before creating backup codes.",
-            "translation": "Vous avez besoin d’au moins un Passkey avant de créer des codes de secours.",
+            "translation": "Vous avez besoin d'au moins un Passkey avant de créer des codes de secours.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -7812,7 +7812,7 @@
         {
             "id": "Create a credential to connect an MCP client to a Space.",
             "message": "Create a credential to connect an MCP client to a Space.",
-            "translation": "Créez des identifiants pour connecter un client MCP à un Space.",
+            "translation": "Créez un identifiant pour connecter un client MCP à un Space.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -7854,7 +7854,7 @@
         {
             "id": "A password is already set. Please use the change password form instead.",
             "message": "A password is already set. Please use the change password form instead.",
-            "translation": "Un mot de passe est déjà défini. Veuillez plutôt utiliser le formulaire « Changer le mot de passe ».",
+            "translation": "Un mot de passe est déjà défini. Veuillez plutôt utiliser le formulaire «Changer le mot de passe».",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9025,7 +9025,7 @@
         {
             "id": "The WebAuthn relying party ID does not match the public origin. Passkeys do not work.",
             "message": "The WebAuthn relying party ID does not match the public origin. Passkeys do not work.",
-            "translation": "L’ID de la partie de confiance WebAuthn ne correspond pas à l’origine publique. Les Passkeys ne fonctionnent pas.",
+            "translation": "L'ID de la partie de confiance WebAuthn ne correspond pas à l'origine publique. Les Passkeys ne fonctionnent pas.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9647,14 +9647,14 @@
         {
             "id": "Your account was signed in with a backup code. Each backup code can be used only once.",
             "message": "Your account was signed in with a backup code. Each backup code can be used only once.",
-            "translation": "Votre compte a été connecté avec un code de secours. Chaque code de secours ne peut être utilisé qu'une seule fois.",
+            "translation": "Une connexion à votre compte a été effectuée avec un code de secours. Chaque code de secours ne peut être utilisé qu'une seule fois.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
             "id": "If you did not sign in, immediately regenerate your backup codes and delete any passkeys you do not recognize.",
             "message": "If you did not sign in, immediately regenerate your backup codes and delete any passkeys you do not recognize.",
-            "translation": "Si vous ne vous êtes pas connecté, régénérez immédiatement vos codes de secours et supprimez les Passkeys que vous ne reconnaissez pas.",
+            "translation": "Si vous n'êtes pas à l'origine de cette connexion, régénérez immédiatement vos codes de secours et supprimez les Passkeys que vous ne reconnaissez pas.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9668,7 +9668,7 @@
         {
             "id": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
             "message": "A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.",
-            "translation": "Un Space regroupe les documents d’un domaine, par exemple votre entreprise, un service ou vos documents privés. Choisissez un nom proposé ou saisissez le vôtre.",
+            "translation": "Un Space regroupe les documents d'un domaine, par exemple votre entreprise, un service ou vos documents privés. Choisissez un nom proposé ou saisissez le vôtre.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9738,7 +9738,7 @@
         {
             "id": "Create a device credential to upload or read files over WebDAV.",
             "message": "Create a device credential to upload or read files over WebDAV.",
-            "translation": "Créez des identifiants d’appareil pour téléverser ou lire des fichiers via WebDAV.",
+            "translation": "Créez des identifiants d'appareil pour téléverser ou lire des fichiers via WebDAV.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10042,14 +10042,14 @@
         {
             "id": "SSO link reset. The user is linked again at the next SSO sign-in.",
             "message": "SSO link reset. The user is linked again at the next SSO sign-in.",
-            "translation": "Lien SSO réinitialisé. L'utilisateur sera à nouveau lié à la prochaine connexion SSO.",
+            "translation": "Lien SSO réinitialisé. L'utilisateur sera à nouveau lié lors de la prochaine connexion SSO.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
             "id": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
             "message": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
-            "translation": "Le SSO nécessite une adresse publique. Demandez à votre administrateur de définir SIMPLEDMS_PUBLIC_ORIGIN.",
+            "translation": "Le SSO nécessite une origine publique. Demandez à votre administrateur de définir SIMPLEDMS_PUBLIC_ORIGIN.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10126,7 +10126,7 @@
         {
             "id": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
             "message": "Your organization has no SimpleDMS user with this email address. Please contact its owner.",
-            "translation": "Votre organisation n'a aucun utilisateur SimpleDMS avec cette adresse e-mail. Veuillez contacter son propriétaire.",
+            "translation": "Votre organisation n'a aucun utilisateur SimpleDMS avec cette adresse e-mail. Veuillez contacter le propriétaire de l'organisation.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10147,7 +10147,7 @@
         {
             "id": "You signed in at the identity provider as a different user.",
             "message": "You signed in at the identity provider as a different user.",
-            "translation": "Vous vous êtes connecté auprès du fournisseur d'identité avec un autre utilisateur.",
+            "translation": "Vous vous êtes connecté auprès du fournisseur d'identité avec un autre compte utilisateur.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10289,7 +10289,7 @@
         {
             "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
             "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
-            "translation": "Réinitialiser le lien SSO de cet utilisateur ? Il sera déconnecté, puis lié par son adresse e-mail à la prochaine connexion SSO. Si le SSO n'est pas exigé, son mot de passe et ses identifiants fonctionneront d'ici là.",
+            "translation": "Réinitialiser le lien SSO de cet utilisateur ? Il sera déconnecté, puis de nouveau lié au moyen de son adresse e-mail lors de la prochaine connexion SSO. Si le SSO n'est pas exigé, son mot de passe et ses identifiants fonctionneront d'ici là.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -10404,7 +10404,7 @@
         {
             "id": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
             "message": "Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to {CredentialConfirmationDays} days. Owners, and users who can still use a password, keep access until you delete them.",
-            "translation": "Désactiver un utilisateur chez le fournisseur d'identité ne le supprime pas ici. Tant que vous ne l'avez pas supprimé, il peut rester connecté jusqu'à 1 heure, ou 12 heures si le fournisseur d'identité n'est pas joignable. Ses identifiants MCP et WebDAV fonctionnent jusqu'à {CredentialConfirmationDays} jours. Les propriétaires, et les utilisateurs qui peuvent encore utiliser un mot de passe, gardent l'accès jusqu'à ce que vous les supprimiez.",
+            "translation": "Désactiver un utilisateur chez le fournisseur d'identité ne le supprime pas ici. Tant que vous ne l'avez pas supprimé, il peut rester connecté pendant 1 heure au maximum, ou 12 heures si le fournisseur d'identité n'est pas joignable. Ses identifiants MCP et WebDAV fonctionnent pendant {CredentialConfirmationDays} jours au maximum. Les propriétaires, et les utilisateurs qui peuvent encore utiliser un mot de passe, gardent l'accès jusqu'à ce que vous les supprimiez.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -11028,6 +11028,170 @@
             "fuzzy": true
         },
         {
+            "id": "SimpleDMS could not be reached. Check your connection and try again.",
+            "message": "SimpleDMS could not be reached. Check your connection and try again.",
+            "translation": "Impossible de joindre SimpleDMS. Vérifiez votre connexion et réessayez.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Open / close",
+            "message": "Open / close",
+            "translation": "Ouvrir / fermer",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Collapsed sections don't get saved.",
+            "message": "Collapsed sections don't get saved.",
+            "translation": "Les sections réduites ne sont pas enregistrées.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Category",
+            "message": "Category",
+            "translation": "Catégorie",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "message": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "translation": "La connexion SSO de l'organisation «{Name}» a été supprimée par {String}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "message": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "translation": "La connexion SSO de l'organisation «{Name}» a été enregistrée par {String}. Le fournisseur d'identité est {Issuer}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                },
+                {
+                    "id": "Issuer",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "issuer"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "Le SSO est maintenant facultatif pour l'organisation «{TenantName}». La modification a été effectuée par {ChangedBy}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "Le SSO est maintenant obligatoire pour l'organisation «{TenantName}». La modification a été effectuée par {ChangedBy}.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "SSO connection changed",
+            "message": "SSO connection changed",
+            "translation": "Connexion SSO modifiée",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "message": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "translation": "Si vous ne vous attendiez pas à cette modification, vérifiez immédiatement les paramètres SSO de l'organisation.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Open organization settings",
+            "message": "Open organization settings",
+            "translation": "Ouvrir les paramètres de l'organisation",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Tag is still part of a composed tag.",
+            "message": "Tag is still part of a composed tag.",
+            "translation": "Le Tag fait encore partie d'un Tag composé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "The request timed out. Please try again.",
             "message": "The request timed out. Please try again.",
             "translation": "La requête a expiré. Veuillez réessayer.",
@@ -11218,7 +11382,7 @@
         {
             "id": "«{Name}» invited you to the organization «{Name_1}».",
             "message": "«{Name}» invited you to the organization «{Name_1}».",
-            "translation": "«{Name}» vous a invité dans l'organisation «{Name_1}».",
+            "translation": "«{Name}» vous a invité à rejoindre l'organisation «{Name_1}».",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -11606,7 +11770,7 @@
         {
             "id": "Checked {Count} stored files with {Requests} list requests in {Duration}. Object contents are not verified.",
             "message": "Checked {Count} stored files with {Requests} list requests in {Duration}. Object contents are not verified.",
-            "translation": "{Count} fichiers stockés vérifiés avec {Requests} requêtes de liste en {Duration}. Le contenu des objets n’est pas vérifié.",
+            "translation": "{Count} fichiers stockés vérifiés avec {Requests} requêtes de liste en {Duration}. Le contenu des objets n'est pas vérifié.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -11639,7 +11803,7 @@
         {
             "id": "Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
             "message": "Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.",
-            "translation": "Créez un Space ou demandez à un propriétaire de votre organisation de vous affecter à un Space. Ouvrez ou partagez ensuite à nouveau les fichiers.",
+            "translation": "Créez un Space ou demandez à un propriétaire de votre organisation de vous en attribuer un. Ouvrez ou partagez ensuite à nouveau les fichiers.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -11684,7 +11848,7 @@
         {
             "id": "Delete the document type «{Name}»? It will be removed from all files that use it ({FileCount}). Their tags and field values stay.",
             "message": "Delete the document type «{Name}»? It will be removed from all files that use it ({FileCount}). Their tags and field values stay.",
-            "translation": "Supprimer le type de document «{Name}» ? Il sera retiré de tous les fichiers qui l’utilisent ({FileCount}). Leurs Tags et les valeurs de leurs champs sont conservés.",
+            "translation": "Supprimer le type de document «{Name}» ? Il sera retiré de tous les fichiers qui l'utilisent ({FileCount}). Leurs Tags et les valeurs de leurs champs sont conservés.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -11709,7 +11873,7 @@
         {
             "id": "Delete the field «{Name}»? Its value will be removed from all files that use it ({FileCount}). This cannot be undone.",
             "message": "Delete the field «{Name}»? Its value will be removed from all files that use it ({FileCount}). This cannot be undone.",
-            "translation": "Supprimer le champ «{Name}» ? Sa valeur sera retirée de tous les fichiers qui l’utilisent ({FileCount}). Cette action est irréversible.",
+            "translation": "Supprimer le champ «{Name}» ? Sa valeur sera retirée de tous les fichiers qui l'utilisent ({FileCount}). Cette action est irréversible.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -11989,7 +12153,7 @@
         {
             "id": "Files are kept for {Minutes} minutes until you select a Space. Please open or share them again.",
             "message": "Files are kept for {Minutes} minutes until you select a Space. Please open or share them again.",
-            "translation": "Les fichiers sont conservés {Minutes} minutes jusqu'à ce que vous sélectionniez un Space. Veuillez les ouvrir ou les partager à nouveau.",
+            "translation": "Les fichiers sont conservés pendant {Minutes} minutes, le temps que vous sélectionniez un Space. Veuillez les ouvrir ou les partager à nouveau.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -12470,7 +12634,7 @@
         {
             "id": "Plan changed to «{Name}».",
             "message": "Plan changed to «{Name}».",
-            "translation": "Plan changé pour «{Name}».",
+            "translation": "Plan changé en «{Name}».",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -12511,7 +12675,7 @@
         {
             "id": "Please enter a client label with at most {MaxLabelLength} characters.",
             "message": "Please enter a client label with at most {MaxLabelLength} characters.",
-            "translation": "Veuillez saisir un nom de client de {MaxLabelLength} caractères au maximum.",
+            "translation": "Veuillez saisir un libellé de client de {MaxLabelLength} caractères au maximum.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -12591,7 +12755,7 @@
         {
             "id": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
             "message": "Pro includes {Pro_1} of storage per user, Unlimited {Unlimited_1} for the whole organization.",
-            "translation": "Pro comprend {Pro_1} de stockage par utilisateur, Illimité {Unlimited_1} pour toute l'organisation.",
+            "translation": "Pro comprend {Pro_1} de stockage par utilisateur, Unlimited {Unlimited_1} pour toute l'organisation.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -13018,7 +13182,7 @@
         {
             "id": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
             "message": "The plan of the organization «{TenantName}» was changed from {Stringctx} to {Stringctx_1} by {ChangedBy}.",
-            "translation": "Le plan de l'organisation «{TenantName}» a été changé de {Stringctx} à {Stringctx_1} par {ChangedBy}.",
+            "translation": "Le plan de l'organisation «{TenantName}» a été modifié par {ChangedBy}. Ancien plan : {Stringctx}, nouveau plan : {Stringctx_1}.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -13094,7 +13258,7 @@
         {
             "id": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
             "message": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
-            "translation": "Ces fichiers ont été tronqués ou remplacés dans le stockage, ou leur taille enregistrée est erronée. Les hashes enregistrés doivent correspondre. Pour les anciens fichiers sans hash, seule la taille de stockage peut être corrigée, après décodage complet du fichier et vérification de sa taille d'origine.",
+            "translation": "Ces fichiers ont été tronqués ou remplacés dans le stockage, ou leur taille enregistrée est erronée. Les hashs enregistrés doivent correspondre. Pour les anciens fichiers sans hash, seule la taille de stockage peut être corrigée, après décodage complet du fichier et vérification de sa taille d'origine.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13185,7 +13349,7 @@
         {
             "id": "Unlimited [plan]",
             "message": "Unlimited [plan]",
-            "translation": "Illimité",
+            "translation": "Unlimited",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13317,7 +13481,7 @@
         {
             "id": "With user logins",
             "message": "With user logins",
-            "translation": "Avec connexions d’utilisateurs",
+            "translation": "Avec connexions d'utilisateurs",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13467,7 +13631,7 @@
         {
             "id": "{Label} is required.",
             "message": "{Label} is required.",
-            "translation": "{Label} est requis.",
+            "translation": "{Label} est obligatoire.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -13551,7 +13715,7 @@
         {
             "id": "{TextPart}, deleted on {Date}",
             "message": "{TextPart}, deleted on {Date}",
-            "translation": "{TextPart}, supprimé le {Date}",
+            "translation": "{TextPart}, fichier supprimé le {Date}",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -13618,7 +13782,7 @@
         {
             "id": "«{Label}» is required.",
             "message": "«{Label}» is required.",
-            "translation": "«{Label}» est requis.",
+            "translation": "«{Label}» est obligatoire.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -13635,7 +13799,7 @@
         {
             "id": "«{Label}» must be at least {Param}.",
             "message": "«{Label}» must be at least {Param}.",
-            "translation": "«{Label}» doit être au moins {Param}.",
+            "translation": "«{Label}» doit être d'au moins {Param}.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -13660,7 +13824,7 @@
         {
             "id": "«{Label}» must be at most {Param}.",
             "message": "«{Label}» must be at most {Param}.",
-            "translation": "«{Label}» doit être au plus {Param}.",
+            "translation": "«{Label}» ne doit pas dépasser {Param}.",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {

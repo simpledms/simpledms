@@ -79,6 +79,18 @@ func (qq *ToggleSSORequirementCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 	case err != nil:
 		return err
 	}
+	tenantName, changedBy := ctx.TenantCtx().Tenant.Name, mainCtx.Account.Email.String()
+	change := widget.Tf(
+		"SSO is now optional for the organization «%s». The change was made by %s.", tenantName, changedBy,
+	)
+	if data.IsRequired {
+		change = widget.Tf(
+			"SSO is now required for the organization «%s». The change was made by %s.", tenantName, changedBy,
+		)
+	}
+	if err := notifyOwnersOfSSOChange(qq.infra, ctx, change); err != nil {
+		return err
+	}
 
 	rw.Header().Set("HX-Trigger", event.SSOConnectionChanged.String())
 	if data.IsRequired {

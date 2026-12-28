@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/simpledms/simpledms/action/auth"
+	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/session"
 	"github.com/simpledms/simpledms/db/enttenant"
@@ -593,7 +594,7 @@ func (qq *ssoHandler) allow(
 		if qq.sessionCheckRateLimiter.Allow(key, ssoRateLimitWindow, ssoRateLimit) {
 			return true
 		}
-		http.Error(rw, "Too many sign-in attempts. Please try again in a minute.", http.StatusTooManyRequests)
+		qq.renderTooManySessionChecks(rw, req, nilableAccount)
 		return false
 	}
 	key := "sso-ip:" + clientNetwork(req)
@@ -602,6 +603,31 @@ func (qq *ssoHandler) allow(
 	}
 	qq.redirect(rw, req, auth.SSONoticeRateLimited.URL("/"))
 	return false
+}
+
+func (qq *ssoHandler) renderTooManySessionChecks(
+	rw http.ResponseWriter,
+	req *http.Request,
+	accountm *account.Account,
+) {
+	mainTx, err := qq.router.mainDB.Tx(req.Context(), true)
+	if err != nil {
+		log.Println(err)
+		rw.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	defer rollbackResponseTransaction(mainTx)
+	visitorCtx := qq.router.newVisitorContext(req, mainTx)
+	qq.router.renderError(
+		httpx.NewResponseWriter(rw),
+		httpx.NewRequest(req),
+		// Shows the page in the language of the account.
+		ctxx.NewMainContext(
+			visitorCtx, accountm.Data, qq.router.i18n, qq.router.mainDB, qq.router.tenantDBs, true,
+		),
+		http.StatusTooManyRequests,
+		"Too many sign-in attempts. Please try again in a minute.",
+	)
 }
 
 // isFromOwnSite reports whether one of the application's own pages led here. Links in emails and

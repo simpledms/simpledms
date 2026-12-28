@@ -184,6 +184,23 @@ func (qq *webDAVRequestContext) releaseAlias(
 	return alias, nil
 }
 
+// createAliasAgain gives a path back to the file that lost it with releaseAlias.
+func createAliasAgain(
+	ctx context.Context,
+	tenantTx *enttenant.Tx,
+	alias *enttenant.WebDAVResource,
+) error {
+	return tenantTx.WebDAVResource.Create().
+		SetCredentialPublicID(alias.CredentialPublicID).
+		SetSpaceID(alias.SpaceID).
+		SetDavPath(alias.DavPath).
+		SetState(webdavresourcemodel.Active).
+		SetNillableFileID(alias.FileID).
+		SetNillableStoredFileID(alias.StoredFileID).
+		SetNillableFinalizedAt(alias.FinalizedAt).
+		Exec(ctx)
+}
+
 func (qq *webDAVRequestContext) isUploading(
 	spaceCtx *ctxx.SpaceContext,
 	pathx webDAVPath,

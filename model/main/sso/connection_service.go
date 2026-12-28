@@ -519,7 +519,7 @@ func (qq *ConnectionService) linkByEmail(
 		return nil, err
 	}
 	log.Printf("sso account linked account_id=%d connection_id=%d", accountx.ID, connection.ID)
-	if err := qq.endSessionsWithoutSSO(ctx, mainTx, accountx.ID); err != nil {
+	if err := qq.EndSessionsWithoutSSO(ctx, mainTx, accountx.ID); err != nil {
 		return nil, err
 	}
 	return accountx, nil
@@ -557,8 +557,9 @@ func (qq *ConnectionService) ownedAccountByEmail(
 	return nil, result
 }
 
-// endSessionsWithoutSSO signs out the older sessions of a user who may only use SSO from now on.
-func (qq *ConnectionService) endSessionsWithoutSSO(
+// EndSessionsWithoutSSO signs out the older sessions of a user who may only use SSO from now on. It
+// does nothing for owners and for users who may still sign in without SSO.
+func (qq *ConnectionService) EndSessionsWithoutSSO(
 	ctx context.Context,
 	mainTx *entmain.Tx,
 	accountID int64,

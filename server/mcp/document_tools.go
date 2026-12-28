@@ -224,8 +224,12 @@ func (qq *documentTools) readText(
 	result.VersionNumber = data.VersionNumber
 	result.Available = data.OCRAvailable
 	if !result.Available {
+		ocrConfig := qq.infra.SystemConfig().OCR()
 		result.UnavailableReason = string(ocrutil.NewStatus(
-			qq.infra.SystemConfig().OCR().IsConfigured(), false, filex.OcrRetryCount, data.Size,
+			ocrConfig.IsConfigured(),
+			false,
+			ocrConfig.SearchTextAttempts(filex.OcrRetryCount, filex.OcrMarkdownRetryCount),
+			data.Size,
 		))
 	} else {
 		text, isMarkdown := filemodel.NewFile(filex).LLMText(ctx)

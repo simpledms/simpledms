@@ -563,6 +563,28 @@ for (const device of [
 			expect(nativeSubmissions).toEqual([]);
 		});
 
+		// The settle step also focuses the first field again, although the open dialog has done so.
+		test("keeps the focus in the field chosen as soon as the dialog opens", async ({ page }) => {
+			await setupDocument(page);
+			await page.evaluate(() => {
+				(window as unknown as { htmx: { config: { defaultSettleDelay: number } } })
+					.htmx.config.defaultSettleDelay = 1000;
+				document.addEventListener("htmx:afterSettle", () => {
+					document.body.dataset.settled = "true";
+				}, { once: true });
+			});
+			await page.locator("#documentNotes").getByRole("button", { name: "Add note", exact: true })
+				.last().click();
+			const dialog = page.getByRole("dialog").filter({
+				has: page.getByRole("heading", { name: "Add note", exact: true }),
+			});
+			await expect(dialog.getByRole("textbox", { name: "Title", exact: true })).toBeFocused();
+			const body = dialog.getByRole("textbox", { name: "Note", exact: true });
+			await body.focus();
+			await expect(page.locator("body[data-settled]")).toHaveCount(1);
+			await expect(body).toBeFocused();
+		});
+
 		test("keeps mixed replacement history and keyboard toggle state through commands", async ({ page, author }) => {
 			await setupDocument(page);
 			const original = await saveNote(page, "Original predecessor", "Add note", undefined, "Draft");

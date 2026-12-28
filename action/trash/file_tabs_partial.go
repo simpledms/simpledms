@@ -48,18 +48,18 @@ func (qq *FileTabsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 
 	rw.Header().Set("HX-Push-Url", route.TrashFileWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, data.FileID))
 
-	return qq.infra.Renderer().Render(
-		rw,
-		ctx,
-		qq.Widget(ctx, state, data.FileID),
-	)
+	view, err := qq.Widget(ctx, state, data.FileID)
+	if err != nil {
+		return err
+	}
+	return qq.infra.Renderer().Render(rw, ctx, view)
 }
 
 func (qq *FileTabsPartial) Widget(
 	ctx ctxx.Context,
 	state *FileTabsPartialState,
 	fileID string,
-) *widget.TabBar {
+) (*widget.TabBar, error) {
 	activeTab := strings.ToLower(state.ActiveTab)
 	var activeTabContent widget.IWidget
 
@@ -72,20 +72,28 @@ func (qq *FileTabsPartial) Widget(
 	case "tags":
 		activeTabContent = qq.actions.FileTagsPartial.Widget(ctx, qq.actions.FileTagsPartial.Data(fileID))
 	case "fields":
-		activeTabContent = qq.actions.Browse.FilePropertiesPartial.Widget(
+		content, err := qq.actions.Browse.FilePropertiesPartial.Widget(
 			ctx,
 			qq.actions.Browse.FilePropertiesPartial.Data(fileID),
 		)
+		if err != nil {
+			return nil, err
+		}
+		activeTabContent = content
 	case "info":
 		activeTabContent = qq.actions.FileInfoPartial.Widget(
 			ctx,
 			qq.actions.FileInfoPartial.Data(fileID),
 		)
 	case "versions":
-		activeTabContent = qq.actions.Browse.FileVersionsPartial.Widget(
+		content, err := qq.actions.Browse.FileVersionsPartial.Widget(
 			ctx,
 			qq.actions.Browse.FileVersionsPartial.Data(fileID),
 		)
+		if err != nil {
+			return nil, err
+		}
+		activeTabContent = content
 	default:
 		activeTabContent = qq.actions.FileMetadataPartial.Widget(ctx, qq.actions.FileMetadataPartial.Data(fileID))
 	}
@@ -160,5 +168,5 @@ func (qq *FileTabsPartial) Widget(
 			},
 		},
 		ActiveTabContent: activeTabContent,
-	}
+	}, nil
 }

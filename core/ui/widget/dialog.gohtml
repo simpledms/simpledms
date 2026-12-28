@@ -292,6 +292,11 @@
                     {{ end }}
 
 					dialog.showModal(); {{/* sets inert, thus background is not interactive */}}
+					{{ if not .KeepInDOMOnClose }}
+						{{/* showModal() has focused the field. The settle step of htmx would do it again and
+							take the focus from a user who has already gone to the next field. */}}
+						dialog.querySelectorAll('[autofocus]').forEach(elem => elem.removeAttribute('autofocus'));
+					{{ end }}
 				}
 
 				const openByUser = () => {

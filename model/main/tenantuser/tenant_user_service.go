@@ -245,7 +245,13 @@ func changeRole(
 		log.Println(err)
 		return err
 	}
-	return nil
+	// Owners may sign in without SSO. The provider would never check such a session of a former
+	// owner.
+	return sso.NewConnectionService().EndSessionsWithoutSSO(
+		ctx,
+		ctx.MainCtx().MainTx,
+		userx.AccountID,
+	)
 }
 
 func ensureSSOFallbackWithout(ctx ctxx.Context, tenantID int64, accountID int64) error {

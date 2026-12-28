@@ -138,6 +138,13 @@ func (qq *EntTagRepository) TagHasAssignments(ctx ctxx.Context, tagID int64) (bo
 		Exist(ctx)
 }
 
+// IsSubTag reports whether a composed Tag contains the Tag.
+func (qq *EntTagRepository) IsSubTag(ctx ctxx.Context, tagID int64) (bool, error) {
+	return ctx.TenantCtx().TTx.Tag.Query().
+		Where(tag.ID(tagID), tag.HasSuperTags()).
+		Exist(ctx)
+}
+
 func (qq *EntTagRepository) FileHasTagAssignment(ctx ctxx.Context, fileID int64, tagID int64) (bool, error) {
 	return ctx.TenantCtx().TTx.TagAssignment.Query().
 		Where(

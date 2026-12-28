@@ -33,20 +33,6 @@
             "fuzzy": true
         },
         {
-            "id": "You must be signed in to change the passphrase.",
-            "message": "You must be signed in to change the passphrase.",
-            "translation": "You must be signed in to change the passphrase.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "You must be an admin to change the passphrase.",
-            "message": "You must be an admin to change the passphrase.",
-            "translation": "You must be an admin to change the passphrase.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Passphrase changed.",
             "message": "Passphrase changed.",
             "translation": "Passphrase changed.",
@@ -57,6 +43,20 @@
             "id": "Passphrase set.",
             "message": "Passphrase set.",
             "translation": "Passphrase set.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be signed in to change the passphrase.",
+            "message": "You must be signed in to change the passphrase.",
+            "translation": "You must be signed in to change the passphrase.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You must be an admin to change the passphrase.",
+            "message": "You must be an admin to change the passphrase.",
+            "translation": "You must be an admin to change the passphrase.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3311,6 +3311,31 @@
             "fuzzy": true
         },
         {
+            "id": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "message": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "translation": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "SSO connection removed.",
             "message": "SSO connection removed.",
             "translation": "SSO connection removed.",
@@ -4093,6 +4118,39 @@
             "fuzzy": true
         },
         {
+            "id": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "message": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "translation": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                },
+                {
+                    "id": "Issuer",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "issuer"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "SSO connection saved.",
             "message": "SSO connection saved.",
             "translation": "SSO connection saved.",
@@ -4181,6 +4239,56 @@
             "message": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
             "translation": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
             "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -9058,6 +9166,13 @@
             "fuzzy": true
         },
         {
+            "id": "About",
+            "message": "About",
+            "translation": "About",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Legal",
             "message": "Legal",
             "translation": "Legal",
@@ -9138,6 +9253,27 @@
             "id": "The request timed out. Please try again.",
             "message": "The request timed out. Please try again.",
             "translation": "The request timed out. Please try again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "SimpleDMS could not be reached. Check your connection and try again.",
+            "message": "SimpleDMS could not be reached. Check your connection and try again.",
+            "translation": "SimpleDMS could not be reached. Check your connection and try again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open / close",
+            "message": "Open / close",
+            "translation": "Open / close",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Collapsed sections don't get saved.",
+            "message": "Collapsed sections don't get saved.",
+            "translation": "Collapsed sections don't get saved.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -9636,6 +9772,27 @@
             "id": "Next, assign the user to a Space.",
             "message": "Next, assign the user to a Space.",
             "translation": "Next, assign the user to a Space.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO connection changed",
+            "message": "SSO connection changed",
+            "translation": "SSO connection changed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "message": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "translation": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open organization settings",
+            "message": "Open organization settings",
+            "translation": "Open organization settings",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -11876,6 +12033,13 @@
             "fuzzy": true
         },
         {
+            "id": "Category",
+            "message": "Category",
+            "translation": "Category",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Software",
             "message": "Software",
             "translation": "Software",
@@ -12369,6 +12533,13 @@
             "id": "Tag is still assigned to files.",
             "message": "Tag is still assigned to files.",
             "translation": "Tag is still assigned to files.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Tag is still part of a composed tag.",
+            "message": "Tag is still part of a composed tag.",
+            "translation": "Tag is still part of a composed tag.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },

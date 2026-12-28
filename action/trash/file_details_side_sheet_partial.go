@@ -37,18 +37,22 @@ func (qq *FileDetailsSideSheetPartial) Handler(rw httpx.ResponseWriter, req *htt
 	}
 	state := autil.StateX[FileTabsPartialState](rw, req)
 
-	return qq.infra.Renderer().Render(
-		rw,
-		ctx,
-		qq.Widget(ctx, data, state),
-	)
+	view, err := qq.Widget(ctx, data, state)
+	if err != nil {
+		return err
+	}
+	return qq.infra.Renderer().Render(rw, ctx, view)
 }
 
 func (qq *FileDetailsSideSheetPartial) Widget(
 	ctx ctxx.Context,
 	data *FileDetailsSideSheetPartialData,
 	state *FileTabsPartialState,
-) *widget.Dialog {
+) (*widget.Dialog, error) {
+	fileTabs, err := qq.actions.FileTabsPartial.Widget(ctx, state, data.FileID)
+	if err != nil {
+		return nil, err
+	}
 	return &widget.Dialog{
 		Widget: widget.Widget[widget.Dialog]{
 			ID: qq.ID(),
@@ -58,8 +62,8 @@ func (qq *FileDetailsSideSheetPartial) Widget(
 		KeepInDOMOnClose:           true,
 		IsOpenOnLoad:               state.ActiveSideSheet == qq.ID(),
 		Layout:                     widget.DialogLayoutSideSheet,
-		Child:                      qq.actions.FileTabsPartial.Widget(ctx, state, data.FileID),
-	}
+		Child:                      fileTabs,
+	}, nil
 }
 
 func (qq *FileDetailsSideSheetPartial) ID() string {

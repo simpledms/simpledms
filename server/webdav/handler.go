@@ -581,13 +581,15 @@ func (qq *Handler) cleanupFailedWebDAVUpload(
 }
 
 // markWebDAVUploadCleanupPending reports whether the reservation was still unfinished and is now
-// marked for cleanup. A finalized reservation is never marked.
+// marked for cleanup. A finalized reservation is never marked. The path goes back to the file that
+// had it before, so that the client can send that file again without creating a duplicate.
 func (qq *Handler) markWebDAVUploadCleanupPending(
 	ctx context.Context,
 	credentialx *credentialmodel.AuthRecord,
 	spacePublicID string,
 	resourceID int64,
 	storedFileID int64,
+	nilablePreviousAlias *enttenant.WebDAVResource,
 ) (bool, error) {
 	tenantTx, cleanupCtx, err := qq.webDAVCleanupTenantTx(ctx, credentialx)
 	if err != nil {
@@ -603,6 +605,11 @@ func (qq *Handler) markWebDAVUploadCleanupPending(
 		Save(cleanupCtx)
 	if err != nil {
 		return false, err
+	}
+	if marked == 1 && nilablePreviousAlias != nil {
+		if err := createAliasAgain(cleanupCtx, tenantTx, nilablePreviousAlias); err != nil {
+			return false, err
+		}
 	}
 	if err := tenantTx.Commit(); err != nil {
 		return false, err

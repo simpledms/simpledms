@@ -95,6 +95,15 @@ func (qq *SaveSSOConnectionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Requ
 		log.Println(err)
 		return err
 	}
+	err = notifyOwnersOfSSOChange(qq.infra, ctx, widget.Tf(
+		"The SSO connection of the organization «%s» was saved by %s. The identity provider is %s.",
+		ctx.TenantCtx().Tenant.Name,
+		ctx.MainCtx().Account.Email.String(),
+		issuer,
+	))
+	if err != nil {
+		return err
+	}
 
 	rw.Header().Set("HX-Trigger", event.SSOConnectionChanged.String())
 	rw.AddRenderables(widget.NewSnackbarf("SSO connection saved."))

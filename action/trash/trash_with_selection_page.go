@@ -53,7 +53,11 @@ func (qq *TrashWithSelectionPage) Handler(
 	// commented on 28.01.2026
 	// rw.Header().Set("HX-Push-Url", route.TrashFileWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.Data.PublicID.String()))
 
-	qq.render(rw, req, ctx, qq.widget(req, ctx, state, filex))
+	viewx, err := qq.widget(req, ctx, state, filex)
+	if err != nil {
+		return err
+	}
+	qq.render(rw, req, ctx, viewx)
 	return nil
 }
 
@@ -75,10 +79,13 @@ func (qq *TrashWithSelectionPage) widget(
 	ctx ctxx.Context,
 	state *FileTabsPartialState,
 	filex *filemodel.File,
-) renderable.Renderable {
-	filePreview := qq.filePreview(ctx, state, filex)
+) (renderable.Renderable, error) {
+	filePreview, err := qq.filePreview(ctx, state, filex)
+	if err != nil {
+		return nil, err
+	}
 	if req.Header.Get("HX-Target") == "details" {
-		return filePreview
+		return filePreview, nil
 	}
 
 	listDetailLayout := &widget.ListDetailLayout{
@@ -92,23 +99,29 @@ func (qq *TrashWithSelectionPage) widget(
 		Navigation: partial.NewNavigationRail(ctx, qq.infra, "trash", nil),
 		Content:    listDetailLayout,
 	}
-	return mainLayout
+	return mainLayout, nil
 }
 
 func (qq *TrashWithSelectionPage) filePreview(
 	ctx ctxx.Context,
 	state *FileTabsPartialState,
 	filex *filemodel.File,
-) *widget.DetailsWithSheet {
+) (*widget.DetailsWithSheet, error) {
 	title := widget.Tu(filex.Data.Name)
 
-	fileDetailsSideSheet := qq.actions.FileDetailsSideSheetPartial.Widget(
+	fileDetailsSideSheet, err := qq.actions.FileDetailsSideSheetPartial.Widget(
 		ctx,
 		qq.actions.FileDetailsSideSheetPartial.Data(filex.Data.PublicID.String()),
 		state,
 	)
+	if err != nil {
+		return nil, err
+	}
+	currentVersion, err := filex.CurrentVersion(schema.SkipSoftDelete(ctx))
+	if err != nil {
+		return nil, err
+	}
 
-	ctxWithDeleted := schema.SkipSoftDelete(ctx)
 	return &widget.DetailsWithSheet{
 		AppBar: qq.previewAppBar(ctx, title, filex),
 		Child: &widget.Column{
@@ -116,13 +129,12 @@ func (qq *TrashWithSelectionPage) filePreview(
 				&widget.FilePreview{
 					FileURL:  route.TrashDownloadInline(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.Data.PublicID.String()),
 					Filename: filex.Filename(ctx),
-					//nolint:staticcheck // Page widget has no error result.
-					MimeType: filex.CurrentVersionX(ctxWithDeleted).Data.MimeType,
+					MimeType: currentVersion.Data.MimeType,
 				},
 			},
 		},
 		SideSheet: fileDetailsSideSheet,
-	}
+	}, nil
 }
 
 func (qq *TrashWithSelectionPage) previewAppBar(ctx ctxx.Context, title *widget.Text, filex *filemodel.File) *widget.AppBar {

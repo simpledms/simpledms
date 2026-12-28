@@ -2,10 +2,14 @@ package server
 
 import (
 	"context"
+	"fmt"
+	"net"
 	"net/http"
+	"net/http/httptest"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	enttenantfile "github.com/simpledms/simpledms/db/enttenant/file"
 	tenantprivacy "github.com/simpledms/simpledms/db/enttenant/privacy"
@@ -56,6 +60,57 @@ func TestWebDAVRepeatedPutOfSameContentCreatesNoDuplicate(t *testing.T) {
 	)
 	if move.Code != http.StatusCreated {
 		t.Fatalf("expected MOVE created, got %d: %s", move.Code, move.Body)
+	}
+	assertWebDAVInboxNames(t, harness, tenantx.ID, "scan.pdf")
+}
+
+// The client sends the file again until it gets a response, also if one of the attempts breaks off.
+func TestWebDAVInterruptedRepeatedPutCreatesNoDuplicate(t *testing.T) {
+	harness, tenantx, spacex, username, secret := newWebDAVS3ProtocolFixture(t)
+	putURL := webDAVTestURL(tenantx, spacex, "/Inbox/scan.pdf")
+	const content = "same scan"
+	put := func() int {
+		return webDAVRequest(
+			t, harness, username, secret, "PUT", putURL, strings.NewReader(content), nil,
+		).Code
+	}
+	if code := put(); code != http.StatusCreated {
+		t.Fatalf("first upload: status = %d, want 201", code)
+	}
+
+	// Only a real connection cancels the request context when it breaks off.
+	isDone := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+		defer close(isDone)
+		harness.router.ServeHTTP(rw, req)
+	}))
+	t.Cleanup(server.Close)
+	conn, err := net.Dial("tcp", server.Listener.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	target := httptest.NewRequest(http.MethodPut, putURL, nil)
+	target.SetBasicAuth(username, secret)
+	_, err = fmt.Fprintf(
+		conn,
+		"PUT %s HTTP/1.1\r\nHost: %s\r\nAuthorization: %s\r\nContent-Length: %d\r\n\r\n%s",
+		target.URL.RequestURI(), target.Host, target.Header.Get("Authorization"), len(content),
+		content[:4],
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := conn.Close(); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-isDone:
+	case <-time.After(10 * time.Second):
+		t.Fatal("the interrupted upload did not end")
+	}
+
+	if code := put(); code != http.StatusCreated {
+		t.Fatalf("repeated upload: status = %d, want 201", code)
 	}
 	assertWebDAVInboxNames(t, harness, tenantx.ID, "scan.pdf")
 }

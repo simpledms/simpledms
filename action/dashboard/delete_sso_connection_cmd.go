@@ -61,6 +61,14 @@ func (qq *DeleteSSOConnectionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Re
 		log.Println(err)
 		return err
 	}
+	err = notifyOwnersOfSSOChange(qq.infra, ctx, widget.Tf(
+		"The SSO connection of the organization «%s» was removed by %s.",
+		ctx.TenantCtx().Tenant.Name,
+		ctx.MainCtx().Account.Email.String(),
+	))
+	if err != nil {
+		return err
+	}
 
 	rw.Header().Set("HX-Trigger", event.SSOConnectionChanged.String())
 	rw.AddRenderables(widget.NewSnackbarf("SSO connection removed."))

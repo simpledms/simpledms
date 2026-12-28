@@ -27,16 +27,6 @@
             ]
         },
         {
-            "id": "You must be signed in to change the passphrase.",
-            "message": "You must be signed in to change the passphrase.",
-            "translation": ""
-        },
-        {
-            "id": "You must be an admin to change the passphrase.",
-            "message": "You must be an admin to change the passphrase.",
-            "translation": ""
-        },
-        {
             "id": "Passphrase changed.",
             "message": "Passphrase changed.",
             "translation": "Passphrase changed."
@@ -44,6 +34,16 @@
         {
             "id": "Passphrase set.",
             "message": "Passphrase set.",
+            "translation": ""
+        },
+        {
+            "id": "You must be signed in to change the passphrase.",
+            "message": "You must be signed in to change the passphrase.",
+            "translation": ""
+        },
+        {
+            "id": "You must be an admin to change the passphrase.",
+            "message": "You must be an admin to change the passphrase.",
             "translation": ""
         },
         {
@@ -2513,6 +2513,29 @@
             "translation": ""
         },
         {
+            "id": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "message": "The SSO connection of the organization «{Name}» was removed by {String}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                }
+            ]
+        },
+        {
             "id": "SSO connection removed.",
             "message": "SSO connection removed.",
             "translation": ""
@@ -3107,6 +3130,37 @@
             "translation": ""
         },
         {
+            "id": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "message": "The SSO connection of the organization «{Name}» was saved by {String}. The identity provider is {Issuer}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "ctx.TenantCtx().Tenant.Name"
+                },
+                {
+                    "id": "String",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "ctx.MainCtx().Account.Email.String()"
+                },
+                {
+                    "id": "Issuer",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "issuer"
+                }
+            ]
+        },
+        {
             "id": "SSO connection saved.",
             "message": "SSO connection saved.",
             "translation": ""
@@ -3170,6 +3224,52 @@
             "id": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
             "message": "Please register a passkey for your account first. You need it to sign in if the identity provider fails.",
             "translation": ""
+        },
+        {
+            "id": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now optional for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ]
+        },
+        {
+            "id": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "message": "SSO is now required for the organization «{TenantName}». The change was made by {ChangedBy}.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "TenantName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "tenantName"
+                },
+                {
+                    "id": "ChangedBy",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "changedBy"
+                }
+            ]
         },
         {
             "id": "SSO is now required. Other sessions without SSO were signed out.",
@@ -6970,6 +7070,11 @@
             "translation": ""
         },
         {
+            "id": "About",
+            "message": "About",
+            "translation": ""
+        },
+        {
             "id": "Legal",
             "message": "Legal",
             "translation": ""
@@ -7029,6 +7134,21 @@
         {
             "id": "The request timed out. Please try again.",
             "message": "The request timed out. Please try again.",
+            "translation": ""
+        },
+        {
+            "id": "SimpleDMS could not be reached. Check your connection and try again.",
+            "message": "SimpleDMS could not be reached. Check your connection and try again.",
+            "translation": ""
+        },
+        {
+            "id": "Open / close",
+            "message": "Open / close",
+            "translation": ""
+        },
+        {
+            "id": "Collapsed sections don't get saved.",
+            "message": "Collapsed sections don't get saved.",
             "translation": ""
         },
         {
@@ -7397,6 +7517,21 @@
         {
             "id": "Next, assign the user to a Space.",
             "message": "Next, assign the user to a Space.",
+            "translation": ""
+        },
+        {
+            "id": "SSO connection changed",
+            "message": "SSO connection changed",
+            "translation": ""
+        },
+        {
+            "id": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "message": "If you did not expect this change, check the SSO settings of the organization immediately.",
+            "translation": ""
+        },
+        {
+            "id": "Open organization settings",
+            "message": "Open organization settings",
             "translation": ""
         },
         {
@@ -9088,6 +9223,11 @@
             "translation": ""
         },
         {
+            "id": "Category",
+            "message": "Category",
+            "translation": ""
+        },
+        {
             "id": "Software",
             "message": "Software",
             "translation": ""
@@ -9440,6 +9580,11 @@
         {
             "id": "Tag is still assigned to files.",
             "message": "Tag is still assigned to files.",
+            "translation": ""
+        },
+        {
+            "id": "Tag is still part of a composed tag.",
+            "message": "Tag is still part of a composed tag.",
             "translation": ""
         },
         {

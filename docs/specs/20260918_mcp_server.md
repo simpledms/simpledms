@@ -290,7 +290,7 @@ scope and `list_spaces`; it does not belong in a Space-bound first version.
   clients that consume text. Avoid localized snackbar prose as the machine-readable result.
 - Map expected operation failures to `CallToolResult.IsError`, with a stable code and safe message
   in its error content. Initially map existing `e.HTTPError.StatusCode()`/`Message()` into
-  `invalid_input`, `forbidden`, `not_found`, `conflict`, or `limit_exceeded`. Unexpected failures
+  `invalid_input`, `forbidden`, `not_found`, `conflict`, or `unavailable`. Unexpected failures
   become `internal_error`. Do not pass arbitrary Go errors directly to the SDK, which may expose
   their messages.
 - Authentication failures use HTTP 401/403. Malformed JSON-RPC, unsupported methods, and schema

@@ -403,7 +403,7 @@ func (qq *FilePreviewPartial) Widget(
 	// soft delete filter is not applied via TagAssignment
 	// tagsCount := qq.infra.Client().File.GetX(ctx, filepathxx.FileID).QueryTags().CountX(ctx)
 
-	fileDetailsSideSheet := qq.actions.FileDetailsSideSheetPartial.Widget(
+	fileDetailsSideSheet, err := qq.actions.FileDetailsSideSheetPartial.Widget(
 		ctx,
 		qq.actions.FileDetailsSideSheetPartial.Data(
 			dirx.Data.PublicID.String(),
@@ -411,6 +411,9 @@ func (qq *FilePreviewPartial) Widget(
 		),
 		state,
 	)
+	if err != nil {
+		return nil, err
+	}
 
 	currentVersion, err := filex.CurrentVersion(ctx)
 	if err != nil {

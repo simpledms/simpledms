@@ -5,12 +5,15 @@ import (
 	"testing"
 	"time"
 
+	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/db/entx"
+	systemconfigmodel "github.com/simpledms/simpledms/model/main/systemconfig"
+	"github.com/simpledms/simpledms/util/ocrutil"
 )
 
 func TestMCPReadFileTextPrefersXbergMarkdownOverTikaText(t *testing.T) {
@@ -50,6 +53,39 @@ func TestMCPReadFileTextPrefersXbergMarkdownOverTikaText(t *testing.T) {
 	fileData := callMCP(t, client, "get_file", map[string]any{"file_id": f.fileID})
 	if fileData["ocr_available"] != true {
 		t.Fatalf("markdown-only file reported without OCR: %v", fileData)
+	}
+}
+
+// Without Tika, only Xberg tries to read a file, and it counts its attempts separately.
+func TestMCPReadFileTextReportsFailureOfXbergWithoutTika(t *testing.T) {
+	h := newActionTestHarness(t)
+	f := newMCPFixture(t, h, "xberg-only")
+	infra := common.NewInfra(
+		h.infra.Renderer(),
+		h.infra.MetaPath(),
+		h.infra.FileSystem(),
+		h.infra.FileRepo,
+		h.infra.PluginRegistry(),
+		systemconfigmodel.NewSystemConfig(
+			&entmain.SystemConfig{OcrXbergURL: "http://xberg.invalid"},
+			true, false, true, "", "", "",
+		),
+	)
+	server := httptest.NewServer(NewRouter(h.mainDB, h.tenantDBs, infra, true, h.i18n, nil))
+	t.Cleanup(server.Close)
+	client := f.connect(t, server.URL+"/mcp")
+
+	for attempts, want := range map[int]ocrutil.Status{
+		ocrutil.MaxAttempts - 1: ocrutil.StatusPending,
+		ocrutil.MaxAttempts:     ocrutil.StatusFailed,
+	} {
+		updateMCPFixtureFile(t, f, func(update *enttenant.FileUpdate) {
+			update.ClearOcrSuccessAt().SetOcrMarkdownRetryCount(attempts)
+		})
+		text := callMCP(t, client, "read_file_text", map[string]any{"file_id": f.fileID})
+		if text["unavailable_reason"] != string(want) {
+			t.Errorf("%d attempts: got %v, want reason %q", attempts, text, want)
+		}
 	}
 }
 

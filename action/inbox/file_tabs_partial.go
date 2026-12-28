@@ -52,11 +52,11 @@ func (qq *FileTabsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 
 	rw.Header().Set("HX-Push-Url", route.InboxWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, data.FileID))
 
-	return qq.infra.Renderer().Render(
-		rw,
-		ctx,
-		qq.Widget(ctx, state, data.FileID, nil),
-	)
+	view, err := qq.Widget(ctx, state, data.FileID, nil)
+	if err != nil {
+		return err
+	}
+	return qq.infra.Renderer().Render(rw, ctx, view)
 }
 
 func (qq *FileTabsPartial) Widget(
@@ -64,13 +64,17 @@ func (qq *FileTabsPartial) Widget(
 	state *InboxPageState,
 	fileID string,
 	nullableFile *filemodel.File,
-) *widget.TabBar {
+) (*widget.TabBar, error) {
 	var activeTabContent *widget.ScrollableContent
 	tabsID := qq.ID()
 	activeTab := strings.ToLower(state.ActiveTab)
 
 	if nullableFile == nil {
-		nullableFile = qq.infra.FileRepo.GetX(ctx, fileID)
+		filex, err := qq.infra.FileRepo.Get(ctx, fileID)
+		if err != nil {
+			return nil, err
+		}
+		nullableFile = filex
 	}
 	duplicateTabContent, hasDuplicates := qq.nilableDuplicateTabContent(ctx, fileID)
 
@@ -109,10 +113,14 @@ func (qq *FileTabsPartial) Widget(
 		)
 	case "fields":
 		// TODO
-		activeTabContent = qq.actions.Browse.FilePropertiesPartial.Widget(
+		content, err := qq.actions.Browse.FilePropertiesPartial.Widget(
 			ctx,
 			qq.actions.Browse.FilePropertiesPartial.Data(fileID),
 		)
+		if err != nil {
+			return nil, err
+		}
+		activeTabContent = content
 	case "info":
 		// TODO
 		activeTabContent = qq.actions.Browse.FileInfoPartial.Widget(
@@ -222,7 +230,7 @@ func (qq *FileTabsPartial) Widget(
 		IsFlowing:        true,
 		Tabs:             tabs,
 		ActiveTabContent: activeTabContent,
-	}
+	}, nil
 }
 
 func (qq *FileTabsPartial) nilableDuplicateTabContent(

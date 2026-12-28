@@ -22,6 +22,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/language"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
@@ -541,6 +542,31 @@ func TestSSOSessionChecksOfSeveralTabsDoNotDisturbEachOther(t *testing.T) {
 		if location := browser.get(callback).Header().Get("Location"); location != paths[i] {
 			t.Fatalf("tab %d: expected return to %q, got %q", i, paths[i], location)
 		}
+	}
+	requireSSOSignedIn(t, browser)
+}
+
+// A redirect would start the next check, so the user sees the reason on a page of its own.
+func TestTooManySSOSessionChecksShowErrorPageInTheUsersLanguage(t *testing.T) {
+	organization, browser := newSSOCheckTest(t)
+	organization.harness.mainDB.ReadWriteConn.Account.
+		UpdateOneID(organization.accountByEmail("user@example.com").ID).
+		SetLanguage(language.German).
+		ExecX(context.Background())
+	check := func() *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodGet, route.SSOSessionCheck(organization.id, route.Account()), nil)
+		req.Header.Set("Accept", "text/html")
+		return browser.do(req)
+	}
+
+	for range ssoRateLimit {
+		requireSSOStatus(t, check(), http.StatusSeeOther)
+	}
+	rr := check()
+	requireSSOStatus(t, rr, http.StatusTooManyRequests)
+	if body := rr.Body.String(); !strings.Contains(body, "<!DOCTYPE html>") ||
+		!strings.Contains(body, "Zu viele Anmeldeversuche") {
+		t.Fatalf("expected a German error page, got %q", body)
 	}
 	requireSSOSignedIn(t, browser)
 }
@@ -1357,6 +1383,53 @@ func TestRequiredSSOBlocksOtherSignInMethodsExceptForOwners(t *testing.T) {
 	requireSSOStatus(t, organization.require("false"), http.StatusOK)
 	_, response = passwordSignIn("owner@example.com")
 	requireSSOStatus(t, response, http.StatusOK)
+}
+
+// A former owner may still have a session with a passkey, which the provider never checks.
+func TestFormerOwnerKeepsOnlySSOSessions(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	organization := newSSOTestOrganization(t, harness, "owner@example.com")
+	organization.createUser("second@example.com", tenantrole.Owner)
+	second := organization.accountByEmail("second@example.com")
+	changeRole := func(role tenantrole.TenantRole) {
+		t.Helper()
+		requireSSOStatus(t, organization.browser.post(
+			harness.actions.ManageTenantUsers.EditUserCmd.Endpoint(),
+			route.ManageUsersOfTenant(organization.id),
+			url.Values{
+				"UserID":    {organization.userID("second@example.com")},
+				"Role":      {role.String()},
+				"FirstName": {"Second"},
+				"LastName":  {"Owner"},
+			},
+		), http.StatusOK)
+	}
+	passkeyBrowser := newSSOTestBrowser(t, harness)
+	passkeyBrowser.cookies[cookiex.SessionCookieName()] =
+		createSessionForAccountForRulesTest(t, harness, second.ID)
+
+	// Without SSO, a new role does not sign anybody out.
+	changeRole(tenantrole.User)
+	requireSSOSignedIn(t, passkeyBrowser)
+	changeRole(tenantrole.Owner)
+
+	organization.connect()
+	organization.test()
+	organization.enableOwnerPasskey()
+	requireSSOStatus(t, organization.require("true"), http.StatusOK)
+	ssoBrowser := newSSOTestBrowser(t, harness)
+	requireSSODashboard(t, ssoBrowser.signIn(organization, ssoClaims("second", "second@example.com")))
+	// Requiring SSO signed the owner out, but owners may use their passkey again.
+	createSessionForAccountForRulesTest(t, harness, second.ID)
+
+	changeRole(tenantrole.User)
+	requireSSOSignedIn(t, ssoBrowser)
+	sessions := harness.mainDB.ReadWriteConn.Session.Query().
+		Where(session.AccountID(second.ID)).
+		AllX(context.Background())
+	if len(sessions) != 1 || !sessions[0].IsSSOSession {
+		t.Fatalf("expected only the SSO session to remain, got %+v", sessions)
+	}
 }
 
 func TestRequiredSSOSendsNoPasswords(t *testing.T) {

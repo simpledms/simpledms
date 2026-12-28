@@ -247,6 +247,7 @@ func TestCleanupFailedWebDAVUploadLeavesTenantInMaintenanceUntouched(t *testing.
 		spacex.PublicID.String(),
 		resource.ID,
 		storedFile.ID,
+		nil,
 	); err == nil {
 		t.Error("cleanup marked a reservation of a tenant in maintenance")
 	}

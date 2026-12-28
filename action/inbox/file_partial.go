@@ -69,12 +69,15 @@ func (qq *FilePartial) Widget(
 	state *InboxPageState,
 	filex *filemodel.File,
 ) (*widget.DetailsWithSheet, error) {
-	fileTabsPartial := qq.actions.FileTabsPartial.Widget(
+	fileTabsPartial, err := qq.actions.FileTabsPartial.Widget(
 		ctx,
 		state,
 		filex.Data.PublicID.String(),
 		filex,
 	)
+	if err != nil {
+		return nil, err
+	}
 	currentVersion, err := filex.CurrentVersion(ctx)
 	if err != nil {
 		return nil, err

@@ -40,6 +40,14 @@ func passphraseCmdCases(h *actionTestHarness) []passphraseCmdCase {
 			},
 		},
 		{
+			// the form tells whether a passphrase is set
+			name:              "change form",
+			handler:           h.actions.Admin.ChangePassphraseCmd.FormHandler,
+			endpoint:          h.actions.Admin.ChangePassphraseCmd.FormEndpoint(),
+			wantSignedOutText: "You must be signed in to change the passphrase.",
+			wantNonAdminText:  "You must be an admin to change the passphrase.",
+		},
+		{
 			name:              "remove",
 			handler:           h.actions.Admin.RemovePassphraseCmd.Handler,
 			endpoint:          h.actions.Admin.RemovePassphraseCmd.Endpoint(),

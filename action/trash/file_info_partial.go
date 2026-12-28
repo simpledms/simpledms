@@ -103,7 +103,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 			ctx,
 			ocrConfig.IsConfigured(),
 			filem.Data.OcrSuccessAt,
-			filem.Data.OcrRetryCount,
+			ocrConfig.SearchTextAttempts(filem.Data.OcrRetryCount, filem.Data.OcrMarkdownRetryCount),
 			fileSize,
 		),
 		qq.actions.Browse.OCRContentDialog.ModalLinkAttrs(data.FileID),

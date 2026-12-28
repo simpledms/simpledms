@@ -266,9 +266,9 @@ func TestMCPFilingConflictAndRepeatedFilingPreserveInboxState(t *testing.T) {
 	callMCP(t, client, "file_inbox_document", map[string]any{
 		"file_id": fixture.fileID, "destination_directory_id": fixture.rootID, "filename": "same-name.txt",
 	})
-	assertMCPToolError(t, client, "file_inbox_document", map[string]any{
+	assertMCPToolErrorCode(t, client, "file_inbox_document", map[string]any{
 		"file_id": otherID, "destination_directory_id": fixture.rootID, "filename": "same-name.txt",
-	})
+	}, "conflict", "already exists")
 	if !containsMCPChild(t, callMCP(t, client, "list_inbox", map[string]any{})["files"], otherID, "") {
 		t.Fatal("filename conflict removed the second file from Inbox")
 	}

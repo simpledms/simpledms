@@ -135,6 +135,38 @@ func (qq *Mailer) SSOUserCreated(
 	qq.queueMail(ctx, ownerx, subject, template)
 }
 
+// SSOConnectionChanged tells an owner about a change that decides who can sign in to the
+// organization. Without settingsURL, the mail has no link.
+func (qq *Mailer) SSOConnectionChanged(
+	ctx ctxx.Context,
+	ownerx *entmain.Account,
+	change *wx.Text,
+	settingsURL string,
+) {
+	ctx = qq.recipientLanguageCtx(ctx, ownerx)
+
+	subject := wx.T("SSO connection changed").String(ctx)
+	content := []ContentBlock{
+		TextBlock{Text: change.String(ctx)},
+		NoteBlock{Text: wx.T(
+			"If you did not expect this change, check the SSO settings of the organization immediately.",
+		).String(ctx)},
+	}
+	if settingsURL != "" {
+		content = append(content, ActionLinkBlock{
+			Label: wx.T("Open organization settings").String(ctx),
+			URL:   settingsURL,
+		})
+	}
+
+	qq.queueMail(ctx, ownerx, subject, EmailTemplate{
+		Title:   subject,
+		Heading: subject,
+		Content: content,
+		Footer:  wx.T("This is an automated message, please do not reply.").String(ctx),
+	})
+}
+
 // CredentialCreated notifies the credential owner so that an unexpected credential can be revoked.
 func (qq *Mailer) CredentialCreated(
 	ctx ctxx.Context,

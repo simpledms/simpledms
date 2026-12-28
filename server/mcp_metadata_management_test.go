@@ -306,6 +306,10 @@ func TestMCPMetadataManagementRelations(t *testing.T) {
 	if len(super["sub_tag_ids"].([]any)) != 1 || super["sub_tag_ids"].([]any)[0] != childID {
 		t.Fatalf("composed Tag relationship was not unique: %v", super)
 	}
+	assertMCPToolErrorCode(t, client, "delete_tag", map[string]any{"tag_id": childID},
+		"invalid_input", "composed tag")
+	assertMCPItemPresent(t, callMCP(t, client, "list_tags", map[string]any{})["tags"],
+		"tag_id", childID)
 	callMCP(t, client, "unassign_sub_tag", map[string]any{
 		"super_tag_id": superID, "sub_tag_id": childID,
 	})

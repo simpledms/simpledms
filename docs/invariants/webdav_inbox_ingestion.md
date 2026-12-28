@@ -623,17 +623,19 @@ Minimum regression tests: active alias is hidden from PROPFIND/HEAD/GET.
 Rule: A PUT to a path that the same credential used before creates a new Inbox file with a
 numbered name, also while the earlier file is still in the Inbox. The path then belongs to the new
 file. If the content equals that of the earlier file and it is still in the Inbox, the PUT succeeds
-without creating a second file. A PUT to a path whose upload is still running returns 409 before
-the body is read. MOVE to a used name follows the same rules.
+without creating a second file. If a PUT fails, the path belongs to the earlier file again, so that
+the next attempt is compared with it. A PUT to a path whose upload is still running returns 409
+before the body is read. MOVE to a used name follows the same rules.
 
 Why: Scanners reuse file names, and a refused scan is lost without anyone noticing. A client may
 also send a file again because the success response was lost.
 
-Enforced in: `webDAVRequestContext.releaseAlias`, `webDAVUploadFile.isRepeatedUpload`, and the
-partial unique alias index.
+Enforced in: `webDAVRequestContext.releaseAlias`, `webDAVUploadFile.isRepeatedUpload`,
+`Handler.markWebDAVUploadCleanupPending`, and the partial unique alias index.
 
 Minimum regression tests: `TestWebDAVPutWithUsedNameCreatesNumberedFile`,
-`TestWebDAVRepeatedPutOfSameContentCreatesNoDuplicate`, and
+`TestWebDAVRepeatedPutOfSameContentCreatesNoDuplicate`,
+`TestWebDAVInterruptedRepeatedPutCreatesNoDuplicate`, and
 `TestWebDAVMoveToUsedNameNumbersFileAndNeverOverwrites`.
 
 Different credentials may use the same DAV path independently.

@@ -54,11 +54,11 @@ func (qq *FileTabsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 
 	rw.Header().Set("HX-Push-Url", route.BrowseFileWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, data.CurrentDirID, data.FileID))
 
-	return qq.infra.Renderer().Render(
-		rw,
-		ctx,
-		qq.Widget(ctx, state, data.CurrentDirID, data.FileID),
-	)
+	view, err := qq.Widget(ctx, state, data.CurrentDirID, data.FileID)
+	if err != nil {
+		return err
+	}
+	return qq.infra.Renderer().Render(rw, ctx, view)
 }
 
 // TODO enum instead of tabName
@@ -70,7 +70,7 @@ func (qq *FileTabsPartial) Widget(
 	state *FilePreviewPartialState,
 	dirID string,
 	fileID string,
-) *widget.TabBar {
+) (*widget.TabBar, error) {
 	var activeTabContent renderable.Renderable
 
 	activeTab := strings.ToLower(state.ActiveTab)
@@ -87,10 +87,14 @@ func (qq *FileTabsPartial) Widget(
 		)
 	case "fields":
 		// TODO
-		activeTabContent = qq.actions.FilePropertiesPartial.Widget(
+		content, err := qq.actions.FilePropertiesPartial.Widget(
 			ctx,
 			qq.actions.FilePropertiesPartial.Data(fileID),
 		)
+		if err != nil {
+			return nil, err
+		}
+		activeTabContent = content
 	case "tags":
 		activeTabContent = qq.actions.Tagging.AssignedTags.List.ListView(
 			ctx,
@@ -104,10 +108,14 @@ func (qq *FileTabsPartial) Widget(
 		)
 	case "versions":
 		// TODO
-		activeTabContent = qq.actions.FileVersionsPartial.Widget(
+		content, err := qq.actions.FileVersionsPartial.Widget(
 			ctx,
 			qq.actions.FileVersionsPartial.Data(fileID),
 		)
+		if err != nil {
+			return nil, err
+		}
+		activeTabContent = content
 	case "duplicates":
 		if hasDuplicates {
 			activeTabContent = duplicateTabContent
@@ -217,7 +225,7 @@ func (qq *FileTabsPartial) Widget(
 		IsFlowing:        true,
 		Tabs:             tabs,
 		ActiveTabContent: activeTabContent,
-	}
+	}, nil
 }
 
 func (qq *FileTabsPartial) nilableDuplicateTabContent(

@@ -48,15 +48,21 @@ func (qq *FilePropertiesPartial) Handler(rw httpx.ResponseWriter, req *httpx.Req
 		return err
 	}
 
-	return qq.infra.Renderer().Render(
-		rw,
-		ctx,
-		qq.Widget(ctx, data),
-	)
+	view, err := qq.Widget(ctx, data)
+	if err != nil {
+		return err
+	}
+	return qq.infra.Renderer().Render(rw, ctx, view)
 }
 
-func (qq *FilePropertiesPartial) Widget(ctx ctxx.Context, data *FilePropertiesPartialData) *widget.ScrollableContent {
-	filex := qq.infra.FileRepo.GetWithDeletedX(ctx, data.FileID)
+func (qq *FilePropertiesPartial) Widget(
+	ctx ctxx.Context,
+	data *FilePropertiesPartialData,
+) (*widget.ScrollableContent, error) {
+	filex, err := qq.infra.FileRepo.GetWithDeleted(ctx, data.FileID)
+	if err != nil {
+		return nil, err
+	}
 
 	assignments := ctx.SpaceCtx().TTx.FilePropertyAssignment.Query().
 		Where(filepropertyassignment.FileID(filex.Data.ID)).
@@ -68,7 +74,7 @@ func (qq *FilePropertiesPartial) Widget(ctx ctxx.Context, data *FilePropertiesPa
 		AllX(ctx)
 
 	if !filex.Data.DeletedAt.IsZero() {
-		return qq.readOnlyWidget(ctx, assignments)
+		return qq.readOnlyWidget(ctx, assignments), nil
 	}
 
 	addFieldButton := &widget.Button{
@@ -118,7 +124,7 @@ func (qq *FilePropertiesPartial) Widget(ctx ctxx.Context, data *FilePropertiesPa
 		GapY:     true,
 		Children: children,
 		MarginY:  true,
-	}
+	}, nil
 }
 
 // readOnlyWidget shows the fields of a file in Trash.

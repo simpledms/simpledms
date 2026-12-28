@@ -49,15 +49,21 @@ func (qq *FileVersionsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 		return err
 	}
 
-	return qq.infra.Renderer().Render(
-		rw,
-		ctx,
-		qq.Widget(ctx, data),
-	)
+	view, err := qq.Widget(ctx, data)
+	if err != nil {
+		return err
+	}
+	return qq.infra.Renderer().Render(rw, ctx, view)
 }
 
-func (qq *FileVersionsPartial) Widget(ctx ctxx.Context, data *FileVersionsPartialData) renderable.Renderable {
-	filex := qq.infra.FileRepo.GetWithDeletedX(ctx, data.FileID)
+func (qq *FileVersionsPartial) Widget(
+	ctx ctxx.Context,
+	data *FileVersionsPartialData,
+) (renderable.Renderable, error) {
+	filex, err := qq.infra.FileRepo.GetWithDeleted(ctx, data.FileID)
+	if err != nil {
+		return nil, err
+	}
 	isDeleted := !filex.Data.DeletedAt.IsZero()
 	versions := filex.Data.QueryFileVersions().
 		Order(fileversion.ByVersionNumber(sql.OrderDesc())).
@@ -150,7 +156,7 @@ func (qq *FileVersionsPartial) Widget(ctx ctxx.Context, data *FileVersionsPartia
 		GapYSize: widget.Gap4,
 		MarginY:  widget.Margin4,
 		Children: children,
-	}
+	}, nil
 }
 
 func (qq *FileVersionsPartial) ID() string {

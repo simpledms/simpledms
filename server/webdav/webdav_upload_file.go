@@ -31,6 +31,7 @@ import (
 const (
 	webDAVResourceHeartbeatInterval = 30 * time.Second
 	webDAVResourceHeartbeatTimeout  = 2 * time.Second
+	webDAVCleanupTimeout            = 30 * time.Second
 )
 
 type webDAVUploadFile struct {
@@ -81,7 +82,7 @@ func (qq *webDAVUploadFile) upload() {
 	}
 	isFinalized = true
 	if isRepeated {
-		qq.removeUpload()
+		qq.removeUpload(qq.requestCtx)
 		return
 	}
 	qq.refineMimeType()
@@ -176,16 +177,7 @@ func (qq *webDAVUploadFile) restorePreviousAlias(spaceCtx *ctxx.SpaceContext) er
 		Exec(spaceCtx); err != nil {
 		return err
 	}
-	previous := qq.nilablePreviousAlias
-	return spaceCtx.TTx.WebDAVResource.Create().
-		SetCredentialPublicID(previous.CredentialPublicID).
-		SetSpaceID(previous.SpaceID).
-		SetDavPath(previous.DavPath).
-		SetState(webdavresourcemodel.Active).
-		SetNillableFileID(previous.FileID).
-		SetNillableStoredFileID(previous.StoredFileID).
-		SetNillableFinalizedAt(previous.FinalizedAt).
-		Exec(spaceCtx)
+	return createAliasAgain(spaceCtx, spaceCtx.TTx, qq.nilablePreviousAlias)
 }
 
 // refineMimeType runs after the finalization commit; like the browser and MCP ingestion, a
@@ -204,15 +196,22 @@ func (qq *webDAVUploadFile) cleanupFailedUpload() {
 	if qq.requestCtx == nil || qq.requestCtx.handler == nil || qq.prepared == nil {
 		return
 	}
+	// A client that breaks off cancels the request context, which must not stop the cleanup.
+	ctx, cancel := context.WithTimeout(
+		context.WithoutCancel(qq.requestCtx),
+		webDAVCleanupTimeout,
+	)
+	defer cancel()
 	// Mark the reservation before removing bytes. A failed finalization commit may still have
 	// committed; the reservation is then finalized, cannot be marked, and its temporary object is
 	// the only copy of the file. A marked reservation is retried by the scheduler.
 	marked, err := qq.requestCtx.handler.markWebDAVUploadCleanupPending(
-		qq.requestCtx,
+		ctx,
 		qq.requestCtx.credential,
 		qq.requestCtx.spacePublicID,
 		qq.resourceID,
 		qq.prepared.StoredFileID,
+		qq.nilablePreviousAlias,
 	)
 	if err != nil {
 		log.Println(err)
@@ -221,14 +220,14 @@ func (qq *webDAVUploadFile) cleanupFailedUpload() {
 	if !marked {
 		return
 	}
-	qq.removeUpload()
+	qq.removeUpload(ctx)
 }
 
 // removeUpload removes the bytes and the hidden state of an upload that is marked for cleanup. The
 // scheduler retries what fails.
-func (qq *webDAVUploadFile) removeUpload() {
+func (qq *webDAVUploadFile) removeUpload(ctx context.Context) {
 	if err := qq.requestCtx.handler.infra.FileSystem().RemoveTemporaryObject(
-		qq.requestCtx,
+		ctx,
 		qq.prepared.TemporaryStoragePath,
 		qq.prepared.TemporaryStorageFilename,
 	); err != nil {
@@ -237,7 +236,7 @@ func (qq *webDAVUploadFile) removeUpload() {
 	}
 
 	if err := qq.requestCtx.handler.cleanupFailedWebDAVUpload(
-		qq.requestCtx,
+		ctx,
 		qq.requestCtx.credential,
 		qq.requestCtx.spacePublicID,
 		qq.resourceID,

@@ -283,6 +283,7 @@ func registerBuiltinStrings() {
 	wx.T("Travel")
 	wx.T("Meals")
 	wx.T("Office")
+	wx.T("Category")
 	wx.T("Software")
 	wx.T("Other")
 	wx.T("Contract")

@@ -13,3 +13,12 @@ type OCRConfig struct {
 func (qq *OCRConfig) IsConfigured() bool {
 	return strings.TrimSpace(qq.TikaURL) != "" || strings.TrimSpace(qq.XbergURL) != ""
 }
+
+// SearchTextAttempts returns how often the service that provides the search text has failed for a
+// file. Without Tika, that is Xberg, whose attempts are counted separately.
+func (qq *OCRConfig) SearchTextAttempts(tikaAttempts, xbergAttempts int) int {
+	if strings.TrimSpace(qq.TikaURL) == "" {
+		return xbergAttempts
+	}
+	return tikaAttempts
+}

@@ -52,7 +52,7 @@ func (qq *MenuItem) IsTypeCheckbox() bool {
 // IsKeyTarget reports whether the item takes the keyboard focus; a download is a link that does.
 func (qq *MenuItem) IsKeyTarget() bool {
 	return !qq.IsDisabled &&
-		(qq.HTMXAttrs.IsLink() || qq.HxOn != nil || qq.IsTypeRadio() || qq.IsTypeCheckbox())
+		(qq.IsLink() || qq.HxOn != nil || qq.IsTypeRadio() || qq.IsTypeCheckbox())
 }
 
 func (qq *MenuItem) GetRole() string {

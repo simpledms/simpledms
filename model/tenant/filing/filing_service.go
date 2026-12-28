@@ -85,7 +85,7 @@ func (qq *FilingService) FileInboxDocument(
 		}
 		if conflict {
 			return nil, e.NewHTTPErrorf(
-				http.StatusBadRequest,
+				http.StatusConflict,
 				"A file with this name already exists in the destination.",
 			)
 		}
