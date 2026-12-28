@@ -21,7 +21,10 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/webauthnchallenge"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
+	sessionmodel "github.com/simpledms/simpledms/model/main/session"
 	"github.com/simpledms/simpledms/util"
+	"github.com/simpledms/simpledms/util/accountutil"
+	"github.com/simpledms/simpledms/util/cookiex"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -82,7 +85,7 @@ func (qq *PasskeyService) BeginDiscoverableSignIn(
 		passkeyCeremonyAuthentication,
 		nil,
 		qq.passkeyClientKey(req),
-		sessionData,
+		sessionData, "",
 	)
 	if err != nil {
 		return nil, err
@@ -210,12 +213,16 @@ func (qq *PasskeyService) BeginRegistration(
 		return nil, err
 	}
 
+	cookie, err := req.Cookie(cookiex.SessionCookieName())
+	if err != nil {
+		return nil, err
+	}
 	challengeID, err := qq.createPasskeyChallenge(
 		ctx,
 		passkeyCeremonyRegistration,
 		&accountID,
 		qq.passkeyClientKey(req),
-		sessionData,
+		sessionData, sessionmodel.HashValue(cookie.Value),
 	)
 	if err != nil {
 		return nil, err
@@ -244,6 +251,10 @@ func (qq *PasskeyService) FinishRegistration(
 	)
 	if err != nil {
 		return nil, err
+	}
+	cookie, err := req.Cookie(cookiex.SessionCookieName())
+	if err != nil || challengex.RegistrationSessionHash != sessionmodel.HashValue(cookie.Value) {
+		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Passkey challenge is invalid or expired.")
 	}
 	qq.markPasskeyChallengeUsed(ctx, challengex)
 
@@ -324,17 +335,29 @@ func (qq *PasskeyService) RegenerateRecoveryCodes(
 	return recoveryCodes, nil
 }
 
+func (qq *PasskeyService) PrepareRecoveryAttempt(ctx ctxx.Context, email, code string) (RecoveryAttempt, error) {
+	accountx, err := qq.accountForRecoveryCode(ctx, email)
+	if err != nil {
+		return RecoveryAttempt{}, err
+	}
+	normalized := NewAccount(accountx).normalizePasskeyRecoveryCode(code)
+	return RecoveryAttempt{accountID: accountx.ID, hash: accountutil.PasswordHash(normalized, accountx.PasskeyRecoveryCodeSalt)}, nil
+}
+
 func (qq *PasskeyService) SignInWithRecoveryCode(
 	ctx ctxx.Context,
 	email string,
-	recoveryCode string,
+	attempt RecoveryAttempt,
 ) (*entmain.Account, error) {
 	accountx, err := qq.accountForRecoveryCode(ctx, email)
 	if err != nil {
 		return nil, err
 	}
 
-	isValid, err := NewAccount(accountx).ConsumePasskeyRecoveryCode(ctx, recoveryCode)
+	if accountx.ID != attempt.accountID || attempt.hash == "" {
+		return nil, e.NewHTTPErrorf(http.StatusUnauthorized, "Invalid backup sign-in credentials.")
+	}
+	isValid, err := NewAccount(accountx).consumePasskeyRecoveryCode(ctx, attempt.hash)
 	if err != nil {
 		log.Println(err)
 		return nil, err
@@ -509,6 +532,7 @@ func (qq *PasskeyService) createPasskeyChallenge(
 	nilableAccountID *int64,
 	clientKey string,
 	sessionData *webauthn.SessionData,
+	registrationSessionHash string,
 ) (string, error) {
 	sessionDataJSON, err := json.Marshal(sessionData)
 	if err != nil {
@@ -529,7 +553,7 @@ func (qq *PasskeyService) createPasskeyChallenge(
 		SetExpiresAt(challengeExpiry)
 
 	if nilableAccountID != nil {
-		query.SetAccountID(*nilableAccountID)
+		query.SetAccountID(*nilableAccountID).SetRegistrationSessionHash(registrationSessionHash)
 	}
 	query.SetNillableClientKey(qq.nilableString(strings.TrimSpace(clientKey)))
 

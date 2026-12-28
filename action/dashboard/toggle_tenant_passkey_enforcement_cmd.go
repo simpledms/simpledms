@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/simpledms/simpledms/action/auth"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	wx "github.com/simpledms/simpledms/core/ui/widget"
@@ -93,6 +94,9 @@ func (qq *ToggleTenantPasskeyEnforcementCmd) Handler(
 		return e.NewHTTPErrorf(http.StatusForbidden, "Only owners can change passkey enforcement.")
 	}
 
+	if err := auth.EnsureRecentSignIn(req, mainCtx); err != nil {
+		return err
+	}
 	if data.EnforcePasskeys && !mainCtx.IsSSOSession && !mainCtx.Account.PasskeyLoginEnabled {
 		// The policy would keep the owner from turning it off again.
 		return e.NewHTTPErrorf(

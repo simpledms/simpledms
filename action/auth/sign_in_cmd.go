@@ -3,6 +3,8 @@ package auth
 import (
 	"log"
 	"net/http"
+	"strconv"
+	"time"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
@@ -57,9 +59,13 @@ func (qq *SignInCmd) Data(email, password string) *SignInCmdData {
 }
 
 func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	return autil.RunPrepared(qq, rw, req, ctx)
+}
+
+func (qq *SignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) (autil.PreparedWrite, error) {
 	data, err := autil.FormData[SignInCmdData](rw, req, ctx)
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	if !qq.requestRateLimiter.Allow(
@@ -67,103 +73,98 @@ func (qq *SignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ct
 		signInRateLimitWindow,
 		signInRateLimitPerIP,
 	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
+		return nil, e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 
-	// not perfect, a real user can be locked out...
-	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("sign-in-email", normalizeRateLimitedEmail(data.Email)),
-		signInRateLimitWindow,
-		signInRateLimitPerEmail,
-	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
+	lookup := func(ctx ctxx.Context) (*entmain.Account, error) {
+		return ctx.VisitorCtx().MainTx.Account.Query().Where(account.Email(entx.NewCIText(data.Email))).Only(ctx)
 	}
-
-	// not checked if tenant is already initialized because tenant is independent of user;
-	// user can belong to multiple tenants
-
-	accountx, err := ctx.VisitorCtx().MainTx.Account.Query().Where(account.Email(entx.NewCIText(data.Email))).Only(ctx)
-	if err != nil {
-		if entmain.IsNotFound(err) {
-			return qq.refuseUnknownAccount(rw, ctx, data)
+	snapshot, err := lookup(ctx)
+	if entmain.IsNotFound(err) {
+		snapshot = &entmain.Account{}
+	} else if err != nil {
+		return nil, err
+	}
+	// A policy refusal is not a password attempt. Check again in the write
+	// transaction because the organization can change policy while hashing.
+	key := rateLimitKey("sign-in-email", normalizeRateLimitedEmail(data.Email))
+	if snapshot.ID != 0 {
+		// Reusing an address after deletion creates a different account.
+		key = rateLimitKey("sign-in-account", strconv.FormatInt(snapshot.ID, 10))
+		policy, err := account2.NewAccount(snapshot).PasskeyPolicy(ctx)
+		if err != nil {
+			return nil, err
 		}
-		log.Println(err)
-		return err
+		if !policy.IsPasswordSignInAllowed() {
+			return nil, e.NewHTTPErrorf(http.StatusUnauthorized, "Passkey sign-in is required for this account.")
+		}
+		if err := ensureSignInMethodAllowed(ctx, snapshot, SignInMethodPassword, qq.infra.SystemConfig().IsSaaSModeEnabled()); err != nil {
+			return nil, err
+		}
 	}
-	accountm := account2.NewAccount(accountx)
-	passkeyPolicy, err := accountm.PasskeyPolicy(ctx)
-	if err != nil {
-		log.Println(err)
-		return err
+	startedAt := time.Now()
+	if _, ok := qq.requestRateLimiter.AllowAt(startedAt, key, account2.PasswordAttemptWindow, 1); !ok {
+		return nil, e.NewHTTPErrorf(http.StatusUnauthorized, "Too many sign-in attempts. Please try again in 10 seconds.")
 	}
-	isTenantPasskeyEnrollmentRequired := passkeyPolicy.IsTenantPasskeyEnrollmentRequired()
-
-	isSaaSModeEnabled := qq.infra.SystemConfig().IsSaaSModeEnabled()
-	if passkeyPolicy.IsPasswordSignInAllowed() {
-		// Checked before the password, so that the answer does not tell whether a password is
-		// correct that the account cannot use. Accounts with a passkey get that hint below.
-		err = ensureSignInMethodAllowed(ctx, accountx, SignInMethodPassword, isSaaSModeEnabled)
+	attempt := account2.NewAccount(snapshot).PreparePasswordAttempt(data.Password, startedAt)
+	return func(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+		accountx, err := lookup(ctx)
+		if entmain.IsNotFound(err) || (err == nil && accountx.ID != snapshot.ID) {
+			rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		accountm := account2.NewAccount(accountx)
+		passkeyPolicy, err := accountm.PasskeyPolicy(ctx)
 		if err != nil {
 			log.Println(err)
 			return err
 		}
-	}
+		isTenantPasskeyEnrollmentRequired := passkeyPolicy.IsTenantPasskeyEnrollmentRequired()
 
-	isValid, err := accountm.AuthWithPasskeyPolicy(ctx, data.Password, passkeyPolicy)
-	if !isValid {
-		rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
-		return err
-	}
+		isSaaSModeEnabled := qq.infra.SystemConfig().IsSaaSModeEnabled()
+		if passkeyPolicy.IsPasswordSignInAllowed() {
+			// Checked before the password, so that the answer does not tell whether a password is
+			// correct that the account cannot use. Accounts with a passkey get that hint below.
+			err = ensureSignInMethodAllowed(ctx, accountx, SignInMethodPassword, isSaaSModeEnabled)
+			if err != nil {
+				log.Println(err)
+				return err
+			}
+		}
 
-	err = createAccountSession(
-		rw,
-		req,
-		ctx,
-		accountx,
-		SignInMethodPassword,
-		data.TemporarySession || isTenantPasskeyEnrollmentRequired,
-		isSaaSModeEnabled,
-		qq.infra.SystemConfig().AllowInsecureCookies(),
-	)
-	if err != nil {
-		log.Println(err)
-		return err
-	}
+		isValid, err := accountm.AuthWithPasskeyPolicy(ctx, attempt, passkeyPolicy)
+		if !isValid {
+			rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
+			return err
+		}
 
-	if isTenantPasskeyEnrollmentRequired {
-		rw.AddRenderables(widget.NewSnackbarf("Passkey setup is required by your organization. Register a passkey now."))
-	} else {
-		rw.AddRenderables(widget.NewSnackbarf("Signed in."))
-	}
-
-	// Authentication transition: reload with the newly committed Session cookie.
-	rw.Header().Set("HX-Redirect", route.Dashboard())
-
-	return nil
-}
-
-// refuseUnknownAccount answers like an existing account does to a wrong password, with the same
-// limit and after the same time. Otherwise the form would tell which emails have an account.
-func (qq *SignInCmd) refuseUnknownAccount(
-	rw httpx.ResponseWriter,
-	ctx ctxx.Context,
-	data *SignInCmdData,
-) error {
-	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("sign-in-unknown-email", normalizeRateLimitedEmail(data.Email)),
-		unknownEmailRateLimitWindow,
-		unknownEmailRateLimit,
-	) {
-		return e.NewHTTPErrorf(
-			http.StatusUnauthorized,
-			"Too many sign-in attempts. Please try again in 10 seconds.",
+		err = createAccountSession(
+			rw,
+			req,
+			ctx,
+			accountx,
+			SignInMethodPassword,
+			data.TemporarySession || isTenantPasskeyEnrollmentRequired,
+			isSaaSModeEnabled,
+			qq.infra.SystemConfig().AllowInsecureCookies(),
 		)
-	}
+		if err != nil {
+			log.Println(err)
+			return err
+		}
 
-	_, err := account2.NewAccount(&entmain.Account{}).IsAnyPasswordValid(ctx, data.Password)
-	if err != nil {
-		return err
-	}
-	rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
-	return nil
+		if isTenantPasskeyEnrollmentRequired {
+			rw.AddRenderables(widget.NewSnackbarf("Passkey setup is required by your organization. Register a passkey now."))
+		} else {
+			rw.AddRenderables(widget.NewSnackbarf("Signed in."))
+		}
+
+		// Authentication transition: reload with the newly committed Session cookie.
+		rw.Header().Set("HX-Redirect", route.Dashboard())
+
+		return nil
+	}, nil
 }

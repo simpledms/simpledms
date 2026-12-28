@@ -21,6 +21,20 @@ type WebAuthnChallengeCreate struct {
 	hooks    []Hook
 }
 
+// SetRegistrationSessionHash sets the "registration_session_hash" field.
+func (_c *WebAuthnChallengeCreate) SetRegistrationSessionHash(v string) *WebAuthnChallengeCreate {
+	_c.mutation.SetRegistrationSessionHash(v)
+	return _c
+}
+
+// SetNillableRegistrationSessionHash sets the "registration_session_hash" field if the given value is not nil.
+func (_c *WebAuthnChallengeCreate) SetNillableRegistrationSessionHash(v *string) *WebAuthnChallengeCreate {
+	if v != nil {
+		_c.SetRegistrationSessionHash(*v)
+	}
+	return _c
+}
+
 // SetChallengeID sets the "challenge_id" field.
 func (_c *WebAuthnChallengeCreate) SetChallengeID(v string) *WebAuthnChallengeCreate {
 	_c.mutation.SetChallengeID(v)
@@ -201,6 +215,10 @@ func (_c *WebAuthnChallengeCreate) createSpec() (*WebAuthnChallenge, *sqlgraph.C
 	if id, ok := _c.mutation.ID(); ok {
 		_node.ID = id
 		_spec.ID.Value = id
+	}
+	if value, ok := _c.mutation.RegistrationSessionHash(); ok {
+		_spec.SetField(webauthnchallenge.FieldRegistrationSessionHash, field.TypeString, value)
+		_node.RegistrationSessionHash = value
 	}
 	if value, ok := _c.mutation.ChallengeID(); ok {
 		_spec.SetField(webauthnchallenge.FieldChallengeID, field.TypeString, value)

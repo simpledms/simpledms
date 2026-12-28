@@ -33,6 +33,11 @@ func TestSavingAnSSOConnectionNeedsARecentSignIn(t *testing.T) {
 	if saved.Code != http.StatusForbidden {
 		t.Errorf("save: status = %d, want %d", saved.Code, http.StatusForbidden)
 	}
+	for _, endpoint := range []string{harness.actions.Dashboard.ToggleSSORequirementCmd.Endpoint(), harness.actions.Dashboard.SetSSOUserCreationCmd.Endpoint(), harness.actions.ManageTenantUsers.ResetSSOLinkCmd.Endpoint(), harness.actions.Dashboard.DeleteSSOConnectionCmd.Endpoint()} {
+		if got := organization.command(endpoint, nil).Code; got != http.StatusForbidden {
+			t.Errorf("%s returned %d", endpoint, got)
+		}
+	}
 	if got := organization.connection().Issuer; got != connection.Issuer {
 		t.Errorf("an old session changed the provider to %s", got)
 	}

@@ -45,7 +45,7 @@ func (qq *ClearTemporaryPasswordCmd) Handler(rw httpx.ResponseWriter, req *httpx
 		return e.NewHTTPErrorf(http.StatusUnauthorized, "You must be signed in to change your password.")
 	}
 
-	if err := ensureRecentSignInToRemoveSignInMethod(req, ctx.MainCtx(), qq.infra); err != nil {
+	if err := EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
 		return err
 	}
 

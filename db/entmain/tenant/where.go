@@ -93,6 +93,11 @@ func PublicID(v entx.CIText) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldPublicID, v))
 }
 
+// PurgeStartedAt applies equality check predicate on the "purge_started_at" field. It's identical to PurgeStartedAtEQ.
+func PurgeStartedAt(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldPurgeStartedAt, v))
+}
+
 // Name applies equality check predicate on the "name" field. It's identical to NameEQ.
 func Name(v string) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldName, v))
@@ -476,6 +481,56 @@ func PublicIDEqualFold(v entx.CIText) predicate.Tenant {
 func PublicIDContainsFold(v entx.CIText) predicate.Tenant {
 	vc := string(v)
 	return predicate.Tenant(sql.FieldContainsFold(FieldPublicID, vc))
+}
+
+// PurgeStartedAtEQ applies the EQ predicate on the "purge_started_at" field.
+func PurgeStartedAtEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldPurgeStartedAt, v))
+}
+
+// PurgeStartedAtNEQ applies the NEQ predicate on the "purge_started_at" field.
+func PurgeStartedAtNEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNEQ(FieldPurgeStartedAt, v))
+}
+
+// PurgeStartedAtIn applies the In predicate on the "purge_started_at" field.
+func PurgeStartedAtIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldIn(FieldPurgeStartedAt, vs...))
+}
+
+// PurgeStartedAtNotIn applies the NotIn predicate on the "purge_started_at" field.
+func PurgeStartedAtNotIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotIn(FieldPurgeStartedAt, vs...))
+}
+
+// PurgeStartedAtGT applies the GT predicate on the "purge_started_at" field.
+func PurgeStartedAtGT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGT(FieldPurgeStartedAt, v))
+}
+
+// PurgeStartedAtGTE applies the GTE predicate on the "purge_started_at" field.
+func PurgeStartedAtGTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGTE(FieldPurgeStartedAt, v))
+}
+
+// PurgeStartedAtLT applies the LT predicate on the "purge_started_at" field.
+func PurgeStartedAtLT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLT(FieldPurgeStartedAt, v))
+}
+
+// PurgeStartedAtLTE applies the LTE predicate on the "purge_started_at" field.
+func PurgeStartedAtLTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLTE(FieldPurgeStartedAt, v))
+}
+
+// PurgeStartedAtIsNil applies the IsNil predicate on the "purge_started_at" field.
+func PurgeStartedAtIsNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldIsNull(FieldPurgeStartedAt))
+}
+
+// PurgeStartedAtNotNil applies the NotNil predicate on the "purge_started_at" field.
+func PurgeStartedAtNotNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotNull(FieldPurgeStartedAt))
 }
 
 // NameEQ applies the EQ predicate on the "name" field.

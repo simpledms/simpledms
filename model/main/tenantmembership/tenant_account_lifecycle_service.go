@@ -2,6 +2,7 @@ package tenantmembership
 
 import (
 	"context"
+	"time"
 
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
@@ -16,7 +17,7 @@ func RemoveAccountFromTenant(
 	tenantID int64,
 	accountID int64,
 ) (*RemoveAccountFromTenantResult, error) {
-	return removeAccountFromTenant(ctx, ctx, tenantID, accountID)
+	return removeAccountFromTenant(ctx, ctx, tenantID, accountID, time.Now())
 }
 
 // RemoveAccountsFromDeletedTenant removes every account from a tenant that was just deleted.
@@ -25,7 +26,7 @@ func RemoveAccountFromTenant(
 // The Account policy hides the members of a deleted tenant, also from platform admins.
 // Only the account lookups and updates therefore run with a privacy bypass; the bypass never
 // becomes a request context, see docs/invariants/privacy_bypass_scope.md.
-func RemoveAccountsFromDeletedTenant(ctx ctxx.Context, tenantID int64) error {
+func RemoveAccountsFromDeletedTenant(ctx ctxx.Context, tenantID int64, deletedAt time.Time) error {
 	repository := NewEntAccountLifecycleRepository()
 
 	assignments, err := repository.TenantAccountAssignmentsByTenant(ctx, tenantID)
@@ -35,7 +36,7 @@ func RemoveAccountsFromDeletedTenant(ctx ctxx.Context, tenantID int64) error {
 
 	accountCtx := privacy.DecisionContext(ctx, privacy.Allow)
 	for _, assignment := range assignments {
-		_, err = removeAccountFromTenant(ctx, accountCtx, tenantID, assignment.AccountID)
+		_, err = removeAccountFromTenant(ctx, accountCtx, tenantID, assignment.AccountID, deletedAt)
 		if err != nil {
 			return err
 		}
@@ -49,7 +50,7 @@ func removeAccountFromTenant(
 	ctx ctxx.Context,
 	accountCtx context.Context,
 	tenantID int64,
-	accountID int64,
+	accountID int64, deletedAt time.Time,
 ) (*RemoveAccountFromTenantResult, error) {
 	repository := NewEntAccountLifecycleRepository()
 
@@ -64,7 +65,7 @@ func removeAccountFromTenant(
 	membership := NewTenantMembership(assignment)
 
 	if membership.IsOwningTenant() {
-		err = softDeleteOwningAccount(ctx, accountCtx, repository, accountID)
+		err = softDeleteOwningAccount(ctx, accountCtx, repository, accountID, deletedAt)
 		if err != nil {
 			return nil, err
 		}
@@ -100,7 +101,7 @@ func softDeleteOwningAccount(
 	ctx ctxx.Context,
 	accountCtx context.Context,
 	repository *EntAccountLifecycleRepository,
-	accountID int64,
+	accountID int64, deletedAt time.Time,
 ) error {
 	accountx, err := repository.ActiveAccountByID(accountCtx, ctx.MainCtx().MainTx, accountID)
 	if err != nil {
@@ -112,7 +113,7 @@ func softDeleteOwningAccount(
 	}
 
 	accountm := account2.NewAccount(accountx)
-	accountm.UnsafeDelete(accountCtx, ctx.MainCtx().MainTx, ctx.MainCtx().Account.ID)
+	accountm.UnsafeDelete(accountCtx, ctx.MainCtx().MainTx, ctx.MainCtx().Account.ID, deletedAt)
 
 	err = accountm.RemoveAllTenantAssignments(ctx)
 	if err != nil {

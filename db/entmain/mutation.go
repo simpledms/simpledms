@@ -3627,6 +3627,8 @@ type MailMutation struct {
 	last_tried_at   *time.Time
 	retry_count     *int
 	addretry_count  *int
+	tenant_id       *int64
+	addtenant_id    *int64
 	clearedFields   map[string]struct{}
 	creator         *int64
 	clearedcreator  bool
@@ -4211,6 +4213,76 @@ func (m *MailMutation) ResetReceiverID() {
 	m.receiver = nil
 }
 
+// SetTenantID sets the "tenant_id" field.
+func (m *MailMutation) SetTenantID(i int64) {
+	m.tenant_id = &i
+	m.addtenant_id = nil
+}
+
+// TenantID returns the value of the "tenant_id" field in the mutation.
+func (m *MailMutation) TenantID() (r int64, exists bool) {
+	v := m.tenant_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldTenantID returns the old "tenant_id" field's value of the Mail entity.
+// If the Mail object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *MailMutation) OldTenantID(ctx context.Context) (v int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldTenantID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldTenantID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldTenantID: %w", err)
+	}
+	return oldValue.TenantID, nil
+}
+
+// AddTenantID adds i to the "tenant_id" field.
+func (m *MailMutation) AddTenantID(i int64) {
+	if m.addtenant_id != nil {
+		*m.addtenant_id += i
+	} else {
+		m.addtenant_id = &i
+	}
+}
+
+// AddedTenantID returns the value that was added to the "tenant_id" field in this mutation.
+func (m *MailMutation) AddedTenantID() (r int64, exists bool) {
+	v := m.addtenant_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ClearTenantID clears the value of the "tenant_id" field.
+func (m *MailMutation) ClearTenantID() {
+	m.tenant_id = nil
+	m.addtenant_id = nil
+	m.clearedFields[mail.FieldTenantID] = struct{}{}
+}
+
+// TenantIDCleared returns if the "tenant_id" field was cleared in this mutation.
+func (m *MailMutation) TenantIDCleared() bool {
+	_, ok := m.clearedFields[mail.FieldTenantID]
+	return ok
+}
+
+// ResetTenantID resets all changes to the "tenant_id" field.
+func (m *MailMutation) ResetTenantID() {
+	m.tenant_id = nil
+	m.addtenant_id = nil
+	delete(m.clearedFields, mail.FieldTenantID)
+}
+
 // SetCreatorID sets the "creator" edge to the Account entity by id.
 func (m *MailMutation) SetCreatorID(id int64) {
 	m.creator = &id
@@ -4352,7 +4424,7 @@ func (m *MailMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *MailMutation) Fields() []string {
-	fields := make([]string, 0, 11)
+	fields := make([]string, 0, 12)
 	if m.created_at != nil {
 		fields = append(fields, mail.FieldCreatedAt)
 	}
@@ -4386,6 +4458,9 @@ func (m *MailMutation) Fields() []string {
 	if m.receiver != nil {
 		fields = append(fields, mail.FieldReceiverID)
 	}
+	if m.tenant_id != nil {
+		fields = append(fields, mail.FieldTenantID)
+	}
 	return fields
 }
 
@@ -4416,6 +4491,8 @@ func (m *MailMutation) Field(name string) (ent.Value, bool) {
 		return m.RetryCount()
 	case mail.FieldReceiverID:
 		return m.ReceiverID()
+	case mail.FieldTenantID:
+		return m.TenantID()
 	}
 	return nil, false
 }
@@ -4447,6 +4524,8 @@ func (m *MailMutation) OldField(ctx context.Context, name string) (ent.Value, er
 		return m.OldRetryCount(ctx)
 	case mail.FieldReceiverID:
 		return m.OldReceiverID(ctx)
+	case mail.FieldTenantID:
+		return m.OldTenantID(ctx)
 	}
 	return nil, fmt.Errorf("unknown Mail field %s", name)
 }
@@ -4533,6 +4612,13 @@ func (m *MailMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetReceiverID(v)
 		return nil
+	case mail.FieldTenantID:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetTenantID(v)
+		return nil
 	}
 	return fmt.Errorf("unknown Mail field %s", name)
 }
@@ -4544,6 +4630,9 @@ func (m *MailMutation) AddedFields() []string {
 	if m.addretry_count != nil {
 		fields = append(fields, mail.FieldRetryCount)
 	}
+	if m.addtenant_id != nil {
+		fields = append(fields, mail.FieldTenantID)
+	}
 	return fields
 }
 
@@ -4554,6 +4643,8 @@ func (m *MailMutation) AddedField(name string) (ent.Value, bool) {
 	switch name {
 	case mail.FieldRetryCount:
 		return m.AddedRetryCount()
+	case mail.FieldTenantID:
+		return m.AddedTenantID()
 	}
 	return nil, false
 }
@@ -4569,6 +4660,13 @@ func (m *MailMutation) AddField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.AddRetryCount(v)
+		return nil
+	case mail.FieldTenantID:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddTenantID(v)
 		return nil
 	}
 	return fmt.Errorf("unknown Mail numeric field %s", name)
@@ -4589,6 +4687,9 @@ func (m *MailMutation) ClearedFields() []string {
 	}
 	if m.FieldCleared(mail.FieldSentAt) {
 		fields = append(fields, mail.FieldSentAt)
+	}
+	if m.FieldCleared(mail.FieldTenantID) {
+		fields = append(fields, mail.FieldTenantID)
 	}
 	return fields
 }
@@ -4615,6 +4716,9 @@ func (m *MailMutation) ClearField(name string) error {
 		return nil
 	case mail.FieldSentAt:
 		m.ClearSentAt()
+		return nil
+	case mail.FieldTenantID:
+		m.ClearTenantID()
 		return nil
 	}
 	return fmt.Errorf("unknown Mail nullable field %s", name)
@@ -4656,6 +4760,9 @@ func (m *MailMutation) ResetField(name string) error {
 		return nil
 	case mail.FieldReceiverID:
 		m.ResetReceiverID()
+		return nil
+	case mail.FieldTenantID:
+		m.ResetTenantID()
 		return nil
 	}
 	return fmt.Errorf("unknown Mail field %s", name)
@@ -13856,6 +13963,7 @@ type TenantMutation struct {
 	updated_at                      *time.Time
 	deleted_at                      *time.Time
 	public_id                       *entx.CIText
+	purge_started_at                *time.Time
 	name                            *string
 	first_name                      *string
 	last_name                       *string
@@ -14304,6 +14412,55 @@ func (m *TenantMutation) OldPublicID(ctx context.Context) (v entx.CIText, err er
 // ResetPublicID resets all changes to the "public_id" field.
 func (m *TenantMutation) ResetPublicID() {
 	m.public_id = nil
+}
+
+// SetPurgeStartedAt sets the "purge_started_at" field.
+func (m *TenantMutation) SetPurgeStartedAt(t time.Time) {
+	m.purge_started_at = &t
+}
+
+// PurgeStartedAt returns the value of the "purge_started_at" field in the mutation.
+func (m *TenantMutation) PurgeStartedAt() (r time.Time, exists bool) {
+	v := m.purge_started_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldPurgeStartedAt returns the old "purge_started_at" field's value of the Tenant entity.
+// If the Tenant object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TenantMutation) OldPurgeStartedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldPurgeStartedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldPurgeStartedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldPurgeStartedAt: %w", err)
+	}
+	return oldValue.PurgeStartedAt, nil
+}
+
+// ClearPurgeStartedAt clears the value of the "purge_started_at" field.
+func (m *TenantMutation) ClearPurgeStartedAt() {
+	m.purge_started_at = nil
+	m.clearedFields[tenant.FieldPurgeStartedAt] = struct{}{}
+}
+
+// PurgeStartedAtCleared returns if the "purge_started_at" field was cleared in this mutation.
+func (m *TenantMutation) PurgeStartedAtCleared() bool {
+	_, ok := m.clearedFields[tenant.FieldPurgeStartedAt]
+	return ok
+}
+
+// ResetPurgeStartedAt resets all changes to the "purge_started_at" field.
+func (m *TenantMutation) ResetPurgeStartedAt() {
+	m.purge_started_at = nil
+	delete(m.clearedFields, tenant.FieldPurgeStartedAt)
 }
 
 // SetName sets the "name" field.
@@ -15462,7 +15619,7 @@ func (m *TenantMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TenantMutation) Fields() []string {
-	fields := make([]string, 0, 28)
+	fields := make([]string, 0, 29)
 	if m.created_at != nil {
 		fields = append(fields, tenant.FieldCreatedAt)
 	}
@@ -15483,6 +15640,9 @@ func (m *TenantMutation) Fields() []string {
 	}
 	if m.public_id != nil {
 		fields = append(fields, tenant.FieldPublicID)
+	}
+	if m.purge_started_at != nil {
+		fields = append(fields, tenant.FieldPurgeStartedAt)
 	}
 	if m.name != nil {
 		fields = append(fields, tenant.FieldName)
@@ -15569,6 +15729,8 @@ func (m *TenantMutation) Field(name string) (ent.Value, bool) {
 		return m.DeletedAt()
 	case tenant.FieldPublicID:
 		return m.PublicID()
+	case tenant.FieldPurgeStartedAt:
+		return m.PurgeStartedAt()
 	case tenant.FieldName:
 		return m.Name()
 	case tenant.FieldFirstName:
@@ -15634,6 +15796,8 @@ func (m *TenantMutation) OldField(ctx context.Context, name string) (ent.Value, 
 		return m.OldDeletedAt(ctx)
 	case tenant.FieldPublicID:
 		return m.OldPublicID(ctx)
+	case tenant.FieldPurgeStartedAt:
+		return m.OldPurgeStartedAt(ctx)
 	case tenant.FieldName:
 		return m.OldName(ctx)
 	case tenant.FieldFirstName:
@@ -15733,6 +15897,13 @@ func (m *TenantMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetPublicID(v)
+		return nil
+	case tenant.FieldPurgeStartedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetPurgeStartedAt(v)
 		return nil
 	case tenant.FieldName:
 		v, ok := value.(string)
@@ -15938,6 +16109,9 @@ func (m *TenantMutation) ClearedFields() []string {
 	if m.FieldCleared(tenant.FieldDeletedAt) {
 		fields = append(fields, tenant.FieldDeletedAt)
 	}
+	if m.FieldCleared(tenant.FieldPurgeStartedAt) {
+		fields = append(fields, tenant.FieldPurgeStartedAt)
+	}
 	if m.FieldCleared(tenant.FieldInvoiceChargesAcceptedAt) {
 		fields = append(fields, tenant.FieldInvoiceChargesAcceptedAt)
 	}
@@ -15981,6 +16155,9 @@ func (m *TenantMutation) ClearField(name string) error {
 		return nil
 	case tenant.FieldDeletedAt:
 		m.ClearDeletedAt()
+		return nil
+	case tenant.FieldPurgeStartedAt:
+		m.ClearPurgeStartedAt()
 		return nil
 	case tenant.FieldInvoiceChargesAcceptedAt:
 		m.ClearInvoiceChargesAcceptedAt()
@@ -16028,6 +16205,9 @@ func (m *TenantMutation) ResetField(name string) error {
 		return nil
 	case tenant.FieldPublicID:
 		m.ResetPublicID()
+		return nil
+	case tenant.FieldPurgeStartedAt:
+		m.ResetPurgeStartedAt()
 		return nil
 	case tenant.FieldName:
 		m.ResetName()
@@ -17434,22 +17614,23 @@ func (m *TenantAccountAssignmentMutation) ResetEdge(name string) error {
 // WebAuthnChallengeMutation represents an operation that mutates the WebAuthnChallenge nodes in the graph.
 type WebAuthnChallengeMutation struct {
 	config
-	op                Op
-	typ               string
-	id                *int64
-	challenge_id      *string
-	client_key        *string
-	ceremony          *string
-	session_data_json *[]byte
-	expires_at        *time.Time
-	used_at           *time.Time
-	created_at        *time.Time
-	clearedFields     map[string]struct{}
-	account           *int64
-	clearedaccount    bool
-	done              bool
-	oldValue          func(context.Context) (*WebAuthnChallenge, error)
-	predicates        []predicate.WebAuthnChallenge
+	op                        Op
+	typ                       string
+	id                        *int64
+	registration_session_hash *string
+	challenge_id              *string
+	client_key                *string
+	ceremony                  *string
+	session_data_json         *[]byte
+	expires_at                *time.Time
+	used_at                   *time.Time
+	created_at                *time.Time
+	clearedFields             map[string]struct{}
+	account                   *int64
+	clearedaccount            bool
+	done                      bool
+	oldValue                  func(context.Context) (*WebAuthnChallenge, error)
+	predicates                []predicate.WebAuthnChallenge
 }
 
 var _ ent.Mutation = (*WebAuthnChallengeMutation)(nil)
@@ -17554,6 +17735,55 @@ func (m *WebAuthnChallengeMutation) IDs(ctx context.Context) ([]int64, error) {
 	default:
 		return nil, fmt.Errorf("IDs is not allowed on %s operations", m.op)
 	}
+}
+
+// SetRegistrationSessionHash sets the "registration_session_hash" field.
+func (m *WebAuthnChallengeMutation) SetRegistrationSessionHash(s string) {
+	m.registration_session_hash = &s
+}
+
+// RegistrationSessionHash returns the value of the "registration_session_hash" field in the mutation.
+func (m *WebAuthnChallengeMutation) RegistrationSessionHash() (r string, exists bool) {
+	v := m.registration_session_hash
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldRegistrationSessionHash returns the old "registration_session_hash" field's value of the WebAuthnChallenge entity.
+// If the WebAuthnChallenge object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *WebAuthnChallengeMutation) OldRegistrationSessionHash(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldRegistrationSessionHash is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldRegistrationSessionHash requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldRegistrationSessionHash: %w", err)
+	}
+	return oldValue.RegistrationSessionHash, nil
+}
+
+// ClearRegistrationSessionHash clears the value of the "registration_session_hash" field.
+func (m *WebAuthnChallengeMutation) ClearRegistrationSessionHash() {
+	m.registration_session_hash = nil
+	m.clearedFields[webauthnchallenge.FieldRegistrationSessionHash] = struct{}{}
+}
+
+// RegistrationSessionHashCleared returns if the "registration_session_hash" field was cleared in this mutation.
+func (m *WebAuthnChallengeMutation) RegistrationSessionHashCleared() bool {
+	_, ok := m.clearedFields[webauthnchallenge.FieldRegistrationSessionHash]
+	return ok
+}
+
+// ResetRegistrationSessionHash resets all changes to the "registration_session_hash" field.
+func (m *WebAuthnChallengeMutation) ResetRegistrationSessionHash() {
+	m.registration_session_hash = nil
+	delete(m.clearedFields, webauthnchallenge.FieldRegistrationSessionHash)
 }
 
 // SetChallengeID sets the "challenge_id" field.
@@ -17944,7 +18174,10 @@ func (m *WebAuthnChallengeMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *WebAuthnChallengeMutation) Fields() []string {
-	fields := make([]string, 0, 8)
+	fields := make([]string, 0, 9)
+	if m.registration_session_hash != nil {
+		fields = append(fields, webauthnchallenge.FieldRegistrationSessionHash)
+	}
 	if m.challenge_id != nil {
 		fields = append(fields, webauthnchallenge.FieldChallengeID)
 	}
@@ -17977,6 +18210,8 @@ func (m *WebAuthnChallengeMutation) Fields() []string {
 // schema.
 func (m *WebAuthnChallengeMutation) Field(name string) (ent.Value, bool) {
 	switch name {
+	case webauthnchallenge.FieldRegistrationSessionHash:
+		return m.RegistrationSessionHash()
 	case webauthnchallenge.FieldChallengeID:
 		return m.ChallengeID()
 	case webauthnchallenge.FieldAccountID:
@@ -18002,6 +18237,8 @@ func (m *WebAuthnChallengeMutation) Field(name string) (ent.Value, bool) {
 // database failed.
 func (m *WebAuthnChallengeMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
+	case webauthnchallenge.FieldRegistrationSessionHash:
+		return m.OldRegistrationSessionHash(ctx)
 	case webauthnchallenge.FieldChallengeID:
 		return m.OldChallengeID(ctx)
 	case webauthnchallenge.FieldAccountID:
@@ -18027,6 +18264,13 @@ func (m *WebAuthnChallengeMutation) OldField(ctx context.Context, name string) (
 // type.
 func (m *WebAuthnChallengeMutation) SetField(name string, value ent.Value) error {
 	switch name {
+	case webauthnchallenge.FieldRegistrationSessionHash:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetRegistrationSessionHash(v)
+		return nil
 	case webauthnchallenge.FieldChallengeID:
 		v, ok := value.(string)
 		if !ok {
@@ -18116,6 +18360,9 @@ func (m *WebAuthnChallengeMutation) AddField(name string, value ent.Value) error
 // mutation.
 func (m *WebAuthnChallengeMutation) ClearedFields() []string {
 	var fields []string
+	if m.FieldCleared(webauthnchallenge.FieldRegistrationSessionHash) {
+		fields = append(fields, webauthnchallenge.FieldRegistrationSessionHash)
+	}
 	if m.FieldCleared(webauthnchallenge.FieldAccountID) {
 		fields = append(fields, webauthnchallenge.FieldAccountID)
 	}
@@ -18139,6 +18386,9 @@ func (m *WebAuthnChallengeMutation) FieldCleared(name string) bool {
 // error if the field is not defined in the schema.
 func (m *WebAuthnChallengeMutation) ClearField(name string) error {
 	switch name {
+	case webauthnchallenge.FieldRegistrationSessionHash:
+		m.ClearRegistrationSessionHash()
+		return nil
 	case webauthnchallenge.FieldAccountID:
 		m.ClearAccountID()
 		return nil
@@ -18156,6 +18406,9 @@ func (m *WebAuthnChallengeMutation) ClearField(name string) error {
 // It returns an error if the field is not defined in the schema.
 func (m *WebAuthnChallengeMutation) ResetField(name string) error {
 	switch name {
+	case webauthnchallenge.FieldRegistrationSessionHash:
+		m.ResetRegistrationSessionHash()
+		return nil
 	case webauthnchallenge.FieldChallengeID:
 		m.ResetChallengeID()
 		return nil

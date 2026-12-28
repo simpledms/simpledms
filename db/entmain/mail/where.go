@@ -110,6 +110,11 @@ func ReceiverID(v int64) predicate.Mail {
 	return predicate.Mail(sql.FieldEQ(FieldReceiverID, v))
 }
 
+// TenantID applies equality check predicate on the "tenant_id" field. It's identical to TenantIDEQ.
+func TenantID(v int64) predicate.Mail {
+	return predicate.Mail(sql.FieldEQ(FieldTenantID, v))
+}
+
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.
 func CreatedAtEQ(v time.Time) predicate.Mail {
 	return predicate.Mail(sql.FieldEQ(FieldCreatedAt, v))
@@ -603,6 +608,56 @@ func ReceiverIDIn(vs ...int64) predicate.Mail {
 // ReceiverIDNotIn applies the NotIn predicate on the "receiver_id" field.
 func ReceiverIDNotIn(vs ...int64) predicate.Mail {
 	return predicate.Mail(sql.FieldNotIn(FieldReceiverID, vs...))
+}
+
+// TenantIDEQ applies the EQ predicate on the "tenant_id" field.
+func TenantIDEQ(v int64) predicate.Mail {
+	return predicate.Mail(sql.FieldEQ(FieldTenantID, v))
+}
+
+// TenantIDNEQ applies the NEQ predicate on the "tenant_id" field.
+func TenantIDNEQ(v int64) predicate.Mail {
+	return predicate.Mail(sql.FieldNEQ(FieldTenantID, v))
+}
+
+// TenantIDIn applies the In predicate on the "tenant_id" field.
+func TenantIDIn(vs ...int64) predicate.Mail {
+	return predicate.Mail(sql.FieldIn(FieldTenantID, vs...))
+}
+
+// TenantIDNotIn applies the NotIn predicate on the "tenant_id" field.
+func TenantIDNotIn(vs ...int64) predicate.Mail {
+	return predicate.Mail(sql.FieldNotIn(FieldTenantID, vs...))
+}
+
+// TenantIDGT applies the GT predicate on the "tenant_id" field.
+func TenantIDGT(v int64) predicate.Mail {
+	return predicate.Mail(sql.FieldGT(FieldTenantID, v))
+}
+
+// TenantIDGTE applies the GTE predicate on the "tenant_id" field.
+func TenantIDGTE(v int64) predicate.Mail {
+	return predicate.Mail(sql.FieldGTE(FieldTenantID, v))
+}
+
+// TenantIDLT applies the LT predicate on the "tenant_id" field.
+func TenantIDLT(v int64) predicate.Mail {
+	return predicate.Mail(sql.FieldLT(FieldTenantID, v))
+}
+
+// TenantIDLTE applies the LTE predicate on the "tenant_id" field.
+func TenantIDLTE(v int64) predicate.Mail {
+	return predicate.Mail(sql.FieldLTE(FieldTenantID, v))
+}
+
+// TenantIDIsNil applies the IsNil predicate on the "tenant_id" field.
+func TenantIDIsNil() predicate.Mail {
+	return predicate.Mail(sql.FieldIsNull(FieldTenantID))
+}
+
+// TenantIDNotNil applies the NotNil predicate on the "tenant_id" field.
+func TenantIDNotNil() predicate.Mail {
+	return predicate.Mail(sql.FieldNotNull(FieldTenantID))
 }
 
 // HasCreator applies the HasEdge predicate on the "creator" edge.

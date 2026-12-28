@@ -83,7 +83,7 @@ func (qq *CredentialService) CreateOwnerCredential(
 	if err != nil {
 		return nil, credentialConstraintError(err)
 	}
-	mailer.NewMailer().CredentialCreated(
+	mailer.NewTenantMailer(ctx.Tenant.ID).CredentialCreated(
 		ctx,
 		ctx.Account,
 		"WebDAV",

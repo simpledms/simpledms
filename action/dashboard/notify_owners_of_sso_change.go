@@ -25,7 +25,7 @@ func notifyOwnersOfSSOChange(infra *common.Infra, ctx ctxx.Context, change *widg
 		settingsURL = infra.SystemConfig().AbsoluteURL(route.OrganizationSettings(tenantx.PublicID.String()))
 	}
 	for _, ownerx := range owners {
-		mailer.NewMailer().SSOConnectionChanged(ctx, ownerx, change, settingsURL)
+		mailer.NewTenantMailer(tenantx.ID).SSOConnectionChanged(ctx, ownerx, change, settingsURL)
 	}
 	return nil
 }

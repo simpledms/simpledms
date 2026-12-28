@@ -87,10 +87,8 @@ func (qq *DeletePasskeyCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 		)
 	}
 
-	if passkeyCount <= 1 {
-		if err := ensureRecentSignInToRemoveSignInMethod(req, mainCtx, qq.infra); err != nil {
-			return err
-		}
+	if err := EnsureRecentSignIn(req, mainCtx); err != nil {
+		return err
 	}
 
 	mainCtx.MainTx.PasskeyCredential.DeleteOneID(credentialx.ID).ExecX(mainCtx)

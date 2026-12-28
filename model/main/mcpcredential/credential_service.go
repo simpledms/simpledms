@@ -78,7 +78,7 @@ func (qq *CredentialService) Create(
 		log.Println(err)
 		return "", err
 	}
-	mailer.NewMailer().CredentialCreated(
+	mailer.NewTenantMailer(spaceCtx.Tenant.ID).CredentialCreated(
 		ctx,
 		ctx.Account,
 		"MCP",

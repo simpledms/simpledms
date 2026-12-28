@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/simpledms/simpledms/action/auth"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -52,6 +53,9 @@ func (qq *SetSSOUserCreationCmd) Data(emailDomains []string) *SetSSOUserCreation
 
 func (qq *SetSSOUserCreationCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	if err := autil.RequireTenantOwner(ctx); err != nil {
+		return err
+	}
+	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
 		return err
 	}
 	// Only the form requires an email domain. "Turn off" sends none.

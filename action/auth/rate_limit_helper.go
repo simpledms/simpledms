@@ -14,9 +14,6 @@ import (
 const (
 	signInRateLimitWindow       = time.Minute
 	signInRateLimitPerIP        = 20
-	signInRateLimitPerEmail     = 8
-	unknownEmailRateLimitWindow = 10 * time.Second
-	unknownEmailRateLimit       = 1
 	changePasswordRateLimit     = 5
 	backupCodeRateLimitWindow   = 10 * time.Second
 	backupCodeRateLimitPerEmail = 1

@@ -14,6 +14,8 @@ const (
 	Label = "web_authn_challenge"
 	// FieldID holds the string denoting the id field in the database.
 	FieldID = "id"
+	// FieldRegistrationSessionHash holds the string denoting the registration_session_hash field in the database.
+	FieldRegistrationSessionHash = "registration_session_hash"
 	// FieldChallengeID holds the string denoting the challenge_id field in the database.
 	FieldChallengeID = "challenge_id"
 	// FieldAccountID holds the string denoting the account_id field in the database.
@@ -46,6 +48,7 @@ const (
 // Columns holds all SQL columns for webauthnchallenge fields.
 var Columns = []string{
 	FieldID,
+	FieldRegistrationSessionHash,
 	FieldChallengeID,
 	FieldAccountID,
 	FieldClientKey,
@@ -77,6 +80,11 @@ type OrderOption func(*sql.Selector)
 // ByID orders the results by the id field.
 func ByID(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldID, opts...).ToFunc()
+}
+
+// ByRegistrationSessionHash orders the results by the registration_session_hash field.
+func ByRegistrationSessionHash(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldRegistrationSessionHash, opts...).ToFunc()
 }
 
 // ByChallengeID orders the results by the challenge_id field.

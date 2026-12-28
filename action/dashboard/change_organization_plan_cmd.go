@@ -89,7 +89,7 @@ func (qq *ChangeOrganizationPlanCmd) Handler(rw httpx.ResponseWriter, req *httpx
 
 	// Both mails are queued in the transaction of the change, so none is sent without it.
 	owner := mainCtx.Account
-	mailx := mailer.NewMailer()
+	mailx := mailer.NewTenantMailer(tenantx.ID)
 	mailx.OrganizationPlanChanged(
 		ctx, owner, tenantx.Name, previousPlan, targetPlan, owner.Email.String(),
 	)

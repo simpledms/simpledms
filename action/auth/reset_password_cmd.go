@@ -14,7 +14,7 @@ import (
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/mailer"
 	"github.com/simpledms/simpledms/model/main/sso"
-	"github.com/simpledms/simpledms/util/accountutil"
+
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -63,13 +63,21 @@ func (qq *ResetPasswordCmd) Handler(
 	req *httpx.Request,
 	ctx ctxx.Context,
 ) error {
+	return autil.RunPrepared(qq, rw, req, ctx)
+}
+
+func (qq *ResetPasswordCmd) PrepareWrite(
+	rw httpx.ResponseWriter,
+	req *httpx.Request,
+	ctx ctxx.Context,
+) (autil.PreparedWrite, error) {
 	data, err := autil.FormData[ResetPasswordCmdData](rw, req, ctx)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if !qq.infra.SystemConfig().CanSendMails() {
 		// Nobody would get the new password, and a temporary one that still works would be replaced.
-		return e.NewHTTPErrorf(
+		return nil, e.NewHTTPErrorf(
 			http.StatusBadRequest,
 			"Passwords cannot be reset because this server does not send emails. Please contact your administrator.",
 		)
@@ -79,7 +87,7 @@ func (qq *ResetPasswordCmd) Handler(
 		resetRateLimitWindow,
 		resetRateLimitPerIP,
 	) {
-		return e.NewHTTPErrorf(
+		return nil, e.NewHTTPErrorf(
 			http.StatusTooManyRequests,
 			"Too many password reset requests. Please try again in 10 minutes.",
 		)
@@ -89,54 +97,51 @@ func (qq *ResetPasswordCmd) Handler(
 		resetRateLimitWindow,
 		resetRateLimitPerEmail,
 	) {
-		return e.NewHTTPErrorf(
+		return nil, e.NewHTTPErrorf(
 			http.StatusTooManyRequests,
 			"Too many password reset requests. Please try again in 10 minutes.",
 		)
 	}
 
-	isSent, err := qq.sendTemporaryPassword(ctx, data.Email)
+	// Generate a password for every address before acquiring the writer.
+	password, err := account2.NewTemporaryPassword()
 	if err != nil {
-		return err
+		return nil, err
 	}
-	if !isSent {
-		// Takes as long as setting a temporary password. Otherwise the form would tell which emails
-		// have an account with a password.
-		accountutil.PasswordHash(data.Email, "")
-	}
-	rw.AddRenderables(widget.NewSnackbarf(
-		"If an account with this email exists, a new temporary password was sent.",
-	))
-
-	return nil
+	return func(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+		if err := qq.sendTemporaryPassword(ctx, data.Email, password); err != nil {
+			return err
+		}
+		rw.AddRenderables(widget.NewSnackbarf("If an account with this email exists, a new temporary password was sent."))
+		return nil
+	}, nil
 }
 
-// sendTemporaryPassword reports whether an account with the email exists and can use a password.
-func (qq *ResetPasswordCmd) sendTemporaryPassword(ctx ctxx.Context, email string) (bool, error) {
+func (qq *ResetPasswordCmd) sendTemporaryPassword(ctx ctxx.Context, email string, password *account2.TemporaryPassword) error {
 	accountx, err := ctx.VisitorCtx().MainTx.Account.Query().Where(account.Email(entx.NewCIText(email))).Only(ctx)
 	if err != nil {
 		if entmain.IsNotFound(err) {
-			return false, nil
+			return nil
 		}
 
 		log.Println(err)
-		return false, err
+		return err
 	}
 
 	requirement, err := qq.connectionService.Requirement(ctx, ctx.VisitorCtx().MainTx, accountx.ID)
 	if err != nil {
-		return false, err
+		return err
 	}
 	if requirement.IsSSORequired && CanUseSSO(accountx, qq.infra.SystemConfig().IsSaaSModeEnabled()) {
-		return false, nil
+		return nil
 	}
 
 	accountm := account2.NewAccount(accountx)
 
-	newPassword, expiresAt, err := accountm.GenerateTemporaryPassword(ctx)
+	newPassword, expiresAt, err := accountm.InstallTemporaryPassword(ctx, password)
 	if err != nil {
 		log.Println(err)
-		return false, err
+		return err
 	}
 
 	mailer.NewMailer().ResetPassword(
@@ -146,5 +151,5 @@ func (qq *ResetPasswordCmd) sendTemporaryPassword(ctx ctxx.Context, email string
 		expiresAt,
 		qq.infra.SystemConfig().AbsoluteURL("/"),
 	)
-	return true, nil
+	return nil
 }

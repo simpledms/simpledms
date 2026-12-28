@@ -5,7 +5,6 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
@@ -118,20 +117,6 @@ func ensureRecentSignInForPasskeys(req *httpx.Request, ctx *ctxx.MainContext) er
 	return EnsureRecentSignIn(req, ctx)
 }
 
-// ensureRecentSignInToRemoveSignInMethod is for removing a passkey or a temporary password. It applies
-// only to accounts that could not get back in, because they have no password and SimpleDMS cannot mail
-// them a new one. Where it can, whoever lost their passkey and backup codes needs to remove the passkey.
-func ensureRecentSignInToRemoveSignInMethod(
-	req *httpx.Request,
-	ctx *ctxx.MainContext,
-	infra *common.Infra,
-) error {
-	if account.NewAccount(ctx.Account).HasPassword() || infra.SystemConfig().CanSendMails() {
-		return nil
-	}
-	return ensureRecentSignInForPasskeys(req, ctx)
-}
-
 // EnsureRecentSignIn keeps somebody with a stolen session from adding a way to sign in. With a
 // passkey, for example, they would sign the owner of the account out and turn the password off.
 func EnsureRecentSignIn(req *httpx.Request, ctx *ctxx.MainContext) error {
@@ -142,6 +127,7 @@ func EnsureRecentSignIn(req *httpx.Request, ctx *ctxx.MainContext) error {
 	isRecent, err := ctx.MainTx.Session.Query().
 		Where(
 			session.Value(sessionmodel.HashValue(sessionValue)),
+			session.AccountID(ctx.Account.ID),
 			session.CreatedAtGT(time.Now().Add(-recentSignInWindow)),
 		).
 		Exist(ctx)

@@ -151,6 +151,20 @@ func (_c *MailCreate) SetReceiverID(v int64) *MailCreate {
 	return _c
 }
 
+// SetTenantID sets the "tenant_id" field.
+func (_c *MailCreate) SetTenantID(v int64) *MailCreate {
+	_c.mutation.SetTenantID(v)
+	return _c
+}
+
+// SetNillableTenantID sets the "tenant_id" field if the given value is not nil.
+func (_c *MailCreate) SetNillableTenantID(v *int64) *MailCreate {
+	if v != nil {
+		_c.SetTenantID(*v)
+	}
+	return _c
+}
+
 // SetID sets the "id" field.
 func (_c *MailCreate) SetID(v int64) *MailCreate {
 	_c.mutation.SetID(v)
@@ -342,6 +356,10 @@ func (_c *MailCreate) createSpec() (*Mail, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.RetryCount(); ok {
 		_spec.SetField(mail.FieldRetryCount, field.TypeInt, value)
 		_node.RetryCount = value
+	}
+	if value, ok := _c.mutation.TenantID(); ok {
+		_spec.SetField(mail.FieldTenantID, field.TypeInt64, value)
+		_node.TenantID = value
 	}
 	if nodes := _c.mutation.CreatorIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{

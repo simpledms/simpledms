@@ -18,6 +18,8 @@ type WebAuthnChallenge struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID int64 `json:"id,omitempty"`
+	// RegistrationSessionHash holds the value of the "registration_session_hash" field.
+	RegistrationSessionHash string `json:"registration_session_hash,omitempty"`
 	// ChallengeID holds the value of the "challenge_id" field.
 	ChallengeID string `json:"challenge_id,omitempty"`
 	// AccountID holds the value of the "account_id" field.
@@ -69,7 +71,7 @@ func (*WebAuthnChallenge) scanValues(columns []string) ([]any, error) {
 			values[i] = new([]byte)
 		case webauthnchallenge.FieldID, webauthnchallenge.FieldAccountID:
 			values[i] = new(sql.NullInt64)
-		case webauthnchallenge.FieldChallengeID, webauthnchallenge.FieldClientKey, webauthnchallenge.FieldCeremony:
+		case webauthnchallenge.FieldRegistrationSessionHash, webauthnchallenge.FieldChallengeID, webauthnchallenge.FieldClientKey, webauthnchallenge.FieldCeremony:
 			values[i] = new(sql.NullString)
 		case webauthnchallenge.FieldExpiresAt, webauthnchallenge.FieldUsedAt, webauthnchallenge.FieldCreatedAt:
 			values[i] = new(sql.NullTime)
@@ -94,6 +96,12 @@ func (_m *WebAuthnChallenge) assignValues(columns []string, values []any) error 
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
 			_m.ID = int64(value.Int64)
+		case webauthnchallenge.FieldRegistrationSessionHash:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field registration_session_hash", values[i])
+			} else if value.Valid {
+				_m.RegistrationSessionHash = value.String
+			}
 		case webauthnchallenge.FieldChallengeID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field challenge_id", values[i])
@@ -186,6 +194,9 @@ func (_m *WebAuthnChallenge) String() string {
 	var builder strings.Builder
 	builder.WriteString("WebAuthnChallenge(")
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
+	builder.WriteString("registration_session_hash=")
+	builder.WriteString(_m.RegistrationSessionHash)
+	builder.WriteString(", ")
 	builder.WriteString("challenge_id=")
 	builder.WriteString(_m.ChallengeID)
 	builder.WriteString(", ")

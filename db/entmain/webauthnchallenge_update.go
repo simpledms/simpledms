@@ -30,6 +30,26 @@ func (_u *WebAuthnChallengeUpdate) Where(ps ...predicate.WebAuthnChallenge) *Web
 	return _u
 }
 
+// SetRegistrationSessionHash sets the "registration_session_hash" field.
+func (_u *WebAuthnChallengeUpdate) SetRegistrationSessionHash(v string) *WebAuthnChallengeUpdate {
+	_u.mutation.SetRegistrationSessionHash(v)
+	return _u
+}
+
+// SetNillableRegistrationSessionHash sets the "registration_session_hash" field if the given value is not nil.
+func (_u *WebAuthnChallengeUpdate) SetNillableRegistrationSessionHash(v *string) *WebAuthnChallengeUpdate {
+	if v != nil {
+		_u.SetRegistrationSessionHash(*v)
+	}
+	return _u
+}
+
+// ClearRegistrationSessionHash clears the value of the "registration_session_hash" field.
+func (_u *WebAuthnChallengeUpdate) ClearRegistrationSessionHash() *WebAuthnChallengeUpdate {
+	_u.mutation.ClearRegistrationSessionHash()
+	return _u
+}
+
 // SetChallengeID sets the "challenge_id" field.
 func (_u *WebAuthnChallengeUpdate) SetChallengeID(v string) *WebAuthnChallengeUpdate {
 	_u.mutation.SetChallengeID(v)
@@ -196,6 +216,12 @@ func (_u *WebAuthnChallengeUpdate) sqlSave(ctx context.Context) (_node int, err 
 			}
 		}
 	}
+	if value, ok := _u.mutation.RegistrationSessionHash(); ok {
+		_spec.SetField(webauthnchallenge.FieldRegistrationSessionHash, field.TypeString, value)
+	}
+	if _u.mutation.RegistrationSessionHashCleared() {
+		_spec.ClearField(webauthnchallenge.FieldRegistrationSessionHash, field.TypeString)
+	}
 	if value, ok := _u.mutation.ChallengeID(); ok {
 		_spec.SetField(webauthnchallenge.FieldChallengeID, field.TypeString, value)
 	}
@@ -269,6 +295,26 @@ type WebAuthnChallengeUpdateOne struct {
 	hooks     []Hook
 	mutation  *WebAuthnChallengeMutation
 	modifiers []func(*sql.UpdateBuilder)
+}
+
+// SetRegistrationSessionHash sets the "registration_session_hash" field.
+func (_u *WebAuthnChallengeUpdateOne) SetRegistrationSessionHash(v string) *WebAuthnChallengeUpdateOne {
+	_u.mutation.SetRegistrationSessionHash(v)
+	return _u
+}
+
+// SetNillableRegistrationSessionHash sets the "registration_session_hash" field if the given value is not nil.
+func (_u *WebAuthnChallengeUpdateOne) SetNillableRegistrationSessionHash(v *string) *WebAuthnChallengeUpdateOne {
+	if v != nil {
+		_u.SetRegistrationSessionHash(*v)
+	}
+	return _u
+}
+
+// ClearRegistrationSessionHash clears the value of the "registration_session_hash" field.
+func (_u *WebAuthnChallengeUpdateOne) ClearRegistrationSessionHash() *WebAuthnChallengeUpdateOne {
+	_u.mutation.ClearRegistrationSessionHash()
+	return _u
 }
 
 // SetChallengeID sets the "challenge_id" field.
@@ -466,6 +512,12 @@ func (_u *WebAuthnChallengeUpdateOne) sqlSave(ctx context.Context) (_node *WebAu
 				ps[i](selector)
 			}
 		}
+	}
+	if value, ok := _u.mutation.RegistrationSessionHash(); ok {
+		_spec.SetField(webauthnchallenge.FieldRegistrationSessionHash, field.TypeString, value)
+	}
+	if _u.mutation.RegistrationSessionHashCleared() {
+		_spec.ClearField(webauthnchallenge.FieldRegistrationSessionHash, field.TypeString)
 	}
 	if value, ok := _u.mutation.ChallengeID(); ok {
 		_spec.SetField(webauthnchallenge.FieldChallengeID, field.TypeString, value)

@@ -173,6 +173,33 @@ func (_u *MailUpdate) SetNillableReceiverID(v *int64) *MailUpdate {
 	return _u
 }
 
+// SetTenantID sets the "tenant_id" field.
+func (_u *MailUpdate) SetTenantID(v int64) *MailUpdate {
+	_u.mutation.ResetTenantID()
+	_u.mutation.SetTenantID(v)
+	return _u
+}
+
+// SetNillableTenantID sets the "tenant_id" field if the given value is not nil.
+func (_u *MailUpdate) SetNillableTenantID(v *int64) *MailUpdate {
+	if v != nil {
+		_u.SetTenantID(*v)
+	}
+	return _u
+}
+
+// AddTenantID adds value to the "tenant_id" field.
+func (_u *MailUpdate) AddTenantID(v int64) *MailUpdate {
+	_u.mutation.AddTenantID(v)
+	return _u
+}
+
+// ClearTenantID clears the value of the "tenant_id" field.
+func (_u *MailUpdate) ClearTenantID() *MailUpdate {
+	_u.mutation.ClearTenantID()
+	return _u
+}
+
 // SetUpdaterID sets the "updater" edge to the Account entity by ID.
 func (_u *MailUpdate) SetUpdaterID(id int64) *MailUpdate {
 	_u.mutation.SetUpdaterID(id)
@@ -305,6 +332,15 @@ func (_u *MailUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.AddedRetryCount(); ok {
 		_spec.AddField(mail.FieldRetryCount, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.TenantID(); ok {
+		_spec.SetField(mail.FieldTenantID, field.TypeInt64, value)
+	}
+	if value, ok := _u.mutation.AddedTenantID(); ok {
+		_spec.AddField(mail.FieldTenantID, field.TypeInt64, value)
+	}
+	if _u.mutation.TenantIDCleared() {
+		_spec.ClearField(mail.FieldTenantID, field.TypeInt64)
 	}
 	if _u.mutation.UpdaterCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -529,6 +565,33 @@ func (_u *MailUpdateOne) SetNillableReceiverID(v *int64) *MailUpdateOne {
 	return _u
 }
 
+// SetTenantID sets the "tenant_id" field.
+func (_u *MailUpdateOne) SetTenantID(v int64) *MailUpdateOne {
+	_u.mutation.ResetTenantID()
+	_u.mutation.SetTenantID(v)
+	return _u
+}
+
+// SetNillableTenantID sets the "tenant_id" field if the given value is not nil.
+func (_u *MailUpdateOne) SetNillableTenantID(v *int64) *MailUpdateOne {
+	if v != nil {
+		_u.SetTenantID(*v)
+	}
+	return _u
+}
+
+// AddTenantID adds value to the "tenant_id" field.
+func (_u *MailUpdateOne) AddTenantID(v int64) *MailUpdateOne {
+	_u.mutation.AddTenantID(v)
+	return _u
+}
+
+// ClearTenantID clears the value of the "tenant_id" field.
+func (_u *MailUpdateOne) ClearTenantID() *MailUpdateOne {
+	_u.mutation.ClearTenantID()
+	return _u
+}
+
 // SetUpdaterID sets the "updater" edge to the Account entity by ID.
 func (_u *MailUpdateOne) SetUpdaterID(id int64) *MailUpdateOne {
 	_u.mutation.SetUpdaterID(id)
@@ -691,6 +754,15 @@ func (_u *MailUpdateOne) sqlSave(ctx context.Context) (_node *Mail, err error) {
 	}
 	if value, ok := _u.mutation.AddedRetryCount(); ok {
 		_spec.AddField(mail.FieldRetryCount, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.TenantID(); ok {
+		_spec.SetField(mail.FieldTenantID, field.TypeInt64, value)
+	}
+	if value, ok := _u.mutation.AddedTenantID(); ok {
+		_spec.AddField(mail.FieldTenantID, field.TypeInt64, value)
+	}
+	if _u.mutation.TenantIDCleared() {
+		_spec.ClearField(mail.FieldTenantID, field.TypeInt64)
 	}
 	if _u.mutation.UpdaterCleared() {
 		edge := &sqlgraph.EdgeSpec{

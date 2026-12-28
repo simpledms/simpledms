@@ -109,6 +109,7 @@ var (
 		{Name: "sent_at", Type: field.TypeTime, Nullable: true},
 		{Name: "last_tried_at", Type: field.TypeTime},
 		{Name: "retry_count", Type: field.TypeInt, Default: 0},
+		{Name: "tenant_id", Type: field.TypeInt64, Nullable: true},
 		{Name: "created_by", Type: field.TypeInt64, Nullable: true},
 		{Name: "updated_by", Type: field.TypeInt64, Nullable: true},
 		{Name: "receiver_id", Type: field.TypeInt64},
@@ -121,19 +122,19 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "mails_accounts_creator",
-				Columns:    []*schema.Column{MailsColumns[9]},
-				RefColumns: []*schema.Column{AccountsColumns[0]},
-				OnDelete:   schema.NoAction,
-			},
-			{
-				Symbol:     "mails_accounts_updater",
 				Columns:    []*schema.Column{MailsColumns[10]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
-				Symbol:     "mails_accounts_receiver",
+				Symbol:     "mails_accounts_updater",
 				Columns:    []*schema.Column{MailsColumns[11]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "mails_accounts_receiver",
+				Columns:    []*schema.Column{MailsColumns[12]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
@@ -480,6 +481,7 @@ var (
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "deleted_at", Type: field.TypeTime, Nullable: true},
 		{Name: "public_id", Type: field.TypeString, Unique: true},
+		{Name: "purge_started_at", Type: field.TypeTime, Nullable: true},
 		{Name: "name", Type: field.TypeString},
 		{Name: "first_name", Type: field.TypeString, Default: ""},
 		{Name: "last_name", Type: field.TypeString, Default: ""},
@@ -513,19 +515,19 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "tenants_accounts_creator",
-				Columns:    []*schema.Column{TenantsColumns[26]},
-				RefColumns: []*schema.Column{AccountsColumns[0]},
-				OnDelete:   schema.NoAction,
-			},
-			{
-				Symbol:     "tenants_accounts_updater",
 				Columns:    []*schema.Column{TenantsColumns[27]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
-				Symbol:     "tenants_accounts_deleter",
+				Symbol:     "tenants_accounts_updater",
 				Columns:    []*schema.Column{TenantsColumns[28]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "tenants_accounts_deleter",
+				Columns:    []*schema.Column{TenantsColumns[29]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
@@ -609,6 +611,7 @@ var (
 	// WebAuthnChallengesColumns holds the columns for the "web_authn_challenges" table.
 	WebAuthnChallengesColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeInt64, Increment: true},
+		{Name: "registration_session_hash", Type: field.TypeString, Nullable: true},
 		{Name: "challenge_id", Type: field.TypeString, Unique: true},
 		{Name: "client_key", Type: field.TypeString, Nullable: true},
 		{Name: "ceremony", Type: field.TypeString},
@@ -626,7 +629,7 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "web_authn_challenges_accounts_account",
-				Columns:    []*schema.Column{WebAuthnChallengesColumns[8]},
+				Columns:    []*schema.Column{WebAuthnChallengesColumns[9]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.SetNull,
 			},
@@ -635,17 +638,17 @@ var (
 			{
 				Name:    "webauthnchallenge_expires_at",
 				Unique:  false,
-				Columns: []*schema.Column{WebAuthnChallengesColumns[5]},
+				Columns: []*schema.Column{WebAuthnChallengesColumns[6]},
 			},
 			{
 				Name:    "webauthnchallenge_account_id_ceremony",
 				Unique:  false,
-				Columns: []*schema.Column{WebAuthnChallengesColumns[8], WebAuthnChallengesColumns[3]},
+				Columns: []*schema.Column{WebAuthnChallengesColumns[9], WebAuthnChallengesColumns[4]},
 			},
 			{
 				Name:    "webauthnchallenge_client_key_ceremony",
 				Unique:  false,
-				Columns: []*schema.Column{WebAuthnChallengesColumns[2], WebAuthnChallengesColumns[3]},
+				Columns: []*schema.Column{WebAuthnChallengesColumns[3], WebAuthnChallengesColumns[4]},
 			},
 		},
 	}

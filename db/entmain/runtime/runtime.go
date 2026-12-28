@@ -396,43 +396,43 @@ func init() {
 	// tenant.DefaultPublicID holds the default value on creation for the public_id field.
 	tenant.DefaultPublicID = tenantDescPublicID.Default.(func() entx.CIText)
 	// tenantDescFirstName is the schema descriptor for first_name field.
-	tenantDescFirstName := tenantFields[2].Descriptor()
+	tenantDescFirstName := tenantFields[3].Descriptor()
 	// tenant.DefaultFirstName holds the default value on creation for the first_name field.
 	tenant.DefaultFirstName = tenantDescFirstName.Default.(string)
 	// tenantDescLastName is the schema descriptor for last_name field.
-	tenantDescLastName := tenantFields[3].Descriptor()
+	tenantDescLastName := tenantFields[4].Descriptor()
 	// tenant.DefaultLastName holds the default value on creation for the last_name field.
 	tenant.DefaultLastName = tenantDescLastName.Default.(string)
 	// tenantDescStreet is the schema descriptor for street field.
-	tenantDescStreet := tenantFields[4].Descriptor()
+	tenantDescStreet := tenantFields[5].Descriptor()
 	// tenant.DefaultStreet holds the default value on creation for the street field.
 	tenant.DefaultStreet = tenantDescStreet.Default.(string)
 	// tenantDescHouseNumber is the schema descriptor for house_number field.
-	tenantDescHouseNumber := tenantFields[5].Descriptor()
+	tenantDescHouseNumber := tenantFields[6].Descriptor()
 	// tenant.DefaultHouseNumber holds the default value on creation for the house_number field.
 	tenant.DefaultHouseNumber = tenantDescHouseNumber.Default.(string)
 	// tenantDescAdditionalAddressInfo is the schema descriptor for additional_address_info field.
-	tenantDescAdditionalAddressInfo := tenantFields[6].Descriptor()
+	tenantDescAdditionalAddressInfo := tenantFields[7].Descriptor()
 	// tenant.DefaultAdditionalAddressInfo holds the default value on creation for the additional_address_info field.
 	tenant.DefaultAdditionalAddressInfo = tenantDescAdditionalAddressInfo.Default.(string)
 	// tenantDescPostalCode is the schema descriptor for postal_code field.
-	tenantDescPostalCode := tenantFields[7].Descriptor()
+	tenantDescPostalCode := tenantFields[8].Descriptor()
 	// tenant.DefaultPostalCode holds the default value on creation for the postal_code field.
 	tenant.DefaultPostalCode = tenantDescPostalCode.Default.(string)
 	// tenantDescCity is the schema descriptor for city field.
-	tenantDescCity := tenantFields[8].Descriptor()
+	tenantDescCity := tenantFields[9].Descriptor()
 	// tenant.DefaultCity holds the default value on creation for the city field.
 	tenant.DefaultCity = tenantDescCity.Default.(string)
 	// tenantDescVatID is the schema descriptor for vat_id field.
-	tenantDescVatID := tenantFields[11].Descriptor()
+	tenantDescVatID := tenantFields[12].Descriptor()
 	// tenant.DefaultVatID holds the default value on creation for the vat_id field.
 	tenant.DefaultVatID = tenantDescVatID.Default.(string)
 	// tenantDescTwoFactorAuthEnforced is the schema descriptor for two_factor_auth_enforced field.
-	tenantDescTwoFactorAuthEnforced := tenantFields[15].Descriptor()
+	tenantDescTwoFactorAuthEnforced := tenantFields[16].Descriptor()
 	// tenant.DefaultTwoFactorAuthEnforced holds the default value on creation for the two_factor_auth_enforced field.
 	tenant.DefaultTwoFactorAuthEnforced = tenantDescTwoFactorAuthEnforced.Default.(bool)
 	// tenantDescPasskeyAuthEnforced is the schema descriptor for passkey_auth_enforced field.
-	tenantDescPasskeyAuthEnforced := tenantFields[16].Descriptor()
+	tenantDescPasskeyAuthEnforced := tenantFields[17].Descriptor()
 	// tenant.DefaultPasskeyAuthEnforced holds the default value on creation for the passkey_auth_enforced field.
 	tenant.DefaultPasskeyAuthEnforced = tenantDescPasskeyAuthEnforced.Default.(bool)
 	tenantaccountassignmentMixin := schema.TenantAccountAssignment{}.Mixin()
@@ -465,7 +465,7 @@ func init() {
 	webauthnchallengeFields := schema.WebAuthnChallenge{}.Fields()
 	_ = webauthnchallengeFields
 	// webauthnchallengeDescCreatedAt is the schema descriptor for created_at field.
-	webauthnchallengeDescCreatedAt := webauthnchallengeFields[8].Descriptor()
+	webauthnchallengeDescCreatedAt := webauthnchallengeFields[9].Descriptor()
 	// webauthnchallenge.DefaultCreatedAt holds the default value on creation for the created_at field.
 	webauthnchallenge.DefaultCreatedAt = webauthnchallengeDescCreatedAt.Default.(func() time.Time)
 	webdavcredentialMixin := schema.WebDAVCredential{}.Mixin()

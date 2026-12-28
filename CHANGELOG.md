@@ -90,6 +90,10 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Security
 
+- Removing a passkey or temporary password, changing organization sign-in settings and resetting an SSO link require a sign-in within the last 15 minutes.
+- Passkey registration must finish in the session that started it. The server checks the sign-in time again before saving the passkey.
+- Rapid password retries no longer extend the ten-second delay for an email address to a minute. The separate limit for each network still applies.
+
 - Members of a Space could request the names and email addresses of all users in the organization who are not in that Space. Now only owners can (GHSA-6vjq-rgq5-hw7m, reported by Cosmess).
 - Imports from a URL could reach services on the SimpleDMS server itself. The addresses that made this possible are now blocked (GHSA-fh4c-m64j-mvvw).
 - Wrong passwords, password resets and wrong backup codes no longer reveal through the message or the response time whether an email address has an account. Accounts that use a passkey or SSO still get the hint to use it.
@@ -107,6 +111,8 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - **MCP refuses to delete tags in a composed tag.** `delete_tag` returns `invalid_input` for them. Before, it deleted them and changed the composed tag without a warning. Remove the tag from the composed tag with `unassign_sub_tag` first.
 
 ### Upgrade notes
+
+- The main database migration adds organization IDs to mail, records when permanent deletion starts and ties passkey registrations to sessions. Restart any passkey registration that was in progress during the update.
 
 - Database migrations run on startup. Back up your data before the upgrade.
 - To use SSO, set `SIMPLEDMS_PUBLIC_ORIGIN`. The server must be able to reach the provider.

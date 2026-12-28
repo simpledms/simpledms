@@ -55,6 +55,11 @@ func IDLTE(id int64) predicate.WebAuthnChallenge {
 	return predicate.WebAuthnChallenge(sql.FieldLTE(FieldID, id))
 }
 
+// RegistrationSessionHash applies equality check predicate on the "registration_session_hash" field. It's identical to RegistrationSessionHashEQ.
+func RegistrationSessionHash(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldEQ(FieldRegistrationSessionHash, v))
+}
+
 // ChallengeID applies equality check predicate on the "challenge_id" field. It's identical to ChallengeIDEQ.
 func ChallengeID(v string) predicate.WebAuthnChallenge {
 	return predicate.WebAuthnChallenge(sql.FieldEQ(FieldChallengeID, v))
@@ -93,6 +98,81 @@ func UsedAt(v time.Time) predicate.WebAuthnChallenge {
 // CreatedAt applies equality check predicate on the "created_at" field. It's identical to CreatedAtEQ.
 func CreatedAt(v time.Time) predicate.WebAuthnChallenge {
 	return predicate.WebAuthnChallenge(sql.FieldEQ(FieldCreatedAt, v))
+}
+
+// RegistrationSessionHashEQ applies the EQ predicate on the "registration_session_hash" field.
+func RegistrationSessionHashEQ(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldEQ(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashNEQ applies the NEQ predicate on the "registration_session_hash" field.
+func RegistrationSessionHashNEQ(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldNEQ(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashIn applies the In predicate on the "registration_session_hash" field.
+func RegistrationSessionHashIn(vs ...string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldIn(FieldRegistrationSessionHash, vs...))
+}
+
+// RegistrationSessionHashNotIn applies the NotIn predicate on the "registration_session_hash" field.
+func RegistrationSessionHashNotIn(vs ...string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldNotIn(FieldRegistrationSessionHash, vs...))
+}
+
+// RegistrationSessionHashGT applies the GT predicate on the "registration_session_hash" field.
+func RegistrationSessionHashGT(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldGT(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashGTE applies the GTE predicate on the "registration_session_hash" field.
+func RegistrationSessionHashGTE(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldGTE(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashLT applies the LT predicate on the "registration_session_hash" field.
+func RegistrationSessionHashLT(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldLT(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashLTE applies the LTE predicate on the "registration_session_hash" field.
+func RegistrationSessionHashLTE(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldLTE(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashContains applies the Contains predicate on the "registration_session_hash" field.
+func RegistrationSessionHashContains(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldContains(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashHasPrefix applies the HasPrefix predicate on the "registration_session_hash" field.
+func RegistrationSessionHashHasPrefix(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldHasPrefix(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashHasSuffix applies the HasSuffix predicate on the "registration_session_hash" field.
+func RegistrationSessionHashHasSuffix(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldHasSuffix(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashIsNil applies the IsNil predicate on the "registration_session_hash" field.
+func RegistrationSessionHashIsNil() predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldIsNull(FieldRegistrationSessionHash))
+}
+
+// RegistrationSessionHashNotNil applies the NotNil predicate on the "registration_session_hash" field.
+func RegistrationSessionHashNotNil() predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldNotNull(FieldRegistrationSessionHash))
+}
+
+// RegistrationSessionHashEqualFold applies the EqualFold predicate on the "registration_session_hash" field.
+func RegistrationSessionHashEqualFold(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldEqualFold(FieldRegistrationSessionHash, v))
+}
+
+// RegistrationSessionHashContainsFold applies the ContainsFold predicate on the "registration_session_hash" field.
+func RegistrationSessionHashContainsFold(v string) predicate.WebAuthnChallenge {
+	return predicate.WebAuthnChallenge(sql.FieldContainsFold(FieldRegistrationSessionHash, v))
 }
 
 // ChallengeIDEQ applies the EQ predicate on the "challenge_id" field.

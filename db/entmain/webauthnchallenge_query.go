@@ -300,12 +300,12 @@ func (_q *WebAuthnChallengeQuery) WithAccount(opts ...func(*AccountQuery)) *WebA
 // Example:
 //
 //	var v []struct {
-//		ChallengeID string `json:"challenge_id,omitempty"`
+//		RegistrationSessionHash string `json:"registration_session_hash,omitempty"`
 //		Count int `json:"count,omitempty"`
 //	}
 //
 //	client.WebAuthnChallenge.Query().
-//		GroupBy(webauthnchallenge.FieldChallengeID).
+//		GroupBy(webauthnchallenge.FieldRegistrationSessionHash).
 //		Aggregate(entmain.Count()).
 //		Scan(ctx, &v)
 func (_q *WebAuthnChallengeQuery) GroupBy(field string, fields ...string) *WebAuthnChallengeGroupBy {
@@ -323,11 +323,11 @@ func (_q *WebAuthnChallengeQuery) GroupBy(field string, fields ...string) *WebAu
 // Example:
 //
 //	var v []struct {
-//		ChallengeID string `json:"challenge_id,omitempty"`
+//		RegistrationSessionHash string `json:"registration_session_hash,omitempty"`
 //	}
 //
 //	client.WebAuthnChallenge.Query().
-//		Select(webauthnchallenge.FieldChallengeID).
+//		Select(webauthnchallenge.FieldRegistrationSessionHash).
 //		Scan(ctx, &v)
 func (_q *WebAuthnChallengeQuery) Select(fields ...string) *WebAuthnChallengeSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)

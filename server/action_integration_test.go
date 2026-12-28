@@ -52,6 +52,7 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/accountutil"
 	"github.com/simpledms/simpledms/util/cookiex"
+	"github.com/simpledms/simpledms/util/httpx"
 )
 
 type actionTestHarness struct {
@@ -799,7 +800,7 @@ func TestSignInCmdRateLimitedByEmail(t *testing.T) {
 		rr := httptest.NewRecorder()
 		harness.router.ServeHTTP(rr, req)
 
-		// Quick retries are refused like those for an existing account, and count for the limit.
+		// Quick retries are refused like those for an existing account, without extending the cooldown.
 		expectedStatus := http.StatusUnauthorized
 		if qi == 0 {
 			expectedStatus = http.StatusOK
@@ -821,8 +822,8 @@ func TestSignInCmdRateLimitedByEmail(t *testing.T) {
 	blockedRR := httptest.NewRecorder()
 	harness.router.ServeHTTP(blockedRR, blockedReq)
 
-	if blockedRR.Code != http.StatusTooManyRequests {
-		t.Fatalf("expected status %d, got %d", http.StatusTooManyRequests, blockedRR.Code)
+	if blockedRR.Code != http.StatusUnauthorized {
+		t.Fatalf("expected status %d, got %d", http.StatusUnauthorized, blockedRR.Code)
 	}
 }
 
@@ -2902,5 +2903,39 @@ func TestSignInStoresOnlyHashedSessionToken(t *testing.T) {
 			"expected a stored session value to be rejected with a redirect to sign in, got %d %q",
 			rr.Code, rr.Header().Get("Location"),
 		)
+	}
+}
+
+func TestSignInRechecksPasswordAfterPreparation(t *testing.T) {
+	harness := newActionTestHarness(t)
+	const email = "password-changed@example.com"
+	createAccount(t, harness.mainDB, email, "previous-password")
+	cmd := harness.actions.Auth.SignInCmd
+	req := httptest.NewRequest(http.MethodPost, cmd.Endpoint(), strings.NewReader(url.Values{"Email": {email}, "Password": {"previous-password"}}.Encode()))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	rw := httpx.NewResponseWriter(httptest.NewRecorder())
+	read, err := harness.mainDB.Tx(t.Context(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write, err := cmd.PrepareWrite(rw, httpx.NewRequest(req), harness.router.newVisitorContext(req, read))
+	if closeErr := read.Rollback(); closeErr != nil {
+		t.Fatal(closeErr)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	actor := harness.mainDB.ReadWriteConn.Account.Query().Where(account.Email(entx.NewCIText(email))).OnlyX(t.Context())
+	setAccountPasswordForTest(t, harness, actor.ID, "replacement-password")
+	tx, err := harness.mainDB.Tx(t.Context(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rollbackResponseTransaction(tx)
+	if err := write(rw, httpx.NewRequest(req), harness.router.newVisitorContext(req, tx)); err != nil {
+		t.Fatal(err)
+	}
+	if tx.Session.Query().Where(session.AccountID(actor.ID)).ExistX(t.Context()) || rw.Header().Get("HX-Redirect") != "" {
+		t.Fatal("sign-in accepted the previous password")
 	}
 }

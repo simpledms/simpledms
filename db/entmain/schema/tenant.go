@@ -19,6 +19,7 @@ type Tenant struct {
 func (Tenant) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int64("id"),
+		field.Time("purge_started_at").Optional().Nillable(),
 		// Shown in app if multiple tenants
 		field.String("name"), // TODO instance_name or name? // Unique or not? not possible if it could be empty on registration; just needed if others get invited...
 		// field.Enum("language").Values("English", "German"),

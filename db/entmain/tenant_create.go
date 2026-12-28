@@ -124,6 +124,20 @@ func (_c *TenantCreate) SetNillablePublicID(v *entx.CIText) *TenantCreate {
 	return _c
 }
 
+// SetPurgeStartedAt sets the "purge_started_at" field.
+func (_c *TenantCreate) SetPurgeStartedAt(v time.Time) *TenantCreate {
+	_c.mutation.SetPurgeStartedAt(v)
+	return _c
+}
+
+// SetNillablePurgeStartedAt sets the "purge_started_at" field if the given value is not nil.
+func (_c *TenantCreate) SetNillablePurgeStartedAt(v *time.Time) *TenantCreate {
+	if v != nil {
+		_c.SetPurgeStartedAt(*v)
+	}
+	return _c
+}
+
 // SetName sets the "name" field.
 func (_c *TenantCreate) SetName(v string) *TenantCreate {
 	_c.mutation.SetName(v)
@@ -704,6 +718,10 @@ func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.PublicID(); ok {
 		_spec.SetField(tenant.FieldPublicID, field.TypeString, value)
 		_node.PublicID = value
+	}
+	if value, ok := _c.mutation.PurgeStartedAt(); ok {
+		_spec.SetField(tenant.FieldPurgeStartedAt, field.TypeTime, value)
+		_node.PurgeStartedAt = &value
 	}
 	if value, ok := _c.mutation.Name(); ok {
 		_spec.SetField(tenant.FieldName, field.TypeString, value)

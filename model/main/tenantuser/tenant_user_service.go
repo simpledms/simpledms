@@ -80,7 +80,7 @@ func Create(
 			signInURL,
 		)
 	}
-	mailer.NewMailer().UserCreated(
+	mailer.NewTenantMailer(tenantm.Data.ID).UserCreated(
 		ctx,
 		ctx.MainCtx().Account,
 		email,
@@ -135,7 +135,7 @@ func CreateFromProvider(
 		return err
 	}
 	for _, ownerx := range owners {
-		mailer.NewMailer().SSOUserCreated(ctx, ownerx, providerUser.Email, tenantm.Name(), usersURL)
+		mailer.NewTenantMailer(tenantx.ID).SSOUserCreated(ctx, ownerx, providerUser.Email, tenantm.Name(), usersURL)
 	}
 	return nil
 }

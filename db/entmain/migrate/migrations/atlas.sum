@@ -1,4 +1,4 @@
-h1:o6KDoS68JUcD1B9lZv01xcerggqTFN7w9v9r/tbMOQ0=
+h1:Vjq+3bVcddaovnSJe/M9XCRdJN6Rsw4hoRpQt9dhM5U=
 20250506173739_v1.0.0-beta.1.up.sql h1:0jwTs/r/g1CX6rrTUSkTwJF1rfnC08+eSK5Odd764ao=
 20250801110934_v1.1.0-rc.1.up.sql h1:FN9O9ql+I5TD+wc3/u0RWVu81bo09rQK1mtKB0DInf4=
 20260115140029_v1.2.0-rc.2.up.sql h1:XF9vhPOahB/nsVQGqGK22G5Y7id+BPGq8d5OmXUqkns=
@@ -24,3 +24,4 @@ h1:o6KDoS68JUcD1B9lZv01xcerggqTFN7w9v9r/tbMOQ0=
 20261215151147_sso_identity_subject.up.sql h1:LGtFgfiiAAWsq1Lr5MQkMyAWFP9Oz/DUP4NGiaHqXRY=
 20261215203927_sso_user_creation.up.sql h1:aPf+E7DsBNBPur5cqM7RQ19i/O9ZTfl/u1GsPUHDsls=
 20261226224659_permanent_deletion.up.sql h1:LDm/KVUEOYUVHCaJwghMUU1oOLpX7Biwo6LUS5306P8=
+20261228214625_deletion_and_registration.up.sql h1:M7Mgg84ovrCf6i4J5H5bwUJEqsSA1HXTJEOmKsRo0WI=

@@ -28,6 +28,7 @@ func (Mail) Fields() []ent.Field {
 		field.Int("retry_count").Default(0),
 
 		field.Int64("receiver_id"),
+		field.Int64("tenant_id").Optional(),
 	}
 }
 

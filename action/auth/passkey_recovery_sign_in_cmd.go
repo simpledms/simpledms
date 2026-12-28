@@ -55,9 +55,13 @@ func (qq *PasskeyRecoverySignInCmd) Data(email, recoveryCode string) *PasskeyRec
 }
 
 func (qq *PasskeyRecoverySignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	return autil.RunPrepared(qq, rw, req, ctx)
+}
+
+func (qq *PasskeyRecoverySignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) (autil.PreparedWrite, error) {
 	data, err := autil.FormData[PasskeyRecoverySignInCmdData](rw, req, ctx)
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	if !qq.requestRateLimiter.Allow(
@@ -65,55 +69,61 @@ func (qq *PasskeyRecoverySignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 		signInRateLimitWindow,
 		signInRateLimitPerIP,
 	) {
-		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
+		return nil, e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 	if !qq.requestRateLimiter.Allow(
 		rateLimitKey("backup-code-email", normalizeRateLimitedEmail(data.Email)),
 		backupCodeRateLimitWindow,
 		backupCodeRateLimitPerEmail,
 	) {
-		return e.NewHTTPErrorf(
+		return nil, e.NewHTTPErrorf(
 			http.StatusTooManyRequests,
 			"Too many backup sign-in attempts. Please try again in 10 seconds.",
 		)
 	}
 
-	accountx, err := qq.passkeyService.SignInWithRecoveryCode(
-		ctx,
-		data.Email,
-		data.BackupCode,
-	)
+	attempt, err := qq.passkeyService.PrepareRecoveryAttempt(ctx, data.Email, data.BackupCode)
 	if err != nil {
-		return err
+		return nil, err
 	}
+	return func(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+		accountx, err := qq.passkeyService.SignInWithRecoveryCode(
+			ctx,
+			data.Email,
+			attempt,
+		)
+		if err != nil {
+			return err
+		}
 
-	err = createAccountSession(
-		rw,
-		req,
-		ctx,
-		accountx,
-		SignInMethodBackupCode,
-		data.TemporarySession,
-		qq.infra.SystemConfig().IsSaaSModeEnabled(),
-		qq.infra.SystemConfig().AllowInsecureCookies(),
-	)
-	if err != nil {
-		return err
-	}
+		err = createAccountSession(
+			rw,
+			req,
+			ctx,
+			accountx,
+			SignInMethodBackupCode,
+			data.TemporarySession,
+			qq.infra.SystemConfig().IsSaaSModeEnabled(),
+			qq.infra.SystemConfig().AllowInsecureCookies(),
+		)
+		if err != nil {
+			return err
+		}
 
-	updatedAccountx, err := ctx.VisitorCtx().MainTx.Account.Get(ctx, accountx.ID)
-	if err != nil {
-		return err
-	}
+		updatedAccountx, err := ctx.VisitorCtx().MainTx.Account.Get(ctx, accountx.ID)
+		if err != nil {
+			return err
+		}
 
-	recoveryCodesCount := len(updatedAccountx.PasskeyRecoveryCodeHashes)
-	mailer.NewMailer().RecoveryCodeSignIn(ctx, updatedAccountx, recoveryCodesCount)
-	message := widget.NewSnackbarf("Signed in. %d backup codes left.", recoveryCodesCount)
-	if recoveryCodesCount == 1 {
-		message = widget.NewSnackbarf("Signed in. 1 backup code left.")
-	}
-	rw.AddRenderables(message)
-	rw.Header().Set("HX-Redirect", route.Dashboard())
+		recoveryCodesCount := len(updatedAccountx.PasskeyRecoveryCodeHashes)
+		mailer.NewMailer().RecoveryCodeSignIn(ctx, updatedAccountx, recoveryCodesCount)
+		message := widget.NewSnackbarf("Signed in. %d backup codes left.", recoveryCodesCount)
+		if recoveryCodesCount == 1 {
+			message = widget.NewSnackbarf("Signed in. 1 backup code left.")
+		}
+		rw.AddRenderables(message)
+		rw.Header().Set("HX-Redirect", route.Dashboard())
 
-	return nil
+		return nil
+	}, nil
 }

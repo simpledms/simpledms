@@ -16,6 +16,7 @@ type WebAuthnChallenge struct {
 func (WebAuthnChallenge) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int64("id"),
+		field.String("registration_session_hash").Optional(),
 		field.String("challenge_id").Unique(),
 		field.Int64("account_id").Optional().Nillable(),
 		field.String("client_key").Optional().Nillable(),

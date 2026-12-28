@@ -164,3 +164,32 @@ func TestPublicActionTimesOutIncompleteBodyThroughCompression(t *testing.T) {
 		t.Fatal("request did not exercise the compression middleware")
 	}
 }
+
+func TestSignInRejectsRapidRetriesWithoutWaitingForWriter(t *testing.T) {
+	harness := newActionTestHarness(t)
+	attempt := func() int {
+		ctx, cancel := context.WithTimeout(t.Context(), 2*time.Second)
+		defer cancel()
+		req := httptest.NewRequestWithContext(ctx, http.MethodPost, harness.actions.Auth.SignInCmd.Endpoint(), strings.NewReader("Email=unregistered%40example.com&Password=example"))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.Header.Set("HX-Request", "true")
+		rr := httptest.NewRecorder()
+		harness.router.ServeHTTP(rr, req)
+		return rr.Code
+	}
+	if got := attempt(); got != http.StatusOK {
+		t.Fatal(got)
+	}
+	tx, err := harness.mainDB.Tx(t.Context(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := tx.Rollback(); err != nil {
+			t.Error(err)
+		}
+	}()
+	if got := attempt(); got != http.StatusUnauthorized {
+		t.Errorf("retry waited for writer, status %d", got)
+	}
+}

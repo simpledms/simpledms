@@ -101,6 +101,26 @@ func (_u *TenantUpdate) ClearDeletedAt() *TenantUpdate {
 	return _u
 }
 
+// SetPurgeStartedAt sets the "purge_started_at" field.
+func (_u *TenantUpdate) SetPurgeStartedAt(v time.Time) *TenantUpdate {
+	_u.mutation.SetPurgeStartedAt(v)
+	return _u
+}
+
+// SetNillablePurgeStartedAt sets the "purge_started_at" field if the given value is not nil.
+func (_u *TenantUpdate) SetNillablePurgeStartedAt(v *time.Time) *TenantUpdate {
+	if v != nil {
+		_u.SetPurgeStartedAt(*v)
+	}
+	return _u
+}
+
+// ClearPurgeStartedAt clears the value of the "purge_started_at" field.
+func (_u *TenantUpdate) ClearPurgeStartedAt() *TenantUpdate {
+	_u.mutation.ClearPurgeStartedAt()
+	return _u
+}
+
 // SetName sets the "name" field.
 func (_u *TenantUpdate) SetName(v string) *TenantUpdate {
 	_u.mutation.SetName(v)
@@ -674,6 +694,12 @@ func (_u *TenantUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if _u.mutation.DeletedAtCleared() {
 		_spec.ClearField(tenant.FieldDeletedAt, field.TypeTime)
 	}
+	if value, ok := _u.mutation.PurgeStartedAt(); ok {
+		_spec.SetField(tenant.FieldPurgeStartedAt, field.TypeTime, value)
+	}
+	if _u.mutation.PurgeStartedAtCleared() {
+		_spec.ClearField(tenant.FieldPurgeStartedAt, field.TypeTime)
+	}
 	if value, ok := _u.mutation.Name(); ok {
 		_spec.SetField(tenant.FieldName, field.TypeString, value)
 	}
@@ -1032,6 +1058,26 @@ func (_u *TenantUpdateOne) SetNillableDeletedAt(v *time.Time) *TenantUpdateOne {
 // ClearDeletedAt clears the value of the "deleted_at" field.
 func (_u *TenantUpdateOne) ClearDeletedAt() *TenantUpdateOne {
 	_u.mutation.ClearDeletedAt()
+	return _u
+}
+
+// SetPurgeStartedAt sets the "purge_started_at" field.
+func (_u *TenantUpdateOne) SetPurgeStartedAt(v time.Time) *TenantUpdateOne {
+	_u.mutation.SetPurgeStartedAt(v)
+	return _u
+}
+
+// SetNillablePurgeStartedAt sets the "purge_started_at" field if the given value is not nil.
+func (_u *TenantUpdateOne) SetNillablePurgeStartedAt(v *time.Time) *TenantUpdateOne {
+	if v != nil {
+		_u.SetPurgeStartedAt(*v)
+	}
+	return _u
+}
+
+// ClearPurgeStartedAt clears the value of the "purge_started_at" field.
+func (_u *TenantUpdateOne) ClearPurgeStartedAt() *TenantUpdateOne {
+	_u.mutation.ClearPurgeStartedAt()
 	return _u
 }
 
@@ -1637,6 +1683,12 @@ func (_u *TenantUpdateOne) sqlSave(ctx context.Context) (_node *Tenant, err erro
 	}
 	if _u.mutation.DeletedAtCleared() {
 		_spec.ClearField(tenant.FieldDeletedAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.PurgeStartedAt(); ok {
+		_spec.SetField(tenant.FieldPurgeStartedAt, field.TypeTime, value)
+	}
+	if _u.mutation.PurgeStartedAtCleared() {
+		_spec.ClearField(tenant.FieldPurgeStartedAt, field.TypeTime)
 	}
 	if value, ok := _u.mutation.Name(); ok {
 		_spec.SetField(tenant.FieldName, field.TypeString, value)

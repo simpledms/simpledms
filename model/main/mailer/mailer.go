@@ -13,7 +13,11 @@ import (
 
 // TODO good location?
 type Mailer struct {
+	tenantID int64
 }
+
+// NewTenantMailer associates notifications with their organization even when sent to a system administrator.
+func NewTenantMailer(tenantID int64) *Mailer { return &Mailer{tenantID: tenantID} }
 
 func NewMailer() *Mailer {
 	return &Mailer{}
@@ -342,7 +346,11 @@ func (qq *Mailer) queueMail(
 	subject string,
 	template EmailTemplate,
 ) {
-	ctx.VisitorCtx().MainTx.Mail.Create().
+	create := ctx.VisitorCtx().MainTx.Mail.Create()
+	if qq.tenantID != 0 {
+		create.SetTenantID(qq.tenantID)
+	}
+	create.
 		SetSubject(subject).
 		SetBody(template.RenderPlainText(ctx)).
 		SetHTMLBody(template.RenderHTML(ctx)).

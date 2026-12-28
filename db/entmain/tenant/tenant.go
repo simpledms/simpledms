@@ -33,6 +33,8 @@ const (
 	FieldDeletedAt = "deleted_at"
 	// FieldPublicID holds the string denoting the public_id field in the database.
 	FieldPublicID = "public_id"
+	// FieldPurgeStartedAt holds the string denoting the purge_started_at field in the database.
+	FieldPurgeStartedAt = "purge_started_at"
 	// FieldName holds the string denoting the name field in the database.
 	FieldName = "name"
 	// FieldFirstName holds the string denoting the first_name field in the database.
@@ -141,6 +143,7 @@ var Columns = []string{
 	FieldDeletedBy,
 	FieldDeletedAt,
 	FieldPublicID,
+	FieldPurgeStartedAt,
 	FieldName,
 	FieldFirstName,
 	FieldLastName,
@@ -279,6 +282,11 @@ func ByDeletedAt(opts ...sql.OrderTermOption) OrderOption {
 // ByPublicID orders the results by the public_id field.
 func ByPublicID(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldPublicID, opts...).ToFunc()
+}
+
+// ByPurgeStartedAt orders the results by the purge_started_at field.
+func ByPurgeStartedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPurgeStartedAt, opts...).ToFunc()
 }
 
 // ByName orders the results by the name field.

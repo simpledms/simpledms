@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/simpledms/simpledms/action/auth"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
@@ -47,6 +48,9 @@ func (qq *ResetSSOLinkCmd) Data(userID string) *ResetSSOLinkCmdData {
 
 func (qq *ResetSSOLinkCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	if err := autil.RequireTenantOwner(ctx); err != nil {
+		return err
+	}
+	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
 		return err
 	}
 	data, err := autil.FormData[ResetSSOLinkCmdData](rw, req, ctx)

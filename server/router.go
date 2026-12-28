@@ -17,6 +17,7 @@ import (
 	"github.com/mattn/go-sqlite3"
 
 	"github.com/simpledms/simpledms/action/auth"
+	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/execution"
 	"github.com/simpledms/simpledms/common/tenantdbs"
@@ -259,6 +260,8 @@ func (qq *Router) RegisterAction(
 	// just manipulate the state, for example ToggleDocumentTypeFilter
 	if action.TxPolicy() == actionx.TxPolicyManual {
 		qq.HandleFunc(action.Route(), qq.wrapManualTx(qq.wrapCommand(action.Handler)))
+	} else if cmd, ok := action.(autil.WritePreparer); ok && action.TxPolicy() == actionx.TxPolicyReadWrite {
+		qq.HandleFunc(action.Route(), qq.wrapRequest(nil, false, cmd))
 	} else {
 		isReadOnly := action.TxPolicy() == actionx.TxPolicyReadOnly
 		qq.HandleFunc(action.Route(), qq.wrapTx(qq.wrapCommand(action.Handler), isReadOnly))
@@ -310,7 +313,13 @@ func (qq *Router) wrapCommand(handlerFn handlerFn) handlerFn {
 //
 // TODO is this the best place?
 func (qq *Router) wrapTx(handlerFn handlerFn, isReadOnly bool) http.HandlerFunc {
+	return qq.wrapRequest(handlerFn, isReadOnly, nil)
+}
+
+func (qq *Router) wrapRequest(handler handlerFn, isReadOnly bool, prepare autil.WritePreparer) http.HandlerFunc {
 	return func(rw http.ResponseWriter, req *http.Request) {
+		handlerFn := handler
+		readPhase := isReadOnly || prepare != nil
 		/*
 			//redirect doesn't make sense, should be resposibility of admin to configure domains correctly
 			if redirectURL, shouldRedirect := qq.canonicalRedirectURL(req); shouldRedirect {
@@ -325,7 +334,7 @@ func (qq *Router) wrapTx(handlerFn handlerFn, isReadOnly bool) http.HandlerFunc 
 			}
 		}
 
-		mainTx, err := qq.mainDB.Tx(req.Context(), isReadOnly)
+		mainTx, err := qq.mainDB.Tx(req.Context(), readPhase)
 		if err != nil {
 			log.Println(err)
 			rw.WriteHeader(http.StatusInternalServerError)
@@ -390,7 +399,31 @@ func (qq *Router) wrapTx(handlerFn handlerFn, isReadOnly bool) http.HandlerFunc 
 
 		// Assigns the nilableTenantTx declared above (same scope), so the deferred rollback and
 		// panic handler see it.
-		ctx, nilableTenantTx, isRedirected, err := qq.context(rwx, reqx, mainTx, visitorCtx, isReadOnly)
+		ctx, nilableTenantTx, isRedirected, err := qq.context(rwx, reqx, mainTx, visitorCtx, readPhase)
+		if prepare != nil && err == nil && !isRedirected {
+			write, prepareErr := prepare.PrepareWrite(rwx, reqx, ctx)
+			if prepareErr != nil {
+				qq.handleError(errorRW, reqx, ctx, prepareErr, mainTx, nilableTenantTx)
+				return
+			}
+			if !qq.commitRequestTransactions(errorRW, mainTx, nilableTenantTx) {
+				return
+			}
+			nilableTenantTx = nil
+			tx, beginErr := qq.mainDB.Tx(req.Context(), false)
+			if beginErr != nil {
+				log.Println(beginErr)
+				rw.WriteHeader(http.StatusInternalServerError)
+				return
+			}
+			mainTx = tx
+			// Discard any cookies from the read snapshot. Only the final authorization counts.
+			buffered = newTransactionResponse()
+			rwx = httpx.NewResponseWriter(buffered)
+			visitorCtx = qq.newVisitorContext(req, mainTx)
+			ctx, nilableTenantTx, isRedirected, err = qq.context(rwx, reqx, mainTx, visitorCtx, false)
+			handlerFn = qq.wrapCommand(write)
+		}
 		if err != nil {
 			log.Println(err)
 			qq.handleError(errorRW, reqx, visitorCtx, err, mainTx, nilableTenantTx)

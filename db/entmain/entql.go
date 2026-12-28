@@ -113,6 +113,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			mail.FieldLastTriedAt: {Type: field.TypeTime, Column: mail.FieldLastTriedAt},
 			mail.FieldRetryCount:  {Type: field.TypeInt, Column: mail.FieldRetryCount},
 			mail.FieldReceiverID:  {Type: field.TypeInt64, Column: mail.FieldReceiverID},
+			mail.FieldTenantID:    {Type: field.TypeInt64, Column: mail.FieldTenantID},
 		},
 	}
 	graph.Nodes[3] = &sqlgraph.Node{
@@ -310,6 +311,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tenant.FieldDeletedBy:                   {Type: field.TypeInt64, Column: tenant.FieldDeletedBy},
 			tenant.FieldDeletedAt:                   {Type: field.TypeTime, Column: tenant.FieldDeletedAt},
 			tenant.FieldPublicID:                    {Type: field.TypeString, Column: tenant.FieldPublicID},
+			tenant.FieldPurgeStartedAt:              {Type: field.TypeTime, Column: tenant.FieldPurgeStartedAt},
 			tenant.FieldName:                        {Type: field.TypeString, Column: tenant.FieldName},
 			tenant.FieldFirstName:                   {Type: field.TypeString, Column: tenant.FieldFirstName},
 			tenant.FieldLastName:                    {Type: field.TypeString, Column: tenant.FieldLastName},
@@ -368,14 +370,15 @@ var schemaGraph = func() *sqlgraph.Schema {
 		},
 		Type: "WebAuthnChallenge",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			webauthnchallenge.FieldChallengeID:     {Type: field.TypeString, Column: webauthnchallenge.FieldChallengeID},
-			webauthnchallenge.FieldAccountID:       {Type: field.TypeInt64, Column: webauthnchallenge.FieldAccountID},
-			webauthnchallenge.FieldClientKey:       {Type: field.TypeString, Column: webauthnchallenge.FieldClientKey},
-			webauthnchallenge.FieldCeremony:        {Type: field.TypeString, Column: webauthnchallenge.FieldCeremony},
-			webauthnchallenge.FieldSessionDataJSON: {Type: field.TypeBytes, Column: webauthnchallenge.FieldSessionDataJSON},
-			webauthnchallenge.FieldExpiresAt:       {Type: field.TypeTime, Column: webauthnchallenge.FieldExpiresAt},
-			webauthnchallenge.FieldUsedAt:          {Type: field.TypeTime, Column: webauthnchallenge.FieldUsedAt},
-			webauthnchallenge.FieldCreatedAt:       {Type: field.TypeTime, Column: webauthnchallenge.FieldCreatedAt},
+			webauthnchallenge.FieldRegistrationSessionHash: {Type: field.TypeString, Column: webauthnchallenge.FieldRegistrationSessionHash},
+			webauthnchallenge.FieldChallengeID:             {Type: field.TypeString, Column: webauthnchallenge.FieldChallengeID},
+			webauthnchallenge.FieldAccountID:               {Type: field.TypeInt64, Column: webauthnchallenge.FieldAccountID},
+			webauthnchallenge.FieldClientKey:               {Type: field.TypeString, Column: webauthnchallenge.FieldClientKey},
+			webauthnchallenge.FieldCeremony:                {Type: field.TypeString, Column: webauthnchallenge.FieldCeremony},
+			webauthnchallenge.FieldSessionDataJSON:         {Type: field.TypeBytes, Column: webauthnchallenge.FieldSessionDataJSON},
+			webauthnchallenge.FieldExpiresAt:               {Type: field.TypeTime, Column: webauthnchallenge.FieldExpiresAt},
+			webauthnchallenge.FieldUsedAt:                  {Type: field.TypeTime, Column: webauthnchallenge.FieldUsedAt},
+			webauthnchallenge.FieldCreatedAt:               {Type: field.TypeTime, Column: webauthnchallenge.FieldCreatedAt},
 		},
 	}
 	graph.Nodes[12] = &sqlgraph.Node{
@@ -1433,6 +1436,11 @@ func (f *MailFilter) WhereRetryCount(p entql.IntP) {
 // WhereReceiverID applies the entql int64 predicate on the receiver_id field.
 func (f *MailFilter) WhereReceiverID(p entql.Int64P) {
 	f.Where(p.Field(mail.FieldReceiverID))
+}
+
+// WhereTenantID applies the entql int64 predicate on the tenant_id field.
+func (f *MailFilter) WhereTenantID(p entql.Int64P) {
+	f.Where(p.Field(mail.FieldTenantID))
 }
 
 // WhereHasCreator applies a predicate to check if query has an edge creator.
@@ -2539,6 +2547,11 @@ func (f *TenantFilter) WherePublicID(p entql.StringP) {
 	f.Where(p.Field(tenant.FieldPublicID))
 }
 
+// WherePurgeStartedAt applies the entql time.Time predicate on the purge_started_at field.
+func (f *TenantFilter) WherePurgeStartedAt(p entql.TimeP) {
+	f.Where(p.Field(tenant.FieldPurgeStartedAt))
+}
+
 // WhereName applies the entql string predicate on the name field.
 func (f *TenantFilter) WhereName(p entql.StringP) {
 	f.Where(p.Field(tenant.FieldName))
@@ -2917,6 +2930,11 @@ func (f *WebAuthnChallengeFilter) Where(p entql.P) {
 // WhereID applies the entql int64 predicate on the id field.
 func (f *WebAuthnChallengeFilter) WhereID(p entql.Int64P) {
 	f.Where(p.Field(webauthnchallenge.FieldID))
+}
+
+// WhereRegistrationSessionHash applies the entql string predicate on the registration_session_hash field.
+func (f *WebAuthnChallengeFilter) WhereRegistrationSessionHash(p entql.StringP) {
+	f.Where(p.Field(webauthnchallenge.FieldRegistrationSessionHash))
 }
 
 // WhereChallengeID applies the entql string predicate on the challenge_id field.
