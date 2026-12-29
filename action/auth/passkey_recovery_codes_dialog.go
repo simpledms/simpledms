@@ -8,13 +8,19 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/entmain"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-const passkeyRecoveryCodesDialogID = "passkeyRecoveryCodesDialog"
+const (
+	passkeyRecoveryCodesDialogID = "passkeyRecoveryCodesDialog"
+
+	// backupCodesGeneratedEvent makes passkey.js open the dialog with the new backup codes.
+	backupCodesGeneratedEvent = "passkeyRecoveryCodesGenerated"
+)
 
 type PasskeyRecoveryCodesDialog struct {
 	infra   *common.Infra
@@ -48,7 +54,7 @@ func (qq *PasskeyRecoveryCodesDialog) Handler(
 	req *httpx.Request,
 	ctx ctxx.Context,
 ) error {
-	mainCtx, err := qq.actions.RequireMainCtx(ctx, "You must be signed in to view backup codes.")
+	_, err := qq.actions.RequireMainCtx(ctx, "You must be signed in to view backup codes.")
 	if err != nil {
 		return err
 	}
@@ -63,12 +69,12 @@ func (qq *PasskeyRecoveryCodesDialog) Handler(
 
 	// One-time-result transport exception: this consumes an in-memory result token
 	// from a committed WebAuthn command, not business records or pending uploads.
-	recoveryCodesText, ok := qq.store.Consume(data.Token)
+	recoveryCodes, ok := qq.store.Consume(data.Token)
 	if !ok {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "The backup codes are no longer available. Please generate a new set.")
 	}
 
-	return qq.infra.Renderer().Render(rw, ctx, qq.Widget(recoveryCodesText, qq.accountDisplayName(mainCtx)))
+	return qq.infra.Renderer().Render(rw, ctx, qq.Widget(recoveryCodes.Text, recoveryCodes.AccountName))
 }
 
 func (qq *PasskeyRecoveryCodesDialog) Widget(recoveryCodesText string, accountName string) *widget.Dialog {
@@ -92,13 +98,14 @@ func (qq *PasskeyRecoveryCodesDialog) Widget(recoveryCodesText string, accountNa
 	}
 }
 
-func (qq *PasskeyRecoveryCodesDialog) accountDisplayName(ctx *ctxx.MainContext) string {
+// backupCodesAccountName is printed with the backup codes.
+func backupCodesAccountName(accountx *entmain.Account) string {
 	name := strings.TrimSpace(
-		strings.TrimSpace(ctx.Account.FirstName) + " " + strings.TrimSpace(ctx.Account.LastName),
+		strings.TrimSpace(accountx.FirstName) + " " + strings.TrimSpace(accountx.LastName),
 	)
 	if name != "" {
 		return name
 	}
 
-	return ctx.Account.Email.String()
+	return accountx.Email.String()
 }

@@ -21,6 +21,7 @@ import (
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/protocol/webauthncbor"
 	"github.com/go-webauthn/webauthn/protocol/webauthncose"
+	"github.com/go-webauthn/webauthn/webauthn"
 
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/account"
@@ -96,6 +97,11 @@ func (qq *passkeyTestDevice) begin(endpoint string) passkeyTestCeremony {
 	qq.t.Helper()
 	rr := qq.postJSON(endpoint, nil)
 	requireSSOStatus(qq.t, rr, http.StatusOK)
+	return qq.ceremony(rr)
+}
+
+func (qq *passkeyTestDevice) ceremony(rr *httptest.ResponseRecorder) passkeyTestCeremony {
+	qq.t.Helper()
 	var ceremony passkeyTestCeremony
 	if err := json.Unmarshal(rr.Body.Bytes(), &ceremony); err != nil {
 		qq.t.Fatal(err)
@@ -159,23 +165,38 @@ func (qq *passkeyTestDevice) finishBody(
 // register creates the passkey for the signed-in account.
 func (qq *passkeyTestDevice) register() *httptest.ResponseRecorder {
 	qq.t.Helper()
-	authActions := qq.harness.actions.Auth
-	ceremony := qq.begin(authActions.PasskeyRegisterBeginCmd.Endpoint())
-	return qq.finishRegistration(ceremony)
+	return qq.finishRegistration(qq.beginRegistration(identityTestPassword))
 }
 
-func (qq *passkeyTestDevice) finishRegistration(ceremony passkeyTestCeremony) *httptest.ResponseRecorder {
-	authActions := qq.harness.actions.Auth
-	qq.userHandle = ceremony.Options.PublicKey.User.ID
+func (qq *passkeyTestDevice) beginRegistration(identityConfirmation string) passkeyTestCeremony {
+	qq.t.Helper()
+	rr := qq.requestRegistration(identityConfirmation)
+	requireSSOStatus(qq.t, rr, http.StatusOK)
+	return qq.ceremony(rr)
+}
 
+func (qq *passkeyTestDevice) requestRegistration(identityConfirmation string) *httptest.ResponseRecorder {
+	qq.t.Helper()
+	body, err := json.Marshal(map[string]string{"identityConfirmation": identityConfirmation})
+	if err != nil {
+		qq.t.Fatal(err)
+	}
+	return qq.postJSON(qq.harness.actions.Auth.PasskeyRegisterBeginCmd.Endpoint(), body)
+}
+
+// identityConfirmation returns the signed response that confirms one request.
+func (qq *passkeyTestDevice) identityConfirmation() string {
+	qq.t.Helper()
+	return "passkey:" + string(qq.signInBody())
+}
+
+func (qq *passkeyTestDevice) publicKey() []byte {
+	qq.t.Helper()
 	publicKey, err := qq.key.PublicKey.Bytes()
 	if err != nil {
 		qq.t.Fatal(err)
 	}
-	credentialData := make([]byte, 16) // The device does not tell its model.
-	credentialData = binary.BigEndian.AppendUint16(credentialData, uint16(len(qq.credentialID)))
-	credentialData = append(credentialData, qq.credentialID...)
-	credentialData = append(credentialData, qq.cbor(webauthncose.EC2PublicKeyData{
+	return qq.cbor(webauthncose.EC2PublicKeyData{
 		PublicKeyData: webauthncose.PublicKeyData{
 			KeyType:   int64(webauthncose.EllipticKey),
 			Algorithm: int64(webauthncose.AlgES256),
@@ -183,7 +204,17 @@ func (qq *passkeyTestDevice) finishRegistration(ceremony passkeyTestCeremony) *h
 		Curve:  int64(webauthncose.P256),
 		XCoord: publicKey[1:33],
 		YCoord: publicKey[33:],
-	})...)
+	})
+}
+
+func (qq *passkeyTestDevice) finishRegistration(ceremony passkeyTestCeremony) *httptest.ResponseRecorder {
+	authActions := qq.harness.actions.Auth
+	qq.userHandle = ceremony.Options.PublicKey.User.ID
+
+	credentialData := make([]byte, 16) // The device does not tell its model.
+	credentialData = binary.BigEndian.AppendUint16(credentialData, uint16(len(qq.credentialID)))
+	credentialData = append(credentialData, qq.credentialID...)
+	credentialData = append(credentialData, qq.publicKey()...)
 
 	return qq.postJSON(
 		authActions.PasskeyRegisterFinishCmd.Endpoint(),
@@ -224,9 +255,10 @@ func (qq *passkeyTestDevice) signInBody() []byte {
 func TestPasskeyRegistrationIsBoundToItsSession(t *testing.T) {
 	harness := newPasskeyTestHarness(t)
 	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
+	setAccountPasswordForTest(t, harness, accountx.ID, identityTestPassword)
 	device := newPasskeyTestDevice(t, harness)
 	device.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(t, harness, accountx.ID, time.Now())
-	ceremony := device.begin(harness.actions.Auth.PasskeyRegisterBeginCmd.Endpoint())
+	ceremony := device.beginRegistration(identityTestPassword)
 	device.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(t, harness, accountx.ID, time.Now())
 	requireSSOStatus(t, device.finishRegistration(ceremony), http.StatusBadRequest)
 	if harness.mainDB.ReadWriteConn.PasskeyCredential.Query().ExistX(t.Context()) {
@@ -238,11 +270,7 @@ func TestPasskeyRegistrationIsBoundToItsSession(t *testing.T) {
 func TestPasskeySignInAcceptsOnlyAFreshVerifiedResponse(t *testing.T) {
 	harness := newPasskeyTestHarness(t)
 	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
-	device := newPasskeyTestDevice(t, harness)
-	device.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(
-		t, harness, accountx.ID,
-	)
-	requireSSOStatus(t, device.register(), http.StatusOK)
+	device := registeredPasskeyTestDevice(t, harness, accountx.ID)
 
 	device.ssoTestBrowser = newSSOTestBrowser(t, harness)
 	finishEndpoint := harness.actions.Auth.PasskeySignInFinishCmd.Endpoint()
@@ -271,29 +299,37 @@ func TestPasskeySignInAcceptsOnlyAFreshVerifiedResponse(t *testing.T) {
 // changes made by somebody else.
 func TestPasskeyChangesSignOutOtherSessionsAndMailTheOwner(t *testing.T) {
 	command := func(endpoint func(*actionTestHarness) string) func(
-		*passkeyTestDevice, *entmain.PasskeyCredential,
+		*passkeyTestDevice, string, *entmain.PasskeyCredential,
 	) *httptest.ResponseRecorder {
 		return func(
 			device *passkeyTestDevice,
+			proof string,
 			nilablePasskey *entmain.PasskeyCredential,
 		) *httptest.ResponseRecorder {
-			return device.post(endpoint(device.harness), "/", url.Values{
-				"PasskeyID": {nilablePasskey.PublicID.String()},
-			})
+			form := url.Values{}
+			if nilablePasskey != nil {
+				form.Set("PasskeyID", nilablePasskey.PublicID.String())
+			}
+			return device.post(endpoint(device.harness), "/", confirmedFormWith(form, proof))
 		}
 	}
 	register := func(
 		device *passkeyTestDevice,
+		proof string,
 		_ *entmain.PasskeyCredential,
 	) *httptest.ResponseRecorder {
-		return device.register()
+		newDevice := newPasskeyTestDevice(device.t, device.harness)
+		newDevice.ssoTestBrowser = device.ssoTestBrowser
+		return newDevice.finishRegistration(newDevice.beginRegistration(proof))
 	}
 
 	for _, tc := range []struct {
 		name         string
 		passkeyCount int
-		change       func(*passkeyTestDevice, *entmain.PasskeyCredential) *httptest.ResponseRecorder
-		wantMail     string
+		change       func(
+			*passkeyTestDevice, string, *entmain.PasskeyCredential,
+		) *httptest.ResponseRecorder
+		wantMail string
 	}{
 		{
 			name:     "first passkey replaces the password",
@@ -334,24 +370,23 @@ func TestPasskeyChangesSignOutOtherSessionsAndMailTheOwner(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			harness := newPasskeyTestHarness(t)
 			accountx, _ := signUpAccount(t, harness, "passkey@example.com")
-			var nilablePasskey *entmain.PasskeyCredential
-			for range tc.passkeyCount {
-				nilablePasskey = harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
-					SetAccountID(accountx.ID).
-					SetCredentialID([]byte(rand.Text())).
-					SetCredentialJSON([]byte("{}")).
-					SetName("Old passkey").
-					SaveX(t.Context())
-			}
-			harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountx.ID).
-				SetPasskeyLoginEnabled(tc.passkeyCount > 0).
-				ExecX(t.Context())
+			setAccountPasswordForTest(t, harness, accountx.ID, identityTestPassword)
 			device := newPasskeyTestDevice(t, harness)
+			proof := identityTestPassword
+			var nilablePasskey *entmain.PasskeyCredential
+			if tc.passkeyCount > 0 {
+				device = registeredPasskeyTestDevice(t, harness, accountx.ID)
+				proof = device.identityConfirmation()
+				harness.mainDB.ReadWriteConn.Mail.Delete().ExecX(t.Context())
+			}
+			for range tc.passkeyCount - 1 {
+				nilablePasskey = createUnusablePasskeyForTest(t, harness, accountx.ID)
+			}
 			sessionValue := createSessionForAccountForRulesTest(t, harness, accountx.ID)
 			otherSessionValue := createSessionForAccountForRulesTest(t, harness, accountx.ID)
 			device.cookies[cookiex.SessionCookieName()] = sessionValue
 
-			requireSSOStatus(t, tc.change(device, nilablePasskey), http.StatusOK)
+			requireSSOStatus(t, tc.change(device, proof, nilablePasskey), http.StatusOK)
 
 			if !initialPasswordSessionExists(harness, sessionValue) {
 				t.Error("the session that made the change was signed out")
@@ -364,129 +399,20 @@ func TestPasskeyChangesSignOutOtherSessionsAndMailTheOwner(t *testing.T) {
 	}
 }
 
-// Whoever adds a passkey signs the owner out and turns the password off. A stolen session must not
-// be enough for that.
-func TestNewPasskeysAndBackupCodesNeedARecentSignIn(t *testing.T) {
-	harness := newPasskeyTestHarness(t)
-	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
-	harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
-		SetAccountID(accountx.ID).
-		SetCredentialID([]byte(rand.Text())).
-		SetCredentialJSON([]byte("{}")).
-		SetName("Passkey").
-		ExecX(t.Context())
-	authActions := harness.actions.Auth
-	endpoints := []string{
-		authActions.PasskeyRegisterDialog.Endpoint(),
-		authActions.PasskeyRegisterBeginCmd.Endpoint(),
-		authActions.RegeneratePasskeyCodesCmd.Endpoint(),
-	}
-	ownerSession := createSessionSignedInAt(t, harness, accountx.ID, time.Now())
-	browser := newSSOTestBrowser(t, harness)
-
-	browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-		t, harness, accountx.ID, time.Now().Add(-time.Hour),
-	)
-	requireSSOStatus(t, browser.post(authActions.PasskeyRegisterFinishCmd.Endpoint(), "/", nil), http.StatusForbidden)
-	for _, endpoint := range endpoints {
-		rr := browser.post(endpoint, "/", nil)
-		if rr.Code != http.StatusForbidden {
-			t.Errorf("%s: status = %d, want %d", endpoint, rr.Code, http.StatusForbidden)
-		}
-	}
-	if !initialPasswordSessionExists(harness, ownerSession) {
-		t.Error("an old session signed the owner out")
-	}
-
-	browser.cookies[cookiex.SessionCookieName()] = ownerSession
-	for _, endpoint := range endpoints {
-		if rr := browser.post(endpoint, "/", nil); rr.Code != http.StatusOK {
-			t.Errorf("%s: status = %d, want %d", endpoint, rr.Code, http.StatusOK)
-		}
-	}
-}
-
-// Without mails, nobody could reset the password of an account that lost its only way to sign in.
-func TestRemovingTheLastWayToSignInNeedsARecentSignInWithoutMails(t *testing.T) {
-	harness := newPasskeyTestHarness(t)
-	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
-	passkeyID := registerPasskeyForTest(t, harness, accountx.ID)
-	secondPasskey := harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
-		SetAccountID(accountx.ID).
-		SetCredentialID([]byte("second-passkey")).
-		SetCredentialJSON([]byte("{}")).
-		SetName("Second passkey").
-		SaveX(t.Context())
-	authActions := harness.actions.Auth
-	browser := newSSOTestBrowser(t, harness)
-	signInAt := func(signedInAt time.Time) {
-		browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-			t, harness, accountx.ID, signedInAt,
-		)
-	}
-	requireStatus := func(endpoint, passkeyID string, want int) {
-		t.Helper()
-		form := url.Values{
-			"PasskeyID":       {passkeyID},
-			"NewPassword":     {"new-password-123"},
-			"ConfirmPassword": {"new-password-123"},
-		}
-		if rr := browser.post(endpoint, "/", form); rr.Code != want {
-			t.Errorf("%s: status = %d, want %d", endpoint, rr.Code, want)
-		}
-	}
-
-	signInAt(time.Now().Add(-time.Hour))
-	requireStatus(
-		authActions.DeletePasskeyCmd.Endpoint(), secondPasskey.PublicID.String(), http.StatusForbidden,
-	)
-	for _, endpoint := range []string{
-		authActions.DeletePasskeyCmd.Endpoint(),
-		authActions.ClearPasskeysCmd.Endpoint(),
-		authActions.ClearTemporaryPasswordCmd.Endpoint(),
-		authActions.SetInitialPasswordCmd.FormEndpoint(),
-		authActions.SetInitialPasswordCmd.Endpoint(),
-	} {
-		requireStatus(endpoint, passkeyID, http.StatusForbidden)
-	}
-
-	signInAt(time.Now())
-	requireStatus(authActions.SetInitialPasswordCmd.FormEndpoint(), "", http.StatusOK)
-	requireStatus(authActions.SetInitialPasswordCmd.Endpoint(), "", http.StatusOK)
-
-	// An existing password does not exempt the session from the age check.
-	signInAt(time.Now().Add(-time.Hour))
-	requireStatus(authActions.DeletePasskeyCmd.Endpoint(), passkeyID, http.StatusForbidden)
-	requireStatus(authActions.ClearTemporaryPasswordCmd.Endpoint(), "", http.StatusForbidden)
-}
-
-// An older session must not delete a passkey, because it can be stolen. For somebody who lost the
-// passkey and the backup codes it can be the last session, so the message must not end it.
-func TestOlderSessionsCannotDeletePasskeys(t *testing.T) {
+// Whoever deletes the last passkey of an account without a password gets a new one by mail.
+func TestDeletingTheLastPasskeyLeavesAWayToSignIn(t *testing.T) {
 	harness := newPasskeyTestHarness(t)
 	enableMailsForTest(t, harness)
 	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
-	passkeyID := registerPasskeyForTest(t, harness, accountx.ID)
+	device := registeredPasskeyTestDevice(t, harness, accountx.ID)
+	passkeyID := harness.mainDB.ReadWriteConn.PasskeyCredential.Query().
+		OnlyX(t.Context()).PublicID.String()
 	authActions := harness.actions.Auth
-	browser := newSSOTestBrowser(t, harness)
-	browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-		t, harness, accountx.ID, time.Now().Add(-time.Hour),
-	)
 
-	for _, refused := range []*httptest.ResponseRecorder{
-		browser.post(authActions.DeletePasskeyCmd.Endpoint(), "/", url.Values{"PasskeyID": {passkeyID}}),
-		browser.post(authActions.ClearPasskeysCmd.Endpoint(), "/", nil),
-		browser.post(authActions.RegeneratePasskeyCodesCmd.Endpoint(), "/", nil),
-	} {
-		requireSSOStatus(t, refused, http.StatusForbidden)
-		if !strings.Contains(refused.Body.String(), "Otherwise, stay signed in and contact your administrator or support.") {
-			t.Errorf("the message ends the last session: %s", refused.Body.String())
-		}
-	}
-	requireSSOStatus(t, browser.post(authActions.SetInitialPasswordCmd.Endpoint(), "/", url.Values{"NewPassword": {"new-password-123"}, "ConfirmPassword": {"new-password-123"}}), http.StatusForbidden)
-	browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(t, harness, accountx.ID, time.Now())
-	requireSSOStatus(t, browser.post(
-		authActions.DeletePasskeyCmd.Endpoint(), "/", url.Values{"PasskeyID": {passkeyID}},
+	requireSSOStatus(t, device.post(
+		authActions.DeletePasskeyCmd.Endpoint(), "/", confirmedFormWith(
+			url.Values{"PasskeyID": {passkeyID}}, device.identityConfirmation(),
+		),
 	), http.StatusOK)
 	visitor := newSSOTestBrowser(t, harness)
 	requireSSOStatus(t, visitor.post(
@@ -512,7 +438,7 @@ func TestOlderSessionsCannotDeletePasskeys(t *testing.T) {
 }
 
 // Users whose temporary password expired cannot sign in again if nobody can send them a new one.
-func TestInitialPasswordNeedsNoRecentSignInIfNothingElseWorks(t *testing.T) {
+func TestInitialPasswordNeedsNoProofIfNothingElseWorks(t *testing.T) {
 	for _, tc := range []struct {
 		name                     string
 		areMailsSent             bool
@@ -520,18 +446,40 @@ func TestInitialPasswordNeedsNoRecentSignInIfNothingElseWorks(t *testing.T) {
 		hasPasskey               bool
 		isSSOSession             bool
 		isResetRequestedByOthers bool
+		wantFormStatus           int
 		wantStatus               int
 	}{
-		{name: "nothing else works", wantStatus: http.StatusOK},
+		{name: "nothing else works", wantFormStatus: http.StatusOK, wantStatus: http.StatusOK},
 		{
 			name:                     "nothing else works, reset requested",
 			isResetRequestedByOthers: true,
+			wantFormStatus:           http.StatusOK,
 			wantStatus:               http.StatusOK,
 		},
-		{name: "mails", areMailsSent: true, wantStatus: http.StatusForbidden},
-		{name: "valid temporary password", hasValidPassword: true, wantStatus: http.StatusForbidden},
-		{name: "passkey", hasPasskey: true, wantStatus: http.StatusForbidden},
-		{name: "SSO", isSSOSession: true, wantStatus: http.StatusForbidden},
+		{
+			name:           "mails",
+			areMailsSent:   true,
+			wantFormStatus: http.StatusForbidden,
+			wantStatus:     http.StatusForbidden,
+		},
+		{
+			name:             "valid temporary password",
+			hasValidPassword: true,
+			wantFormStatus:   http.StatusOK,
+			wantStatus:       http.StatusForbidden,
+		},
+		{
+			name:           "passkey",
+			hasPasskey:     true,
+			wantFormStatus: http.StatusOK,
+			wantStatus:     http.StatusForbidden,
+		},
+		{
+			name:           "SSO",
+			isSSOSession:   true,
+			wantFormStatus: http.StatusForbidden,
+			wantStatus:     http.StatusForbidden,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			harness := newActionTestHarness(t)
@@ -558,7 +506,7 @@ func TestInitialPasswordNeedsNoRecentSignInIfNothingElseWorks(t *testing.T) {
 			}
 			requireSSOStatus(t, browser.post(
 				harness.actions.Auth.SetInitialPasswordCmd.FormEndpoint(), "/", nil,
-			), tc.wantStatus)
+			), tc.wantFormStatus)
 			requireSSOStatus(t, browser.post(
 				harness.actions.Auth.SetInitialPasswordCmd.Endpoint(), "/", url.Values{
 					"NewPassword":     {"new-password-123"},
@@ -601,87 +549,108 @@ func TestResetPasswordKeepsTheTemporaryPasswordWithoutMails(t *testing.T) {
 }
 
 // Whoever lost their passkey and used the last backup code could not sign in again.
-func TestAccountsWithoutBackupCodesNeedNoRecentSignIn(t *testing.T) {
+func TestAccountsWithoutBackupCodesNeedNoProof(t *testing.T) {
 	harness := newPasskeyTestHarness(t)
 	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
-	device := newPasskeyTestDevice(t, harness)
-	device.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-		t, harness, accountx.ID, time.Now(),
-	)
-	requireSSOStatus(t, device.register(), http.StatusOK)
+	device := registeredPasskeyTestDevice(t, harness, accountx.ID)
 	authActions := harness.actions.Auth
 
 	for _, tc := range []struct {
-		name       string
-		codeHashes []string
-		wantStatus int
+		name          string
+		codeHashes    []string
+		asksForProof  bool
+		wantCmdStatus int
 	}{
-		{name: "one code left", codeHashes: []string{"hash"}, wantStatus: http.StatusForbidden},
-		{name: "no code left", codeHashes: []string{}, wantStatus: http.StatusOK},
+		{
+			name:          "one code left",
+			codeHashes:    []string{"hash"},
+			asksForProof:  true,
+			wantCmdStatus: http.StatusForbidden,
+		},
+		{name: "no code left", codeHashes: []string{}, wantCmdStatus: http.StatusOK},
 	} {
-		for _, endpoint := range []string{
-			authActions.PasskeyRegisterDialog.Endpoint(),
-			authActions.PasskeyRegisterBeginCmd.Endpoint(),
-			authActions.RegeneratePasskeyCodesCmd.Endpoint(),
-		} {
-			t.Run(tc.name+endpoint, func(t *testing.T) {
-				harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountx.ID).
-					SetPasskeyRecoveryCodeHashes(tc.codeHashes).
-					ExecX(t.Context())
-				browser := newSSOTestBrowser(t, harness)
-				browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-					t, harness, accountx.ID, time.Now().Add(-time.Hour),
-				)
-				requireSSOStatus(t, browser.post(endpoint, "/", nil), tc.wantStatus)
-			})
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountx.ID).
+				SetPasskeyRecoveryCodeHashes(tc.codeHashes).
+				ExecX(t.Context())
+			for _, endpoint := range []string{
+				authActions.PasskeyRegisterDialog.Endpoint(),
+				authActions.RegeneratePasskeyCodesCmd.FormEndpoint(),
+			} {
+				dialog := device.post(endpoint, "/", nil)
+				requireSSOStatus(t, dialog, http.StatusOK)
+				if got := strings.Contains(dialog.Body.String(), "data-passkey-proof"); got != tc.asksForProof {
+					t.Errorf("%s asks for a proof: %t", endpoint, got)
+				}
+			}
+			requireSSOStatus(t, device.requestRegistration(""), tc.wantCmdStatus)
+			requireSSOStatus(t, device.post(
+				authActions.RegeneratePasskeyCodesCmd.Endpoint(), "/", nil,
+			), tc.wantCmdStatus)
+		})
 	}
 }
 
-// Admins can create backup codes for every account, thus also for the one of a stolen session.
-func TestAdminPasskeyRecoveryCmdNeedsARecentSignIn(t *testing.T) {
-	harness := newPasskeyTestHarness(t)
-	admin, _ := signUpAccount(t, harness, "admin@example.com")
-	harness.mainDB.ReadWriteConn.Account.UpdateOneID(admin.ID).
-		SetRole(mainrole.Admin).
-		ExecX(t.Context())
-	harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
-		SetAccountID(admin.ID).
-		SetCredentialID([]byte(rand.Text())).
-		SetCredentialJSON([]byte("{}")).
-		SetName("Passkey").
-		ExecX(t.Context())
-	ownerSession := createSessionSignedInAt(t, harness, admin.ID, time.Now())
-	browser := newSSOTestBrowser(t, harness)
-	createCodes := func(session string) *httptest.ResponseRecorder {
-		browser.cookies[cookiex.SessionCookieName()] = session
-		return browser.post(
-			harness.actions.Auth.AdminPasskeyRecoveryCmd.Endpoint(),
-			"/",
-			url.Values{"Email": {"admin@example.com"}},
-		)
-	}
-
-	oldSession := createSessionSignedInAt(t, harness, admin.ID, time.Now().Add(-time.Hour))
-	if rr := createCodes(oldSession); rr.Code != http.StatusForbidden {
-		t.Errorf("old session: status = %d, want %d", rr.Code, http.StatusForbidden)
-	}
-	if !initialPasswordSessionExists(harness, ownerSession) {
-		t.Fatal("an old session signed the owner out")
-	}
-	requireSSOStatus(t, createCodes(ownerSession), http.StatusOK)
-}
-
-// registerPasskeyForTest returns the public ID of the first passkey of the account.
-func registerPasskeyForTest(t *testing.T, harness *actionTestHarness, accountID int64) string {
+// registeredPasskeyTestDevice returns a device that is signed in and holds the only passkey of the
+// account.
+func registeredPasskeyTestDevice(
+	t *testing.T,
+	harness *actionTestHarness,
+	accountID int64,
+) *passkeyTestDevice {
 	t.Helper()
+	setAccountPasswordForTest(t, harness, accountID, identityTestPassword)
 	device := newPasskeyTestDevice(t, harness)
-	device.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-		t, harness, accountID, time.Now(),
+	device.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(
+		t, harness, accountID,
 	)
 	requireSSOStatus(t, device.register(), http.StatusOK)
-	return harness.mainDB.ReadWriteConn.PasskeyCredential.Query().
-		OnlyX(t.Context()).PublicID.String()
+	return device
+}
+
+// storedPasskeyTestDevice returns a device whose passkey the account got earlier. Registering one
+// would sign out other sessions and send a mail.
+func storedPasskeyTestDevice(
+	t *testing.T,
+	harness *actionTestHarness,
+	accountID int64,
+) *passkeyTestDevice {
+	t.Helper()
+	device := newPasskeyTestDevice(t, harness)
+	accounts := harness.mainDB.ReadWriteConn.Account
+	device.userHandle = []byte(accounts.GetX(t.Context(), accountID).PublicID.String())
+	credential, err := json.Marshal(webauthn.Credential{
+		ID:              device.credentialID,
+		PublicKey:       device.publicKey(),
+		AttestationType: "none",
+		Flags:           webauthn.CredentialFlags{UserPresent: true, UserVerified: true},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
+		SetAccountID(accountID).
+		SetCredentialID(device.credentialID).
+		SetCredentialJSON(credential).
+		SetName("Passkey").
+		ExecX(t.Context())
+	accounts.UpdateOneID(accountID).SetPasskeyLoginEnabled(true).ExecX(t.Context())
+	return device
+}
+
+// createUnusablePasskeyForTest adds a passkey that no device holds.
+func createUnusablePasskeyForTest(
+	t *testing.T,
+	harness *actionTestHarness,
+	accountID int64,
+) *entmain.PasskeyCredential {
+	t.Helper()
+	return harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
+		SetAccountID(accountID).
+		SetCredentialID([]byte(rand.Text())).
+		SetCredentialJSON([]byte("{}")).
+		SetName("Other passkey").
+		SaveX(t.Context())
 }
 
 func enableMailsForTest(t *testing.T, harness *actionTestHarness) {
@@ -816,7 +785,9 @@ func TestAdminPasskeyRecoveryCmdRefusesAccountsThatCannotUseBackupCodes(t *testi
 		)
 
 		rr := admin.post(
-			harness.actions.Auth.AdminPasskeyRecoveryCmd.Endpoint(), "/", url.Values{"Email": {email}},
+			harness.actions.Auth.AdminPasskeyRecoveryCmd.Endpoint(),
+			"/",
+			confirmedForm(url.Values{"Email": {email}}),
 		)
 
 		requireSSOStatus(t, rr, http.StatusConflict)
@@ -848,6 +819,7 @@ func TestAdminPasskeyRecoveryCmdRefusesAccountsThatCannotUseBackupCodes(t *testi
 func TestAdminPasskeyRecoveryCmdKeepsSupportersFromAdminAccounts(t *testing.T) {
 	harness := newPasskeyTestHarness(t)
 	supporter, _ := signUpAccount(t, harness, "supporter@example.com")
+	setAccountPasswordForTest(t, harness, supporter.ID, identityTestPassword)
 	harness.mainDB.ReadWriteConn.Account.UpdateOneID(supporter.ID).
 		SetRole(mainrole.Supporter).
 		ExecX(t.Context())
@@ -879,7 +851,7 @@ func TestAdminPasskeyRecoveryCmdKeepsSupportersFromAdminAccounts(t *testing.T) {
 			rr := browser.post(
 				harness.actions.Auth.AdminPasskeyRecoveryCmd.Endpoint(),
 				"/",
-				url.Values{"Email": {email}},
+				confirmedForm(url.Values{"Email": {email}}),
 			)
 
 			requireSSOStatus(t, rr, tc.wantStatus)

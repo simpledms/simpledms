@@ -75,7 +75,7 @@ func TestUsersOfSSOCannotSetUpPasswordsAndPasskeys(t *testing.T) {
 	}
 
 	// Owners need a passkey in case the provider fails.
-	requireSSOStatus(t, organization.command(
-		authActions.PasskeyRegisterBeginCmd.Endpoint(), nil,
-	), http.StatusOK)
+	device := newPasskeyTestDevice(t, harness)
+	device.ssoTestBrowser = organization.browser
+	requireSSOStatus(t, device.requestRegistration(identityTestPassword), http.StatusOK)
 }

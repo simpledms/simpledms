@@ -382,6 +382,7 @@ Values are:
 - `URLImport` for URL staging;
 - `WebDAV` for DAV PUT;
 - `SystemExtraction` for extracted/internal generated children;
+- `MCP` for uploads by MCP clients;
 - `UnknownLegacy` for historical/unclassified rows.
 
 Why: Source is provenance, not current location or latest-version transport.

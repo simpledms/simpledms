@@ -6,8 +6,8 @@ Scope: supporting architecture; the feature specification records the status of 
 
 The [feature specification](../features/2026.09-mcp_server/spec.md) defines the revised first
 release: upload, classify with Tags/properties/document types, and file documents. Notes and
-standalone rename are deferred. Its recorded assumptions and contracts take precedence over
-the original exploratory recommendations.
+standalone rename were deferred from it and added later. Its recorded assumptions and contracts take
+precedence over the original exploratory recommendations.
 
 ## Recommendation
 
@@ -363,7 +363,7 @@ for any new MCP binary-ingestion path rather than accidentally recording a brows
 
 The [plan](../features/2026.09-mcp_server/plan.md) delivers one first release across four observable
 journeys: connect/inspect, upload, classify, and file. Uploads and classification are core scope;
-notes and standalone rename are later candidates. Metadata IDs arrive in their consuming slice.
+notes and standalone rename followed later. Metadata IDs arrive in their consuming slice.
 Read-only credentials can execute only read tools.
 
 Before calling an implemented slice complete, demonstrate:

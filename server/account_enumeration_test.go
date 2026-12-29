@@ -140,15 +140,16 @@ func TestNewAccountsAreStoredWithoutSpacesAroundTheEmail(t *testing.T) {
 	}
 
 	initTenantDB(t, harness, tenantx)
+	setAccountPasswordForTest(t, harness, owner.ID, identityTestPassword)
 	browser := newSSOTestBrowser(t, harness)
 	browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(t, harness, owner.ID, time.Now())
 	requireSSOStatus(t, browser.post(
 		harness.actions.ManageTenantUsers.CreateUserCmd.Endpoint(),
 		route.ManageUsersOfTenant(tenantx.PublicID.String()),
-		url.Values{
+		confirmedForm(url.Values{
 			"Role": {"User"}, "Email": {noBreakSpace + "invited@example.com"},
 			"FirstName": {"Invited"}, "LastName": {"User"}, "Language": {"English"},
-		},
+		}),
 	), http.StatusOK)
 	if !harness.mainDB.ReadWriteConn.Account.Query().
 		Where(account.Email(entx.NewCIText("invited@example.com"))).

@@ -169,7 +169,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("The temporary object does not exist anymore.")
 	pp.Sprintf("These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.")
 	pp.Sprintf("These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.")
-	pp.Sprintf("These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.")
+	pp.Sprintf("These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.")
 	pp.Sprintf("Unnamed organization")
 	pp.Sprintf("Unsupported backup format version.")
 	pp.Sprintf("Upload limit: %s", size)

@@ -236,14 +236,17 @@ func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid,
 			&widget.Button{
 				Label:     widget.T("Regenerate backup codes"),
 				StyleType: widget.ButtonStyleTypeOutlined,
-				HTMXAttrs: widget.HTMXAttrs{
-					HxPost:    qq.actions.AuthActions.RegeneratePasskeyCodesCmd.Endpoint(),
-					HxVals:    util.JSON(qq.actions.AuthActions.RegeneratePasskeyCodesCmd.Data()),
-					HxConfirm: widget.T("Regenerate backup codes? Existing codes will stop working.").String(ctx),
-					HxSwap:    "none",
-				},
+				HTMXAttrs: qq.actions.AuthActions.RegeneratePasskeyCodesCmd.ModalLinkAttrs(
+					qq.actions.AuthActions.RegeneratePasskeyCodesCmd.Data(),
+					"",
+				),
 			},
 		)
+	}
+
+	if ctx.MainCtx().Account.Role == mainrole.Supporter {
+		// Supporters cannot open the system settings, where admins find this card.
+		accountCards = append(accountCards, qq.userBackupCodesCard())
 	}
 
 	accountHeading := widget.Tf("Account «%s»", ctx.MainCtx().Account.Email.String())
@@ -273,8 +276,24 @@ func (qq *DashboardCardsPartial) SystemGrids(ctx ctxx.Context) []*widget.Grid {
 
 	return []*widget.Grid{{
 		Heading:  widget.H(widget.HeadingTypeTitleMd, widget.T("System")), // TODO admin, system or app?
-		Children: []*widget.Card{qq.appStatusCard(ctx), qq.uploadLimitCard(ctx)},
+		Children: []*widget.Card{qq.appStatusCard(ctx), qq.uploadLimitCard(ctx), qq.userBackupCodesCard()},
 	}}
+}
+
+func (qq *DashboardCardsPartial) userBackupCodesCard() *widget.Card {
+	return &widget.Card{
+		Style:          widget.CardStyleFilled,
+		Subhead:        widget.T("Passkeys"),
+		Headline:       widget.H(widget.HeadingTypeTitleLg, widget.T("Backup codes for users")),
+		SupportingText: widget.T("For users who lost their passkey and have no backup codes left."),
+		Actions: []*widget.Button{{
+			Label:     widget.T("Create backup codes"),
+			StyleType: widget.ButtonStyleTypeOutlined,
+			HTMXAttrs: qq.actions.AuthActions.AdminPasskeyRecoveryCmd.ModalLinkAttrs(
+				qq.actions.AuthActions.AdminPasskeyRecoveryCmd.Data(""), "",
+			),
+		}},
+	}
 }
 
 func (qq *DashboardCardsPartial) setupRequiredWidget(ctx ctxx.Context) *widget.Container {
@@ -472,11 +491,10 @@ func (qq *DashboardCardsPartial) clearTemporaryPasswordCard(ctx ctxx.Context) *w
 			{
 				Label:     widget.T("Clear temporary password"),
 				StyleType: widget.ButtonStyleTypeOutlined,
-				HTMXAttrs: widget.HTMXAttrs{
-					HxPost: qq.actions.AuthActions.ClearTemporaryPasswordCmd.Endpoint(),
-					HxSwap: "none",
-					HxVals: util.JSON(qq.actions.AuthActions.ClearTemporaryPasswordCmd.Data()),
-				},
+				HTMXAttrs: qq.actions.AuthActions.ClearTemporaryPasswordCmd.ModalLinkAttrs(
+					qq.actions.AuthActions.ClearTemporaryPasswordCmd.Data(),
+					"",
+				),
 			},
 		},
 	}

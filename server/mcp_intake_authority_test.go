@@ -114,8 +114,8 @@ func TestMCPSpaceAccessLossKeepsTenantMembershipButDeniesOnlySpace(t *testing.T)
 	}); err != nil {
 		t.Fatal(err)
 	}
-	bResponse := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), mapValues(
-		f.tenant.PublicID.String()+":"+bID, "B credential"))
+	bResponse := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), confirmedForm(mapValues(
+		f.tenant.PublicID.String()+":"+bID, "B credential")))
 	if bResponse.Code != http.StatusOK {
 		t.Fatalf("create B credential: %d %s", bResponse.Code, bResponse.Body.String())
 	}

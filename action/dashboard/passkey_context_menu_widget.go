@@ -3,7 +3,6 @@ package dashboard
 import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
-	"github.com/simpledms/simpledms/ui/util"
 )
 
 type PasskeyContextMenuWidget struct {
@@ -33,12 +32,10 @@ func (qq *PasskeyContextMenuWidget) Widget(ctx ctxx.Context, passkeyID string, p
 			{
 				LeadingIcon: "delete",
 				Label:       widget.T("Delete"),
-				HTMXAttrs: widget.HTMXAttrs{
-					HxPost:    qq.actions.AuthActions.DeletePasskeyCmd.Endpoint(),
-					HxVals:    util.JSON(qq.actions.AuthActions.DeletePasskeyCmd.Data(passkeyID)),
-					HxConfirm: widget.T("Delete this passkey?").String(ctx),
-					HxSwap:    "none",
-				},
+				HTMXAttrs: qq.actions.AuthActions.DeletePasskeyCmd.ModalLinkAttrs(
+					qq.actions.AuthActions.DeletePasskeyCmd.Data(passkeyID),
+					"",
+				),
 			},
 		},
 	}

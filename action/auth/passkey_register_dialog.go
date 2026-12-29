@@ -39,19 +39,24 @@ func (qq *PasskeyRegisterDialog) Handler(
 	if err != nil {
 		return err
 	}
-	if err := ensureRecentSignInForPasskeys(req, mainCtx); err != nil {
-		return err
+	var confirmationFields []widget.IWidget
+	if !isExemptForPasskeys(mainCtx) {
+		confirmationFields, err = identityConfirmationFields(req, mainCtx, true)
+		if err != nil {
+			return err
+		}
 	}
 
-	return qq.infra.Renderer().Render(rw, ctx, qq.Widget())
+	return qq.infra.Renderer().Render(rw, ctx, qq.widget(confirmationFields))
 }
 
-func (qq *PasskeyRegisterDialog) Widget() *widget.Dialog {
+func (qq *PasskeyRegisterDialog) widget(confirmationFields []widget.IWidget) *widget.Dialog {
 	content := &widget.PasskeyRegisterDialogContent{
 		Widget: widget.Widget[widget.PasskeyRegisterDialogContent]{
 			ID: passkeyRegisterDialogContentID,
 		},
-		DialogID: passkeyRegisterDialogID,
+		DialogID:           passkeyRegisterDialogID,
+		ConfirmationFields: confirmationFields,
 	}
 
 	return &widget.Dialog{

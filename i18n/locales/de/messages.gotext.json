@@ -13621,9 +13621,9 @@
             "fuzzy": true
         },
         {
-            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
-            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
-            "translation": "Diese Uploads wurden vor mehr als einer Stunde abgeschlossen, aber nicht an ihren endgültigen Ort verschoben. Sie sind in Backups nicht enthalten.",
+            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.",
+            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.",
+            "translation": "Diese Uploads wurden vor mehr als einer Stunde abgeschlossen, aber nicht an ihren endgültigen Ort verschoben. Ohne temporäres Objekt schlagen Downloads und Backups fehl.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -14519,16 +14519,201 @@
             "fuzzy": true
         },
         {
-            "id": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
-            "message": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
-            "translation": "Für diese Aktion musst du dich in den letzten 15 Minuten angemeldet haben. Wenn du deinen Passkey, einen Backup-Code oder SSO noch verwenden kannst, melde dich ab und wieder an. Bleibe sonst angemeldet und wende dich an deinen Administrator oder den Support.",
+            "id": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "message": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "translation": "Backup-Codes würden für dieses Konto nicht funktionieren. Es kann sich nur mit SSO anmelden, oder seine Organisation wurde gelöscht.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
-            "id": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
-            "message": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
-            "translation": "Backup-Codes würden für dieses Konto nicht funktionieren. Es kann sich nur mit SSO anmelden, oder seine Organisation wurde gelöscht.",
+            "id": "Your organization can create at most {Limit} users within 24 hours. Please try again later.",
+            "message": "Your organization can create at most {Limit} users within 24 hours. Please try again later.",
+            "translation": "Deine Organisation kann innerhalb von 24 Stunden höchstens {Limit} Benutzer erstellen. Bitte versuche es später erneut.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Limit",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "limit"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Filter by at most 32 file types, such as .pdf, or none for files without an extension.",
+            "message": "Filter by at most 32 file types, such as .pdf, or none for files without an extension.",
+            "translation": "Filtere nach höchstens 32 Dateitypen, zum Beispiel .pdf, oder none für Dateien ohne Endung.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The message can have up to 50000 characters.",
+            "message": "The message can have up to 50000 characters.",
+            "translation": "Die Nachricht kann bis zu 50000 Zeichen haben.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete passkey",
+            "message": "Delete passkey",
+            "translation": "Passkey löschen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter your password to continue.",
+            "message": "Please enter your password to continue.",
+            "translation": "Bitte gib dein Passwort ein, um fortzufahren.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The password is wrong.",
+            "message": "The password is wrong.",
+            "translation": "Das Passwort ist falsch.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please set a password for your account first.",
+            "message": "Please set a password for your account first.",
+            "translation": "Bitte lege zuerst ein Passwort für dein Konto fest.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The backup code is wrong or was already used.",
+            "message": "The backup code is wrong or was already used.",
+            "translation": "Der Backup-Code ist falsch oder wurde bereits verwendet.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please confirm with your passkey to continue.",
+            "message": "Please confirm with your passkey to continue.",
+            "translation": "Bitte bestätige mit deinem Passkey, um fortzufahren.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey confirmation failed. Please try again with a passkey of the account you are signed in with.",
+            "message": "Passkey confirmation failed. Please try again with a passkey of the account you are signed in with.",
+            "translation": "Bestätigung mit Passkey fehlgeschlagen. Bitte versuche es erneut mit einem Passkey des Kontos, mit dem du angemeldet bist.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your password",
+            "message": "Your password",
+            "translation": "Dein Passwort",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your temporary password",
+            "message": "Your temporary password",
+            "translation": "Dein temporäres Passwort",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your current or temporary password",
+            "message": "Your current or temporary password",
+            "translation": "Dein aktuelles oder temporäres Passwort",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Regenerate",
+            "message": "Regenerate",
+            "translation": "Neu generieren",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Confirm",
+            "message": "Confirm",
+            "translation": "Bestätigen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey enforcement",
+            "message": "Passkey enforcement",
+            "translation": "Passkey-Pflicht",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "When you continue, confirm with your passkey.",
+            "message": "When you continue, confirm with your passkey.",
+            "translation": "Bestätige beim Fortfahren mit deinem Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Use a backup code instead",
+            "message": "Use a backup code instead",
+            "translation": "Stattdessen einen Backup-Code verwenden",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey confirmation was cancelled.",
+            "message": "Passkey confirmation was cancelled.",
+            "translation": "Bestätigung mit Passkey abgebrochen.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey confirmation failed. Please try again.",
+            "message": "Passkey confirmation failed. Please try again.",
+            "translation": "Bestätigung mit Passkey fehlgeschlagen. Bitte versuche es erneut.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create backup codes for a user",
+            "message": "Create backup codes for a user",
+            "translation": "Backup-Codes für einen Benutzer erstellen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The user is signed out on all devices, and the previous backup codes stop working.",
+            "message": "The user is signed out on all devices, and the previous backup codes stop working.",
+            "translation": "Der Benutzer wird auf allen Geräten abgemeldet, und die bisherigen Backup-Codes funktionieren nicht mehr.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup codes for users",
+            "message": "Backup codes for users",
+            "translation": "Backup-Codes für Benutzer",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "For users who lost their passkey and have no backup codes left.",
+            "message": "For users who lost their passkey and have no backup codes left.",
+            "translation": "Für Benutzer, die ihren Passkey verloren und keine Backup-Codes mehr haben.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create backup codes",
+            "message": "Create backup codes",
+            "translation": "Backup-Codes erstellen",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Use «Regenerate backup codes» on your account page for your own account.",
+            "message": "Use «Regenerate backup codes» on your account page for your own account.",
+            "translation": "Verwende für dein eigenes Konto «Backup-Codes neu generieren» auf deiner Kontoseite.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         }

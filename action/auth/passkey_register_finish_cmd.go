@@ -58,9 +58,6 @@ func (qq *PasskeyRegisterFinishCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 	if err := ensureSignInMethodAllowed(mainCtx, mainCtx.Account, SignInMethodPasskey, qq.infra.SystemConfig().IsSaaSModeEnabled()); err != nil {
 		return err
 	}
-	if err := ensureRecentSignInForPasskeys(req, mainCtx); err != nil {
-		return err
-	}
 	var requestBody struct {
 		ChallengeID string          `json:"challengeId"`
 		Credential  json.RawMessage `json:"credential"`
@@ -93,7 +90,7 @@ func (qq *PasskeyRegisterFinishCmd) Handler(rw httpx.ResponseWriter, req *httpx.
 
 	var recoveryCodesToken string
 	if len(recoveryCodes) > 0 {
-		recoveryCodesToken = qq.store.Store(recoveryCodes)
+		recoveryCodesToken = qq.store.Store(backupCodesAccountName(mainCtx.Account), recoveryCodes)
 	}
 
 	// WebAuthn transport exception: passkey.js emits AccountUpdated after this

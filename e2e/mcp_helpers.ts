@@ -1,6 +1,7 @@
 import { expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
 import {
+	confirmIdentity,
 	expandMenu,
 	fixturePath,
 	goToSpaces,
@@ -74,6 +75,11 @@ export async function selectSpace(form: Locator, spaceName: string) {
 	const space = form.locator("label").filter({ hasText: spaceName });
 	await space.click();
 	await expect(space.locator("input[type=radio]")).toBeChecked();
+}
+
+export async function createMCPCredential(form: Locator) {
+	await confirmIdentity(form);
+	await form.getByRole("button", { name: "Create", exact: true }).click();
 }
 
 export async function openCredentialAction(page: Page, label: string, action: string) {

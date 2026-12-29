@@ -27,6 +27,7 @@ type ResetSSOLinkCmd struct {
 	actions           *Actions
 	connectionService *sso.ConnectionService
 	*actionx.Config
+	*autil.FormHelper[ResetSSOLinkCmdData]
 }
 
 func NewResetSSOLinkCmd(
@@ -34,11 +35,22 @@ func NewResetSSOLinkCmd(
 	actions *Actions,
 	connectionService *sso.ConnectionService,
 ) *ResetSSOLinkCmd {
+	config := actionx.NewConfig(actions.Route("reset-sso-link-cmd"), false)
 	return &ResetSSOLinkCmd{
 		infra:             infra,
 		actions:           actions,
 		connectionService: connectionService,
-		Config:            actionx.NewConfig(actions.Route("reset-sso-link-cmd"), false),
+		Config:            config,
+		FormHelper: autil.NewFormHelperX[ResetSSOLinkCmdData](
+			infra,
+			config,
+			widget.T("Reset SSO link"),
+			widget.T("Reset"),
+		).SetDescription(func(*ResetSSOLinkCmdData) *widget.Text {
+			return widget.T(
+				"Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+			)
+		}).SetExtraFields(auth.IdentityConfirmationFields),
 	}
 }
 
@@ -50,11 +62,11 @@ func (qq *ResetSSOLinkCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 	if err := autil.RequireTenantOwner(ctx); err != nil {
 		return err
 	}
-	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
-		return err
-	}
 	data, err := autil.FormData[ResetSSOLinkCmdData](rw, req, ctx)
 	if err != nil {
+		return err
+	}
+	if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
 		return err
 	}
 

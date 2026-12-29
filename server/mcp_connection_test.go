@@ -33,6 +33,7 @@ import (
 )
 
 func TestMCPConnectionScopesReadsAndRevocation(t *testing.T) {
+	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", "")
 	h := newActionTestHarness(t)
 	first := newMCPFixture(t, h, "first")
 	second := newMCPFixture(t, h, "second")
@@ -50,7 +51,8 @@ func TestMCPConnectionScopesReadsAndRevocation(t *testing.T) {
 		wantReadOnly := slices.Contains([]string{
 			"download_file", "get_document_note", "get_document_type", "get_file", "get_space",
 			"list_directory", "list_document_notes", "list_document_types",
-			"list_document_type_templates", "list_inbox", "list_properties", "list_tags",
+			"list_document_type_templates", "list_file_types", "list_inbox",
+			"list_inbox_transfer_destinations", "list_properties", "list_tags", "list_trash",
 			"read_file_text", "search_files",
 		}, tool.Name)
 		if tool.Annotations == nil || tool.Annotations.ReadOnlyHint != wantReadOnly {
@@ -73,14 +75,16 @@ func TestMCPConnectionScopesReadsAndRevocation(t *testing.T) {
 		"assign_sub_tag", "assign_tag", "clear_document_type", "create_and_assign_tag",
 		"create_directory", "create_document_note", "create_document_type", "create_document_type_property_attribute",
 		"create_document_type_tag_attribute", "create_property", "create_tag",
-		"delete_document_note", "delete_document_type", "delete_document_type_attribute", "delete_property", "delete_tag",
+		"delete_document_note", "delete_document_type", "delete_document_type_attribute",
+		"delete_file_permanently", "delete_property", "delete_tag",
 		"download_file", "edit_document_note", "edit_document_type_property_attribute", "edit_document_type_tag_attribute",
-		"edit_property", "edit_tag", "file_inbox_document", "get_document_note", "get_document_type", "get_file",
+		"edit_property", "edit_tag", "empty_trash", "file_inbox_document", "get_document_note", "get_document_type", "get_file",
 		"get_space", "import_document_types", "list_directory", "list_document_notes", "list_document_type_templates",
-		"list_document_types", "list_inbox", "list_properties", "list_tags", "mark_inbox_file_done",
+		"list_document_types", "list_file_types", "list_inbox", "list_inbox_transfer_destinations",
+		"list_properties", "list_tags", "list_trash", "mark_inbox_file_done",
 		"move_file", "move_tag_to_group", "read_file_text", "remove_file_property", "rename_document_type",
 		"rename_file", "replace_document_note",
-		"search_files", "set_document_type", "set_file_property", "unassign_sub_tag", "unassign_tag",
+		"search_files", "set_document_type", "set_file_property", "transfer_inbox_file", "unassign_sub_tag", "unassign_tag",
 		"upload_file",
 	}) {
 		t.Fatalf("unexpected tools: %v", names)
@@ -207,10 +211,10 @@ func TestMCPConnectionCommitFailureDoesNotDiscloseToken(t *testing.T) {
 		})
 		return h.actions.Dashboard.CreateMCPCredentialCmd.Handler(rw, req, ctx)
 	}, false)
-	values := url.Values{
+	values := confirmedForm(url.Values{
 		"Label":       {"must roll back"},
 		"Destination": {f.tenant.PublicID.String() + ":" + f.spaceID},
-	}
+	})
 	req := httptest.NewRequest(http.MethodPost, h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(),
 		strings.NewReader(values.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
@@ -229,10 +233,10 @@ func TestMCPConnectionCommitFailureDoesNotDiscloseToken(t *testing.T) {
 func TestMCPConnectionCreateResponseShowsTokenDialog(t *testing.T) {
 	h := newActionTestHarness(t)
 	f := newMCPFixture(t, h, "token-dialog")
-	response := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), url.Values{
+	response := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), confirmedForm(url.Values{
 		"Label":       {"Visible token"},
 		"Destination": {f.tenant.PublicID.String() + ":" + f.spaceID},
-	})
+	}))
 	if response.Code != http.StatusOK {
 		t.Fatalf("create credential: %d %s", response.Code, response.Body.String())
 	}
@@ -362,10 +366,10 @@ func TestMCPConnectionCredentialFormAndValidation(t *testing.T) {
 		!strings.Contains(form.Body.String(), "MCP form") {
 		t.Fatalf("credential form missing accessible destination: %d %s", form.Code, form.Body.String())
 	}
-	invalid := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), url.Values{
+	invalid := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), confirmedForm(url.Values{
 		"Label":       {strings.Repeat("x", 101)},
 		"Destination": {f.tenant.PublicID.String() + ":" + f.spaceID},
-	})
+	}))
 	if invalid.Code != http.StatusBadRequest || strings.Contains(invalid.Body.String(), "sdmcp_") {
 		t.Fatalf("invalid label accepted: %d", invalid.Code)
 	}
@@ -376,11 +380,20 @@ func TestMCPConnectionCredentialFormAndValidation(t *testing.T) {
 		tenant:  tenantx,
 		session: createSessionForAccountForRulesTest(t, h, actor.ID),
 	}
-	response := empty.browser(h.actions.Dashboard.CreateMCPCredentialCmd.FormEndpoint(), nil)
-	if response.Code != http.StatusOK ||
-		!strings.Contains(response.Body.String(), "No Spaces available yet.") ||
-		strings.Contains(response.Body.String(), `name="Destination"`) {
-		t.Fatalf("no-Space form: %d %s", response.Code, response.Body.String())
+	for _, endpoint := range []string{
+		h.actions.Dashboard.CreateMCPCredentialCmd.FormEndpoint(),
+		h.actions.Dashboard.CreateWebDAVCredentialCmd.FormEndpoint(),
+	} {
+		response := empty.browser(endpoint, nil)
+		if response.Code != http.StatusOK ||
+			!strings.Contains(response.Body.String(), "No Spaces available yet.") ||
+			strings.Contains(response.Body.String(), `name="Destination"`) {
+			t.Fatalf("no-Space form: %d %s", response.Code, response.Body.String())
+		}
+		// There is nothing to submit.
+		if strings.Contains(response.Body.String(), `name="IdentityConfirmation"`) {
+			t.Errorf("%s asks for the password without a Space", endpoint)
+		}
 	}
 }
 
@@ -529,10 +542,10 @@ func TestMCPCredentialCreateSelectsSpaceTab(t *testing.T) {
 		t.Fatalf("precondition: other Space tab must not be selected, got %q", label)
 	}
 
-	created := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), url.Values{
+	created := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), confirmedForm(url.Values{
 		"Label":       {"Archive client"},
 		"Destination": {f.tenant.PublicID.String() + ":" + otherSpaceID},
-	})
+	}))
 	body := created.Body.String()
 	if created.Code != http.StatusOK || !strings.Contains(body, "Copy the token now") ||
 		strings.Count(body, "<dialog") != 1 {

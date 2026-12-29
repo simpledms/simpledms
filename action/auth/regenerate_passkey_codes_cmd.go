@@ -1,14 +1,15 @@
 package auth
 
 import (
-	"encoding/json"
 	"log"
 
+	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/ui/uix/event"
+	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -19,6 +20,7 @@ type RegeneratePasskeyCodesCmd struct {
 	passkeyService *account2.PasskeyService
 	store          *account2.PasskeyRecoveryCodesStore
 	*actionx.Config
+	*autil.FormHelper[RegeneratePasskeyCodesCmdData]
 }
 
 func NewRegeneratePasskeyCodesCmd(
@@ -34,6 +36,19 @@ func NewRegeneratePasskeyCodesCmd(
 		passkeyService: passkeyService,
 		store:          store,
 		Config:         config,
+		FormHelper: autil.NewFormHelperX[RegeneratePasskeyCodesCmdData](
+			infra,
+			config,
+			widget.T("Regenerate backup codes"),
+			widget.T("Regenerate"),
+		).SetDescription(func(*RegeneratePasskeyCodesCmdData) *widget.Text {
+			return widget.T("Regenerate backup codes? Existing codes will stop working.")
+		}).SetExtraFields(func(req *httpx.Request, ctx ctxx.Context) ([]widget.IWidget, error) {
+			if ctx.IsMainCtx() && isExemptForPasskeys(ctx.MainCtx()) {
+				return nil, nil
+			}
+			return IdentityConfirmationFields(req, ctx)
+		}),
 	}
 }
 
@@ -56,7 +71,13 @@ func (qq *RegeneratePasskeyCodesCmd) Handler(rw httpx.ResponseWriter, req *httpx
 	if err != nil {
 		return err
 	}
-	if err := ensureRecentSignInForPasskeys(req, mainCtx); err != nil {
+	if _, err := autil.FormData[RegeneratePasskeyCodesCmdData](rw, req, mainCtx); err != nil {
+		return err
+	}
+	err = confirmIdentityForPasskeys(
+		qq.infra, req, mainCtx, req.PostFormValue(IdentityConfirmationFieldName), false,
+	)
+	if err != nil {
 		return err
 	}
 
@@ -76,19 +97,11 @@ func (qq *RegeneratePasskeyCodesCmd) Handler(rw httpx.ResponseWriter, req *httpx
 
 	log.Printf("passkey backup codes regenerated account_id=%d", mainCtx.Account.ID)
 
-	recoveryCodesToken := qq.store.Store(recoveryCodes)
-	triggerPayload, err := json.Marshal(map[string]any{
+	recoveryCodesToken := qq.store.Store(backupCodesAccountName(mainCtx.Account), recoveryCodes)
+	rw.Header().Set("HX-Trigger", string(util.JSON(map[string]any{
 		event.AccountUpdated.String(): true,
-		"passkeyRecoveryCodesGenerated": map[string]string{
-			"recoveryCodesToken": recoveryCodesToken,
-		},
-	})
-	if err != nil {
-		log.Println(err)
-		rw.Header().Set("HX-Trigger", event.AccountUpdated.String())
-	} else {
-		rw.Header().Set("HX-Trigger", string(triggerPayload))
-	}
+		backupCodesGeneratedEvent:     map[string]string{"recoveryCodesToken": recoveryCodesToken},
+	})))
 
 	return writeJSONResponse(rw, struct {
 		RecoveryCodesToken string `json:"recoveryCodesToken"`

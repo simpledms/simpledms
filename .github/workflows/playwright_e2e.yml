@@ -66,6 +66,8 @@ jobs:
           SIMPLEDMS_S3_SECRET_ACCESS_KEY: unsafe-placeholder-secret-access-key
           SIMPLEDMS_S3_BUCKET_NAME: simpledms
           SIMPLEDMS_S3_USE_SSL: 'false'
+          SIMPLEDMS_TLS_CERT_FILEPATH: .secrets/tls_certificate.pem
+          SIMPLEDMS_TLS_PRIVATE_KEY_FILEPATH: .secrets/tls_private_key.pem
         run: |
           mkdir -p .tmp/e2e-meta
           CGO_ENABLED=1 go build -tags 'sqlite_fts5 sqlite_json sqlite_foreign_keys sqlite_icu' -o /tmp/simpledms-e2e .

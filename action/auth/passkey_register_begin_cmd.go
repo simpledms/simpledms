@@ -50,7 +50,16 @@ func (qq *PasskeyRegisterBeginCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 		return err
 	}
 
-	if err := ensureRecentSignInForPasskeys(req, mainCtx); err != nil {
+	var requestBody struct {
+		IdentityConfirmation string `json:"identityConfirmation"`
+	}
+	if err := decodeJSONBody(req, &requestBody); err != nil {
+		return err
+	}
+	// The challenge is bound to the account and the session, so it also authorizes the finish command.
+	// With a backup code, users who lost their passkey can register a new one.
+	err = confirmIdentityForPasskeys(qq.infra, req, mainCtx, requestBody.IdentityConfirmation, true)
+	if err != nil {
 		return err
 	}
 

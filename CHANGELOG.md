@@ -6,14 +6,16 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### New
 
-- **Single sign-on (SSO).** Users can sign in with the identity provider that your organization already runs, such as Entra ID, Google Workspace, Okta or Keycloak. Owners connect it over OpenID Connect in the settings of the organization, register the redirect URI shown there at the provider, and test the connection. Each organization gets its own sign-in page. SSO becomes the only way to sign in for users who have used it once. Owners with a passkey can also require it for all accounts the organization owns. Users who can only use SSO lose access to the web app within an hour after you disable them at the provider, or within 12 hours if SimpleDMS cannot reach it. Their MCP and WebDAV credentials pause 7 days after the last SSO sign-in and work again after the next one. Owners can still sign in with a passkey, and their credentials do not pause. All owners get an email when the connection or the requirement changes. Users who leave must also be deleted in SimpleDMS.
+- **Single sign-on (SSO).** Users can sign in with the identity provider that your organization already runs, such as Entra ID, Google Workspace, Okta or Keycloak. Owners connect it over OpenID Connect in the settings of the organization, register the redirect URI shown there at the provider, and test the connection. Each organization gets its own sign-in page. SSO becomes the only way to sign in for users who have used it once. Owners with a passkey can also require it for all accounts the organization owns. Users who can only use SSO lose access to the web app within an hour after you disable them at the provider, or within 12 hours if SimpleDMS cannot reach it. An SSO session ends after 12 hours. Users then sign in again. The MCP and WebDAV credentials of these users pause 7 days after the last SSO sign-in and work again after the next one. Owners can still sign in with a passkey, and their credentials do not pause. All owners get an email when the connection or the requirement changes. Users who leave must also be deleted in SimpleDMS.
 - **Automatic user creation.** Owners can list email domains whose users are created on their first SSO sign-in, so nobody has to create them by hand. Owners get an email about each new user and assign them to Spaces.
-- **New layout.** Navigation, lists, details and side sheets are separate rounded panes, in light and dark mode. They animate when they open and close, unless your device is set to reduce motion.
+- **New layout.** Navigation, lists, details and side sheets are separate rounded panes, in light and dark mode. Selected items have a muted cyan color. The panes animate when they open and close, unless your device is set to reduce motion.
 - **Permanent deletion.** Files in the Trash can be deleted permanently, one by one or all at once with "Empty Trash". This frees storage and removes data you must not keep. Everyone who can open a Space can do this by default. Owners can turn it off for the whole organization with "Disable permanent deletion" in the settings.
 - **Editing users and the organization.** Owners can change the name and role of a user in the user's menu, and rename the organization in the settings. A new role no longer means deleting the user and creating them again.
 - **Keyboard use.** Files, Spaces, tables, menus, and the sort and view options can be reached with Tab and opened with Enter, so you can work without a mouse.
-- **Scanners that reuse a file name.** A scan sent over WebDAV under a name that is already in use is saved with a number, such as `scan (2).pdf`. Before, it was refused until somebody had filed the earlier one, and only the scanner showed the error. If a device sends the same scan twice, it is saved once as long as the first one is in the Inbox.
+- **Scanners that reuse a file name.** If a device sends another scan over WebDAV under a name it has already used, the scan is saved with a number, such as `scan (2).pdf`. Before, it was refused until somebody had filed the earlier one, and only the scanner showed the error. If a device sends the same scan twice, it is saved once as long as the first one is in the Inbox.
 - **French and Italian accounts.** Users can choose French or Italian under "Edit account", and owners when they create a user. The whole app and all emails then use that language. Before, only pages for signed-out visitors were available in French and Italian. Accounts that are created with SSO start in the language of the browser.
+- **More MCP tools.** AI assistants can list the Trash and delete files in it permanently. They can also move an Inbox file to the Inbox of another Space and search for file types, such as `.pdf`. Deleting and moving need a credential with write access.
+- If a user lost their passkey and all backup codes, admins can create new codes with "Create backup codes" in the system settings. Supporters find it on their account page.
 - The menu of a file has a "Download" entry.
 - The list of MCP credentials shows when each one was last used.
 - You get an email when your password, your passkeys or your backup codes change.
@@ -57,9 +59,11 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - The upload limit is changed with "Manage upload limit" on the "Maximum file size" card in the system settings.
 - German texts say "anmelden" instead of "einloggen" and "Eigentümer" instead of "Besitzer". French texts use "vous".
 - Two document types in a Space can no longer get the same name. Existing ones keep theirs.
+- First and last names can have at most 50 characters, and the name of an organization at most 80. Longer names stay until you edit them.
 - The operating system no longer offers SimpleDMS to open JavaScript and WOFF files. You can still upload them.
 - Registering or deleting a passkey and regenerating backup codes sign you out on your other devices, so that a stolen session does not stay signed in.
-- You can add or delete a passkey, regenerate backup codes, set a first password, clear a temporary password, set the first app passphrase, add an owner, reset the SSO link of a user, and change SSO or passkey enforcement for the organization only within 15 minutes after signing in. Later, sign out and sign in again first. If you lost your passkey and your backup codes, stay signed in and contact your administrator or support instead.
+- Sensitive actions ask for your password in their dialog, or for your passkey if you sign in with one. These are adding or deleting a passkey, regenerating backup codes, clearing a temporary password, setting the first app passphrase, creating a WebDAV or MCP credential, creating a user, making a user an owner, resetting the SSO link of a user, and changing SSO or passkey enforcement for the organization. Setting a first password asks only if you signed in more than 15 minutes ago. If you signed in with SSO, there is no question, but you must have signed in within the last 15 minutes.
+- If you lost your passkey, sign in with a backup code and register a new passkey with "Use a backup code instead" and another code.
 - Owners who do not use SSO need a passkey themselves before they can turn on passkey enforcement.
 - Turning on passkey enforcement signs out all members who do not use SSO. If an organization already enforces passkeys, members without one must register it before they can continue, also if they are still signed in.
 
@@ -74,6 +78,8 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - File, folder and tag names are no longer translated, and names with "%" are shown correctly.
 - The Fields and Versions tabs work in the Trash.
 - Unzipping reports a failure instead of ending without a message.
+- Your browser or WebDAV client reports a download that breaks off. Before, the incomplete file could be saved as if it were complete.
+- Slow downloads no longer keep other users from loading pages.
 - Downloaded files keep spaces and umlauts in their names.
 - Emails use the language of the recipient.
 - Messages of actions that load a new page are shown, for example after signing in with a backup code.
@@ -84,6 +90,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Filter chips wrap instead of being cut off.
 - The root folder of a Space can no longer be deleted or renamed by a direct request. Deleting it made an empty Space unusable.
 - An expired temporary password no longer prevents you from changing your password.
+- If registering a passkey fails or you cancel it, the dialog stays open. A double click no longer starts the registration twice.
 - If your organization requires a passkey, the backup codes stay open after you register it. Before, the next page replaced them at once.
 - A database error no longer signs you out.
 - Admins and supporters can create new backup codes for users of all organizations who lost their passkey. Before, it worked only in organizations they own. Accounts that cannot sign in with backup codes are refused.
@@ -91,8 +98,8 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Security
 
-- Removing a passkey or temporary password, changing organization sign-in settings and resetting an SSO link require a sign-in within the last 15 minutes.
-- Passkey registration must finish in the session that started it. The server checks the sign-in time again before saving the passkey.
+- Somebody with a stolen session can no longer add a way to sign in, change how the organization signs in, or create a user or a WebDAV or MCP credential. Each of these actions needs the password or a passkey.
+- Passkey registration must finish in the session that started it.
 - Rapid password retries no longer extend the ten-second delay for an email address to a minute. The separate limit for each network still applies.
 - Members of a Space could request the names and email addresses of all users in the organization who are not in that Space. Now only owners can (GHSA-6vjq-rgq5-hw7m, reported by Cosmess).
 - Imports from a URL could reach services on the SimpleDMS server itself. The addresses that made this possible are now blocked (GHSA-fh4c-m64j-mvvw).
@@ -105,20 +112,22 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Breaking changes
 
-- **WebDAV reports used names and blocked sign-ins differently.** An upload or a rename to a used name now succeeds and saves a numbered file. Before, it failed with status 409 while the earlier file was in the Inbox. After too many failed sign-ins, the answer is status 429 with `Retry-After` instead of 401. If your scripts check for 409 or 401 in these cases, adapt them.
-- **MCP reports used names as `conflict`.** This applies to `create_directory`, `upload_file`, the `filename` of `file_inbox_document` and the `new_directory_name` of `move_file` and `file_inbox_document`. Before, the code was `invalid_input`. If your client checks for it, adapt it.
+- **WebDAV reports used names and blocked sign-ins differently.** An upload or a rename to a name that the same credential has already used now succeeds and saves a numbered file. Before, it failed with status 409 while the earlier file was in the Inbox. After too many failed sign-ins with the same username, the answer is status 429 with `Retry-After` instead of 401. If your scripts check for 409 or 401 in these cases, adapt them.
+- **MCP reports used names as `conflict`.** This applies to `create_directory`, `upload_file`, the `filename` of `file_inbox_document` and the `new_directory_name` of `move_file` and `file_inbox_document`. Before, the code was `invalid_input`. `mark_inbox_file_done` returned `internal_error` and now also returns `conflict`. If your client checks for the old codes, adapt it.
 - **MCP refuses document types with a used name.** `create_document_type` and `rename_document_type` return `invalid_input` if the Space already has a document type with that name. Before, they created a second one. Look for an existing type with `list_document_types` first.
 - **MCP refuses to delete tags in a composed tag.** `delete_tag` returns `invalid_input` for them. Before, it deleted them and changed the composed tag without a warning. Remove the tag from the composed tag with `unassign_sub_tag` first.
 
 ### Upgrade notes
 
-- The main database migration adds organization IDs to mail, records when permanent deletion starts and when the storage of an organization was checked, and ties passkey registrations to sessions. Restart any passkey registration that was in progress during the update.
 - Database migrations run on startup. Back up your data before the upgrade.
+- The migrations of the main database add tables and columns for SSO, permanent deletion, the last use of MCP credentials and the organization of an email. They also tie passkey registrations to sessions, so restart any registration that was in progress during the update.
+- The migration of every organization database adds a list of files that still have to be removed from the storage.
 - If SimpleDMS serves HTTPS itself, it closes an HTTP/2 connection that accepts no data for ten minutes.
+- Existing MCP credentials with write access can now delete files in the Trash permanently and move Inbox files to other Spaces. Revoke credentials that must not do this. Owners can also disable permanent deletion for the whole organization.
 - To use SSO, set `SIMPLEDMS_PUBLIC_ORIGIN`. The server must be able to reach the provider.
 - Behind a reverse proxy, check that `SIMPLEDMS_TRUSTED_PROXY_CIDRS` is set. Without it, all visitors count as one client for the limits on sign-in attempts.
 - SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.
-- Passkey recovery by an admin needs a sign-in within the last 15 minutes.
+- Passkey recovery by an admin now has a dialog, see `docs/passkey_operations.md`. If a script sends the request, it must add the password of the admin as `IdentityConfirmation`.
 - The Docker image is based on Debian 13 (trixie) instead of Debian 12. You only have to act if you build your own image on top of it.
 - Building from source requires Go 1.27.5.
 

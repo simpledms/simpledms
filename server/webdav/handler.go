@@ -807,6 +807,11 @@ func (qq *Handler) serveWebDAVRead(
 	httpx.SetDownloadSecurityHeaders(rw.Header(), entry.info.contentType, false)
 	rw.Header().Set("ETag", entry.info.etag)
 	http.ServeContent(rw, req, entry.info.name, entry.info.ModTime(), readFile)
+	if readFile.hasReadError.Load() {
+		// The status is already sent. Compression removes the Content-Length, so clients notice
+		// the missing rest only if the connection is aborted.
+		panic(http.ErrAbortHandler)
+	}
 }
 
 func webDAVReadError(err error) error {

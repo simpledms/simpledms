@@ -20,6 +20,7 @@ import (
 	"github.com/minio/minio-go/v7/pkg/credentials"
 
 	"github.com/simpledms/simpledms/action"
+	"github.com/simpledms/simpledms/action/auth"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/tenantdbs"
 	ui2 "github.com/simpledms/simpledms/core/ui"
@@ -599,6 +600,7 @@ func TestChangeAndRemovePassphraseUseRequestTransaction(t *testing.T) {
 	changeForm := url.Values{}
 	changeForm.Set("NewPassphrase", passphrase)
 	changeForm.Set("ConfirmNewPassphrase", passphrase)
+	changeForm.Set(auth.IdentityConfirmationFieldName, password)
 	changeReq := httptest.NewRequest(
 		http.MethodPost,
 		"/-/admin/change-passphrase-cmd",
@@ -1276,43 +1278,23 @@ func TestDeletePasskeyCmdRejectsRemovingLastPasskeyWhenTenantRequiresPasskeys(t 
 }
 
 func TestClearPasskeysCmdRemovesCredentialsAndDisablesPasskeyLogin(t *testing.T) {
-	harness := newActionTestHarness(t)
+	harness := newPasskeyTestHarness(t)
 
 	email := "clear-passkeys@example.com"
-	password := "supersecret"
-	createAccount(t, harness.mainDB, email, password)
+	createAccount(t, harness.mainDB, email, identityTestPassword)
 
 	accountx := harness.mainDB.ReadWriteConn.Account.Query().
 		Where(account.Email(entx.NewCIText(email))).
 		OnlyX(context.Background())
 
-	harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
-		SetAccountID(accountx.ID).
-		SetCredentialID([]byte("test-credential-id-clear-1")).
-		SetCredentialJSON([]byte(`{"id":"credential-clear-1"}`)).
-		SetName("Passkey 1").
-		SaveX(context.Background())
-	harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
-		SetAccountID(accountx.ID).
-		SetCredentialID([]byte("test-credential-id-clear-2")).
-		SetCredentialJSON([]byte(`{"id":"credential-clear-2"}`)).
-		SetName("Passkey 2").
-		SaveX(context.Background())
+	sessionCookie := signInAndGetSessionCookie(t, harness, email, identityTestPassword)
+	device := storedPasskeyTestDevice(t, harness, accountx.ID)
+	device.cookies[sessionCookie.Name] = sessionCookie.Value
+	createUnusablePasskeyForTest(t, harness, accountx.ID)
 
-	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
-
-	harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountx.ID).
-		SetPasskeyLoginEnabled(true).
-		SetPasskeyRecoveryCodeSalt("test-salt").
-		SetPasskeyRecoveryCodeHashes([]string{"hash-1", "hash-2"}).
-		SaveX(context.Background())
-
-	req := httptest.NewRequest(http.MethodPost, "/-/auth/clear-passkeys-cmd", nil)
-	req.Header.Set("HX-Request", "true")
-	req.AddCookie(sessionCookie)
-
-	rr := httptest.NewRecorder()
-	harness.router.ServeHTTP(rr, req)
+	rr := device.post(
+		"/-/auth/clear-passkeys-cmd", "/", confirmedFormWith(nil, device.identityConfirmation()),
+	)
 
 	if rr.Code != http.StatusOK {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, rr.Code)
@@ -1651,7 +1633,11 @@ func TestSetupSessionBlocksNonPasskeyPathsUntilEnrollment(t *testing.T) {
 		t.Fatalf("expected redirect %q, got %q", route.Dashboard(), redirect)
 	}
 
-	allowedReq := httptest.NewRequest(http.MethodPost, "/-/auth/passkey-register-begin-cmd", nil)
+	allowedReq := httptest.NewRequest(
+		http.MethodPost,
+		"/-/auth/passkey-register-begin-cmd",
+		strings.NewReader(`{"identityConfirmation":"supersecret"}`),
+	)
 	allowedReq.AddCookie(sessionCookie)
 	allowedReq.Header.Set("HX-Request", "true")
 
@@ -1689,7 +1675,7 @@ func TestSetupSessionBlocksNonPasskeyPathsUntilEnrollment(t *testing.T) {
 }
 
 func TestToggleTenantPasskeyEnforcementCmdUpdatesTenantPolicyForOwner(t *testing.T) {
-	harness := newActionTestHarness(t)
+	harness := newPasskeyTestHarness(t)
 
 	email := "tenant-owner@example.com"
 	password := "supersecret"
@@ -1702,12 +1688,16 @@ func TestToggleTenantPasskeyEnforcementCmdUpdatesTenantPolicyForOwner(t *testing
 
 	initTenantDB(t, harness, tenantx)
 
-	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
-	accountx.Update().SetPasskeyLoginEnabled(true).ExecX(context.Background())
+	device := registeredPasskeyTestDevice(t, harness, accountx.ID)
+	sessionCookie := &http.Cookie{
+		Name:  cookiex.SessionCookieName(),
+		Value: device.cookies[cookiex.SessionCookieName()],
+	}
 
 	form := url.Values{}
 	form.Set("TenantID", tenantx.PublicID.String())
 	form.Set("EnforcePasskeys", "true")
+	form.Set(auth.IdentityConfirmationFieldName, device.identityConfirmation())
 
 	req := httptest.NewRequest(
 		http.MethodPost,
@@ -1780,8 +1770,8 @@ func TestToggleTenantPasskeyEnforcementCmdRejectsNonOwner(t *testing.T) {
 	}
 }
 
-func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *testing.T) {
-	harness := newActionTestHarness(t)
+func TestOrganizationSettingsPageOffersPasskeyEnforcementWithConfirmation(t *testing.T) {
+	harness := newPasskeyTestHarness(t)
 	harness.infra.SetManageTenantsDeleteTenantCmdEndpoint("/-/manage-tenants/delete")
 	harness.infra.SetManageTenantsDownloadBackupEndpoint("/-/manage-tenants/download-backup")
 	harness.router.RegisterPage(
@@ -1800,8 +1790,11 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 
 	initTenantDB(t, harness, tenantx)
 
-	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
-	accountx.Update().SetPasskeyLoginEnabled(true).ExecX(context.Background())
+	device := registeredPasskeyTestDevice(t, harness, accountx.ID)
+	sessionCookie := &http.Cookie{
+		Name:  cookiex.SessionCookieName(),
+		Value: device.cookies[cookiex.SessionCookieName()],
+	}
 
 	fetchSettingsPage := func() string {
 		req := httptest.NewRequest(
@@ -1821,6 +1814,30 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 		return rr.Body.String()
 	}
 
+	// The dialog explains the consequences and holds the values and the passkey confirmation.
+	requireDialog := func(enforcePasskeys, want string) {
+		t.Helper()
+		dialog := device.post(
+			harness.actions.Dashboard.ToggleTenantPasskeyEnforcementCmd.FormEndpoint()+"?wrapper=dialog",
+			route.OrganizationSettings(tenantx.PublicID.String()),
+			url.Values{
+				"TenantID":        {tenantx.PublicID.String()},
+				"EnforcePasskeys": {enforcePasskeys},
+			},
+		)
+		requireSSOStatus(t, dialog, http.StatusOK)
+		for _, wanted := range []string{want, "data-passkey-proof", tenantx.PublicID.String()} {
+			if !strings.Contains(dialog.Body.String(), wanted) {
+				t.Errorf("dialog does not contain %q: %s", wanted, dialog.Body.String())
+			}
+		}
+		if !regexp.MustCompile(
+			`value="` + enforcePasskeys + `"\s+hidden\s+name="EnforcePasskeys"`,
+		).MatchString(dialog.Body.String()) {
+			t.Errorf("dialog does not submit EnforcePasskeys=%s: %s", enforcePasskeys, dialog.Body.String())
+		}
+	}
+
 	bodyDisabled := fetchSettingsPage()
 	if !strings.Contains(bodyDisabled, "Delete organization") {
 		t.Fatalf("expected delete organization button, body was: %s", bodyDisabled)
@@ -1831,16 +1848,15 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 	if !strings.Contains(bodyDisabled, "Enable passkey enforcement") {
 		t.Fatalf("expected enable passkey enforcement button, body was: %s", bodyDisabled)
 	}
-	if !strings.Contains(
-		bodyDisabled,
+	requireDialog(
+		"true",
 		"Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
-	) {
-		t.Fatalf("expected enable confirm text, body was: %s", bodyDisabled)
-	}
+	)
 
 	form := url.Values{}
 	form.Set("TenantID", tenantx.PublicID.String())
 	form.Set("EnforcePasskeys", "true")
+	form.Set(auth.IdentityConfirmationFieldName, device.identityConfirmation())
 
 	updateReq := httptest.NewRequest(
 		http.MethodPost,
@@ -1862,12 +1878,10 @@ func TestOrganizationSettingsPageShowsPasskeyEnforcementButtonWithConfirm(t *tes
 	if !strings.Contains(bodyEnabled, "Disable passkey enforcement") {
 		t.Fatalf("expected disable passkey enforcement button, body was: %s", bodyEnabled)
 	}
-	if !strings.Contains(
-		bodyEnabled,
+	requireDialog(
+		"false",
 		"Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
-	) {
-		t.Fatalf("expected disable confirm text, body was: %s", bodyEnabled)
-	}
+	)
 }
 
 func TestPasskeyRegisterBeginCmdRejectsUnauthenticatedRequest(t *testing.T) {
@@ -1893,7 +1907,11 @@ func TestPasskeyRegisterBeginCmdAllowsAuthenticatedSession(t *testing.T) {
 
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
 
-	authenticatedReq := httptest.NewRequest(http.MethodPost, "/-/auth/passkey-register-begin-cmd", nil)
+	authenticatedReq := httptest.NewRequest(
+		http.MethodPost,
+		"/-/auth/passkey-register-begin-cmd",
+		strings.NewReader(`{"identityConfirmation":"supersecret"}`),
+	)
 	authenticatedReq.AddCookie(sessionCookie)
 	authenticatedReq.Header.Set("HX-Request", "true")
 
@@ -1998,6 +2016,7 @@ func TestAdminPasskeyRecoveryCmdReturnsCodesForAdmin(t *testing.T) {
 
 	form := url.Values{}
 	form.Set("Email", string(rune(160))+"Target-Admin-Recovery@example.com")
+	form.Set(auth.IdentityConfirmationFieldName, "supersecret")
 
 	req := httptest.NewRequest(
 		http.MethodPost,
@@ -2336,7 +2355,12 @@ func TestRegeneratePasskeyCodesCmdSetsNoStoreCacheHeader(t *testing.T) {
 
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
 
-	req := httptest.NewRequest(http.MethodPost, "/-/auth/regenerate-passkey-codes-cmd", nil)
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/-/auth/regenerate-passkey-codes-cmd",
+		strings.NewReader(confirmedForm(nil).Encode()),
+	)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.AddCookie(sessionCookie)
 	req.Header.Set("HX-Request", "true")
 
@@ -2375,7 +2399,12 @@ func TestRegeneratePasskeyCodesCmdReplacesStoredCodes(t *testing.T) {
 
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
 
-	req := httptest.NewRequest(http.MethodPost, "/-/auth/regenerate-passkey-codes-cmd", nil)
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/-/auth/regenerate-passkey-codes-cmd",
+		strings.NewReader(confirmedForm(nil).Encode()),
+	)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.AddCookie(sessionCookie)
 	req.Header.Set("HX-Request", "true")
 
@@ -2432,12 +2461,16 @@ func TestPasskeyRecoverySignInCmdAcceptsRegeneratedRecoveryCode(t *testing.T) {
 	}
 	oldHash := accountutil.PasswordHash(strings.ReplaceAll(oldRecoveryCode, "-", ""), oldSalt)
 	harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountx.ID).
-		SetPasskeyLoginEnabled(true).
 		SetPasskeyRecoveryCodeSalt(oldSalt).
 		SetPasskeyRecoveryCodeHashes([]string{oldHash}).
 		SaveX(context.Background())
 
-	regenReq := httptest.NewRequest(http.MethodPost, "/-/auth/regenerate-passkey-codes-cmd", nil)
+	regenReq := httptest.NewRequest(
+		http.MethodPost,
+		"/-/auth/regenerate-passkey-codes-cmd",
+		strings.NewReader(confirmedForm(nil).Encode()),
+	)
+	regenReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	regenReq.AddCookie(sessionCookie)
 	regenReq.Header.Set("HX-Request", "true")
 
@@ -2447,6 +2480,9 @@ func TestPasskeyRecoverySignInCmdAcceptsRegeneratedRecoveryCode(t *testing.T) {
 	if regenRR.Code != http.StatusOK {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, regenRR.Code)
 	}
+	harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountx.ID).
+		SetPasskeyLoginEnabled(true).
+		ExecX(context.Background())
 
 	var regenPayload struct {
 		RecoveryCodesToken string `json:"recoveryCodesToken"`
@@ -2748,7 +2784,12 @@ func TestPasskeyRecoveryCodesDialogConsumesToken(t *testing.T) {
 
 	sessionCookie := signInAndGetSessionCookie(t, harness, email, password)
 
-	req := httptest.NewRequest(http.MethodPost, "/-/auth/regenerate-passkey-codes-cmd", nil)
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/-/auth/regenerate-passkey-codes-cmd",
+		strings.NewReader(confirmedForm(nil).Encode()),
+	)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.AddCookie(sessionCookie)
 	req.Header.Set("HX-Request", "true")
 

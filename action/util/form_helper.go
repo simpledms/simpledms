@@ -10,6 +10,9 @@ import (
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
+// FormFieldsFunc returns additional fields for the form of a request.
+type FormFieldsFunc func(req *httpx.Request, ctx ctxx.Context) ([]widget.IWidget, error)
+
 type FormHelper[T any] struct {
 	infra *common.Infra
 	*actionx.Config
@@ -17,6 +20,8 @@ type FormHelper[T any] struct {
 	submitButtonLabel *widget.Text
 	// hxTarget            string
 	isMultipartFormData bool
+	nilableDescription  func(data *T) *widget.Text
+	nilableExtraFields  FormFieldsFunc
 }
 
 func NewFormHelper[T any](
@@ -57,6 +62,18 @@ func (qq *FormHelper[T]) SetIsMultipartFormData(val bool) {
 	qq.isMultipartFormData = val
 }
 
+// SetDescription shows a text above the fields, for example what the user confirms with the form.
+func (qq *FormHelper[T]) SetDescription(description func(data *T) *widget.Text) *FormHelper[T] {
+	qq.nilableDescription = description
+	return qq
+}
+
+// SetExtraFields appends fields that do not come from T.
+func (qq *FormHelper[T]) SetExtraFields(extraFields FormFieldsFunc) *FormHelper[T] {
+	qq.nilableExtraFields = extraFields
+	return qq
+}
+
 // usually you don't want to overwrite this and create a separate form action instead;
 // this is mainly a helper for forms that can be rendered from the XData or XFormData struct
 func (qq *FormHelper[T]) FormHandler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
@@ -66,6 +83,14 @@ func (qq *FormHelper[T]) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 	data, err := FormDataX[T](rw, req, ctx, true)
 	if err != nil {
 		return err
+	}
+
+	var extraFields []widget.IWidget
+	if qq.nilableExtraFields != nil {
+		extraFields, err = qq.nilableExtraFields(req, ctx)
+		if err != nil {
+			return err
+		}
 	}
 
 	wrapper := req.URL.Query().Get("wrapper")
@@ -78,6 +103,7 @@ func (qq *FormHelper[T]) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 			actionx.ResponseWrapper(wrapper),
 			qq.submitButtonLabel,
 			hxTarget,
+			extraFields...,
 		),
 	)
 	return nil
@@ -110,11 +136,19 @@ func (qq *FormHelper[T]) Form(
 	wrapper actionx.ResponseWrapper,
 	submitButtonLabel *widget.Text,
 	hxTarget string,
+	extraFields ...widget.IWidget,
 ) renderable.Renderable {
 	var formSubmitBtn *widget.Text
 	if wrapper == actionx.ResponseWrapperNone {
 		formSubmitBtn = submitButtonLabel
 	}
+
+	var children []widget.IWidget
+	if qq.nilableDescription != nil {
+		children = append(children, qq.nilableDescription(formData).SetWrap())
+	}
+	children = append(children, widget.NewFormFields(ctx, formData))
+	children = append(children, extraFields...)
 
 	form := &widget.Form{
 		HTMXAttrs: widget.HTMXAttrs{
@@ -123,9 +157,7 @@ func (qq *FormHelper[T]) Form(
 		},
 		SubmitLabel:         formSubmitBtn,
 		IsMultipartFormData: qq.isMultipartFormData,
-		Children: []widget.IWidget{
-			widget.NewFormFields(ctx, formData),
-		},
+		Children:            children,
 	}
 
 	return WrapWidget(qq.formTitle, submitButtonLabel, form, wrapper, widget.DialogLayoutDefault)

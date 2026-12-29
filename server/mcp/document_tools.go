@@ -430,6 +430,9 @@ func (qq *documentTools) searchFiles(
 		len(input.DocumentTypeID) > 100 || len(input.PropertyFilters) > 32 {
 		return result, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid search input.")
 	}
+	if err := nilableFileTypesError(input.FileTypes); err != nil {
+		return result, err
+	}
 	tagIDs, documentTypeID, err := resolveFiledFilters(ctx, input)
 	if err != nil {
 		return result, err
@@ -447,6 +450,7 @@ func (qq *documentTools) searchFiles(
 		}
 		query = filter.Apply(query)
 	}
+	query = filemodel.NewFileTypeFilter().Apply(query, input.FileTypes)
 	files, err := query.WithParent(func(query *enttenant.FileQuery) {
 		query.Select(file.FieldPublicID)
 	}).Select(
@@ -467,6 +471,33 @@ func (qq *documentTools) searchFiles(
 		result.Files = append(result.Files, qq.summary(requestCtx, ctx, filex, filex.Edges.Parent))
 	}
 	return result, nil
+}
+
+func (qq *documentTools) listFileTypes(
+	_ context.Context, ctx *ctxx.SpaceContext, _ *entmain.MCPCredential, _ struct{},
+) (FileTypeListData, error) {
+	fileTypes, err := filemodel.NewFileTypeFilter().Available(ctx)
+	if err != nil {
+		return FileTypeListData{}, err
+	}
+	return FileTypeListData{FileTypes: fileTypes}, nil
+}
+
+func nilableFileTypesError(fileTypes []string) error {
+	isInvalid := len(fileTypes) > 32
+	for _, fileType := range fileTypes {
+		isExtension := len(fileType) > 1 && len(fileType) <= 255 && strings.HasPrefix(fileType, ".")
+		if !isExtension && fileType != filemodel.FileTypeWithoutExtension {
+			isInvalid = true
+		}
+	}
+	if isInvalid {
+		return e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Filter by at most 32 file types, such as .pdf, or none for files without an extension.",
+		)
+	}
+	return nil
 }
 
 func filedPropertyFilter(

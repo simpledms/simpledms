@@ -34,23 +34,29 @@ const (
 	passkeyCeremonyAuthentication = "authentication"
 	passkeyCeremonyRegistration   = "registration"
 
-	passkeyRateLimitWindow = time.Minute
+	passkeyRateLimitWindow   = time.Minute
+	passkeyChallengeLifetime = 5 * time.Minute
 
 	passkeyAuthenticationBeginLimit = 40
 	passkeyRegistrationBeginLimit   = 20
 )
 
 type PasskeyService struct {
-	publicOrigin string
-	rpID         string
-	rpName       string
+	publicOrigin    string
+	rpID            string
+	rpName          string
+	responseLimiter *RequestRateLimiter
 }
 
-func NewPasskeyService(publicOrigin, rpID, rpName string) *PasskeyService {
+func NewPasskeyService(
+	publicOrigin, rpID, rpName string,
+	responseLimiter *RequestRateLimiter,
+) *PasskeyService {
 	return &PasskeyService{
-		publicOrigin: strings.TrimSpace(publicOrigin),
-		rpID:         strings.TrimSpace(rpID),
-		rpName:       strings.TrimSpace(rpName),
+		publicOrigin:    strings.TrimSpace(publicOrigin),
+		rpID:            strings.TrimSpace(rpID),
+		rpName:          strings.TrimSpace(rpName),
+		responseLimiter: responseLimiter,
 	}
 }
 
@@ -113,7 +119,7 @@ func (qq *PasskeyService) FinishDiscoverableSignIn(
 	if err != nil {
 		return nil, err
 	}
-	qq.markPasskeyChallengeUsed(ctx, challengex)
+	challengex.Update().SetUsedAt(time.Now()).ExecX(ctx)
 
 	wa, err := qq.newWebAuthn(req)
 	if err != nil {
@@ -144,6 +150,10 @@ func (qq *PasskeyService) FinishDiscoverableSignIn(
 		log.Println(err)
 		return nil, e.NewHTTPErrorf(http.StatusUnauthorized, "Invalid passkey sign-in.")
 	}
+	// If the request fails later, the challenge is unused again. Its response must not work twice even so.
+	if !qq.responseLimiter.Allow(challengex.ChallengeID, passkeyChallengeLifetime, 1) {
+		return nil, newPasskeyChallengeError()
+	}
 
 	if accountx == nil || credentialRow == nil {
 		return nil, e.NewHTTPErrorf(http.StatusUnauthorized, "Passkey sign-in failed.")
@@ -170,7 +180,7 @@ func (qq *PasskeyService) FinishDiscoverableSignIn(
 		SetLastUsedAt(time.Now()).
 		SaveX(ctx)
 
-	log.Printf("passkey sign-in success account_id=%d credential_id_len=%d", accountx.ID, len(credential.ID))
+	log.Printf("passkey accepted account_id=%d credential_id_len=%d", accountx.ID, len(credential.ID))
 
 	return accountx, nil
 }
@@ -255,9 +265,9 @@ func (qq *PasskeyService) FinishRegistration(
 	}
 	cookie, err := req.Cookie(cookiex.SessionCookieName())
 	if err != nil || challengex.RegistrationSessionHash != sessionmodel.HashValue(cookie.Value) {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Passkey challenge is invalid or expired.")
+		return nil, newPasskeyChallengeError()
 	}
-	qq.markPasskeyChallengeUsed(ctx, challengex)
+	challengex.Update().SetUsedAt(time.Now()).ExecX(ctx)
 
 	wa, err := qq.newWebAuthn(req)
 	if err != nil {
@@ -417,6 +427,13 @@ func (qq *PasskeyService) AssistedRecoveryCodesForEmail(
 		return nil, nil, err
 	}
 
+	if targetAccountx.ID == ctx.MainCtx().Account.ID {
+		// The caller signs the target out, so nobody would see the codes.
+		return nil, nil, e.NewHTTPErrorf(
+			http.StatusBadRequest,
+			"Use «Regenerate backup codes» on your account page for your own account.",
+		)
+	}
 	// Backup codes sign in as the target, so a supporter could become an admin with them.
 	if targetAccountx.Role != mainrole.User && ctx.MainCtx().Account.Role != mainrole.Admin {
 		return nil, nil, e.NewHTTPErrorf(
@@ -537,7 +554,7 @@ func (qq *PasskeyService) createPasskeyChallenge(
 	challengeID := util.NewPublicID()
 	challengeExpiry := sessionData.Expires
 	if challengeExpiry.IsZero() {
-		challengeExpiry = time.Now().Add(5 * time.Minute)
+		challengeExpiry = time.Now().Add(passkeyChallengeLifetime)
 	}
 
 	query := ctx.VisitorCtx().MainTx.WebAuthnChallenge.Create().
@@ -579,7 +596,7 @@ func (qq *PasskeyService) loadPasskeyChallenge(
 	challengex, err := query.Only(ctx)
 	if err != nil {
 		if entmain.IsNotFound(err) {
-			return nil, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Passkey challenge is invalid or expired.")
+			return nil, nil, newPasskeyChallengeError()
 		}
 		log.Println(err)
 		return nil, nil, err
@@ -645,8 +662,8 @@ func (qq *PasskeyService) cleanupExpiredAndUsedPasskeyChallenges(ctx ctxx.Contex
 	}
 }
 
-func (qq *PasskeyService) markPasskeyChallengeUsed(ctx ctxx.Context, challengex *entmain.WebAuthnChallenge) {
-	challengex.Update().SetUsedAt(time.Now()).ExecX(ctx)
+func newPasskeyChallengeError() error {
+	return e.NewHTTPErrorf(http.StatusBadRequest, "Passkey challenge is invalid or expired.")
 }
 
 func (qq *PasskeyService) passkeyClientKey(req *httpx.Request) string {

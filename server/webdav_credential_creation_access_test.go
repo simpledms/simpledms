@@ -34,6 +34,8 @@ func TestCreateWebDAVCredentialCmdRejectsExpiredTenantAssignment(t *testing.T) {
 		"webdav-create-expiry-member@example.com",
 		tenantrole.User,
 	)
+	setAccountPasswordForTest(t, harness, memberAccount.ID, identityTestPassword)
+	memberAccount = harness.mainDB.ReadWriteConn.Account.GetX(t.Context(), memberAccount.ID)
 	tenantDB := initTenantDB(t, harness, tenantx)
 
 	ownerMainTx, ownerTenantTx, ownerCtx := newTenantContext(
@@ -71,7 +73,7 @@ func TestCreateWebDAVCredentialCmdRejectsExpiredTenantAssignment(t *testing.T) {
 	) error {
 		createErr = harness.actions.Dashboard.CreateWebDAVCredentialCmd.Handler(
 			httpx.NewResponseWriter(httptest.NewRecorder()),
-			httpx.NewRequest(newWebDAVCredentialRequest(
+			httpx.NewRequest(newConfirmedWebDAVCredentialRequest(
 				"/-/dashboard/create-webdav-credential-cmd",
 				form,
 			)),

@@ -12,16 +12,16 @@ import (
 )
 
 const (
-	signInRateLimitWindow       = time.Minute
-	signInRateLimitPerIP        = 20
-	changePasswordRateLimit     = 5
-	backupCodeRateLimitWindow   = 10 * time.Second
-	backupCodeRateLimitPerEmail = 1
-	resetRateLimitWindow        = 10 * time.Minute
-	resetRateLimitPerIP         = 10
-	resetRateLimitPerEmail      = 3
-	passkeyRateLimitWindow      = time.Minute
-	passkeyRateLimitPerIP       = 40
+	signInRateLimitWindow         = time.Minute
+	signInRateLimitPerIP          = 20
+	identityConfirmationRateLimit = 10
+	backupCodeRateLimitWindow     = 10 * time.Second
+	backupCodeRateLimitPerEmail   = 1
+	resetRateLimitWindow          = 10 * time.Minute
+	resetRateLimitPerIP           = 10
+	resetRateLimitPerEmail        = 3
+	passkeyRateLimitWindow        = time.Minute
+	passkeyRateLimitPerIP         = 40
 )
 
 func clientKeyFromRequest(req *httpx.Request) string {

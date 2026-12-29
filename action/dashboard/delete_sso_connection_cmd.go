@@ -22,6 +22,7 @@ type DeleteSSOConnectionCmd struct {
 	actions           *Actions
 	connectionService *sso.ConnectionService
 	*actionx.Config
+	*autil.FormHelper[DeleteSSOConnectionCmdData]
 }
 
 func NewDeleteSSOConnectionCmd(
@@ -29,11 +30,22 @@ func NewDeleteSSOConnectionCmd(
 	actions *Actions,
 	connectionService *sso.ConnectionService,
 ) *DeleteSSOConnectionCmd {
+	config := actionx.NewConfig(actions.Route("delete-sso-connection-cmd"), false)
 	return &DeleteSSOConnectionCmd{
 		infra:             infra,
 		actions:           actions,
 		connectionService: connectionService,
-		Config:            actionx.NewConfig(actions.Route("delete-sso-connection-cmd"), false),
+		Config:            config,
+		FormHelper: autil.NewFormHelperX[DeleteSSOConnectionCmdData](
+			infra,
+			config,
+			widget.T("Remove SSO"),
+			widget.T("Remove"),
+		).SetDescription(func(*DeleteSSOConnectionCmdData) *widget.Text {
+			return widget.T(
+				"Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+			)
+		}).SetExtraFields(auth.IdentityConfirmationFields),
 	}
 }
 
@@ -45,7 +57,10 @@ func (qq *DeleteSSOConnectionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Re
 	if err := autil.RequireTenantOwner(ctx); err != nil {
 		return err
 	}
-	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
+	if _, err := autil.FormData[DeleteSSOConnectionCmdData](rw, req, ctx); err != nil {
+		return err
+	}
+	if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
 		return err
 	}
 	sessionHash, err := currentSessionHash(req)

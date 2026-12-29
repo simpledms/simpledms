@@ -26,6 +26,8 @@ func templateMessagesGotextHelper() {
 	pp.Sprintf("This browser does not support passkeys.")
 	pp.Sprintf("Passkey sign-in was cancelled.")
 	pp.Sprintf("Passkey sign-in failed. Please try again.")
+	pp.Sprintf("Passkey confirmation was cancelled.")
+	pp.Sprintf("Passkey confirmation failed. Please try again.")
 	pp.Sprintf("Passkey registered.")
 	pp.Sprintf("This device already has a passkey for your account.")
 	pp.Sprintf("Passkey registration was cancelled.")

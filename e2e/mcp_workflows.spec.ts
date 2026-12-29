@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 
 import { isLargeScreen, openFileDetails, uniqueSuffix } from "./helpers";
 import {
-	prepareInbox, createField, openMCPCredentials,
+	prepareInbox, createField, createMCPCredential, openMCPCredentials,
 	openCreateMCPCredential, selectSpace, openCredentialAction, rpc,
 } from "./mcp_helpers";
 
@@ -28,7 +28,7 @@ for (const device of [
 			await expect(form.getByRole("switch", { name: "Allow writes" })).not.toBeChecked();
 			await form.getByRole("textbox", { name: "Client label", exact: true }).fill(label);
 			await selectSpace(form, spaceName);
-			await form.getByRole("button", { name: "Create", exact: true }).click();
+			await createMCPCredential(form);
 			const secret = page.getByRole("dialog").filter({ hasText: "MCP credential created" });
 			const tokenLink = secret.getByRole("link", { name: /^sdmcp_/ });
 			const token = (await tokenLink.innerText()).trim();
@@ -48,14 +48,16 @@ for (const device of [
 					"assign_sub_tag", "assign_tag", "clear_document_type", "create_and_assign_tag",
 					"create_directory", "create_document_note", "create_document_type", "create_document_type_property_attribute",
 					"create_document_type_tag_attribute", "create_property", "create_tag",
-					"delete_document_note", "delete_document_type", "delete_document_type_attribute", "delete_property", "delete_tag",
+					"delete_document_note", "delete_document_type", "delete_document_type_attribute",
+					"delete_file_permanently", "delete_property", "delete_tag",
 					"download_file", "edit_document_note", "edit_document_type_property_attribute", "edit_document_type_tag_attribute",
-					"edit_property", "edit_tag", "file_inbox_document", "get_document_note", "get_document_type", "get_file",
+					"edit_property", "edit_tag", "empty_trash", "file_inbox_document", "get_document_note", "get_document_type", "get_file",
 					"get_space", "import_document_types", "list_directory", "list_document_notes", "list_document_type_templates",
-					"list_document_types", "list_inbox", "list_properties", "list_tags", "mark_inbox_file_done",
+					"list_document_types", "list_file_types", "list_inbox", "list_inbox_transfer_destinations",
+					"list_properties", "list_tags", "list_trash", "mark_inbox_file_done",
 					"move_file", "move_tag_to_group", "read_file_text", "remove_file_property", "rename_document_type",
 					"rename_file", "replace_document_note",
-					"search_files", "set_document_type", "set_file_property", "unassign_sub_tag", "unassign_tag",
+					"search_files", "set_document_type", "set_file_property", "transfer_inbox_file", "unassign_sub_tag", "unassign_tag",
 					"upload_file",
 				]);
 			const response = await rpc(page.request, token, "tools/call", {
@@ -109,7 +111,7 @@ for (const device of [
 				.fill(`Uploader ${uniqueSuffix()}`);
 			await form.getByRole("switch", { name: "Allow writes" }).check();
 			await selectSpace(form, spaceName);
-			await form.getByRole("button", { name: "Create", exact: true }).click();
+			await createMCPCredential(form);
 			const secret = page.getByRole("dialog").filter({ hasText: "MCP credential created" });
 			const token = (await secret.getByRole("link", { name: /^sdmcp_/ }).innerText()).trim();
 			const init = await rpc(page.request, token, "initialize", {
@@ -169,7 +171,7 @@ for (const device of [
 				.fill(`Classifier ${uniqueSuffix()}`);
 			await form.getByRole("switch", { name: "Allow writes" }).check();
 			await selectSpace(form, spaceName);
-			await form.getByRole("button", { name: "Create", exact: true }).click();
+			await createMCPCredential(form);
 			const secret = page.getByRole("dialog").filter({ hasText: "MCP credential created" });
 			const token = (await secret.getByRole("link", { name: /^sdmcp_/ }).innerText()).trim();
 			expect((await rpc(page.request, token, "initialize", {
@@ -306,7 +308,7 @@ for (const device of [
 				.fill(`Filer ${uniqueSuffix()}`);
 			await form.getByRole("switch", { name: "Allow writes" }).check();
 			await selectSpace(form, spaceName);
-			await form.getByRole("button", { name: "Create", exact: true }).click();
+			await createMCPCredential(form);
 			const secret = page.getByRole("dialog").filter({ hasText: "MCP credential created" });
 			const token = (await secret.getByRole("link", { name: /^sdmcp_/ }).innerText()).trim();
 			expect((await rpc(page.request, token, "initialize", {

@@ -519,7 +519,11 @@ func (qq *metadataTools) createAndAssignTag(
 	if filex.IsDirectory {
 		return TagAssignmentData{}, e.NewHTTPErrorf(http.StatusBadRequest, fileIsFolderMessage)
 	}
-	typex, groupID, err := tagCreationValues(ctx, input.CreateTagInput)
+	typex, groupID, err := tagCreationValues(ctx, CreateTagInput{
+		Name:    input.Name,
+		Type:    input.Type,
+		GroupID: input.GroupID,
+	})
 	if err != nil {
 		return TagAssignmentData{}, err
 	}

@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 
 import { openFileDetails, openFiltersTab, uniqueSuffix } from "./helpers";
 import {
-	openMCPCredentials, openCreateMCPCredential, prepareInbox, rpc, selectSpace,
+	createMCPCredential, openMCPCredentials, openCreateMCPCredential, prepareInbox, rpc, selectSpace,
 } from "./mcp_helpers";
 
 const devices = [
@@ -17,7 +17,7 @@ async function writableToken(page: Parameters<typeof prepareInbox>[0], spaceName
 	await form.getByRole("textbox", { name: "Client label", exact: true }).fill(`MCP ${uniqueSuffix()}`);
 	await form.getByRole("switch", { name: "Allow writes" }).check();
 	await selectSpace(form, spaceName);
-	await form.getByRole("button", { name: "Create", exact: true }).click();
+	await createMCPCredential(form);
 	const secret = page.getByRole("dialog").filter({ hasText: "MCP credential created" });
 	const token = (await secret.getByRole("link", { name: /^sdmcp_/ }).innerText()).trim();
 	const initialized = await rpc(page.request, token, "initialize", {

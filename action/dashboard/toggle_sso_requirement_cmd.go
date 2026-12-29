@@ -22,6 +22,7 @@ type ToggleSSORequirementCmd struct {
 	actions           *Actions
 	connectionService *sso.ConnectionService
 	*actionx.Config
+	*autil.FormHelper[ToggleSSORequirementCmdData]
 }
 
 func NewToggleSSORequirementCmd(
@@ -29,11 +30,26 @@ func NewToggleSSORequirementCmd(
 	actions *Actions,
 	connectionService *sso.ConnectionService,
 ) *ToggleSSORequirementCmd {
+	config := actionx.NewConfig(actions.Route("toggle-sso-requirement-cmd"), false)
 	return &ToggleSSORequirementCmd{
 		infra:             infra,
 		actions:           actions,
 		connectionService: connectionService,
-		Config:            actionx.NewConfig(actions.Route("toggle-sso-requirement-cmd"), false),
+		Config:            config,
+		FormHelper: autil.NewFormHelperX[ToggleSSORequirementCmdData](
+			infra,
+			config,
+			widget.T("Single sign-on (SSO)"),
+			widget.T("Confirm"),
+		).SetDescription(func(data *ToggleSSORequirementCmdData) *widget.Text {
+			if data.IsRequired {
+				return widget.Tf(
+					"Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last %d days, until they do. Owners can still use a passkey and keep their credentials.",
+					sso.CredentialConfirmationDays,
+				)
+			}
+			return widget.T("Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.")
+		}).SetExtraFields(auth.IdentityConfirmationFields),
 	}
 }
 
@@ -45,11 +61,11 @@ func (qq *ToggleSSORequirementCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 	if err := autil.RequireTenantOwner(ctx); err != nil {
 		return err
 	}
-	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
-		return err
-	}
 	data, err := autil.FormData[ToggleSSORequirementCmdData](rw, req, ctx)
 	if err != nil {
+		return err
+	}
+	if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
 		return err
 	}
 

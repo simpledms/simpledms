@@ -3,7 +3,6 @@ package server
 import (
 	"crypto/rand"
 	"net/http"
-	"net/url"
 	"strings"
 	"testing"
 	"time"
@@ -14,88 +13,36 @@ import (
 	"github.com/simpledms/simpledms/util/cookiex"
 )
 
-// A provider signs in all accounts of the organization. With the stolen session of an owner,
-// somebody could connect their own one, sign in as the owner and register a passkey.
-func TestSavingAnSSOConnectionNeedsARecentSignIn(t *testing.T) {
-	harness := newSSOTestHarness(t)
-	organization := newSSOTestOrganization(t, harness, "owner@example.com")
-	organization.connect()
-	connection := organization.connection()
-
-	organization.browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-		t, harness, organization.owner.ID, time.Now().Add(-time.Hour),
-	)
-	form := organization.command(harness.actions.Dashboard.SaveSSOConnectionCmd.FormEndpoint(), nil)
-	if form.Code != http.StatusForbidden {
-		t.Errorf("form: status = %d, want %d", form.Code, http.StatusForbidden)
+// Sessions of an identity provider have no password or passkey to confirm with.
+func TestSensitiveCommandsNeedARecentSSOSignIn(t *testing.T) {
+	organization := newSensitiveCommandsOrganization(t)
+	device := newPasskeyTestDevice(t, organization.harness)
+	signInAt := func(signedInAt time.Time) {
+		device.cookies[cookiex.SessionCookieName()] = createSessionForTest(
+			t, organization.harness, organization.owner.ID, signedInAt, true,
+		)
 	}
-	saved := organization.save(newSSOTestProvider(t).issuer(), ssoTestClientID, ssoTestClientSecret)
-	if saved.Code != http.StatusForbidden {
-		t.Errorf("save: status = %d, want %d", saved.Code, http.StatusForbidden)
-	}
-	for _, endpoint := range []string{harness.actions.Dashboard.ToggleSSORequirementCmd.Endpoint(), harness.actions.Dashboard.SetSSOUserCreationCmd.Endpoint(), harness.actions.ManageTenantUsers.ResetSSOLinkCmd.Endpoint(), harness.actions.Dashboard.DeleteSSOConnectionCmd.Endpoint()} {
-		if got := organization.command(endpoint, nil).Code; got != http.StatusForbidden {
-			t.Errorf("%s returned %d", endpoint, got)
-		}
-	}
-	if got := organization.connection().Issuer; got != connection.Issuer {
-		t.Errorf("an old session changed the provider to %s", got)
-	}
-}
-
-// Another owner could connect a provider and sign in as the first one with it.
-func TestGrantingOwnershipNeedsARecentSignIn(t *testing.T) {
-	harness := newSSOTestHarness(t)
-	organization := newSSOTestOrganization(t, harness, "owner@example.com")
-	organization.createUser("user@example.com", tenantrole.User)
-	organization.createUser("second-owner@example.com", tenantrole.Owner)
-	users := harness.actions.ManageTenantUsers
-	create := func(email string, role tenantrole.TenantRole) int {
-		return organization.browser.post(
-			users.CreateUserCmd.Endpoint(),
-			route.ManageUsersOfTenant(organization.id),
-			url.Values{
-				"Role": {role.String()}, "Email": {email}, "FirstName": {"New"}, "LastName": {"User"},
-				"Language": {"English"},
-			},
-		).Code
-	}
-	edit := func(email string, role tenantrole.TenantRole) int {
-		return organization.browser.post(
-			users.EditUserCmd.Endpoint(),
-			route.ManageUsersOfTenant(organization.id),
-			url.Values{
-				"UserID": {organization.userID(email)}, "Role": {role.String()},
-				"FirstName": {"Edited"}, "LastName": {"User"},
-			},
-		).Code
+	for _, command := range sensitiveCommands(organization) {
+		t.Run(command.name, func(t *testing.T) {
+			signInAt(time.Now().Add(-16 * time.Minute))
+			// With SSO, nobody can set up another sign-in method, whatever the age of the session.
+			if rr := command.send(device, identityTestPassword); rr.Code != http.StatusForbidden {
+				t.Errorf("old session: status = %d, want 403: %s", rr.Code, rr.Body.String())
+			}
+			signInAt(time.Now().Add(-14 * time.Minute))
+			requireProofAccepted(t, command.send(device, ""))
+		})
 	}
 
-	recentSession := organization.browser.cookies[cookiex.SessionCookieName()]
-	organization.browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(
-		t, harness, organization.owner.ID, time.Now().Add(-time.Hour),
-	)
-	for name, got := range map[string]int{
-		"create an owner":      create("third-owner@example.com", tenantrole.Owner),
-		"make a user an owner": edit("user@example.com", tenantrole.Owner),
-	} {
-		if got != http.StatusForbidden {
-			t.Errorf("old session: %s: status = %d, want %d", name, got, http.StatusForbidden)
-		}
-	}
-	for name, got := range map[string]int{
-		"create a user": create("second-user@example.com", tenantrole.User),
-		"edit a user":   edit("user@example.com", tenantrole.User),
-		"edit an owner": edit("second-owner@example.com", tenantrole.Owner),
-	} {
-		if got != http.StatusOK {
-			t.Errorf("old session: %s: status = %d, want %d", name, got, http.StatusOK)
-		}
-	}
-
-	organization.browser.cookies[cookiex.SessionCookieName()] = recentSession
-	if got := edit("user@example.com", tenantrole.Owner); got != http.StatusOK {
-		t.Errorf("recent session: status = %d, want %d", got, http.StatusOK)
+	signInAt(time.Now().Add(-16 * time.Minute))
+	form := organization.harness.actions.ManageTenantUsers.CreateUserCmd.FormEndpoint()
+	usersURL := route.ManageUsersOfTenant(organization.id)
+	requireRefusal(t, device.post(form, usersURL, nil), sessionTooOld)
+	signInAt(time.Now().Add(-14 * time.Minute))
+	rr := device.post(form, usersURL, nil)
+	requireSSOStatus(t, rr, http.StatusOK)
+	if strings.Contains(rr.Body.String(), "simpledms-identity-confirmation") {
+		t.Error("the form asks an SSO user for a password or passkey")
 	}
 }
 

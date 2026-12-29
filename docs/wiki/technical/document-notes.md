@@ -80,7 +80,7 @@ core templates in production and test renderers, and included in Tailwind scanni
 - Inbox-root filing must carry the resolved hidden `CurrentDirID` and may file a document
   even when its parent already equals that root; clearing Inbox state is still a change.
 
-See the [feature plan](../../docs/features/2026.09-document_notes/plan.md),
-[invariants](../../docs/features/2026.09-document_notes/invariants.md), and
-[verification record](../../docs/features/2026.09-document_notes/verification.md) for
+See the [feature plan](../../features/2026.09-document_notes/plan.md),
+[invariants](../../features/2026.09-document_notes/invariants.md), and
+[verification record](../../features/2026.09-document_notes/verification.md) for
 delivery evidence, optional manual checks, and the unrelated recursive-generation caveat.

@@ -29,23 +29,18 @@ If `SIMPLEDMS_WEBAUTHN_RP_ID` is empty, the RP ID is derived from the host in `S
 Goal: issue a new recovery-code set for a locked out user who has passkeys configured.
 
 1. Verify the operator has `Admin` or `Supporter` role. Accounts of admins and supporters need an `Admin`.
-   The operator must have signed in within the last 15 minutes.
+   The operator needs their password or passkey at hand.
 2. Verify account ownership and identity using your support process.
-3. Submit `/-/auth/admin-passkey-recovery-cmd` with the target account email. This ends all sessions of
-   the user. The user can belong to any organization. The command refuses accounts that can only sign in
-   with SSO or whose organization was deleted. There is no page for it, so run this in the browser
-   console while you are signed in. It shows the codes or an error message:
-
-   ```js
-   await (await fetch("/-/auth/admin-passkey-recovery-cmd", {
-     method: "POST",
-     headers: {Accept: "application/json"},
-     body: new URLSearchParams({Email: "user@example.com"}),
-   })).json()
-   ```
+3. Open "Create backup codes" on the card "Backup codes for users". Admins find it in the system settings,
+   supporters on their account page. Enter the email address of the user, and confirm with your password or
+   passkey. If you signed in with SSO, you must have done so within the last 15 minutes. This ends all
+   sessions of the user. The user can belong to any organization. Accounts that can only sign in with SSO
+   or whose organization was deleted are refused. The codes are shown only once.
+   For your own account, use "Regenerate backup codes" on your account page.
 4. Communicate codes over an approved secure channel.
-5. Ask the user to sign in via recovery code, register a new passkey and then delete the lost one, all
-   within 15 minutes. The user also gets an email that new backup codes were created.
+5. Ask the user to sign in with a recovery code, to register a new passkey with "Use a backup code instead"
+   and a second code, and then to delete the lost passkey. The user also gets an email that new backup codes
+   were created.
 6. If the device was stolen, ask the user to revoke the WebDAV and MCP credentials that were on it. The
    recovery does not end them.
 

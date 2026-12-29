@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/url"
 	"testing"
@@ -33,10 +34,10 @@ func TestOwnersCanEditUsers(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	response := f.browserAt(usersURL, h.actions.ManageTenantUsers.CreateUserCmd.Endpoint(), url.Values{
+	response := f.browserAt(usersURL, h.actions.ManageTenantUsers.CreateUserCmd.Endpoint(), confirmedForm(url.Values{
 		"Role": {"User"}, "Email": {"member@example.com"}, "FirstName": {"Old"}, "LastName": {"Name"},
 		"Language": {"English"},
-	})
+	}))
 	if response.Code != http.StatusOK {
 		t.Fatalf("create user: %d %s", response.Code, response.Body.String())
 	}
@@ -47,9 +48,9 @@ func TestOwnersCanEditUsers(t *testing.T) {
 		ownID = tc.User.PublicID.String()
 	})
 	edit := func(userID, role, firstName string) int {
-		return f.browserAt(usersURL, h.actions.ManageTenantUsers.EditUserCmd.Endpoint(), url.Values{
+		return f.browserAt(usersURL, h.actions.ManageTenantUsers.EditUserCmd.Endpoint(), confirmedForm(url.Values{
 			"UserID": {userID}, "Role": {role}, "FirstName": {firstName}, "LastName": {"Name"},
-		}).Code
+		})).Code
 	}
 	// The organization database and the main database both hold the role and the name.
 	assertMember := func(role tenantrole.TenantRole, firstName string) {
@@ -120,5 +121,26 @@ func TestOwnersCanRenameTheOrganization(t *testing.T) {
 	name := h.mainDB.ReadWriteConn.Tenant.GetX(context.Background(), f.tenant.ID).Name
 	if name != "Tallwren AG" {
 		t.Errorf("name = %q", name)
+	}
+}
+
+// The hosted service limits how many users an organization can create in a day. Self-hosted servers
+// send emails with their own mail server.
+func TestSelfHostedOrganizationCanCreateManyUsersPerDay(t *testing.T) {
+	h := newActionTestHarnessWithSaaS(t, false)
+	f := newMCPFixtureWithWrites(t, h, "many-users")
+	usersURL := route.ManageUsersOfTenant(f.tenant.PublicID.String())
+	for index := range 21 {
+		response := f.browserAt(
+			usersURL,
+			h.actions.ManageTenantUsers.CreateUserCmd.Endpoint(),
+			confirmedForm(url.Values{
+				"Role": {"User"}, "Email": {fmt.Sprintf("member-%d@example.com", index)},
+				"FirstName": {"New"}, "LastName": {"Member"}, "Language": {"English"},
+			}),
+		)
+		if response.Code != http.StatusOK {
+			t.Fatalf("user %d: %d %s", index+1, response.Code, response.Body.String())
+		}
 	}
 }

@@ -138,10 +138,10 @@ func TestMCPNotesHistory(t *testing.T) {
 	}
 
 	readOnly := *fixture
-	data := url.Values{
+	data := confirmedForm(url.Values{
 		"Label":       {"MCP notes read-only"},
 		"Destination": {fixture.tenant.PublicID.String() + ":" + fixture.spaceID},
-	}
+	})
 	response := fixture.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), data)
 	if response.Code != http.StatusOK {
 		t.Fatalf("create read-only credential: %d %s", response.Code, response.Body.String())

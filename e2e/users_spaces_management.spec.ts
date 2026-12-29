@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import {
+	confirmIdentity,
 	goToSpaces,
 	goToUsers,
 	loginEmail,
@@ -45,6 +46,7 @@ test.describe("users and spaces management", () => {
 		await page.getByRole("textbox", { name: "First name" }).fill("Playwright");
 		await page.getByRole("textbox", { name: "Last name" }).fill("Owner");
 		await selectOptionByLabel(page.getByRole("combobox", { name: "Language" }), "English");
+		await confirmIdentity(page.getByRole("dialog").filter({ hasText: "Create user" }));
 		await page.getByRole("button", { name: "Create", exact: true }).click();
 
 		await expect(page.getByText(userEmail)).toBeVisible();

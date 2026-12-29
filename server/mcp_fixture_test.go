@@ -87,10 +87,11 @@ func newMCPFixtureWithMode(
 			t.Fatalf("metadata public ID migration completed=%t, err=%v", completed, err)
 		}
 	}
-	data := url.Values{
+	setAccountPasswordForTest(t, h, actor.ID, identityTestPassword)
+	data := confirmedForm(url.Values{
 		"Label":       {"MCP " + suffix},
 		"Destination": {tenantx.PublicID.String() + ":" + f.spaceID},
-	}
+	})
 	if allowWrites {
 		data.Set("AllowWrites", "on")
 	}

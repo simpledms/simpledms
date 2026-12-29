@@ -22,6 +22,8 @@ func TestCreateWebDAVCredentialCmdStoresChosenPermissions(t *testing.T) {
 	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", "")
 	harness := newActionTestHarnessWithSaaS(t, true)
 	accountx, tenantx := signUpAccount(t, harness, "webdav-permissions@example.com")
+	setAccountPasswordForTest(t, harness, accountx.ID, identityTestPassword)
+	accountx = harness.mainDB.ReadWriteConn.Account.GetX(t.Context(), accountx.ID)
 	tenantDB := initTenantDB(t, harness, tenantx)
 	mainTx, tenantTx, tenantCtx := newTenantContext(t, harness, accountx, tenantx, tenantDB)
 	createSpaceViaCmd(t, harness.actions, tenantCtx, "Permission Space")
@@ -36,7 +38,9 @@ func TestCreateWebDAVCredentialCmdStoresChosenPermissions(t *testing.T) {
 		err := withMainContext(t, harness, accountx, func(_ *entmain.Tx, mainCtx *ctxx.MainContext) error {
 			createErr = harness.actions.Dashboard.CreateWebDAVCredentialCmd.Handler(
 				httpx.NewResponseWriter(rr),
-				httpx.NewRequest(newWebDAVCredentialRequest("/-/dashboard/create-webdav-credential-cmd", form)),
+				httpx.NewRequest(newConfirmedWebDAVCredentialRequest(
+					"/-/dashboard/create-webdav-credential-cmd", form,
+				)),
 				mainCtx,
 			)
 			return createErr

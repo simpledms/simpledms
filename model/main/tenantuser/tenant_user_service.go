@@ -20,10 +20,15 @@ import (
 	"github.com/simpledms/simpledms/util/e"
 )
 
+// maxNameLength is also the limit in the forms. Emails contain the names, so they must not have room
+// for a message.
+const maxNameLength = 50
+
 // Create adds a user with an account owned by the organization. The user receives a temporary
 // password, or the SSO link if the organization requires SSO.
 func Create(
 	ctx ctxx.Context,
+	invitationLimit *InvitationLimit,
 	role tenantrole.TenantRole,
 	email string,
 	firstName string,
@@ -32,6 +37,10 @@ func Create(
 	signInURL string,
 	ssoSignInURL string,
 ) error {
+	if err := invitationLimit.Ensure(ctx); err != nil {
+		return err
+	}
+
 	repository := NewEntTenantUserRepository()
 
 	// The forms for signing in remove the spaces too.
@@ -57,6 +66,7 @@ func Create(
 		firstName,
 		lastName,
 		language,
+		&ctx.TenantCtx().User.ID,
 	)
 	if err != nil {
 		return err
@@ -122,9 +132,10 @@ func CreateFromProvider(
 		tenantm,
 		tenantrole.User,
 		providerUser.Email,
-		providerUser.FirstName,
-		providerUser.LastName,
+		shortenName(providerUser.FirstName),
+		shortenName(providerUser.LastName),
 		language.FromBCP47(ctx.VisitorCtx().LanguageBCP47),
+		nil,
 	)
 	if err != nil {
 		log.Println(err)
@@ -143,6 +154,16 @@ func CreateFromProvider(
 	return nil
 }
 
+func shortenName(name string) string {
+	characters := []rune(name)
+	if len(characters) <= maxNameLength {
+		return name
+	}
+	return strings.TrimSpace(string(characters[:maxNameLength]))
+}
+
+// createOwnedUser records the user who creates the new one. Nobody does if the identity provider
+// signs in a user for the first time.
 func createOwnedUser(
 	ctx ctxx.Context,
 	tenantTx *enttenant.Tx,
@@ -152,6 +173,7 @@ func createOwnedUser(
 	firstName string,
 	lastName string,
 	language language.Language,
+	nilableCreatorID *int64,
 ) (*entmain.Account, error) {
 	repository := NewEntTenantUserRepository()
 	accountx, err := repository.CreateAccount(ctx, firstName, lastName, language, email)
@@ -162,7 +184,7 @@ func createOwnedUser(
 	if err != nil {
 		return nil, err
 	}
-	_, err = repository.CreateTenantUser(ctx, tenantTx, accountx, role)
+	_, err = repository.CreateTenantUser(ctx, tenantTx, accountx, role, nilableCreatorID)
 	if err != nil {
 		return nil, err
 	}

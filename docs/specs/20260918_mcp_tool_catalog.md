@@ -19,6 +19,8 @@ authority; its [plan](../features/2026.09-mcp_server/plan.md) orders implementat
 - **First:** upload, Tag/property/document-type discovery and assignment, filing, and the reads
   supporting that complete journey. These tools are delivered across the first-release slices.
 - **Later:** notes, standalone rename/move, recovery, versions, and configuration/transfer extensions.
+  Notes, rename/move, the configuration of Tags, fields, and document types, permanent deletion,
+  and Inbox transfers are implemented.
 
 Readiness describes required work, not implementation status:
 
@@ -44,8 +46,8 @@ common pagination fields where the architecture already defines them. Optional f
 ### `search_files` — read; extract
 
 - Current basis: [`ListDirPartial`][browse-list] and [`ListDirFileQueryService`][browse-query].
-- Input: `query?`, `sort?`, pagination. Initially search/list filed documents in the bound Space;
-  an empty query lists them. Result: file summaries with public IDs, names, and parent references.
+- Input: `query?`, `sort?`, `file_types?`, pagination. Initially search/list filed documents in the
+  bound Space; an empty query lists them. `list_file_types` returns the values for `file_types`. Result: file summaries with public IDs, names, and parent references.
 - Purpose: find documents by filename/content using existing FTS semantics. Browse currently
   excludes Inbox files; use `list_inbox` for those. Preserve search sanitization and rank behavior.
 - Include public-ID Tag/document-type filters with the filing journey. Advanced property filters
@@ -220,10 +222,17 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `list_trash` — read; extract
 
-- Not implemented: no such tool is registered in `server/mcp/handler.go`.
 - Current basis: [`TrashListPartial`][trash-list].
-- Input: pagination. Result: recoverable deleted file summaries and deletion information.
-- Purpose: discover IDs for restoration without including Trash in ordinary file search.
+- Input: pagination. Result: IDs and names of the files in the Trash, when and by whom they were
+  deleted, and whether the organization allows permanent deletion.
+- Purpose: discover IDs for permanent deletion without including Trash in ordinary file search.
+
+### `delete_file_permanently`, `empty_trash` — write; reuse
+
+- Current commands: [`DeletePermanentlyCmd`][delete-permanently], [`EmptyTrashCmd`][empty-trash].
+- Input: `file_id` for one file, none for the whole Trash. Result: confirmation of the deletion.
+- Purpose: free storage and remove data that must not be kept. Both run through `TrashService` and
+  are refused if the organization disabled permanent deletion.
 
 ### `trash_file`, `restore_file` — write; extract
 
@@ -236,6 +245,14 @@ common pagination fields where the architecture already defines them. Optional f
   to the Space root in Inbox. Extract these decisions together with their actor attribution.
 
 ## Versions, transfers, and processing
+
+### `list_inbox_transfer_destinations`, `transfer_inbox_file` — write; reuse
+
+- Current command: [`TransferFileCmd`][transfer]. Shared operation: `InboxTransferService`.
+- Input: `file_id` and pagination for the destinations; `file_id`, `destination_space_id`, and
+  `message?` for the transfer. Result: IDs and names of the Spaces.
+- Purpose: hand a document to another Space. The destinations name other Spaces, so a read-only
+  credential cannot list them. The credential loses access to the transferred file.
 
 ### `list_file_versions` — read; extract
 
@@ -416,6 +433,9 @@ These are proposed workflows, not executed verification.
 [duplicates-partial]: ../../action/browse/duplicate_matches_partial.go
 [duplicates]: ../../model/tenant/file/duplicate_detection_service.go
 [trash-list]: ../../action/trash/trash_list_partial.go
+[delete-permanently]: ../../action/trash/delete_permanently_cmd.go
+[empty-trash]: ../../action/trash/empty_trash_cmd.go
+[transfer]: ../../action/inbox/transfer_file_cmd.go
 [assign-tag]: ../../action/tagging/assign_tag_cmd.go
 [unassign-tag]: ../../action/tagging/unassign_tag_cmd.go
 [set-property]: ../../action/browse/set_file_property_cmd.go

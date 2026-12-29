@@ -5,6 +5,7 @@ import (
 	"log"
 	"reflect"
 	"slices"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -416,6 +417,13 @@ func newElementsFromFields(ctx ctxx.Context, fields []*structs.Field, config *fo
 						// Validation:   element.Validation,
 					}
 				case reflect.Bool:
+					if attrTypeTag == "hidden" {
+						element.Element = "input"
+						element.Attributes["type"] = "hidden"
+						element.DefaultValue = strconv.FormatBool(value.(bool))
+						break
+					}
+
 					labelx := T(label)
 					if isRequired {
 						labelx = Tf("%s (%s)", labelx.String(ctx), T("required").String(ctx))

@@ -10,4 +10,4 @@ cross-database conversions remain pinned to their destination tenant, and recove
 prefers committed file state over cleanup.
 
 The authoritative developer rules are documented in
-[File Storage Safety Invariants](../../docs/invariants/file_storage_safety.md).
+[File Storage Safety Invariants](../../invariants/file_storage_safety.md).

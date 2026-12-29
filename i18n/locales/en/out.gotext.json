@@ -142,6 +142,26 @@
             "translation": ""
         },
         {
+            "id": "Create backup codes for a user",
+            "message": "Create backup codes for a user",
+            "translation": ""
+        },
+        {
+            "id": "Create",
+            "message": "Create",
+            "translation": ""
+        },
+        {
+            "id": "The user is signed out on all devices, and the previous backup codes stop working.",
+            "message": "The user is signed out on all devices, and the previous backup codes stop working.",
+            "translation": ""
+        },
+        {
+            "id": "New backup codes were created for your account. The previous ones no longer work.",
+            "message": "New backup codes were created for your account. The previous ones no longer work.",
+            "translation": ""
+        },
+        {
             "id": "You must be signed in to perform this action.",
             "message": "You must be signed in to perform this action.",
             "translation": ""
@@ -149,11 +169,6 @@
         {
             "id": "Only admins and supporters can run assisted passkey recovery.",
             "message": "Only admins and supporters can run assisted passkey recovery.",
-            "translation": ""
-        },
-        {
-            "id": "New backup codes were created for your account. The previous ones no longer work.",
-            "message": "New backup codes were created for your account. The previous ones no longer work.",
             "translation": ""
         },
         {
@@ -177,8 +192,8 @@
             "translation": ""
         },
         {
-            "id": "Too many attempts. Please try again in a minute.",
-            "message": "Too many attempts. Please try again in a minute.",
+            "id": "Current password is invalid.",
+            "message": "Current password is invalid.",
             "translation": ""
         },
         {
@@ -232,6 +247,21 @@
             "translation": ""
         },
         {
+            "id": "Delete passkey",
+            "message": "Delete passkey",
+            "translation": ""
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": ""
+        },
+        {
+            "id": "Delete this passkey?",
+            "message": "Delete this passkey?",
+            "translation": ""
+        },
+        {
             "id": "An organization requires passkey sign-in, so at least one passkey must remain.",
             "message": "An organization requires passkey sign-in, so at least one passkey must remain.",
             "translation": ""
@@ -259,6 +289,66 @@
         {
             "id": "Account updated.",
             "message": "Account updated.",
+            "translation": ""
+        },
+        {
+            "id": "Please enter your password to continue.",
+            "message": "Please enter your password to continue.",
+            "translation": ""
+        },
+        {
+            "id": "Too many attempts. Please try again in a minute.",
+            "message": "Too many attempts. Please try again in a minute.",
+            "translation": ""
+        },
+        {
+            "id": "The password is wrong.",
+            "message": "The password is wrong.",
+            "translation": ""
+        },
+        {
+            "id": "Please set a password for your account first.",
+            "message": "Please set a password for your account first.",
+            "translation": ""
+        },
+        {
+            "id": "The backup code is wrong or was already used.",
+            "message": "The backup code is wrong or was already used.",
+            "translation": ""
+        },
+        {
+            "id": "Invalid passkey response payload.",
+            "message": "Invalid passkey response payload.",
+            "translation": ""
+        },
+        {
+            "id": "Please confirm with your passkey to continue.",
+            "message": "Please confirm with your passkey to continue.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey confirmation failed. Please try again with a passkey of the account you are signed in with.",
+            "message": "Passkey confirmation failed. Please try again with a passkey of the account you are signed in with.",
+            "translation": ""
+        },
+        {
+            "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "translation": ""
+        },
+        {
+            "id": "Your password",
+            "message": "Your password",
+            "translation": ""
+        },
+        {
+            "id": "Your current or temporary password",
+            "message": "Your current or temporary password",
+            "translation": ""
+        },
+        {
+            "id": "Your temporary password",
+            "message": "Your temporary password",
             "translation": ""
         },
         {
@@ -372,13 +462,23 @@
             "translation": ""
         },
         {
-            "id": "Invalid passkey response payload.",
-            "message": "Invalid passkey response payload.",
+            "id": "Too many passkey requests. Please try again in a minute.",
+            "message": "Too many passkey requests. Please try again in a minute.",
             "translation": ""
         },
         {
-            "id": "Too many passkey requests. Please try again in a minute.",
-            "message": "Too many passkey requests. Please try again in a minute.",
+            "id": "Regenerate backup codes",
+            "message": "Regenerate backup codes",
+            "translation": ""
+        },
+        {
+            "id": "Regenerate",
+            "message": "Regenerate",
+            "translation": ""
+        },
+        {
+            "id": "Regenerate backup codes? Existing codes will stop working.",
+            "message": "Regenerate backup codes? Existing codes will stop working.",
             "translation": ""
         },
         {
@@ -435,16 +535,6 @@
             "id": "Invalid session cookie.",
             "message": "Invalid session cookie.",
             "translation": "Invalid session cookie."
-        },
-        {
-            "id": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
-            "message": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
-            "translation": ""
-        },
-        {
-            "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
-            "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
-            "translation": ""
         },
         {
             "id": "Please sign in with SSO. Your account cannot use a password or passkey.",
@@ -744,11 +834,6 @@
         {
             "id": "Delete note",
             "message": "Delete note",
-            "translation": ""
-        },
-        {
-            "id": "Delete",
-            "message": "Delete",
             "translation": ""
         },
         {
@@ -1711,11 +1796,6 @@
             "translation": ""
         },
         {
-            "id": "Create",
-            "message": "Create",
-            "translation": ""
-        },
-        {
             "id": "«{Name}» created.",
             "message": "«{Name}» created.",
             "translation": "",
@@ -1958,6 +2038,11 @@
         {
             "id": "Folders cannot be downloaded.",
             "message": "Folders cannot be downloaded.",
+            "translation": ""
+        },
+        {
+            "id": "Could not read file.",
+            "message": "Could not read file.",
             "translation": ""
         },
         {
@@ -2399,16 +2484,6 @@
             "translation": ""
         },
         {
-            "id": "Regenerate backup codes",
-            "message": "Regenerate backup codes",
-            "translation": ""
-        },
-        {
-            "id": "Regenerate backup codes? Existing codes will stop working.",
-            "message": "Regenerate backup codes? Existing codes will stop working.",
-            "translation": ""
-        },
-        {
             "id": "Account «{String}»",
             "message": "Account «{String}»",
             "translation": "",
@@ -2451,6 +2526,21 @@
             "message": "System",
             "translation": "",
             "comment": "TODO admin, system or app?"
+        },
+        {
+            "id": "Backup codes for users",
+            "message": "Backup codes for users",
+            "translation": ""
+        },
+        {
+            "id": "For users who lost their passkey and have no backup codes left.",
+            "message": "For users who lost their passkey and have no backup codes left.",
+            "translation": ""
+        },
+        {
+            "id": "Create backup codes",
+            "message": "Create backup codes",
+            "translation": ""
         },
         {
             "id": "Passkey setup required",
@@ -2575,6 +2665,16 @@
         {
             "id": "Dashboard",
             "message": "Dashboard",
+            "translation": ""
+        },
+        {
+            "id": "Remove SSO",
+            "message": "Remove SSO",
+            "translation": ""
+        },
+        {
+            "id": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "message": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
             "translation": ""
         },
         {
@@ -2860,18 +2960,8 @@
             "translation": ""
         },
         {
-            "id": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
-            "message": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
-            "translation": ""
-        },
-        {
             "id": "Disable passkey enforcement",
             "message": "Disable passkey enforcement",
-            "translation": ""
-        },
-        {
-            "id": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
-            "message": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
             "translation": ""
         },
         {
@@ -3030,38 +3120,8 @@
             "translation": ""
         },
         {
-            "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
-            "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
-            "translation": "",
-            "placeholders": [
-                {
-                    "id": "CredentialConfirmationDays",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "sso.CredentialConfirmationDays"
-                }
-            ]
-        },
-        {
             "id": "Make SSO optional",
             "message": "Make SSO optional",
-            "translation": ""
-        },
-        {
-            "id": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
-            "message": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
-            "translation": ""
-        },
-        {
-            "id": "Remove SSO",
-            "message": "Remove SSO",
-            "translation": ""
-        },
-        {
-            "id": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
-            "message": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
             "translation": ""
         },
         {
@@ -3122,11 +3182,6 @@
         {
             "id": "Storage quota",
             "message": "Storage quota",
-            "translation": ""
-        },
-        {
-            "id": "Delete this passkey?",
-            "message": "Delete this passkey?",
             "translation": ""
         },
         {
@@ -3281,6 +3336,31 @@
             "translation": ""
         },
         {
+            "id": "Confirm",
+            "message": "Confirm",
+            "translation": ""
+        },
+        {
+            "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ]
+        },
+        {
+            "id": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "message": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "translation": ""
+        },
+        {
             "id": "Please test the SSO connection first.",
             "message": "Please test the SSO connection first.",
             "translation": ""
@@ -3344,6 +3424,21 @@
         {
             "id": "SSO is now optional.",
             "message": "SSO is now optional.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey enforcement",
+            "message": "Passkey enforcement",
+            "translation": ""
+        },
+        {
+            "id": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "message": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "translation": ""
+        },
+        {
+            "id": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
+            "message": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
             "translation": ""
         },
         {
@@ -3701,11 +3796,6 @@
         {
             "id": "Original source preview is only available for HTML files.",
             "message": "Original source preview is only available for HTML files.",
-            "translation": ""
-        },
-        {
-            "id": "Could not read file.",
-            "message": "Could not read file.",
             "translation": ""
         },
         {
@@ -4143,6 +4233,16 @@
             "translation": ""
         },
         {
+            "id": "Reset SSO link",
+            "message": "Reset SSO link",
+            "translation": ""
+        },
+        {
+            "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "translation": ""
+        },
+        {
             "id": "User not found.",
             "message": "User not found.",
             "translation": ""
@@ -4186,16 +4286,6 @@
                     "expr": "usermodel.NewUser(userx).Name()"
                 }
             ]
-        },
-        {
-            "id": "Reset SSO link",
-            "message": "Reset SSO link",
-            "translation": ""
-        },
-        {
-            "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
-            "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
-            "translation": ""
         },
         {
             "id": "Account of another organization",
@@ -4318,10 +4408,7 @@
             "translation": ""
         },
         {
-            "id": [
-                "title",
-                "Import file from URL"
-            ],
+            "id": "Import file from URL",
             "message": "Import file from URL",
             "translation": ""
         },
@@ -4333,6 +4420,11 @@
         {
             "id": "Download and continue",
             "message": "Download and continue",
+            "translation": ""
+        },
+        {
+            "id": "Import file",
+            "message": "Import file",
             "translation": ""
         },
         {
@@ -5276,6 +5368,21 @@
             "translation": ""
         },
         {
+            "id": "When you continue, confirm with your passkey.",
+            "message": "When you continue, confirm with your passkey.",
+            "translation": ""
+        },
+        {
+            "id": "Use a backup code instead",
+            "message": "Use a backup code instead",
+            "translation": ""
+        },
+        {
+            "id": "Backup code",
+            "message": "Backup code",
+            "translation": ""
+        },
+        {
             "id": "This organization is in maintenance mode. Some features may not work. Please contact your administrator.",
             "message": "This organization is in maintenance mode. Some features may not work. Please contact your administrator.",
             "translation": ""
@@ -5443,11 +5550,6 @@
         {
             "id": "Austria",
             "message": "Austria",
-            "translation": ""
-        },
-        {
-            "id": "Backup code",
-            "message": "Backup code",
             "translation": ""
         },
         {
@@ -5690,11 +5792,6 @@
             "translation": "Use value in the file name",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
-        },
-        {
-            "id": "Is required",
-            "message": "Is required",
-            "translation": ""
         },
         {
             "id": "Is unlimited",
@@ -7103,8 +7200,8 @@
             "translation": ""
         },
         {
-            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
-            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
+            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.",
+            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.",
             "translation": ""
         },
         {
@@ -7363,6 +7460,16 @@
             "translation": ""
         },
         {
+            "id": "Passkey confirmation was cancelled.",
+            "message": "Passkey confirmation was cancelled.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey confirmation failed. Please try again.",
+            "message": "Passkey confirmation failed. Please try again.",
+            "translation": ""
+        },
+        {
             "id": "Passkey registered.",
             "message": "Passkey registered.",
             "translation": ""
@@ -7490,11 +7597,6 @@
             "translation": ""
         },
         {
-            "id": "Current password is invalid.",
-            "message": "Current password is invalid.",
-            "translation": ""
-        },
-        {
             "id": "New password must be different from current password.",
             "message": "New password must be different from current password.",
             "translation": ""
@@ -7535,11 +7637,6 @@
             "translation": ""
         },
         {
-            "id": "Passkey challenge is invalid or expired.",
-            "message": "Passkey challenge is invalid or expired.",
-            "translation": ""
-        },
-        {
             "id": "Passkey registration failed.",
             "message": "Passkey registration failed.",
             "translation": ""
@@ -7558,6 +7655,11 @@
             "id": "Account not found.",
             "message": "Account not found.",
             "translation": "Account not found."
+        },
+        {
+            "id": "Use «Regenerate backup codes» on your account page for your own account.",
+            "message": "Use «Regenerate backup codes» on your account page for your own account.",
+            "translation": ""
         },
         {
             "id": "Only admins can run assisted passkey recovery for admins and supporters.",
@@ -7587,6 +7689,11 @@
         {
             "id": "Could not initialize passkey service.",
             "message": "Could not initialize passkey service.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey challenge is invalid or expired.",
+            "message": "Passkey challenge is invalid or expired.",
             "translation": ""
         },
         {
@@ -8774,6 +8881,21 @@
             "translation": ""
         },
         {
+            "id": "Your organization can create at most {Limit} users within 24 hours. Please try again later.",
+            "message": "Your organization can create at most {Limit} users within 24 hours. Please try again later.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Limit",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "limit"
+                }
+            ]
+        },
+        {
             "id": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "message": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "translation": ""
@@ -9306,6 +9428,11 @@
         {
             "id": "Could not verify storage limit.",
             "message": "Could not verify storage limit.",
+            "translation": ""
+        },
+        {
+            "id": "A file with this name already exists.",
+            "message": "A file with this name already exists.",
             "translation": ""
         },
         {
@@ -9934,6 +10061,11 @@
             "translation": ""
         },
         {
+            "id": "Filter by at most 32 file types, such as .pdf, or none for files without an extension.",
+            "message": "Filter by at most 32 file types, such as .pdf, or none for files without an extension.",
+            "translation": ""
+        },
+        {
             "id": "Field filter text is too long.",
             "message": "Field filter text is too long.",
             "translation": ""
@@ -9951,11 +10083,6 @@
         {
             "id": "Invalid base64 content.",
             "message": "Invalid base64 content.",
-            "translation": ""
-        },
-        {
-            "id": "A file with this name already exists.",
-            "message": "A file with this name already exists.",
             "translation": ""
         },
         {
@@ -10046,6 +10173,11 @@
         {
             "id": "The title can have up to 300 characters and the body up to 50000.",
             "message": "The title can have up to 300 characters and the body up to 50000.",
+            "translation": ""
+        },
+        {
+            "id": "The message can have up to 50000 characters.",
+            "message": "The message can have up to 50000 characters.",
             "translation": ""
         },
         {

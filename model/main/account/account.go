@@ -2,8 +2,10 @@ package account
 
 import (
 	"context"
+	"errors"
 	"log"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -237,6 +239,15 @@ func (qq *Account) GenerateAndSetPasskeyRecoveryCodes(ctx context.Context, count
 	return recoveryCodes, nil
 }
 
+// IsPasskeyRecoveryCodeValid does not use up the code.
+func (qq *Account) IsPasskeyRecoveryCodeValid(recoveryCode string) bool {
+	hash := accountutil.PasswordHash(
+		qq.normalizePasskeyRecoveryCode(recoveryCode),
+		qq.Data.PasskeyRecoveryCodeSalt,
+	)
+	return slices.Contains(qq.Data.PasskeyRecoveryCodeHashes, hash)
+}
+
 func (qq *Account) consumePasskeyRecoveryCode(ctx ctxx.Context, codeHash string) (bool, error) {
 	recoveryCodeHashes := qq.Data.PasskeyRecoveryCodeHashes
 
@@ -409,6 +420,9 @@ func (qq *Account) InstallTemporaryPassword(ctx context.Context, password *Tempo
 	return password.plaintext, expiresAt, nil
 }
 
+// ErrWrongCurrentPassword is returned by ChangePassword.
+var ErrWrongCurrentPassword = errors.New("wrong current password")
+
 // ChangePassword keeps the session identified by currentSessionValue and signs out all
 // other sessions, so that a compromised session does not survive the change.
 func (qq *Account) ChangePassword(
@@ -423,7 +437,7 @@ func (qq *Account) ChangePassword(
 		return err
 	}
 	if !isValid {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Current password is invalid.")
+		return ErrWrongCurrentPassword
 	}
 
 	if currentPassword == newPassword {

@@ -186,6 +186,34 @@
             "fuzzy": true
         },
         {
+            "id": "Create backup codes for a user",
+            "message": "Create backup codes for a user",
+            "translation": "Créer des codes de secours pour un utilisateur",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create",
+            "message": "Create",
+            "translation": "Créer",
+            "translatorComment": "Translated from English by Codex.",
+            "fuzzy": true
+        },
+        {
+            "id": "The user is signed out on all devices, and the previous backup codes stop working.",
+            "message": "The user is signed out on all devices, and the previous backup codes stop working.",
+            "translation": "L'utilisateur est déconnecté de tous ses appareils, et les codes de secours précédents cessent de fonctionner.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "New backup codes were created for your account. The previous ones no longer work.",
+            "message": "New backup codes were created for your account. The previous ones no longer work.",
+            "translation": "De nouveaux codes de secours ont été créés pour votre compte. Les précédents ne fonctionnent plus.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "You must be signed in to perform this action.",
             "message": "You must be signed in to perform this action.",
             "translation": "Vous devez être connecté pour effectuer cette action.",
@@ -196,13 +224,6 @@
             "id": "Only admins and supporters can run assisted passkey recovery.",
             "message": "Only admins and supporters can run assisted passkey recovery.",
             "translation": "Seuls les administrateurs et les supporters peuvent exécuter la récupération assistée de Passkey.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "New backup codes were created for your account. The previous ones no longer work.",
-            "message": "New backup codes were created for your account. The previous ones no longer work.",
-            "translation": "De nouveaux codes de secours ont été créés pour votre compte. Les précédents ne fonctionnent plus.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -235,10 +256,10 @@
             "fuzzy": true
         },
         {
-            "id": "Too many attempts. Please try again in a minute.",
-            "message": "Too many attempts. Please try again in a minute.",
-            "translation": "Trop de tentatives. Veuillez réessayer dans une minute.",
-            "translatorComment": "Translated from English by Claude",
+            "id": "Current password is invalid.",
+            "message": "Current password is invalid.",
+            "translation": "Le mot de passe actuel est invalide.",
+            "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {
@@ -312,6 +333,27 @@
             "fuzzy": true
         },
         {
+            "id": "Delete passkey",
+            "message": "Delete passkey",
+            "translation": "Supprimer le Passkey",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": "Supprimer",
+            "translatorComment": "Translated from English by Junie",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete this passkey?",
+            "message": "Delete this passkey?",
+            "translation": "Supprimer ce Passkey ?",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "An organization requires passkey sign-in, so at least one passkey must remain.",
             "message": "An organization requires passkey sign-in, so at least one passkey must remain.",
             "translation": "Une organisation exige la connexion avec Passkey, donc au moins un Passkey doit rester.",
@@ -351,6 +393,90 @@
             "message": "Account updated.",
             "translation": "Compte mis à jour.",
             "translatorComment": "Translated from English by Junie",
+            "fuzzy": true
+        },
+        {
+            "id": "Please enter your password to continue.",
+            "message": "Please enter your password to continue.",
+            "translation": "Veuillez saisir votre mot de passe pour continuer.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Too many attempts. Please try again in a minute.",
+            "message": "Too many attempts. Please try again in a minute.",
+            "translation": "Trop de tentatives. Veuillez réessayer dans une minute.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The password is wrong.",
+            "message": "The password is wrong.",
+            "translation": "Le mot de passe est incorrect.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please set a password for your account first.",
+            "message": "Please set a password for your account first.",
+            "translation": "Veuillez d'abord définir un mot de passe pour votre compte.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The backup code is wrong or was already used.",
+            "message": "The backup code is wrong or was already used.",
+            "translation": "Le code de secours est incorrect ou a déjà été utilisé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Invalid passkey response payload.",
+            "message": "Invalid passkey response payload.",
+            "translation": "Données de réponse du Passkey invalides.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please confirm with your passkey to continue.",
+            "message": "Please confirm with your passkey to continue.",
+            "translation": "Veuillez confirmer avec votre Passkey pour continuer.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey confirmation failed. Please try again with a passkey of the account you are signed in with.",
+            "message": "Passkey confirmation failed. Please try again with a passkey of the account you are signed in with.",
+            "translation": "La confirmation avec Passkey a échoué. Veuillez réessayer avec un Passkey du compte avec lequel vous êtes connecté.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
+            "translation": "Veuillez vous déconnecter, puis vous reconnecter. Cette action n'est possible que dans les 15 minutes qui suivent la connexion.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your password",
+            "message": "Your password",
+            "translation": "Votre mot de passe",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your current or temporary password",
+            "message": "Your current or temporary password",
+            "translation": "Votre mot de passe actuel ou temporaire",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your temporary password",
+            "message": "Your temporary password",
+            "translation": "Votre mot de passe temporaire",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -500,16 +626,30 @@
             "fuzzy": true
         },
         {
-            "id": "Invalid passkey response payload.",
-            "message": "Invalid passkey response payload.",
-            "translation": "Données de réponse du Passkey invalides.",
+            "id": "Too many passkey requests. Please try again in a minute.",
+            "message": "Too many passkey requests. Please try again in a minute.",
+            "translation": "Trop de requêtes Passkey. Veuillez réessayer dans une minute.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
-            "id": "Too many passkey requests. Please try again in a minute.",
-            "message": "Too many passkey requests. Please try again in a minute.",
-            "translation": "Trop de requêtes Passkey. Veuillez réessayer dans une minute.",
+            "id": "Regenerate backup codes",
+            "message": "Regenerate backup codes",
+            "translation": "Régénérer les codes de secours",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Regenerate",
+            "message": "Regenerate",
+            "translation": "Régénérer",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Regenerate backup codes? Existing codes will stop working.",
+            "message": "Regenerate backup codes? Existing codes will stop working.",
+            "translation": "Régénérer les codes de secours ? Les codes existants cesseront de fonctionner.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -587,20 +727,6 @@
             "id": "Invalid session cookie.",
             "message": "Invalid session cookie.",
             "translation": "Cookie de session invalide.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
-            "message": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
-            "translation": "Cette action n'est possible que dans les 15 minutes qui suivent la connexion. Si vous pouvez encore utiliser votre Passkey, un code de secours ou le SSO, déconnectez-vous, puis reconnectez-vous. Sinon, restez connecté et contactez votre administrateur ou le support.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
-            "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
-            "translation": "Veuillez vous déconnecter, puis vous reconnecter. Cette action n'est possible que dans les 15 minutes qui suivent la connexion.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -1018,13 +1144,6 @@
             "message": "Delete note",
             "translation": "Supprimer la note",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Delete",
-            "message": "Delete",
-            "translation": "Supprimer",
-            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -2271,13 +2390,6 @@
             "fuzzy": true
         },
         {
-            "id": "Create",
-            "message": "Create",
-            "translation": "Créer",
-            "translatorComment": "Translated from English by Codex.",
-            "fuzzy": true
-        },
-        {
             "id": "«{Name}» created.",
             "message": "«{Name}» created.",
             "translation": "«{Name}» créé.",
@@ -2593,6 +2705,13 @@
             "id": "Folders cannot be downloaded.",
             "message": "Folders cannot be downloaded.",
             "translation": "Les dossiers ne peuvent pas être téléchargés.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Could not read file.",
+            "message": "Could not read file.",
+            "translation": "Impossible de lire le fichier.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -3171,20 +3290,6 @@
             "fuzzy": true
         },
         {
-            "id": "Regenerate backup codes",
-            "message": "Regenerate backup codes",
-            "translation": "Régénérer les codes de secours",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Regenerate backup codes? Existing codes will stop working.",
-            "message": "Regenerate backup codes? Existing codes will stop working.",
-            "translation": "Régénérer les codes de secours ? Les codes existants cesseront de fonctionner.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Account «{String}»",
             "message": "Account «{String}»",
             "translation": "Compte «{String}»",
@@ -3232,6 +3337,27 @@
             "translation": "Système",
             "comment": "TODO admin, system or app?",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup codes for users",
+            "message": "Backup codes for users",
+            "translation": "Codes de secours pour les utilisateurs",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "For users who lost their passkey and have no backup codes left.",
+            "message": "For users who lost their passkey and have no backup codes left.",
+            "translation": "Pour les utilisateurs qui ont perdu leur Passkey et n'ont plus de codes de secours.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Create backup codes",
+            "message": "Create backup codes",
+            "translation": "Créer des codes de secours",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -3399,6 +3525,20 @@
             "message": "Dashboard",
             "translation": "Tableau de bord",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove SSO",
+            "message": "Remove SSO",
+            "translation": "Supprimer le SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "message": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
+            "translation": "Supprimer la connexion SSO de cette organisation ? Les utilisateurs connectés avec le SSO seront déconnectés et auront ensuite besoin d'un mot de passe ou d'un Passkey. Les mots de passe ainsi que les identifiants MCP et WebDAV fonctionneront aussi à nouveau pour les utilisateurs désactivés chez le fournisseur d'identité. Supprimez d'abord ces utilisateurs.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -3764,23 +3904,9 @@
             "fuzzy": true
         },
         {
-            "id": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
-            "message": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
-            "translation": "Exiger un Passkey dans cette organisation ? Les membres auront besoin d'un Passkey pour continuer, et les autres Sessions sans SSO seront déconnectées.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Disable passkey enforcement",
             "message": "Disable passkey enforcement",
             "translation": "Ne plus exiger de Passkey",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
-            "message": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
-            "translation": "Ne plus exiger de Passkey dans cette organisation ? Les membres pourront à nouveau utiliser un mot de passe si cela est autorisé.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -3994,47 +4120,9 @@
             "fuzzy": true
         },
         {
-            "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
-            "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
-            "translation": "Exiger le SSO pour cette organisation ? Les utilisateurs ne pourront plus se connecter avec un mot de passe et les autres Sessions sans SSO seront déconnectées. Les identifiants MCP et WebDAV des utilisateurs qui ne se sont pas connectés avec le SSO au cours des {CredentialConfirmationDays} derniers jours cesseront de fonctionner jusqu'à ce qu'ils le fassent. Les propriétaires pourront toujours utiliser un Passkey et conserveront leurs identifiants.",
-            "translatorComment": "Translated from English by Claude",
-            "placeholders": [
-                {
-                    "id": "CredentialConfirmationDays",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "sso.CredentialConfirmationDays"
-                }
-            ],
-            "fuzzy": true
-        },
-        {
             "id": "Make SSO optional",
             "message": "Make SSO optional",
             "translation": "Rendre le SSO facultatif",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
-            "message": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
-            "translation": "Rendre le SSO facultatif pour cette organisation ? Les utilisateurs qui ne se sont jamais connectés avec le SSO pourront à nouveau utiliser un mot de passe.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Remove SSO",
-            "message": "Remove SSO",
-            "translation": "Supprimer le SSO",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
-            "message": "Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
-            "translation": "Supprimer la connexion SSO de cette organisation ? Les utilisateurs connectés avec le SSO seront déconnectés et auront ensuite besoin d'un mot de passe ou d'un Passkey. Les mots de passe ainsi que les identifiants MCP et WebDAV fonctionneront aussi à nouveau pour les utilisateurs désactivés chez le fournisseur d'identité. Supprimez d'abord ces utilisateurs.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4115,13 +4203,6 @@
             "id": "Storage quota",
             "message": "Storage quota",
             "translation": "Quota de stockage",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Delete this passkey?",
-            "message": "Delete this passkey?",
-            "translation": "Supprimer ce Passkey ?",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4319,6 +4400,37 @@
             "fuzzy": true
         },
         {
+            "id": "Confirm",
+            "message": "Confirm",
+            "translation": "Confirmer",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "message": "Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last {CredentialConfirmationDays} days, until they do. Owners can still use a passkey and keep their credentials.",
+            "translation": "Exiger le SSO pour cette organisation ? Les utilisateurs ne pourront plus se connecter avec un mot de passe et les autres Sessions sans SSO seront déconnectées. Les identifiants MCP et WebDAV des utilisateurs qui ne se sont pas connectés avec le SSO au cours des {CredentialConfirmationDays} derniers jours cesseront de fonctionner jusqu'à ce qu'ils le fassent. Les propriétaires pourront toujours utiliser un Passkey et conserveront leurs identifiants.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "CredentialConfirmationDays",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "sso.CredentialConfirmationDays"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "message": "Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.",
+            "translation": "Rendre le SSO facultatif pour cette organisation ? Les utilisateurs qui ne se sont jamais connectés avec le SSO pourront à nouveau utiliser un mot de passe.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Please test the SSO connection first.",
             "message": "Please test the SSO connection first.",
             "translation": "Veuillez d'abord tester la connexion SSO.",
@@ -4393,6 +4505,27 @@
             "id": "SSO is now optional.",
             "message": "SSO is now optional.",
             "translation": "Le SSO est maintenant facultatif.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey enforcement",
+            "message": "Passkey enforcement",
+            "translation": "Passkey obligatoire",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "message": "Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+            "translation": "Exiger un Passkey dans cette organisation ? Les membres auront besoin d'un Passkey pour continuer, et les autres Sessions sans SSO seront déconnectées.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
+            "message": "Disable passkey enforcement for this organization? Members can use passwords again if allowed.",
+            "translation": "Ne plus exiger de Passkey dans cette organisation ? Les membres pourront à nouveau utiliser un mot de passe si cela est autorisé.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -4844,13 +4977,6 @@
             "id": "Original source preview is only available for HTML files.",
             "message": "Original source preview is only available for HTML files.",
             "translation": "L'aperçu de la source originale n'est disponible que pour les fichiers HTML.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Could not read file.",
-            "message": "Could not read file.",
-            "translation": "Impossible de lire le fichier.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -5423,6 +5549,20 @@
             "fuzzy": true
         },
         {
+            "id": "Reset SSO link",
+            "message": "Reset SSO link",
+            "translation": "Réinitialiser le lien SSO",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
+            "translation": "Réinitialiser le lien SSO de cet utilisateur ? Il sera déconnecté, puis de nouveau lié au moyen de son adresse e-mail lors de la prochaine connexion SSO. Si le SSO n'est pas exigé, son mot de passe et ses identifiants fonctionneront d'ici là.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "User not found.",
             "message": "User not found.",
             "translation": "Utilisateur introuvable.",
@@ -5475,20 +5615,6 @@
                     "expr": "usermodel.NewUser(userx).Name()"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "Reset SSO link",
-            "message": "Reset SSO link",
-            "translation": "Réinitialiser le lien SSO",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
-            "message": "Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
-            "translation": "Réinitialiser le lien SSO de cet utilisateur ? Il sera déconnecté, puis de nouveau lié au moyen de son adresse e-mail lors de la prochaine connexion SSO. Si le SSO n'est pas exigé, son mot de passe et ses identifiants fonctionneront d'ici là.",
-            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -5644,10 +5770,7 @@
             "fuzzy": true
         },
         {
-            "id": [
-                "title",
-                "Import file from URL"
-            ],
+            "id": "Import file from URL",
             "message": "Import file from URL",
             "translation": "Importer un fichier depuis une URL",
             "translatorComment": "Translated from English by Codex",
@@ -5665,6 +5788,13 @@
             "message": "Download and continue",
             "translation": "Télécharger et continuer",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Import file",
+            "message": "Import file",
+            "translation": "Importer un fichier",
+            "translatorComment": "Translated from English by OpenCode",
             "fuzzy": true
         },
         {
@@ -6818,6 +6948,27 @@
             "fuzzy": true
         },
         {
+            "id": "When you continue, confirm with your passkey.",
+            "message": "When you continue, confirm with your passkey.",
+            "translation": "Pour continuer, confirmez avec votre Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Use a backup code instead",
+            "message": "Use a backup code instead",
+            "translation": "Utiliser plutôt un code de secours",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup code",
+            "message": "Backup code",
+            "translation": "Code de secours",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "This organization is in maintenance mode. Some features may not work. Please contact your administrator.",
             "message": "This organization is in maintenance mode. Some features may not work. Please contact your administrator.",
             "translation": "Cette organisation est en mode maintenance. Certaines fonctionnalités peuvent ne pas fonctionner. Veuillez contacter votre administrateur.",
@@ -7053,13 +7204,6 @@
             "message": "Austria",
             "translation": "Autriche",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Backup code",
-            "message": "Backup code",
-            "translation": "Code de secours",
-            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -7386,13 +7530,6 @@
             "id": "Is name giving",
             "message": "Is name giving",
             "translation": "Utiliser la valeur dans le nom du fichier",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Is required",
-            "message": "Is required",
-            "translation": "Est obligatoire",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9207,9 +9344,9 @@
             "fuzzy": true
         },
         {
-            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
-            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.",
-            "translation": "Ces téléversements ont réussi il y a plus d'une heure, mais n'ont pas été déplacés vers leur emplacement final. Ils ne sont pas inclus dans les sauvegardes.",
+            "id": "These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.",
+            "message": "These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.",
+            "translation": "Ces téléversements ont réussi il y a plus d'une heure, mais n'ont pas été déplacés vers leur emplacement final. Sans objet temporaire, les téléchargements et les sauvegardes échouent.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9549,6 +9686,20 @@
             "fuzzy": true
         },
         {
+            "id": "Passkey confirmation was cancelled.",
+            "message": "Passkey confirmation was cancelled.",
+            "translation": "La confirmation avec Passkey a été annulée.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey confirmation failed. Please try again.",
+            "message": "Passkey confirmation failed. Please try again.",
+            "translation": "La confirmation avec Passkey a échoué. Veuillez réessayer.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Passkey registered.",
             "message": "Passkey registered.",
             "translation": "Passkey enregistré.",
@@ -9724,13 +9875,6 @@
             "fuzzy": true
         },
         {
-            "id": "Current password is invalid.",
-            "message": "Current password is invalid.",
-            "translation": "Le mot de passe actuel est invalide.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "New password must be different from current password.",
             "message": "New password must be different from current password.",
             "translation": "Le nouveau mot de passe doit être différent du mot de passe actuel.",
@@ -9787,13 +9931,6 @@
             "fuzzy": true
         },
         {
-            "id": "Passkey challenge is invalid or expired.",
-            "message": "Passkey challenge is invalid or expired.",
-            "translation": "La demande de vérification du Passkey est invalide ou a expiré.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Passkey registration failed.",
             "message": "Passkey registration failed.",
             "translation": "Échec de l'enregistrement du Passkey.",
@@ -9819,6 +9956,13 @@
             "message": "Account not found.",
             "translation": "Compte non trouvé.",
             "translatorComment": "Translated from English by Junie",
+            "fuzzy": true
+        },
+        {
+            "id": "Use «Regenerate backup codes» on your account page for your own account.",
+            "message": "Use «Regenerate backup codes» on your account page for your own account.",
+            "translation": "Pour votre propre compte, utilisez «Régénérer les codes de secours» sur la page de votre compte.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -9860,6 +10004,13 @@
             "id": "Could not initialize passkey service.",
             "message": "Could not initialize passkey service.",
             "translation": "Impossible d'initialiser le service Passkey.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey challenge is invalid or expired.",
+            "message": "Passkey challenge is invalid or expired.",
+            "translation": "La demande de vérification du Passkey est invalide ou a expiré.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -11418,6 +11569,23 @@
             "fuzzy": true
         },
         {
+            "id": "Your organization can create at most {Limit} users within 24 hours. Please try again later.",
+            "message": "Your organization can create at most {Limit} users within 24 hours. Please try again later.",
+            "translation": "Votre organisation peut créer au maximum {Limit} utilisateurs en 24 heures. Veuillez réessayer plus tard.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Limit",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "limit"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "message": "A user with this email address already exists, please contact support if you want to add this user anyway.",
             "translation": "Un utilisateur avec cette adresse e-mail existe déjà, veuillez contacter l'assistance si vous souhaitez tout de même ajouter cet utilisateur.",
@@ -12126,6 +12294,13 @@
             "message": "Could not verify storage limit.",
             "translation": "Impossible de vérifier la limite de stockage.",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "A file with this name already exists.",
+            "message": "A file with this name already exists.",
+            "translation": "Un fichier portant ce nom existe déjà.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -13004,6 +13179,13 @@
             "fuzzy": true
         },
         {
+            "id": "Filter by at most 32 file types, such as .pdf, or none for files without an extension.",
+            "message": "Filter by at most 32 file types, such as .pdf, or none for files without an extension.",
+            "translation": "Filtrez sur 32 types de fichiers au maximum, par exemple .pdf, ou none pour les fichiers sans extension.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Field filter text is too long.",
             "message": "Field filter text is too long.",
             "translation": "Le texte du filtre de champ est trop long.",
@@ -13028,13 +13210,6 @@
             "id": "Invalid base64 content.",
             "message": "Invalid base64 content.",
             "translation": "Contenu base64 invalide.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "A file with this name already exists.",
-            "message": "A file with this name already exists.",
-            "translation": "Un fichier portant ce nom existe déjà.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13157,6 +13332,13 @@
             "id": "The title can have up to 300 characters and the body up to 50000.",
             "message": "The title can have up to 300 characters and the body up to 50000.",
             "translation": "Le titre peut comporter jusqu'à 300 caractères et le texte jusqu'à 50000.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The message can have up to 50000 characters.",
+            "message": "The message can have up to 50000 characters.",
+            "translation": "Le message peut comporter jusqu'à 50000 caractères.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },

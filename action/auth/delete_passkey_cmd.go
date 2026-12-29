@@ -22,6 +22,7 @@ type DeletePasskeyCmd struct {
 	actions        *Actions
 	passkeyService *account2.PasskeyService
 	*actionx.Config
+	*autil.FormHelper[DeletePasskeyCmdData]
 }
 
 func NewDeletePasskeyCmd(
@@ -35,6 +36,14 @@ func NewDeletePasskeyCmd(
 		actions:        actions,
 		passkeyService: passkeyService,
 		Config:         config,
+		FormHelper: autil.NewFormHelperX[DeletePasskeyCmdData](
+			infra,
+			config,
+			wx.T("Delete passkey"),
+			wx.T("Delete"),
+		).SetDescription(func(*DeletePasskeyCmdData) *wx.Text {
+			return wx.T("Delete this passkey?")
+		}).SetExtraFields(IdentityConfirmationFields),
 	}
 }
 
@@ -87,7 +96,7 @@ func (qq *DeletePasskeyCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 		)
 	}
 
-	if err := EnsureRecentSignIn(req, mainCtx); err != nil {
+	if err := ConfirmIdentity(qq.infra, req, mainCtx); err != nil {
 		return err
 	}
 

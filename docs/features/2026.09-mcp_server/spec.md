@@ -53,6 +53,9 @@ are in the catalog; the more specific contracts below override its earlier explo
 | Library templates | `list_document_type_templates`, `import_document_types` |
 | Notes and history | `list_document_notes`, `get_document_note`, `create_document_note`, `edit_document_note`, `replace_document_note`, `delete_document_note` |
 | Filed organization | `rename_file`, `move_file` |
+| File types | `list_file_types`, `file_types` of `search_files` |
+| Transfer to another Inbox | `list_inbox_transfer_destinations`, `transfer_inbox_file` |
+| Trash | `list_trash`, `delete_file_permanently`, `empty_trash` |
 
 ### Connect and inspect
 
@@ -259,8 +262,9 @@ Results report public ID, final name/parent, and Inbox state after commit; confl
 6. A writable client can manage the same Tag/field/document-type configuration as the browser,
    including grouping, composition, attributes, and library import, without accessing another Space.
 
-Later catalog candidates include Trash, version merges/uploads, duplicate discovery,
-archive extraction, URL imports, large-file streaming transfers, and multi-Space grants.
+Later catalog candidates include moving files to the Trash, restoring them, version merges/uploads,
+duplicate discovery, archive extraction, URL imports, large-file streaming transfers, and
+multi-Space grants.
 
 [architecture]: ../../specs/20260918_mcp_server.md
 [catalog]: ../../specs/20260918_mcp_tool_catalog.md

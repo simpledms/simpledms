@@ -32,7 +32,7 @@ func NewClearTemporaryPasswordCmd(infra *common.Infra, actions *Actions) *ClearT
 			config,
 			widget.T("Clear temporary password"),
 			widget.T("Clear"),
-		),
+		).SetExtraFields(IdentityConfirmationFields),
 	}
 }
 
@@ -45,7 +45,10 @@ func (qq *ClearTemporaryPasswordCmd) Handler(rw httpx.ResponseWriter, req *httpx
 		return e.NewHTTPErrorf(http.StatusUnauthorized, "You must be signed in to change your password.")
 	}
 
-	if err := EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
+	if _, err := autil.FormData[ClearTemporaryPasswordCmdData](rw, req, ctx); err != nil {
+		return err
+	}
+	if err := ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
 		return err
 	}
 

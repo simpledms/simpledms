@@ -67,10 +67,10 @@ A second review of the changes found ten issues. Outcomes:
 ## Open items
 
 - A password change signs out browser sessions but keeps WebDAV and MCP credentials and
-  passkeys. An attacker with a stolen session can create such a credential and keep
-  access. These credentials are kept on purpose: they belong to scanners and
-  integrations, and are listed and revocable on the credential pages. Alternatives:
-  revoke them on password change, or require the current password to create them.
+  passkeys. These credentials are kept on purpose: they belong to scanners and
+  integrations, and are listed and revocable on the credential pages. Since December
+  2026, creating one needs the password or a passkey, so a stolen session alone cannot
+  create it, see [the ADR](../../adrs/2026.12-identity_confirmation_per_request.md).
 - Session tokens are stored unhashed in the main database, so a database copy allows
   session hijacking. Hashing them signs everyone out once when deployed.
 - Account enumeration: passkey-only accounts get a specific sign-in error, and unknown

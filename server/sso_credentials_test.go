@@ -218,9 +218,12 @@ func TestRequiringSSOPausesCredentialsOfUsersWhoNeverUsedIt(t *testing.T) {
 	ownerDevice := organization.newDevice("owner@example.com")
 
 	device.requireAccess(true)
-	settings := organization.browser.get(route.OrganizationSettings(organization.id)).Body.String()
-	if !strings.Contains(settings, "MCP and WebDAV credentials stop working") {
-		t.Fatal("expected the confirmation to announce the pause")
+	dialog := organization.command(
+		organization.harness.actions.Dashboard.ToggleSSORequirementCmd.FormEndpoint(),
+		url.Values{"IsRequired": {"true"}},
+	).Body.String()
+	if !strings.Contains(dialog, "MCP and WebDAV credentials stop working") {
+		t.Fatal("expected the dialog to announce the pause")
 	}
 	requireSSOStatus(t, organization.require("true"), http.StatusOK)
 	device.requireAccess(false)
@@ -367,7 +370,7 @@ func TestUsersOfOptionalSSOCannotGoBackToPasswords(t *testing.T) {
 	requireSSOStatus(t, organization.browser.post(
 		harness.actions.ManageTenantUsers.ResetSSOLinkCmd.Endpoint(),
 		route.ManageUsersOfTenant(organization.id),
-		url.Values{"UserID": {organization.userID("user@example.com")}},
+		organization.confirmed(url.Values{"UserID": {organization.userID("user@example.com")}}),
 	), http.StatusOK)
 	requirePassword("user@example.com", http.StatusOK)
 }

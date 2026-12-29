@@ -15,6 +15,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/space"
+	"github.com/simpledms/simpledms/util/cookiex"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -24,6 +25,8 @@ func TestCreateWebDAVCredentialCmdUsesAuthorizedTenantContext(t *testing.T) {
 	harness := newActionTestHarness(t)
 	const email = "webdav-settings-owner@example.com"
 	accountx, tenantx := signUpAccount(t, harness, email)
+	setAccountPasswordForTest(t, harness, accountx.ID, identityTestPassword)
+	accountx = harness.mainDB.ReadWriteConn.Account.GetX(t.Context(), accountx.ID)
 	tenantDB := initTenantDB(t, harness, tenantx)
 
 	var spacePublicID string
@@ -238,7 +241,7 @@ func createWebDAVCredential(
 		form.Set("SecretLength", invalidLength)
 		invalidErr := harness.actions.Dashboard.CreateWebDAVCredentialCmd.Handler(
 			httpx.NewResponseWriter(httptest.NewRecorder()),
-			httpx.NewRequest(newWebDAVCredentialRequest(
+			httpx.NewRequest(newConfirmedWebDAVCredentialRequest(
 				"/-/dashboard/create-webdav-credential-cmd",
 				form,
 			)),
@@ -251,7 +254,7 @@ func createWebDAVCredential(
 	}
 	form.Set("SecretLength", "20")
 	form.Set("CompatibilityMode", "true")
-	req := newWebDAVCredentialRequest("/-/dashboard/create-webdav-credential-cmd", form)
+	req := newConfirmedWebDAVCredentialRequest("/-/dashboard/create-webdav-credential-cmd", form)
 	rr := httptest.NewRecorder()
 
 	if err := harness.actions.Dashboard.CreateWebDAVCredentialCmd.Handler(
@@ -322,7 +325,7 @@ func editAndRejectDuplicateWebDAVCredential(
 	}
 
 	form.Set("Label", "Front desk scanner")
-	duplicateReq := newWebDAVCredentialRequest(
+	duplicateReq := newConfirmedWebDAVCredentialRequest(
 		"/-/dashboard/create-webdav-credential-cmd",
 		form,
 	)
@@ -351,7 +354,7 @@ func createArchiveAndRevokeWebDAVCredential(
 	form.Set("Destination", tenantx.PublicID.String()+":"+archiveSpacePublicID)
 	form.Del("SecretLength")
 	form.Del("CompatibilityMode")
-	archiveReq := newWebDAVCredentialRequest(
+	archiveReq := newConfirmedWebDAVCredentialRequest(
 		"/-/dashboard/create-webdav-credential-cmd",
 		form,
 	)
@@ -424,7 +427,7 @@ func rejectInvalidWebDAVCredentialDestinations(
 ) {
 	t.Helper()
 	form.Set("Destination", otherTenant.PublicID.String()+":"+otherSpacePublicID)
-	blockedReq := newWebDAVCredentialRequest(
+	blockedReq := newConfirmedWebDAVCredentialRequest(
 		"/-/dashboard/create-webdav-credential-cmd",
 		form,
 	)
@@ -442,7 +445,7 @@ func rejectInvalidWebDAVCredentialDestinations(
 	}
 
 	form.Set("Destination", "malformed")
-	malformedReq := newWebDAVCredentialRequest(
+	malformedReq := newConfirmedWebDAVCredentialRequest(
 		"/-/dashboard/create-webdav-credential-cmd",
 		form,
 	)
@@ -459,6 +462,14 @@ func rejectInvalidWebDAVCredentialDestinations(
 func newWebDAVCredentialRequest(path string, form url.Values) *http.Request {
 	req := httptest.NewRequest(http.MethodPost, path, strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	return req
+}
+
+// newConfirmedWebDAVCredentialRequest is for calls of a handler without the router. Only the limit
+// for wrong passwords uses the session.
+func newConfirmedWebDAVCredentialRequest(path string, form url.Values) *http.Request {
+	req := newWebDAVCredentialRequest(path, confirmedForm(form))
+	req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: "session"})
 	return req
 }
 

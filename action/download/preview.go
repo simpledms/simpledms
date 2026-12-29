@@ -1,12 +1,12 @@
 package download
 
 import (
-	"io"
 	"net/http"
 	"path/filepath"
 	"strconv"
 	"strings"
 
+	commonaction "github.com/simpledms/simpledms/action/common"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/enttenant"
@@ -66,22 +66,12 @@ func (qq *Preview) OriginalSourceHandler(
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Original source preview is only available for HTML files.")
 	}
 
-	openedFile, err := qq.infra.FileSystem().OpenFile(ctx, storedfilemodel.NewStoredFile(source))
-	if err != nil {
-		return err
-	}
-	defer func() {
-		_ = openedFile.Close()
-	}()
-
-	rw.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	rw.Header().Set("Content-Disposition", "inline")
-	httpx.SetDownloadSecurityHeaders(rw.Header(), "text/plain; charset=utf-8", true)
-	rw.WriteHeader(http.StatusOK)
-	if _, err := io.Copy(rw, openedFile); err != nil {
-		return e.NewHTTPErrorf(http.StatusInternalServerError, "Could not read file.")
-	}
-	return nil
+	storedFile := storedfilemodel.NewStoredFile(source)
+	return commonaction.StreamStoredFile(qq.infra, ctx, rw, storedFile, func(header http.Header) {
+		header.Set("Content-Type", "text/plain; charset=utf-8")
+		header.Set("Content-Disposition", "inline")
+		httpx.SetDownloadSecurityHeaders(header, "text/plain; charset=utf-8", true)
+	})
 }
 
 func (qq *Preview) streamPDF(
@@ -124,33 +114,23 @@ func (qq *Preview) streamPDF(
 		return e.NewHTTPErrorf(http.StatusNotFound, pdfPreviewUnavailableMessage)
 	}
 
-	openedFile, err := qq.infra.FileSystem().OpenFile(ctx, storedfilemodel.NewStoredFile(preview))
-	if err != nil {
-		return err
-	}
-	defer func() {
-		_ = openedFile.Close()
-	}()
-
 	filename := preview.Filename
 	if filename == "" {
 		filename = "preview.pdf"
 	}
-	rw.Header().Set("Content-Type", "application/pdf")
-	httpx.SetDownloadSecurityHeaders(rw.Header(), "application/pdf", !attachment)
-	if preview.Size > 0 {
-		rw.Header().Set("Content-Length", strconv.FormatInt(preview.Size, 10))
-	}
-	if attachment {
-		rw.Header().Set("Content-Disposition", httpx.AttachmentDisposition(filename))
-	} else {
-		rw.Header().Set("Content-Disposition", "inline")
-	}
-	rw.WriteHeader(http.StatusOK)
-	if _, err := io.Copy(rw, openedFile); err != nil {
-		return e.NewHTTPErrorf(http.StatusInternalServerError, "Could not read file.")
-	}
-	return nil
+	storedFile := storedfilemodel.NewStoredFile(preview)
+	return commonaction.StreamStoredFile(qq.infra, ctx, rw, storedFile, func(header http.Header) {
+		header.Set("Content-Type", "application/pdf")
+		httpx.SetDownloadSecurityHeaders(header, "application/pdf", !attachment)
+		if preview.Size > 0 {
+			header.Set("Content-Length", strconv.FormatInt(preview.Size, 10))
+		}
+		if attachment {
+			header.Set("Content-Disposition", httpx.AttachmentDisposition(filename))
+		} else {
+			header.Set("Content-Disposition", "inline")
+		}
+	})
 }
 
 func (qq *Preview) source(

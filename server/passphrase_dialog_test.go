@@ -6,7 +6,6 @@ import (
 	"net/url"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/util/actionx"
@@ -46,10 +45,10 @@ func TestPassphraseDialogMatchesWhetherPassphraseIsSet(t *testing.T) {
 		t.Fatalf("unexpected dialog without a passphrase: %s", dialog)
 	}
 
-	snackbar := post(cmd.Endpoint(), url.Values{
+	snackbar := post(cmd.Endpoint(), confirmedForm(url.Values{
 		"NewPassphrase":        {"application-passphrase"},
 		"ConfirmNewPassphrase": {"application-passphrase"},
-	})
+	}))
 	if !strings.Contains(snackbar, "Passphrase set.") {
 		t.Fatalf("unexpected confirmation: %s", snackbar)
 	}
@@ -61,27 +60,32 @@ func TestPassphraseDialogMatchesWhetherPassphraseIsSet(t *testing.T) {
 }
 
 // Somebody with the stolen session of an admin could make all files unreadable after a restart.
-func TestSettingTheFirstPassphraseNeedsARecentSignIn(t *testing.T) {
+func TestSettingTheFirstPassphraseNeedsProofOfIdentity(t *testing.T) {
 	h := newActionTestHarness(t)
 	admin, _ := signUpAccount(t, h, "admin@example.com")
+	setAccountPasswordForTest(t, h, admin.ID, identityTestPassword)
 	h.mainDB.ReadWriteConn.Account.UpdateOneID(admin.ID).SetRole(mainrole.Admin).ExecX(t.Context())
 	cmd := h.actions.Admin.ChangePassphraseCmd
 	browser := newSSOTestBrowser(t, h)
+	browser.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(t, h, admin.ID)
 	form := url.Values{
 		"NewPassphrase":        {"application-passphrase"},
 		"ConfirmNewPassphrase": {"application-passphrase"},
 	}
+	asksForPassword := func() bool {
+		dialog := browser.post(cmd.FormEndpoint(), "/", nil)
+		requireSSOStatus(t, dialog, http.StatusOK)
+		return strings.Contains(dialog.Body.String(), `name="IdentityConfirmation"`)
+	}
 
-	oldSession := createSessionSignedInAt(t, h, admin.ID, time.Now().Add(-time.Hour))
-	browser.cookies[cookiex.SessionCookieName()] = oldSession
-	requireSSOStatus(t, browser.post(cmd.FormEndpoint(), "/", nil), http.StatusForbidden)
+	if !asksForPassword() {
+		t.Error("the dialog for the first passphrase does not ask for the password")
+	}
 	requireSSOStatus(t, browser.post(cmd.Endpoint(), "/", form), http.StatusForbidden)
-
-	browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(t, h, admin.ID, time.Now())
-	requireSSOStatus(t, browser.post(cmd.FormEndpoint(), "/", nil), http.StatusOK)
-	requireSSOStatus(t, browser.post(cmd.Endpoint(), "/", form), http.StatusOK)
+	requireSSOStatus(t, browser.post(cmd.Endpoint(), "/", confirmedForm(form)), http.StatusOK)
 
 	// From now on, the current passphrase protects it.
-	browser.cookies[cookiex.SessionCookieName()] = oldSession
-	requireSSOStatus(t, browser.post(cmd.FormEndpoint(), "/", nil), http.StatusOK)
+	if asksForPassword() {
+		t.Error("the dialog asks for the password in addition to the current passphrase")
+	}
 }

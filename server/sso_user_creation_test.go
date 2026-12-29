@@ -114,6 +114,29 @@ func TestSSOCreatesUserOnlyAfterSuccessfulSignIn(t *testing.T) {
 	}
 }
 
+// The form for creating users limits names to 50 characters. A sign-in must not fail because of that.
+func TestSSOShortensLongNamesOfNewUsers(t *testing.T) {
+	organization := newSSOUserCreationTest(t)
+	const email = "long@example.com"
+	claims := ssoClaims("long-subject", email)
+	claims["given_name"], claims["family_name"] = strings.Repeat("ä", 51), strings.Repeat("ö", 50)
+
+	requireSSODashboard(t, newSSOTestBrowser(t, organization.harness).signIn(organization, claims))
+
+	users := organization.users(email)
+	if len(users) != 1 {
+		t.Fatalf("expected one user, got %d", len(users))
+	}
+	if userx := users[0]; userx.FirstName != strings.Repeat("ä", 50) ||
+		userx.LastName != strings.Repeat("ö", 50) {
+		t.Errorf("unexpected names: %q %q", userx.FirstName, userx.LastName)
+	}
+	// The limit of new users per day counts only those that an owner created.
+	if users[0].CreatedBy != 0 {
+		t.Errorf("user was created by %d, want nobody", users[0].CreatedBy)
+	}
+}
+
 func TestSSODoesNotCreateOtherUsers(t *testing.T) {
 	organization := newSSOUserCreationTest(t)
 	signIn := func(claims map[string]any) string {

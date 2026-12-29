@@ -17,6 +17,9 @@ tool annotations, and MCP connection/session IDs cannot substitute for that auth
 server rechecks it on calls; uploads also recheck before durable finalization. Revocation cannot
 be bypassed by a previously authenticated connection or a request-local cached role.
 
+An Inbox transfer is the only tool that affects another Space. It needs write access, follows the
+rules of the browser transfer, and gives the credential no access to the destination.
+
 First enforced in slice 01; write/finalization coverage in 02–04.
 
 ## M2 — External references do not expose or grant internal identity

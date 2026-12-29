@@ -9,32 +9,33 @@ import (
 )
 
 type PasskeyRecoveryCodesStore struct {
-	mu        sync.Mutex
-	entries   map[string]string
-	expiresAt map[string]time.Time
+	mu      sync.Mutex
+	entries map[string]PasskeyRecoveryCodes
 }
 
 func NewPasskeyRecoveryCodesStore() *PasskeyRecoveryCodesStore {
 	return &PasskeyRecoveryCodesStore{
-		entries:   make(map[string]string),
-		expiresAt: make(map[string]time.Time),
+		entries: make(map[string]PasskeyRecoveryCodes),
 	}
 }
 
-func (qq *PasskeyRecoveryCodesStore) Store(codes []string) string {
+func (qq *PasskeyRecoveryCodesStore) Store(accountName string, codes []string) string {
 	qq.mu.Lock()
 	defer qq.mu.Unlock()
 
 	qq.deleteExpiredLocked()
 
 	token := "recovery-codes-" + uuid.NewString()
-	qq.entries[token] = strings.Join(codes, "\n")
-	qq.expiresAt[token] = time.Now().Add(5 * time.Minute)
+	qq.entries[token] = PasskeyRecoveryCodes{
+		Text:        strings.Join(codes, "\n"),
+		AccountName: accountName,
+		expiresAt:   time.Now().Add(5 * time.Minute),
+	}
 
 	return token
 }
 
-func (qq *PasskeyRecoveryCodesStore) Consume(token string) (string, bool) {
+func (qq *PasskeyRecoveryCodesStore) Consume(token string) (PasskeyRecoveryCodes, bool) {
 	qq.mu.Lock()
 	defer qq.mu.Unlock()
 
@@ -42,20 +43,14 @@ func (qq *PasskeyRecoveryCodesStore) Consume(token string) (string, bool) {
 
 	normalizedToken := strings.TrimSpace(token)
 	entry, ok := qq.entries[normalizedToken]
-	if !ok {
-		return "", false
-	}
-
 	delete(qq.entries, normalizedToken)
-	delete(qq.expiresAt, normalizedToken)
-	return entry, true
+	return entry, ok
 }
 
 func (qq *PasskeyRecoveryCodesStore) deleteExpiredLocked() {
 	now := time.Now()
-	for token, expiresAt := range qq.expiresAt {
-		if expiresAt.Before(now) {
-			delete(qq.expiresAt, token)
+	for token, entry := range qq.entries {
+		if entry.expiresAt.Before(now) {
 			delete(qq.entries, token)
 		}
 	}

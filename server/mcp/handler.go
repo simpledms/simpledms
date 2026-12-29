@@ -40,6 +40,8 @@ func NewHandler(config Config) *Handler {
 	metadata := newMetadataTools()
 	notes := newNoteTools()
 	classification := newClassificationTools()
+	trash := newTrashTools(config.Infra)
+	transfers := newTransferTools()
 	server := sdk.NewServer(&sdk.Implementation{
 		Name:    "SimpleDMS",
 		Version: "1",
@@ -88,13 +90,13 @@ func NewHandler(config Config) *Handler {
 		classification.clearDocumentType,
 	)
 	registerRead(
-		server, handler, "list_directory", "List one filing directory.", documents.listDirectory,
+		server, handler, "list_directory", "List one filing directory. Requires folder mode.", documents.listDirectory,
 	)
 	registerWrite(
-		server, handler, "create_directory", "Create a filing directory.", documents.createDirectory,
+		server, handler, "create_directory", "Create a filing directory. Requires folder mode.", documents.createDirectory,
 	)
 	registerWrite(
-		server, handler, "file_inbox_document", "File one Inbox document.",
+		server, handler, "file_inbox_document", "File one Inbox document. Requires folder mode.",
 		documents.fileInboxDocument,
 	)
 	registerWrite(
@@ -103,6 +105,37 @@ func NewHandler(config Config) *Handler {
 	)
 	registerRead(
 		server, handler, "search_files", "Search or list filed documents.", documents.searchFiles,
+	)
+	registerRead(
+		server, handler, "list_file_types",
+		"List the filename extensions of the files in the Space, for the file_types filter of search_files.",
+		documents.listFileTypes,
+	)
+	registerRead(
+		server, handler, "list_inbox_transfer_destinations",
+		"List the Spaces whose Inbox can receive a file from this Inbox. Requires a credential that can write.",
+		transfers.listInboxTransferDestinations,
+	)
+	registerWrite(
+		server, handler, "transfer_inbox_file",
+		"Move a file from this Inbox to the Inbox of another Space. Versions and notes are kept. "+
+			"The document type, Tags, and field values are removed. "+
+			"This credential loses access to the file and cannot move it back.",
+		transfers.transferInboxFile,
+	)
+	registerRead(
+		server, handler, "list_trash", "List the files in the Trash, last deleted first.", trash.listTrash,
+	)
+	registerWrite(
+		server, handler, "delete_file_permanently",
+		"Delete a file in the Trash with all its versions, Tags, field values, and notes. "+
+			"This cannot be undone.",
+		trash.deleteFilePermanently,
+	)
+	registerWrite(
+		server, handler, "empty_trash",
+		"Delete all files in the Trash of the Space permanently. This cannot be undone.",
+		trash.emptyTrash,
 	)
 	registerMetadataWrite(server, handler, "create_tag", "Create a Tag.", metadata.createTag)
 	registerMetadataWrite(server, handler, "edit_tag", "Rename a Tag.", metadata.editTag)
@@ -198,7 +231,7 @@ func NewHandler(config Config) *Handler {
 		server, handler, "rename_file", "Rename a filed document or directory.", documents.renameFile,
 	)
 	registerWrite(
-		server, handler, "move_file", "Move a filed document or directory.", documents.moveFile,
+		server, handler, "move_file", "Move a filed document or directory. Requires folder mode.", documents.moveFile,
 	)
 	handler.transport = sdk.NewStreamableHTTPHandler(func(*http.Request) *sdk.Server {
 		return server
@@ -383,7 +416,7 @@ func registerTool[I, O any](
 		}
 		execute := func(sc *ctxx.SpaceContext, cred *entmain.MCPCredential) error {
 			if !isReadOnly && cred.IsReadOnly {
-				return e.NewHTTPErrorf(http.StatusForbidden, "MCP credential cannot write.")
+				return newReadOnlyCredentialError()
 			}
 			var err error
 			output, err = fn(ctx, sc, cred, input)
@@ -396,6 +429,10 @@ func registerTool[I, O any](
 		}
 		return nil, output, nil
 	})
+}
+
+func newReadOnlyCredentialError() error {
+	return e.NewHTTPErrorf(http.StatusForbidden, "MCP credential cannot write.")
 }
 
 // isAdditiveTool reports whether a write tool only adds something. Clients may ask for

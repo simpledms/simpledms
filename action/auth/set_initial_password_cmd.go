@@ -25,17 +25,18 @@ type SetInitialPasswordCmd struct {
 
 func NewSetInitialPasswordCmd(infra *common.Infra, actions *Actions) *SetInitialPasswordCmd {
 	config := actionx.NewConfig(actions.Route("set-initial-password-cmd"), false)
-	return &SetInitialPasswordCmd{
+	cmd := &SetInitialPasswordCmd{
 		infra:   infra,
 		actions: actions,
 		Config:  config,
-		FormHelper: autil.NewFormHelperX[SetInitialPasswordCmdData](
-			infra,
-			config,
-			widget.T("Set password"),
-			widget.T("Set password"),
-		),
 	}
+	cmd.FormHelper = autil.NewFormHelperX[SetInitialPasswordCmdData](
+		infra,
+		config,
+		widget.T("Set password"),
+		widget.T("Set password"),
+	).SetExtraFields(cmd.confirmationFields)
+	return cmd
 }
 
 func (qq *SetInitialPasswordCmd) Data(newPassword, confirmPassword string) *SetInitialPasswordCmdData {
@@ -43,17 +44,6 @@ func (qq *SetInitialPasswordCmd) Data(newPassword, confirmPassword string) *SetI
 		NewPassword:     newPassword,
 		ConfirmPassword: confirmPassword,
 	}
-}
-
-func (qq *SetInitialPasswordCmd) FormHandler(
-	rw httpx.ResponseWriter,
-	req *httpx.Request,
-	ctx ctxx.Context,
-) error {
-	if err := qq.ensureRecentSignIn(req, ctx.MainCtx()); err != nil {
-		return err
-	}
-	return qq.FormHelper.FormHandler(rw, req, ctx)
 }
 
 func (qq *SetInitialPasswordCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
@@ -79,8 +69,14 @@ func (qq *SetInitialPasswordCmd) Handler(rw httpx.ResponseWriter, req *httpx.Req
 	if err != nil {
 		return err
 	}
-	if err := qq.ensureRecentSignIn(req, ctx.MainCtx()); err != nil {
+	needsConfirmation, err := qq.needsConfirmation(req, ctx.MainCtx())
+	if err != nil {
 		return err
+	}
+	if needsConfirmation {
+		if err := ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
+			return err
+		}
 	}
 	sessionValue, err := currentSessionValue(req)
 	if err != nil {
@@ -105,18 +101,36 @@ func (qq *SetInitialPasswordCmd) Handler(rw httpx.ResponseWriter, req *httpx.Req
 	return nil
 }
 
-// ensureRecentSignIn exempts users who could not sign in again, because their temporary password
-// expired, SimpleDMS cannot mail them a new one, and they use neither SSO nor a passkey.
-func (qq *SetInitialPasswordCmd) ensureRecentSignIn(
+func (qq *SetInitialPasswordCmd) confirmationFields(
+	req *httpx.Request,
+	ctx ctxx.Context,
+) ([]widget.IWidget, error) {
+	if !ctx.IsMainCtx() {
+		return nil, newSignInRequiredError()
+	}
+	needsConfirmation, err := qq.needsConfirmation(req, ctx.MainCtx())
+	if err != nil || !needsConfirmation {
+		return nil, err
+	}
+	return IdentityConfirmationFields(req, ctx)
+}
+
+// needsConfirmation spares users who have just signed in with the temporary password from typing it
+// again. It exempts users who have no proof and could not sign in again, because their temporary
+// password expired, SimpleDMS cannot mail them a new one, and they use neither SSO nor a passkey.
+func (qq *SetInitialPasswordCmd) needsConfirmation(
 	req *httpx.Request,
 	ctx *ctxx.MainContext,
-) error {
-	canSignInAgain := ctx.IsSSOSession ||
+) (bool, error) {
+	hasProof := ctx.IsSSOSession ||
 		ctx.Account.PasskeyLoginEnabled ||
-		account.NewAccount(ctx.Account).HasTemporaryPassword() ||
-		qq.infra.SystemConfig().CanSendMails()
-	if !canSignInAgain {
-		return nil
+		account.NewAccount(ctx.Account).HasTemporaryPassword()
+	if !hasProof {
+		if !qq.infra.SystemConfig().CanSendMails() {
+			return false, nil
+		}
+		return false, ensureRecentSignIn(req, ctx)
 	}
-	return EnsureRecentSignIn(req, ctx)
+	isRecent, err := isRecentSignIn(req, ctx)
+	return !isRecent, err
 }

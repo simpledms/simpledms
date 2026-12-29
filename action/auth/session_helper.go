@@ -3,12 +3,10 @@ package auth
 import (
 	"log"
 	"net/http"
-	"time"
 
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
-	"github.com/simpledms/simpledms/db/entmain/session"
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/mailer"
@@ -19,10 +17,6 @@ import (
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
-
-// recentSignInWindow leaves time to register a passkey after signing in for it. The message of
-// EnsureRecentSignIn names it.
-const recentSignInWindow = 15 * time.Minute
 
 // CreateSSOSession signs in an account its organization's provider authenticated.
 func CreateSSOSession(
@@ -106,49 +100,6 @@ func currentSessionValue(req *httpx.Request) (string, error) {
 		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Invalid session cookie.")
 	}
 	return cookie.Value, nil
-}
-
-// ensureRecentSignInForPasskeys exempts accounts without backup codes. Whoever lost their passkey
-// and used the last code could not sign in again.
-func ensureRecentSignInForPasskeys(req *httpx.Request, ctx *ctxx.MainContext) error {
-	if ctx.Account.PasskeyLoginEnabled && len(ctx.Account.PasskeyRecoveryCodeHashes) == 0 {
-		return nil
-	}
-	return EnsureRecentSignIn(req, ctx)
-}
-
-// EnsureRecentSignIn keeps somebody with a stolen session from adding a way to sign in. With a
-// passkey, for example, they would sign the owner of the account out and turn the password off.
-func EnsureRecentSignIn(req *httpx.Request, ctx *ctxx.MainContext) error {
-	sessionValue, err := currentSessionValue(req)
-	if err != nil {
-		return err
-	}
-	isRecent, err := ctx.MainTx.Session.Query().
-		Where(
-			session.Value(sessionmodel.HashValue(sessionValue)),
-			session.AccountID(ctx.Account.ID),
-			session.CreatedAtGT(time.Now().Add(-recentSignInWindow)),
-		).
-		Exist(ctx)
-	if err != nil {
-		log.Println(err)
-		return err
-	}
-	if !isRecent && ctx.Account.PasskeyLoginEnabled {
-		// This can be the last session of somebody who lost the passkey and the backup codes.
-		return e.NewHTTPErrorf(
-			http.StatusForbidden,
-			"This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
-		)
-	}
-	if !isRecent {
-		return e.NewHTTPErrorf(
-			http.StatusForbidden,
-			"Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
-		)
-	}
-	return nil
 }
 
 // finishSignInMethodChange signs out the other sessions, so that a stolen one does not survive the

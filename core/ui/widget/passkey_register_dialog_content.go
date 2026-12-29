@@ -4,7 +4,8 @@ package widget
 type PasskeyRegisterDialogContent struct {
 	Widget[PasskeyRegisterDialogContent]
 
-	DialogID string
+	DialogID           string
+	ConfirmationFields []IWidget
 }
 
 func (qq *PasskeyRegisterDialogContent) NameFieldName() string {
@@ -24,17 +25,25 @@ func (qq *PasskeyRegisterDialogContent) ErrorID() string {
 }
 
 func (qq *PasskeyRegisterDialogContent) Form() *Form {
+	children := []IWidget{
+		qq.DescriptionParagraph(),
+		qq.NameField(),
+	}
+	children = append(children, qq.ConfirmationFields...)
+	children = append(
+		children,
+		qq.PasswordDisabledNoticeParagraph(),
+		qq.RecoveryCodesNoticeParagraph(),
+		qq.ErrorParagraph(),
+	)
 	return &Form{
 		Widget: Widget[Form]{
 			ID: qq.FormID(),
 		},
-		Children: []IWidget{
-			qq.DescriptionParagraph(),
-			qq.NameField(),
-			qq.PasswordDisabledNoticeParagraph(),
-			qq.RecoveryCodesNoticeParagraph(),
-			qq.ErrorParagraph(),
-		},
+		// The script of the template submits the form. Boosted, it would also load the page behind the
+		// dialog, which closes the dialog before the user reads an error.
+		HTMXAttrs: HTMXAttrs{HxBoost: "false"},
+		Children:  children,
 	}
 }
 
@@ -97,6 +106,7 @@ func (qq *PasskeyRegisterDialogContent) NameField() *TextField {
 		Label:        qq.NameLabel(),
 		Name:         qq.NameFieldName(),
 		Type:         "text",
+		Autocomplete: "off",
 		HasAutofocus: true,
 	}
 }

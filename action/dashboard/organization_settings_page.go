@@ -243,28 +243,20 @@ func (qq *OrganizationSettingsPage) passkeyEnforcementBtn(
 	}
 
 	buttonLabel := widget.T("Enable passkey enforcement")
-	confirmText := widget.T(
-		"Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
-	)
 	if tenantx.PasskeyAuthEnforced {
 		buttonLabel = widget.T("Disable passkey enforcement")
-		confirmText = widget.T("Disable passkey enforcement for this organization? Members can use passwords again if allowed.")
 	}
 
 	return &widget.Button{
 		Label:     buttonLabel,
 		StyleType: widget.ButtonStyleTypeOutlined,
-		HTMXAttrs: widget.HTMXAttrs{
-			HxPost: qq.actions.ToggleTenantPasskeyEnforcementCmd.Endpoint(),
-			HxVals: util.JSON(
-				qq.actions.ToggleTenantPasskeyEnforcementCmd.Data(
-					tenantx.PublicID.String(),
-					!tenantx.PasskeyAuthEnforced,
-				),
+		HTMXAttrs: qq.actions.ToggleTenantPasskeyEnforcementCmd.ModalLinkAttrs(
+			qq.actions.ToggleTenantPasskeyEnforcementCmd.Data(
+				tenantx.PublicID.String(),
+				!tenantx.PasskeyAuthEnforced,
 			),
-			HxConfirm: confirmText.String(ctx),
-			HxSwap:    "none",
-		},
+			"",
+		),
 	}, true
 }
 
@@ -476,23 +468,16 @@ func (qq *OrganizationSettingsPage) saveSSOConnectionBtn(label *widget.Text, iss
 
 func (qq *OrganizationSettingsPage) toggleSSORequirementBtn(ctx ctxx.Context, isRequired bool) *widget.Button {
 	label := widget.T("Require SSO")
-	confirmText := widget.Tf(
-		"Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last %d days, until they do. Owners can still use a passkey and keep their credentials.",
-		sso.CredentialConfirmationDays,
-	)
 	if isRequired {
 		label = widget.T("Make SSO optional")
-		confirmText = widget.T("Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.")
 	}
 	return &widget.Button{
 		Label:     label,
 		StyleType: widget.ButtonStyleTypeOutlined,
-		HTMXAttrs: widget.HTMXAttrs{
-			HxPost:    qq.actions.ToggleSSORequirementCmd.Endpoint(),
-			HxVals:    util.JSON(qq.actions.ToggleSSORequirementCmd.Data(!isRequired)),
-			HxConfirm: confirmText.String(ctx),
-			HxSwap:    "none",
-		},
+		HTMXAttrs: qq.actions.ToggleSSORequirementCmd.ModalLinkAttrs(
+			qq.actions.ToggleSSORequirementCmd.Data(!isRequired),
+			"",
+		),
 	}
 }
 
@@ -500,14 +485,10 @@ func (qq *OrganizationSettingsPage) deleteSSOConnectionBtn(ctx ctxx.Context) *wi
 	return &widget.Button{
 		Label:     widget.T("Remove SSO"),
 		StyleType: widget.ButtonStyleTypeOutlined,
-		HTMXAttrs: widget.HTMXAttrs{
-			HxPost: qq.actions.DeleteSSOConnectionCmd.Endpoint(),
-			HxVals: util.JSON(qq.actions.DeleteSSOConnectionCmd.Data()),
-			HxConfirm: widget.T(
-				"Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.",
-			).String(ctx),
-			HxSwap: "none",
-		},
+		HTMXAttrs: qq.actions.DeleteSSOConnectionCmd.ModalLinkAttrs(
+			qq.actions.DeleteSSOConnectionCmd.Data(),
+			"",
+		),
 	}
 }
 

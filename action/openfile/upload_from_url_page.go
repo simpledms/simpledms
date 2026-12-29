@@ -55,9 +55,7 @@ func (qq *UploadFromURLPage) Handler(rw httpx.ResponseWriter, req *httpx.Request
 	permissionID := ""
 	fileName := ""
 	filePath := ""
-	title := "Import file from URL"
 	if source == temporaryfilemodel.OpenCloudURLSource {
-		title = "Import file"
 		callbackOrigin, err = qq.uploadFromURLService.ValidateOpenCloudCallbackOrigin(state.CallbackOrigin)
 		if err != nil {
 			return err
@@ -84,9 +82,18 @@ func (qq *UploadFromURLPage) Handler(rw httpx.ResponseWriter, req *httpx.Request
 		req,
 		ctx,
 		qq.infra,
-		title,
+		pageTitle(source),
 		qq.Widget(ctx, normalizedURL, source, callbackOrigin, permissionID, fileName, filePath),
 	)
+}
+
+// pageTitle returns constants, because gotext would merge the translations of texts that are
+// assigned to the same variable.
+func pageTitle(source string) string {
+	if source == temporaryfilemodel.OpenCloudURLSource {
+		return "Import file"
+	}
+	return "Import file from URL"
 }
 
 func (qq *UploadFromURLPage) Widget(

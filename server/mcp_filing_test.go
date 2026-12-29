@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
@@ -340,6 +341,39 @@ func TestMCPMarkInboxFileDoneInNonFolderSpace(t *testing.T) {
 	}
 	assertMCPToolError(t, client, "mark_inbox_file_done", map[string]any{"file_id": fixture.fileID})
 	assertMCPToolError(t, client, "mark_inbox_file_done", map[string]any{"file_id": foreign.fileID})
+}
+
+// Names need not be unique in the Inbox, only among filed documents.
+func TestMCPMarkInboxFileDoneReportsTakenName(t *testing.T) {
+	h := newActionTestHarness(t)
+	fixture := newMCPFixtureWithWrites(t, h, "done-taken-name")
+	server := httptest.NewServer(h.router)
+	t.Cleanup(server.Close)
+	client := fixture.connect(t, server.URL+"/mcp")
+
+	if err := withTenantContext(t, h, fixture.account, fixture.tenant, fixture.db, func(
+		_ *entmain.Tx, _ *enttenant.Tx, tc *ctxx.TenantContext,
+	) error {
+		sc := ctxx.NewSpaceContext(tc, tc.TTx.Space.Query().Where(
+			space.PublicID(entx.NewCIText(fixture.spaceID)),
+		).OnlyX(tc))
+		inboxFile := sc.TTx.File.Query().Where(file.PublicID(entx.NewCIText(fixture.fileID))).OnlyX(sc)
+		return sc.TTx.File.Create().
+			SetName(inboxFile.Name).
+			SetSource(inboxFile.Source).
+			SetSpaceID(inboxFile.SpaceID).
+			SetParentID(inboxFile.ParentID).
+			SetIsDirectory(false).
+			SetIndexedAt(time.Now()).
+			Exec(sc)
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	assertMCPToolErrorCode(
+		t, client, "mark_inbox_file_done", map[string]any{"file_id": fixture.fileID},
+		"conflict", "A file with this name already exists.",
+	)
 }
 
 func fixtureFileID(t *testing.T, fixture *mcpFixture) string {

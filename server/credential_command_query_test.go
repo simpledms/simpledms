@@ -33,10 +33,10 @@ func TestCreateMCPCredentialReturnsSecretAndInvalidatesListForSeparateQuery(t *t
 		t.Fatal(err)
 	}
 
-	created := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), url.Values{
+	created := f.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), confirmedForm(url.Values{
 		"Label":       {"Archive client"},
 		"Destination": {f.tenant.PublicID.String() + ":" + destinationSpaceID},
-	})
+	}))
 	body := created.Body.String()
 	if created.Code != http.StatusOK || !strings.Contains(body, "Copy the token now") ||
 		strings.Count(body, "<dialog") != 1 {
@@ -93,11 +93,12 @@ func TestCreateWebDAVCredentialInvalidatesAndQueriesSelectedDestination(t *testi
 	}
 	session := createSessionForAccountForRulesTest(t, h, accountx.ID)
 	commandPath := h.actions.Dashboard.CreateWebDAVCredentialCmd.Endpoint()
-	command := newWebDAVCredentialRequest(commandPath, url.Values{
+	setAccountPasswordForTest(t, h, accountx.ID, identityTestPassword)
+	command := newWebDAVCredentialRequest(commandPath, confirmedForm(url.Values{
 		"Destination":      {tenantx.PublicID.String() + ":" + destinationSpaceID},
 		"Label":            {"Archive scanner"},
 		"CanUploadToInbox": {"true"},
-	})
+	}))
 	command.Header.Set("HX-Request", "true")
 	command.Header.Set("HX-Current-URL", "/dashboard/webdav-credentials/")
 	command.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: session})

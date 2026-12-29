@@ -4,7 +4,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
+	"sync/atomic"
 
 	"golang.org/x/net/webdav"
 )
@@ -18,9 +20,21 @@ type webDAVReadFile struct {
 	reader         io.ReadCloser
 	position       int64
 	streamPosition int64
+	// hasReadError is atomic because http.ServeContent reads several ranges in a goroutine
+	hasReadError atomic.Bool
 }
 
+// Read remembers errors, because http.ServeContent does not report them.
 func (qq *webDAVReadFile) Read(p []byte) (int, error) {
+	n, err := qq.read(p)
+	if err != nil && !errors.Is(err, io.EOF) {
+		log.Println(err)
+		qq.hasReadError.Store(true)
+	}
+	return n, err
+}
+
+func (qq *webDAVReadFile) read(p []byte) (int, error) {
 	if qq.position >= qq.info.size {
 		return 0, io.EOF
 	}

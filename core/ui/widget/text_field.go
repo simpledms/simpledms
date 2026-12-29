@@ -13,6 +13,7 @@ type TextField struct {
 	Step         string
 	Min          string
 	Max          string
+	Autocomplete string
 	IsRequired   bool
 	IsDisabled   bool
 	HasAutofocus bool

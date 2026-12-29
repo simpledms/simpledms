@@ -50,6 +50,11 @@ async function signInAttempt(page: Page, attempt: number): Promise<void> {
 	return signInAttempt(page, attempt + 1);
 }
 
+// confirmIdentity types the password that sensitive commands ask for in their dialog.
+export async function confirmIdentity(dialog: Locator, password = loginPassword) {
+	await dialog.locator('input[type=password][name="IdentityConfirmation"]').fill(password);
+}
+
 export async function goToSpaces(page: Page) {
 	// The dashboard is the organization's page, which lists its Spaces.
 	await page.goto("/dashboard/");

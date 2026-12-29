@@ -73,6 +73,7 @@
 					{{ if .Step }}step="{{ .Step }}"{{ end }}
 					{{ if .Min }}min="{{ .Min }}"{{ end }}
 					{{ if .Max }}max="{{ .Max }}"{{ end }}
+					{{ if .Autocomplete }}autocomplete="{{ .Autocomplete }}"{{ end }}
 			/>
 			{{- if eq .Type "file" }}
 				<input type="text" class="body-lg text-on-surface placeholder-on-surface-variant

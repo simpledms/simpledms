@@ -48,15 +48,18 @@ func (qq *ChangePassphraseCmd) FormHandler(
 		return err
 	}
 
-	if err := qq.ensureRecentSignIn(req, ctx); err != nil {
-		return err
-	}
-
 	title := widget.T("Set passphrase")
-	var fields widget.IWidget = widget.NewFormFields(ctx, &SetPassphraseFormData{})
+	var fields []widget.IWidget
 	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
 		title = widget.T("Change passphrase")
-		fields = widget.NewFormFields(ctx, qq.Data())
+		fields = append(fields, widget.NewFormFields(ctx, qq.Data()))
+	} else {
+		confirmationFields, err := auth.IdentityConfirmationFields(req, ctx)
+		if err != nil {
+			return err
+		}
+		fields = append(fields, widget.NewFormFields(ctx, &SetPassphraseFormData{}))
+		fields = append(fields, confirmationFields...)
 	}
 
 	form := &widget.Form{
@@ -64,13 +67,12 @@ func (qq *ChangePassphraseCmd) FormHandler(
 			HxPost: qq.Endpoint(),
 			HxSwap: "none",
 		},
-		Children: []widget.IWidget{
+		Children: append([]widget.IWidget{
 			widget.Tf(
 				"After every restart, the app stays locked until someone enters the passphrase at %s. Without the passphrase, all files are lost.",
 				qq.infra.SystemConfig().AbsoluteURL("/?unlock"),
 			).SetWrap(),
-			fields,
-		},
+		}, fields...),
 	}
 	return qq.infra.Renderer().Render(rw, ctx, autil.WrapWidget(
 		title,
@@ -86,16 +88,18 @@ func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 		return err
 	}
 
-	if err := qq.ensureRecentSignIn(req, ctx); err != nil {
-		return err
-	}
-
 	data, err := autil.FormData[ChangePassphraseCmdData](rw, req, ctx)
 	if err != nil {
 		return err
 	}
 
 	hadPassphrase := qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase()
+	if !hadPassphrase {
+		// Later, the current passphrase protects it from somebody with a stolen session.
+		if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
+			return err
+		}
+	}
 	err = qq.infra.SystemConfig().ChangePassphrase(
 		ctx,
 		data.CurrentPassphrase,
@@ -115,15 +119,6 @@ func (qq *ChangePassphraseCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 	rw.AddRenderables(widget.NewSnackbarf("Passphrase set."))
 
 	return nil
-}
-
-// ensureRecentSignIn keeps somebody with a stolen session from setting the first passphrase. Later,
-// the current one protects it.
-func (qq *ChangePassphraseCmd) ensureRecentSignIn(req *httpx.Request, ctx ctxx.Context) error {
-	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
-		return nil
-	}
-	return auth.EnsureRecentSignIn(req, ctx.MainCtx())
 }
 
 func (qq *ChangePassphraseCmd) requireAdmin(ctx ctxx.Context) error {

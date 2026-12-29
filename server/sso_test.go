@@ -43,6 +43,8 @@ type ssoTestOrganization struct {
 	id       string
 	owner    *entmain.Account
 	browser  *ssoTestBrowser
+	// nilableOwnerDevice is nil until enableOwnerPasskey.
+	nilableOwnerDevice *passkeyTestDevice
 }
 
 // ssoTestBrowser keeps cookies between requests.
@@ -77,6 +79,7 @@ func newSSOTestOrganization(t *testing.T, harness *actionTestHarness, ownerEmail
 	t.Helper()
 	owner, tenantx := signUpAccount(t, harness, ownerEmail)
 	initTenantDB(t, harness, tenantx)
+	setAccountPasswordForTest(t, harness, owner.ID, identityTestPassword)
 	browser := newSSOTestBrowser(t, harness)
 	browser.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(t, harness, owner.ID)
 	return &ssoTestOrganization{
@@ -154,7 +157,16 @@ func (qq *ssoTestBrowser) requireSignedOut() {
 
 func (qq *ssoTestOrganization) command(endpoint string, form url.Values) *httptest.ResponseRecorder {
 	qq.browser.t.Helper()
-	return qq.browser.post(endpoint, route.OrganizationSettings(qq.id), form)
+	return qq.browser.post(endpoint, route.OrganizationSettings(qq.id), qq.confirmed(form))
+}
+
+// confirmed adds the passkey or the password of the owner. SSO sessions ignore it.
+func (qq *ssoTestOrganization) confirmed(form url.Values) url.Values {
+	qq.browser.t.Helper()
+	if qq.nilableOwnerDevice != nil {
+		return confirmedFormWith(form, qq.nilableOwnerDevice.identityConfirmation())
+	}
+	return confirmedForm(form)
 }
 
 func (qq *ssoTestOrganization) save(issuer, clientID, clientSecret string) *httptest.ResponseRecorder {
@@ -187,9 +199,7 @@ func (qq *ssoTestOrganization) require(isRequired string) *httptest.ResponseReco
 }
 
 func (qq *ssoTestOrganization) enableOwnerPasskey() {
-	qq.harness.mainDB.ReadWriteConn.Account.UpdateOneID(qq.owner.ID).
-		SetPasskeyLoginEnabled(true).
-		ExecX(context.Background())
+	qq.nilableOwnerDevice = storedPasskeyTestDevice(qq.browser.t, qq.harness, qq.owner.ID)
 }
 
 func (qq *ssoTestOrganization) connection() *entmain.SSOConnection {
@@ -1314,6 +1324,7 @@ func TestRequiringSSONeedsTestedConnectionAndOwnerPasskey(t *testing.T) {
 	harness.mainDB.ReadWriteConn.Account.UpdateOneID(organization.owner.ID).
 		SetPasskeyLoginEnabled(false).
 		ExecX(context.Background())
+	organization.nilableOwnerDevice = nil
 	requireSSOStatus(t, organization.require("true"), http.StatusBadRequest)
 
 	organization.enableOwnerPasskey()
@@ -1368,6 +1379,7 @@ func TestRequiredSSOBlocksOtherSignInMethodsExceptForOwners(t *testing.T) {
 
 	// Passwords, also of owners, no longer work. Passkey accounts cannot use them anyway.
 	harness.mainDB.ReadWriteConn.Account.Update().SetPasskeyLoginEnabled(false).ExecX(ctx)
+	organization.nilableOwnerDevice = nil
 	passwordSignIn := func(email string) (*ssoTestBrowser, *httptest.ResponseRecorder) {
 		browser := newSSOTestBrowser(t, harness)
 		return browser, browser.post("/-/auth/sign-in-cmd", "/", url.Values{
@@ -1397,12 +1409,12 @@ func TestFormerOwnerKeepsOnlySSOSessions(t *testing.T) {
 		requireSSOStatus(t, organization.browser.post(
 			harness.actions.ManageTenantUsers.EditUserCmd.Endpoint(),
 			route.ManageUsersOfTenant(organization.id),
-			url.Values{
+			organization.confirmed(url.Values{
 				"UserID":    {organization.userID("second@example.com")},
 				"Role":      {role.String()},
 				"FirstName": {"Second"},
 				"LastName":  {"Owner"},
-			},
+			}),
 		), http.StatusOK)
 	}
 	passkeyBrowser := newSSOTestBrowser(t, harness)
@@ -1459,13 +1471,13 @@ func TestRequiredSSOSendsNoPasswords(t *testing.T) {
 	requireSSOStatus(t, organization.browser.post(
 		harness.actions.ManageTenantUsers.CreateUserCmd.Endpoint(),
 		route.ManageUsersOfTenant(organization.id),
-		url.Values{
+		organization.confirmed(url.Values{
 			"Role":      {tenantrole.User.String()},
 			"Email":     {"new@example.com"},
 			"FirstName": {"New"},
 			"LastName":  {"User"},
 			"Language":  {"English"},
-		},
+		}),
 	), http.StatusOK)
 	newAccount := harness.mainDB.ReadWriteConn.Account.Query().
 		Where(account.EmailEQ(entx.NewCIText("new@example.com"))).
@@ -1489,13 +1501,13 @@ func (qq *ssoTestOrganization) createUser(email string, role tenantrole.TenantRo
 	requireSSOStatus(qq.browser.t, qq.browser.post(
 		qq.harness.actions.ManageTenantUsers.CreateUserCmd.Endpoint(),
 		route.ManageUsersOfTenant(qq.id),
-		url.Values{
+		qq.confirmed(url.Values{
 			"Role":      {role.String()},
 			"Email":     {email},
 			"FirstName": {"Invited"},
 			"LastName":  {"User"},
 			"Language":  {"English"},
-		},
+		}),
 	), http.StatusOK)
 }
 

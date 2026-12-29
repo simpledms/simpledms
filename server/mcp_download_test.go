@@ -91,10 +91,10 @@ func TestMCPDownloadRoundTrip(t *testing.T) {
 			t.Fatalf("unexpected empty terminal chunk: %v", empty)
 		}
 
-		data := url.Values{
+		data := confirmedForm(url.Values{
 			"Label":       {"MCP download read-only"},
 			"Destination": {fixture.tenant.PublicID.String() + ":" + fixture.spaceID},
-		}
+		})
 		response := fixture.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), data)
 		if response.Code != 200 {
 			t.Fatalf("create read-only credential: %d %s", response.Code, response.Body.String())

@@ -3,6 +3,7 @@ package common
 import (
 	"sync/atomic"
 
+	"github.com/simpledms/simpledms/model/main/account"
 	systemconfigmodel "github.com/simpledms/simpledms/model/main/systemconfig"
 	"github.com/simpledms/simpledms/model/main/systemstatus"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
@@ -21,6 +22,8 @@ type Infra struct {
 	manageTenantsDownloadBackupEndpoint  string
 	systemConfig                         *systemconfigmodel.SystemConfig
 	systemStatusLevel                    atomic.Int64
+	identityConfirmationRateLimiter      *account.RequestRateLimiter
+	passkeyResponseLimiter               *account.RequestRateLimiter
 	// no minio.Client, seems to risky for misuse; inject on demand
 	// same is true for db clients
 }
@@ -42,6 +45,8 @@ func NewInfra(
 		manageTenantsDeleteTenantCmdEndpoint: "",
 		manageTenantsDownloadBackupEndpoint:  "",
 		systemConfig:                         systemConfig,
+		identityConfirmationRateLimiter:      account.NewRequestRateLimiter(),
+		passkeyResponseLimiter:               account.NewRequestRateLimiter(),
 	}
 }
 
@@ -69,6 +74,18 @@ func (qq *Infra) SystemStatusLevel() systemstatus.StatusLevel {
 
 func (qq *Infra) SetSystemStatusLevel(level systemstatus.StatusLevel) {
 	qq.systemStatusLevel.Store(int64(level))
+}
+
+// IdentityConfirmationRateLimiter is shared, so that nobody can try out more passwords by switching
+// between the commands that ask for one.
+func (qq *Infra) IdentityConfirmationRateLimiter() *account.RequestRateLimiter {
+	return qq.identityConfirmationRateLimiter
+}
+
+// PasskeyResponseLimiter is shared, so that a passkey response works only once for signing in and
+// for confirming the identity.
+func (qq *Infra) PasskeyResponseLimiter() *account.RequestRateLimiter {
+	return qq.passkeyResponseLimiter
 }
 
 func (qq *Infra) PluginRegistry() *pluginx.Registry {

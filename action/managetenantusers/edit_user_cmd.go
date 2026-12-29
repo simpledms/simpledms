@@ -28,10 +28,17 @@ type EditUserCmd struct {
 func NewEditUserCmd(infra *common.Infra, actions *Actions) *EditUserCmd {
 	config := actionx.NewConfig(actions.Route("edit-user-cmd"), false)
 	return &EditUserCmd{
-		infra:      infra,
-		actions:    actions,
-		Config:     config,
-		FormHelper: autil.NewFormHelper[EditUserCmdData](infra, config, widget.T("Edit user")),
+		infra:   infra,
+		actions: actions,
+		Config:  config,
+		FormHelper: autil.NewFormHelper[EditUserCmdData](
+			infra, config, widget.T("Edit user"),
+		).SetExtraFields(func(req *httpx.Request, ctx ctxx.Context) ([]widget.IWidget, error) {
+			if req.PostFormValue("Role") == tenantrole.Owner.String() {
+				return nil, nil
+			}
+			return auth.OwnerConfirmationFields(req, ctx)
+		}),
 	}
 }
 
@@ -69,7 +76,7 @@ func (qq *EditUserCmd) Handler(
 		}
 		if !isOwner {
 			// Owners can connect a provider that signs in all accounts of the organization.
-			if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
+			if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
 				return err
 			}
 		}

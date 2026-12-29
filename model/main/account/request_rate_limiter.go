@@ -24,6 +24,14 @@ func (qq *RequestRateLimiter) Allow(key string, window time.Duration, limit int)
 	return isAllowed
 }
 
+// Forget starts over for key, so that successful attempts do not count.
+func (qq *RequestRateLimiter) Forget(key string) {
+	qq.mu.Lock()
+	defer qq.mu.Unlock()
+
+	delete(qq.attempts, strings.TrimSpace(key))
+}
+
 // AllowAt also returns how long a refused request has to wait.
 func (qq *RequestRateLimiter) AllowAt(
 	now time.Time,

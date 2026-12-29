@@ -41,11 +41,7 @@ type Actions struct {
 func NewActions(infra *common.Infra) *Actions {
 	recoveryCodesStore := account2.NewPasskeyRecoveryCodesStore()
 	requestRateLimiter := account2.NewRequestRateLimiter()
-	passkeyService := account2.NewPasskeyService(
-		infra.SystemConfig().PublicOrigin(),
-		infra.SystemConfig().WebAuthnRPID(),
-		infra.SystemConfig().WebAuthnRPName(),
-	)
+	passkeyService := newPasskeyService(infra)
 	connectionService := sso.NewConnectionService()
 	actions := &Actions{}
 
@@ -56,7 +52,7 @@ func NewActions(infra *common.Infra) *Actions {
 		SSOSignInCmd:              NewSSOSignInCmd(infra, actions, connectionService, requestRateLimiter),
 		SignOutCmd:                NewSignOutCmd(infra, actions, connectionService),
 		ResetPasswordCmd:          NewResetPasswordCmd(infra, actions, requestRateLimiter, connectionService),
-		ChangePasswordCmd:         NewChangePasswordCmd(infra, actions, requestRateLimiter),
+		ChangePasswordCmd:         NewChangePasswordCmd(infra, actions),
 		SetInitialPasswordCmd:     NewSetInitialPasswordCmd(infra, actions),
 		ClearTemporaryPasswordCmd: NewClearTemporaryPasswordCmd(infra, actions),
 		EditAccountCmd:            NewEditAccountCmd(infra, actions),
@@ -78,7 +74,7 @@ func NewActions(infra *common.Infra) *Actions {
 		RegeneratePasskeyCodesCmd:  NewRegeneratePasskeyCodesCmd(infra, actions, passkeyService, recoveryCodesStore),
 		PasskeyRecoverySignInCmd:   NewPasskeyRecoverySignInCmd(infra, actions, passkeyService, requestRateLimiter),
 		ClearPasskeysCmd:           NewClearPasskeysCmd(infra, actions),
-		AdminPasskeyRecoveryCmd:    NewAdminPasskeyRecoveryCmd(infra, actions, passkeyService),
+		AdminPasskeyRecoveryCmd:    NewAdminPasskeyRecoveryCmd(infra, actions, passkeyService, recoveryCodesStore),
 	}
 
 	return actions

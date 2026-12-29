@@ -5,7 +5,23 @@ import (
 	"path/filepath"
 	"regexp"
 	"testing"
+
+	"golang.org/x/text/language"
 )
+
+// gotext merges the texts that are assigned to the same variable, and translates all of them like
+// the last one.
+func TestImportTitlesHaveTheirOwnTranslation(t *testing.T) {
+	printer := NewI18n().Printer(language.German)
+	for text, want := range map[string]string{
+		"Import file":          "Datei importieren",
+		"Import file from URL": "Datei von URL importieren",
+	} {
+		if got := printer.Sprintf(text); got != want {
+			t.Errorf("%q is translated as %q, want %q", text, got, want)
+		}
+	}
+}
 
 // gotext does not read templates, so their texts are easily forgotten in template_messages.go and
 // then stay in English in every language.

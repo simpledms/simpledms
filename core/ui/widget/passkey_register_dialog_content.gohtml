@@ -11,32 +11,38 @@
 				return;
 			}
 
+			{{/* A second attempt, for example after a double click, would fail and show an error although
+				the first one works. */}}
+			let isRegistering = false;
 			form.addEventListener('submit', async function(event) {
 				event.preventDefault();
+				if (isRegistering) {
+					return;
+				}
+				isRegistering = true;
 				error.textContent = '';
 				input.blur();
 
 				const formData = new FormData(form);
 				const passkeyName = formData.get('{{ .NameFieldName }}');
 
-				const submitButton = document.querySelector('button[type="submit"][form="{{ .FormID }}"]') ||
-					form.querySelector('button[type="submit"]');
-				if (submitButton) {
-					submitButton.disabled = true;
-				}
+				{{/* the dialog renders its submit button at the top and at the bottom */}}
+				const submitButtons = document.querySelectorAll('button[type="submit"][form="{{ .FormID }}"]');
+				submitButtons.forEach(button => { button.disabled = true; });
 
 				try {
+					const confirmation = form.querySelector('simpledms-identity-confirmation');
 					await window.simpledmsPasskeyRegister(
 						typeof passkeyName === 'string' ? passkeyName : input.value,
 						'{{ .DialogID }}',
+						confirmation ? await confirmation.proof() : '',
 					);
 				} catch (err) {
 					error.textContent = err.message;
 					window.simpledmsShowClientSnackbar(err.message, {isError: true});
 				} finally {
-					if (submitButton) {
-						submitButton.disabled = false;
-					}
+					submitButtons.forEach(button => { button.disabled = false; });
+					isRegistering = false;
 				}
 			});
 		})();

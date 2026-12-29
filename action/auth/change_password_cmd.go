@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"errors"
 	"log"
 	"net/http"
 
@@ -10,7 +11,6 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/mailer"
-	sessionmodel "github.com/simpledms/simpledms/model/main/session"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
@@ -18,24 +18,18 @@ import (
 )
 
 type ChangePasswordCmd struct {
-	infra              *common.Infra
-	actions            *Actions
-	requestRateLimiter *account.RequestRateLimiter
+	infra   *common.Infra
+	actions *Actions
 	*actionx.Config
 	*autil.FormHelper[ChangePasswordCmdData]
 }
 
-func NewChangePasswordCmd(
-	infra *common.Infra,
-	actions *Actions,
-	requestRateLimiter *account.RequestRateLimiter,
-) *ChangePasswordCmd {
+func NewChangePasswordCmd(infra *common.Infra, actions *Actions) *ChangePasswordCmd {
 	config := actionx.NewConfig(actions.Route("change-password-cmd"), false)
 	return &ChangePasswordCmd{
-		infra:              infra,
-		actions:            actions,
-		requestRateLimiter: requestRateLimiter,
-		Config:             config,
+		infra:   infra,
+		actions: actions,
+		Config:  config,
 		FormHelper: autil.NewFormHelperX[ChangePasswordCmdData](
 			infra,
 			config,
@@ -84,17 +78,9 @@ func (qq *ChangePasswordCmd) Handler(
 	if err != nil {
 		return err
 	}
-	// Whoever takes over a session must not be able to try out passwords. A limit for the account
-	// would also keep the owner from changing the password.
-	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("change-password", sessionmodel.HashValue(sessionValue)),
-		signInRateLimitWindow,
-		changePasswordRateLimit,
-	) {
-		return e.NewHTTPErrorf(
-			http.StatusTooManyRequests,
-			"Too many attempts. Please try again in a minute.",
-		)
+	forgetAttempts, err := limitIdentityAttempts(qq.infra, req)
+	if err != nil {
+		return err
 	}
 
 	err = accountm.ChangePassword(
@@ -104,6 +90,11 @@ func (qq *ChangePasswordCmd) Handler(
 		data.ConfirmPassword,
 		sessionValue,
 	)
+	if errors.Is(err, account.ErrWrongCurrentPassword) {
+		return e.NewHTTPErrorf(http.StatusBadRequest, "Current password is invalid.")
+	}
+	// A mistake in the new password is not an attempt to guess the current one.
+	forgetAttempts()
 	if err != nil {
 		log.Println(err)
 		return err

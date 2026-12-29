@@ -84,6 +84,7 @@ func (qq *EntTenantUserRepository) CreateTenantUser(
 	tenantTx *enttenant.Tx,
 	accountx *entmain.Account,
 	role tenantrole.TenantRole,
+	nilableCreatorID *int64,
 ) (*enttenant.User, error) {
 	return tenantTx.User.Create().
 		SetAccountID(accountx.ID).
@@ -91,6 +92,7 @@ func (qq *EntTenantUserRepository) CreateTenantUser(
 		SetEmail(accountx.Email).
 		SetFirstName(accountx.FirstName).
 		SetLastName(accountx.LastName).
+		SetNillableCreatedBy(nilableCreatorID).
 		Save(ctx)
 }
 

@@ -28,6 +28,7 @@ import (
 )
 
 func TestMCPUploadPersistsBytesAndSource(t *testing.T) {
+	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", "")
 	runWithFileEncryptionModes(t, func(t *testing.T, disableEncryption bool) {
 		h := newActionTestHarnessWithS3AndEncryption(t, disableEncryption)
 		f := newMCPFixtureWithWrites(t, h, "upload")

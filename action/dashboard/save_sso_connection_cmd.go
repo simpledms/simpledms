@@ -44,7 +44,7 @@ func NewSaveSSOConnectionCmd(
 			config,
 			widget.T("SSO connection"),
 			widget.T("Save"),
-		),
+		).SetExtraFields(auth.IdentityConfirmationFields),
 	}
 }
 
@@ -63,27 +63,16 @@ func (qq *SaveSSOConnectionCmd) Data(issuer, clientID string) *SaveSSOConnection
 	}
 }
 
-func (qq *SaveSSOConnectionCmd) FormHandler(
-	rw httpx.ResponseWriter,
-	req *httpx.Request,
-	ctx ctxx.Context,
-) error {
-	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
-		return err
-	}
-	return qq.FormHelper.FormHandler(rw, req, ctx)
-}
-
 func (qq *SaveSSOConnectionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	if err := autil.RequireTenantOwner(ctx); err != nil {
 		return err
 	}
-	// The provider can sign in all accounts of the organization, also the one of the owner.
-	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
-		return err
-	}
 	data, err := autil.FormData[SaveSSOConnectionCmdData](rw, req, ctx)
 	if err != nil {
+		return err
+	}
+	// The provider can sign in all accounts of the organization, also the one of the owner.
+	if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
 		return err
 	}
 	if qq.infra.SystemConfig().PublicOrigin() == "" {

@@ -711,14 +711,15 @@ func createSessionForAccountForRulesTest(
 func setAccountPasswordForTest(t testing.TB, harness *actionTestHarness, accountID int64, password string) {
 	t.Helper()
 
-	salt, ok := accountutil.RandomSalt()
-	if !ok {
-		t.Fatal("could not generate password salt")
+	const salt = "test-salt"
+	hash := identityTestPasswordHash()
+	if password != identityTestPassword {
+		hash = accountutil.PasswordHash(password, salt)
 	}
 
 	harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountID).
 		SetPasswordSalt(salt).
-		SetPasswordHash(accountutil.PasswordHash(password, salt)).
+		SetPasswordHash(hash).
 		SetTemporaryPasswordSalt("").
 		SetTemporaryPasswordHash("").
 		SetTemporaryPasswordExpiresAt(time.Time{}).

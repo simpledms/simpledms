@@ -43,7 +43,7 @@ func NewSetSSOUserCreationCmd(
 			config,
 			widget.T("Create users automatically"),
 			widget.T("Save"),
-		),
+		).SetExtraFields(auth.IdentityConfirmationFields),
 	}
 }
 
@@ -53,9 +53,6 @@ func (qq *SetSSOUserCreationCmd) Data(emailDomains []string) *SetSSOUserCreation
 
 func (qq *SetSSOUserCreationCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 	if err := autil.RequireTenantOwner(ctx); err != nil {
-		return err
-	}
-	if err := auth.EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
 		return err
 	}
 	// Only the form requires an email domain. "Turn off" sends none.
@@ -69,6 +66,12 @@ func (qq *SetSSOUserCreationCmd) Handler(rw httpx.ResponseWriter, req *httpx.Req
 			http.StatusBadRequest,
 			"Please enter email domains such as example.com, separated by commas.",
 		)
+	}
+	// Turning it off gives nobody access.
+	if len(emailDomains) > 0 {
+		if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
+			return err
+		}
 	}
 	err = qq.connectionService.SetUserCreationDomains(
 		ctx,

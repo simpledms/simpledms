@@ -25,6 +25,7 @@ type ToggleTenantPasskeyEnforcementCmd struct {
 	infra   *common.Infra
 	actions *Actions
 	*actionx.Config
+	*autil.FormHelper[ToggleTenantPasskeyEnforcementCmdData]
 }
 
 func NewToggleTenantPasskeyEnforcementCmd(
@@ -36,6 +37,19 @@ func NewToggleTenantPasskeyEnforcementCmd(
 		infra:   infra,
 		actions: actions,
 		Config:  config,
+		FormHelper: autil.NewFormHelperX[ToggleTenantPasskeyEnforcementCmdData](
+			infra,
+			config,
+			wx.T("Passkey enforcement"),
+			wx.T("Confirm"),
+		).SetDescription(func(data *ToggleTenantPasskeyEnforcementCmdData) *wx.Text {
+			if data.EnforcePasskeys {
+				return wx.T(
+					"Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.",
+				)
+			}
+			return wx.T("Disable passkey enforcement for this organization? Members can use passwords again if allowed.")
+		}).SetExtraFields(auth.IdentityConfirmationFields),
 	}
 }
 
@@ -94,7 +108,7 @@ func (qq *ToggleTenantPasskeyEnforcementCmd) Handler(
 		return e.NewHTTPErrorf(http.StatusForbidden, "Only owners can change passkey enforcement.")
 	}
 
-	if err := auth.EnsureRecentSignIn(req, mainCtx); err != nil {
+	if err := auth.ConfirmIdentity(qq.infra, req, mainCtx); err != nil {
 		return err
 	}
 	if data.EnforcePasskeys && !mainCtx.IsSSOSession && !mainCtx.Account.PasskeyLoginEnabled {

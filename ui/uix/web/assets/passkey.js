@@ -195,27 +195,45 @@
 			})
 	}
 
+	async function passkeyAssertion() {
+		ensurePasskeySupport()
+
+		const beginPayload = await passkeyRequest("/-/auth/passkey-sign-in-begin-cmd")
+		const assertion = await navigator.credentials.get({
+			publicKey: decodeAssertionOptions(beginPayload.options.publicKey),
+		})
+		if (!assertion) {
+			throw new DOMException("no passkey was selected", "AbortError")
+		}
+
+		return {
+			challengeId: beginPayload.challengeId,
+			credential: toJSONCredential(assertion),
+		}
+	}
+
+	// simpledmsPasskeyProof returns the value of the field "IdentityConfirmation" for one request.
+	window.simpledmsPasskeyProof = async function() {
+		try {
+			return "passkey:" + JSON.stringify(await passkeyAssertion())
+		} catch (err) {
+			throw new PasskeyError(passkeyErrorMessage(err, {
+				cancelled: "confirmationCancelled",
+				failed: "confirmationFailed",
+			}))
+		}
+	}
+
 	window.simpledmsPasskeySignIn = async function(event) {
 		if (event) {
 			event.preventDefault()
 		}
 
 		try {
-			ensurePasskeySupport()
-
-			const beginPayload = await passkeyRequest("/-/auth/passkey-sign-in-begin-cmd")
-			const assertion = await navigator.credentials.get({
-				publicKey: decodeAssertionOptions(beginPayload.options.publicKey),
-			})
-
-			if (!assertion) {
-				throw new PasskeyError(passkeyMessage("signInCancelled"))
-			}
-
-			const finishPayload = await passkeyRequest("/-/auth/passkey-sign-in-finish-cmd", {
-				challengeId: beginPayload.challengeId,
-				credential: toJSONCredential(assertion),
-			})
+			const finishPayload = await passkeyRequest(
+				"/-/auth/passkey-sign-in-finish-cmd",
+				await passkeyAssertion(),
+			)
 
 			if (finishPayload.redirect) {
 				window.location.assign(finishPayload.redirect)
@@ -228,11 +246,13 @@
 		}
 	}
 
-	window.simpledmsPasskeyRegister = async function(passkeyName = "", dialogID = "") {
+	window.simpledmsPasskeyRegister = async function(passkeyName = "", dialogID = "", identityConfirmation = "") {
 		try {
 			ensurePasskeySupport()
 
-			const beginPayload = await passkeyRequest("/-/auth/passkey-register-begin-cmd")
+			const beginPayload = await passkeyRequest("/-/auth/passkey-register-begin-cmd", {
+				identityConfirmation,
+			})
 
 			const attestation = await navigator.credentials.create({
 				publicKey: decodeCreationOptions(beginPayload.options.publicKey),

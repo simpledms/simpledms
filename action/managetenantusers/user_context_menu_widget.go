@@ -56,14 +56,9 @@ func (qq *UserContextMenuWidget) Widget(
 		items = append(items, &widget.MenuItem{
 			LeadingIcon: "link_off",
 			Label:       widget.T("Reset SSO link"),
-			HTMXAttrs: widget.HTMXAttrs{
-				HxPost: qq.actions.ResetSSOLinkCmd.Endpoint(),
-				HxSwap: "none",
-				HxVals: util.JSON(qq.actions.ResetSSOLinkCmd.Data(userx.PublicID.String())),
-				HxConfirm: widget.T(
-					"Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.",
-				).String(ctx),
-			},
+			HTMXAttrs: qq.actions.ResetSSOLinkCmd.ModalLinkAttrs(
+				qq.actions.ResetSSOLinkCmd.Data(userx.PublicID.String()), "",
+			),
 		})
 	}
 	if isOwnUser {

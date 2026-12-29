@@ -39,8 +39,12 @@ func (qq *FilingService) CompleteInboxFile(
 	filex, err = filex.Update().SetIsInInbox(false).Save(ctx)
 	if err != nil {
 		log.Println(err)
+		if enttenant.IsConstraintError(err) {
+			return nil, e.NewHTTPErrorf(http.StatusConflict, "A file with this name already exists.")
+		}
+		return nil, err
 	}
-	return filex, err
+	return filex, nil
 }
 
 // FileInboxDocument moves and completes one Inbox document in the same transaction.

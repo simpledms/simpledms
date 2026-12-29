@@ -11,6 +11,7 @@ import (
 // Without a public origin, the setup could not succeed. The settings say so before the owner
 // fills in the form.
 func TestSSOSetupIsNotOfferedWithoutPublicOrigin(t *testing.T) {
+	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", "")
 	harness := newActionTestHarnessWithSaaS(t, true)
 	if origin := harness.infra.SystemConfig().PublicOrigin(); origin != "" {
 		t.Fatalf("expected no public origin, got %q", origin)

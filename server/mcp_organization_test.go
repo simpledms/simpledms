@@ -201,11 +201,11 @@ func TestMCPOrganizationAuthorization(t *testing.T) {
 		t.Fatal(err)
 	}
 	spaceB := *a
-	response := a.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), url.Values{
+	response := a.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), confirmedForm(url.Values{
 		"Label":       {"organization-same-account-b"},
 		"Destination": {a.tenant.PublicID.String() + ":" + sameAccountSpaceID},
 		"AllowWrites": {"on"},
-	})
+	}))
 	spaceB.token = regexp.MustCompile(`sdmcp_[a-z0-9]+\.[A-Za-z0-9_-]{43}`).FindString(response.Body.String())
 	spaceBClient := spaceB.connect(t, server.URL+"/mcp")
 	if got := callMCP(t, spaceBClient, "get_space", map[string]any{}); got["space_id"] != sameAccountSpaceID {
@@ -248,10 +248,10 @@ func TestMCPOrganizationAuthorization(t *testing.T) {
 	}
 
 	readOnly := *a
-	response = a.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), url.Values{
+	response = a.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), confirmedForm(url.Values{
 		"Label":       {"organization-read-only"},
 		"Destination": {a.tenant.PublicID.String() + ":" + a.spaceID},
-	})
+	}))
 	readOnly.token = regexp.MustCompile(`sdmcp_[a-z0-9]+\.[A-Za-z0-9_-]{43}`).FindString(response.Body.String())
 	readOnlyClient := readOnly.connect(t, server.URL+"/mcp")
 	assertMCPToolErrorCode(t, readOnlyClient, "rename_file", map[string]any{

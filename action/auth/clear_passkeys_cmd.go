@@ -4,6 +4,7 @@ import (
 	"log"
 	"net/http"
 
+	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
@@ -60,7 +61,10 @@ func (qq *ClearPasskeysCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request,
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Passkeys cannot be removed because an organization requires passkey sign-in.")
 	}
 
-	if err := EnsureRecentSignIn(req, ctx.MainCtx()); err != nil {
+	if _, err := autil.FormData[ClearPasskeysCmdData](rw, req, mainCtx); err != nil {
+		return err
+	}
+	if err := ConfirmIdentity(qq.infra, req, mainCtx); err != nil {
 		return err
 	}
 

@@ -38,7 +38,7 @@ func TestToggleTenantPasskeyEnforcementRequiresUnexpiredTargetOwnership(t *testi
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			harness := newActionTestHarness(t)
+			harness := newPasskeyTestHarness(t)
 			const email = "passkey-policy-owner@example.com"
 			const password = "supersecret"
 			createAccount(t, harness.mainDB, email, password)
@@ -47,7 +47,7 @@ func TestToggleTenantPasskeyEnforcementRequiresUnexpiredTargetOwnership(t *testi
 			actor := harness.mainDB.ReadWriteConn.Account.Query().
 				Where(account.Email(entx.NewCIText(email))).OnlyX(ctx)
 			// Without a passkey the session could only set one up.
-			actor.Update().SetPasskeyLoginEnabled(true).ExecX(ctx)
+			device := storedPasskeyTestDevice(t, harness, actor.ID)
 			target := createTenantWithPasskeyPolicy(t, harness.mainDB, "Target organization", true, true)
 			harness.mainDB.ReadWriteConn.TenantAccountAssignment.Create().
 				SetTenantID(target.ID).
@@ -56,10 +56,10 @@ func TestToggleTenantPasskeyEnforcementRequiresUnexpiredTargetOwnership(t *testi
 				SetExpiresAt(time.Now().Add(tc.expiresIn)).
 				SaveX(ctx)
 
-			form := url.Values{
+			form := confirmedFormWith(url.Values{
 				"TenantID":        {target.PublicID.String()},
 				"EnforcePasskeys": {"false"},
-			}
+			}, device.identityConfirmation())
 			req := httptest.NewRequest(
 				http.MethodPost,
 				harness.actions.Dashboard.ToggleTenantPasskeyEnforcementCmd.Endpoint(),
@@ -90,7 +90,7 @@ func TestToggleTenantPasskeyEnforcementRequiresUnexpiredTargetOwnership(t *testi
 // A session that started with a password must not outlive the switch to passkeys. Sessions do not
 // tell how somebody signed in, so all without SSO end, also of members from other organizations.
 func TestEnforcingPasskeysSignsOutMembers(t *testing.T) {
-	harness := newActionTestHarness(t)
+	harness := newPasskeyTestHarness(t)
 	db := harness.mainDB.ReadWriteConn
 	owner, tenantx := signUpAccount(t, harness, "owner@example.com")
 	guest, _ := signUpAccount(t, harness, "guest@example.com")
@@ -104,7 +104,7 @@ func TestEnforcingPasskeysSignsOutMembers(t *testing.T) {
 		SetExpiresAt(time.Now().Add(-time.Hour)).
 		ExecX(t.Context())
 
-	db.Account.UpdateOneID(owner.ID).SetPasskeyLoginEnabled(true).ExecX(t.Context())
+	device := storedPasskeyTestDevice(t, harness, owner.ID)
 
 	browser := newSSOTestBrowser(t, harness)
 	ownerSession := createSessionForAccountForRulesTest(t, harness, owner.ID)
@@ -128,7 +128,10 @@ func TestEnforcingPasskeysSignsOutMembers(t *testing.T) {
 		requireSSOStatus(t, browser.post(
 			harness.actions.Dashboard.ToggleTenantPasskeyEnforcementCmd.Endpoint(),
 			route.Dashboard(),
-			url.Values{"TenantID": {tenantx.PublicID.String()}, "EnforcePasskeys": {"true"}},
+			confirmedFormWith(
+				url.Values{"TenantID": {tenantx.PublicID.String()}, "EnforcePasskeys": {"true"}},
+				device.identityConfirmation(),
+			),
 		), http.StatusOK)
 	}
 	enforcePasskeys()
@@ -152,6 +155,7 @@ func TestEnforcingPasskeysSignsOutMembers(t *testing.T) {
 func TestOwnersNeedAPasskeyToEnforcePasskeys(t *testing.T) {
 	harness := newActionTestHarness(t)
 	owner, tenantx := signUpAccount(t, harness, "owner@example.com")
+	setAccountPasswordForTest(t, harness, owner.ID, identityTestPassword)
 
 	for _, tc := range []struct {
 		name         string
@@ -177,7 +181,9 @@ func TestOwnersNeedAPasskeyToEnforcePasskeys(t *testing.T) {
 			rr := browser.post(
 				harness.actions.Dashboard.ToggleTenantPasskeyEnforcementCmd.Endpoint(),
 				route.Dashboard(),
-				url.Values{"TenantID": {tenantx.PublicID.String()}, "EnforcePasskeys": {"true"}},
+				confirmedForm(url.Values{
+					"TenantID": {tenantx.PublicID.String()}, "EnforcePasskeys": {"true"},
+				}),
 			)
 			requireSSOStatus(t, rr, tc.wantStatus)
 			tenantx := harness.mainDB.ReadWriteConn.Tenant.GetX(t.Context(), tenantx.ID)
@@ -209,7 +215,7 @@ func createSSOSessionForEnforcementTest(
 // Members who are added later keep their sessions. Without a passkey they can only set one up and
 // open the pages that everybody can open, such as the legal pages.
 func TestPasskeyEnforcementRestrictsSessionsWithoutPasskey(t *testing.T) {
-	harness := newActionTestHarness(t)
+	harness := newPasskeyTestHarness(t)
 	noContent := func(rw httpx.ResponseWriter, _ *httpx.Request, _ ctxx.Context) error {
 		rw.WriteHeader(http.StatusNoContent)
 		return nil
@@ -222,23 +228,25 @@ func TestPasskeyEnforcementRestrictsSessionsWithoutPasskey(t *testing.T) {
 		ExecX(t.Context())
 	browser := newSSOTestBrowser(t, harness)
 	browser.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(t, harness, owner.ID)
-	stopEnforcing := func() bool {
+	setAccountPasswordForTest(t, harness, owner.ID, identityTestPassword)
+	stopEnforcing := func(proof string) bool {
 		rr := browser.post(
 			harness.actions.Dashboard.ToggleTenantPasskeyEnforcementCmd.Endpoint(),
 			route.Dashboard(),
-			url.Values{"TenantID": {tenantx.PublicID.String()}, "EnforcePasskeys": {"false"}},
+			confirmedFormWith(url.Values{
+				"TenantID": {tenantx.PublicID.String()}, "EnforcePasskeys": {"false"},
+			}, proof),
 		)
 		requireSSOStatus(t, rr, http.StatusOK)
 		return !harness.mainDB.ReadWriteConn.Tenant.GetX(t.Context(), tenantx.ID).PasskeyAuthEnforced
 	}
 
-	if stopEnforcing() {
+	if stopEnforcing(identityTestPassword) {
 		t.Fatal("a session without a passkey can do more than set one up")
 	}
-	begin := browser.post(
-		harness.actions.Auth.PasskeyRegisterBeginCmd.Endpoint(), route.Dashboard(), url.Values{},
-	)
-	requireSSOStatus(t, begin, http.StatusOK)
+	newDevice := newPasskeyTestDevice(t, harness)
+	newDevice.ssoTestBrowser = browser
+	requireSSOStatus(t, newDevice.requestRegistration(identityTestPassword), http.StatusOK)
 	requireSSOStatus(t, browser.get("/test-public/"), http.StatusNoContent)
 	requireSSOStatus(t, browser.get("/test-private/"), http.StatusSeeOther)
 	// Commands for visitors can do more for signed-in accounts, such as sign-ups by admins.
@@ -251,10 +259,8 @@ func TestPasskeyEnforcementRestrictsSessionsWithoutPasskey(t *testing.T) {
 		t.Errorf("a command for visitors redirects to %q, want %q", got, route.Dashboard())
 	}
 
-	harness.mainDB.ReadWriteConn.Account.UpdateOneID(owner.ID).
-		SetPasskeyLoginEnabled(true).
-		ExecX(t.Context())
-	if !stopEnforcing() {
+	device := storedPasskeyTestDevice(t, harness, owner.ID)
+	if !stopEnforcing(device.identityConfirmation()) {
 		t.Fatal("an account with a passkey is still restricted")
 	}
 }

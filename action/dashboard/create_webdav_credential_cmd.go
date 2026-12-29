@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/simpledms/simpledms/action/auth"
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/common/execution"
@@ -75,6 +76,10 @@ func (qq *CreateWebDAVCredentialCmd) Handler(
 ) error {
 	data, err := autil.FormData[CreateWebDAVCredentialCmdData](rw, req, ctx)
 	if err != nil {
+		return err
+	}
+	// The credential keeps working after the session ends, so a stolen session must not create one.
+	if err := auth.ConfirmIdentity(qq.infra, req, ctx.MainCtx()); err != nil {
 		return err
 	}
 
@@ -237,9 +242,14 @@ func (qq *CreateWebDAVCredentialCmd) FormHandler(
 		form.HxTarget = "this"
 	}
 
-	submitLabel := widget.T("Create")
-	if len(destinations) == 0 {
-		submitLabel = nil
+	var submitLabel *widget.Text
+	if len(destinations) > 0 {
+		submitLabel = widget.T("Create")
+		confirmationFields, err := auth.IdentityConfirmationFields(req, ctx)
+		if err != nil {
+			return err
+		}
+		form.Children = append(form.Children, confirmationFields...)
 	}
 	rw.Header().Set("Cache-Control", "no-store")
 	return qq.infra.Renderer().Render(rw, ctx, autil.WrapWidget(

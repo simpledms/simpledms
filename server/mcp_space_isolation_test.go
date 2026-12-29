@@ -121,11 +121,11 @@ func TestMCPBearerCredentialCannotCrossSpaces(t *testing.T) {
 
 	// Creating this second credential proves that the account really is a member of B;
 	// the test below nevertheless uses only the A credential for every rejected call.
-	data := url.Values{
+	data := confirmedForm(url.Values{
 		"Label":       {"MCP isolation B"},
 		"Destination": {a.tenant.PublicID.String() + ":" + bID},
 		"AllowWrites": {"on"},
-	}
+	})
 	rr := a.browser(h.actions.Dashboard.CreateMCPCredentialCmd.Endpoint(), data)
 	if rr.Code != 200 {
 		t.Fatalf("create B credential: %d %s", rr.Code, rr.Body.String())

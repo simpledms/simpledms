@@ -1,0 +1,98 @@
+{{- /* gotype: github.com/simpledms/simpledms/core/ui/widget.IdentityConfirmation */ -}}
+{{- define "IdentityConfirmation" }}
+	{{- /* html/template takes data-on... for an event handler and would escape its value as JavaScript */}}
+	<simpledms-identity-confirmation
+		id="{{ .GetID }}"
+		{{ if .NeededIfField }}data-needed-if-field="{{ .NeededIfField }}" data-needed-if-value="{{ .NeededIfValue }}" hidden{{ end }}
+		class="flex w-full flex-col gap-y-4"
+	>
+		{{ if .IsPasskey }}
+			<input type="hidden" name="{{ .Name }}" data-passkey-proof>
+			<div data-passkey-hint class="flex flex-col items-start gap-y-4">
+				<p class="body-md text-on-surface-variant">{{ render .GetContext .PasskeyHint }}</p>
+				{{ if .IsBackupCodeAccepted }}{{ render .GetContext .BackupCodeButton }}{{ end }}
+			</div>
+			{{ if .IsBackupCodeAccepted }}
+				<div data-backup-code hidden>{{ render .GetContext .BackupCodeField }}</div>
+			{{ end }}
+		{{ else }}
+			<input type="email" autocomplete="username" value="{{ .Email }}" readonly hidden>
+			{{ render .GetContext .PasswordField }}
+		{{ end }}
+	</simpledms-identity-confirmation>
+	<script>
+		(function() {
+			if (customElements.get('simpledms-identity-confirmation')) return;
+
+			customElements.define('simpledms-identity-confirmation', class extends HTMLElement {
+				connectedCallback() {
+					if (this.lifecycle) return;
+					const lifecycle = new AbortController();
+					this.lifecycle = lifecycle;
+					this.form = this.closest('form');
+					this.passkeyProof = this.querySelector('[data-passkey-proof]');
+					this.backupCode = this.querySelector('[data-backup-code] input');
+					this.isNeeded = true;
+					this.isAsking = false;
+					if (!this.form) return;
+
+					const conditionField = this.form.elements[this.dataset.neededIfField];
+					if (conditionField) {
+						const update = () => {
+							this.isNeeded = conditionField.value === this.dataset.neededIfValue;
+							this.hidden = !this.isNeeded;
+							{{/* a disabled field is not required and not submitted */}}
+							this.querySelectorAll('input').forEach(input => { input.disabled = !this.isNeeded; });
+						};
+						conditionField.addEventListener('change', update, {signal: lifecycle.signal});
+						update();
+					}
+
+					const hint = this.querySelector('[data-passkey-hint]');
+					hint?.querySelector('button')?.addEventListener('click', () => {
+						hint.hidden = true;
+						this.backupCode.closest('[data-backup-code]').hidden = false;
+						this.backupCode.required = true;
+						this.backupCode.focus();
+					}, {signal: lifecycle.signal});
+
+					if (!this.passkeyProof) return;
+					{{/* htmx raises this event before every request. Hold the request until it has a proof. */}}
+					this.form.addEventListener('htmx:confirm', event => {
+						if (event.detail.elt !== this.form || !this.isNeeded) return;
+						event.preventDefault();
+						if (this.isAsking) return;
+						this.proof()
+							.then(() => event.detail.issueRequest(true))
+							.catch(err => window.simpledmsShowClientSnackbar(err.message, {isError: true}));
+					}, {signal: lifecycle.signal});
+					{{/* the server accepts a proof only once */}}
+					this.form.addEventListener('htmx:afterRequest', event => {
+						if (event.detail.elt === this.form) this.passkeyProof.value = '';
+					}, {signal: lifecycle.signal});
+				}
+
+				// proof also puts the passkey response or the backup code into the form.
+				async proof() {
+					if (!this.passkeyProof) return this.querySelector('input[type=password]').value;
+					if (this.backupCode?.required) {
+						this.passkeyProof.value = this.backupCode.value;
+						return this.passkeyProof.value;
+					}
+					this.isAsking = true;
+					try {
+						this.passkeyProof.value = await window.simpledmsPasskeyProof();
+					} finally {
+						this.isAsking = false;
+					}
+					return this.passkeyProof.value;
+				}
+
+				disconnectedCallback() {
+					this.lifecycle?.abort();
+					this.lifecycle = null;
+				}
+			});
+		})();
+	</script>
+{{ end }}

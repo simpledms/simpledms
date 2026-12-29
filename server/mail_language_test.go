@@ -63,15 +63,16 @@ func TestAccountMailsUseLanguageOfRecipient(t *testing.T) {
 		h := newActionTestHarness(t)
 		owner, tenantx := signUpAccount(t, h, "inviting-owner@example.com")
 		initTenantDB(t, h, tenantx)
+		setAccountPasswordForTest(t, h, owner.ID, identityTestPassword)
 		tenantID := tenantx.PublicID.String()
 		post(
 			t, h, createSessionForAccountForRulesTest(t, h, owner.ID),
 			h.actions.ManageTenantUsers.CreateUserCmd.Endpoint(),
 			route.ManageUsersOfTenant(tenantID),
-			url.Values{
+			confirmedForm(url.Values{
 				"Role": {"User"}, "Email": {"invited@example.com"},
 				"FirstName": {"Invited"}, "LastName": {"User"}, "Language": {"German"},
-			},
+			}),
 		)
 		assertMail(t, h, "invited@example.com", "Willkommen bei SimpleDMS", "eingeladen.")
 	})
