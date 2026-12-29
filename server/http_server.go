@@ -12,6 +12,9 @@ import (
 const (
 	readHeaderTimeout = 20 * time.Second
 	idleTimeout       = 2 * time.Minute
+	// http2WriteByteTimeout starts over when the connection accepts data. A client that reads slowly
+	// can take minutes to make room in the buffers.
+	http2WriteByteTimeout = 10 * time.Minute
 )
 
 // newHTTPServer is used for every listener, including maintenance mode and autocert.
@@ -24,6 +27,7 @@ func newHTTPServer(addr string, handler http.Handler) *http.Server {
 		// connections open indefinitely; without IdleTimeout, idle connections never expire.
 		ReadHeaderTimeout: readHeaderTimeout,
 		IdleTimeout:       idleTimeout,
+		HTTP2:             &http.HTTP2Config{WriteByteTimeout: http2WriteByteTimeout},
 	}
 }
 

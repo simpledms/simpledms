@@ -65,7 +65,7 @@ func (qq *SSOSignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx
 		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 
-	organizationID, err := qq.connectionService.OrganizationIDByEmail(ctx, ctx.VisitorCtx().MainTx, data.Email)
+	organizationID, err := qq.connectionService.OrganizationIDByEmail(ctx, ctx.VisitorCtx().MainTx, normalizeEmail(data.Email))
 	if err != nil {
 		if errors.Is(err, sso.ErrNotConfigured) {
 			return e.NewHTTPErrorf(http.StatusBadRequest, "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.")

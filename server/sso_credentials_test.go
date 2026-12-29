@@ -328,8 +328,6 @@ func TestUsersOfOptionalSSOCannotGoBackToPasswords(t *testing.T) {
 	}
 	requirePassword := func(email string, want int) {
 		t.Helper()
-		// Attempts have to be some seconds apart.
-		harness.mainDB.ReadWriteConn.Account.Update().ClearLastLoginAttemptAt().ExecX(context.Background())
 		browser := newSSOTestBrowser(t, harness)
 		requireSSOStatus(t, browser.post("/-/auth/sign-in-cmd", "/", url.Values{
 			"Email":    {email},
@@ -345,7 +343,7 @@ func TestUsersOfOptionalSSOCannotGoBackToPasswords(t *testing.T) {
 			CountX(context.Background())
 	}
 
-	requirePassword("user@example.com", http.StatusOK)
+	createSessionSignedInAt(t, harness, userAccount.ID, time.Now())
 	requireSSODashboard(t, newSSOTestBrowser(t, harness).signIn(
 		organization,
 		ssoClaims("user-subject", "user@example.com"),

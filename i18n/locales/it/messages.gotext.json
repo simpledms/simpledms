@@ -13265,13 +13265,6 @@
             "fuzzy": true
         },
         {
-            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
-            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
-            "translation": "Questi file si trovano nell'archiviazione di un'altra organizzazione, ad esempio dopo un ripristino con una versione precedente. Vanno persi se l'altra organizzazione viene eliminata.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
             "message": "These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.",
             "translation": "Questi file sono stati troncati o sostituiti nell'archiviazione, oppure la loro dimensione registrata è errata. Gli hash registrati devono corrispondere. Per i file meno recenti senza hash, può essere corretta solo la dimensione di archiviazione, dopo aver decodificato completamente il file e verificato la dimensione originale.",
@@ -14082,6 +14075,112 @@
                     "expr": "name"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.",
+            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.",
+            "translation": "Questi file si trovano nell'archiviazione di un'altra organizzazione, ad esempio dopo un ripristino con una versione precedente. Finché si trovano lì, l'altra organizzazione non può essere eliminata definitivamente.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Permanent deletion has already started.",
+            "message": "Permanent deletion has already started.",
+            "translation": "L'eliminazione definitiva è già iniziata.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The organization «{Name}» ({Id}) still needs files in the storage of this organization. See its file check.",
+            "message": "The organization «{Name}» ({Id}) still needs files in the storage of this organization. See its file check.",
+            "translation": "L'organizzazione «{Name}» ({Id}) ha ancora bisogno di file nell'archiviazione di questa organizzazione. Vedi il controllo dei file di «{Name}».",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Id",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "id"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The database of the organization «{Name}» ({Id}) cannot be read. It may still need files in the storage of this organization.",
+            "message": "The database of the organization «{Name}» ({Id}) cannot be read. It may still need files in the storage of this organization.",
+            "translation": "Il database dell'organizzazione «{Name}» ({Id}) non può essere letto. «{Name}» potrebbe avere ancora bisogno di file nell'archiviazione di questa organizzazione.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Id",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "id"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "A backup, file check or permanent deletion of this organization is in progress. Please try again later.",
+            "message": "A backup, file check or permanent deletion of this organization is in progress. Please try again later.",
+            "translation": "Per questa organizzazione è in corso un backup, un controllo dei file o un'eliminazione definitiva. Riprova più tardi.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The database of this organization is missing or damaged.",
+            "message": "The database of this organization is missing or damaged.",
+            "translation": "Il database di questa organizzazione manca o è danneggiato.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.",
+            "message": "The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.",
+            "translation": "Il database di questa organizzazione non può essere letto. Se non può essere riparato, rimuovi il suo file e riprova.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You are already downloading a backup of this organization.",
+            "message": "You are already downloading a backup of this organization.",
+            "translation": "Stai già scaricando un backup di questa organizzazione.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
+            "message": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
+            "translation": "Questa azione è possibile solo entro 15 minuti dall'accesso. Se puoi ancora usare il tuo Passkey, un codice di backup o il SSO, disconnettiti e accedi di nuovo. Altrimenti resta connesso e contatta il tuo amministratore o il supporto.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "message": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "translation": "I codici di backup non funzionerebbero per questo account. Può accedere solo con il SSO, oppure la sua organizzazione è stata eliminata.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         }
     ]

@@ -12,7 +12,6 @@ import (
 	"github.com/simpledms/simpledms/action"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
-	"github.com/simpledms/simpledms/db/entmain/account"
 	_ "github.com/simpledms/simpledms/db/entmain/runtime"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/enttenant"
@@ -21,7 +20,6 @@ import (
 	_ "github.com/simpledms/simpledms/db/enttenant/runtime"
 	"github.com/simpledms/simpledms/db/enttenant/space"
 	"github.com/simpledms/simpledms/db/enttenant/user"
-	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/model/main/common/country"
 	"github.com/simpledms/simpledms/model/main/common/language"
@@ -129,7 +127,7 @@ func signUpAccount(t testing.TB, harness *actionTestHarness, email string) (*ent
 		harness.infra.SystemConfig().CommercialLicenseEnabled(),
 	)
 
-	_, err = signupmodel.NewSignUpService().SignUp(
+	accountm, err := signupmodel.NewSignUpService().SignUp(
 		ctx,
 		email,
 		"Test User",
@@ -150,9 +148,7 @@ func signUpAccount(t testing.TB, harness *actionTestHarness, email string) (*ent
 		t.Fatalf("commit main tx: %v", err)
 	}
 
-	accountx := harness.mainDB.ReadWriteConn.Account.Query().
-		Where(account.EmailEQ(entx.NewCIText(email))).
-		OnlyX(context.Background())
+	accountx := harness.mainDB.ReadWriteConn.Account.GetX(context.Background(), accountm.Data.ID)
 	tenantx := accountx.QueryTenants().OnlyX(context.Background())
 
 	return accountx, tenantx

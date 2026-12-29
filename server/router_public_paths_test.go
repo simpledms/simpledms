@@ -69,3 +69,20 @@ func TestRouterPublicAndVisitorOnlyPagesAreDeclaredAtRegistration(t *testing.T) 
 		t.Fatalf("public action redirected visitor to %q", rr.Header().Get("Location"))
 	}
 }
+
+// A download can take hours. It must not keep its database connection from other requests.
+func TestPageCanEndItsTransactionBeforeItAnswers(t *testing.T) {
+	harness := newActionTestHarness(t)
+	harness.router.RegisterPublicPage("GET /test-download/", func(
+		_ httpx.ResponseWriter, _ *httpx.Request, ctx ctxx.Context,
+	) error {
+		return ctx.VisitorCtx().MainTx.Rollback()
+	})
+
+	rr := httptest.NewRecorder()
+	harness.router.ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/test-download/", nil))
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d", rr.Code, http.StatusOK)
+	}
+}

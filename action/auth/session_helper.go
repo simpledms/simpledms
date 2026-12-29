@@ -135,6 +135,13 @@ func EnsureRecentSignIn(req *httpx.Request, ctx *ctxx.MainContext) error {
 		log.Println(err)
 		return err
 	}
+	if !isRecent && ctx.Account.PasskeyLoginEnabled {
+		// This can be the last session of somebody who lost the passkey and the backup codes.
+		return e.NewHTTPErrorf(
+			http.StatusForbidden,
+			"This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
+		)
+	}
 	if !isRecent {
 		return e.NewHTTPErrorf(
 			http.StatusForbidden,

@@ -35,6 +35,8 @@ const (
 	FieldPublicID = "public_id"
 	// FieldPurgeStartedAt holds the string denoting the purge_started_at field in the database.
 	FieldPurgeStartedAt = "purge_started_at"
+	// FieldStorageCheckedAt holds the string denoting the storage_checked_at field in the database.
+	FieldStorageCheckedAt = "storage_checked_at"
 	// FieldName holds the string denoting the name field in the database.
 	FieldName = "name"
 	// FieldFirstName holds the string denoting the first_name field in the database.
@@ -144,6 +146,7 @@ var Columns = []string{
 	FieldDeletedAt,
 	FieldPublicID,
 	FieldPurgeStartedAt,
+	FieldStorageCheckedAt,
 	FieldName,
 	FieldFirstName,
 	FieldLastName,
@@ -199,6 +202,8 @@ var (
 	UpdateDefaultUpdatedAt func() time.Time
 	// DefaultPublicID holds the default value on creation for the "public_id" field.
 	DefaultPublicID func() entx.CIText
+	// DefaultStorageCheckedAt holds the default value on creation for the "storage_checked_at" field.
+	DefaultStorageCheckedAt func() time.Time
 	// DefaultFirstName holds the default value on creation for the "first_name" field.
 	DefaultFirstName string
 	// DefaultLastName holds the default value on creation for the "last_name" field.
@@ -287,6 +292,11 @@ func ByPublicID(opts ...sql.OrderTermOption) OrderOption {
 // ByPurgeStartedAt orders the results by the purge_started_at field.
 func ByPurgeStartedAt(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldPurgeStartedAt, opts...).ToFunc()
+}
+
+// ByStorageCheckedAt orders the results by the storage_checked_at field.
+func ByStorageCheckedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldStorageCheckedAt, opts...).ToFunc()
 }
 
 // ByName orders the results by the name field.

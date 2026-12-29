@@ -29,6 +29,11 @@ func NewResponseWriter(rw http.ResponseWriter) *responseWriter {
 	}
 }
 
+// Unwrap gives http.ResponseController access to the connection.
+func (qq *responseWriter) Unwrap() http.ResponseWriter {
+	return qq.ResponseWriter
+}
+
 func (qq *responseWriter) Write(data []byte) (int, error) {
 	dataWritten, err := qq.ResponseWriter.Write(data)
 	if err != nil {

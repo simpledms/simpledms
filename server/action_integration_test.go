@@ -1981,24 +1981,11 @@ func TestAdminPasskeyRecoveryCmdReturnsCodesForAdmin(t *testing.T) {
 	harness := newActionTestHarness(t)
 
 	createAccountWithRole(t, harness.mainDB, "admin@example.com", "supersecret", mainrole.Admin)
-	createAccount(t, harness.mainDB, "target-admin-recovery@example.com", "supersecret")
-
-	targetAccountx := harness.mainDB.ReadWriteConn.Account.Query().
-		Where(account.Email(entx.NewCIText("target-admin-recovery@example.com"))).
-		OnlyX(context.Background())
-
-	adminAccountx := harness.mainDB.ReadWriteConn.Account.Query().
-		Where(account.Email(entx.NewCIText("admin@example.com"))).
-		OnlyX(context.Background())
-
-	sharedTenantx := createTenantWithPasskeyPolicy(t, harness.mainDB, "Admin Recovery Tenant", false, false)
-	assignAccountToTenant(t, harness.mainDB, sharedTenantx.ID, adminAccountx.ID, tenantrole.Owner, true)
-	harness.mainDB.ReadWriteConn.TenantAccountAssignment.Create().
-		SetTenantID(sharedTenantx.ID).
-		SetAccountID(targetAccountx.ID).
-		SetRole(tenantrole.Owner).
-		SetIsOwningTenant(true).
-		SaveX(context.Background())
+	// The admin does not belong to the organization of the target.
+	targetAccountx, _ := signUpAccount(t, harness, "target-admin-recovery@example.com")
+	harness.mainDB.ReadWriteConn.Account.UpdateOneID(targetAccountx.ID).
+		SetPasskeyLoginEnabled(true).
+		ExecX(t.Context())
 
 	harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
 		SetAccountID(targetAccountx.ID).
@@ -2010,7 +1997,7 @@ func TestAdminPasskeyRecoveryCmdReturnsCodesForAdmin(t *testing.T) {
 	sessionCookie := signInAndGetSessionCookie(t, harness, "admin@example.com", "supersecret")
 
 	form := url.Values{}
-	form.Set("Email", "target-admin-recovery@example.com")
+	form.Set("Email", string(rune(160))+"Target-Admin-Recovery@example.com")
 
 	req := httptest.NewRequest(
 		http.MethodPost,
@@ -2056,6 +2043,29 @@ func TestAdminPasskeyRecoveryCmdReturnsCodesForAdmin(t *testing.T) {
 
 	if len(updatedAccountx.PasskeyRecoveryCodeHashes) != 10 {
 		t.Fatalf("expected 10 stored recovery code hashes, got %d", len(updatedAccountx.PasskeyRecoveryCodeHashes))
+	}
+
+	postVisitorForm(harness, harness.actions.Auth.PasskeyRecoverySignInCmd.Endpoint(), url.Values{
+		"Email":      {"target-admin-recovery@example.com"},
+		"BackupCode": {payload.RecoveryCodes[0]},
+	})
+	if !harness.mainDB.ReadWriteConn.Session.Query().
+		Where(session.AccountID(targetAccountx.ID)).
+		ExistX(t.Context()) {
+		t.Fatal("the user cannot sign in with the new backup code")
+	}
+
+	// The email of a deleted account can belong to somebody else later.
+	harness.mainDB.ReadWriteConn.Account.UpdateOneID(targetAccountx.ID).
+		SetDeletedAt(time.Now()).
+		ExecX(t.Context())
+	req = httptest.NewRequest(http.MethodPost, "/-/auth/admin-passkey-recovery-cmd", strings.NewReader(form.Encode()))
+	req.AddCookie(sessionCookie)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	rr = httptest.NewRecorder()
+	harness.router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusBadRequest {
+		t.Fatalf("deleted account: expected status %d, got %d", http.StatusBadRequest, rr.Code)
 	}
 }
 

@@ -157,6 +157,11 @@
             "translation": ""
         },
         {
+            "id": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "message": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "translation": ""
+        },
+        {
             "id": "Change password",
             "message": "Change password",
             "translation": "Change password"
@@ -432,6 +437,11 @@
             "translation": "Invalid session cookie."
         },
         {
+            "id": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
+            "message": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
+            "translation": ""
+        },
+        {
             "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
             "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
             "translation": ""
@@ -462,6 +472,16 @@
             "translation": ""
         },
         {
+            "id": "Passkey sign-in is required for this account.",
+            "message": "Passkey sign-in is required for this account.",
+            "translation": ""
+        },
+        {
+            "id": "Too many sign-in attempts. Please try again in 10 seconds.",
+            "message": "Too many sign-in attempts. Please try again in 10 seconds.",
+            "translation": ""
+        },
+        {
             "id": "Invalid credentials. Please try again.",
             "message": "Invalid credentials. Please try again.",
             "translation": "Invalid credentials. Please try again."
@@ -474,11 +494,6 @@
         {
             "id": "Signed in.",
             "message": "Signed in.",
-            "translation": ""
-        },
-        {
-            "id": "Too many sign-in attempts. Please try again in 10 seconds.",
-            "message": "Too many sign-in attempts. Please try again in 10 seconds.",
             "translation": ""
         },
         {
@@ -6203,6 +6218,11 @@
             ]
         },
         {
+            "id": "A backup, file check or permanent deletion of this organization is in progress. Please try again later.",
+            "message": "A backup, file check or permanent deletion of this organization is in progress. Please try again later.",
+            "translation": ""
+        },
+        {
             "id": "Actual size {Size}",
             "message": "Actual size {Size}",
             "translation": "",
@@ -6759,6 +6779,11 @@
             ]
         },
         {
+            "id": "Permanent deletion has already started.",
+            "message": "Permanent deletion has already started.",
+            "translation": ""
+        },
+        {
             "id": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
             "message": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
             "translation": "",
@@ -6964,6 +6989,16 @@
             "translation": ""
         },
         {
+            "id": "The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.",
+            "message": "The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.",
+            "translation": ""
+        },
+        {
+            "id": "The database of this organization is missing or damaged.",
+            "message": "The database of this organization is missing or damaged.",
+            "translation": ""
+        },
+        {
             "id": "The object could not be verified. The size was not corrected.",
             "message": "The object could not be verified. The size was not corrected.",
             "translation": ""
@@ -6997,6 +7032,52 @@
             ]
         },
         {
+            "id": "The database of the organization «{Name}» ({Id}) cannot be read. It may still need files in the storage of this organization.",
+            "message": "The database of the organization «{Name}» ({Id}) cannot be read. It may still need files in the storage of this organization.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Id",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "id"
+                }
+            ]
+        },
+        {
+            "id": "The organization «{Name}» ({Id}) still needs files in the storage of this organization. See its file check.",
+            "message": "The organization «{Name}» ({Id}) still needs files in the storage of this organization. See its file check.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Id",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "id"
+                }
+            ]
+        },
+        {
             "id": "The stored file changed. Reload the page and try again.",
             "message": "The stored file changed. Reload the page and try again.",
             "translation": ""
@@ -7012,8 +7093,8 @@
             "translation": ""
         },
         {
-            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
-            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
+            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.",
+            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.",
             "translation": ""
         },
         {
@@ -7118,6 +7199,11 @@
                     "expr": "date"
                 }
             ]
+        },
+        {
+            "id": "You are already downloading a backup of this organization.",
+            "message": "You are already downloading a backup of this organization.",
+            "translation": ""
         },
         {
             "id": "You are not allowed to delete this organization.",
@@ -7394,28 +7480,13 @@
             "translation": ""
         },
         {
-            "id": "Passkey sign-in is required for this account.",
-            "message": "Passkey sign-in is required for this account.",
-            "translation": ""
-        },
-        {
-            "id": "Could not generate backup codes.",
-            "message": "Could not generate backup codes.",
-            "translation": ""
-        },
-        {
             "id": "Temporary password expired.",
             "message": "Temporary password expired.",
             "translation": ""
         },
         {
-            "id": "Could not generate temporary password.",
-            "message": "Could not generate temporary password.",
-            "translation": ""
-        },
-        {
-            "id": "Could not generate salt.",
-            "message": "Could not generate salt.",
+            "id": "Could not generate backup codes.",
+            "message": "Could not generate backup codes.",
             "translation": ""
         },
         {
@@ -7444,6 +7515,11 @@
             "translation": ""
         },
         {
+            "id": "Could not generate salt.",
+            "message": "Could not generate salt.",
+            "translation": ""
+        },
+        {
             "id": "Invalid passkey sign-in.",
             "message": "Invalid passkey sign-in.",
             "translation": ""
@@ -7456,6 +7532,11 @@
         {
             "id": "Passkey sign-in is not enabled for this account.",
             "message": "Passkey sign-in is not enabled for this account.",
+            "translation": ""
+        },
+        {
+            "id": "Passkey challenge is invalid or expired.",
+            "message": "Passkey challenge is invalid or expired.",
             "translation": ""
         },
         {
@@ -7474,6 +7555,11 @@
             "translation": ""
         },
         {
+            "id": "Account not found.",
+            "message": "Account not found.",
+            "translation": "Account not found."
+        },
+        {
             "id": "Only admins can run assisted passkey recovery for admins and supporters.",
             "message": "Only admins can run assisted passkey recovery for admins and supporters.",
             "translation": ""
@@ -7487,11 +7573,6 @@
             "id": "Passkey not found.",
             "message": "Passkey not found.",
             "translation": ""
-        },
-        {
-            "id": "Account not found.",
-            "message": "Account not found.",
-            "translation": "Account not found."
         },
         {
             "id": "Invalid passkey origin configuration.",
@@ -7509,11 +7590,6 @@
             "translation": ""
         },
         {
-            "id": "Passkey challenge is invalid or expired.",
-            "message": "Passkey challenge is invalid or expired.",
-            "translation": ""
-        },
-        {
             "id": "Unknown passkey credential.",
             "message": "Unknown passkey credential.",
             "translation": ""
@@ -7521,6 +7597,11 @@
         {
             "id": "Passkey account not found.",
             "message": "Passkey account not found.",
+            "translation": ""
+        },
+        {
+            "id": "Could not generate temporary password.",
+            "message": "Could not generate temporary password.",
             "translation": ""
         },
         {

@@ -67,6 +67,7 @@ func (qq *SignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *httpx.Request, c
 	if err != nil {
 		return nil, err
 	}
+	data.Email = normalizeEmail(data.Email)
 
 	if !qq.requestRateLimiter.Allow(
 		rateLimitKey("sign-in-ip", clientKeyFromRequest(req)),
@@ -87,7 +88,7 @@ func (qq *SignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *httpx.Request, c
 	}
 	// A policy refusal is not a password attempt. Check again in the write
 	// transaction because the organization can change policy while hashing.
-	key := rateLimitKey("sign-in-email", normalizeRateLimitedEmail(data.Email))
+	key := rateLimitKey("sign-in-email", data.Email)
 	if snapshot.ID != 0 {
 		// Reusing an address after deletion creates a different account.
 		key = rateLimitKey("sign-in-account", strconv.FormatInt(snapshot.ID, 10))

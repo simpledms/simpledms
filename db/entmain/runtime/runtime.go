@@ -395,44 +395,48 @@ func init() {
 	tenantDescPublicID := tenantMixinFields2[0].Descriptor()
 	// tenant.DefaultPublicID holds the default value on creation for the public_id field.
 	tenant.DefaultPublicID = tenantDescPublicID.Default.(func() entx.CIText)
+	// tenantDescStorageCheckedAt is the schema descriptor for storage_checked_at field.
+	tenantDescStorageCheckedAt := tenantFields[2].Descriptor()
+	// tenant.DefaultStorageCheckedAt holds the default value on creation for the storage_checked_at field.
+	tenant.DefaultStorageCheckedAt = tenantDescStorageCheckedAt.Default.(func() time.Time)
 	// tenantDescFirstName is the schema descriptor for first_name field.
-	tenantDescFirstName := tenantFields[3].Descriptor()
+	tenantDescFirstName := tenantFields[4].Descriptor()
 	// tenant.DefaultFirstName holds the default value on creation for the first_name field.
 	tenant.DefaultFirstName = tenantDescFirstName.Default.(string)
 	// tenantDescLastName is the schema descriptor for last_name field.
-	tenantDescLastName := tenantFields[4].Descriptor()
+	tenantDescLastName := tenantFields[5].Descriptor()
 	// tenant.DefaultLastName holds the default value on creation for the last_name field.
 	tenant.DefaultLastName = tenantDescLastName.Default.(string)
 	// tenantDescStreet is the schema descriptor for street field.
-	tenantDescStreet := tenantFields[5].Descriptor()
+	tenantDescStreet := tenantFields[6].Descriptor()
 	// tenant.DefaultStreet holds the default value on creation for the street field.
 	tenant.DefaultStreet = tenantDescStreet.Default.(string)
 	// tenantDescHouseNumber is the schema descriptor for house_number field.
-	tenantDescHouseNumber := tenantFields[6].Descriptor()
+	tenantDescHouseNumber := tenantFields[7].Descriptor()
 	// tenant.DefaultHouseNumber holds the default value on creation for the house_number field.
 	tenant.DefaultHouseNumber = tenantDescHouseNumber.Default.(string)
 	// tenantDescAdditionalAddressInfo is the schema descriptor for additional_address_info field.
-	tenantDescAdditionalAddressInfo := tenantFields[7].Descriptor()
+	tenantDescAdditionalAddressInfo := tenantFields[8].Descriptor()
 	// tenant.DefaultAdditionalAddressInfo holds the default value on creation for the additional_address_info field.
 	tenant.DefaultAdditionalAddressInfo = tenantDescAdditionalAddressInfo.Default.(string)
 	// tenantDescPostalCode is the schema descriptor for postal_code field.
-	tenantDescPostalCode := tenantFields[8].Descriptor()
+	tenantDescPostalCode := tenantFields[9].Descriptor()
 	// tenant.DefaultPostalCode holds the default value on creation for the postal_code field.
 	tenant.DefaultPostalCode = tenantDescPostalCode.Default.(string)
 	// tenantDescCity is the schema descriptor for city field.
-	tenantDescCity := tenantFields[9].Descriptor()
+	tenantDescCity := tenantFields[10].Descriptor()
 	// tenant.DefaultCity holds the default value on creation for the city field.
 	tenant.DefaultCity = tenantDescCity.Default.(string)
 	// tenantDescVatID is the schema descriptor for vat_id field.
-	tenantDescVatID := tenantFields[12].Descriptor()
+	tenantDescVatID := tenantFields[13].Descriptor()
 	// tenant.DefaultVatID holds the default value on creation for the vat_id field.
 	tenant.DefaultVatID = tenantDescVatID.Default.(string)
 	// tenantDescTwoFactorAuthEnforced is the schema descriptor for two_factor_auth_enforced field.
-	tenantDescTwoFactorAuthEnforced := tenantFields[16].Descriptor()
+	tenantDescTwoFactorAuthEnforced := tenantFields[17].Descriptor()
 	// tenant.DefaultTwoFactorAuthEnforced holds the default value on creation for the two_factor_auth_enforced field.
 	tenant.DefaultTwoFactorAuthEnforced = tenantDescTwoFactorAuthEnforced.Default.(bool)
 	// tenantDescPasskeyAuthEnforced is the schema descriptor for passkey_auth_enforced field.
-	tenantDescPasskeyAuthEnforced := tenantFields[17].Descriptor()
+	tenantDescPasskeyAuthEnforced := tenantFields[18].Descriptor()
 	// tenant.DefaultPasskeyAuthEnforced holds the default value on creation for the passkey_auth_enforced field.
 	tenant.DefaultPasskeyAuthEnforced = tenantDescPasskeyAuthEnforced.Default.(bool)
 	tenantaccountassignmentMixin := schema.TenantAccountAssignment{}.Mixin()

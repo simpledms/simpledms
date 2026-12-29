@@ -453,12 +453,16 @@ func (qq *Router) wrapRequest(handler handlerFn, isReadOnly bool, prepare autil.
 			}
 		*/
 
+		if buffered == nil {
+			// There is nothing to commit. A handler can end the transactions itself, so that a long
+			// download does not keep a database connection from other requests.
+			rollbackRequestTransactions(mainTx, nilableTenantTx)
+			return
+		}
 		if !qq.commitRequestTransactions(errorRW, mainTx, nilableTenantTx) {
 			return
 		}
-		if buffered != nil {
-			buffered.flush(rw)
-		}
+		buffered.flush(rw)
 	}
 }
 
@@ -798,14 +802,7 @@ func (qq *Router) handleError(
 		qq.renderError(rw, req, ctx, http.StatusInternalServerError, unexpectedErrorMessage)
 	}
 
-	if err := mainTx.Rollback(); err != nil {
-		log.Println(err)
-	}
-	if nilableTenantTx != nil {
-		if err := nilableTenantTx.Rollback(); err != nil {
-			log.Println(err)
-		}
-	}
+	rollbackRequestTransactions(mainTx, nilableTenantTx)
 }
 
 // bool is isRedirected

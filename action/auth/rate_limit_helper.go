@@ -47,7 +47,9 @@ func limitPasskeyRequests(
 	return nil
 }
 
-func normalizeRateLimitedEmail(email string) string {
+// normalizeEmail must be applied to an address from a form before it is used for the lookup and the
+// limit. If the two differed, the limit would tell which addresses have an account.
+func normalizeEmail(email string) string {
 	return strings.ToLower(strings.TrimSpace(email))
 }
 

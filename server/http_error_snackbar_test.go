@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -124,14 +125,13 @@ func TestFormattedHTTPErrorSnackbarRendersPercentInArgumentLiterally(t *testing.
 // form and in the JSON message read by the passkey sign-in script.
 func TestInactiveOrganizationSignInErrorSnackbarAndJSONMessage(t *testing.T) {
 	h := newActionTestHarness(t)
-	email := "inactive-organization-snackbar@example.com"
-	password := "supersecret"
-	createAccount(t, h.mainDB, email, password)
-
-	form := url.Values{}
-	form.Set("Email", email)
-	form.Set("Password", password)
+	attempts := 0
 	signIn := func(acceptLanguage string, accept string) *httptest.ResponseRecorder {
+		// Attempts for the same account have to be some seconds apart.
+		attempts++
+		email := fmt.Sprintf("inactive-organization-snackbar-%d@example.com", attempts)
+		createAccount(t, h.mainDB, email, "supersecret")
+		form := url.Values{"Email": {email}, "Password": {"supersecret"}}
 		req := httptest.NewRequest(
 			http.MethodPost, "/-/auth/sign-in-cmd", strings.NewReader(form.Encode()),
 		)

@@ -460,7 +460,9 @@ func TestRemovingTheLastWayToSignInNeedsARecentSignInWithoutMails(t *testing.T) 
 	requireStatus(authActions.ClearTemporaryPasswordCmd.Endpoint(), "", http.StatusForbidden)
 }
 
-func TestLostPasskeysCanBeDeletedWhereMailsAreSent(t *testing.T) {
+// An older session must not delete a passkey, because it can be stolen. For somebody who lost the
+// passkey and the backup codes it can be the last session, so the message must not end it.
+func TestOlderSessionsCannotDeletePasskeys(t *testing.T) {
 	harness := newPasskeyTestHarness(t)
 	enableMailsForTest(t, harness)
 	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
@@ -471,8 +473,16 @@ func TestLostPasskeysCanBeDeletedWhereMailsAreSent(t *testing.T) {
 		t, harness, accountx.ID, time.Now().Add(-time.Hour),
 	)
 
-	requireSSOStatus(t, browser.post(authActions.DeletePasskeyCmd.Endpoint(), "/", url.Values{"PasskeyID": {passkeyID}}), http.StatusForbidden)
-	requireSSOStatus(t, browser.post(authActions.ClearPasskeysCmd.Endpoint(), "/", nil), http.StatusForbidden)
+	for _, refused := range []*httptest.ResponseRecorder{
+		browser.post(authActions.DeletePasskeyCmd.Endpoint(), "/", url.Values{"PasskeyID": {passkeyID}}),
+		browser.post(authActions.ClearPasskeysCmd.Endpoint(), "/", nil),
+		browser.post(authActions.RegeneratePasskeyCodesCmd.Endpoint(), "/", nil),
+	} {
+		requireSSOStatus(t, refused, http.StatusForbidden)
+		if !strings.Contains(refused.Body.String(), "Otherwise, stay signed in and contact your administrator or support.") {
+			t.Errorf("the message ends the last session: %s", refused.Body.String())
+		}
+	}
 	requireSSOStatus(t, browser.post(authActions.SetInitialPasswordCmd.Endpoint(), "/", url.Values{"NewPassword": {"new-password-123"}, "ConfirmPassword": {"new-password-123"}}), http.StatusForbidden)
 	browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(t, harness, accountx.ID, time.Now())
 	requireSSOStatus(t, browser.post(
@@ -784,11 +794,60 @@ func TestPasskeyFinishCmdsLimitRequestsPerClient(t *testing.T) {
 	}
 }
 
-// Backup codes sign in as the account. A supporter must not become an admin with them, also if the
-// admin's account belongs to an organization of the supporter.
+// The recovery signs the user out, so it must not start if the backup codes would be refused.
+func TestAdminPasskeyRecoveryCmdRefusesAccountsThatCannotUseBackupCodes(t *testing.T) {
+	const email = "target@example.com"
+	requireRefused := func(t *testing.T, harness *actionTestHarness) {
+		t.Helper()
+		accounts := harness.mainDB.ReadWriteConn.Account
+		target := accounts.Query().Where(account.Email(entx.NewCIText(email))).OnlyX(t.Context())
+		harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
+			SetAccountID(target.ID).
+			SetCredentialID([]byte(rand.Text())).
+			SetCredentialJSON([]byte("{}")).
+			SetName("Lost").
+			ExecX(t.Context())
+		accounts.UpdateOneID(target.ID).SetPasskeyLoginEnabled(true).ExecX(t.Context())
+		targetSession := createSessionForAccountForRulesTest(t, harness, target.ID)
+		createAccountWithRole(t, harness.mainDB, "admin@example.com", "supersecret", mainrole.Admin)
+		admin := newSSOTestBrowser(t, harness)
+		admin.cookies[cookiex.SessionCookieName()] = createSessionForAccountForRulesTest(
+			t, harness, accounts.Query().Where(account.RoleEQ(mainrole.Admin)).OnlyIDX(t.Context()),
+		)
+
+		rr := admin.post(
+			harness.actions.Auth.AdminPasskeyRecoveryCmd.Endpoint(), "/", url.Values{"Email": {email}},
+		)
+
+		requireSSOStatus(t, rr, http.StatusConflict)
+		if codes := accounts.GetX(t.Context(), target.ID).PasskeyRecoveryCodeHashes; len(codes) > 0 {
+			t.Errorf("target has %d new backup codes", len(codes))
+		}
+		if !initialPasswordSessionExists(harness, targetSession) {
+			t.Error("target was signed out")
+		}
+	}
+
+	t.Run("SSO required", func(t *testing.T) {
+		harness := newSSOTestHarness(t)
+		organization := newSSOTestOrganization(t, harness, "owner@example.com")
+		organization.connect()
+		organization.test()
+		organization.invite(email, tenantrole.User)
+		requireRefused(t, harness)
+	})
+	t.Run("organization deleted", func(t *testing.T) {
+		harness := newPasskeyTestHarness(t)
+		_, tenantx := signUpAccount(t, harness, email)
+		harness.mainDB.ReadWriteConn.Tenant.UpdateOneID(tenantx.ID).SetDeletedAt(time.Now()).ExecX(t.Context())
+		requireRefused(t, harness)
+	})
+}
+
+// Backup codes sign in as the account. A supporter must not become an admin with them.
 func TestAdminPasskeyRecoveryCmdKeepsSupportersFromAdminAccounts(t *testing.T) {
 	harness := newPasskeyTestHarness(t)
-	supporter, tenantx := signUpAccount(t, harness, "supporter@example.com")
+	supporter, _ := signUpAccount(t, harness, "supporter@example.com")
 	harness.mainDB.ReadWriteConn.Account.UpdateOneID(supporter.ID).
 		SetRole(mainrole.Supporter).
 		ExecX(t.Context())
@@ -807,16 +866,8 @@ func TestAdminPasskeyRecoveryCmdKeepsSupportersFromAdminAccounts(t *testing.T) {
 	} {
 		t.Run(tc.role.String(), func(t *testing.T) {
 			email := strings.ToLower(tc.role.String()) + "-target@example.com"
-			createAccountWithRole(t, harness.mainDB, email, "supersecret", tc.role)
-			target := harness.mainDB.ReadWriteConn.Account.Query().
-				Where(account.Email(entx.NewCIText(email))).
-				OnlyX(t.Context())
-			harness.mainDB.ReadWriteConn.TenantAccountAssignment.Create().
-				SetTenantID(tenantx.ID).
-				SetAccountID(target.ID).
-				SetRole(tenantrole.User).
-				SetIsOwningTenant(true).
-				ExecX(t.Context())
+			target, _ := signUpAccount(t, harness, email)
+			harness.mainDB.ReadWriteConn.Account.UpdateOneID(target.ID).SetRole(tc.role).ExecX(t.Context())
 			harness.mainDB.ReadWriteConn.PasskeyCredential.Create().
 				SetAccountID(target.ID).
 				SetCredentialID([]byte(rand.Text())).

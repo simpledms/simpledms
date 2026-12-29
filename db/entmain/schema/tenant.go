@@ -1,6 +1,8 @@
 package schema
 
 import (
+	"time"
+
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/entsql"
 	"entgo.io/ent/schema/edge"
@@ -20,6 +22,10 @@ func (Tenant) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int64("id"),
 		field.Time("purge_started_at").Optional().Nillable(),
+		// Since when it is known that all files are in the tenant's own storage. Restores with old
+		// versions could leave some in the storage of the original tenant, so it is nil for tenants
+		// that such a version created, until a check finds none.
+		field.Time("storage_checked_at").Optional().Nillable().Default(time.Now),
 		// Shown in app if multiple tenants
 		field.String("name"), // TODO instance_name or name? // Unique or not? not possible if it could be empty on registration; just needed if others get invited...
 		// field.Enum("language").Values("English", "German"),

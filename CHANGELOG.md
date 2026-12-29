@@ -59,7 +59,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Two document types in a Space can no longer get the same name. Existing ones keep theirs.
 - The operating system no longer offers SimpleDMS to open JavaScript and WOFF files. You can still upload them.
 - Registering or deleting a passkey and regenerating backup codes sign you out on your other devices, so that a stolen session does not stay signed in.
-- You can register a passkey, regenerate backup codes, set a first password, add an owner, set the first app passphrase and save an SSO connection only within 15 minutes after signing in. Later, sign out and sign in again first.
+- You can add or delete a passkey, regenerate backup codes, set a first password, clear a temporary password, set the first app passphrase, add an owner, reset the SSO link of a user, and change SSO or passkey enforcement for the organization only within 15 minutes after signing in. Later, sign out and sign in again first. If you lost your passkey and your backup codes, stay signed in and contact your administrator or support instead.
 - Owners who do not use SSO need a passkey themselves before they can turn on passkey enforcement.
 - Turning on passkey enforcement signs out all members who do not use SSO. If an organization already enforces passkeys, members without one must register it before they can continue, also if they are still signed in.
 
@@ -86,6 +86,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - An expired temporary password no longer prevents you from changing your password.
 - If your organization requires a passkey, the backup codes stay open after you register it. Before, the next page replaced them at once.
 - A database error no longer signs you out.
+- Admins and supporters can create new backup codes for users of all organizations who lost their passkey. Before, it worked only in organizations they own. Accounts that cannot sign in with backup codes are refused.
 - On a server that sends no emails, "Reset password" says so and keeps the temporary password, instead of confirming an email that never arrives.
 
 ### Security
@@ -93,10 +94,9 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Removing a passkey or temporary password, changing organization sign-in settings and resetting an SSO link require a sign-in within the last 15 minutes.
 - Passkey registration must finish in the session that started it. The server checks the sign-in time again before saving the passkey.
 - Rapid password retries no longer extend the ten-second delay for an email address to a minute. The separate limit for each network still applies.
-
 - Members of a Space could request the names and email addresses of all users in the organization who are not in that Space. Now only owners can (GHSA-6vjq-rgq5-hw7m, reported by Cosmess).
 - Imports from a URL could reach services on the SimpleDMS server itself. The addresses that made this possible are now blocked (GHSA-fh4c-m64j-mvvw).
-- Wrong passwords, password resets and wrong backup codes no longer reveal through the message or the response time whether an email address has an account. Accounts that use a passkey or SSO still get the hint to use it.
+- Wrong passwords, password resets and wrong backup codes no longer reveal through the message, the response time or the limit on attempts whether an email address has an account. Accounts that use a passkey or SSO still get the hint to use it.
 - Limits on sign-in attempts count all addresses of an IPv6 network (/64) as one client. Before, a client could get around them by changing its address.
 - Requests from a few addresses can no longer keep everybody else from signing in, or an operator from unlocking the app.
 - Backup codes, the last step of a passkey sign-in and password changes have limits for each client or session.
@@ -112,9 +112,9 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Upgrade notes
 
-- The main database migration adds organization IDs to mail, records when permanent deletion starts and ties passkey registrations to sessions. Restart any passkey registration that was in progress during the update.
-
+- The main database migration adds organization IDs to mail, records when permanent deletion starts and when the storage of an organization was checked, and ties passkey registrations to sessions. Restart any passkey registration that was in progress during the update.
 - Database migrations run on startup. Back up your data before the upgrade.
+- If SimpleDMS serves HTTPS itself, it closes an HTTP/2 connection that accepts no data for ten minutes.
 - To use SSO, set `SIMPLEDMS_PUBLIC_ORIGIN`. The server must be able to reach the provider.
 - Behind a reverse proxy, check that `SIMPLEDMS_TRUSTED_PROXY_CIDRS` is set. Without it, all visitors count as one client for the limits on sign-in attempts.
 - SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.

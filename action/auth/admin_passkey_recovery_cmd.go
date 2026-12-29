@@ -1,16 +1,20 @@
 package auth
 
 import (
+	"errors"
 	"log"
+	"net/http"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/entmain"
 	account2 "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/mailer"
 	"github.com/simpledms/simpledms/util/actionx"
+	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -67,8 +71,11 @@ func (qq *AdminPasskeyRecoveryCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 		return err
 	}
 
-	targetAccountx, recoveryCodes, err := qq.passkeyService.AssistedRecoveryCodesForEmail(mainCtx, data.Email, 10)
+	targetAccountx, recoveryCodes, err := qq.passkeyService.AssistedRecoveryCodesForEmail(mainCtx, normalizeEmail(data.Email), 10)
 	if err != nil {
+		return err
+	}
+	if err := qq.ensureBackupCodesWork(mainCtx, targetAccountx); err != nil {
 		return err
 	}
 
@@ -94,4 +101,24 @@ func (qq *AdminPasskeyRecoveryCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 	}{
 		RecoveryCodes: recoveryCodes,
 	})
+}
+
+// ensureBackupCodesWork keeps the user from being signed out for backup codes that the sign-in
+// refuses.
+func (qq *AdminPasskeyRecoveryCmd) ensureBackupCodesWork(
+	ctx *ctxx.MainContext,
+	targetAccountx *entmain.Account,
+) error {
+	isSaaSModeEnabled := qq.infra.SystemConfig().IsSaaSModeEnabled()
+	err := ensureSignInMethodAllowed(ctx, targetAccountx, SignInMethodBackupCode, isSaaSModeEnabled)
+	if err == nil {
+		err = ensureActiveOrganizationForSignIn(ctx, targetAccountx, isSaaSModeEnabled)
+	}
+	if httpErr, ok := errors.AsType[*e.HTTPError](err); ok && httpErr.StatusCode() == http.StatusForbidden {
+		return e.NewHTTPErrorf(
+			http.StatusConflict,
+			"Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+		)
+	}
+	return err
 }

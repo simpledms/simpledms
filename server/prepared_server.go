@@ -59,6 +59,12 @@ func (qq *PreparedServer) Infra() *common.Infra {
 	return qq.router.infra
 }
 
+// MainDB returns the main database so wrappers can check or migrate their own data before the server
+// starts serving application requests.
+func (qq *PreparedServer) MainDB() *sqlx.MainDB {
+	return qq.mainDB
+}
+
 // Actions returns the core action set registered on Router so wrappers can reuse
 // its pages and commands instead of building second copies.
 func (qq *PreparedServer) Actions() *action.Actions {

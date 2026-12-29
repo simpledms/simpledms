@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"entgo.io/ent/privacy"
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
 
@@ -397,13 +398,22 @@ func (qq *PasskeyService) accountForRecoveryCode(
 	return accountx, nil
 }
 
+// AssistedRecoveryCodesForEmail creates backup codes for the account of any organization. The caller
+// must have checked that the acting account is an admin or a supporter.
 func (qq *PasskeyService) AssistedRecoveryCodesForEmail(
 	ctx ctxx.Context,
 	targetEmail string,
 	count int,
 ) (*entmain.Account, []string, error) {
-	targetAccountx, err := qq.AccountByEmail(ctx, targetEmail)
+	ctxWithPrivacyBypass := privacy.DecisionContext(ctx, privacy.Allow)
+	targetAccountx, err := ctx.VisitorCtx().MainTx.Account.Query().
+		Where(account.Email(entx.NewCIText(targetEmail))).
+		Only(ctxWithPrivacyBypass)
 	if err != nil {
+		if entmain.IsNotFound(err) {
+			return nil, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Account not found.")
+		}
+		log.Println(err)
 		return nil, nil, err
 	}
 
@@ -424,7 +434,7 @@ func (qq *PasskeyService) AssistedRecoveryCodesForEmail(
 	}
 
 	targetAccountm := NewAccount(targetAccountx)
-	recoveryCodes, err := targetAccountm.GenerateAndSetPasskeyRecoveryCodes(ctx, count)
+	recoveryCodes, err := targetAccountm.GenerateAndSetPasskeyRecoveryCodes(ctxWithPrivacyBypass, count)
 	if err != nil {
 		log.Println(err)
 		return nil, nil, err
@@ -454,22 +464,6 @@ func (qq *PasskeyService) OwnCredentialByPublicID(
 	}
 
 	return credentialx, nil
-}
-
-func (qq *PasskeyService) AccountByEmail(ctx ctxx.Context, email string) (*entmain.Account, error) {
-	accountx, err := ctx.VisitorCtx().MainTx.Account.Query().
-		Where(account.Email(entx.NewCIText(email))).
-		Only(ctx)
-	if err != nil {
-		if entmain.IsNotFound(err) {
-			return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Account not found.")
-		}
-
-		log.Println(err)
-		return nil, err
-	}
-
-	return accountx, nil
 }
 
 func (qq *PasskeyService) HasPasskeyCredentials(ctx ctxx.Context, accountID int64) (bool, error) {

@@ -13964,6 +13964,7 @@ type TenantMutation struct {
 	deleted_at                      *time.Time
 	public_id                       *entx.CIText
 	purge_started_at                *time.Time
+	storage_checked_at              *time.Time
 	name                            *string
 	first_name                      *string
 	last_name                       *string
@@ -14461,6 +14462,55 @@ func (m *TenantMutation) PurgeStartedAtCleared() bool {
 func (m *TenantMutation) ResetPurgeStartedAt() {
 	m.purge_started_at = nil
 	delete(m.clearedFields, tenant.FieldPurgeStartedAt)
+}
+
+// SetStorageCheckedAt sets the "storage_checked_at" field.
+func (m *TenantMutation) SetStorageCheckedAt(t time.Time) {
+	m.storage_checked_at = &t
+}
+
+// StorageCheckedAt returns the value of the "storage_checked_at" field in the mutation.
+func (m *TenantMutation) StorageCheckedAt() (r time.Time, exists bool) {
+	v := m.storage_checked_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldStorageCheckedAt returns the old "storage_checked_at" field's value of the Tenant entity.
+// If the Tenant object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TenantMutation) OldStorageCheckedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldStorageCheckedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldStorageCheckedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldStorageCheckedAt: %w", err)
+	}
+	return oldValue.StorageCheckedAt, nil
+}
+
+// ClearStorageCheckedAt clears the value of the "storage_checked_at" field.
+func (m *TenantMutation) ClearStorageCheckedAt() {
+	m.storage_checked_at = nil
+	m.clearedFields[tenant.FieldStorageCheckedAt] = struct{}{}
+}
+
+// StorageCheckedAtCleared returns if the "storage_checked_at" field was cleared in this mutation.
+func (m *TenantMutation) StorageCheckedAtCleared() bool {
+	_, ok := m.clearedFields[tenant.FieldStorageCheckedAt]
+	return ok
+}
+
+// ResetStorageCheckedAt resets all changes to the "storage_checked_at" field.
+func (m *TenantMutation) ResetStorageCheckedAt() {
+	m.storage_checked_at = nil
+	delete(m.clearedFields, tenant.FieldStorageCheckedAt)
 }
 
 // SetName sets the "name" field.
@@ -15619,7 +15669,7 @@ func (m *TenantMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TenantMutation) Fields() []string {
-	fields := make([]string, 0, 29)
+	fields := make([]string, 0, 30)
 	if m.created_at != nil {
 		fields = append(fields, tenant.FieldCreatedAt)
 	}
@@ -15643,6 +15693,9 @@ func (m *TenantMutation) Fields() []string {
 	}
 	if m.purge_started_at != nil {
 		fields = append(fields, tenant.FieldPurgeStartedAt)
+	}
+	if m.storage_checked_at != nil {
+		fields = append(fields, tenant.FieldStorageCheckedAt)
 	}
 	if m.name != nil {
 		fields = append(fields, tenant.FieldName)
@@ -15731,6 +15784,8 @@ func (m *TenantMutation) Field(name string) (ent.Value, bool) {
 		return m.PublicID()
 	case tenant.FieldPurgeStartedAt:
 		return m.PurgeStartedAt()
+	case tenant.FieldStorageCheckedAt:
+		return m.StorageCheckedAt()
 	case tenant.FieldName:
 		return m.Name()
 	case tenant.FieldFirstName:
@@ -15798,6 +15853,8 @@ func (m *TenantMutation) OldField(ctx context.Context, name string) (ent.Value, 
 		return m.OldPublicID(ctx)
 	case tenant.FieldPurgeStartedAt:
 		return m.OldPurgeStartedAt(ctx)
+	case tenant.FieldStorageCheckedAt:
+		return m.OldStorageCheckedAt(ctx)
 	case tenant.FieldName:
 		return m.OldName(ctx)
 	case tenant.FieldFirstName:
@@ -15904,6 +15961,13 @@ func (m *TenantMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetPurgeStartedAt(v)
+		return nil
+	case tenant.FieldStorageCheckedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetStorageCheckedAt(v)
 		return nil
 	case tenant.FieldName:
 		v, ok := value.(string)
@@ -16112,6 +16176,9 @@ func (m *TenantMutation) ClearedFields() []string {
 	if m.FieldCleared(tenant.FieldPurgeStartedAt) {
 		fields = append(fields, tenant.FieldPurgeStartedAt)
 	}
+	if m.FieldCleared(tenant.FieldStorageCheckedAt) {
+		fields = append(fields, tenant.FieldStorageCheckedAt)
+	}
 	if m.FieldCleared(tenant.FieldInvoiceChargesAcceptedAt) {
 		fields = append(fields, tenant.FieldInvoiceChargesAcceptedAt)
 	}
@@ -16158,6 +16225,9 @@ func (m *TenantMutation) ClearField(name string) error {
 		return nil
 	case tenant.FieldPurgeStartedAt:
 		m.ClearPurgeStartedAt()
+		return nil
+	case tenant.FieldStorageCheckedAt:
+		m.ClearStorageCheckedAt()
 		return nil
 	case tenant.FieldInvoiceChargesAcceptedAt:
 		m.ClearInvoiceChargesAcceptedAt()
@@ -16208,6 +16278,9 @@ func (m *TenantMutation) ResetField(name string) error {
 		return nil
 	case tenant.FieldPurgeStartedAt:
 		m.ResetPurgeStartedAt()
+		return nil
+	case tenant.FieldStorageCheckedAt:
+		m.ResetStorageCheckedAt()
 		return nil
 	case tenant.FieldName:
 		m.ResetName()

@@ -75,6 +75,7 @@ func (qq *ResetPasswordCmd) PrepareWrite(
 	if err != nil {
 		return nil, err
 	}
+	data.Email = normalizeEmail(data.Email)
 	if !qq.infra.SystemConfig().CanSendMails() {
 		// Nobody would get the new password, and a temporary one that still works would be replaced.
 		return nil, e.NewHTTPErrorf(
@@ -93,7 +94,7 @@ func (qq *ResetPasswordCmd) PrepareWrite(
 		)
 	}
 	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("reset-password-email", normalizeRateLimitedEmail(data.Email)),
+		rateLimitKey("reset-password-email", data.Email),
 		resetRateLimitWindow,
 		resetRateLimitPerEmail,
 	) {

@@ -121,6 +121,26 @@ func (_u *TenantUpdate) ClearPurgeStartedAt() *TenantUpdate {
 	return _u
 }
 
+// SetStorageCheckedAt sets the "storage_checked_at" field.
+func (_u *TenantUpdate) SetStorageCheckedAt(v time.Time) *TenantUpdate {
+	_u.mutation.SetStorageCheckedAt(v)
+	return _u
+}
+
+// SetNillableStorageCheckedAt sets the "storage_checked_at" field if the given value is not nil.
+func (_u *TenantUpdate) SetNillableStorageCheckedAt(v *time.Time) *TenantUpdate {
+	if v != nil {
+		_u.SetStorageCheckedAt(*v)
+	}
+	return _u
+}
+
+// ClearStorageCheckedAt clears the value of the "storage_checked_at" field.
+func (_u *TenantUpdate) ClearStorageCheckedAt() *TenantUpdate {
+	_u.mutation.ClearStorageCheckedAt()
+	return _u
+}
+
 // SetName sets the "name" field.
 func (_u *TenantUpdate) SetName(v string) *TenantUpdate {
 	_u.mutation.SetName(v)
@@ -700,6 +720,12 @@ func (_u *TenantUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if _u.mutation.PurgeStartedAtCleared() {
 		_spec.ClearField(tenant.FieldPurgeStartedAt, field.TypeTime)
 	}
+	if value, ok := _u.mutation.StorageCheckedAt(); ok {
+		_spec.SetField(tenant.FieldStorageCheckedAt, field.TypeTime, value)
+	}
+	if _u.mutation.StorageCheckedAtCleared() {
+		_spec.ClearField(tenant.FieldStorageCheckedAt, field.TypeTime)
+	}
 	if value, ok := _u.mutation.Name(); ok {
 		_spec.SetField(tenant.FieldName, field.TypeString, value)
 	}
@@ -1078,6 +1104,26 @@ func (_u *TenantUpdateOne) SetNillablePurgeStartedAt(v *time.Time) *TenantUpdate
 // ClearPurgeStartedAt clears the value of the "purge_started_at" field.
 func (_u *TenantUpdateOne) ClearPurgeStartedAt() *TenantUpdateOne {
 	_u.mutation.ClearPurgeStartedAt()
+	return _u
+}
+
+// SetStorageCheckedAt sets the "storage_checked_at" field.
+func (_u *TenantUpdateOne) SetStorageCheckedAt(v time.Time) *TenantUpdateOne {
+	_u.mutation.SetStorageCheckedAt(v)
+	return _u
+}
+
+// SetNillableStorageCheckedAt sets the "storage_checked_at" field if the given value is not nil.
+func (_u *TenantUpdateOne) SetNillableStorageCheckedAt(v *time.Time) *TenantUpdateOne {
+	if v != nil {
+		_u.SetStorageCheckedAt(*v)
+	}
+	return _u
+}
+
+// ClearStorageCheckedAt clears the value of the "storage_checked_at" field.
+func (_u *TenantUpdateOne) ClearStorageCheckedAt() *TenantUpdateOne {
+	_u.mutation.ClearStorageCheckedAt()
 	return _u
 }
 
@@ -1689,6 +1735,12 @@ func (_u *TenantUpdateOne) sqlSave(ctx context.Context) (_node *Tenant, err erro
 	}
 	if _u.mutation.PurgeStartedAtCleared() {
 		_spec.ClearField(tenant.FieldPurgeStartedAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.StorageCheckedAt(); ok {
+		_spec.SetField(tenant.FieldStorageCheckedAt, field.TypeTime, value)
+	}
+	if _u.mutation.StorageCheckedAtCleared() {
+		_spec.ClearField(tenant.FieldStorageCheckedAt, field.TypeTime)
 	}
 	if value, ok := _u.mutation.Name(); ok {
 		_spec.SetField(tenant.FieldName, field.TypeString, value)

@@ -207,6 +207,13 @@
             "fuzzy": true
         },
         {
+            "id": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "message": "Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.",
+            "translation": "Les codes de secours ne fonctionneraient pas pour ce compte. Il ne peut se connecter qu'avec le SSO, ou son organisation a été supprimée.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Change password",
             "message": "Change password",
             "translation": "Changer le mot de passe",
@@ -584,6 +591,13 @@
             "fuzzy": true
         },
         {
+            "id": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
+            "message": "This action needs a sign-in within the last 15 minutes. If you can still use your passkey, a backup code or SSO, sign out and sign in again. Otherwise, stay signed in and contact your administrator or support.",
+            "translation": "Cette action n'est possible que dans les 15 minutes qui suivent la connexion. Si vous pouvez encore utiliser votre Passkey, un code de secours ou le SSO, déconnectez-vous, puis reconnectez-vous. Sinon, restez connecté et contactez votre administrateur ou le support.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
             "message": "Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.",
             "translation": "Veuillez vous déconnecter, puis vous reconnecter. Cette action n'est possible que dans les 15 minutes qui suivent la connexion.",
@@ -626,6 +640,20 @@
             "fuzzy": true
         },
         {
+            "id": "Passkey sign-in is required for this account.",
+            "message": "Passkey sign-in is required for this account.",
+            "translation": "La connexion avec Passkey est requise pour ce compte.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Too many sign-in attempts. Please try again in 10 seconds.",
+            "message": "Too many sign-in attempts. Please try again in 10 seconds.",
+            "translation": "Trop de tentatives de connexion. Veuillez réessayer dans 10 secondes.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Invalid credentials. Please try again.",
             "message": "Invalid credentials. Please try again.",
             "translation": "Identifiants invalides. Veuillez réessayer.",
@@ -643,13 +671,6 @@
             "id": "Signed in.",
             "message": "Signed in.",
             "translation": "Connecté.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Too many sign-in attempts. Please try again in 10 seconds.",
-            "message": "Too many sign-in attempts. Please try again in 10 seconds.",
-            "translation": "Trop de tentatives de connexion. Veuillez réessayer dans 10 secondes.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -8091,6 +8112,13 @@
             "fuzzy": true
         },
         {
+            "id": "A backup, file check or permanent deletion of this organization is in progress. Please try again later.",
+            "message": "A backup, file check or permanent deletion of this organization is in progress. Please try again later.",
+            "translation": "Une sauvegarde, une vérification des fichiers ou une suppression définitive de cette organisation est en cours. Veuillez réessayer plus tard.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Actual size {Size}",
             "message": "Actual size {Size}",
             "translation": "Taille réelle {Size}",
@@ -8783,6 +8811,13 @@
             "fuzzy": true
         },
         {
+            "id": "Permanent deletion has already started.",
+            "message": "Permanent deletion has already started.",
+            "translation": "La suppression définitive a déjà commencé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
             "message": "Permanently delete the organization «{Name}» with all its files and accounts? This cannot be undone.",
             "translation": "Supprimer définitivement l'organisation «{Name}» avec tous ses fichiers et comptes ? Cette action est irréversible.",
@@ -9034,6 +9069,20 @@
             "fuzzy": true
         },
         {
+            "id": "The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.",
+            "message": "The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.",
+            "translation": "La base de données de cette organisation ne peut pas être lue. Si elle ne peut pas être réparée, supprimez son fichier et réessayez.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "The database of this organization is missing or damaged.",
+            "message": "The database of this organization is missing or damaged.",
+            "translation": "La base de données de cette organisation est introuvable ou endommagée.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "The object could not be verified. The size was not corrected.",
             "message": "The object could not be verified. The size was not corrected.",
             "translation": "L'objet n'a pas pu être vérifié. La taille n'a pas été corrigée.",
@@ -9073,6 +9122,56 @@
             "fuzzy": true
         },
         {
+            "id": "The database of the organization «{Name}» ({Id}) cannot be read. It may still need files in the storage of this organization.",
+            "message": "The database of the organization «{Name}» ({Id}) cannot be read. It may still need files in the storage of this organization.",
+            "translation": "La base de données de l'organisation «{Name}» ({Id}) ne peut pas être lue. «{Name}» a peut-être encore besoin de fichiers dans le stockage de cette organisation.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Id",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "id"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The organization «{Name}» ({Id}) still needs files in the storage of this organization. See its file check.",
+            "message": "The organization «{Name}» ({Id}) still needs files in the storage of this organization. See its file check.",
+            "translation": "L'organisation «{Name}» ({Id}) a encore besoin de fichiers dans le stockage de cette organisation. Consultez la vérification des fichiers de «{Name}».",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                },
+                {
+                    "id": "Id",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "id"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "The stored file changed. Reload the page and try again.",
             "message": "The stored file changed. Reload the page and try again.",
             "translation": "Le fichier stocké a changé. Rechargez la page et réessayez.",
@@ -9094,9 +9193,9 @@
             "fuzzy": true
         },
         {
-            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
-            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.",
-            "translation": "Ces fichiers se trouvent dans le stockage d'une autre organisation, par exemple après une restauration avec une ancienne version. Ils sont perdus si l'autre organisation est supprimée.",
+            "id": "These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.",
+            "message": "These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.",
+            "translation": "Ces fichiers se trouvent dans le stockage d'une autre organisation, par exemple après une restauration avec une ancienne version. Tant qu'ils s'y trouvent, l'autre organisation ne peut pas être supprimée définitivement.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9223,6 +9322,13 @@
                     "expr": "date"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "You are already downloading a backup of this organization.",
+            "message": "You are already downloading a backup of this organization.",
+            "translation": "Vous téléchargez déjà une sauvegarde de cette organisation.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -9604,20 +9710,6 @@
             "fuzzy": true
         },
         {
-            "id": "Passkey sign-in is required for this account.",
-            "message": "Passkey sign-in is required for this account.",
-            "translation": "La connexion avec Passkey est requise pour ce compte.",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Could not generate backup codes.",
-            "message": "Could not generate backup codes.",
-            "translation": "Impossible de générer les codes de secours.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Temporary password expired.",
             "message": "Temporary password expired.",
             "translation": "Le mot de passe temporaire a expiré.",
@@ -9625,16 +9717,9 @@
             "fuzzy": true
         },
         {
-            "id": "Could not generate temporary password.",
-            "message": "Could not generate temporary password.",
-            "translation": "Impossible de générer le mot de passe temporaire.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
-            "id": "Could not generate salt.",
-            "message": "Could not generate salt.",
-            "translation": "Impossible de générer le sel.",
+            "id": "Could not generate backup codes.",
+            "message": "Could not generate backup codes.",
+            "translation": "Impossible de générer les codes de secours.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9674,6 +9759,13 @@
             "fuzzy": true
         },
         {
+            "id": "Could not generate salt.",
+            "message": "Could not generate salt.",
+            "translation": "Impossible de générer le sel.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Invalid passkey sign-in.",
             "message": "Invalid passkey sign-in.",
             "translation": "Connexion avec Passkey invalide.",
@@ -9691,6 +9783,13 @@
             "id": "Passkey sign-in is not enabled for this account.",
             "message": "Passkey sign-in is not enabled for this account.",
             "translation": "La connexion avec Passkey n'est pas activée pour ce compte.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Passkey challenge is invalid or expired.",
+            "message": "Passkey challenge is invalid or expired.",
+            "translation": "La demande de vérification du Passkey est invalide ou a expiré.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -9716,6 +9815,13 @@
             "fuzzy": true
         },
         {
+            "id": "Account not found.",
+            "message": "Account not found.",
+            "translation": "Compte non trouvé.",
+            "translatorComment": "Translated from English by Junie",
+            "fuzzy": true
+        },
+        {
             "id": "Only admins can run assisted passkey recovery for admins and supporters.",
             "message": "Only admins can run assisted passkey recovery for admins and supporters.",
             "translation": "Seuls les administrateurs peuvent exécuter la récupération assistée de Passkey pour les administrateurs et les supporters.",
@@ -9734,13 +9840,6 @@
             "message": "Passkey not found.",
             "translation": "Passkey introuvable.",
             "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Account not found.",
-            "message": "Account not found.",
-            "translation": "Compte non trouvé.",
-            "translatorComment": "Translated from English by Junie",
             "fuzzy": true
         },
         {
@@ -9765,13 +9864,6 @@
             "fuzzy": true
         },
         {
-            "id": "Passkey challenge is invalid or expired.",
-            "message": "Passkey challenge is invalid or expired.",
-            "translation": "La demande de vérification du Passkey est invalide ou a expiré.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Unknown passkey credential.",
             "message": "Unknown passkey credential.",
             "translation": "Identifiant Passkey inconnu.",
@@ -9783,6 +9875,13 @@
             "message": "Passkey account not found.",
             "translation": "Compte Passkey introuvable.",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Could not generate temporary password.",
+            "message": "Could not generate temporary password.",
+            "translation": "Impossible de générer le mot de passe temporaire.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {

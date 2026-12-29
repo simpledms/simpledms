@@ -5,6 +5,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
+
+	"github.com/simpledms/simpledms/util/httpx"
 )
 
 func TestNewPublicHandlerDeniesCrossOriginFramingAndSniffing(t *testing.T) {
@@ -70,6 +73,28 @@ func TestNewPublicHandlerAbortsStartedResponseOnErrAbortHandler(t *testing.T) {
 	}
 }
 
+// Without a write deadline, a client that stops reading keeps a download running forever.
+func TestDownloadsCanLimitHowLongTheyWaitForTheClient(t *testing.T) {
+	server := httptest.NewServer(newPublicHandler(http.HandlerFunc(
+		func(rw http.ResponseWriter, _ *http.Request) {
+			err := http.NewResponseController(httpx.NewResponseWriter(rw)).
+				SetWriteDeadline(time.Now().Add(time.Minute))
+			if err != nil {
+				t.Errorf("set write deadline: %v", err)
+			}
+		},
+	)))
+	defer server.Close()
+	resp, err := server.Client().Get(server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = resp.Body.Close()
+	if resp.Header.Get("Vary") != "Accept-Encoding" || resp.StatusCode != http.StatusOK {
+		t.Fatalf("status %d, headers %v", resp.StatusCode, resp.Header)
+	}
+}
+
 func TestNewPublicHandlerRecoversOtherPanicsWithInternalServerError(t *testing.T) {
 	handler := newPublicHandler(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
 		panic("unexpected")
@@ -95,5 +120,9 @@ func TestNewHTTPServerBoundsHeaderAndIdleTimeButNotBodies(t *testing.T) {
 	}
 	if server.ReadTimeout != 0 || server.WriteTimeout != 0 {
 		t.Fatal("body timeouts would abort large uploads and downloads")
+	}
+	// The write deadline of a download cannot end it over HTTP/2 while the connection itself is blocked.
+	if server.HTTP2 == nil || server.HTTP2.WriteByteTimeout <= 0 {
+		t.Fatal("expected a timeout for HTTP/2 connections that the client stopped reading")
 	}
 }

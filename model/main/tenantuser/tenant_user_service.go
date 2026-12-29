@@ -4,6 +4,7 @@ import (
 	"errors"
 	"log"
 	"net/http"
+	"strings"
 
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
@@ -33,6 +34,8 @@ func Create(
 ) error {
 	repository := NewEntTenantUserRepository()
 
+	// The forms for signing in remove the spaces too.
+	email = strings.TrimSpace(email)
 	exists, err := repository.AccountExistsByEmail(ctx, email)
 	if err != nil {
 		return err

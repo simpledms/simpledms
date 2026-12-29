@@ -3,6 +3,7 @@ package signup
 import (
 	"log"
 	"net/http"
+	"strings"
 	"time"
 
 	"entgo.io/ent/privacy"
@@ -39,6 +40,9 @@ func (qq *SignUpService) SignUp(
 	skipSendingMail bool,
 	signInURL string,
 ) (*account.Account, error) {
+	// The forms for signing in remove the spaces too.
+	email = strings.TrimSpace(email)
+
 	// Email uniqueness is global, including accounts hidden from the current admin.
 	// Scope the privacy bypass to this lookup and reject before creating a tenant.
 	emailExists, err := ctx.VisitorCtx().MainTx.Account.Query().

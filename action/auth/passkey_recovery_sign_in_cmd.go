@@ -63,6 +63,7 @@ func (qq *PasskeyRecoverySignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *h
 	if err != nil {
 		return nil, err
 	}
+	data.Email = normalizeEmail(data.Email)
 
 	if !qq.requestRateLimiter.Allow(
 		rateLimitKey("backup-code-ip", clientKeyFromRequest(req)),
@@ -72,7 +73,7 @@ func (qq *PasskeyRecoverySignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *h
 		return nil, e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 	if !qq.requestRateLimiter.Allow(
-		rateLimitKey("backup-code-email", normalizeRateLimitedEmail(data.Email)),
+		rateLimitKey("backup-code-email", data.Email),
 		backupCodeRateLimitWindow,
 		backupCodeRateLimitPerEmail,
 	) {

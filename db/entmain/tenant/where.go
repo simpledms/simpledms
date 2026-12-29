@@ -98,6 +98,11 @@ func PurgeStartedAt(v time.Time) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldPurgeStartedAt, v))
 }
 
+// StorageCheckedAt applies equality check predicate on the "storage_checked_at" field. It's identical to StorageCheckedAtEQ.
+func StorageCheckedAt(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldStorageCheckedAt, v))
+}
+
 // Name applies equality check predicate on the "name" field. It's identical to NameEQ.
 func Name(v string) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldName, v))
@@ -531,6 +536,56 @@ func PurgeStartedAtIsNil() predicate.Tenant {
 // PurgeStartedAtNotNil applies the NotNil predicate on the "purge_started_at" field.
 func PurgeStartedAtNotNil() predicate.Tenant {
 	return predicate.Tenant(sql.FieldNotNull(FieldPurgeStartedAt))
+}
+
+// StorageCheckedAtEQ applies the EQ predicate on the "storage_checked_at" field.
+func StorageCheckedAtEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldStorageCheckedAt, v))
+}
+
+// StorageCheckedAtNEQ applies the NEQ predicate on the "storage_checked_at" field.
+func StorageCheckedAtNEQ(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNEQ(FieldStorageCheckedAt, v))
+}
+
+// StorageCheckedAtIn applies the In predicate on the "storage_checked_at" field.
+func StorageCheckedAtIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldIn(FieldStorageCheckedAt, vs...))
+}
+
+// StorageCheckedAtNotIn applies the NotIn predicate on the "storage_checked_at" field.
+func StorageCheckedAtNotIn(vs ...time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotIn(FieldStorageCheckedAt, vs...))
+}
+
+// StorageCheckedAtGT applies the GT predicate on the "storage_checked_at" field.
+func StorageCheckedAtGT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGT(FieldStorageCheckedAt, v))
+}
+
+// StorageCheckedAtGTE applies the GTE predicate on the "storage_checked_at" field.
+func StorageCheckedAtGTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGTE(FieldStorageCheckedAt, v))
+}
+
+// StorageCheckedAtLT applies the LT predicate on the "storage_checked_at" field.
+func StorageCheckedAtLT(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLT(FieldStorageCheckedAt, v))
+}
+
+// StorageCheckedAtLTE applies the LTE predicate on the "storage_checked_at" field.
+func StorageCheckedAtLTE(v time.Time) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLTE(FieldStorageCheckedAt, v))
+}
+
+// StorageCheckedAtIsNil applies the IsNil predicate on the "storage_checked_at" field.
+func StorageCheckedAtIsNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldIsNull(FieldStorageCheckedAt))
+}
+
+// StorageCheckedAtNotNil applies the NotNil predicate on the "storage_checked_at" field.
+func StorageCheckedAtNotNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotNull(FieldStorageCheckedAt))
 }
 
 // NameEQ applies the EQ predicate on the "name" field.

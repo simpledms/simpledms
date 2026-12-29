@@ -13,7 +13,12 @@ import (
 
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/entmain/account"
+	"github.com/simpledms/simpledms/db/entmain/session"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/ui/uix/route"
+	"github.com/simpledms/simpledms/util/accountutil"
+	"github.com/simpledms/simpledms/util/cookiex"
 )
 
 // Neither the answers nor the limits of the sign-in form may tell which email addresses have an
@@ -55,6 +60,118 @@ func TestSignInCmdAnswersUnknownAccountsLikeExistingOnes(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// The form accepts some characters around an address that are not part of it.
+func TestFormattedEmailsMeanTheSameAccount(t *testing.T) {
+	const email = "formatted@example.com"
+	noBreakSpace := string(rune(160))
+	formattedEmail := noBreakSpace + "Formatted@Example.com" + noBreakSpace
+
+	t.Run("sign-in attempts are counted together", func(t *testing.T) {
+		harness := newActionTestHarness(t)
+		createAccount(t, harness.mainDB, email, "supersecret")
+		for _, address := range []string{email, "unknown-" + email} {
+			for i, form := range []string{address, noBreakSpace + address} {
+				rr := postVisitorForm(harness, harness.actions.Auth.SignInCmd.Endpoint(), url.Values{
+					"Email":    {form},
+					"Password": {"wrong-password"},
+				})
+				if want := []int{http.StatusOK, http.StatusUnauthorized}[i]; rr.Code != want {
+					t.Errorf("attempt %d with %q: status %d, want %d", i+1, form, rr.Code, want)
+				}
+			}
+		}
+	})
+
+	t.Run("reset password", func(t *testing.T) {
+		harness := newActionTestHarness(t)
+		enableMailsForTest(t, harness)
+		createAccount(t, harness.mainDB, email, "supersecret")
+		postVisitorForm(harness, harness.actions.Auth.ResetPasswordCmd.Endpoint(), url.Values{
+			"Email": {formattedEmail},
+		})
+		if count := harness.mainDB.ReadOnlyConn.Mail.Query().CountX(t.Context()); count != 1 {
+			t.Errorf("%d mails with a temporary password, want 1", count)
+		}
+	})
+
+	t.Run("sign in with SSO", func(t *testing.T) {
+		harness := newSSOTestHarness(t)
+		organization := newSSOTestOrganization(t, harness, "owner@example.com")
+		organization.connect()
+		organization.test()
+		organization.invite(email, tenantrole.User)
+		requireSSOStatus(t, newSSOTestBrowser(t, harness).post(
+			harness.actions.Auth.SSOSignInCmd.Endpoint(), "/", url.Values{"Email": {formattedEmail}},
+		), http.StatusOK)
+	})
+
+	t.Run("sign in with a backup code", func(t *testing.T) {
+		harness := newActionTestHarness(t)
+		accountx, _ := signUpAccount(t, harness, email)
+		salt, ok := accountutil.RandomSalt()
+		if !ok {
+			t.Fatal("no salt")
+		}
+		updateAccountByEmail(harness, email).
+			SetPasskeyLoginEnabled(true).
+			SetPasskeyRecoveryCodeSalt(salt).
+			SetPasskeyRecoveryCodeHashes([]string{accountutil.PasswordHash("CODE2345", salt)}).
+			ExecX(t.Context())
+		postVisitorForm(harness, harness.actions.Auth.PasskeyRecoverySignInCmd.Endpoint(), url.Values{
+			"Email":      {formattedEmail},
+			"BackupCode": {"CODE-2345"},
+		})
+		if !harness.mainDB.ReadOnlyConn.Session.Query().Where(session.AccountID(accountx.ID)).ExistX(t.Context()) {
+			t.Error("not signed in")
+		}
+	})
+}
+
+// The forms for signing in remove the spaces, so an address stored with them would never be found.
+func TestNewAccountsAreStoredWithoutSpacesAroundTheEmail(t *testing.T) {
+	harness := newActionTestHarness(t)
+	noBreakSpace := string(rune(160))
+	owner, tenantx := signUpAccount(t, harness, noBreakSpace+"owner@example.com")
+	if email := owner.Email.String(); email != "owner@example.com" {
+		t.Errorf("signed up as %q", email)
+	}
+
+	initTenantDB(t, harness, tenantx)
+	browser := newSSOTestBrowser(t, harness)
+	browser.cookies[cookiex.SessionCookieName()] = createSessionSignedInAt(t, harness, owner.ID, time.Now())
+	requireSSOStatus(t, browser.post(
+		harness.actions.ManageTenantUsers.CreateUserCmd.Endpoint(),
+		route.ManageUsersOfTenant(tenantx.PublicID.String()),
+		url.Values{
+			"Role": {"User"}, "Email": {noBreakSpace + "invited@example.com"},
+			"FirstName": {"Invited"}, "LastName": {"User"}, "Language": {"English"},
+		},
+	), http.StatusOK)
+	if !harness.mainDB.ReadWriteConn.Account.Query().
+		Where(account.Email(entx.NewCIText("invited@example.com"))).
+		ExistX(t.Context()) {
+		t.Error("the invited user cannot be found by the email address")
+	}
+}
+
+// The limits in memory start over when the server restarts.
+func TestSignInCooldownSurvivesARestart(t *testing.T) {
+	harness := newActionTestHarness(t)
+	createAccount(t, harness.mainDB, "restart@example.com", "supersecret")
+	signIn := func() int {
+		return postVisitorForm(harness, harness.actions.Auth.SignInCmd.Endpoint(), url.Values{
+			"Email":    {"restart@example.com"},
+			"Password": {"supersecret"},
+		}).Code
+	}
+	updateAccountByEmail(harness, "restart@example.com").
+		SetLastLoginAttemptAt(time.Now()).
+		ExecX(t.Context())
+	if status := signIn(); status != http.StatusUnauthorized {
+		t.Fatalf("status %d during the cooldown, want %d", status, http.StatusUnauthorized)
 	}
 }
 

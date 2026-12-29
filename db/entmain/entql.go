@@ -312,6 +312,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tenant.FieldDeletedAt:                   {Type: field.TypeTime, Column: tenant.FieldDeletedAt},
 			tenant.FieldPublicID:                    {Type: field.TypeString, Column: tenant.FieldPublicID},
 			tenant.FieldPurgeStartedAt:              {Type: field.TypeTime, Column: tenant.FieldPurgeStartedAt},
+			tenant.FieldStorageCheckedAt:            {Type: field.TypeTime, Column: tenant.FieldStorageCheckedAt},
 			tenant.FieldName:                        {Type: field.TypeString, Column: tenant.FieldName},
 			tenant.FieldFirstName:                   {Type: field.TypeString, Column: tenant.FieldFirstName},
 			tenant.FieldLastName:                    {Type: field.TypeString, Column: tenant.FieldLastName},
@@ -2550,6 +2551,11 @@ func (f *TenantFilter) WherePublicID(p entql.StringP) {
 // WherePurgeStartedAt applies the entql time.Time predicate on the purge_started_at field.
 func (f *TenantFilter) WherePurgeStartedAt(p entql.TimeP) {
 	f.Where(p.Field(tenant.FieldPurgeStartedAt))
+}
+
+// WhereStorageCheckedAt applies the entql time.Time predicate on the storage_checked_at field.
+func (f *TenantFilter) WhereStorageCheckedAt(p entql.TimeP) {
+	f.Where(p.Field(tenant.FieldStorageCheckedAt))
 }
 
 // WhereName applies the entql string predicate on the name field.

@@ -199,7 +199,7 @@ func (qq *Account) IsPasskeyLoginEnabled() bool {
 	return qq.Data.PasskeyLoginEnabled
 }
 
-func (qq *Account) GenerateAndSetPasskeyRecoveryCodes(ctx ctxx.Context, count int) ([]string, error) {
+func (qq *Account) GenerateAndSetPasskeyRecoveryCodes(ctx context.Context, count int) ([]string, error) {
 	if count <= 0 {
 		count = 10
 	}

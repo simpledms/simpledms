@@ -38,6 +38,7 @@ func saasTextsGotextHelper() {
 	pp := message.NewPrinter(language.English)
 	pp.Sprintf("%s (%d)", name, count)
 	pp.Sprintf("%s, deleted on %s", textPart, date)
+	pp.Sprintf("A backup, file check or permanent deletion of this organization is in progress. Please try again later.")
 	pp.Sprintf("Actual size %s", size)
 	pp.Sprintf("All organizations")
 	pp.Sprintf("An organization can only be deleted permanently 30 days after it was deleted.")
@@ -117,6 +118,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("Organization is not initialized yet.")
 	pp.Sprintf("Organizations")
 	pp.Sprintf("Organizations (%d)", count)
+	pp.Sprintf("Permanent deletion has already started.")
 	pp.Sprintf(
 		"Permanently delete the organization «%s» with all its files and accounts? This cannot be undone.",
 		name,
@@ -146,16 +148,26 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("The file belongs to a different storage location.")
 	pp.Sprintf("The file content does not match the recorded content hash. The file was not repaired.")
 	pp.Sprintf("The issue does not exist anymore. Reload the page to see the current state.")
+	pp.Sprintf("The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.")
+	pp.Sprintf("The database of this organization is missing or damaged.")
 	pp.Sprintf("The object could not be verified. The size was not corrected.")
 	pp.Sprintf("The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.")
 	pp.Sprintf(
 		"The object's decompressed size is %d bytes, but the recorded upload size is %d bytes. The file was not repaired.",
 		count, requests,
 	)
+	pp.Sprintf(
+		"The database of the organization «%s» (%s) cannot be read. It may still need files in the storage of this organization.",
+		name, id,
+	)
+	pp.Sprintf(
+		"The organization «%s» (%s) still needs files in the storage of this organization. See its file check.",
+		name, id,
+	)
 	pp.Sprintf("The stored file changed. Reload the page and try again.")
 	pp.Sprintf("The temporary object could not be verified. The file was not recovered.")
 	pp.Sprintf("The temporary object does not exist anymore.")
-	pp.Sprintf("These files are stored in the storage of another organization, for example after a restore with an older version. They are lost if the other organization is deleted.")
+	pp.Sprintf("These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.")
 	pp.Sprintf("These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.")
 	pp.Sprintf("These uploads succeeded more than an hour ago, but were not moved to their final destination. They are not included in backups.")
 	pp.Sprintf("Unnamed organization")
@@ -167,6 +179,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("We sent you an email with a temporary password. Use it to sign in with your email address.")
 	pp.Sprintf("With user logins")
 	pp.Sprintf("Yes (%s)", date)
+	pp.Sprintf("You are already downloading a backup of this organization.")
 	pp.Sprintf("You are not allowed to delete this organization.")
 	pp.Sprintf("You are not allowed to download this organization backup.")
 	pp.Sprintf("You must be an admin to change plans.")

@@ -138,6 +138,20 @@ func (_c *TenantCreate) SetNillablePurgeStartedAt(v *time.Time) *TenantCreate {
 	return _c
 }
 
+// SetStorageCheckedAt sets the "storage_checked_at" field.
+func (_c *TenantCreate) SetStorageCheckedAt(v time.Time) *TenantCreate {
+	_c.mutation.SetStorageCheckedAt(v)
+	return _c
+}
+
+// SetNillableStorageCheckedAt sets the "storage_checked_at" field if the given value is not nil.
+func (_c *TenantCreate) SetNillableStorageCheckedAt(v *time.Time) *TenantCreate {
+	if v != nil {
+		_c.SetStorageCheckedAt(*v)
+	}
+	return _c
+}
+
 // SetName sets the "name" field.
 func (_c *TenantCreate) SetName(v string) *TenantCreate {
 	_c.mutation.SetName(v)
@@ -562,6 +576,13 @@ func (_c *TenantCreate) defaults() error {
 		v := tenant.DefaultPublicID()
 		_c.mutation.SetPublicID(v)
 	}
+	if _, ok := _c.mutation.StorageCheckedAt(); !ok {
+		if tenant.DefaultStorageCheckedAt == nil {
+			return fmt.Errorf("entmain: uninitialized tenant.DefaultStorageCheckedAt (forgotten import entmain/runtime?)")
+		}
+		v := tenant.DefaultStorageCheckedAt()
+		_c.mutation.SetStorageCheckedAt(v)
+	}
 	if _, ok := _c.mutation.FirstName(); !ok {
 		v := tenant.DefaultFirstName
 		_c.mutation.SetFirstName(v)
@@ -722,6 +743,10 @@ func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.PurgeStartedAt(); ok {
 		_spec.SetField(tenant.FieldPurgeStartedAt, field.TypeTime, value)
 		_node.PurgeStartedAt = &value
+	}
+	if value, ok := _c.mutation.StorageCheckedAt(); ok {
+		_spec.SetField(tenant.FieldStorageCheckedAt, field.TypeTime, value)
+		_node.StorageCheckedAt = &value
 	}
 	if value, ok := _c.mutation.Name(); ok {
 		_spec.SetField(tenant.FieldName, field.TypeString, value)
