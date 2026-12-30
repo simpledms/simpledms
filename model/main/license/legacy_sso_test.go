@@ -1,4 +1,4 @@
-package systemconfig
+package license
 
 import (
 	"strings"
@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-func TestSSOLicenseBindsOriginAndLastUTCDate(t *testing.T) {
+func TestLegacySSOLicenseBindsOriginAndLastUTCDate(t *testing.T) {
 	const origin = "https://license.example.org:8443"
 	const license = "2031-01-01.abkm9Sz1fR3mD/oHwRlWq5hxodK+VoR7dDfXoDCi4bqGuPUIqwFp4EgB4R0hzV0jLiB9jYbA5WZgUZefvrS8AA=="
 	midnight := time.Date(2031, 1, 2, 0, 0, 0, 0, time.UTC)
@@ -28,8 +28,8 @@ func TestSSOLicenseBindsOriginAndLastUTCDate(t *testing.T) {
 		{"missing license", origin, "", before, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if got := validSSOLicense(tc.origin, tc.license, tc.now); got != tc.want {
-				t.Errorf("validSSOLicense = %t, want %t", got, tc.want)
+			if got := ValidLegacySSO(tc.origin, tc.license, tc.now); got != tc.want {
+				t.Errorf("ValidLegacySSO = %t, want %t", got, tc.want)
 			}
 		})
 	}

@@ -10,7 +10,7 @@ import (
 )
 
 // Signed for the reserved test origin https://dms.example.com only.
-const ssoTestLicense = "2099-12-31.tBIvR6ijmy0HtLmC3xwsBABeV9yszYDZK17ce4TZSeqnLx6zlHpVLgX5KFGAOLppJIsBf/FwGvTgUCUJghUSBQ=="
+const businessTestLicense = "eyJ2ZXJzaW9uIjoxLCJlZGl0aW9uIjoiYnVzaW5lc3MiLCJvcmlnaW4iOiJodHRwczovL2Rtcy5leGFtcGxlLmNvbSJ9.s7t+rf40Vcvv76QxzdQ+0TRx82LRbzy0fq/zHyPkg8L3N24bEO8wwY3tYyGdsxlwNwzukFfcFiy9YoLrMeqgAw=="
 
 func TestSSOLicenseRequiredForSelfHostedSetup(t *testing.T) {
 	harness := newSSOTestHarness(t)
@@ -21,8 +21,8 @@ func TestSSOLicenseRequiredForSelfHostedSetup(t *testing.T) {
 		return rr.Body.String()
 	}
 	for _, key := range []string{"", "invalid"} {
-		t.Setenv("SIMPLEDMS_SSO_LICENSE", key)
-		if body := settings(); strings.Contains(body, "Set up SSO") || !strings.Contains(body, "SIMPLEDMS_SSO_LICENSE") {
+		t.Setenv("SIMPLEDMS_LICENSE_KEY", key)
+		if body := settings(); strings.Contains(body, "Set up SSO") || !strings.Contains(body, "SIMPLEDMS_LICENSE_KEY") || !strings.Contains(body, "SimpleDMS Business") {
 			t.Fatal("expected license instructions instead of setup")
 		}
 		requireSSOStatus(t, org.save(org.provider.issuer(), ssoTestClientID, ssoTestClientSecret), http.StatusForbidden)
@@ -30,7 +30,7 @@ func TestSSOLicenseRequiredForSelfHostedSetup(t *testing.T) {
 			t.Fatal("created an unlicensed connection")
 		}
 	}
-	t.Setenv("SIMPLEDMS_SSO_LICENSE", ssoTestLicense)
+	t.Setenv("SIMPLEDMS_LICENSE_KEY", businessTestLicense)
 	if !strings.Contains(settings(), "Set up SSO") {
 		t.Fatal("licensed setup unavailable")
 	}
@@ -45,7 +45,7 @@ func TestSSOLicenseLossPreservesRequiredSignInAndSecretRotation(t *testing.T) {
 	org.test()
 	org.enableOwnerPasskey()
 	requireSSOStatus(t, org.require("true"), http.StatusOK)
-	t.Setenv("SIMPLEDMS_SSO_LICENSE", "")
+	t.Setenv("SIMPLEDMS_LICENSE_KEY", "")
 	requireSSOStatus(t, org.save("https://other.example.com", ssoTestClientID, "new-secret"), http.StatusForbidden)
 	requireSSOStatus(t, org.save(org.provider.issuer(), "other-client", "new-secret"), http.StatusForbidden)
 	requireSSODashboard(t, newSSOTestBrowser(t, harness).signIn(org, ssoClaims("user", "user@example.com")))

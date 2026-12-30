@@ -3333,8 +3333,8 @@
             "translation": ""
         },
         {
-            "id": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
-            "message": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
+            "id": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_LICENSE_KEY to a valid SimpleDMS Business key.",
+            "message": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_LICENSE_KEY to a valid SimpleDMS Business key.",
             "translation": ""
         },
         {

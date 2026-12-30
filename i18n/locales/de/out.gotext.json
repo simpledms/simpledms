@@ -4368,9 +4368,9 @@
             "fuzzy": true
         },
         {
-            "id": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
-            "message": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
-            "translation": "Um SSO einzurichten oder den Aussteller oder die Client-ID zu ändern, bitte deinen Administrator, SIMPLEDMS_SSO_LICENSE auf einen gültigen Lizenzschlüssel zu setzen.",
+            "id": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_LICENSE_KEY to a valid SimpleDMS Business key.",
+            "message": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_LICENSE_KEY to a valid SimpleDMS Business key.",
+            "translation": "Um SSO einzurichten oder den Aussteller oder die Client-ID zu ändern, bitte deinen Administrator, SIMPLEDMS_LICENSE_KEY auf einen gültigen Lizenzschlüssel für SimpleDMS Business zu setzen.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },

@@ -68,7 +68,7 @@ func requireSSOPlanAndOwner(infra *common.Infra, ctx ctxx.Context) error {
 }
 
 func ssoLicenseRequiredText() *widget.Text {
-	return widget.T("To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.")
+	return widget.T("To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_LICENSE_KEY to a valid SimpleDMS Business key.")
 }
 
 func (qq *SaveSSOConnectionCmd) Data(issuer, clientID string) *SaveSSOConnectionCmdData {

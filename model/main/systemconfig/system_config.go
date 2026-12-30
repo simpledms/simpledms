@@ -15,6 +15,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	appmodel "github.com/simpledms/simpledms/model/main/app"
+	"github.com/simpledms/simpledms/model/main/license"
 	"github.com/simpledms/simpledms/util/e"
 )
 
@@ -205,14 +206,21 @@ func (qq *SystemConfig) IsSaaSModeEnabled() bool {
 	return qq.isSaaSModeEnabled
 }
 
+// HasBusinessLicense reports whether this installation has a valid SimpleDMS Business key.
+func (qq *SystemConfig) HasBusinessLicense() bool {
+	return license.IsBusiness(qq.publicOrigin, os.Getenv("SIMPLEDMS_LICENSE_KEY"), time.Now())
+}
+
 // CanConfigureSSO controls new connections and provider changes only. Sign-in and
 // enforcement must keep working even when the operator loses the license key.
 func (qq *SystemConfig) CanConfigureSSO() bool {
 	if qq.isSaaSModeEnabled {
 		return true
 	}
-	key := strings.TrimSpace(os.Getenv("SIMPLEDMS_SSO_LICENSE"))
-	return validSSOLicense(qq.publicOrigin, key, time.Now())
+	if os.Getenv("SIMPLEDMS_LICENSE_KEY") != "" {
+		return qq.HasBusinessLicense()
+	}
+	return license.ValidLegacySSO(qq.publicOrigin, os.Getenv("SIMPLEDMS_SSO_LICENSE"), time.Now())
 }
 
 func (qq *SystemConfig) CommercialLicenseEnabled() bool {
