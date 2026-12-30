@@ -174,7 +174,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - The migration of every organization database adds a list of files that still have to be removed from the storage.
 - If SimpleDMS serves HTTPS itself, it closes an HTTP/2 connection that accepts no data for ten minutes.
 - Existing MCP credentials with write access can now delete files in the Trash permanently and move Inbox files to other Spaces. Revoke credentials that must not do this. Owners can also disable permanent deletion for the whole organization.
-- The main database migration adds the organization time zone. Existing organizations use the time zone of their country's capital or UTC if the country is unknown.
+- The main database migration adds the organization time zone. New and existing organizations default to the time zone of their country's capital or UTC if the country is unknown.
 - For self-hosted SSO, set `SIMPLEDMS_PUBLIC_ORIGIN` and `SIMPLEDMS_SSO_LICENSE` for that origin and restart. The server must be able to reach the provider. After expiry, sign-in and client secret rotation still work. New connections and changes to the issuer or client ID require a valid key.
 - Behind a reverse proxy, check that `SIMPLEDMS_TRUSTED_PROXY_CIDRS` is set. Without it, all visitors count as one client for the limits on sign-in attempts.
 - SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.

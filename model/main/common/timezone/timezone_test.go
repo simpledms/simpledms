@@ -8,21 +8,6 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/timezone"
 )
 
-func TestBrowserTimeZoneAliasesMapToSelectableNames(t *testing.T) {
-	for browser, want := range map[string]string{
-		"Asia/Calcutta": "Asia/Kolkata",
-		"Asia/Katmandu": "Asia/Kathmandu",
-		"Europe/Kiev":   "Europe/Kyiv",
-		"Etc/UTC":       "UTC",
-		"Local":         "Europe/Zurich",
-	} {
-		got := timezone.Resolve(browser, country.Switzerland.DefaultTimeZone()).String()
-		if got != want || !timezone.IsValid(got) {
-			t.Errorf("%q resolved to %q, want %q", browser, got, want)
-		}
-	}
-}
-
 func TestAllSelectableAndDefaultTimeZonesAreAvailable(t *testing.T) {
 	for _, name := range timezone.Names() {
 		if !timezone.IsValid(name) {
@@ -42,7 +27,23 @@ func TestAllSelectableAndDefaultTimeZonesAreAvailable(t *testing.T) {
 			t.Errorf("default time zone for %s = %q", c, zone)
 		}
 	}
-	if got := timezone.Resolve("Local", country.Other.DefaultTimeZone()); got != time.UTC {
-		t.Errorf("invalid browser zone with no known country: %v", got)
+}
+
+func TestOrganizationTimeZoneDefaultsToItsCountryUntilChanged(t *testing.T) {
+	for _, tc := range []struct {
+		country  country.Country
+		selected string
+		want     string
+	}{
+		{country.Spain, "", "Europe/Madrid"},
+		{country.Spain, "Atlantic/Canary", "Atlantic/Canary"},
+		{country.Switzerland, "Local", "Europe/Zurich"},
+		{country.Unknown, "", "UTC"},
+		{country.Other, "", "UTC"},
+	} {
+		got := timezone.Resolve(tc.selected, tc.country.DefaultTimeZone()).String()
+		if got != tc.want {
+			t.Errorf("%s with selection %q: got %s, want %s", tc.country, tc.selected, got, tc.want)
+		}
 	}
 }

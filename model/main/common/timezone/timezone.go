@@ -27,37 +27,8 @@ func IsValid(name string) bool {
 	return ok
 }
 
-// Some browsers still return older IANA names through Intl.DateTimeFormat.
-// Store the matching zone.tab name so the settings form can preselect it.
-var browserAliases = map[string]string{
-	"Africa/Asmera":         "Africa/Asmara",
-	"America/Buenos_Aires":  "America/Argentina/Buenos_Aires",
-	"America/Catamarca":     "America/Argentina/Catamarca",
-	"America/Coral_Harbour": "America/Atikokan",
-	"America/Cordoba":       "America/Argentina/Cordoba",
-	"America/Godthab":       "America/Nuuk",
-	"America/Indianapolis":  "America/Indiana/Indianapolis",
-	"America/Jujuy":         "America/Argentina/Jujuy",
-	"America/Louisville":    "America/Kentucky/Louisville",
-	"America/Mendoza":       "America/Argentina/Mendoza",
-	"Asia/Calcutta":         "Asia/Kolkata",
-	"Asia/Katmandu":         "Asia/Kathmandu",
-	"Asia/Rangoon":          "Asia/Yangon",
-	"Asia/Saigon":           "Asia/Ho_Chi_Minh",
-	"Atlantic/Faeroe":       "Atlantic/Faroe",
-	"Etc/UTC":               "UTC",
-	"Etc/GMT":               "UTC",
-	"Europe/Kiev":           "Europe/Kyiv",
-	"Pacific/Enderbury":     "Pacific/Kanton",
-	"Pacific/Ponape":        "Pacific/Pohnpei",
-	"Pacific/Truk":          "Pacific/Chuuk",
-}
-
-// Resolve uses the country default for older organizations and missing browser preferences.
+// Resolve uses the country default for organizations and backups without a valid time zone.
 func Resolve(name, countryDefault string) *time.Location {
-	if canonical, ok := browserAliases[name]; ok {
-		name = canonical
-	}
 	if !IsValid(name) {
 		name = countryDefault
 	}
