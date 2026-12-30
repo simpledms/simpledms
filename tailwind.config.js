@@ -147,7 +147,7 @@ module.exports = {
 				'indeterminate-linear-progress': 'indeterminate-linear 1.5s infinite ease-in-out'
 			},
             fontFamily: {
-                sans: ['"Noto Sans"', ...defaultTheme.fontFamily.sans]
+                sans: [...new Set(['"Noto Sans"', ...defaultTheme.fontFamily.sans])]
             },
 		}
 	},

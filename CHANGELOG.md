@@ -4,6 +4,10 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ## Unreleased
 
+### Upgrade notes
+
+- The Docker image is smaller because it no longer includes the APT package lists. No action is required.
+
 ## 1.20.0 (2026-12-31)
 
 ### New

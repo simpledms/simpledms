@@ -102,8 +102,11 @@ test.describe("browse, upload, and filters", () => {
 		await expect(rows).toHaveCount(100);
 		await expect(page.getByRole("searchbox", { name: "Search" })).toHaveCount(1);
 
+		const results = page.waitForResponse((response) =>
+			response.url().includes("/list-dir-partial") &&
+			new URLSearchParams(response.request().postData() ?? "").get("SearchQuery") === "report");
 		await page.getByRole("searchbox", { name: "Search" }).pressSequentially("report");
-		await page.waitForTimeout(1_500);
+		expect((await results).ok()).toBeTruthy();
 		await expect(async () => {
 			const more = page.getByText("Loading more…").first();
 			if (await more.isVisible()) await more.scrollIntoViewIfNeeded();

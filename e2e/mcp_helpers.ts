@@ -88,7 +88,7 @@ export async function openCredentialAction(page: Page, label: string, action: st
 	await page.getByRole("menu").filter({ visible: true }).getByRole("link", { name: action, exact: true }).click();
 }
 
-export async function rpc(
+export function rpc(
 	request: APIRequestContext, token: string, method: string, params: object,
 ) {
 	return request.post("/mcp", {

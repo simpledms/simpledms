@@ -83,8 +83,9 @@ test.describe("uploads and details", () => {
 		const notes = details.getByRole("tab", { name: "Notes" });
 		await notes.click();
 		await expect(details.getByText("No notes available.")).toBeVisible();
+		const refreshed = page.waitForResponse((response) => response.url().includes("/file-tabs-partial"));
 		await notes.click();
-		await page.waitForTimeout(500);
+		expect((await refreshed).ok()).toBeTruthy();
 		await details.getByRole("tab", { name: "Tags" }).click();
 		await expect(details.getByRole("tab", { name: "Tags", selected: true })).toBeVisible();
 	});

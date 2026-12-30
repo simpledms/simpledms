@@ -39,8 +39,10 @@ FROM debian:trixie-slim
 
 # libicu-dev is required for sqlite_icu during build and when running;
 # update and install must share a layer, a cached package index leads to 404s on install
-RUN apt update && apt upgrade -y && apt install -y --no-install-recommends ca-certificates libicu-dev
-RUN update-ca-certificates
+RUN apt update && apt upgrade -y \
+    && apt install -y --no-install-recommends ca-certificates libicu-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && update-ca-certificates
 
 # Copy over the built binary from our builder stage
 COPY --from=build-env /usr/local/bin/simpledms /usr/local/bin/simpledms

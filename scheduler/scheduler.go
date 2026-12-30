@@ -386,7 +386,7 @@ func (qq *Scheduler) applyOCROneFile(
 		}
 	}()
 
-	parsedContent, err := qq.tikaClientNilable.Parse(context.Background(), openedFile, tikaHeader)
+	parsedContent, err := qq.tikaClientNilable.Parse(ctx, openedFile, tikaHeader)
 	if err != nil {
 		log.Println(err)
 		return "", false, false, err

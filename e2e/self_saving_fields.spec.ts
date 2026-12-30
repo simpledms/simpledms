@@ -47,7 +47,7 @@ test.describe("self-saving fields", () => {
 		await details.getByLabel("End date", { exact: true }).evaluate(() => {
 			document.body.dispatchEvent(new CustomEvent("filePropertyUpdated", { bubbles: true }));
 		});
-		await page.waitForTimeout(1_500);
+		await expect(page.getByText("«Start date» saved.")).toBeVisible();
 		await expect(start).toHaveValue("2026-08-25");
 		await page.reload();
 		await openFileDetails(page);
