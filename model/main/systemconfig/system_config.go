@@ -214,13 +214,7 @@ func (qq *SystemConfig) HasBusinessLicense() bool {
 // CanConfigureSSO controls new connections and provider changes only. Sign-in and
 // enforcement must keep working even when the operator loses the license key.
 func (qq *SystemConfig) CanConfigureSSO() bool {
-	if qq.isSaaSModeEnabled {
-		return true
-	}
-	if os.Getenv("SIMPLEDMS_LICENSE_KEY") != "" {
-		return qq.HasBusinessLicense()
-	}
-	return license.ValidLegacySSO(qq.publicOrigin, os.Getenv("SIMPLEDMS_SSO_LICENSE"), time.Now())
+	return qq.isSaaSModeEnabled || qq.HasBusinessLicense()
 }
 
 func (qq *SystemConfig) CommercialLicenseEnabled() bool {

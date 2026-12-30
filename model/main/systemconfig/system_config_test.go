@@ -98,17 +98,3 @@ func mustEncryptPlaintext(t *testing.T, passphrase, plaintext string) []byte {
 
 	return ciphertext.Bytes()
 }
-
-func TestLegacySSOKeyCannotUnlockBusiness(t *testing.T) {
-	const oldKey = "2099-12-31.tBIvR6ijmy0HtLmC3xwsBABeV9yszYDZK17ce4TZSeqnLx6zlHpVLgX5KFGAOLppJIsBf/FwGvTgUCUJghUSBQ=="
-	config := NewSystemConfig(nil, false, false, false, "https://dms.example.com", "", "")
-	t.Setenv("SIMPLEDMS_SSO_LICENSE", oldKey)
-	t.Setenv("SIMPLEDMS_LICENSE_KEY", "")
-	if !config.CanConfigureSSO() || config.HasBusinessLicense() {
-		t.Fatal("legacy license must grant SSO setup only")
-	}
-	t.Setenv("SIMPLEDMS_LICENSE_KEY", oldKey)
-	if config.CanConfigureSSO() || config.HasBusinessLicense() {
-		t.Fatal("invalid Business key fell back to legacy SSO")
-	}
-}

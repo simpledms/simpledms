@@ -46,16 +46,6 @@ func validBusinessPayload(message []byte, origin string, now time.Time) bool {
 	return json.Unmarshal(payload.Expires, &until) == nil && validThrough(until, now)
 }
 
-// ValidLegacySSO accepts the original dated SSO keys only for SSO setup.
-func ValidLegacySSO(origin, key string, now time.Time) bool {
-	until, signature, ok := strings.Cut(strings.TrimSpace(key), ".")
-	if !ok || origin == "" || !validThrough(until, now) {
-		return false
-	}
-	message := "simpledms-sso-v1\n" + strings.TrimSuffix(origin, "/") + "\n" + until
-	return validSignature([]byte(message), signature)
-}
-
 func validThrough(until string, now time.Time) bool {
 	lastDay, err := time.Parse(time.DateOnly, until)
 	return err == nil && now.Before(lastDay.AddDate(0, 0, 1))

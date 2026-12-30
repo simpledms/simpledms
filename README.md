@@ -45,8 +45,6 @@ To prevent making competing the SimpleDMS SaaS offering (simpledms.eu / simpledm
 
 **SimpleDMS Business** unlocks SSO setup in self-hosted installations. Set `SIMPLEDMS_PUBLIC_ORIGIN` to your public URL, set `SIMPLEDMS_LICENSE_KEY` to the Business key for that origin and restart SimpleDMS. The server verifies the key offline. Keys can be perpetual or valid through a specified date in UTC. After expiry, existing connections keep working and owners can still rotate client secrets.
 
-If you already have an SSO key, keep it in `SIMPLEDMS_SSO_LICENSE` and leave `SIMPLEDMS_LICENSE_KEY` empty. The old key covers SSO only.
-
 The Business key does not change the source code license. A separate non-copyleft license is available.
 
 On demand, paid access to a SimpleDMS version with long-term support (LTS) and support plans can be offered.
