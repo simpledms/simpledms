@@ -92,19 +92,27 @@ func TestOnlyOwnersCanChangeTheOrganizationTimeZone(t *testing.T) {
 	if dialog.Code != http.StatusOK {
 		t.Fatalf("open time zone dialog: %d %s", dialog.Code, dialog.Body)
 	}
-	assertContains(t, dialog.Body.String(), `value="Europe/Zurich" selected`)
+	assertContains(t, dialog.Body.String(), `value="" selected>Use country default</option>`)
 	set := func(zone string) int {
 		return f.browserAt(settings, cmd.Endpoint(), url.Values{"TimeZone": {zone}}).Code
 	}
 	if code := set("Pacific/Auckland"); code != http.StatusOK {
 		t.Fatalf("change zone: %d", code)
 	}
-	for _, zone := range []string{"", "Local", "Atlantis/Center"} {
+	for _, zone := range []string{"Local", "Atlantis/Center"} {
 		if code := set(zone); code != http.StatusBadRequest {
 			t.Errorf("invalid zone %q: got %d, want 400", zone, code)
 		}
 	}
 	assertContains(t, f.get(settings), "Pacific/Auckland")
+	dialog = f.browserAt(settings, formURL, nil)
+	assertContains(t, dialog.Body.String(), `value="Pacific/Auckland" selected`)
+	if code := set(""); code != http.StatusOK {
+		t.Fatalf("restore country default: %d", code)
+	}
+	assertContains(t, f.get(settings), "Europe/Zurich")
+	dialog = f.browserAt(settings, formURL, nil)
+	assertContains(t, dialog.Body.String(), `value="" selected>Use country default</option>`)
 	documentTypeInSpace(t, h, f, func(sc *ctxx.SpaceContext) {
 		sc.User.Update().SetRole(tenantrole.User).ExecX(sc)
 	})

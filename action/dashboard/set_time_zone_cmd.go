@@ -5,9 +5,9 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
-	"github.com/simpledms/simpledms/model/main/common/timezone"
 	tenantmodel "github.com/simpledms/simpledms/model/main/tenant"
 	"github.com/simpledms/simpledms/ui/uix/event"
+	"github.com/simpledms/simpledms/ui/uix/partial"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
@@ -30,19 +30,9 @@ func (qq *SetTimeZoneCmd) FormHandler(
 	if err := autil.RequireTenantOwner(ctx); err != nil {
 		return err
 	}
-	field := &widget.SelectField{
-		Widget:       widget.Widget[widget.SelectField]{ID: "organizationTimeZone"},
-		Name:         "TimeZone",
-		Label:        widget.T("Time zone"),
-		DefaultValue: ctx.Location().String(),
-		IsRequired:   true,
-	}
-	for _, name := range timezone.Names() {
-		field.Options = append(field.Options, &widget.SelectOption{Value: name, Label: widget.Tu(name)})
-	}
 	form := &widget.Form{
 		HTMXAttrs: widget.HTMXAttrs{HxPost: qq.Endpoint(), HxSwap: "none"},
-		Children:  []widget.IWidget{field},
+		Children:  []widget.IWidget{partial.NewTimeZoneField(ctx.TenantCtx().Tenant.TimeZone)},
 	}
 	return qq.infra.Renderer().Render(rw, ctx, autil.WrapWidget(
 		widget.T("Change time zone"), widget.T("Save"), form,

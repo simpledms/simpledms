@@ -276,7 +276,7 @@ var messageKeyToIndex = map[string]int{
 	"Could not download the file from OpenCloud. Try again, or ask your administrator for help.": 1347,
 	"Could not generate backup codes.":       1155,
 	"Could not generate salt.":               1160,
-	"Could not generate session id.":         1616,
+	"Could not generate session id.":         1617,
 	"Could not generate temporary password.": 1178,
 	"Could not get object name.":             1437,
 	"Could not get x25519 identity.":         1449,
@@ -643,7 +643,7 @@ var messageKeyToIndex = map[string]int{
 	"Invalid storage filename.":                  1440,
 	"Invalid text range.":                        1393,
 	"Invalid time zone.":                         1363,
-	"Invalid upload size.":                       1617,
+	"Invalid upload size.":                       1618,
 	"Invalid version number.":                    254,
 	"Invoice":                                    1457,
 	"Invoice date":                               1459,
@@ -1479,6 +1479,7 @@ var messageKeyToIndex = map[string]int{
 	"Usage":                     515,
 	"Use a backup code instead": 805,
 	"Use backup code":           112,
+	"Use country default":       1615,
 	"Use global default":        20,
 	"Use «Regenerate backup codes» on your account page for your own account.": 1168,
 	"User":                    953,
@@ -1552,7 +1553,7 @@ var messageKeyToIndex = map[string]int{
 	"Yes":              345,
 	"Yes (%s)":         1095,
 	"You are already downloading a backup of this organization.":                                                                                1096,
-	"You are already signed in. Please reload the page.":                                                                                        1615,
+	"You are already signed in. Please reload the page.":                                                                                        1616,
 	"You are not allowed to access this Space.":                                                                                                 786,
 	"You are not allowed to access this organization.":                                                                                          785,
 	"You are not allowed to assign users to Spaces because you aren't the owner.":                                                               634,
@@ -1662,7 +1663,7 @@ var messageKeyToIndex = map[string]int{
 	"«%s» uploaded.":                                                 338,
 }
 
-var deIndex = []uint32{ // 1619 elements
+var deIndex = []uint32{ // 1620 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000013, 0x00000025, 0x000000b1,
 	0x000000c7, 0x000000db, 0x00000113, 0x00000146,
@@ -2118,10 +2119,10 @@ var deIndex = []uint32{ // 1619 elements
 	0x0000fdd7, 0x0000fde8, 0x0000fdec, 0x0000fdf4,
 	0x0000fdfd, 0x0000fe0d, 0x0000fe25, 0x0000fe48,
 	0x0000fe70, 0x0000fece, 0x0000fee1, 0x0000fee4,
-	0x0000ff1a, 0x0000ff44, 0x0000ff5f,
-} // Size: 6500 bytes
+	0x0000fefd, 0x0000ff33, 0x0000ff5d, 0x0000ff78,
+} // Size: 6504 bytes
 
-const deData string = "" + // Size: 65375 bytes
+const deData string = "" + // Size: 65400 bytes
 	"\x02Passphrase ändern\x02Passphrase setzen\x02Nach jedem Neustart bleibt" +
 	" die App gesperrt, bis jemand die Passphrase unter %[1]s eingibt. Ohne d" +
 	"ie Passphrase sind alle Dateien verloren.\x02Passphrase geändert.\x02Pas" +
@@ -3082,11 +3083,11 @@ const deData string = "" + // Size: 65375 bytes
 	"eDMS\x02Keine Probleme gefunden\x021 Problem erfordert Aufmerksamkeit" +
 	"\x02%[1]d Probleme erfordern Aufmerksamkeit\x02Zuletzt geprüft: %[1]s. Ä" +
 	"nderungen an der Konfiguration werden nach einem Neustart wirksam.\x02Ni" +
-	"cht konfiguriert\x02OK\x02Du bist bereits angemeldet. Bitte lade die Sei" +
-	"te neu.\x02Session-ID konnte nicht generiert werden.\x02Ungültige Upload" +
-	"-Grösse."
+	"cht konfiguriert\x02OK\x02Landesstandard verwenden\x02Du bist bereits an" +
+	"gemeldet. Bitte lade die Seite neu.\x02Session-ID konnte nicht generiert" +
+	" werden.\x02Ungültige Upload-Grösse."
 
-var enIndex = []uint32{ // 1619 elements
+var enIndex = []uint32{ // 1620 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000012, 0x00000012, 0x00000012,
 	0x00000026, 0x00000026, 0x00000026, 0x00000026,
@@ -3542,8 +3543,8 @@ var enIndex = []uint32{ // 1619 elements
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
-	0x00000401, 0x00000401, 0x00000401,
-} // Size: 6500 bytes
+	0x00000401, 0x00000401, 0x00000401, 0x00000401,
+} // Size: 6504 bytes
 
 const enData string = "" + // Size: 1025 bytes
 	"\x02Change passphrase\x02Passphrase changed.\x02Remove passphrase\x02Pas" +
@@ -3564,7 +3565,7 @@ const enData string = "" + // Size: 1025 bytes
 	"d cookie.\x02Cookie set but not valid.\x02Cookie set but empty.\x02Maint" +
 	"enance mode"
 
-var en_USIndex = []uint32{ // 1619 elements
+var en_USIndex = []uint32{ // 1620 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000012, 0x00000021, 0x000000a5,
 	0x000000b9, 0x000000c9, 0x000000f9, 0x00000128,
@@ -4020,10 +4021,10 @@ var en_USIndex = []uint32{ // 1619 elements
 	0x0000cfdd, 0x0000cfec, 0x0000cff0, 0x0000cff8,
 	0x0000d001, 0x0000d011, 0x0000d023, 0x0000d03d,
 	0x0000d05b, 0x0000d0a3, 0x0000d0b2, 0x0000d0b5,
-	0x0000d0e8, 0x0000d107, 0x0000d11c,
-} // Size: 6500 bytes
+	0x0000d0c9, 0x0000d0fc, 0x0000d11b, 0x0000d130,
+} // Size: 6504 bytes
 
-const en_USData string = "" + // Size: 53532 bytes
+const en_USData string = "" + // Size: 53552 bytes
 	"\x02Change passphrase\x02Set passphrase\x02After every restart, the app " +
 	"stays locked until someone enters the passphrase at %[1]s. Without the p" +
 	"assphrase, all files are lost.\x02Passphrase changed.\x02Passphrase set." +
@@ -4832,10 +4833,11 @@ const en_USData string = "" + // Size: 53532 bytes
 	"Switch section\x02MCP\x02Warning\x02Sign out\x02About SimpleDMS\x02No pr" +
 	"oblems found\x021 problem needs attention\x02%[1]d problems need attenti" +
 	"on\x02Last checked: %[1]s. Configuration changes take effect after a res" +
-	"tart.\x02Not configured\x02OK\x02You are already signed in. Please reloa" +
-	"d the page.\x02Could not generate session id.\x02Invalid upload size."
+	"tart.\x02Not configured\x02OK\x02Use country default\x02You are already " +
+	"signed in. Please reload the page.\x02Could not generate session id.\x02" +
+	"Invalid upload size."
 
-var frIndex = []uint32{ // 1619 elements
+var frIndex = []uint32{ // 1620 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000001b, 0x00000037, 0x000000f6,
 	0x00000111, 0x0000012b, 0x00000167, 0x000001a8,
@@ -5291,10 +5293,10 @@ var frIndex = []uint32{ // 1619 elements
 	0x0001111d, 0x00011130, 0x00011134, 0x00011142,
 	0x0001114f, 0x00011166, 0x0001117e, 0x000111a5,
 	0x000111d3, 0x00011241, 0x00011250, 0x00011253,
-	0x0001128c, 0x000112be, 0x000112e2,
-} // Size: 6500 bytes
+	0x00011282, 0x000112bb, 0x000112ed, 0x00011311,
+} // Size: 6504 bytes
 
-const frData string = "" + // Size: 70370 bytes
+const frData string = "" + // Size: 70417 bytes
 	"\x02Changer la phrase secrète\x02Définir la phrase secrète\x02Après chaq" +
 	"ue redémarrage, l'application reste verrouillée jusqu'à ce que quelqu'un" +
 	" saisisse la phrase secrète à l'adresse %[1]s. Sans la phrase secrète, t" +
@@ -6307,10 +6309,11 @@ const frData string = "" + // Size: 70370 bytes
 	"roblème nécessite votre attention\x02%[1]d problèmes nécessitent votre a" +
 	"ttention\x02Dernière vérification : %[1]s. Les modifications de la confi" +
 	"guration prennent effet après un redémarrage.\x02Non configuré\x02OK\x02" +
-	"Vous êtes déjà connecté. Veuillez recharger la page.\x02Impossible de gé" +
-	"nérer l'identifiant de Session.\x02Taille de téléversement invalide."
+	"Utiliser le fuseau horaire par défaut du pays\x02Vous êtes déjà connecté" +
+	". Veuillez recharger la page.\x02Impossible de générer l'identifiant de " +
+	"Session.\x02Taille de téléversement invalide."
 
-var itIndex = []uint32{ // 1619 elements
+var itIndex = []uint32{ // 1620 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000012, 0x00000025, 0x000000bd,
 	0x000000d4, 0x000000ea, 0x00000125, 0x0000015c,
@@ -6766,10 +6769,10 @@ var itIndex = []uint32{ // 1619 elements
 	0x0000f8e8, 0x0000f8f7, 0x0000f8fb, 0x0000f902,
 	0x0000f90e, 0x0000f928, 0x0000f940, 0x0000f95f,
 	0x0000f984, 0x0000f9dd, 0x0000f9ed, 0x0000f9f0,
-	0x0000fa23, 0x0000fa4c, 0x0000fa73,
-} // Size: 6500 bytes
+	0x0000fa19, 0x0000fa4c, 0x0000fa75, 0x0000fa9c,
+} // Size: 6504 bytes
 
-const itData string = "" + // Size: 64115 bytes
+const itData string = "" + // Size: 64156 bytes
 	"\x02Cambia passphrase\x02Imposta passphrase\x02Dopo ogni riavvio, l'app " +
 	"resta bloccata finché qualcuno non inserisce la passphrase all'indirizzo" +
 	" %[1]s. Senza la passphrase, tutti i file sono persi.\x02Passphrase modi" +
@@ -7718,8 +7721,8 @@ const itData string = "" + // Size: 64115 bytes
 	"impleDMS\x02Nessun problema trovato\x021 problema richiede attenzione" +
 	"\x02%[1]d problemi richiedono attenzione\x02Ultimo controllo: %[1]s. Le " +
 	"modifiche alla configurazione hanno effetto dopo un riavvio.\x02Non conf" +
-	"igurato\x02OK\x02Hai già effettuato l'accesso. Ricarica la pagina.\x02Im" +
-	"possibile generare l'ID della Session.\x02Dimensione del caricamento non" +
-	" valida."
+	"igurato\x02OK\x02Usa il fuso orario predefinito del paese\x02Hai già eff" +
+	"ettuato l'accesso. Ricarica la pagina.\x02Impossibile generare l'ID dell" +
+	"a Session.\x02Dimensione del caricamento non valida."
 
-	// Total table size 286917 bytes (280KiB); checksum: A3BC25FC
+	// Total table size 287070 bytes (280KiB); checksum: 20D0D701

@@ -13596,6 +13596,13 @@
             "fuzzy": true
         },
         {
+            "id": "Use country default",
+            "message": "Use country default",
+            "translation": "Landesstandard verwenden",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "You are already signed in. Please reload the page.",
             "message": "You are already signed in. Please reload the page.",
             "translation": "Du bist bereits angemeldet. Bitte lade die Seite neu.",

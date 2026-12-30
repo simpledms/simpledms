@@ -2,6 +2,13 @@
     "language": "de",
     "messages": [
         {
+            "id": "Use country default",
+            "message": "Use country default",
+            "translation": "Landesstandard verwenden",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "Time zone",
             "message": "Time zone",
             "translation": "Zeitzone",

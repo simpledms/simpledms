@@ -13624,6 +13624,13 @@
             "fuzzy": true
         },
         {
+            "id": "Use country default",
+            "message": "Use country default",
+            "translation": "Utiliser le fuseau horaire par défaut du pays",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "You are already signed in. Please reload the page.",
             "message": "You are already signed in. Please reload the page.",
             "translation": "Vous êtes déjà connecté. Veuillez recharger la page.",

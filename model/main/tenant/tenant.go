@@ -465,10 +465,16 @@ func (qq *Tenant) Rename(ctx ctxx.Context, name string) error {
 
 // SetTimeZone changes how members see timestamps without changing stored instants.
 func (qq *Tenant) SetTimeZone(ctx ctxx.Context, name string) error {
-	if !timezone.IsValid(name) {
+	update := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID)
+	switch {
+	case name == "":
+		update.ClearTimeZone()
+	case timezone.IsValid(name):
+		update.SetTimeZone(name)
+	default:
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid time zone.")
 	}
-	tenantx, err := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID).SetTimeZone(name).Save(ctx)
+	tenantx, err := update.Save(ctx)
 	if err != nil {
 		log.Println(err)
 		return err

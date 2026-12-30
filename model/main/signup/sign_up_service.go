@@ -64,7 +64,6 @@ func (qq *SignUpService) SignUp(
 		Create().
 		SetName(tenantName).
 		SetCountry(country).
-		SetTimeZone(country.DefaultTimeZone()).
 		SetPlan(plan.Trial)
 	/* FIXME
 	if data.AcceptPrivacyPolicy {

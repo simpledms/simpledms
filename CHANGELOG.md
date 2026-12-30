@@ -64,7 +64,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Works differently
 
-- Everyone in an organization sees timestamps in the same time zone. Owners can change it under "Settings" in the organization. Pages outside an organization use UTC.
+- Everyone in an organization sees timestamps in the same time zone. Under "Settings", owners can choose a time zone or restore the country default. Pages outside an organization use UTC.
 - Open filters or file details at the right end of the toolbar. When the panel is open, close it in its header. On smaller screens, use the filter or dialog icon and close the dialog with the X.
 
 - Deleting a document type, field or tag group in use is now possible. After you confirm, it is removed from all files that use it. A field is deleted with its values and a tag group with its tags. MCP clients can still delete only unused ones.

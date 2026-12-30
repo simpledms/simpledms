@@ -2,6 +2,13 @@
     "language": "fr",
     "messages": [
         {
+            "id": "Use country default",
+            "message": "Use country default",
+            "translation": "Utiliser le fuseau horaire par défaut du pays",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "Time zone",
             "message": "Time zone",
             "translation": "Fuseau horaire",
