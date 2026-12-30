@@ -10,16 +10,23 @@ import (
 
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/common/storagetype"
+	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/cookiex"
 )
 
-func TestTimesOfFilesUseTheTimeZoneOfTheBrowser(t *testing.T) {
+func TestTimesOfFilesUseTheOrganizationTimeZone(t *testing.T) {
 	h := newActionTestHarness(t)
 	fixture := newMCPFixtureWithWrites(t, h, "time-zone")
 	location, err := time.LoadLocation("Asia/Kathmandu")
 	if err != nil {
 		t.Fatal(err)
+	}
+	cmd := h.actions.Dashboard.SetTimeZoneCmd
+	settings := route.OrganizationSettings(fixture.tenant.PublicID.String())
+	response := fixture.browserAt(settings, cmd.Endpoint(), url.Values{"TimeZone": {location.String()}})
+	if response.Code != http.StatusOK {
+		t.Fatalf("change time zone: %d %s", response.Code, response.Body)
 	}
 	var fileID, uploadedAt string
 	documentTypeInSpace(t, h, fixture, func(sc *ctxx.SpaceContext) {
@@ -53,7 +60,8 @@ func TestTimesOfFilesUseTheTimeZoneOfTheBrowser(t *testing.T) {
 	req.Header.Set("HX-Current-URL", route.Browse(
 		fixture.tenant.PublicID.String(), fixture.spaceID, fixture.rootID,
 	))
-	req.Header.Set("X-Client-Timezone", location.String())
+	req.Header.Set("X-Client-Timezone", "America/Toronto")
+	req.AddCookie(&http.Cookie{Name: "simpledms_timezone", Value: "Europe/Zurich"})
 	req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: fixture.session})
 	rr := httptest.NewRecorder()
 	h.router.ServeHTTP(rr, req)
@@ -65,49 +73,55 @@ func TestTimesOfFilesUseTheTimeZoneOfTheBrowser(t *testing.T) {
 	}
 }
 
-// Only HTMX requests can carry the header, so a full page load would show other times than the
-// same page after navigating inside the app.
-func TestFullPageLoadsUseTheTimeZoneOfTheBrowser(t *testing.T) {
-	harness := newActionTestHarness(t)
+func TestOnlyOwnersCanChangeTheOrganizationTimeZone(t *testing.T) {
+	h := newActionTestHarness(t)
+	h.router.RegisterPage(
+		route.OrganizationSettingsRoute(), h.actions.Dashboard.OrganizationSettingsPage.Handler,
+	)
+	f := newMCPFixtureWithWrites(t, h, "zone-settings")
+	settings := route.OrganizationSettings(f.tenant.PublicID.String())
+	cmd := h.actions.Dashboard.SetTimeZoneCmd
+	page := f.get(settings)
+	assertContains(t, page, "Europe/Zurich")
+	if strings.Contains(page, "simpledms_timezone") || strings.Contains(page, "X-Client-Timezone") {
+		t.Error("settings page still sends a browser time zone")
+	}
+	formURL := cmd.FormEndpoint() + "?wrapper=dialog"
+	assertContains(t, page, formURL)
+	dialog := f.browserAt(settings, formURL, nil)
+	if dialog.Code != http.StatusOK {
+		t.Fatalf("open time zone dialog: %d %s", dialog.Code, dialog.Body)
+	}
+	assertContains(t, dialog.Body.String(), `value="Europe/Zurich" selected`)
+	set := func(zone string) int {
+		return f.browserAt(settings, cmd.Endpoint(), url.Values{"TimeZone": {zone}}).Code
+	}
+	if code := set("Pacific/Auckland"); code != http.StatusOK {
+		t.Fatalf("change zone: %d", code)
+	}
+	for _, zone := range []string{"", "Local", "Atlantis/Center"} {
+		if code := set(zone); code != http.StatusBadRequest {
+			t.Errorf("invalid zone %q: got %d, want 400", zone, code)
+		}
+	}
+	assertContains(t, f.get(settings), "Pacific/Auckland")
+	documentTypeInSpace(t, h, f, func(sc *ctxx.SpaceContext) {
+		sc.User.Update().SetRole(tenantrole.User).ExecX(sc)
+	})
+	if code := set("UTC"); code != http.StatusForbidden {
+		t.Errorf("non-owner changed time zone: %d", code)
+	}
+	if code := f.browserAt(settings, cmd.FormEndpoint(), nil).Code; code != http.StatusForbidden {
+		t.Errorf("non-owner opened form: %d", code)
+	}
+}
 
-	for _, tc := range []struct {
-		name   string
-		header string
-		cookie string
-		want   string
-	}{
-		{
-			name:   "HTMX request",
-			header: "Asia/Tokyo",
-			cookie: "Europe/Zurich",
-			want:   "Asia/Tokyo",
-		},
-		{
-			name:   "full page load",
-			cookie: "Asia/Tokyo",
-			want:   "Asia/Tokyo",
-		},
-		{
-			name: "first page load",
-			want: time.Local.String(),
-		},
-		{
-			name:   "unknown time zone",
-			cookie: "Atlantis/Center",
-			want:   time.Local.String(),
-		},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			req := httptest.NewRequest(http.MethodGet, "/", nil)
-			if tc.header != "" {
-				req.Header.Set("X-Client-Timezone", tc.header)
-			}
-			if tc.cookie != "" {
-				req.AddCookie(&http.Cookie{Name: "simpledms_timezone", Value: tc.cookie})
-			}
-			if got := harness.router.newVisitorContext(req, nil).Location.String(); got != tc.want {
-				t.Errorf("time zone = %q, want %q", got, tc.want)
-			}
-		})
+func TestPagesOutsideOrganizationsAlwaysUseUTC(t *testing.T) {
+	h := newActionTestHarness(t)
+	req := httptest.NewRequest(http.MethodGet, "/", nil)
+	req.Header.Set("X-Client-Timezone", "Asia/Tokyo")
+	req.AddCookie(&http.Cookie{Name: "simpledms_timezone", Value: "Europe/Zurich"})
+	if got := h.router.newVisitorContext(req, nil).Location(); got != time.UTC {
+		t.Fatalf("visitor location = %v, want UTC", got)
 	}
 }

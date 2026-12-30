@@ -43,736 +43,738 @@ func init() {
 
 var messageKeyToIndex = map[string]int{
 	"%d backup codes left":                           420,
-	"%d emails could not be sent after %d attempts.": 1306,
+	"%d emails could not be sent after %d attempts.": 1309,
 	"%d files":                   214,
 	"%d folders":                 212,
-	"%d problems need attention": 1607,
-	"%s":                         528,
-	"%s (%d)":                    975,
-	"%s (%s)":                    710,
-	"%s check failed: %s":        1322,
+	"%d problems need attention": 1611,
+	"%s":                         530,
+	"%s (%d)":                    978,
+	"%s (%s)":                    713,
+	"%s check failed: %s":        1325,
 	"%s copied to clipboard.":    398,
-	"%s is required.":            1588,
-	"%s signed in to the organization «%s» for the first time. A user account was created automatically.": 1184,
-	"%s · %s":            643,
+	"%s is required.":            1592,
+	"%s signed in to the organization «%s» for the first time. A user account was created automatically.": 1187,
+	"%s · %s":            646,
 	"%s · Created: %s":   455,
 	"%s · Last used: %s": 456,
 	"%s · Revoked: %s":   457,
-	"%s, deleted on %s":  976,
+	"%s, deleted on %s":  979,
 	"1 backup code left": 421,
-	"1 email could not be sent after %d attempts.": 1307,
+	"1 email could not be sent after %d attempts.": 1310,
 	"1 file":                    215,
 	"1 folder":                  213,
-	"1 problem needs attention": 1606,
-	"A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.": 713,
-	"A backup, file check or permanent deletion of this organization is in progress. Please try again later.":                                                     977,
-	"A file shared from OpenCloud is ready to import.":                                                                                                            692,
-	"A file with this name already exists in the destination.":                                                                                                    1452,
-	"A file with this name already exists.":                                                                                                                       1451,
+	"1 problem needs attention": 1610,
+	"A Space keeps the documents of one area together, such as your company, a department, or your private documents. Choose a suggested name or enter your own.": 716,
+	"A backup, file check or permanent deletion of this organization is in progress. Please try again later.":                                                     980,
+	"A file shared from OpenCloud is ready to import.":                                                                                                            695,
+	"A file with this name already exists in the destination.":                                                                                                    1456,
+	"A file with this name already exists.":                                                                                                                       1455,
 	"A passkey was added to your account.":                                                                                                                        82,
 	"A passkey was deleted from your account.":                                                                                                                    48,
-	"A password is already set. Please use the change password form instead.":                                                                                     1154,
-	"A password reset has been requested for your account.":                                                                                                       1207,
-	"A user account for %s was created by you in the organization «%s».":                                                                                          1195,
-	"A user with this email address already exists, please contact support if you want to add this user anyway.":                                                  1361,
-	"A version number is required for download continuation.":                                                                                                     1415,
-	"About":                           1103,
-	"About SimpleDMS":                 1604,
-	"Accept charges by invoice":       832,
-	"Accept privacy policy":           967,
-	"Accept terms of service":         966,
-	"Accepts Inbox transfers":         833,
-	"Access key ID":                   1275,
+	"A password is already set. Please use the change password form instead.":                                                                                     1157,
+	"A password reset has been requested for your account.":                                                                                                       1210,
+	"A user account for %s was created by you in the organization «%s».":                                                                                          1198,
+	"A user with this email address already exists, please contact support if you want to add this user anyway.":                                                  1365,
+	"A version number is required for download continuation.":                                                                                                     1419,
+	"About":                           1106,
+	"About SimpleDMS":                 1608,
+	"Accept charges by invoice":       835,
+	"Accept privacy policy":           970,
+	"Accept terms of service":         969,
+	"Accepts Inbox transfers":         836,
+	"Access key ID":                   1278,
 	"Account":                         357,
-	"Account not found.":              1164,
-	"Account of another organization": 675,
+	"Account not found.":              1167,
+	"Account of another organization": 678,
 	"Account updated.":                52,
 	"Account «%s»":                    412,
 	"Account «%s», owned by «%s»":     413,
-	"Actions":                         800,
+	"Actions":                         803,
 	"Active":                          402,
-	"Active tab":                      834,
+	"Active tab":                      837,
 	"Active temporary password":       429,
-	"Actual size %s":                  978,
+	"Actual size %s":                  981,
 	"Add":                             132,
 	"Add a backup passkey":            409,
 	"Add field":                       126,
-	"Add field attribute":             571,
-	"Add me as Space owner":           835,
+	"Add field attribute":             574,
+	"Add me as Space owner":           838,
 	"Add new version":                 261,
 	"Add new version from Inbox":      247,
 	"Add note":                        152,
-	"Add tag group attribute":         574,
-	"Add to Inbox":                    836,
-	"Address of the identity provider that starts with https://, for example https://login.example.com": 1138,
+	"Add tag group attribute":         577,
+	"Add to Inbox":                    839,
+	"Address of the identity provider that starts with https://, for example https://login.example.com": 1141,
 	"Adjust the search or filters.": 272,
-	"Admin":                         837,
+	"Admin":                         840,
 	"After":                         298,
 	"After every restart, the app stays locked until someone enters the passphrase at %s. Without the passphrase, all files are lost.":     2,
-	"After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.": 814,
-	"After registration, printable backup codes will be shown once. Save them before closing.":                                             815,
-	"After setup, password sign-in is disabled for this account. Use passkeys and backup codes instead.":                                   816,
-	"All organizations":                                   979,
+	"After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.": 817,
+	"After registration, printable backup codes will be shown once. Save them before closing.":                                             818,
+	"After setup, password sign-in is disabled for this account. Use passkeys and backup codes instead.":                                   819,
+	"All organizations":                                   982,
 	"All passkeys were deleted from your account.":        38,
 	"All passkeys were removed.":                          39,
-	"All users of the organization are already assigned.": 632,
-	"All users of the organization can send files from their Inboxes to this Space, even if they are not assigned to it.": 1137,
+	"All users of the organization are already assigned.": 635,
+	"All users of the organization can send files from their Inboxes to this Space, even if they are not assigned to it.": 1140,
 	"Allow writes": 369,
-	"Allowed":      470,
-	"An account with email %s already exists.":                                                  982,
-	"An account with this email address already exists. Please sign in or reset your password.": 1222,
-	"An entry with this name already exists.":                                                   1373,
-	"An organization can only be deleted permanently 30 days after it was deleted.":             981,
+	"Allowed":      472,
+	"An account with email %s already exists.":                                                  985,
+	"An account with this email address already exists. Please sign in or reset your password.": 1225,
+	"An entry with this name already exists.":                                                   1377,
+	"An organization can only be deleted permanently 30 days after it was deleted.":             984,
 	"An organization requires passkey sign-in, so at least one passkey must remain.":            47,
-	"An owner must remove the SSO connection before you can switch this organization to Trial.": 980,
-	"An owner of your organization has to assign you to a Space.":                               708,
-	"App already initialized.":                                                                  1176,
-	"App is not encrypted with passphrase.":                                                     1223,
-	"App not unlocked yet.":                                                                     1409,
-	"App not unlocked yet. Please try again later.":                                             1356,
+	"An owner must remove the SSO connection before you can switch this organization to Trial.": 983,
+	"An owner of your organization has to assign you to a Space.":                               711,
+	"App already initialized.":                                                                  1179,
+	"App is not encrypted with passphrase.":                                                     1226,
+	"App not unlocked yet.":                                                                     1413,
+	"App not unlocked yet. Please try again later.":                                             1359,
 	"App status":                         433,
-	"Application passphrase":             805,
-	"Application unlocked. Starting up.": 811,
-	"Approved":                           1491,
+	"Application passphrase":             808,
+	"Application unlocked. Starting up.": 814,
+	"Approved":                           1495,
 	"Archive is too large.":              331,
 	"Archive unzipped, but it could not be deleted.": 328,
 	"Archive unzipped.":                            329,
 	"Archive unzipped. Empty files were left out.": 330,
-	"Archived": 1497,
-	"Archives cannot be previewed. Download the file to open it.": 1112,
-	"Assign":                                628,
-	"Assign tags":                           648,
-	"Assign user":                           635,
-	"Assign user to Space":                  627,
-	"At least 12 characters":                1119,
-	"Attribute added.":                      572,
-	"Attribute deleted.":                    582,
-	"Attribute must reference a Tag group.": 1378,
-	"Attribute updated.":                    588,
-	"Attribute «%s» created.":               578,
-	"Attribute «%s» updated.":               590,
-	"Austria":                               838,
+	"Archived": 1501,
+	"Archives cannot be previewed. Download the file to open it.": 1115,
+	"Assign":                                631,
+	"Assign tags":                           651,
+	"Assign user":                           638,
+	"Assign user to Space":                  630,
+	"At least 12 characters":                1122,
+	"Attribute added.":                      575,
+	"Attribute deleted.":                    585,
+	"Attribute must reference a Tag group.": 1382,
+	"Attribute updated.":                    591,
+	"Attribute «%s» created.":               581,
+	"Attribute «%s» updated.":               593,
+	"Austria":                               841,
 	"Author: %s":                            166,
 	"Author: Unknown":                       164,
-	"Automatic certificates from Let's Encrypt":                                      1309,
-	"Automatic recovery requires a temporary object in this organization's storage.": 983,
-	"Back to organizations":                       984,
+	"Automatic certificates from Let's Encrypt":                                      1312,
+	"Automatic recovery requires a temporary object in this organization's storage.": 986,
+	"Back to organizations":                       987,
 	"Back to parent folder":                       276,
-	"Backup account email is missing.":            985,
+	"Backup account email is missing.":            988,
 	"Backup and deletion":                         467,
-	"Backup blob does not match its stored file.": 986,
-	"Backup blob not found for stored file.":      987,
-	"Backup code":                                 803,
-	"Backup code used to sign in":                 1197,
+	"Backup blob does not match its stored file.": 989,
+	"Backup blob not found for stored file.":      990,
+	"Backup code":                                 806,
+	"Backup code used to sign in":                 1200,
 	"Backup codes for users":                      415,
 	"Backup codes would not work for this account. It can only sign in with SSO, or its organization was deleted.": 28,
-	"Backup contains an invalid entry.":                988,
-	"Backup contains an invalid storage filename.":     989,
-	"Backup contains duplicate entries.":               990,
-	"Backup entry %s is invalid.":                      991,
-	"Backup entry %s is missing.":                      992,
-	"Backup entry %s is too large.":                    993,
-	"Backup file":                                      994,
-	"Backup file is empty.":                            995,
-	"Backup has too many entries.":                     996,
-	"Backup is not a valid ZIP archive.":               997,
-	"Backup is too large. Maximum allowed size is %s.": 998,
-	"Backup restored as organization «%s».":            999,
-	"Backup user email is missing.":                    1000,
+	"Backup contains an invalid entry.":                991,
+	"Backup contains an invalid storage filename.":     992,
+	"Backup contains duplicate entries.":               993,
+	"Backup entry %s is invalid.":                      994,
+	"Backup entry %s is missing.":                      995,
+	"Backup entry %s is too large.":                    996,
+	"Backup file":                                      997,
+	"Backup file is empty.":                            998,
+	"Backup has too many entries.":                     999,
+	"Backup is not a valid ZIP archive.":               1000,
+	"Backup is too large. Maximum allowed size is %s.": 1001,
+	"Backup restored as organization «%s».":            1002,
+	"Backup user email is missing.":                    1003,
 	"Before":                                           299,
-	"Belgium":                                          839,
+	"Belgium":                                          842,
 	"Best match":                                       353,
 	"Between":                                          300,
-	"Body":                                             840,
-	"Bucket":                                           1274,
-	"Bucket name is empty.":                            1442,
-	"Built in column":                                  841,
-	"Bulgaria":                                         842,
-	"Can be deleted permanently from: %s":              1001,
-	"Can read Inbox":                                   844,
-	"Can read files":                                   843,
-	"Can upload to Inbox":                              845,
-	"Cannot add a tag group as child.":                 1539,
-	"Cannot decode form.":                              774,
-	"Cannot decode url query.":                         777,
-	"Cannot merge folders.":                            1399,
-	"Cannot move a folder into itself.":                1423,
-	"Cannot move a folder into one of its subfolders.": 1425,
-	"Cannot organize the Space root folder.":           1418,
-	"Cannot parse current URL.":                        776,
-	"Cannot parse file.":                               771,
-	"Cannot parse form.":                               773,
+	"Body":                                             843,
+	"Bucket":                                           1277,
+	"Bucket name is empty.":                            1446,
+	"Built in column":                                  844,
+	"Bulgaria":                                         845,
+	"Can be deleted permanently from: %s":              1004,
+	"Can read Inbox":                                   847,
+	"Can read files":                                   846,
+	"Can upload to Inbox":                              848,
+	"Cannot add a tag group as child.":                 1543,
+	"Cannot decode form.":                              777,
+	"Cannot decode url query.":                         780,
+	"Cannot merge folders.":                            1403,
+	"Cannot move a folder into itself.":                1427,
+	"Cannot move a folder into one of its subfolders.": 1429,
+	"Cannot organize the Space root folder.":           1422,
+	"Cannot parse current URL.":                        779,
+	"Cannot parse file.":                               774,
+	"Cannot parse form.":                               776,
 	"Cannot upload versions for folders.":              341,
-	"Cannot validate form.":                            775,
-	"Category":                                         1471,
-	"Certificate file":                                 1315,
-	"Certificate files":                                1314,
-	"Certificate valid until":                          1318,
-	"Certificate verification":                         1300,
+	"Cannot validate form.":                            778,
+	"Category":                                         1475,
+	"Certificate file":                                 1318,
+	"Certificate files":                                1317,
+	"Certificate valid until":                          1321,
+	"Certificate verification":                         1303,
 	"Change":                                           30,
 	"Change file list view":                            280,
 	"Change passphrase":                                0,
 	"Change password":                                  29,
 	"Change plan":                                      365,
+	"Change time zone":                                 470,
 	"Changes saved.":                                   444,
-	"Changing plans is disabled.":                      1002,
-	"Check again":                                      541,
-	"Check failed":                                     1321,
-	"Check files":                                      1003,
-	"Check your emails":                                1004,
-	"Checkbox":                                         846,
-	"Checked %d stored files with %d list requests in %s. Object contents are not verified.": 1005,
-	"Choose an Inbox":                     620,
-	"Cleanup pending":                     847,
+	"Changing plans is disabled.":                      1005,
+	"Check again":                                      544,
+	"Check failed":                                     1324,
+	"Check files":                                      1006,
+	"Check your emails":                                1007,
+	"Checkbox":                                         849,
+	"Checked %d stored files with %d list requests in %s. Object contents are not verified.": 1008,
+	"Choose an Inbox":                     623,
+	"Cleanup pending":                     850,
 	"Clear":                               41,
 	"Clear temporary password":            40,
-	"Client":                              1520,
-	"Client id":                           1108,
+	"Client":                              1524,
+	"Client id":                           1111,
 	"Client label":                        368,
-	"Client secret":                       848,
-	"Close":                               794,
-	"Close details":                       584,
-	"Close dialog":                        793,
+	"Client secret":                       851,
+	"Close":                               797,
+	"Close details":                       587,
+	"Close dialog":                        796,
 	"Close preview":                       228,
-	"Codes":                               825,
-	"Collapsed sections don't get saved.": 1118,
+	"Codes":                               828,
+	"Collapsed sections don't get saved.": 1121,
 	"Compatibility mode":                  380,
-	"Complete":                            1509,
-	"Composed of %s":                      724,
-	"Composition requires a composed Tag and a simple sub-Tag.": 1546,
-	"Confirm":                   542,
-	"Confirm new passphrase":    849,
-	"Confirm password":          850,
-	"Confirm warning":           851,
-	"Connected":                 1323,
-	"Connected (%s)":            1324,
-	"Connection":                1278,
+	"Complete":                            1513,
+	"Composed of %s":                      727,
+	"Composition requires a composed Tag and a simple sub-Tag.": 1550,
+	"Confirm":                   545,
+	"Confirm new passphrase":    852,
+	"Confirm password":          853,
+	"Confirm warning":           854,
+	"Connected":                 1326,
+	"Connected (%s)":            1327,
+	"Connection":                1281,
 	"Contains":                  291,
 	"Continue":                  123,
-	"Contract":                  1473,
-	"Contract name":             1474,
-	"Contract status":           1481,
-	"Contract type":             1482,
-	"Cookie set but empty.":     1560,
-	"Cookie set but not valid.": 1559,
+	"Contract":                  1477,
+	"Contract name":             1478,
+	"Contract status":           1485,
+	"Contract type":             1486,
+	"Cookie set but empty.":     1564,
+	"Cookie set but not valid.": 1563,
 	"Copy %s":                   397,
 	"Copy MCP URL":              450,
-	"Copy WebDAV URL":           563,
-	"Copy codes":                831,
+	"Copy WebDAV URL":           566,
+	"Copy codes":                834,
 	"Copy the secret now. It will not be shown again.": 388,
 	"Copy the token now. It will not be shown again.":  374,
-	"Could not claim uploaded file.":                   1407,
-	"Could not convert id to integer.":                 596,
+	"Could not claim uploaded file.":                   1411,
+	"Could not convert id to integer.":                 599,
 	"Could not copy %s.":                               399,
 	"Could not copy MCP URL.":                          452,
-	"Could not copy WebDAV URL.":                       565,
-	"Could not copy backup codes automatically.":       828,
-	"Could not copy temporary file.":                   1446,
-	"Could not create credential.":                     1372,
-	"Could not delete source file.":                    1396,
-	"Could not determine filename.":                    1334,
-	"Could not download file from URL.":                1329,
-	"Could not download the file from OpenCloud. Try again, or ask your administrator for help.": 1344,
-	"Could not generate backup codes.":       1152,
-	"Could not generate salt.":               1157,
-	"Could not generate session id.":         1612,
-	"Could not generate temporary password.": 1175,
-	"Could not get object name.":             1433,
-	"Could not get x25519 identity.":         1445,
-	"Could not initialize passkey service.":  1171,
+	"Could not copy WebDAV URL.":                       568,
+	"Could not copy backup codes automatically.":       831,
+	"Could not copy temporary file.":                   1450,
+	"Could not create credential.":                     1376,
+	"Could not delete source file.":                    1400,
+	"Could not determine filename.":                    1337,
+	"Could not download file from URL.":                1332,
+	"Could not download the file from OpenCloud. Try again, or ask your administrator for help.": 1347,
+	"Could not generate backup codes.":       1155,
+	"Could not generate salt.":               1160,
+	"Could not generate session id.":         1616,
+	"Could not generate temporary password.": 1178,
+	"Could not get object name.":             1437,
+	"Could not get x25519 identity.":         1449,
+	"Could not initialize passkey service.":  1174,
 	"Could not load duplicates.":             237,
 	"Could not load notes.":                  160,
 	"Could not open ZIP archive.":            324,
-	"Could not open file.":                   1434,
-	"Could not parse url.":                   1555,
+	"Could not open file.":                   1438,
+	"Could not parse url.":                   1559,
 	"Could not read ZIP archive.":            326,
-	"Could not read cookie.":                 1558,
-	"Could not read data.":                   789,
+	"Could not read cookie.":                 1562,
+	"Could not read data.":                   792,
 	"Could not read file.":                   343,
-	"Could not read source version.":         1391,
-	"Could not read target versions.":        1393,
-	"Could not regenerate backup codes.":     792,
-	"Could not remove source versions.":      1395,
+	"Could not read source version.":         1395,
+	"Could not read target versions.":        1397,
+	"Could not regenerate backup codes.":     795,
+	"Could not remove source versions.":      1399,
 	"Could not render widget.":               139,
-	"Could not save file.":                   788,
-	"Could not start transaction.":           787,
+	"Could not save file.":                   791,
+	"Could not start transaction.":           790,
 	"Could not unzip the archive.":           325,
-	"Could not update target file.":          1394,
-	"Could not verify access.":               785,
+	"Could not update target file.":          1398,
+	"Could not verify access.":               788,
 	"Could not verify archive size.":         332,
 	"Could not verify organization access.":  99,
-	"Could not verify staged file.":          1408,
-	"Could not verify storage limit.":        1450,
-	"Could not verify stored file.":          1444,
-	"Could not verify upload size limit.":    1447,
-	"Country":                                965,
+	"Could not verify staged file.":          1412,
+	"Could not verify storage limit.":        1454,
+	"Could not verify stored file.":          1448,
+	"Could not verify upload size limit.":    1451,
+	"Country":                                968,
 	"Create":                                 23,
 	"Create MCP credential":                  372,
 	"Create Space":                           461,
 	"Create WebDAV credential":               387,
-	"Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.": 680,
+	"Create a Space or ask an owner of your organization to assign you to one. Then open or share the files again.": 683,
 	"Create a credential to connect an MCP client to a Space.":                                                      448,
-	"Create a device credential to upload or read files over WebDAV.":                                               562,
-	"Create and assign tag":           717,
+	"Create a device credential to upload or read files over WebDAV.":                                               565,
+	"Create and assign tag":           720,
 	"Create backup codes":             417,
 	"Create backup codes for a user":  22,
-	"Create document type":            580,
-	"Create field":                    695,
+	"Create document type":            583,
+	"Create field":                    698,
 	"Create folder":                   136,
-	"Create group":                    726,
-	"Create organization":             1006,
+	"Create group":                    729,
+	"Create organization":             1009,
 	"Create tag":                      194,
-	"Create tag or group":             645,
-	"Create user":                     655,
-	"Create users automatically":      500,
-	"Create your first Space":         712,
+	"Create tag or group":             648,
+	"Create user":                     658,
+	"Create users automatically":      502,
+	"Create your first Space":         715,
 	"Created %s":                      217,
-	"Created automatically":           501,
-	"Created by owners":               497,
-	"Created destination":             852,
+	"Created automatically":           503,
+	"Created by owners":               499,
+	"Created destination":             855,
 	"Created: %s":                     167,
 	"Created: Unknown":                165,
-	"Credential label is required.":   1371,
-	"Credential not found.":           1216,
-	"Credential status values":        853,
-	"Croatia":                         854,
+	"Credential label is required.":   1375,
+	"Credential not found.":           1219,
+	"Credential status values":        856,
+	"Croatia":                         857,
 	"Current name":                    314,
-	"Current or temporary password":   855,
-	"Current passphrase":              856,
-	"Current passphrase is required.": 1227,
+	"Current or temporary password":   858,
+	"Current passphrase":              859,
+	"Current passphrase is required.": 1230,
 	"Current password is invalid.":    32,
-	"Current request":                 1251,
+	"Current request":                 1254,
 	"Current version %d":              191,
 	"Current version uploaded at":     208,
-	"Cyprus":                          857,
-	"Czech republic":                  858,
+	"Cyprus":                          860,
+	"Czech republic":                  861,
 	"Dashboard":                       438,
-	"Data directory":                  1231,
-	"Data validation failed.":         1554,
+	"Data directory":                  1234,
+	"Data validation failed.":         1558,
 	"Date":                            286,
-	"Date must use YYYY-MM-DD.":       1569,
-	"Date value is required.":         1537,
-	"Default":                         707,
+	"Date must use YYYY-MM-DD.":       1573,
+	"Date value is required.":         1541,
+	"Default":                         710,
 	"Delete":                          44,
-	"Delete all files in the Trash of this Space (%d) permanently? This cannot be undone.": 757,
-	"Delete from Inbox":   605,
+	"Delete all files in the Trash of this Space (%d) permanently? This cannot be undone.": 760,
+	"Delete from Inbox":   608,
 	"Delete note":         156,
-	"Delete on success":   859,
-	"Delete organization": 510,
+	"Delete on success":   862,
+	"Delete organization": 512,
 	"Delete passkey":      43,
-	"Delete permanently":  751,
-	"Delete the Space «%s»? Its documents will no longer be accessible.":                                                   714,
-	"Delete the document type «%s»?":                                                                                       576,
-	"Delete the document type «%s»? It will be removed from all files that use it (%d). Their tags and field values stay.": 577,
-	"Delete the field «%s»?":                                                                                               700,
-	"Delete the field «%s»? Its value will be removed from all files that use it (%d). This cannot be undone.":             701,
+	"Delete permanently":  754,
+	"Delete the Space «%s»? Its documents will no longer be accessible.":                                                   717,
+	"Delete the document type «%s»?":                                                                                       579,
+	"Delete the document type «%s»? It will be removed from all files that use it (%d). Their tags and field values stay.": 580,
+	"Delete the field «%s»?":                                                                                               703,
+	"Delete the field «%s»? Its value will be removed from all files that use it (%d). This cannot be undone.":             704,
 	"Delete the folder «%s»? It cannot be restored.":                                                                       199,
-	"Delete the organization «%s»? All accounts owned by it will be deleted globally.":                                     1007,
-	"Delete the organization «%s»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.": 511,
+	"Delete the organization «%s»? All accounts owned by it will be deleted globally.":                                     1010,
+	"Delete the organization «%s»? All its Spaces and files are lost, and all accounts owned by it will be deleted globally. Download a backup first if you still need the files.": 513,
 	"Delete the passkey «%s»?": 46,
 	"Delete the passkey «%s»? It is your last one. You sign in with a password afterwards, and your backup codes stop working.": 45,
-	"Delete the tag group «%s» with all its tags? They will be unassigned from all files.":                                      647,
-	"Delete the tag «%s» entirely? It will be unassigned from all files, not only from this one.":                               737,
-	"Delete the tag «%s»? It will be unassigned from all files.":                                                                646,
-	"Delete them in SimpleDMS, too":                                                                                           505,
-	"Delete this attribute? Values on files are kept.":                                                                        573,
-	"Delete this file? You can restore it from the Trash.":                                                                    606,
+	"Delete the tag group «%s» with all its tags? They will be unassigned from all files.":                                      650,
+	"Delete the tag «%s» entirely? It will be unassigned from all files, not only from this one.":                               740,
+	"Delete the tag «%s»? It will be unassigned from all files.":                                                                649,
+	"Delete them in SimpleDMS, too":                                                                                           507,
+	"Delete this attribute? Values on files are kept.":                                                                        576,
+	"Delete this file? You can restore it from the Trash.":                                                                    609,
 	"Delete this note? It will remain available in the note history.":                                                         157,
-	"Delete «%s» permanently, with all its versions, notes, tags, and fields? This cannot be undone.":                         1008,
-	"Delete «%s» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.": 740,
+	"Delete «%s» permanently, with all its versions, notes, tags, and fields? This cannot be undone.":                         1011,
+	"Delete «%s» permanently? All its versions, tags, field values and notes will be deleted as well. This cannot be undone.": 743,
 	"Delete «%s»? You can restore it from the Trash.":                                                                         198,
 	"Deleted":            170,
-	"Deleted Space «%s»": 1009,
+	"Deleted Space «%s»": 1012,
 	"Deleted at":         211,
-	"Deleted files stay in the Trash and can always be restored.": 474,
+	"Deleted files stay in the Trash and can always be restored.": 476,
 	"Deleted: %s":                         171,
-	"Deleted: %s by %s":                   755,
-	"Deleting organizations is disabled.": 1010,
-	"Denmark":                             860,
-	"Department":                          1500,
-	"Description":                         861,
-	"Destination":                         862,
-	"Destination Inbox":                   621,
-	"Destination Inbox is unavailable.":   1403,
-	"Destination is not a folder.":        1422,
-	"Destination must be a Tag group.":    1545,
+	"Deleted: %s by %s":                   758,
+	"Deleting organizations is disabled.": 1013,
+	"Denmark":                             863,
+	"Department":                          1504,
+	"Description":                         864,
+	"Destination":                         865,
+	"Destination Inbox":                   624,
+	"Destination Inbox is unavailable.":   1407,
+	"Destination is not a folder.":        1426,
+	"Destination must be a Tag group.":    1549,
 	"Destination unavailable.":            395,
 	"Details":                             200,
-	"Detected cycle in folder tree.":      1428,
-	"Detected protocol":                   1255,
-	"Development mode":                    1244,
-	"Development mode is enabled. Do not use it in production.": 1245,
-	"Development test keys":       1261,
+	"Detected cycle in folder tree.":      1432,
+	"Detected protocol":                   1258,
+	"Development mode":                    1247,
+	"Development mode is enabled. Do not use it in production.": 1248,
+	"Development test keys":       1264,
 	"Device label":                377,
-	"Direct TLS connection":       1256,
-	"Direct peer":                 1253,
-	"Disable passkey enforcement": 481,
-	"Disable passkey enforcement for this organization? Members can use passwords again if allowed.": 553,
-	"Disable permanent deletion": 472,
-	"Disabled":                   1283,
-	"Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to %d days. Owners, and users who can still use a password, keep access until you delete them.": 506,
-	"Document and note IDs are required.": 1596,
-	"Document deleted permanently.":       1011,
-	"Document not found.":                 1385,
+	"Direct TLS connection":       1259,
+	"Direct peer":                 1256,
+	"Disable passkey enforcement": 483,
+	"Disable passkey enforcement for this organization? Members can use passwords again if allowed.": 556,
+	"Disable permanent deletion": 474,
+	"Disabled":                   1286,
+	"Disabling a user at the identity provider does not delete them here. Until you delete them, they can stay signed in for up to 1 hour, or 12 hours if the identity provider cannot be reached. Their MCP and WebDAV credentials work for up to %d days. Owners, and users who can still use a password, keep access until you delete them.": 508,
+	"Document and note IDs are required.": 1600,
+	"Document deleted permanently.":       1014,
+	"Document not found.":                 1389,
 	"Document type":                       193,
-	"Document type ID is required.":       1585,
-	"Document type attribute not found.":  1593,
-	"Document type created.":              581,
-	"Document type deleted.":              583,
+	"Document type ID is required.":       1589,
+	"Document type attribute not found.":  1597,
+	"Document type created.":              584,
+	"Document type deleted.":              586,
 	"Document type deselected.":           321,
-	"Document type not found.":            1572,
-	"Document type renamed to «%s».":      598,
+	"Document type not found.":            1576,
+	"Document type renamed to «%s».":      601,
 	"Document type selected.":             320,
 	"Document type | Filter":              176,
-	"Document type «%s» already exists.":  1377,
-	"Document types":                      585,
-	"Document types imported.":            591,
+	"Document type «%s» already exists.":  1381,
+	"Document types":                      588,
+	"Document types imported.":            594,
 	"Download":                            196,
 	"Download PDF":                        220,
-	"Download and continue":               693,
-	"Download backup":                     512,
-	"Download «%s»":                       795,
-	"Draft":                               1478,
-	"Due date":                            1457,
+	"Download and continue":               696,
+	"Download backup":                     514,
+	"Download «%s»":                       798,
+	"Draft":                               1482,
+	"Due date":                            1461,
 	"Duplicate check is still being prepared for this file.": 182,
 	"Duplicates":                    236,
 	"Duplicates found":              186,
 	"Edit":                          175,
 	"Edit MCP credential":           443,
-	"Edit Space":                    705,
+	"Edit Space":                    708,
 	"Edit WebDAV credential":        445,
 	"Edit account":                  50,
-	"Edit assigned tags":            731,
-	"Edit field":                    698,
-	"Edit field attribute":          587,
+	"Edit assigned tags":            734,
+	"Edit field":                    701,
+	"Edit field attribute":          590,
 	"Edit note":                     153,
-	"Edit tag":                      728,
-	"Edit tag attribute":            589,
-	"Edit upload limit":             1012,
-	"Edit user":                     666,
+	"Edit tag":                      731,
+	"Edit tag attribute":            592,
+	"Edit upload limit":             1015,
+	"Edit user":                     669,
 	"Edited by %s: %s":              169,
-	"Effective date":                1496,
-	"Email":                         863,
-	"Email domains":                 864,
-	"Emails that could not be sent": 1302,
-	"Emails waiting to be sent":     1301,
-	"Employee":                      1526,
-	"Empty Trash":                   756,
+	"Effective date":                1500,
+	"Email":                         866,
+	"Email domains":                 867,
+	"Emails that could not be sent": 1305,
+	"Emails waiting to be sent":     1304,
+	"Employee":                      1530,
+	"Empty Trash":                   759,
 	"Empty folder":                  216,
-	"Enable passkey enforcement":    480,
-	"Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.": 552,
-	"Enable permanent deletion": 475,
-	"Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.": 476,
-	"Enabled":                            1327,
+	"Enable passkey enforcement":    482,
+	"Enable passkey enforcement for this organization? Members need a passkey to continue, and other sessions without SSO are signed out.": 555,
+	"Enable permanent deletion": 477,
+	"Enable permanent deletion? All users can then permanently delete files that are in the Trash of their Spaces.": 478,
+	"Enabled":                            1330,
 	"End":                                295,
-	"End date":                           1477,
+	"End date":                           1481,
 	"End date is before the start date.": 333,
-	"Endpoint":                           1273,
-	"English":                            865,
+	"Endpoint":                           1276,
+	"English":                            868,
 	"Equals":                             293,
-	"Error":                              1547,
-	"Error opening organization database. Please try again later.": 1358,
-	"Estonia": 866,
-	"Exactly one Tag ID or field ID is required.": 1592,
-	"Exactly one typed value is required.":        1568,
-	"Expanded backup is too large.":               1013,
-	"Expected hostname":                           1266,
-	"Expected size %s":                            1014,
-	"Expense department":                          1531,
-	"Expense report":                              1524,
-	"Expense status":                              1530,
-	"Expired":                                     1479,
-	"Failed":                                      780,
-	"Field":                                       867,
-	"Field deleted.":                              697,
-	"Field filter text is too long.":              1578,
-	"Field not found.":                            1567,
-	"Field unit is too long.":                     1590,
-	"Field updated.":                              699,
-	"Field «%s» created.":                         696,
-	"Field «%s» is already added to this document type.": 1380,
+	"Error":                              1551,
+	"Error opening organization database. Please try again later.": 1361,
+	"Estonia": 869,
+	"Exactly one Tag ID or field ID is required.": 1596,
+	"Exactly one typed value is required.":        1572,
+	"Expanded backup is too large.":               1016,
+	"Expected hostname":                           1269,
+	"Expected size %s":                            1017,
+	"Expense department":                          1535,
+	"Expense report":                              1528,
+	"Expense status":                              1534,
+	"Expired":                                     1483,
+	"Failed":                                      783,
+	"Field":                                       870,
+	"Field deleted.":                              700,
+	"Field filter text is too long.":              1582,
+	"Field not found.":                            1571,
+	"Field unit is too long.":                     1594,
+	"Field updated.":                              702,
+	"Field «%s» created.":                         699,
+	"Field «%s» is already added to this document type.": 1384,
 	"Fields":                           179,
-	"File":                             868,
-	"File ID and Tag ID are required.": 1564,
-	"File ID and document type ID are required.": 1571,
-	"File ID and field ID are required.":         1566,
-	"File ID is required.":                       1570,
-	"File check":                                 1015,
-	"File check: %s":                             1016,
+	"File":                             871,
+	"File ID and Tag ID are required.": 1568,
+	"File ID and document type ID are required.": 1575,
+	"File ID and field ID are required.":         1570,
+	"File ID is required.":                       1574,
+	"File check":                                 1018,
+	"File check: %s":                             1019,
 	"File deleted.":                              143,
-	"File does not belong to the current Space.": 1398,
-	"File encryption":                            1240,
-	"File has changed. Please reload.":           1405,
-	"File has no parent.":                        1388,
-	"File is a folder.":                          1376,
+	"File does not belong to the current Space.": 1402,
+	"File encryption":                            1243,
+	"File has changed. Please reload.":           1409,
+	"File has no parent.":                        1392,
+	"File is a folder.":                          1380,
 	"File is not a folder.":                      133,
-	"File is not deleted.":                       745,
-	"File is not in the Inbox.":                  615,
-	"File must be filed before organization.":    1417,
+	"File is not deleted.":                       748,
+	"File is not in the Inbox.":                  618,
+	"File must be filed before organization.":    1421,
 	"File must be in the Inbox.":                 250,
 	"File not found.":                            344,
-	"File or Tag not found.":                     1544,
-	"File preview is not available for folders.": 758,
-	"File recovered from its temporary object.":  1017,
+	"File or Tag not found.":                     1548,
+	"File preview is not available for folders.": 761,
+	"File recovered from its temporary object.":  1020,
 	"File size":                                  202,
-	"File type":                                  869,
+	"File type":                                  872,
 	"File types":                                 262,
 	"File upload":                                240,
-	"File uploaded, please select a Space.":      688,
-	"File version not found.":                    1416,
+	"File uploaded, please select a Space.":      691,
+	"File version not found.":                    1420,
 	"Filename":                                   284,
-	"Filename already exists.":                   1443,
+	"Filename already exists.":                   1447,
 	"Files":                                      134,
-	"Files are kept for %d minutes until you select a Space. Please open or share them again.": 679,
-	"Files can no longer be deleted permanently.":                                              533,
-	"Files can now be deleted permanently.":                                                    532,
-	"Files uploaded, please select a Space.":                                                   684,
-	"Files uploaded.":                                                                          602,
-	"Files: %s":                                                                                1018,
+	"Files are kept for %d minutes until you select a Space. Please open or share them again.": 682,
+	"Files can no longer be deleted permanently.":                                              535,
+	"Files can now be deleted permanently.":                                                    534,
+	"Files uploaded, please select a Space.":                                                   687,
+	"Files uploaded.":                                                                          605,
+	"Files: %s":                                                                                1021,
 	"Filter MCP credentials":                                                                   446,
-	"Filter WebDAV credentials":                                                                560,
-	"Filter by at most 32 file types, such as .pdf, or none for files without an extension.": 1577,
-	"Filter by source":              614,
-	"Filter organizations":          1019,
+	"Filter WebDAV credentials":                                                                563,
+	"Filter by at most 32 file types, such as .pdf, or none for files without an extension.": 1581,
+	"Filter by source":              617,
+	"Filter organizations":          1022,
 	"Filters":                       263,
 	"Filters reset.":                316,
-	"Final":                         1521,
-	"Finance":                       1503,
-	"Finland":                       870,
-	"First name":                    871,
+	"Final":                         1525,
+	"Finance":                       1507,
+	"Finland":                       873,
+	"First name":                    874,
 	"Folder deleted.":               142,
-	"Folder mode is not enabled.":   1419,
-	"Folder name":                   872,
+	"Folder mode is not enabled.":   1423,
+	"Folder name":                   875,
 	"Folder: %s":                    189,
 	"Folders cannot be downloaded.": 342,
-	"Folders cannot be previewed.":  599,
-	"Folders cannot be restored.":   744,
-	"For numbers and amounts, for example km or CHF": 1140,
-	"For registrations outside Switzerland, please provide an organization name. Individuals can only register from Switzerland.": 970,
+	"Folders cannot be previewed.":  602,
+	"Folders cannot be restored.":   747,
+	"For numbers and amounts, for example km or CHF": 1143,
+	"For registrations outside Switzerland, please provide an organization name. Individuals can only register from Switzerland.": 973,
 	"For users who lost their passkey and have no backup codes left.":                                                             416,
 	"Forgot password?":        111,
-	"Form is too large.":      772,
+	"Form is too large.":      775,
 	"Form validation failed.": 366,
-	"France":                  873,
-	"Free 30-day trial, no credit card required.": 962,
-	"French":    874,
-	"Fulfilled": 1492,
-	"General":   1235,
-	"Generated": 822,
-	"German":    875,
-	"Germany":   876,
-	"Give this passkey an optional name so you can recognize it later.": 813,
+	"France":                  876,
+	"Free 30-day trial, no credit card required.": 965,
+	"French":    877,
+	"Fulfilled": 1496,
+	"General":   1238,
+	"Generated": 825,
+	"German":    878,
+	"Germany":   879,
+	"Give this passkey an optional name so you can recognize it later.": 816,
 	"Global upload limit updated to %s.":                                13,
-	"Go to dashboard":                                                   1548,
-	"Gotenberg URL":                                                     1293,
-	"Gotenberg is not configured. PDF previews of office, HTML and Markdown files are disabled.": 1294,
+	"Go to dashboard":                                                   1552,
+	"Gotenberg URL":                                                     1296,
+	"Gotenberg is not configured. PDF previews of office, HTML and Markdown files are disabled.": 1297,
 	"Greater than":                296,
-	"Greece":                      877,
-	"Group":                       878,
-	"Group «%s»":                  732,
-	"Group, %d tag":               650,
-	"Group, %d tag, %d selected":  723,
-	"Group, %d tags":              651,
-	"Group, %d tags, %d selected": 722,
-	"HR":                          1501,
-	"HTTP, HTTPS must be provided by a reverse proxy": 1312,
+	"Greece":                      880,
+	"Group":                       881,
+	"Group «%s»":                  735,
+	"Group, %d tag":               653,
+	"Group, %d tag, %d selected":  726,
+	"Group, %d tags":              654,
+	"Group, %d tags, %d selected": 725,
+	"HR":                          1505,
+	"HTTP, HTTPS must be provided by a reverse proxy": 1315,
 	"Historical notes cannot be changed.":             150,
 	"Home":                                            269,
-	"Host":                                            1296,
-	"Hosts":                                           1310,
-	"Hungary":                                         879,
+	"Host":                                            1299,
+	"Hosts":                                           1313,
+	"Hungary":                                         882,
 	"I understand that the document type, tags, fields and older versions of the Inbox file will be deleted. Its notes will be kept.": 245,
-	"IT":      1502,
-	"Iceland": 880,
+	"IT":      1506,
+	"Iceland": 883,
 	"If an account with this email exists, an email with the next steps was sent.":                 96,
-	"If you cannot open the destination Space, you will lose access to this file after moving it.": 626,
-	"If you did not create this credential, sign in and revoke it immediately.":                    1191,
-	"If you did not create this user account, sign in and delete it immediately.":                  1196,
-	"If you did not expect this change, check the SSO settings of the organization immediately.":   1187,
-	"If you did not expect this change, somebody else may have access to your account. Reset your password, or delete passkeys you do not recognize and regenerate your backup codes. If you can no longer sign in, contact your administrator.": 1201,
-	"If you did not request this, you can ignore this email.":                                                        1209,
-	"If you did not sign in, immediately regenerate your backup codes and delete any passkeys you do not recognize.": 1199,
-	"If you have neither, ask your administrator for new backup codes.":                                              1211,
-	"If you lose these codes and your passkey, account recovery may no longer be possible.":                          820,
-	"Implicit SSL/TLS":     1299,
-	"Import":               592,
-	"Import file":          694,
-	"Import file from URL": 691,
-	"Import from library":  586,
-	"Import is only available for Spaces without document types, tags, and fields.": 593,
-	"Important": 1020,
-	"Important: these backup codes are shown only once. Save, print, or download them now before closing this dialog.": 819,
-	"Imprint":                                    1105,
-	"In progress":                                1508,
+	"If you cannot open the destination Space, you will lose access to this file after moving it.": 629,
+	"If you did not create this credential, sign in and revoke it immediately.":                    1194,
+	"If you did not create this user account, sign in and delete it immediately.":                  1199,
+	"If you did not expect this change, check the SSO settings of the organization immediately.":   1190,
+	"If you did not expect this change, somebody else may have access to your account. Reset your password, or delete passkeys you do not recognize and regenerate your backup codes. If you can no longer sign in, contact your administrator.": 1204,
+	"If you did not request this, you can ignore this email.":                                                        1212,
+	"If you did not sign in, immediately regenerate your backup codes and delete any passkeys you do not recognize.": 1202,
+	"If you have neither, ask your administrator for new backup codes.":                                              1214,
+	"If you lose these codes and your passkey, account recovery may no longer be possible.":                          823,
+	"Implicit SSL/TLS":     1302,
+	"Import":               595,
+	"Import file":          697,
+	"Import file from URL": 694,
+	"Import from library":  589,
+	"Import is only available for Spaces without document types, tags, and fields.": 596,
+	"Important": 1023,
+	"Important: these backup codes are shown only once. Save, print, or download them now before closing this dialog.": 822,
+	"Imprint":                                    1108,
+	"In progress":                                1512,
 	"Inbox":                                      188,
-	"Inbox transfer":                             1404,
+	"Inbox transfer":                             1408,
 	"Info":                                       234,
-	"Initial user email: %s":                     1021,
-	"Initialized: %s":                            1022,
-	"Insecure cookies":                           1241,
-	"Internal":                                   1519,
-	"Invalid MCP credential.":                    1219,
-	"Invalid OpenCloud callback origin.":         1354,
-	"Invalid OpenCloud permission ID.":           689,
-	"Invalid OpenCloud public link.":             690,
-	"Invalid Tag filter.":                        1580,
-	"Invalid Tag type.":                          1589,
-	"Invalid URL.":                               1332,
-	"Invalid backup sign-in credentials.":        1163,
-	"Invalid base64 content.":                    1581,
+	"Initial user email: %s":                     1024,
+	"Initialized: %s":                            1025,
+	"Insecure cookies":                           1244,
+	"Internal":                                   1523,
+	"Invalid MCP credential.":                    1222,
+	"Invalid OpenCloud callback origin.":         1357,
+	"Invalid OpenCloud permission ID.":           692,
+	"Invalid OpenCloud public link.":             693,
+	"Invalid Tag filter.":                        1584,
+	"Invalid Tag type.":                          1593,
+	"Invalid URL.":                               1335,
+	"Invalid backup sign-in credentials.":        1166,
+	"Invalid base64 content.":                    1585,
 	"Invalid credentials. Please try again.":     105,
-	"Invalid download range.":                    1414,
-	"Invalid field filter range.":                1536,
-	"Invalid field filter.":                      1535,
-	"Invalid field type.":                        1591,
-	"Invalid file recovery location.":            1435,
-	"Invalid folder ID.":                         1575,
-	"Invalid page range.":                        1024,
-	"Invalid passkey origin configuration.":      1169,
+	"Invalid download range.":                    1418,
+	"Invalid field filter range.":                1540,
+	"Invalid field filter.":                      1539,
+	"Invalid field type.":                        1595,
+	"Invalid file recovery location.":            1439,
+	"Invalid folder ID.":                         1579,
+	"Invalid page range.":                        1027,
+	"Invalid passkey origin configuration.":      1172,
 	"Invalid passkey registration payload.":      81,
 	"Invalid passkey response payload.":          58,
-	"Invalid passkey sign-in.":                   1158,
-	"Invalid passphrase.":                        808,
+	"Invalid passkey sign-in.":                   1161,
+	"Invalid passphrase.":                        811,
 	"Invalid plan.":                              358,
 	"Invalid request payload.":                   66,
-	"Invalid search input.":                      1576,
+	"Invalid search input.":                      1580,
 	"Invalid session cookie.":                    97,
-	"Invalid sort order.":                        1402,
-	"Invalid source filter.":                     612,
-	"Invalid storage filename.":                  1436,
-	"Invalid text range.":                        1389,
-	"Invalid upload size.":                       1613,
+	"Invalid sort order.":                        1406,
+	"Invalid source filter.":                     615,
+	"Invalid storage filename.":                  1440,
+	"Invalid text range.":                        1393,
+	"Invalid time zone.":                         1363,
+	"Invalid upload size.":                       1617,
 	"Invalid version number.":                    254,
-	"Invoice":                                    1453,
-	"Invoice date":                               1455,
-	"Invoice number":                             1454,
-	"Invoice status":                             1462,
-	"Ireland":                                    881,
-	"Is markdown":                                882,
-	"Is name giving":                             883,
-	"Is unlimited":                               884,
-	"Issuer":                                     487,
-	"It expires at":                              1177,
-	"Italian":                                    885,
-	"Italy":                                      886,
-	"JavaScript is required for verification.":   1150,
-	"Keep these backup codes in a secure place.": 823,
-	"Label":    887,
-	"Language": 888,
-	"Last checked: %s. Configuration changes take effect after a restart.": 1608,
-	"Last name":                    889,
+	"Invoice":                                    1457,
+	"Invoice date":                               1459,
+	"Invoice number":                             1458,
+	"Invoice status":                             1466,
+	"Ireland":                                    884,
+	"Is markdown":                                885,
+	"Is name giving":                             886,
+	"Is unlimited":                               887,
+	"Issuer":                                     489,
+	"It expires at":                              1180,
+	"Italian":                                    888,
+	"Italy":                                      889,
+	"JavaScript is required for verification.":   1153,
+	"Keep these backup codes in a secure place.": 826,
+	"Label":    890,
+	"Language": 891,
+	"Last checked: %s. Configuration changes take effect after a restart.": 1612,
+	"Last name":                    892,
 	"Last used: %s":                434,
-	"Latvia":                       890,
-	"Layout":                       891,
-	"Layout not supported.":        730,
-	"Legal":                        1104,
+	"Latvia":                       893,
+	"Layout":                       894,
+	"Layout not supported.":        733,
+	"Legal":                        1107,
 	"Less than":                    297,
-	"Library template keys":        892,
-	"Liechtenstein":                893,
+	"Library template keys":        895,
+	"Liechtenstein":                896,
 	"List":                         281,
-	"Listen port":                  1230,
-	"Lithuania":                    894,
+	"Listen port":                  1233,
+	"Lithuania":                    897,
 	"Loading more…":                275,
-	"Loading…":                     818,
-	"Local":                        895,
-	"Local URLs are not allowed.":  1348,
-	"Luxembourg":                   896,
-	"MCP":                          1601,
+	"Loading…":                     821,
+	"Local":                        898,
+	"Local URLs are not allowed.":  1351,
+	"Luxembourg":                   899,
+	"MCP":                          1605,
 	"MCP URL":                      375,
 	"MCP URL copied to clipboard.": 451,
-	"MCP credential cannot write.": 1217,
+	"MCP credential cannot write.": 1220,
 	"MCP credential created":       373,
-	"MCP credential revoked.":      522,
+	"MCP credential revoked.":      524,
 	"MCP credentials":              460,
 	"MIME type":                    203,
-	"Main menu":                    812,
-	"Maintenance mode":             1561,
-	"Maintenance mode: %s":         1023,
-	"Make SSO optional":            509,
-	"Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.": 544,
-	"Malformed upload body.":        687,
-	"Malta":                         898,
-	"Manage Space":                  1599,
+	"Main menu":                    815,
+	"Maintenance mode":             1565,
+	"Maintenance mode: %s":         1026,
+	"Make SSO optional":            511,
+	"Make SSO optional for this organization? Users who have never signed in with SSO can use a password again.": 547,
+	"Malformed upload body.":        690,
+	"Malta":                         901,
+	"Manage Space":                  1603,
 	"Manage document types":         178,
 	"Manage fields":                 128,
 	"Manage tags":                   305,
 	"Manage upload limit":           437,
-	"Manage users":                  507,
-	"Mark as done":                  607,
-	"Marked file «%s» as done.":     617,
-	"Max file size":                 1285,
-	"Max upload size":               1242,
+	"Manage users":                  509,
+	"Mark as done":                  610,
+	"Marked file «%s» as done.":     620,
+	"Max file size":                 1288,
+	"Max upload size":               1245,
 	"Max upload size (MiB)":         16,
-	"Max upload size is too large.": 1366,
-	"Max upload size mib":           899,
-	"Max upload size must be greater than 0 MiB when unlimited is disabled.": 1367,
-	"Max upload size must be greater than or equal to 0 MiB.":                1365,
-	"Max upload size must be greater than or equal to 0.":                    1228,
+	"Max upload size is too large.": 1370,
+	"Max upload size mib":           902,
+	"Max upload size must be greater than 0 MiB when unlimited is disabled.": 1371,
+	"Max upload size must be greater than or equal to 0 MiB.":                1369,
+	"Max upload size must be greater than or equal to 0.":                    1231,
 	"Maximum file size":      436,
-	"Maximum file size: %s.": 796,
-	"Mcp":                    897,
-	"Meals":                  1469,
-	"Meeting date":           1516,
-	"Meeting notes":          1515,
-	"Meeting status":         1523,
-	"Meeting type":           1522,
-	"Message":                900,
-	"Message (optional)":     623,
+	"Maximum file size: %s.": 799,
+	"Mcp":                    900,
+	"Meals":                  1473,
+	"Meeting date":           1520,
+	"Meeting notes":          1519,
+	"Meeting status":         1527,
+	"Meeting type":           1526,
+	"Message":                903,
+	"Message (optional)":     626,
 	"Metadata":               232,
-	"Metadata already exists or is still in use.": 1582,
-	"Metadata identifiers are unavailable.":       1586,
-	"Metadata upgrade is still in progress.":      1583,
-	"Missing in storage":                          1025,
-	"Missing passkey rp id configuration.":        1170,
+	"Metadata already exists or is still in use.": 1586,
+	"Metadata identifiers are unavailable.":       1590,
+	"Metadata upgrade is still in progress.":      1587,
+	"Missing in storage":                          1028,
+	"Missing passkey rp id configuration.":        1173,
 	"Missing version number.":                     253,
-	"Mode":                                        1260,
-	"Modified at":                                 742,
-	"Money":                                       901,
-	"Most files first":                            1026,
-	"Most storage used first":                     1027,
+	"Mode":                                        1263,
+	"Modified at":                                 745,
+	"Money":                                       904,
+	"Most files first":                            1029,
+	"Most storage used first":                     1030,
 	"Move":                                        195,
 	"Move file":                                   348,
 	"Move file to «%s»":                           349,
 	"Move folder to «%s»":                         350,
-	"Move tag to group":                           733,
-	"Move to another Inbox":                       603,
-	"Move to group":                               649,
-	"Moved to group «%s».":                        735,
-	"Moved to the Inbox of «%s».":                 618,
+	"Move tag to group":                           736,
+	"Move to another Inbox":                       606,
+	"Move to group":                               652,
+	"Moved to group «%s».":                        738,
+	"Moved to the Inbox of «%s».":                 621,
 	"Moved to «%s».":                              310,
-	"Moving clears the document type, tags, and fields. Versions and notes are kept.": 625,
-	"Must be entered again for every change":                                          1139,
-	"NDA":                                                                             1485,
+	"Moving clears the document type, tags, and fields. Versions and notes are kept.": 628,
+	"Must be entered again for every change":                                          1142,
+	"NDA":                                                                             1489,
 	"Name":                                                                            283,
-	"Name must contain 1 to 300 characters.":                                          1587,
-	"Neither Xberg nor Tika is configured. Text in documents is not extracted and cannot be searched.": 1284,
-	"Netherlands":               902,
-	"New %s credential created": 1189,
+	"Name must contain 1 to 300 characters.":                                          1591,
+	"Neither Xberg nor Tika is configured. Text in documents is not extracted and cannot be searched.": 1287,
+	"Netherlands":               905,
+	"New %s credential created": 1192,
 	"New backup codes were created for your account. The previous ones no longer work.": 25,
-	"New folder name":               903,
-	"New name":                      904,
-	"New organization registration": 1178,
-	"New passphrase":                905,
-	"New passphrase does not match confirmation.":           1226,
-	"New passphrase is required.":                           1225,
-	"New password":                                          906,
-	"New password must be different from current password.": 1153,
-	"New user account created":                              1194,
-	"New user signed in with SSO":                           1183,
-	"New users":                                             496,
+	"New folder name":               906,
+	"New name":                      907,
+	"New organization registration": 1181,
+	"New passphrase":                908,
+	"New passphrase does not match confirmation.":           1229,
+	"New passphrase is required.":                           1228,
+	"New password":                                          909,
+	"New password must be different from current password.": 1156,
+	"New user account created":                              1197,
+	"New user signed in with SSO":                           1186,
+	"New users":                                             498,
 	"New version of «%s» added from the Inbox.":             243,
 	"New version uploaded for «%s».":                        340,
 	"Newest first":                                          354,
-	"Next, assign the user to a Space.":                     1185,
+	"Next, assign the user to a Space.":                     1188,
 	"No":                                                    346,
 	"No MCP credentials yet.":                               447,
-	"No Space selected. Please select a Space first.":       630,
+	"No Space selected. Please select a Space first.":       633,
 	"No Spaces available yet.":                              367,
-	"No WebDAV credentials yet.":                            561,
-	"No account context available.":                         1028,
-	"No backup codes were returned.":                        790,
-	"No checksum or original upload size is recorded. The storage size was not corrected.":                          1029,
-	"No content or storage hash was recorded for this file. Its uploaded content cannot be verified automatically.": 1030,
+	"No WebDAV credentials yet.":                            564,
+	"No account context available.":                         1031,
+	"No backup codes were returned.":                        793,
+	"No checksum or original upload size is recorded. The storage size was not corrected.":                          1032,
+	"No content or storage hash was recorded for this file. Its uploaded content cannot be verified automatically.": 1033,
 	"No credentials match the filter.":                    449,
 	"No data available.":                                  347,
 	"No document types available yet.":                    177,
@@ -787,131 +789,131 @@ var messageKeyToIndex = map[string]int{
 	"No files available yet.":                             273,
 	"No files or folders available yet.":                  274,
 	"No folder ID provided.":                              137,
-	"No hosts are configured for automatic certificates.": 1311,
-	"No issues found.":                                    1031,
-	"No library document types available yet.":            594,
-	"No mail server is configured. Emails, for example for password resets, are not sent.": 1303,
+	"No hosts are configured for automatic certificates.": 1314,
+	"No issues found.":                                    1034,
+	"No library document types available yet.":            597,
+	"No mail server is configured. Emails, for example for password resets, are not sent.": 1306,
 	"No matches found.":             251,
 	"No matching files or folders.": 271,
 	"No matching files.":            270,
-	"No matching folders.":          616,
-	"No new files found.":           601,
+	"No matching folders.":          619,
+	"No new files found.":           604,
 	"No notes available.":           163,
-	"No organizations found.":       1032,
-	"No other Inbox is available. You must be a member of another Space, or its Inbox must accept transfers.": 619,
+	"No organizations found.":       1035,
+	"No other Inbox is available. You must be a member of another Space, or its Inbox must accept transfers.": 622,
 	"No parent folder provided.": 335,
 	"No passkeys registered":     406,
-	"No passphrase set.":         1224,
+	"No passphrase set.":         1227,
 	"No password set":            426,
-	"No problems found":          1605,
-	"No public origin is set. Emails cannot link to the app.": 1246,
-	"No sender address is configured. Emails cannot be sent.": 1304,
+	"No problems found":          1609,
+	"No public origin is set. Emails cannot link to the app.": 1249,
+	"No sender address is configured. Emails cannot be sent.": 1307,
 	"No subfolders available.":                                352,
 	"No tag groups available.":                                181,
-	"No tags assigned.":                                       743,
+	"No tags assigned.":                                       746,
 	"No tags available yet.":                                  304,
-	"No temporary object":                                     1033,
+	"No temporary object":                                     1036,
 	"No unassigned fields available.":                         127,
-	"No unassigned tag groups available.":                     579,
-	"No users assigned yet.":                                  644,
+	"No unassigned tag groups available.":                     582,
+	"No users assigned yet.":                                  647,
 	"No versions available yet.":                              258,
-	"Norway":                                                  907,
+	"Norway":                                                  910,
 	"Not a ZIP archive.":                                      323,
-	"Not a document version, for example a preview":           1034,
-	"Not allowed":                                             473,
-	"Not configured":                                          1609,
+	"Not a document version, for example a preview":           1037,
+	"Not allowed":                                             475,
+	"Not configured":                                          1613,
 	"Not initialized":                                         422,
-	"Not moved to final destination":                          1035,
-	"Not possible, the file is larger than %d MiB":            779,
-	"Not set":       1325,
-	"Not set up":    485,
-	"Not tested":    508,
+	"Not moved to final destination":                          1038,
+	"Not possible, the file is larger than %d MiB":            782,
+	"Not set":       1328,
+	"Not set up":    487,
+	"Not tested":    510,
 	"Note":          159,
 	"Note added.":   144,
 	"Note deleted.": 147,
-	"Note has already changed. Please reload.": 1387,
-	"Note not found.":                          1381,
+	"Note has already changed. Please reload.": 1391,
+	"Note not found.":                          1385,
 	"Note replaced.":                           146,
-	"Note text must not be empty.":             1383,
-	"Note title must not be empty.":            1382,
+	"Note text must not be empty.":             1387,
+	"Note title must not be empty.":            1386,
 	"Note updated.":                            145,
 	"Notes":                                    162,
 	"Notes in Trash are read-only.":            149,
-	"Number":                                   908,
-	"Number value is out of range.":            1538,
-	"OCR":                                      1280,
-	"OK":                                       1610,
-	"Object %s":                                1036,
-	"Office":                                   1470,
-	"Offset must be 0 or more and length from 1 to 50000 characters.":         1574,
-	"Offset must be from 0 to 1000000 and length from 1 to 50000 characters.": 1595,
-	"Offset must be from 0 to 1000000 and limit from 1 to 100.":               1579,
+	"Number":                                   911,
+	"Number value is out of range.":            1542,
+	"OCR":                                      1283,
+	"OK":                                       1614,
+	"Object %s":                                1039,
+	"Office":                                   1474,
+	"Offset must be 0 or more and length from 1 to 50000 characters.":         1578,
+	"Offset must be from 0 to 1000000 and length from 1 to 50000 characters.": 1599,
+	"Offset must be from 0 to 1000000 and limit from 1 to 100.":               1583,
 	"Oldest first":                          355,
-	"On hold":                               1510,
-	"Only HTTP and HTTPS URLs are allowed.": 1346,
+	"On hold":                               1514,
+	"Only HTTP and HTTPS URLs are allowed.": 1349,
 	"Only admins and supporters can run assisted passkey recovery.":              27,
-	"Only admins can run assisted passkey recovery for admins and supporters.":   1166,
+	"Only admins can run assisted passkey recovery for admins and supporters.":   1169,
 	"Only allowed in folder mode.":                                               308,
-	"Only assigned":                                                              909,
-	"Only documents in the Trash can be deleted permanently.":                    1037,
-	"Only files in the Inbox can be transferred.":                                1406,
-	"Only one of certificate file and private key file is set. TLS is disabled.": 1313,
-	"Only organization owners can manage Spaces, users and settings.":            778,
-	"Only owners can change passkey enforcement.":                                556,
-	"Only restore backups from trustworthy sources. Backup files, especially the database, can be corrupted or malicious. Users from this backup must not already exist in this system. Restore fails if an account with the same email already exists.": 1038,
-	"Open":                       1459,
-	"Open / close":               1117,
+	"Only assigned":                                                              912,
+	"Only documents in the Trash can be deleted permanently.":                    1040,
+	"Only files in the Inbox can be transferred.":                                1410,
+	"Only one of certificate file and private key file is set. TLS is disabled.": 1316,
+	"Only organization owners can manage Spaces, users and settings.":            781,
+	"Only owners can change passkey enforcement.":                                559,
+	"Only restore backups from trustworthy sources. Backup files, especially the database, can be corrupted or malicious. Users from this backup must not already exist in this system. Restore fails if an account with the same email already exists.": 1041,
+	"Open":                       1463,
+	"Open / close":               1120,
 	"Open file":                  309,
 	"Open folder":                307,
-	"Open organization settings": 1188,
-	"Open sign in page":          1206,
+	"Open organization settings": 1191,
+	"Open sign in page":          1209,
 	"Open tasks":                 404,
-	"Open this page through your reverse proxy. The direct peer should be your proxy, the resolved client IP should be your client address, and the detected protocol should be HTTPS when you access the site over HTTPS. Received forwarded headers alone do not prove that the proxy is trusted.": 1252,
-	"Open with":                              760,
-	"OpenCloud callback origin is required.": 1353,
-	"OpenCloud could not provide the file right now. Try again later.":                                          1343,
-	"OpenCloud does not allow this file to be downloaded. Ask the file owner or your administrator for access.": 1339,
-	"OpenCloud import is not configured correctly.":                                                             1351,
-	"OpenCloud import is not configured.":                                                                       1350,
-	"OpenCloud import requires HTTPS.":                                                                          1352,
-	"OpenCloud is receiving too many requests. Wait a moment and try again.":                                    1341,
-	"OpenCloud rejected the integration password. Ask your administrator to check the integration settings.":    1338,
-	"OpenCloud took too long to respond. Try again.":                                                            1336,
-	"OpenID Connect":               483,
-	"Operation":                    910,
-	"Operations":                   1504,
-	"Operator":                     911,
+	"Open this page through your reverse proxy. The direct peer should be your proxy, the resolved client IP should be your client address, and the detected protocol should be HTTPS when you access the site over HTTPS. Received forwarded headers alone do not prove that the proxy is trusted.": 1255,
+	"Open with":                              763,
+	"OpenCloud callback origin is required.": 1356,
+	"OpenCloud could not provide the file right now. Try again later.":                                          1346,
+	"OpenCloud does not allow this file to be downloaded. Ask the file owner or your administrator for access.": 1342,
+	"OpenCloud import is not configured correctly.":                                                             1354,
+	"OpenCloud import is not configured.":                                                                       1353,
+	"OpenCloud import requires HTTPS.":                                                                          1355,
+	"OpenCloud is receiving too many requests. Wait a moment and try again.":                                    1344,
+	"OpenCloud rejected the integration password. Ask your administrator to check the integration settings.":    1341,
+	"OpenCloud took too long to respond. Try again.":                                                            1339,
+	"OpenID Connect":               485,
+	"Operation":                    913,
+	"Operations":                   1508,
+	"Operator":                     914,
 	"Optional":                     464,
-	"Order date":                   1488,
+	"Order date":                   1492,
 	"Organization":                 468,
-	"Organization ID is required.": 1039,
-	"Organization backup restore is disabled.":                        1040,
-	"Organization backups are disabled.":                              1041,
-	"Organization created. The owner receives the password by email.": 1042,
-	"Organization database not found.":                                786,
-	"Organization deleted permanently.":                               1043,
-	"Organization deleted.":                                           974,
-	"Organization is not initialized yet.":                            1044,
-	"Organization is required.":                                       1368,
-	"Organization name":                                               963,
-	"Organization not found.":                                         555,
-	"Organization not initialized yet. Please try again later.":       1357,
-	"Organization owners can create users.":                           633,
-	"Organization plan changed":                                       1202,
-	"Organization renamed to «%s».":                                   521,
+	"Organization ID is required.": 1042,
+	"Organization backup restore is disabled.":                        1043,
+	"Organization backups are disabled.":                              1044,
+	"Organization created. The owner receives the password by email.": 1045,
+	"Organization database not found.":                                789,
+	"Organization deleted permanently.":                               1046,
+	"Organization deleted.":                                           977,
+	"Organization is not initialized yet.":                            1047,
+	"Organization is required.":                                       1372,
+	"Organization name":                                               966,
+	"Organization not found.":                                         558,
+	"Organization not initialized yet. Please try again later.":       1360,
+	"Organization owners can create users.":                           636,
+	"Organization plan changed":                                       1205,
+	"Organization renamed to «%s».":                                   523,
 	"Organization upload limit updated to %s.":                        19,
 	"Organization «%s»":                                               405,
-	"Organizations":                                                   1045,
-	"Organizations (%d)":                                              1046,
-	"Organizer":                                                       1517,
+	"Organizations":                                                   1048,
+	"Organizations (%d)":                                              1049,
+	"Organizer":                                                       1521,
 	"Original":                                                        219,
 	"Original filename":                                               205,
-	"Original source preview is only available for HTML files.":       600,
-	"Other":                             912,
+	"Original source preview is only available for HTML files.":       603,
+	"Other":                             915,
 	"Other ways to sign in":             70,
-	"Overdue":                           1461,
-	"Override stored config on startup": 1243,
-	"Owner":                             913,
+	"Overdue":                           1465,
+	"Override stored config on startup": 1246,
+	"Owner":                             916,
 	"PDF preview conversion is not configured.":                                                  317,
 	"PDF preview could not be generated.":                                                        221,
 	"PDF preview generation queued.":                                                             319,
@@ -919,167 +921,167 @@ var messageKeyToIndex = map[string]int{
 	"PDF preview is not available.":                                                              225,
 	"PDF preview is not ready to retry.":                                                         318,
 	"PDF preview is unavailable because Gotenberg is not configured.":                            223,
-	"PDF previews":               1292,
-	"PO number":                  1487,
-	"Page not found.":            1550,
-	"Paid":                       1460,
+	"PDF previews":               1295,
+	"PO number":                  1491,
+	"Page not found.":            1554,
+	"Paid":                       1464,
 	"Parent folder":              351,
-	"Parent is not a folder.":    1421,
-	"Participants":               1518,
-	"Parties":                    1475,
+	"Parent is not a folder.":    1425,
+	"Participants":               1522,
+	"Parties":                    1479,
 	"Passkey":                    435,
-	"Passkey account not found.": 1174,
+	"Passkey account not found.": 1177,
 	"Passkey backup codes":       73,
-	"Passkey challenge is invalid or expired.":                                                            1172,
+	"Passkey challenge is invalid or expired.":                                                            1175,
 	"Passkey confirmation failed. Please try again with a passkey of the account you are signed in with.": 60,
-	"Passkey confirmation failed. Please try again.":                                                      1126,
-	"Passkey confirmation was cancelled.":                                                                 1125,
+	"Passkey confirmation failed. Please try again.":                                                      1129,
+	"Passkey confirmation was cancelled.":                                                                 1128,
 	"Passkey deleted.":                                                                                    49,
-	"Passkey enforcement":                                                                                 551,
-	"Passkey enforcement disabled for organization.":                                                      559,
-	"Passkey enforcement enabled for organization.":                                                       558,
-	"Passkey name (optional)":                                                                             817,
+	"Passkey enforcement":                                                                                 554,
+	"Passkey enforcement disabled for organization.":                                                      562,
+	"Passkey enforcement enabled for organization.":                                                       561,
+	"Passkey name (optional)":                                                                             820,
 	"Passkey name is required.":                                                                           90,
-	"Passkey not found.":                                                                                  1168,
+	"Passkey not found.":                                                                                  1171,
 	"Passkey recommendation":                                                                              410,
-	"Passkey registered.":                                                                                 1127,
-	"Passkey registration failed.":                                                                        1161,
-	"Passkey registration failed. Please try again.":                                                      1130,
-	"Passkey registration was cancelled.":                                                                 1129,
+	"Passkey registered.":                                                                                 1130,
+	"Passkey registration failed.":                                                                        1164,
+	"Passkey registration failed. Please try again.":                                                      1133,
+	"Passkey registration was cancelled.":                                                                 1132,
 	"Passkey renamed.":                                                                                    91,
 	"Passkey setup is required by your organization. Register a passkey now.":                             106,
 	"Passkey setup required":                                                                              418,
-	"Passkey sign-in failed.":                                                                             1159,
-	"Passkey sign-in failed. Please try again.":                                                           1124,
-	"Passkey sign-in is not enabled for this account.":                                                    1160,
+	"Passkey sign-in failed.":                                                                             1162,
+	"Passkey sign-in failed. Please try again.":                                                           1127,
+	"Passkey sign-in is not enabled for this account.":                                                    1163,
 	"Passkey sign-in is required for this account.":                                                       103,
-	"Passkey sign-in was cancelled.":                                                                      1123,
+	"Passkey sign-in was cancelled.":                                                                      1126,
 	"Passkeys":                                                                                            407,
 	"Passkeys cannot be removed because an organization requires passkey sign-in.":                        37,
 	"Passphrase changed.":                                                                                 3,
-	"Passphrase is required.":                                                                             807,
-	"Passphrase protection":                                                                               1239,
+	"Passphrase is required.":                                                                             810,
+	"Passphrase protection":                                                                               1242,
 	"Passphrase removed.":                                                                                 11,
 	"Passphrase set.":                                                                                     4,
-	"Password":                                                                                            915,
+	"Password":                                                                                            918,
 	"Password changed.":                                                                                   34,
-	"Password must be at least twelve characters long.":                                                   1155,
+	"Password must be at least twelve characters long.":                                                   1158,
 	"Password set.":                                                                                       102,
 	"Passwords cannot be reset because this server does not send emails. Please contact your administrator.": 94,
-	"Passwords do not match.":                 1156,
-	"Path element is a file, not a folder.":   1420,
-	"Payment method":                          1466,
-	"Pending":                                 781,
-	"Permanent deletion":                      469,
-	"Permanent deletion has already started.": 1047,
-	"Permanently delete the organization «%s» with all its files and accounts? This cannot be undone.": 1048,
+	"Passwords do not match.":                 1159,
+	"Path element is a file, not a folder.":   1424,
+	"Payment method":                          1470,
+	"Pending":                                 784,
+	"Permanent deletion":                      471,
+	"Permanent deletion has already started.": 1050,
+	"Permanently delete the organization «%s» with all its files and accounts? This cannot be undone.": 1051,
 	"Permissions":           382,
-	"Person":                1532,
-	"Personal":              964,
-	"Plan":                  479,
+	"Person":                1536,
+	"Personal":              967,
+	"Plan":                  481,
 	"Plan changed to %s.":   361,
-	"Plan changed to «%s».": 1049,
-	"Plan: %s":              1050,
+	"Plan changed to «%s».": 1052,
+	"Plan: %s":              1053,
 	"Please accept that paid plans are charged by invoice.":       360,
-	"Please accept the terms of service and privacy policy.":      969,
+	"Please accept the terms of service and privacy policy.":      972,
 	"Please confirm that data of the Inbox file will be deleted.": 241,
 	"Please confirm with your passkey to continue.":               59,
-	"Please enter a client label with at most %d characters.":     1221,
-	"Please enter a name.":                                                                                     1359,
-	"Please enter a valid email address.":                                                                      765,
-	"Please enter a valid issuer URL that starts with https://.":                                               529,
-	"Please enter email domains such as example.com, separated by commas.":                                     534,
+	"Please enter a client label with at most %d characters.":     1224,
+	"Please enter a name.":                                                                                     1362,
+	"Please enter a valid email address.":                                                                      768,
+	"Please enter a valid issuer URL that starts with https://.":                                               531,
+	"Please enter email domains such as example.com, separated by commas.":                                     536,
 	"Please enter your password to continue.":                                                                  53,
-	"Please open this page from SimpleDMS.":                                                                    1051,
-	"Please register a passkey for your account first.":                                                        557,
-	"Please register a passkey for your account first. You need it to sign in if the identity provider fails.": 546,
-	"Please select a Space.":                                                                                   1135,
-	"Please select a backup ZIP file.":                                                                         1052,
-	"Please select a field.":                                                                                   1132,
+	"Please open this page from SimpleDMS.":                                                                    1054,
+	"Please register a passkey for your account first.":                                                        560,
+	"Please register a passkey for your account first. You need it to sign in if the identity provider fails.": 549,
+	"Please select a Space.":                                                                                   1138,
+	"Please select a backup ZIP file.":                                                                         1055,
+	"Please select a field.":                                                                                   1135,
 	"Please select a file.":                                                                                    242,
-	"Please select a tag group.":                                                                               1131,
-	"Please select a user.":                                                                                    1134,
-	"Please select at least one document type.":                                                                1133,
+	"Please select a tag group.":                                                                               1134,
+	"Please select a user.":                                                                                    1137,
+	"Please select at least one document type.":                                                                1136,
 	"Please set a password for your account first.":                                                            56,
-	"Please sign in and change your password as soon as possible.":                                             1205,
-	"Please sign in to SimpleDMS with SSO. This credential works again afterwards.":                            1218,
+	"Please sign in and change your password as soon as possible.":                                             1208,
+	"Please sign in to SimpleDMS with SSO. This credential works again afterwards.":                            1221,
 	"Please sign in with SSO. Your account cannot use a password or passkey.":                                  98,
 	"Please sign out and sign in again. This action needs a sign-in within the last 15 minutes.":               61,
-	"Please test the SSO connection first.":                                                                    545,
+	"Please test the SSO connection first.":                                                                    548,
 	"Please wait":                                                                                              423,
-	"Please wait for verification to complete.":                                                                1145,
-	"Poland":               916,
-	"Policy":               1494,
-	"Policy department":    1499,
-	"Policy name":          1495,
-	"Policy status":        1498,
-	"Port":                 1297,
-	"Portugal":             917,
+	"Please wait for verification to complete.":                                                                1148,
+	"Poland":               919,
+	"Policy":               1498,
+	"Policy department":    1503,
+	"Policy name":          1499,
+	"Policy status":        1502,
+	"Port":                 1300,
+	"Portugal":             920,
 	"Preview":              218,
-	"Preview tab":          918,
-	"Primary navigation":   1109,
-	"Print codes":          830,
-	"Print dialog opened.": 826,
-	"Privacy policy":       1106,
-	"Private":              706,
-	"Private key file":     1316,
-	"Pro":                  919,
+	"Preview tab":          921,
+	"Primary navigation":   1112,
+	"Print codes":          833,
+	"Print dialog opened.": 829,
+	"Privacy policy":       1109,
+	"Private":              709,
+	"Private key file":     1319,
+	"Pro":                  922,
 	"Pro includes %s of storage per user, Unlimited %s for the whole organization.": 363,
-	"Processing":                            920,
-	"Processing of downloaded file failed.": 1331,
-	"Processing of shared files failed.":    683,
-	"Project document":                      1505,
-	"Project name":                          1506,
-	"Project status":                        1511,
-	"Project type":                          1512,
-	"Properties":                            958,
-	"Public origin":                         1236,
-	"Public signup is disabled.":            1267,
-	"Purchase order":                        1486,
-	"Purchase order status":                 1493,
-	"Push url":                              921,
-	"Pwaos open":                            914,
+	"Processing":                            923,
+	"Processing of downloaded file failed.": 1334,
+	"Processing of shared files failed.":    686,
+	"Project document":                      1509,
+	"Project name":                          1510,
+	"Project status":                        1515,
+	"Project type":                          1516,
+	"Properties":                            961,
+	"Public origin":                         1239,
+	"Public signup is disabled.":            1270,
+	"Purchase order":                        1490,
+	"Purchase order status":                 1497,
+	"Push url":                              924,
+	"Pwaos open":                            917,
 	"Read Inbox":                            384,
 	"Read files":                            385,
 	"Read-only":                             453,
 	"Read-only access to all files in a separate Files folder.": 386,
 	"Read-only request context required.":                       336,
 	"Read/write":                                                454,
-	"Ready":                                                     922,
-	"Receipt":                                                   1463,
-	"Receipt category":                                          1467,
-	"Receipt date":                                              1464,
-	"Received X-Forwarded-For":                                  1257,
-	"Received X-Forwarded-Proto":                                1258,
-	"Recorded storage size corrected.":                          1053,
-	"Recover from temporary object":                             1054,
-	"Redirect URI":                                              484,
+	"Ready":                                                     925,
+	"Receipt":                                                   1467,
+	"Receipt category":                                          1471,
+	"Receipt date":                                              1468,
+	"Received X-Forwarded-For":                                  1260,
+	"Received X-Forwarded-Proto":                                1261,
+	"Recorded storage size corrected.":                          1056,
+	"Recover from temporary object":                             1057,
+	"Redirect URI":                                              486,
 	"Reduce the secret length only if your device limits the maximum password length.": 379,
 	"Refresh":                 425,
 	"Regenerate":              85,
 	"Regenerate backup codes": 84,
 	"Regenerate backup codes? Existing codes will stop working.":                                        86,
-	"Register a passkey for your account first. You need it to sign in if the identity provider fails.": 495,
+	"Register a passkey for your account first. You need it to sign in if the identity provider fails.": 497,
 	"Register a passkey to enable passwordless sign in.":                                                408,
 	"Register passkey": 80,
-	"Registration is being submitted. Please wait.":                        1148,
-	"Registration successful, please check your emails for your password.": 968,
-	"Rejected":          1529,
-	"Reload metadata":   604,
+	"Registration is being submitted. Please wait.":                        1151,
+	"Registration successful, please check your emails for your password.": 971,
+	"Rejected":          1533,
+	"Reload metadata":   607,
 	"Remove":            8,
 	"Remove SSO":        439,
-	"Remove from group": 736,
+	"Remove from group": 739,
 	"Remove passphrase": 7,
 	"Remove the SSO connection of this organization? Users who signed in with SSO are signed out and need a password or passkey afterwards. Passwords, MCP and WebDAV credentials also work again for users who are disabled at the identity provider. Delete these users first.": 440,
 	"Remove «%s» and its value from this file?":                            231,
-	"Remove «%s» from the organization and delete their account globally?": 674,
-	"Remove «%s» from the organization?":                                   673,
-	"Removed from group.":                                                  734,
+	"Remove «%s» from the organization and delete their account globally?": 677,
+	"Remove «%s» from the organization?":                                   676,
+	"Removed from group.":                                                  737,
 	"Rename":                                                               89,
-	"Rename document type":                                                 597,
+	"Rename document type":                                                 600,
 	"Rename file":                                                          312,
 	"Rename folder":                                                        313,
-	"Rename organization":                                                  520,
+	"Rename organization":                                                  522,
 	"Rename passkey":                                                       88,
 	"Renamed to «%s».":                                                     315,
 	"Rendering failed.":                                                    226,
@@ -1087,578 +1089,580 @@ var messageKeyToIndex = map[string]int{
 	"Replace note":                                                         154,
 	"Replaced":                                                             172,
 	"Replaced by: %s":                                                      174,
-	"Report":                                                               1513,
-	"Report period":                                                        1525,
+	"Report":                                                               1517,
+	"Report period":                                                        1529,
 	"Request payload is too large.":                                        65,
-	"Requested by":                                                         1489,
-	"Require SSO":                                                          494,
-	"Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last %d days, until they do. Owners can still use a passkey and keep their credentials.": 543,
+	"Requested by":                                                         1493,
+	"Require SSO":                                                          496,
+	"Require SSO for this organization? Users can no longer sign in with a password, and other sessions without SSO are signed out. MCP and WebDAV credentials stop working for users who have not signed in with SSO in the last %d days, until they do. Owners can still use a passkey and keep their credentials.": 546,
 	"Required":       465,
 	"Reset":          93,
-	"Reset SSO link": 668,
+	"Reset SSO link": 671,
 	"Reset filters":  264,
 	"Reset password": 92,
-	"Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.": 669,
-	"Resolved client IP":   1254,
-	"Restore":              750,
-	"Restore backup":       1055,
+	"Reset the SSO link of this user? They are signed out and linked by email address at the next SSO sign-in. Unless SSO is required, their password and credentials work until then.": 672,
+	"Resolved client IP":   1257,
+	"Restore":              753,
+	"Restore backup":       1058,
 	"Retry PDF generation": 222,
 	"Revoke":               458,
 	"Revoke «%s»? Its MCP client will lose access immediately.": 459,
-	"Revoke «%s»? Its device will lose access immediately.":     569,
+	"Revoke «%s»? Its device will lose access immediately.":     572,
 	"Revoked":                 403,
-	"Role":                    923,
-	"Romania":                 924,
-	"Runtime":                 1229,
-	"S 3":                     925,
+	"Role":                    926,
+	"Romania":                 927,
+	"Runtime":                 1232,
+	"S 3":                     928,
 	"SHA-256 hash":            204,
-	"SSL/TLS":                 1277,
-	"SSO connection":          525,
-	"SSO connection changed":  1186,
+	"SSL/TLS":                 1280,
+	"SSO connection":          527,
+	"SSO connection changed":  1189,
 	"SSO connection removed.": 442,
-	"SSO connection saved.":   531,
+	"SSO connection saved.":   533,
 	"SSO is available on Pro and Unlimited. The free trial does not include SSO.":                          124,
 	"SSO is not available for this organization.":                                                          116,
 	"SSO is not set up for this email address. If you are new, use the sign-in page of your organization.": 125,
-	"SSO is now optional for the organization «%s». The change was made by %s.":                            547,
-	"SSO is now optional.": 550,
-	"SSO is now required for the organization «%s». The change was made by %s.":                         548,
-	"SSO is now required. Other sessions without SSO were signed out.":                                  549,
-	"SSO is still required. Only owners can sign in until you have tested the connection successfully.": 492,
-	"SSO link reset. The user is linked again at the next SSO sign-in.":                                 672,
-	"SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.":       526,
+	"SSO is now optional for the organization «%s». The change was made by %s.":                            550,
+	"SSO is now optional.": 553,
+	"SSO is now required for the organization «%s». The change was made by %s.":                         551,
+	"SSO is now required. Other sessions without SSO were signed out.":                                  552,
+	"SSO is still required. Only owners can sign in until you have tested the connection successfully.": 494,
+	"SSO link reset. The user is linked again at the next SSO sign-in.":                                 675,
+	"SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.":       528,
 	"SSO sign-in failed. Please try again.":                                                             114,
-	"Sales":                                                                                             1484,
+	"Sales":                                                                                             1488,
 	"Save":                                                                                              14,
 	"Search":                                                                                            277,
 	"Search Inbox files":                                                                                246,
 	"Search Spaces":                                                                                     462,
 	"Search in «%s»":                                                                                    278,
-	"Search in «Inbox»":                                                                                 613,
-	"Search query":                                                                                      926,
-	"Search with at most 300 characters and 16 sources.":                                                1573,
+	"Search in «Inbox»":                                                                                 616,
+	"Search query":                                                                                      929,
+	"Search with at most 300 characters and 16 sources.":                                                1577,
 	"Secret":                     393,
-	"Secret access key":          1276,
-	"Secret key":                 1265,
-	"Secret length":              927,
+	"Secret access key":          1279,
+	"Secret key":                 1268,
+	"Secret length":              930,
 	"Secret length (characters)": 378,
-	"Secret length must be between %d and %d characters.": 1374,
-	"Select Space":                                     682,
-	"Select a Space within %d minutes.":                681,
-	"Select at least one permission.":                  1375,
-	"Select between 1 and 64 document type templates.": 1594,
-	"Select destination manually":                      610,
-	"Select document types to import:":                 595,
-	"Sender address":                                   1298,
-	"Sent":                                             1490,
-	"Separate multiple domains with commas":            1120,
-	"Service":                                          1483,
-	"Session cookies are also sent over unencrypted connections.": 1250,
-	"Set":                                    1326,
+	"Secret length must be between %d and %d characters.": 1378,
+	"Select Space":                                     685,
+	"Select a Space within %d minutes.":                684,
+	"Select at least one permission.":                  1379,
+	"Select between 1 and 64 document type templates.": 1598,
+	"Select destination manually":                      613,
+	"Select document types to import:":                 598,
+	"Sender address":                                   1301,
+	"Sent":                                             1494,
+	"Separate multiple domains with commas":            1123,
+	"Service":                                          1487,
+	"Session cookies are also sent over unencrypted connections.": 1253,
+	"Set":                                    1329,
 	"Set a password to secure your account.": 427,
 	"Set global upload limit":                17,
 	"Set organization upload limit":          21,
 	"Set passphrase":                         1,
 	"Set password":                           101,
 	"Set password now":                       428,
-	"Set up SSO":                             486,
+	"Set up SSO":                             488,
 	"Set up a second passkey on another device as backup in case one device is lost.": 411,
 	"Settings":                        463,
-	"Show assigned tags":              725,
+	"Show assigned tags":              728,
 	"Show deleted and replaced notes": 161,
 	"Show details":                    227,
-	"Show history":                    928,
-	"Show tags":                       929,
+	"Show history":                    931,
+	"Show tags":                       932,
 	"Sign in":                         67,
 	"Sign in [subject]":               109,
-	"Sign in again without «Temporary session» to manage MCP credentials.": 1220,
+	"Sign in again without «Temporary session» to manage MCP credentials.": 1223,
 	"Sign in only works over HTTPS or on localhost.":                       108,
 	"Sign in to «%s»":                                68,
 	"Sign in with SSO":                               69,
 	"Sign in with a passkey":                         466,
 	"Sign in with backup code":                       74,
 	"Sign in with passkey":                           110,
-	"Sign in with the account of your organization.": 1212,
-	"Sign out":                                       1603,
-	"Sign up":                                        960,
-	"Sign up [subject]":                              961,
-	"Sign up is disabled.":                           972,
-	"Sign up is temporarily unavailable.":            973,
-	"Sign-in method changed":                         1200,
-	"Sign-in page":                                   488,
+	"Sign in with the account of your organization.": 1215,
+	"Sign out":                                       1607,
+	"Sign up":                                        963,
+	"Sign up [subject]":                              964,
+	"Sign up is disabled.":                           975,
+	"Sign up is temporarily unavailable.":            976,
+	"Sign-in method changed":                         1203,
+	"Sign-in page":                                   490,
 	"Signed in.":                                     107,
 	"Signed in. %d backup codes left.":               77,
 	"Signed in. 1 backup code left.":                 78,
-	"Signup bot protection":                          1263,
-	"Simple":                                         930,
-	"SimpleDMS backup codes":                         821,
-	"SimpleDMS could not be reached. Check your connection and try again.":                                    1116,
-	"SimpleDMS could not connect to OpenCloud. Try again later, or ask your administrator for help.":          1337,
-	"SimpleDMS could not download the file safely. Ask your administrator to check the integration settings.": 1342,
-	"SimpleDMS could not establish a secure connection to OpenCloud. Ask your administrator for help.":        1335,
-	"SimpleDMS could not save the imported file. Try again, or ask your administrator for help.":              1330,
-	"SimpleDMS password reset": 1182,
-	"Single sign-on (SSO)":     482,
-	"Site key":                 1264,
+	"Signup bot protection":                          1266,
+	"Simple":                                         933,
+	"SimpleDMS backup codes":                         824,
+	"SimpleDMS could not be reached. Check your connection and try again.":                                    1119,
+	"SimpleDMS could not connect to OpenCloud. Try again later, or ask your administrator for help.":          1340,
+	"SimpleDMS could not download the file safely. Ask your administrator to check the integration settings.": 1345,
+	"SimpleDMS could not establish a secure connection to OpenCloud. Ask your administrator for help.":        1338,
+	"SimpleDMS could not save the imported file. Try again, or ask your administrator for help.":              1333,
+	"SimpleDMS password reset": 1185,
+	"Single sign-on (SSO)":     484,
+	"Site key":                 1267,
 	"Size":                     287,
-	"Size differs from upload": 1056,
-	"Sizes":                    959,
-	"Slovakia":                 931,
-	"Slovenia":                 932,
-	"Software":                 1472,
-	"Something went wrong. Please try again.": 809,
+	"Size differs from upload": 1059,
+	"Sizes":                    962,
+	"Slovakia":                 934,
+	"Slovenia":                 935,
+	"Software":                 1476,
+	"Something went wrong. Please try again.": 812,
 	"Sort by name":                          356,
 	"Sort files":                            279,
-	"Sort organizations":                    1057,
+	"Sort organizations":                    1060,
 	"Source":                                201,
-	"Source and target files are required.": 1397,
-	"Source and target must be different files.": 1384,
-	"Source file has no stored file.":            1392,
-	"Source file has no versions.":               1390,
-	"Source file is deleted.":                    1400,
-	"Source file is not in the Inbox.":           1401,
+	"Source and target files are required.": 1401,
+	"Source and target must be different files.": 1388,
+	"Source file has no stored file.":            1396,
+	"Source file has no versions.":               1394,
+	"Source file is deleted.":                    1404,
+	"Source file is not in the Inbox.":           1405,
 	"Source file is required.":                   249,
 	"Space":                                      371,
-	"Space context not found.":                   784,
-	"Space deleted.":                             704,
-	"Space not found.":                           703,
-	"Space «%s»":                                 1058,
-	"Space «%s» created.":                        702,
+	"Space context not found.":                   787,
+	"Space deleted.":                             707,
+	"Space not found.":                           706,
+	"Space «%s»":                                 1061,
+	"Space «%s» created.":                        705,
 	"Space: %s":                                  187,
-	"Spaces":                                     709,
-	"Spaces: %s":                                 1059,
-	"Spain":                                      933,
-	"Spec":                                       1514,
-	"Staged file integrity mismatch.":            1411,
+	"Spaces":                                     712,
+	"Spaces: %s":                                 1062,
+	"Spain":                                      936,
+	"Spec":                                       1518,
+	"Staged file integrity mismatch.":            1415,
 	"Start":                                      294,
-	"Start date":                                 1476,
+	"Start date":                                 1480,
 	"Starts with":                                292,
-	"Startup environment overrides":              1233,
-	"Status":                                     1458,
-	"Storage":                                    517,
-	"Storage filename mismatch.":                 1410,
-	"Storage path is empty.":                     1437,
-	"Storage quota":                              519,
-	"Storage quota: %s":                          1060,
-	"Storage remaining":                          514,
-	"Storage used":                               518,
-	"Storage used: %s":                           1061,
-	"Stored configuration":                       1262,
-	"Stored file %s":                             1062,
-	"Stored file not found.":                     1063,
-	"Stored outside of organization storage":     1064,
-	"Submission date":                            1527,
-	"Submitted":                                  1528,
-	"Subscribe to newsletter":                    934,
-	"Subscription":                               478,
-	"Suggestion":                                 797,
-	"Suggestions based on filename":              611,
-	"Super":                                      935,
-	"Super tag":                                  652,
-	"Supplier":                                   1456,
-	"Supporter":                                  936,
-	"Sweden":                                     937,
-	"Switch section":                             1600,
-	"Switzerland":                                938,
+	"Startup environment overrides":              1236,
+	"Status":                                     1462,
+	"Storage":                                    519,
+	"Storage filename mismatch.":                 1414,
+	"Storage path is empty.":                     1441,
+	"Storage quota":                              521,
+	"Storage quota: %s":                          1063,
+	"Storage remaining":                          516,
+	"Storage used":                               520,
+	"Storage used: %s":                           1064,
+	"Stored configuration":                       1265,
+	"Stored file %s":                             1065,
+	"Stored file not found.":                     1066,
+	"Stored outside of organization storage":     1067,
+	"Submission date":                            1531,
+	"Submitted":                                  1532,
+	"Subscribe to newsletter":                    937,
+	"Subscription":                               480,
+	"Suggestion":                                 800,
+	"Suggestions based on filename":              614,
+	"Super":                                      938,
+	"Super tag":                                  655,
+	"Supplier":                                   1460,
+	"Supporter":                                  939,
+	"Sweden":                                     940,
+	"Switch section":                             1604,
+	"Switzerland":                                941,
 	"System":                                     414,
-	"System administrator sign-in is required.": 1549,
-	"System extraction":                         763,
-	"System settings":                           538,
-	"System status":                             540,
-	"TLS":                                       1308,
+	"System administrator sign-in is required.": 1553,
+	"System extraction":                         766,
+	"System settings":                           541,
+	"System status":                             543,
+	"TLS":                                       1311,
 	"Table":                                     282,
-	"Tag":                                       939,
-	"Tag group ID is required.":                 653,
-	"Tag group is still in use.":                1543,
-	"Tag group not found.":                      1584,
-	"Tag group «%s» created.":                   718,
-	"Tag group «%s» is already added to this document type.": 1379,
+	"Tag":                                       942,
+	"Tag group ID is required.":                 656,
+	"Tag group is still in use.":                1547,
+	"Tag group not found.":                      1588,
+	"Tag group «%s» created.":                   721,
+	"Tag group «%s» is already added to this document type.": 1383,
 	"Tag groups":                                 180,
-	"Tag groups cannot be assigned.":             1540,
-	"Tag is not a group.":                        654,
-	"Tag is still assigned to files.":            1541,
-	"Tag is still part of a composed tag.":       1542,
-	"Tag not found.":                             1565,
-	"Tag «%s» created.":                          720,
+	"Tag groups cannot be assigned.":             1544,
+	"Tag is not a group.":                        657,
+	"Tag is still assigned to files.":            1545,
+	"Tag is still part of a composed tag.":       1546,
+	"Tag not found.":                             1569,
+	"Tag «%s» created.":                          723,
 	"Tags":                                       233,
-	"Tags of «%s»":                               727,
+	"Tags of «%s»":                               730,
 	"Tags | Filter":                              303,
-	"Target account has no passkeys configured.": 1167,
-	"Target date":                                1507,
+	"Target account has no passkeys configured.": 1170,
+	"Target date":                                1511,
 	"Target file is required.":                   248,
-	"Target host is not allowed.":                1349,
-	"Template keys":                              940,
-	"Temporary object exists":                    1065,
+	"Target host is not allowed.":                1352,
+	"Template keys":                              943,
+	"Temporary object exists":                    1068,
 	"Temporary password cleared.":                42,
-	"Temporary password expired.":                1151,
-	"Temporary session":                          941,
-	"Terminated":                                 1480,
-	"Terms of service":                           1107,
-	"Test connection":                            490,
-	"Test the connection":                        493,
-	"Text":                                       942,
-	"Text extraction":                            1281,
+	"Temporary password expired.":                1154,
+	"Temporary session":                          944,
+	"Terminated":                                 1484,
+	"Terms of service":                           1110,
+	"Test connection":                            492,
+	"Test the connection":                        495,
+	"Text":                                       945,
+	"Text extraction":                            1284,
 	"Text extraction with tables (Markdown)":     210,
 	"Text recognition (OCR)":                     209,
-	"Text recognition (OCR) is not possible for files larger than %d MiB. Suggestions are based on the filename only.":  608,
-	"Text recognition (OCR) is not ready yet, suggestions are based on the filename only.":                              609,
-	"The %s credential «%s» was created for your account. It grants access to the Space «%s» of the organization «%s».": 1190,
-	"The Gotenberg URL is not valid.": 1295,
+	"Text recognition (OCR) is not possible for files larger than %d MiB. Suggestions are based on the filename only.":  611,
+	"Text recognition (OCR) is not ready yet, suggestions are based on the filename only.":                              612,
+	"The %s credential «%s» was created for your account. It grants access to the Space «%s» of the organization «%s».": 1193,
+	"The Gotenberg URL is not valid.": 1298,
 	"The Inbox is empty.":             252,
-	"The OpenCloud file has an unsupported filename. Rename the file and start a new export.":      1333,
-	"The OpenCloud link has expired or is no longer available. Start a new export from OpenCloud.": 1340,
+	"The OpenCloud file has an unsupported filename. Rename the file and start a new export.":      1336,
+	"The OpenCloud link has expired or is no longer available. Start a new export from OpenCloud.": 1343,
 	"The SSO connection of the organization «%s» was removed by %s.":                               441,
-	"The SSO connection of the organization «%s» was saved by %s. The identity provider is %s.":    530,
+	"The SSO connection of the organization «%s» was saved by %s. The identity provider is %s.":    532,
 	"The SSO connection works.":  113,
-	"The Tika URL is not valid.": 1290,
-	"The WebAuthn relying party ID does not match the public origin. Passkeys do not work.": 1249,
-	"The Xberg URL is not valid.":                                                                                                    1287,
-	"The app is locked until an administrator enters the passphrase.":                                                                1562,
+	"The Tika URL is not valid.": 1293,
+	"The WebAuthn relying party ID does not match the public origin. Passkeys do not work.": 1252,
+	"The Xberg URL is not valid.":                                                                                                    1290,
+	"The app is locked until an administrator enters the passphrase.":                                                                1566,
 	"The app is unlocked and not protected by a passphrase.":                                                                         431,
 	"The app is unlocked and protected by a passphrase.":                                                                             432,
-	"The app then starts without being unlocked.":                                                                                    1141,
+	"The app then starts without being unlocked.":                                                                                    1144,
 	"The archive could not be unzipped. No files were added.":                                                                        327,
-	"The backup cannot be created because files are missing or damaged in the storage (%d). Please contact support.":                 1066,
+	"The backup cannot be created because files are missing or damaged in the storage (%d). Please contact support.":                 1069,
 	"The backup code is wrong or was already used.":                                                                                  57,
 	"The backup codes are no longer available. Please generate a new set.":                                                           72,
-	"The backup codes could not be shown. Please regenerate them.":                                                                   1121,
-	"The backup codes were copied to clipboard.":                                                                                     827,
-	"The backup codes were downloaded.":                                                                                              829,
-	"The backup codes were regenerated.":                                                                                             791,
-	"The certificate could not be loaded: %s":                                                                                        1317,
-	"The certificate expired on %s.":                                                                                                 1319,
-	"The certificate expires on %s.":                                                                                                 1320,
-	"The certificate of the mail server is not verified.":                                                                            1305,
-	"The changes could not be saved. Please contact support.":                                                                        1553,
-	"The connection to the storage is not encrypted.":                                                                                1279,
-	"The content of these files is not available anymore. Downloads and backups fail.":                                               1067,
-	"The database of the organization «%s» (%s) cannot be read. It may still need files in the storage of this organization.":        1076,
-	"The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.":                     1071,
-	"The database of this organization is missing or damaged.":                                                                       1072,
-	"The file belongs to a different storage location.":                                                                              1068,
-	"The file content does not match the recorded content hash. The file was not repaired.":                                          1069,
-	"The file is not in the Trash anymore.":                                                                                          753,
+	"The backup codes could not be shown. Please regenerate them.":                                                                   1124,
+	"The backup codes were copied to clipboard.":                                                                                     830,
+	"The backup codes were downloaded.":                                                                                              832,
+	"The backup codes were regenerated.":                                                                                             794,
+	"The certificate could not be loaded: %s":                                                                                        1320,
+	"The certificate expired on %s.":                                                                                                 1322,
+	"The certificate expires on %s.":                                                                                                 1323,
+	"The certificate of the mail server is not verified.":                                                                            1308,
+	"The changes could not be saved. Please contact support.":                                                                        1557,
+	"The connection to the storage is not encrypted.":                                                                                1282,
+	"The content of these files is not available anymore. Downloads and backups fail.":                                               1070,
+	"The database of the organization «%s» (%s) cannot be read. It may still need files in the storage of this organization.":        1079,
+	"The database of this organization cannot be read. If it cannot be repaired, remove its file and try again.":                     1074,
+	"The database of this organization is missing or damaged.":                                                                       1075,
+	"The file belongs to a different storage location.":                                                                              1071,
+	"The file content does not match the recorded content hash. The file was not repaired.":                                          1072,
+	"The file is not in the Trash anymore.":                                                                                          756,
 	"The file is renamed to the name of the Inbox file, unless another file in the folder has this name.":                            244,
 	"The file is renamed to the name of the new version.":                                                                            257,
-	"The files are larger than %s in total.":                                                                                         686,
-	"The files are no longer available.":                                                                                             678,
+	"The files are larger than %s in total.":                                                                                         689,
+	"The files are no longer available.":                                                                                             681,
 	"The folder isn't empty. Move or delete its contents first.":                                                                     141,
-	"The folder was deleted during the upload. Please upload the file to another folder.":                                            1441,
+	"The folder was deleted during the upload. Please upload the file to another folder.":                                            1445,
 	"The identity provider could not be reached or its configuration is not valid.":                                                  117,
 	"The identity provider has not verified your email address.":                                                                     119,
-	"The issue does not exist anymore. Reload the page to see the current state.":                                                    1070,
-	"The message can have up to 50000 characters.":                                                                                   1598,
-	"The name has not changed.":                                                                                                      1427,
-	"The new user received an email with a temporary password.":                                                                      1192,
-	"The new user received an email with the link to sign in with SSO.":                                                              1193,
-	"The object could not be verified. The size was not corrected.":                                                                  1073,
-	"The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.":              1074,
-	"The object's decompressed size is %d bytes, but the recorded upload size is %d bytes. The file was not repaired.":               1075,
+	"The issue does not exist anymore. Reload the page to see the current state.":                                                    1073,
+	"The message can have up to 50000 characters.":                                                                                   1602,
+	"The name has not changed.":                                                                                                      1431,
+	"The new user received an email with a temporary password.":                                                                      1195,
+	"The new user received an email with the link to sign in with SSO.":                                                              1196,
+	"The object could not be verified. The size was not corrected.":                                                                  1076,
+	"The object does not match the recorded storage hash, and no content hash is available. The file was not repaired.":              1077,
+	"The object's decompressed size is %d bytes, but the recorded upload size is %d bytes. The file was not repaired.":               1078,
 	"The organization already has this plan.":                                                                                        359,
 	"The organization is not initialized yet, please wait until the initialization is complete.":                                     424,
-	"The organization «%s» (%s) still needs files in the storage of this organization. See its file check.":                          1077,
-	"The organization «%s» was registered by %s.":                                                                                    1179,
-	"The original parent folder is missing. Restored to Inbox.":                                                                      746,
+	"The organization «%s» (%s) still needs files in the storage of this organization. See its file check.":                          1080,
+	"The organization «%s» was registered by %s.":                                                                                    1182,
+	"The original parent folder is missing. Restored to Inbox.":                                                                      749,
 	"The password is wrong.":                                                                                                         55,
 	"The password of your account was changed.":                                                                                      33,
-	"The plan of the organization «%s» was changed from %s to %s by %s.":                                                             1203,
-	"The public origin does not use HTTPS.":                                                                                          1248,
-	"The public origin is not a valid URL.":                                                                                          1247,
-	"The request timed out. Please try again.":                                                                                       1115,
-	"The requested page could not be loaded.":                                                                                        715,
+	"The plan of the organization «%s» was changed from %s to %s by %s.":                                                             1206,
+	"The public origin does not use HTTPS.":                                                                                          1251,
+	"The public origin is not a valid URL.":                                                                                          1250,
+	"The request timed out. Please try again.":                                                                                       1118,
+	"The requested page could not be loaded.":                                                                                        718,
 	"The requested page was not found.":                                                                                              362,
 	"The root folder cannot be deleted.":                                                                                             140,
-	"The root folder cannot be renamed.":                                                                                             1426,
-	"The stored file changed. Reload the page and try again.":                                                                        1078,
-	"The temporary object could not be verified. The file was not recovered.":                                                        1079,
-	"The temporary object does not exist anymore.":                                                                                   1080,
-	"The title can have up to 300 characters and the body up to 50000.":                                                              1597,
+	"The root folder cannot be renamed.":                                                                                             1430,
+	"The stored file changed. Reload the page and try again.":                                                                        1081,
+	"The temporary object could not be verified. The file was not recovered.":                                                        1082,
+	"The temporary object does not exist anymore.":                                                                                   1083,
+	"The title can have up to 300 characters and the body up to 50000.":                                                              1601,
 	"The user is signed out on all devices, and the previous backup codes stop working.":                                             24,
-	"There is not enough storage left. The organization uses %s of %s. Permanently delete files or ask an owner to change the plan.": 1449,
-	"These additional environment values were captured at startup. Unset values use component defaults; invalid overrides may fall back to defaults. Development settings apply only in development mode. Passwords and the profiling path are shown only as set or not set.": 1234,
-	"These codes are shown only once.": 824,
-	"These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.":                                                    1081,
-	"These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.": 1082,
-	"These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.":                                                                                                 1083,
-	"This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.":                                                                                                                                                     1143,
+	"There is not enough storage left. The organization uses %s of %s. Permanently delete files or ask an owner to change the plan.": 1453,
+	"These additional environment values were captured at startup. Unset values use component defaults; invalid overrides may fall back to defaults. Development settings apply only in development mode. Passwords and the profiling path are shown only as set or not set.": 1237,
+	"These codes are shown only once.": 827,
+	"These files are stored in the storage of another organization, for example after a restore with an older version. As long as they are there, the other organization cannot be deleted permanently.":                                                    1084,
+	"These files were truncated or replaced in storage, or their recorded size is wrong. Recorded hashes must match. For legacy files without hashes, only the storage size can be corrected after fully decoding the file and checking its original size.": 1085,
+	"These uploads succeeded more than an hour ago, but were not moved to their final destination. Without a temporary object, downloads and backups fail.":                                                                                                 1086,
+	"This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.":                                                                                                                                                     1146,
 	"This account cannot sign in with SSO. Please use your password or passkey.":                                                                                                                                                                            122,
-	"This browser does not support passkeys.":                                                                  1122,
-	"This device already has a passkey for your account.":                                                      1128,
+	"This browser does not support passkeys.":                                                                  1125,
+	"This device already has a passkey for your account.":                                                      1131,
 	"This document type has no fields.":                                                                        288,
-	"This entry is still in use and cannot be deleted.":                                                        1552,
+	"This entry is still in use and cannot be deleted.":                                                        1556,
 	"This file already exists in the following %d locations:":                                                  184,
 	"This file already exists in the following location:":                                                      185,
-	"This file type cannot be previewed. Download the file to open it.":                                        1113,
-	"This is already the current location.":                                                                    1424,
-	"This is an automated message, please do not reply.":                                                       1180,
-	"This item does not exist or was deleted.":                                                                 1551,
-	"This name is not allowed. Use up to 255 characters, without / \\ : * ? \" < > |.":                         1431,
-	"This name is too long. Characters such as ä, é and emojis count more than once.":                          1429,
-	"This organization is in maintenance mode. Some features may not work. Please contact your administrator.": 804,
-	"This user has no SSO link.":                                                                               671,
-	"Tika URL":                                                                                                 1289,
-	"Tika connection":                                                                                          1291,
-	"Tika for search, Xberg for LLMs":                                                                          1282,
+	"This file type cannot be previewed. Download the file to open it.":                                        1116,
+	"This is already the current location.":                                                                    1428,
+	"This is an automated message, please do not reply.":                                                       1183,
+	"This item does not exist or was deleted.":                                                                 1555,
+	"This name is not allowed. Use up to 255 characters, without / \\ : * ? \" < > |.":                         1435,
+	"This name is too long. Characters such as ä, é and emojis count more than once.":                          1433,
+	"This organization is in maintenance mode. Some features may not work. Please contact your administrator.": 807,
+	"This user has no SSO link.":                                                                               674,
+	"Tika URL":                                                                                                 1292,
+	"Tika connection":                                                                                          1294,
+	"Tika for search, Xberg for LLMs":                                                                          1285,
+	"Time zone":                                                                                                469,
+	"Time zone changed.":                                                                                       539,
 	"Title":                                                                                                    158,
-	"To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.": 527,
+	"To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.": 529,
 	"Token": 376,
 	"Too many attempts. Please try again in a minute.":                  54,
 	"Too many backup sign-in attempts. Please try again in 10 seconds.": 76,
 	"Too many passkey requests. Please try again in a minute.":          83,
 	"Too many password reset requests. Please try again in 10 minutes.": 95,
-	"Too many redirects.": 1355,
-	"Too many registration attempts. Please try again in an hour.": 971,
+	"Too many redirects.": 1358,
+	"Too many registration attempts. Please try again in an hour.": 974,
 	"Too many sign-in attempts. Please try again in 10 seconds.":   104,
 	"Too many sign-in attempts. Please try again in a minute.":     75,
-	"Too many unlock attempts. Please try again in a minute.":      810,
-	"Trash":               477,
-	"Trash emptied.":      741,
-	"Trash is empty.":     754,
-	"Travel":              1468,
-	"Trial":               943,
-	"Trusted proxy CIDRs": 1232,
-	"Turn off":            503,
-	"Turnstile":           1259,
-	"Turnstile is enabled. Tokens and credentials are validated during signup.":     1272,
-	"Turnstile requires a non-local public origin. Public signup is blocked.":       1271,
-	"Turnstile requires both keys. Signup is available without bot verification.":   1268,
-	"Turnstile test keys cannot be used in production. Public signup is blocked.":   1270,
-	"Turnstile uses public test keys in development mode, not real bot protection.": 1269,
+	"Too many unlock attempts. Please try again in a minute.":      813,
+	"Trash":               479,
+	"Trash emptied.":      744,
+	"Trash is empty.":     757,
+	"Travel":              1472,
+	"Trial":               946,
+	"Trusted proxy CIDRs": 1235,
+	"Turn off":            505,
+	"Turnstile":           1262,
+	"Turnstile is enabled. Tokens and credentials are validated during signup.":     1275,
+	"Turnstile requires a non-local public origin. Public signup is blocked.":       1274,
+	"Turnstile requires both keys. Signup is available without bot verification.":   1271,
+	"Turnstile test keys cannot be used in production. Public signup is blocked.":   1273,
+	"Turnstile uses public test keys in development mode, not real bot protection.": 1272,
 	"Type":                                 285,
-	"URL credentials are not allowed.":     1347,
-	"URL import":                           761,
-	"URL is required.":                     1345,
-	"Unassign":                             639,
-	"Unassign user from Space":             638,
-	"Unassign «%s» from this Space?":       642,
+	"URL credentials are not allowed.":     1350,
+	"URL import":                           764,
+	"URL is required.":                     1348,
+	"Unassign":                             642,
+	"Unassign user from Space":             641,
+	"Unassign «%s» from this Space?":       645,
 	"Unavailable destination":              400,
-	"Unit":                                 946,
+	"Unit":                                 949,
 	"Unknown":                              168,
-	"Unknown document type template.":      1533,
-	"Unknown legacy":                       947,
-	"Unknown passkey credential.":          1173,
+	"Unknown document type template.":      1537,
+	"Unknown legacy":                       950,
+	"Unknown passkey credential.":          1176,
 	"Unlimited":                            15,
-	"Unlimited [plan]":                     1142,
-	"Unlock app":                           806,
-	"Unlocking application. Please wait.":  1563,
-	"Unnamed organization":                 1084,
-	"Unsupported URL source.":              1328,
-	"Unsupported backup format version.":   1085,
+	"Unlimited [plan]":                     1145,
+	"Unlock app":                           809,
+	"Unlocking application. Please wait.":  1567,
+	"Unnamed organization":                 1087,
+	"Unsupported URL source.":              1331,
+	"Unsupported backup format version.":   1088,
 	"Unsupported field type.":              131,
 	"Unsupported note operation.":          148,
 	"Unzip":                                322,
 	"Unzip archive":                        197,
 	"Upload":                               334,
 	"Upload a new version to get started.": 259,
-	"Upload failed.":                       1114,
+	"Upload failed.":                       1117,
 	"Upload file":                          135,
-	"Upload is empty.":                     1438,
-	"Upload is no longer active.":          1440,
-	"Upload is too large.":                 770,
-	"Upload is too large. Maximum allowed size is %s.": 1448,
-	"Upload limit: %s": 1086,
+	"Upload is empty.":                     1442,
+	"Upload is no longer active.":          1444,
+	"Upload is too large.":                 773,
+	"Upload is too large. Maximum allowed size is %s.": 1452,
+	"Upload limit: %s": 1089,
 	"Upload metadata must be sent before the file.": 339,
 	"Upload new version":                            256,
-	"Upload size mismatch.":                         1439,
+	"Upload size mismatch.":                         1443,
 	"Upload to Inbox":                               383,
-	"Upload token":                                  948,
+	"Upload token":                                  951,
 	"Uploaded %s":                                   190,
 	"Uploaded at":                                   206,
-	"Uploaded file is already being processed.":     1412,
-	"Uploaded file processing was taken over.":      1413,
-	"Uploading":                                     949,
-	"Uploading files, please wait a moment.":        676,
-	"Uploads are not possible. Ask an owner of the organization for more storage.": 515,
-	"Uploads are not possible. Permanently delete files or change the plan.":       516,
-	"Url":                       944,
-	"Url import":                945,
-	"Usage":                     513,
-	"Use a backup code instead": 802,
+	"Uploaded file is already being processed.":     1416,
+	"Uploaded file processing was taken over.":      1417,
+	"Uploading":                                     952,
+	"Uploading files, please wait a moment.":        679,
+	"Uploads are not possible. Ask an owner of the organization for more storage.": 517,
+	"Uploads are not possible. Permanently delete files or change the plan.":       518,
+	"Url":                       947,
+	"Url import":                948,
+	"Usage":                     515,
+	"Use a backup code instead": 805,
 	"Use backup code":           112,
 	"Use global default":        20,
-	"Use «Regenerate backup codes» on your account page for your own account.": 1165,
-	"User":                    950,
-	"User assigned to Space.": 629,
-	"User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.":                   659,
-	"User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.": 658,
-	"User created. The password was sent by email. Next, assign the user to a Space.":                                   661,
-	"User created. The password was sent by email. Owners can access all Spaces without further setup.":                 660,
-	"User is already assigned to this Space.":                                                                           636,
-	"User not found.": 670,
-	"User removed from organization and account deleted globally.": 664,
-	"User removed from organization.":                              665,
-	"User unassigned from Space.":                                  641,
+	"Use «Regenerate backup codes» on your account page for your own account.": 1168,
+	"User":                    953,
+	"User assigned to Space.": 632,
+	"User created. The link to sign in with SSO was sent by email. Next, assign the user to a Space.":                   662,
+	"User created. The link to sign in with SSO was sent by email. Owners can access all Spaces without further setup.": 661,
+	"User created. The password was sent by email. Next, assign the user to a Space.":                                   664,
+	"User created. The password was sent by email. Owners can access all Spaces without further setup.":                 663,
+	"User is already assigned to this Space.":                                                                           639,
+	"User not found.": 673,
+	"User removed from organization and account deleted globally.": 667,
+	"User removed from organization.":                              668,
+	"User unassigned from Space.":                                  644,
 	"Username":                                                     392,
-	"Username: %s · Created: %s":                                   566,
-	"Username: %s · Last used: %s":                                 567,
-	"Username: %s · Revoked: %s":                                   568,
-	"Users":                                                        634,
-	"Users are no longer created automatically.":                   535,
-	"Users are now created at their first SSO sign-in.":            536,
-	"Users can permanently delete files that are in the Trash of their Spaces.":                           471,
-	"Users can sign in with SSO after you have tested the connection successfully.":                       491,
-	"Users can use a password until they sign in with SSO for the first time. Owners can always use one.": 489,
-	"Users who leave": 504,
-	"Users with the email domain %s are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.": 502,
-	"Users: %s": 1087,
+	"Username: %s · Created: %s":                                   569,
+	"Username: %s · Last used: %s":                                 570,
+	"Username: %s · Revoked: %s":                                   571,
+	"Users":                                                        637,
+	"Users are no longer created automatically.":                   537,
+	"Users are now created at their first SSO sign-in.":            538,
+	"Users can permanently delete files that are in the Trash of their Spaces.":                           473,
+	"Users can sign in with SSO after you have tested the connection successfully.":                       493,
+	"Users can use a password until they sign in with SSO for the first time. Owners can always use one.": 491,
+	"Users who leave": 506,
+	"Users with the email domain %s are created when they sign in with SSO for the first time on the sign-in page of your organization. You receive an email and assign them to Spaces. Deleted users are not created again.": 504,
+	"Users: %s": 1090,
 	"Uses only letters, numbers, hyphens, and underscores for devices with limited support for special characters.": 381,
-	"Value":                                951,
-	"Value does not match the field type.": 1534,
-	"Value end":                            952,
+	"Value":                                954,
+	"Value does not match the field type.": 1538,
+	"Value end":                            955,
 	"Value is required.":                   130,
-	"Value start":                          953,
-	"Vendor":                               1465,
-	"Verification expired. Please try again.":                    1146,
-	"Verification failed. Please try again.":                     1144,
-	"Verification is temporarily unavailable. Please try again.": 1147,
-	"Verification timed out. Please try again.":                  1149,
-	"Verify content and correct size":                            1088,
+	"Value start":                          956,
+	"Vendor":                               1469,
+	"Verification expired. Please try again.":                    1149,
+	"Verification failed. Please try again.":                     1147,
+	"Verification is temporarily unavailable. Please try again.": 1150,
+	"Verification timed out. Please try again.":                  1152,
+	"Verify content and correct size":                            1091,
 	"Version":                                                    207,
 	"Version %d":                                                 192,
 	"Version %d (current)":                                       260,
-	"Version %d of «%s»":                                         1089,
+	"Version %d of «%s»":                                         1092,
 	"Version not found.":                                         229,
-	"Version number":                                             954,
+	"Version number":                                             957,
 	"Version preview":                                            255,
 	"Versions":                                                   235,
-	"View mode":                                                  955,
+	"View mode":                                                  958,
 	"View replacement note":                                      173,
-	"Warning":                                                    1602,
-	"We sent you an email with a temporary password. Use it to sign in with your email address.": 1090,
-	"Web dav":                         956,
-	"Web interface":                   957,
-	"Web upload":                      759,
-	"WebAuthn relying party ID":       1237,
-	"WebAuthn relying party name":     1238,
-	"WebDAV":                          762,
+	"Warning":                                                    1606,
+	"We sent you an email with a temporary password. Use it to sign in with your email address.": 1093,
+	"Web dav":                         959,
+	"Web interface":                   960,
+	"Web upload":                      762,
+	"WebAuthn relying party ID":       1240,
+	"WebAuthn relying party name":     1241,
+	"WebDAV":                          765,
 	"WebDAV Files URL":                391,
 	"WebDAV Inbox URL":                390,
 	"WebDAV URL":                      389,
-	"WebDAV URL copied to clipboard.": 564,
+	"WebDAV URL copied to clipboard.": 567,
 	"WebDAV credential created":       394,
-	"WebDAV credential revoked.":      524,
-	"WebDAV credentials":              570,
-	"Welcome to SimpleDMS":            1181,
-	"When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.": 667,
-	"When you continue, confirm with your passkey.":                                                       801,
-	"With user logins": 1091,
+	"WebDAV credential revoked.":      526,
+	"WebDAV credentials":              573,
+	"Welcome to SimpleDMS":            1184,
+	"When somebody leaves, delete them here, too. Disabling them at the identity provider is not enough.": 670,
+	"When you continue, confirm with your passkey.":                                                       804,
+	"With user logins": 1094,
 	"Without writes, the MCP client can only read documents.": 370,
-	"Xberg URL":        1286,
-	"Xberg connection": 1288,
+	"Xberg URL":        1289,
+	"Xberg connection": 1291,
 	"Yes":              345,
-	"Yes (%s)":         1092,
-	"You are already downloading a backup of this organization.":                                                                                1093,
-	"You are already signed in. Please reload the page.":                                                                                        1611,
-	"You are not allowed to access this Space.":                                                                                                 783,
-	"You are not allowed to access this organization.":                                                                                          782,
-	"You are not allowed to assign users to Spaces because you aren't the owner.":                                                               631,
-	"You are not allowed to create users because you are not the owner.":                                                                        657,
-	"You are not allowed to create users. No organization selected.":                                                                            656,
-	"You are not allowed to delete this organization.":                                                                                          1094,
-	"You are not allowed to delete users because you are not the owner.":                                                                        663,
-	"You are not allowed to delete users. No organization selected.":                                                                            662,
-	"You are not allowed to download this organization backup.":                                                                                 1095,
-	"You are not allowed to revoke this credential.":                                                                                            523,
-	"You are not allowed to unassign users from Spaces because you aren't the owner.":                                                           640,
-	"You are signed out when you close the browser, after 12 hours at the latest. MCP credentials are not available.":                           1136,
-	"You can choose other Spaces of this organization that you are a member of, or whose Inboxes accept transfers.":                             622,
-	"You can have users created automatically when they sign in with SSO for the first time.":                                                   498,
-	"You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.": 499,
-	"You can select a Space when the upload is finished. If nothing happens, open the files again.":                                             677,
-	"You can share at most %d files at once.":                                                                                                   685,
-	"You cannot access this document's notes.":                                                                                                  1386,
+	"Yes (%s)":         1095,
+	"You are already downloading a backup of this organization.":                                                                                1096,
+	"You are already signed in. Please reload the page.":                                                                                        1615,
+	"You are not allowed to access this Space.":                                                                                                 786,
+	"You are not allowed to access this organization.":                                                                                          785,
+	"You are not allowed to assign users to Spaces because you aren't the owner.":                                                               634,
+	"You are not allowed to create users because you are not the owner.":                                                                        660,
+	"You are not allowed to create users. No organization selected.":                                                                            659,
+	"You are not allowed to delete this organization.":                                                                                          1097,
+	"You are not allowed to delete users because you are not the owner.":                                                                        666,
+	"You are not allowed to delete users. No organization selected.":                                                                            665,
+	"You are not allowed to download this organization backup.":                                                                                 1098,
+	"You are not allowed to revoke this credential.":                                                                                            525,
+	"You are not allowed to unassign users from Spaces because you aren't the owner.":                                                           643,
+	"You are signed out when you close the browser, after 12 hours at the latest. MCP credentials are not available.":                           1139,
+	"You can choose other Spaces of this organization that you are a member of, or whose Inboxes accept transfers.":                             625,
+	"You can have users created automatically when they sign in with SSO for the first time.":                                                   500,
+	"You can have users created automatically when they sign in with SSO for the first time. Every user counts towards the price of your plan.": 501,
+	"You can select a Space when the upload is finished. If nothing happens, open the files again.":                                             680,
+	"You can share at most %d files at once.":                                                                                                   688,
+	"You cannot access this document's notes.":                                                                                                  1390,
 	"You cannot change this note.":                                                                                                              151,
-	"You cannot change your own role. Another owner has to do it.":                                                                              1362,
+	"You cannot change your own role. Another owner has to do it.":                                                                              1366,
 	"You cannot create a credential for this Space.":                                                                                            396,
-	"You cannot delete your own user in organization management.":                                                                               1364,
+	"You cannot delete your own user in organization management.":                                                                               1368,
 	"You cannot edit another account.":                                                                                                          51,
 	"You cannot switch back to the Trial afterwards.":                                                                                           364,
-	"You cannot unassign yourself from a Space.":                                                                                                637,
-	"You must be an admin to access system settings.":                                                                                           537,
-	"You must be an admin to access the system status.":                                                                                         539,
-	"You must be an admin to change plans.":                                                                                                     1096,
+	"You cannot unassign yourself from a Space.":                                                                                                640,
+	"You must be an admin to access system settings.":                                                                                           540,
+	"You must be an admin to access the system status.":                                                                                         542,
+	"You must be an admin to change plans.":                                                                                                     1099,
 	"You must be an admin to change the passphrase.":                                                                                            6,
-	"You must be an admin to check files.":                                                                                                      1097,
-	"You must be an admin to manage organizations.":                                                                                             1098,
-	"You must be an admin to manage upload limits.":                                                                                             1370,
+	"You must be an admin to check files.":                                                                                                      1100,
+	"You must be an admin to manage organizations.":                                                                                             1101,
+	"You must be an admin to manage upload limits.":                                                                                             1374,
 	"You must be an admin to remove the passphrase.":                                                                                            10,
-	"You must be an admin to repair files.":                                                                                                     1099,
-	"You must be an admin to restore organization backups.":                                                                                     1100,
-	"You must be signed in to change plans.":                                                                                                    1101,
+	"You must be an admin to repair files.":                                                                                                     1102,
+	"You must be an admin to restore organization backups.":                                                                                     1103,
+	"You must be signed in to change plans.":                                                                                                    1104,
 	"You must be signed in to change the passphrase.":                                                                                           5,
 	"You must be signed in to change your password.":                                                                                            31,
 	"You must be signed in to manage backup codes.":                                                                                             87,
-	"You must be signed in to manage organizations.":                                                                                            554,
+	"You must be signed in to manage organizations.":                                                                                            557,
 	"You must be signed in to manage passkeys.":                                                                                                 35,
-	"You must be signed in to manage upload limits.":                                                                                            1369,
+	"You must be signed in to manage upload limits.":                                                                                            1373,
 	"You must be signed in to perform this action.":                                                                                             26,
 	"You must be signed in to register a passkey.":                                                                                              79,
 	"You must be signed in to remove the passphrase.":                                                                                           9,
 	"You must be signed in to view backup codes.":                                                                                               71,
-	"You need at least one passkey before creating backup codes.":                                                                               1162,
+	"You need at least one passkey before creating backup codes.":                                                                               1165,
 	"You signed in at the identity provider as a different user.":                                                                               121,
 	"Your SimpleDMS user is linked to another user of the identity provider. Please contact the owner of your organization.":                    120,
-	"Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.":                                    1210,
+	"Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.":                                    1213,
 	"Your account has an active temporary password. Please change your password or clear the temporary password as soon as possible to secure your account.": 430,
-	"Your account has been created successfully.":                                                                         1204,
-	"Your account was signed in with a backup code. Each backup code can be used only once.":                              1198,
-	"Your browser cannot play this audio file.":                                                                           1111,
-	"Your browser cannot play this video.":                                                                                1110,
+	"Your account has been created successfully.":                                                                         1207,
+	"Your account was signed in with a backup code. Each backup code can be used only once.":                              1201,
+	"Your browser cannot play this audio file.":                                                                           1114,
+	"Your browser cannot play this video.":                                                                                1113,
 	"Your credentials stop working if you do not sign in with SSO for %d days. They work again after your next sign-in.":  401,
 	"Your current or temporary password":                                                                                  63,
 	"Your identity provider did not confirm your sign-in. Please sign in again.":                                          115,
-	"Your identity provider has to confirm your sign-in. Please reload the page and try again.":                           1557,
-	"Your message will be saved as a note with your name.":                                                                624,
-	"Your old password will still work until you change it.":                                                              1208,
-	"Your organization can create at most %d users within 24 hours. Please try again later.":                              1360,
-	"Your organization does not allow deleting files permanently.":                                                        752,
+	"Your identity provider has to confirm your sign-in. Please reload the page and try again.":                           1561,
+	"Your message will be saved as a note with your name.":                                                                627,
+	"Your old password will still work until you change it.":                                                              1211,
+	"Your organization can create at most %d users within 24 hours. Please try again later.":                              1364,
+	"Your organization does not allow deleting files permanently.":                                                        755,
 	"Your organization has no SimpleDMS user with this email address. Please contact its owner.":                          118,
 	"Your organization is no longer active. Please contact support.":                                                      100,
-	"Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.": 1363,
+	"Your organization requires SSO, so another owner must register a passkey first in case the identity provider fails.": 1367,
 	"Your organization requires SSO, so owners must keep a passkey in case the identity provider fails.":                  36,
 	"Your organization requires passkey sign-in. Register a passkey to continue.":                                         419,
 	"Your password": 62,
-	"Your session has expired. Please reload the page and sign in again.": 1556,
+	"Your session has expired. Please reload the page and sign in again.": 1560,
 	"Your temporary password":              64,
-	"Your temporary password is":           1215,
-	"ZIP file, at most 512 MiB":            1102,
-	"active":                               711,
+	"Your temporary password is":           1218,
+	"ZIP file, at most 512 MiB":            1105,
+	"active":                               714,
 	"global default":                       18,
-	"name-giving":                          575,
-	"optional":                             798,
-	"required":                             799,
+	"name-giving":                          578,
+	"optional":                             801,
+	"required":                             802,
 	"unlimited":                            12,
-	"«%s» already exists.":                 1432,
-	"«%s» assigned.":                       716,
-	"«%s» can have at most %s characters.": 767,
-	"«%s» created and assigned.":           719,
+	"«%s» already exists.":                 1436,
+	"«%s» assigned.":                       719,
+	"«%s» can have at most %s characters.": 770,
+	"«%s» created and assigned.":           722,
 	"«%s» created.":                        306,
-	"«%s» deleted permanently.":            739,
-	"«%s» deleted.":                        721,
-	"«%s» invited you to the organization «%s».":                     1213,
-	"«%s» invited you.":                                              1214,
-	"«%s» is a reserved name on Windows. Please choose another one.": 1430,
+	"«%s» deleted permanently.":            742,
+	"«%s» deleted.":                        724,
+	"«%s» invited you to the organization «%s».":                     1216,
+	"«%s» invited you.":                                              1217,
+	"«%s» is a reserved name on Windows. Please choose another one.": 1434,
 	"«%s» is checked":                                                301,
-	"«%s» is invalid.":                                               769,
+	"«%s» is invalid.":                                               772,
 	"«%s» is not checked":                                            302,
-	"«%s» is required.":                                              764,
+	"«%s» is required.":                                              767,
 	"«%s» must be a valid date.":                                     267,
 	"«%s» must be a whole number.":                                   265,
 	"«%s» must be an amount with at most two decimals.":              266,
-	"«%s» must be at least %s.":                                      766,
-	"«%s» must be at most %s.":                                       768,
+	"«%s» must be at least %s.":                                      769,
+	"«%s» must be at most %s.":                                       771,
 	"«%s» needs a year with four digits.":                            268,
 	"«%s» removed.":                                                  311,
-	"«%s» restored to the Inbox.":                                    747,
-	"«%s» restored to «%s».":                                         749,
-	"«%s» restored.":                                                 748,
+	"«%s» restored to the Inbox.":                                    750,
+	"«%s» restored to «%s».":                                         752,
+	"«%s» restored.":                                                 751,
 	"«%s» saved.":                                                    129,
-	"«%s» unassigned.":                                               738,
-	"«%s» updated.":                                                  729,
+	"«%s» unassigned.":                                               741,
+	"«%s» updated.":                                                  732,
 	"«%s» uploaded.":                                                 338,
 }
 
-var deIndex = []uint32{ // 1615 elements
+var deIndex = []uint32{ // 1619 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000013, 0x00000025, 0x000000b1,
 	0x000000c7, 0x000000db, 0x00000113, 0x00000146,
@@ -1791,332 +1795,333 @@ var deIndex = []uint32{ // 1615 elements
 	0x00003eb5, 0x00003ed7, 0x00003ef2, 0x00003efd,
 	0x00003f3f, 0x00003f50, 0x00003f60, 0x00003f73,
 	0x00003f81, 0x00003f8c, 0x00003f99, 0x00003fb4,
-	0x00003fc9, 0x00003fd6, 0x00003fec, 0x00003ff4,
-	0x0000403d, 0x00004060, 0x0000406e, 0x000040c7,
-	0x000040e8, 0x0000415f, 0x0000416a, 0x00004175,
+	0x00003fc9, 0x00003fd6, 0x00003fdf, 0x00003ff0,
+	0x00004006, 0x0000400e, 0x00004057, 0x0000407a,
+	0x00004088, 0x000040e1, 0x00004102, 0x00004179,
 	// Entry 1E0 - 1FF
-	0x0000417a, 0x00004195, 0x000041b2, 0x000041c7,
-	0x000041d6, 0x000041e3, 0x000041f6, 0x00004205,
-	0x0000420c, 0x00004219, 0x0000429b, 0x000042ad,
-	0x00004309, 0x00004383, 0x00004395, 0x000043a6,
-	0x0000441f, 0x0000442d, 0x00004447, 0x000044a7,
-	0x00004541, 0x00004560, 0x00004575, 0x00004667,
-	0x00004673, 0x00004688, 0x000046a3, 0x00004837,
-	0x0000484a, 0x00004859, 0x0000486f, 0x00004885,
+	0x00004184, 0x0000418f, 0x00004194, 0x000041af,
+	0x000041cc, 0x000041e1, 0x000041f0, 0x000041fd,
+	0x00004210, 0x0000421f, 0x00004226, 0x00004233,
+	0x000042b5, 0x000042c7, 0x00004323, 0x0000439d,
+	0x000043af, 0x000043c0, 0x00004439, 0x00004447,
+	0x00004461, 0x000044c1, 0x0000455b, 0x0000457a,
+	0x0000458f, 0x00004681, 0x0000468d, 0x000046a2,
+	0x000046bd, 0x00004851, 0x00004864, 0x00004873,
 	// Entry 200 - 21F
-	0x00004953, 0x00004968, 0x00004970, 0x00004987,
-	0x000049df, 0x00004a2e, 0x00004a37, 0x00004a49,
-	0x00004a5c, 0x00004a74, 0x00004a99, 0x00004ab6,
-	0x00004ae5, 0x00004b05, 0x00004b14, 0x00004b7c,
-	0x00004c25, 0x00004c2b, 0x00004c6d, 0x00004cdb,
-	0x00004cf7, 0x00004d2a, 0x00004d62, 0x00004da7,
-	0x00004dd8, 0x00004e19, 0x00004e56, 0x00004e6a,
-	0x00004e9f, 0x00004eac, 0x00004ebb, 0x00004ec7,
+	0x00004889, 0x0000489f, 0x0000496d, 0x00004982,
+	0x0000498a, 0x000049a1, 0x000049f9, 0x00004a48,
+	0x00004a51, 0x00004a63, 0x00004a76, 0x00004a8e,
+	0x00004ab3, 0x00004ad0, 0x00004aff, 0x00004b1f,
+	0x00004b2e, 0x00004b96, 0x00004c3f, 0x00004c45,
+	0x00004c87, 0x00004cf5, 0x00004d11, 0x00004d44,
+	0x00004d7c, 0x00004dc1, 0x00004df2, 0x00004e33,
+	0x00004e47, 0x00004e84, 0x00004e98, 0x00004ecd,
 	// Entry 220 - 23F
-	0x0000504e, 0x000050da, 0x00005101, 0x00005180,
-	0x000051e5, 0x0000524e, 0x00005295, 0x000052af,
-	0x000052bf, 0x0000535d, 0x000053d5, 0x0000540f,
-	0x0000542c, 0x00005461, 0x00005499, 0x000054ca,
-	0x000054fd, 0x00005519, 0x00005539, 0x00005591,
-	0x000055a5, 0x000055d5, 0x000055fd, 0x00005624,
-	0x00005654, 0x0000567d, 0x000056bb, 0x000056cf,
-	0x000056e8, 0x000056ff, 0x00005746, 0x00005767,
+	0x00004eda, 0x00004ee9, 0x00004ef5, 0x0000507c,
+	0x00005108, 0x0000512f, 0x000051ae, 0x00005213,
+	0x0000527c, 0x000052c3, 0x000052dd, 0x000052ed,
+	0x0000538b, 0x00005403, 0x0000543d, 0x0000545a,
+	0x0000548f, 0x000054c7, 0x000054f8, 0x0000552b,
+	0x00005547, 0x00005567, 0x000055bf, 0x000055d3,
+	0x00005603, 0x0000562b, 0x00005652, 0x00005682,
+	0x000056ab, 0x000056e9, 0x000056fd, 0x00005716,
 	// Entry 240 - 25F
-	0x00005774, 0x00005794, 0x0000581d, 0x0000583a,
-	0x00005861, 0x00005877, 0x0000588d, 0x000058a1,
-	0x000058b8, 0x000058cb, 0x000058d9, 0x000058f8,
-	0x00005910, 0x00005927, 0x0000593f, 0x00005960,
-	0x0000597a, 0x00005986, 0x000059d5, 0x00005a0c,
-	0x00005a32, 0x00005a67, 0x00005a7e, 0x00005aa2,
-	0x00005acd, 0x00005b13, 0x00005b31, 0x00005b46,
-	0x00005b67, 0x00005b7b, 0x00005b92, 0x00005bdb,
+	0x0000572d, 0x00005774, 0x00005795, 0x000057a2,
+	0x000057c2, 0x0000584b, 0x00005868, 0x0000588f,
+	0x000058a5, 0x000058bb, 0x000058cf, 0x000058e6,
+	0x000058f9, 0x00005907, 0x00005926, 0x0000593e,
+	0x00005955, 0x0000596d, 0x0000598e, 0x000059a8,
+	0x000059b4, 0x00005a03, 0x00005a3a, 0x00005a60,
+	0x00005a95, 0x00005aac, 0x00005ad0, 0x00005afb,
+	0x00005b41, 0x00005b5f, 0x00005b74, 0x00005b95,
 	// Entry 260 - 27F
-	0x00005bf2, 0x00005c68, 0x00005cc0, 0x00005cd8,
-	0x00005d01, 0x00005d1c, 0x00005d30, 0x00005d44,
-	0x00005d62, 0x00005d7a, 0x00005da1, 0x00005dc8,
-	0x00005e43, 0x00005e54, 0x00005e5f, 0x00005ed8,
-	0x00005eed, 0x00005f2a, 0x00005f91, 0x00005ffd,
-	0x0000601b, 0x00006024, 0x00006043, 0x00006080,
-	0x000060ce, 0x00006106, 0x0000613f, 0x00006148,
-	0x0000615a, 0x00006188, 0x000061bf, 0x000061dc,
+	0x00005ba9, 0x00005bc0, 0x00005c09, 0x00005c20,
+	0x00005c96, 0x00005cee, 0x00005d06, 0x00005d2f,
+	0x00005d4a, 0x00005d5e, 0x00005d72, 0x00005d90,
+	0x00005da8, 0x00005dcf, 0x00005df6, 0x00005e71,
+	0x00005e82, 0x00005e8d, 0x00005f06, 0x00005f1b,
+	0x00005f58, 0x00005fbf, 0x0000602b, 0x00006049,
+	0x00006052, 0x00006071, 0x000060ae, 0x000060fc,
+	0x00006134, 0x0000616d, 0x00006176, 0x00006188,
 	// Entry 280 - 29F
-	0x000061e6, 0x00006239, 0x0000625a, 0x00006280,
-	0x0000628f, 0x000062af, 0x000062c9, 0x00006305,
-	0x00006360, 0x0000636e, 0x00006384, 0x00006396,
-	0x000063a9, 0x000063b3, 0x000063d4, 0x000063ea,
-	0x000063fd, 0x00006441, 0x00006489, 0x0000651a,
-	0x00006598, 0x0000661b, 0x00006687, 0x000066ca,
-	0x00006711, 0x00006754, 0x0000677c, 0x00006790,
-	0x00006800, 0x0000681f, 0x00006920, 0x00006939,
+	0x000061b6, 0x000061ed, 0x0000620a, 0x00006214,
+	0x00006267, 0x00006288, 0x000062ae, 0x000062bd,
+	0x000062dd, 0x000062f7, 0x00006333, 0x0000638e,
+	0x0000639c, 0x000063b2, 0x000063c4, 0x000063d7,
+	0x000063e1, 0x00006402, 0x00006418, 0x0000642b,
+	0x0000646f, 0x000064b7, 0x00006548, 0x000065c6,
+	0x00006649, 0x000066b5, 0x000066f8, 0x0000673f,
+	0x00006782, 0x000067aa, 0x000067be, 0x0000682e,
 	// Entry 2A0 - 2BF
-	0x00006965, 0x000069cc, 0x000069f6, 0x00006a3e,
-	0x00006a5f, 0x00006a95, 0x00006b0e, 0x00006b36,
-	0x00006ba2, 0x00006c2d, 0x00006c5a, 0x00006c6b,
-	0x00006c9e, 0x00006cd1, 0x00006d07, 0x00006d35,
-	0x00006d51, 0x00006d82, 0x00006da9, 0x00006dd3,
-	0x00006ded, 0x00006e2b, 0x00006e48, 0x00006e5a,
-	0x00006e69, 0x00006e82, 0x00006e92, 0x00006ea2,
-	0x00006eb5, 0x00006ece, 0x00006f58, 0x00006f72,
+	0x0000684d, 0x0000694e, 0x00006967, 0x00006993,
+	0x000069fa, 0x00006a24, 0x00006a6c, 0x00006a8d,
+	0x00006ac3, 0x00006b3c, 0x00006b64, 0x00006bd0,
+	0x00006c5b, 0x00006c88, 0x00006c99, 0x00006ccc,
+	0x00006cff, 0x00006d35, 0x00006d63, 0x00006d7f,
+	0x00006db0, 0x00006dd7, 0x00006e01, 0x00006e1b,
+	0x00006e59, 0x00006e76, 0x00006e88, 0x00006e97,
+	0x00006eb0, 0x00006ec0, 0x00006ed0, 0x00006ee3,
 	// Entry 2C0 - 2DF
-	0x00006f88, 0x00006f99, 0x00006faa, 0x00006fb1,
-	0x00006fba, 0x00006ffe, 0x00007005, 0x00007013,
-	0x00007019, 0x00007036, 0x000070f7, 0x00007150,
-	0x00007184, 0x0000719a, 0x000071b5, 0x000071d4,
-	0x000071f7, 0x0000720f, 0x00007224, 0x0000724a,
-	0x0000726f, 0x00007289, 0x000072a3, 0x000072b4,
-	0x000072c7, 0x000072d6, 0x000072ee, 0x0000730e,
-	0x0000732a, 0x0000733b, 0x00007355, 0x0000736e,
+	0x00006efc, 0x00006f86, 0x00006fa0, 0x00006fb6,
+	0x00006fc7, 0x00006fd8, 0x00006fdf, 0x00006fe8,
+	0x0000702c, 0x00007033, 0x00007041, 0x00007047,
+	0x00007064, 0x00007125, 0x0000717e, 0x000071b2,
+	0x000071c8, 0x000071e3, 0x00007202, 0x00007225,
+	0x0000723d, 0x00007252, 0x00007278, 0x0000729d,
+	0x000072b7, 0x000072d1, 0x000072e2, 0x000072f5,
+	0x00007304, 0x0000731c, 0x0000733c, 0x00007358,
 	// Entry 2E0 - 2FF
-	0x0000738e, 0x000073a3, 0x00007402, 0x00007426,
-	0x00007446, 0x000074d9, 0x000074ed, 0x000074fa,
-	0x00007511, 0x00007540, 0x0000755b, 0x000075ab,
-	0x000075d5, 0x000075f2, 0x0000761c, 0x0000762d,
-	0x00007641, 0x00007688, 0x000076b0, 0x000076c5,
-	0x000076e0, 0x000076f2, 0x00007763, 0x00007793,
-	0x0000779e, 0x000077aa, 0x000077b5, 0x000077bc,
-	0x000077cd, 0x000077e9, 0x00007815, 0x0000783b,
+	0x00007369, 0x00007383, 0x0000739c, 0x000073bc,
+	0x000073d1, 0x00007430, 0x00007454, 0x00007474,
+	0x00007507, 0x0000751b, 0x00007528, 0x0000753f,
+	0x0000756e, 0x00007589, 0x000075d9, 0x00007603,
+	0x00007620, 0x0000764a, 0x0000765b, 0x0000766f,
+	0x000076b6, 0x000076de, 0x000076f3, 0x0000770e,
+	0x00007720, 0x00007791, 0x000077c1, 0x000077cc,
+	0x000077d8, 0x000077e3, 0x000077ea, 0x000077fb,
 	// Entry 300 - 31F
-	0x0000786a, 0x00007890, 0x000078a9, 0x000078be,
-	0x000078df, 0x000078fa, 0x0000791e, 0x00007944,
-	0x0000796a, 0x00007992, 0x000079bb, 0x00007a12,
-	0x00007a47, 0x00007a56, 0x00007a61, 0x00007aa1,
-	0x00007adb, 0x00007af9, 0x00007b26, 0x00007b4d,
-	0x00007b78, 0x00007b9f, 0x00007bc7, 0x00007bf4,
-	0x00007c1b, 0x00007c4c, 0x00007c5e, 0x00007c69,
-	0x00007c81, 0x00007c9f, 0x00007ca9, 0x00007cb2,
+	0x00007817, 0x00007843, 0x00007869, 0x00007898,
+	0x000078be, 0x000078d7, 0x000078ec, 0x0000790d,
+	0x00007928, 0x0000794c, 0x00007972, 0x00007998,
+	0x000079c0, 0x000079e9, 0x00007a40, 0x00007a75,
+	0x00007a84, 0x00007a8f, 0x00007acf, 0x00007b09,
+	0x00007b27, 0x00007b54, 0x00007b7b, 0x00007ba6,
+	0x00007bcd, 0x00007bf5, 0x00007c22, 0x00007c49,
+	0x00007c7a, 0x00007c8c, 0x00007c97, 0x00007caf,
 	// Entry 320 - 33F
-	0x00007cbf, 0x00007cc8, 0x00007cf7, 0x00007d1f,
-	0x00007d2b, 0x00007dc1, 0x00007dd6, 0x00007de5,
-	0x00007e02, 0x00007e19, 0x00007e4f, 0x00007e94,
-	0x00007ec1, 0x00007ecc, 0x00007f1c, 0x00007fc8,
-	0x00008032, 0x000080b1, 0x000080c9, 0x000080d2,
-	0x0000815d, 0x000081d4, 0x000081eb, 0x000081f4,
-	0x0000822a, 0x00008253, 0x00008259, 0x00008276,
-	0x000082ad, 0x000082e4, 0x0000830d, 0x0000831b,
+	0x00007ccd, 0x00007cd7, 0x00007ce0, 0x00007ced,
+	0x00007cf6, 0x00007d25, 0x00007d4d, 0x00007d59,
+	0x00007def, 0x00007e04, 0x00007e13, 0x00007e30,
+	0x00007e47, 0x00007e7d, 0x00007ec2, 0x00007eef,
+	0x00007efa, 0x00007f4a, 0x00007ff6, 0x00008060,
+	0x000080df, 0x000080f7, 0x00008100, 0x0000818b,
+	0x00008202, 0x00008219, 0x00008222, 0x00008258,
+	0x00008281, 0x00008287, 0x000082a4, 0x000082db,
 	// Entry 340 - 35F
-	0x0000832a, 0x0000834f, 0x00008374, 0x00008380,
-	0x000083a7, 0x000083bd, 0x000083c3, 0x000083cf,
-	0x000083d7, 0x000083dc, 0x000083ef, 0x000083f9,
-	0x00008407, 0x00008413, 0x00008426, 0x0000842f,
-	0x00008446, 0x00008454, 0x00008470, 0x00008485,
-	0x00008499, 0x000084a9, 0x000084c6, 0x000084cf,
-	0x000084f3, 0x00008507, 0x0000850e, 0x00008519,
-	0x0000853c, 0x00008546, 0x00008553, 0x00008558,
+	0x00008312, 0x0000833b, 0x00008349, 0x00008358,
+	0x0000837d, 0x000083a2, 0x000083ae, 0x000083d5,
+	0x000083eb, 0x000083f1, 0x000083fd, 0x00008405,
+	0x0000840a, 0x0000841d, 0x00008427, 0x00008435,
+	0x00008441, 0x00008454, 0x0000845d, 0x00008474,
+	0x00008482, 0x0000849e, 0x000084b3, 0x000084c7,
+	0x000084d7, 0x000084f4, 0x000084fd, 0x00008521,
+	0x00008535, 0x0000853c, 0x00008547, 0x0000856a,
 	// Entry 360 - 37F
-	0x0000855f, 0x0000856e, 0x00008577, 0x0000857f,
-	0x00008584, 0x0000858a, 0x00008593, 0x0000859c,
-	0x000085a4, 0x000085af, 0x000085ba, 0x000085c7,
-	0x000085cf, 0x000085db, 0x000085e8, 0x000085ef,
-	0x000085f6, 0x000085fd, 0x00008604, 0x00008611,
-	0x0000862e, 0x0000863d, 0x00008649, 0x00008651,
-	0x0000865d, 0x00008665, 0x0000866e, 0x00008677,
-	0x0000867e, 0x0000869c, 0x000086aa, 0x000086b2,
+	0x00008574, 0x00008581, 0x00008586, 0x0000858d,
+	0x0000859c, 0x000085a5, 0x000085ad, 0x000085b2,
+	0x000085b8, 0x000085c1, 0x000085ca, 0x000085d2,
+	0x000085dd, 0x000085e8, 0x000085f5, 0x000085fd,
+	0x00008609, 0x00008616, 0x0000861d, 0x00008624,
+	0x0000862b, 0x00008632, 0x0000863f, 0x0000865c,
+	0x0000866b, 0x00008677, 0x0000867f, 0x0000868b,
+	0x00008693, 0x0000869c, 0x000086a5, 0x000086ac,
 	// Entry 380 - 39F
-	0x000086b8, 0x000086c2, 0x000086c6, 0x000086cc,
-	0x000086e8, 0x000086f2, 0x000086f7, 0x00008703,
-	0x00008714, 0x0000871f, 0x0000872f, 0x0000873e,
-	0x00008747, 0x0000874c, 0x0000875b, 0x00008762,
-	0x0000876b, 0x00008775, 0x00008781, 0x0000878d,
-	0x00008796, 0x0000879c, 0x000087a5, 0x000087b2,
-	0x000087b6, 0x000087c6, 0x000087cf, 0x000087d6,
-	0x000087dc, 0x000087e6, 0x000087e9, 0x000087f5,
+	0x000086ca, 0x000086d8, 0x000086e0, 0x000086e6,
+	0x000086f0, 0x000086f4, 0x000086fa, 0x00008716,
+	0x00008720, 0x00008725, 0x00008731, 0x00008742,
+	0x0000874d, 0x0000875d, 0x0000876c, 0x00008775,
+	0x0000877a, 0x00008789, 0x00008790, 0x00008799,
+	0x000087a3, 0x000087af, 0x000087bb, 0x000087c4,
+	0x000087ca, 0x000087d3, 0x000087e0, 0x000087e4,
+	0x000087f4, 0x000087fd, 0x00008804, 0x0000880a,
 	// Entry 3A0 - 3BF
-	0x00008803, 0x00008814, 0x00008822, 0x0000882a,
-	0x00008833, 0x0000883d, 0x00008845, 0x0000885b,
-	0x00008861, 0x0000886b, 0x00008874, 0x0000887c,
-	0x00008880, 0x00008893, 0x000088a6, 0x000088ab,
-	0x000088b5, 0x000088b9, 0x000088c4, 0x000088cc,
-	0x000088d6, 0x000088e3, 0x000088f4, 0x000088fd,
-	0x00008902, 0x0000890b, 0x00008916, 0x00008925,
-	0x00008933, 0x0000893a, 0x00008949, 0x00008957,
+	0x00008814, 0x00008817, 0x00008823, 0x00008831,
+	0x00008842, 0x00008850, 0x00008858, 0x00008861,
+	0x0000886b, 0x00008873, 0x00008889, 0x0000888f,
+	0x00008899, 0x000088a2, 0x000088aa, 0x000088ae,
+	0x000088c1, 0x000088d4, 0x000088d9, 0x000088e3,
+	0x000088e7, 0x000088f2, 0x000088fa, 0x00008904,
+	0x00008911, 0x00008922, 0x0000892b, 0x00008930,
+	0x00008939, 0x00008944, 0x00008953, 0x00008961,
 	// Entry 3C0 - 3DF
-	0x00008960, 0x0000896d, 0x0000897b, 0x000089b9,
-	0x000089cb, 0x000089d7, 0x000089dc, 0x000089fc,
-	0x00008a1e, 0x00008a6d, 0x00008ab5, 0x00008b49,
-	0x00008b94, 0x00008bb7, 0x00008bee, 0x00008c06,
-	0x00008c14, 0x00008c2e, 0x00008cb4, 0x00008cd0,
-	0x00008ce4, 0x00008d5e, 0x00008db1, 0x00008deb,
-	0x00008e4e, 0x00008e6c, 0x00008e9d, 0x00008edc,
-	0x00008f12, 0x00008f41, 0x00008f7b, 0x00008fa3,
+	0x00008968, 0x00008977, 0x00008985, 0x0000898e,
+	0x0000899b, 0x000089a9, 0x000089e7, 0x000089f9,
+	0x00008a05, 0x00008a0a, 0x00008a2a, 0x00008a4c,
+	0x00008a9b, 0x00008ae3, 0x00008b77, 0x00008bc2,
+	0x00008be5, 0x00008c1c, 0x00008c34, 0x00008c42,
+	0x00008c5c, 0x00008ce2, 0x00008cfe, 0x00008d12,
+	0x00008d8c, 0x00008ddf, 0x00008e19, 0x00008e7c,
+	0x00008e9a, 0x00008ecb, 0x00008f0a, 0x00008f40,
 	// Entry 3E0 - 3FF
-	0x00008fcb, 0x00008feb, 0x00009012, 0x0000901f,
-	0x0000903a, 0x0000905d, 0x00009087, 0x000090c8,
-	0x000090fd, 0x00009131, 0x0000915c, 0x00009185,
-	0x00009195, 0x000091aa, 0x0000921d, 0x00009234,
-	0x0000928d, 0x00009307, 0x00009323, 0x00009354,
-	0x00009373, 0x0000938b, 0x000093ae, 0x000093c6,
-	0x000093d4, 0x000093e9, 0x0000941d, 0x0000942c,
-	0x00009443, 0x0000944b, 0x0000946e, 0x00009483,
+	0x00008f6f, 0x00008fa9, 0x00008fd1, 0x00008ff9,
+	0x00009019, 0x00009040, 0x0000904d, 0x00009068,
+	0x0000908b, 0x000090b5, 0x000090f6, 0x0000912b,
+	0x0000915f, 0x0000918a, 0x000091b3, 0x000091c3,
+	0x000091d8, 0x0000924b, 0x00009262, 0x000092bb,
+	0x00009335, 0x00009351, 0x00009382, 0x000093a1,
+	0x000093b9, 0x000093dc, 0x000093f4, 0x00009402,
+	0x00009417, 0x0000944b, 0x0000945a, 0x00009471,
 	// Entry 400 - 41F
-	0x00009498, 0x000094b9, 0x000094cb, 0x000094e1,
-	0x00009504, 0x00009522, 0x0000959b, 0x00009626,
-	0x0000963f, 0x0000965e, 0x00009676, 0x000096a8,
-	0x000096d1, 0x000096de, 0x0000971f, 0x00009860,
-	0x00009887, 0x000098c7, 0x000098ef, 0x00009937,
-	0x0000995a, 0x00009989, 0x00009998, 0x000099af,
-	0x000099de, 0x00009a54, 0x00009a72, 0x00009a7e,
-	0x00009aad, 0x00009ad5, 0x00009afa, 0x00009b22,
+	0x00009479, 0x0000949c, 0x000094b1, 0x000094c6,
+	0x000094e7, 0x000094f9, 0x0000950f, 0x00009532,
+	0x00009550, 0x000095c9, 0x00009654, 0x0000966d,
+	0x0000968c, 0x000096a4, 0x000096d6, 0x000096ff,
+	0x0000970c, 0x0000974d, 0x0000988e, 0x000098b5,
+	0x000098f5, 0x0000991d, 0x00009965, 0x00009988,
+	0x000099b7, 0x000099c6, 0x000099dd, 0x00009a0c,
+	0x00009a82, 0x00009aa0, 0x00009aac, 0x00009adb,
 	// Entry 420 - 43F
-	0x00009b3a, 0x00009b57, 0x00009b70, 0x00009b80,
-	0x00009b8e, 0x00009ba8, 0x00009bc1, 0x00009bda,
-	0x00009bfd, 0x00009c2c, 0x00009c49, 0x00009cce,
-	0x00009d28, 0x00009d58, 0x00009dc4, 0x00009e19,
-	0x00009ea9, 0x00009ee7, 0x00009f34, 0x00009fbf,
-	0x0000a046, 0x0000a0dd, 0x0000a15d, 0x0000a1b3,
-	0x0000a210, 0x0000a23c, 0x0000a318, 0x0000a44f,
-	0x0000a4fb, 0x0000a513, 0x0000a54d, 0x0000a561,
+	0x00009b03, 0x00009b28, 0x00009b50, 0x00009b68,
+	0x00009b85, 0x00009b9e, 0x00009bae, 0x00009bbc,
+	0x00009bd6, 0x00009bef, 0x00009c08, 0x00009c2b,
+	0x00009c5a, 0x00009c77, 0x00009cfc, 0x00009d56,
+	0x00009d86, 0x00009df2, 0x00009e47, 0x00009ed7,
+	0x00009f15, 0x00009f62, 0x00009fed, 0x0000a074,
+	0x0000a10b, 0x0000a18b, 0x0000a1e1, 0x0000a23e,
+	0x0000a26a, 0x0000a346, 0x0000a47d, 0x0000a529,
 	// Entry 440 - 45F
-	0x0000a571, 0x0000a598, 0x0000a5b4, 0x0000a62a,
-	0x0000a63a, 0x0000a645, 0x0000a680, 0x0000a6ad,
-	0x0000a6eb, 0x0000a716, 0x0000a742, 0x0000a777,
-	0x0000a7a6, 0x0000a7e8, 0x0000a818, 0x0000a836,
-	0x0000a83c, 0x0000a848, 0x0000a852, 0x0000a868,
-	0x0000a87c, 0x0000a886, 0x0000a896, 0x0000a8c6,
-	0x0000a8fa, 0x0000a94b, 0x0000a9a4, 0x0000a9be,
-	0x0000a9fb, 0x0000aa4b, 0x0000aa60, 0x0000aa92,
+	0x0000a541, 0x0000a57b, 0x0000a58f, 0x0000a59f,
+	0x0000a5c6, 0x0000a5e2, 0x0000a658, 0x0000a668,
+	0x0000a673, 0x0000a6ae, 0x0000a6db, 0x0000a719,
+	0x0000a744, 0x0000a770, 0x0000a7a5, 0x0000a7d4,
+	0x0000a816, 0x0000a846, 0x0000a864, 0x0000a86a,
+	0x0000a876, 0x0000a880, 0x0000a896, 0x0000a8aa,
+	0x0000a8b4, 0x0000a8c4, 0x0000a8f4, 0x0000a928,
+	0x0000a979, 0x0000a9d2, 0x0000a9ec, 0x0000aa29,
 	// Entry 460 - 47F
-	0x0000aaa8, 0x0000aaca, 0x0000ab14, 0x0000ab40,
-	0x0000ab5f, 0x0000ab9b, 0x0000abc1, 0x0000ac04,
-	0x0000ac19, 0x0000ac52, 0x0000ac75, 0x0000acb5,
-	0x0000acd7, 0x0000acf2, 0x0000ad21, 0x0000ad42,
-	0x0000ad60, 0x0000add9, 0x0000ae5b, 0x0000aebe,
-	0x0000aeed, 0x0000af20, 0x0000af5d, 0x0000af67,
-	0x0000b002, 0x0000b042, 0x0000b078, 0x0000b0b4,
-	0x0000b105, 0x0000b139, 0x0000b183, 0x0000b1b7,
+	0x0000aa79, 0x0000aa8e, 0x0000aac0, 0x0000aad6,
+	0x0000aaf8, 0x0000ab42, 0x0000ab6e, 0x0000ab8d,
+	0x0000abc9, 0x0000abef, 0x0000ac32, 0x0000ac47,
+	0x0000ac80, 0x0000aca3, 0x0000ace3, 0x0000ad05,
+	0x0000ad20, 0x0000ad4f, 0x0000ad70, 0x0000ad8e,
+	0x0000ae07, 0x0000ae89, 0x0000aeec, 0x0000af1b,
+	0x0000af4e, 0x0000af8b, 0x0000af95, 0x0000b030,
+	0x0000b070, 0x0000b0a6, 0x0000b0e2, 0x0000b133,
 	// Entry 480 - 49F
-	0x0000b1d8, 0x0000b205, 0x0000b244, 0x0000b2a4,
-	0x0000b2db, 0x0000b2ff, 0x0000b323, 0x0000b341,
-	0x0000b363, 0x0000b3a0, 0x0000b3c6, 0x0000b416,
-	0x0000b449, 0x0000b45f, 0x0000b4b7, 0x0000b51c,
-	0x0000b54b, 0x0000b563, 0x0000b590, 0x0000b5bf,
-	0x0000b5f5, 0x0000b62a, 0x0000b651, 0x0000b66f,
-	0x0000b6a3, 0x0000b6be, 0x0000b6ce, 0x0000b6ee,
-	0x0000b726, 0x0000b76b, 0x0000b784, 0x0000b7a5,
+	0x0000b167, 0x0000b1b1, 0x0000b1e5, 0x0000b206,
+	0x0000b233, 0x0000b272, 0x0000b2d2, 0x0000b309,
+	0x0000b32d, 0x0000b351, 0x0000b36f, 0x0000b391,
+	0x0000b3ce, 0x0000b3f4, 0x0000b444, 0x0000b477,
+	0x0000b48d, 0x0000b4e5, 0x0000b54a, 0x0000b579,
+	0x0000b591, 0x0000b5be, 0x0000b5ed, 0x0000b623,
+	0x0000b658, 0x0000b67f, 0x0000b69d, 0x0000b6d1,
+	0x0000b6ec, 0x0000b6fc, 0x0000b71c, 0x0000b754,
 	// Entry 4A0 - 4BF
-	0x0000b7d0, 0x0000b847, 0x0000b878, 0x0000b891,
-	0x0000b8f5, 0x0000b91c, 0x0000b93d, 0x0000b9c9,
-	0x0000ba22, 0x0000ba6d, 0x0000babc, 0x0000bad9,
-	0x0000bb26, 0x0000bb7e, 0x0000bba2, 0x0000bc09,
-	0x0000bc83, 0x0000bc9c, 0x0000bdc3, 0x0000bde3,
-	0x0000be30, 0x0000be57, 0x0000be9b, 0x0000beb0,
-	0x0000bef0, 0x0000bf30, 0x0000bf78, 0x0000bff3,
-	0x0000c040, 0x0000c071, 0x0000c0ab, 0x0000c0ca,
+	0x0000b799, 0x0000b7b2, 0x0000b7d3, 0x0000b7fe,
+	0x0000b875, 0x0000b8a6, 0x0000b8bf, 0x0000b923,
+	0x0000b94a, 0x0000b96b, 0x0000b9f7, 0x0000ba50,
+	0x0000ba9b, 0x0000baea, 0x0000bb07, 0x0000bb54,
+	0x0000bbac, 0x0000bbd0, 0x0000bc37, 0x0000bcb1,
+	0x0000bcca, 0x0000bdf1, 0x0000be11, 0x0000be5e,
+	0x0000be85, 0x0000bec9, 0x0000bede, 0x0000bf1e,
+	0x0000bf5e, 0x0000bfa6, 0x0000c021, 0x0000c06e,
 	// Entry 4C0 - 4DF
-	0x0000c0e8, 0x0000c105, 0x0000c13b, 0x0000c196,
-	0x0000c1b3, 0x0000c207, 0x0000c24b, 0x0000c2bc,
-	0x0000c2e9, 0x0000c303, 0x0000c325, 0x0000c361,
-	0x0000c38b, 0x0000c3c9, 0x0000c3da, 0x0000c3e6,
-	0x0000c3f7, 0x0000c418, 0x0000c44e, 0x0000c5b4,
-	0x0000c5be, 0x0000c5d3, 0x0000c5ed, 0x0000c609,
-	0x0000c621, 0x0000c637, 0x0000c649, 0x0000c661,
-	0x0000c696, 0x0000c6a8, 0x0000c6eb, 0x0000c742,
+	0x0000c09f, 0x0000c0d9, 0x0000c0f8, 0x0000c116,
+	0x0000c133, 0x0000c169, 0x0000c1c4, 0x0000c1e1,
+	0x0000c235, 0x0000c279, 0x0000c2ea, 0x0000c317,
+	0x0000c331, 0x0000c353, 0x0000c38f, 0x0000c3b9,
+	0x0000c3f7, 0x0000c408, 0x0000c414, 0x0000c425,
+	0x0000c446, 0x0000c47c, 0x0000c5e2, 0x0000c5ec,
+	0x0000c601, 0x0000c61b, 0x0000c637, 0x0000c64f,
+	0x0000c665, 0x0000c677, 0x0000c68f, 0x0000c6c4,
 	// Entry 4E0 - 4FF
-	0x0000c772, 0x0000c7a0, 0x0000c802, 0x0000c84d,
-	0x0000c85e, 0x0000c9a0, 0x0000c9ae, 0x0000c9c3,
-	0x0000c9d7, 0x0000c9ee, 0x0000ca0a, 0x0000ca28,
-	0x0000ca32, 0x0000ca38, 0x0000ca5c, 0x0000ca77,
-	0x0000ca98, 0x0000caab, 0x0000cabf, 0x0000cad3,
-	0x0000cb03, 0x0000cb5d, 0x0000cbbd, 0x0000cc38,
-	0x0000ccab, 0x0000cd03, 0x0000cd0c, 0x0000cd13,
-	0x0000cd21, 0x0000cd33, 0x0000cd3b, 0x0000cd46,
+	0x0000c6d6, 0x0000c719, 0x0000c770, 0x0000c7a0,
+	0x0000c7ce, 0x0000c830, 0x0000c87b, 0x0000c88c,
+	0x0000c9ce, 0x0000c9dc, 0x0000c9f1, 0x0000ca05,
+	0x0000ca1c, 0x0000ca38, 0x0000ca56, 0x0000ca60,
+	0x0000ca66, 0x0000ca8a, 0x0000caa5, 0x0000cac6,
+	0x0000cad9, 0x0000caed, 0x0000cb01, 0x0000cb31,
+	0x0000cb8b, 0x0000cbeb, 0x0000cc66, 0x0000ccd9,
+	0x0000cd31, 0x0000cd3a, 0x0000cd41, 0x0000cd4f,
 	// Entry 500 - 51F
-	0x0000cd7c, 0x0000cd80, 0x0000cd8f, 0x0000cdb4,
-	0x0000cdc0, 0x0000ce2d, 0x0000ce43, 0x0000ce4d,
-	0x0000ce6a, 0x0000ce7b, 0x0000ce84, 0x0000cea0,
-	0x0000ceb0, 0x0000cebf, 0x0000cecd, 0x0000cf39,
-	0x0000cf5a, 0x0000cf5f, 0x0000cf64, 0x0000cf74,
-	0x0000cf87, 0x0000cf9b, 0x0000cfbf, 0x0000cfea,
-	0x0000d060, 0x0000d0b2, 0x0000d0e6, 0x0000d128,
-	0x0000d164, 0x0000d168, 0x0000d193, 0x0000d199,
+	0x0000cd61, 0x0000cd69, 0x0000cd74, 0x0000cdaa,
+	0x0000cdae, 0x0000cdbd, 0x0000cde2, 0x0000cdee,
+	0x0000ce5b, 0x0000ce71, 0x0000ce7b, 0x0000ce98,
+	0x0000cea9, 0x0000ceb2, 0x0000cece, 0x0000cede,
+	0x0000ceed, 0x0000cefb, 0x0000cf67, 0x0000cf88,
+	0x0000cf8d, 0x0000cf92, 0x0000cfa2, 0x0000cfb5,
+	0x0000cfc9, 0x0000cfed, 0x0000d018, 0x0000d08e,
+	0x0000d0e0, 0x0000d114, 0x0000d156, 0x0000d192,
 	// Entry 520 - 53F
-	0x0000d1d6, 0x0000d207, 0x0000d25b, 0x0000d26e,
-	0x0000d27f, 0x0000d297, 0x0000d2c9, 0x0000d2e0,
-	0x0000d308, 0x0000d32b, 0x0000d343, 0x0000d36c,
-	0x0000d376, 0x0000d388, 0x0000d396, 0x0000d39e,
-	0x0000d3a8, 0x0000d3c8, 0x0000d3ff, 0x0000d474,
-	0x0000d4b5, 0x0000d4c5, 0x0000d534, 0x0000d55d,
-	0x0000d5c5, 0x0000d606, 0x0000d686, 0x0000d6fe,
-	0x0000d785, 0x0000d7ec, 0x0000d83c, 0x0000d8b9,
+	0x0000d196, 0x0000d1c1, 0x0000d1c7, 0x0000d204,
+	0x0000d235, 0x0000d289, 0x0000d29c, 0x0000d2ad,
+	0x0000d2c5, 0x0000d2f7, 0x0000d30e, 0x0000d336,
+	0x0000d359, 0x0000d371, 0x0000d39a, 0x0000d3a4,
+	0x0000d3b6, 0x0000d3c4, 0x0000d3cc, 0x0000d3d6,
+	0x0000d3f6, 0x0000d42d, 0x0000d4a2, 0x0000d4e3,
+	0x0000d4f3, 0x0000d562, 0x0000d58b, 0x0000d5f3,
+	0x0000d634, 0x0000d6b4, 0x0000d72c, 0x0000d7b3,
 	// Entry 540 - 55F
-	0x0000d90c, 0x0000d986, 0x0000d99c, 0x0000d9c6,
-	0x0000d9eb, 0x0000da0b, 0x0000da28, 0x0000da55,
-	0x0000da8a, 0x0000dab0, 0x0000dae0, 0x0000db07,
-	0x0000db21, 0x0000db5d, 0x0000dba6, 0x0000dbf8,
-	0x0000dc13, 0x0000dc8b, 0x0000dd1b, 0x0000dd6d,
-	0x0000de09, 0x0000de5a, 0x0000de9c, 0x0000dec6,
-	0x0000df25, 0x0000df44, 0x0000df7d, 0x0000dfb1,
-	0x0000dfe4, 0x0000e014, 0x0000e044, 0x0000e084,
+	0x0000d81a, 0x0000d86a, 0x0000d8e7, 0x0000d93a,
+	0x0000d9b4, 0x0000d9ca, 0x0000d9f4, 0x0000da19,
+	0x0000da39, 0x0000da56, 0x0000da83, 0x0000dab8,
+	0x0000dade, 0x0000db0e, 0x0000db35, 0x0000db4f,
+	0x0000db8b, 0x0000dbd4, 0x0000dc26, 0x0000dc41,
+	0x0000dc56, 0x0000dcce, 0x0000dd5e, 0x0000ddb0,
+	0x0000de4c, 0x0000de9d, 0x0000dedf, 0x0000df09,
+	0x0000df68, 0x0000df87, 0x0000dfc0, 0x0000dff4,
 	// Entry 560 - 57F
-	0x0000e0ad, 0x0000e0c7, 0x0000e0f0, 0x0000e121,
-	0x0000e163, 0x0000e19f, 0x0000e1b5, 0x0000e1da,
-	0x0000e1fe, 0x0000e235, 0x0000e24e, 0x0000e28a,
-	0x0000e2c7, 0x0000e2f0, 0x0000e309, 0x0000e329,
-	0x0000e353, 0x0000e37c, 0x0000e3a8, 0x0000e3d4,
-	0x0000e402, 0x0000e42c, 0x0000e454, 0x0000e47d,
-	0x0000e4ab, 0x0000e4c5, 0x0000e4e8, 0x0000e507,
-	0x0000e52c, 0x0000e53f, 0x0000e574, 0x0000e5a9,
+	0x0000e027, 0x0000e057, 0x0000e087, 0x0000e0c7,
+	0x0000e0f0, 0x0000e10a, 0x0000e133, 0x0000e164,
+	0x0000e1a6, 0x0000e1e2, 0x0000e1f8, 0x0000e21d,
+	0x0000e241, 0x0000e278, 0x0000e291, 0x0000e2cd,
+	0x0000e30a, 0x0000e333, 0x0000e34c, 0x0000e36c,
+	0x0000e396, 0x0000e3bf, 0x0000e3eb, 0x0000e417,
+	0x0000e445, 0x0000e46f, 0x0000e497, 0x0000e4c0,
+	0x0000e4ee, 0x0000e508, 0x0000e52b, 0x0000e54a,
 	// Entry 580 - 59F
-	0x0000e5e1, 0x0000e61c, 0x0000e63a, 0x0000e663,
-	0x0000e6a5, 0x0000e6d6, 0x0000e712, 0x0000e730,
-	0x0000e773, 0x0000e790, 0x0000e7d1, 0x0000e80a,
-	0x0000e82b, 0x0000e854, 0x0000e87d, 0x0000e893,
-	0x0000e8cb, 0x0000e8ed, 0x0000e932, 0x0000e95f,
-	0x0000e982, 0x0000e9a0, 0x0000e9e9, 0x0000ea38,
-	0x0000ea90, 0x0000eaad, 0x0000ead7, 0x0000eafc,
-	0x0000eb35, 0x0000eb54, 0x0000eb6b, 0x0000eb80,
+	0x0000e56f, 0x0000e582, 0x0000e5b7, 0x0000e5ec,
+	0x0000e624, 0x0000e65f, 0x0000e67d, 0x0000e6a6,
+	0x0000e6e8, 0x0000e719, 0x0000e755, 0x0000e773,
+	0x0000e7b6, 0x0000e7d3, 0x0000e814, 0x0000e84d,
+	0x0000e86e, 0x0000e897, 0x0000e8c0, 0x0000e8d6,
+	0x0000e90e, 0x0000e930, 0x0000e975, 0x0000e9a2,
+	0x0000e9c5, 0x0000e9e3, 0x0000ea2c, 0x0000ea7b,
+	0x0000ead3, 0x0000eaf0, 0x0000eb1a, 0x0000eb3f,
 	// Entry 5A0 - 5BF
-	0x0000ebaa, 0x0000ebcb, 0x0000ec32, 0x0000ec48,
-	0x0000ec65, 0x0000ec9d, 0x0000ecce, 0x0000ecfc,
-	0x0000ed32, 0x0000ed6f, 0x0000ee09, 0x0000ee38,
-	0x0000ee67, 0x0000ee9e, 0x0000eea7, 0x0000eeb7,
-	0x0000eec6, 0x0000eed0, 0x0000eee2, 0x0000eee9,
-	0x0000eeef, 0x0000eef7, 0x0000ef04, 0x0000ef14,
-	0x0000ef1a, 0x0000ef25, 0x0000ef2e, 0x0000ef3e,
-	0x0000ef4d, 0x0000ef53, 0x0000ef5e, 0x0000ef64,
+	0x0000eb78, 0x0000eb97, 0x0000ebae, 0x0000ebc3,
+	0x0000ebed, 0x0000ec0e, 0x0000ec75, 0x0000ec8b,
+	0x0000eca8, 0x0000ece0, 0x0000ed11, 0x0000ed3f,
+	0x0000ed75, 0x0000edb2, 0x0000ee4c, 0x0000ee7b,
+	0x0000eeaa, 0x0000eee1, 0x0000eeea, 0x0000eefa,
+	0x0000ef09, 0x0000ef13, 0x0000ef25, 0x0000ef2c,
+	0x0000ef32, 0x0000ef3a, 0x0000ef47, 0x0000ef57,
+	0x0000ef5d, 0x0000ef68, 0x0000ef71, 0x0000ef81,
 	// Entry 5C0 - 5DF
-	0x0000ef6e, 0x0000ef77, 0x0000ef7f, 0x0000ef8c,
-	0x0000ef95, 0x0000efa0, 0x0000efa9, 0x0000efb1,
-	0x0000efbc, 0x0000efc7, 0x0000efd6, 0x0000efe2,
-	0x0000eff1, 0x0000eff9, 0x0000effd, 0x0000f00c,
-	0x0000f01a, 0x0000f027, 0x0000f037, 0x0000f040,
-	0x0000f04a, 0x0000f053, 0x0000f06e, 0x0000f079,
-	0x0000f089, 0x0000f094, 0x0000f09f, 0x0000f0b1,
-	0x0000f0c6, 0x0000f0d0, 0x0000f0d3, 0x0000f0d6,
+	0x0000ef90, 0x0000ef96, 0x0000efa1, 0x0000efa7,
+	0x0000efb1, 0x0000efba, 0x0000efc2, 0x0000efcf,
+	0x0000efd8, 0x0000efe3, 0x0000efec, 0x0000eff4,
+	0x0000efff, 0x0000f00a, 0x0000f019, 0x0000f025,
+	0x0000f034, 0x0000f03c, 0x0000f040, 0x0000f04f,
+	0x0000f05d, 0x0000f06a, 0x0000f07a, 0x0000f083,
+	0x0000f08d, 0x0000f096, 0x0000f0b1, 0x0000f0bc,
+	0x0000f0cc, 0x0000f0d7, 0x0000f0e2, 0x0000f0f4,
 	// Entry 5E0 - 5FF
-	0x0000f0df, 0x0000f0e7, 0x0000f0f7, 0x0000f103,
-	0x0000f10d, 0x0000f11c, 0x0000f12a, 0x0000f133,
-	0x0000f141, 0x0000f14c, 0x0000f154, 0x0000f162,
-	0x0000f176, 0x0000f188, 0x0000f194, 0x0000f1a1,
-	0x0000f1a8, 0x0000f1ae, 0x0000f1b4, 0x0000f1c4,
-	0x0000f1d7, 0x0000f1e5, 0x0000f1f6, 0x0000f204,
-	0x0000f216, 0x0000f222, 0x0000f22c, 0x0000f239,
-	0x0000f249, 0x0000f250, 0x0000f270, 0x0000f292,
+	0x0000f109, 0x0000f113, 0x0000f116, 0x0000f119,
+	0x0000f122, 0x0000f12a, 0x0000f13a, 0x0000f146,
+	0x0000f150, 0x0000f15f, 0x0000f16d, 0x0000f176,
+	0x0000f184, 0x0000f18f, 0x0000f197, 0x0000f1a5,
+	0x0000f1b9, 0x0000f1cb, 0x0000f1d7, 0x0000f1e4,
+	0x0000f1eb, 0x0000f1f1, 0x0000f1f7, 0x0000f207,
+	0x0000f21a, 0x0000f228, 0x0000f239, 0x0000f247,
+	0x0000f259, 0x0000f265, 0x0000f26f, 0x0000f27c,
 	// Entry 600 - 61F
-	0x0000f2aa, 0x0000f2cf, 0x0000f2f0, 0x0000f32a,
-	0x0000f363, 0x0000f390, 0x0000f3b5, 0x0000f3e9,
-	0x0000f40d, 0x0000f42c, 0x0000f450, 0x0000f4aa,
-	0x0000f4b1, 0x0000f4bf, 0x0000f4f8, 0x0000f50e,
-	0x0000f543, 0x0000f587, 0x0000f5d8, 0x0000f5f9,
-	0x0000f61a, 0x0000f66b, 0x0000f6d7, 0x0000f6fb,
-	0x0000f71f, 0x0000f73a, 0x0000f748, 0x0000f78c,
-	0x0000f7b3, 0x0000f7da, 0x0000f7ee, 0x0000f816,
+	0x0000f28c, 0x0000f293, 0x0000f2b3, 0x0000f2d5,
+	0x0000f2ed, 0x0000f312, 0x0000f333, 0x0000f36d,
+	0x0000f3a6, 0x0000f3d3, 0x0000f3f8, 0x0000f42c,
+	0x0000f450, 0x0000f46f, 0x0000f493, 0x0000f4ed,
+	0x0000f4f4, 0x0000f502, 0x0000f53b, 0x0000f551,
+	0x0000f586, 0x0000f5ca, 0x0000f61b, 0x0000f63c,
+	0x0000f65d, 0x0000f6ae, 0x0000f71a, 0x0000f73e,
+	0x0000f762, 0x0000f77d, 0x0000f78b, 0x0000f7cf,
 	// Entry 620 - 63F
-	0x0000f82b, 0x0000f858, 0x0000f884, 0x0000f8a3,
-	0x0000f8d2, 0x0000f8ee, 0x0000f91f, 0x0000f969,
-	0x0000f97f, 0x0000f997, 0x0000f9f5, 0x0000fa1b,
-	0x0000fa6b, 0x0000fa83, 0x0000fa9e, 0x0000fadd,
-	0x0000fb07, 0x0000fb22, 0x0000fb47, 0x0000fb72,
-	0x0000fb9d, 0x0000fbb5, 0x0000fbca, 0x0000fbe7,
-	0x0000fbfc, 0x0000fc2d, 0x0000fc52, 0x0000fc85,
-	0x0000fce0, 0x0000fd0a, 0x0000fd55, 0x0000fd84,
+	0x0000f7f6, 0x0000f81d, 0x0000f831, 0x0000f859,
+	0x0000f86e, 0x0000f89b, 0x0000f8c7, 0x0000f8e6,
+	0x0000f915, 0x0000f931, 0x0000f962, 0x0000f9ac,
+	0x0000f9c2, 0x0000f9da, 0x0000fa38, 0x0000fa5e,
+	0x0000faae, 0x0000fac6, 0x0000fae1, 0x0000fb20,
+	0x0000fb4a, 0x0000fb65, 0x0000fb8a, 0x0000fbb5,
+	0x0000fbe0, 0x0000fbf8, 0x0000fc0d, 0x0000fc2a,
+	0x0000fc3f, 0x0000fc70, 0x0000fc95, 0x0000fcc8,
 	// Entry 640 - 65F
-	0x0000fd94, 0x0000fda5, 0x0000fda9, 0x0000fdb1,
-	0x0000fdba, 0x0000fdca, 0x0000fde2, 0x0000fe05,
-	0x0000fe2d, 0x0000fe8b, 0x0000fe9e, 0x0000fea1,
-	0x0000fed7, 0x0000ff01, 0x0000ff1c,
-} // Size: 6484 bytes
+	0x0000fd23, 0x0000fd4d, 0x0000fd98, 0x0000fdc7,
+	0x0000fdd7, 0x0000fde8, 0x0000fdec, 0x0000fdf4,
+	0x0000fdfd, 0x0000fe0d, 0x0000fe25, 0x0000fe48,
+	0x0000fe70, 0x0000fece, 0x0000fee1, 0x0000fee4,
+	0x0000ff1a, 0x0000ff44, 0x0000ff5f,
+} // Size: 6500 bytes
 
-const deData string = "" + // Size: 65308 bytes
+const deData string = "" + // Size: 65375 bytes
 	"\x02Passphrase ändern\x02Passphrase setzen\x02Nach jedem Neustart bleibt" +
 	" die App gesperrt, bis jemand die Passphrase unter %[1]s eingibt. Ohne d" +
 	"ie Passphrase sind alle Dateien verloren.\x02Passphrase geändert.\x02Pas" +
@@ -2360,727 +2365,728 @@ const deData string = "" + // Size: 65308 bytes
 	"\x02«%[1]s» widerrufen? Der MCP-Client verliert sofort den Zugriff.\x02M" +
 	"CP-Zugangsdaten\x02Space erstellen\x02Spaces durchsuchen\x02Einstellunge" +
 	"n\x02Freiwillig\x02Erforderlich\x02Mit einem Passkey anmelden\x02Backup " +
-	"und Löschung\x02Organisation\x02Endgültiges Löschen\x02Erlaubt\x02Benutz" +
-	"er können Dateien im Papierkorb ihrer Spaces endgültig löschen.\x02Endgü" +
-	"ltiges Löschen deaktivieren\x02Nicht erlaubt\x02Gelöschte Dateien bleibe" +
-	"n im Papierkorb und können jederzeit wiederhergestellt werden.\x02Endgül" +
-	"tiges Löschen aktivieren\x02Endgültiges Löschen aktivieren? Danach könne" +
-	"n alle Benutzer Dateien im Papierkorb ihrer Spaces endgültig löschen." +
-	"\x02Papierkorb\x02Abonnement\x02Plan\x02Passkey-Pflicht aktivieren\x02Pa" +
-	"sskey-Pflicht deaktivieren\x02Single Sign-on (SSO)\x02OpenID Connect\x02" +
-	"Redirect-URI\x02Nicht eingerichtet\x02SSO einrichten\x02Issuer\x02Anmeld" +
-	"eseite\x02Benutzer können ein Passwort verwenden, bis sie sich zum erste" +
-	"n Mal mit SSO anmelden. Eigentümer können immer eines verwenden.\x02Verb" +
-	"indung testen\x02Benutzer können sich mit SSO anmelden, sobald du die Ve" +
-	"rbindung erfolgreich getestet hast.\x02SSO ist weiterhin vorgeschrieben." +
-	" Nur Eigentümer können sich anmelden, bis du die Verbindung erfolgreich " +
-	"getestet hast.\x02Verbindung testen\x02SSO vorschreiben\x02Registriere z" +
-	"uerst einen Passkey für dein Konto. Du brauchst ihn zum Anmelden, falls " +
-	"der Identitätsanbieter ausfällt.\x02Neue Benutzer\x02Von Eigentümern ers" +
-	"tellt\x02Du kannst Benutzer automatisch erstellen lassen, wenn sie sich " +
-	"zum ersten Mal mit SSO anmelden.\x02Du kannst Benutzer automatisch erste" +
-	"llen lassen, wenn sie sich zum ersten Mal mit SSO anmelden. Jeder Benutz" +
-	"er wird beim Preis deines Plans mitgerechnet.\x02Benutzer automatisch er" +
-	"stellen\x02Automatisch erstellt\x02Benutzer mit der E-Mail-Domain %[1]s " +
-	"werden erstellt, wenn sie sich auf der Anmeldeseite deiner Organisation " +
-	"zum ersten Mal mit SSO anmelden. Du erhältst eine E-Mail und weist sie S" +
-	"paces zu. Gelöschte Benutzer werden nicht erneut erstellt.\x02Ausschalte" +
-	"n\x02Austretende Benutzer\x02Auch in SimpleDMS löschen\x02Wenn du einen " +
-	"Benutzer beim Identitätsanbieter deaktivierst, wird er hier nicht gelösc" +
-	"ht. Bis du ihn löschst, kann er bis zu 1 Stunde angemeldet bleiben, oder" +
-	" 12 Stunden, falls der Identitätsanbieter nicht erreichbar ist. Seine MC" +
-	"P- und WebDAV-Zugangsdaten funktionieren bis zu %[1]d Tage. Eigentümer u" +
-	"nd Benutzer, die noch ein Passwort verwenden können, behalten den Zugrif" +
-	"f, bis du sie löschst.\x02Benutzer verwalten\x02Nicht getestet\x02SSO fr" +
-	"eiwillig machen\x02Organisation löschen\x02Organisation «%[1]s» löschen?" +
-	" Alle ihre Spaces und Dateien gehen verloren und alle Konten, die ihr ge" +
-	"hören, werden global gelöscht. Lade zuerst ein Backup herunter, falls du" +
-	" die Dateien noch brauchst.\x02Backup herunterladen\x02Nutzung\x02Verble" +
-	"ibender Speicher\x02Uploads sind nicht möglich. Bitte einen Eigentümer d" +
-	"er Organisation um mehr Speicher.\x02Uploads sind nicht möglich. Lösche " +
-	"Dateien endgültig oder ändere den Plan.\x02Speicher\x02Belegter Speicher" +
-	"\x02Speicherkontingent\x02Organisation umbenennen\x02Organisation in «%[" +
-	"1]s» umbenannt.\x02MCP-Zugangsdaten widerrufen.\x02Du darfst diese Zugan" +
-	"gsdaten nicht widerrufen.\x02WebDAV-Zugangsdaten widerrufen.\x02SSO-Verb" +
-	"indung\x02SSO benötigt eine öffentliche Adresse. Bitte deinen Administra" +
-	"tor, SIMPLEDMS_PUBLIC_ORIGIN zu setzen.\x02Um SSO einzurichten oder den " +
-	"Aussteller oder die Client-ID zu ändern, bitte deinen Administrator, SIM" +
-	"PLEDMS_SSO_LICENSE auf einen gültigen Lizenzschlüssel zu setzen.\x02%[1]" +
-	"s\x02Bitte gib eine gültige Issuer-URL ein, die mit https:// beginnt." +
-	"\x02Die SSO-Verbindung der Organisation «%[1]s» wurde von %[2]s gespeich" +
-	"ert. Der Identitätsanbieter ist %[3]s.\x02SSO-Verbindung gespeichert." +
-	"\x02Dateien können jetzt endgültig gelöscht werden.\x02Dateien können ni" +
-	"cht mehr endgültig gelöscht werden.\x02Bitte gib E-Mail-Domains wie exam" +
-	"ple.com ein, getrennt durch Kommas.\x02Benutzer werden nicht mehr automa" +
-	"tisch erstellt.\x02Benutzer werden jetzt bei der ersten Anmeldung mit SS" +
-	"O erstellt.\x02Du musst Admin sein, um auf Systemeinstellungen zuzugreif" +
-	"en.\x02Systemeinstellungen\x02Du musst Admin sein, um den Systemstatus a" +
-	"ufzurufen.\x02Systemstatus\x02Erneut prüfen\x02Bestätigen\x02SSO für die" +
-	"se Organisation vorschreiben? Benutzer können sich nicht mehr mit einem " +
-	"Passwort anmelden und andere Sessions ohne SSO werden beendet. MCP- und " +
-	"WebDAV-Zugangsdaten von Benutzern, die sich in den letzten %[1]d Tagen n" +
-	"icht mit SSO angemeldet haben, funktionieren erst wieder, wenn sie das t" +
-	"un. Eigentümer können weiterhin einen Passkey verwenden und behalten ihr" +
-	"e Zugangsdaten.\x02SSO für diese Organisation freiwillig machen? Benutze" +
-	"r, die sich noch nie mit SSO angemeldet haben, können wieder ein Passwor" +
-	"t verwenden.\x02Bitte teste zuerst die SSO-Verbindung.\x02Bitte registri" +
-	"ere zuerst einen Passkey für dein Konto. Du brauchst ihn zum Anmelden, f" +
-	"alls der Identitätsanbieter ausfällt.\x02SSO ist für die Organisation «%" +
-	"[1]s» jetzt freiwillig. Die Änderung wurde von %[2]s vorgenommen.\x02SSO" +
-	" ist für die Organisation «%[1]s» jetzt vorgeschrieben. Die Änderung wur" +
-	"de von %[2]s vorgenommen.\x02SSO ist jetzt vorgeschrieben. Andere Sessio" +
-	"ns ohne SSO wurden beendet.\x02SSO ist jetzt freiwillig.\x02Passkey-Pfli" +
-	"cht\x02Passkey-Pflicht für diese Organisation aktivieren? Mitglieder bra" +
-	"uchen dann einen Passkey, um weiterzuarbeiten, und andere Sessions ohne " +
-	"SSO werden beendet.\x02Passkey-Pflicht für diese Organisation deaktivier" +
-	"en? Mitglieder können dann wieder Passwörter nutzen, falls erlaubt.\x02D" +
-	"u musst angemeldet sein, um Organisationen zu verwalten.\x02Organisation" +
-	" nicht gefunden.\x02Nur Eigentümer können die Passkey-Pflicht ändern." +
-	"\x02Bitte registriere zuerst einen Passkey für dein Konto.\x02Passkey-Pf" +
-	"licht für die Organisation aktiviert.\x02Passkey-Pflicht für die Organis" +
-	"ation deaktiviert.\x02WebDAV-Zugangsdaten filtern\x02Noch keine WebDAV-Z" +
-	"ugangsdaten.\x02Erstelle Zugangsdaten für ein Gerät, um Dateien per WebD" +
-	"AV hochzuladen oder zu lesen.\x02WebDAV-URL kopieren\x02WebDAV-URL wurde" +
-	" in die Zwischenablage kopiert.\x02WebDAV-URL konnte nicht kopiert werde" +
-	"n.\x02Benutzername: %[1]s · Erstellt: %[2]s\x02Benutzername: %[1]s · Zul" +
-	"etzt verwendet: %[2]s\x02Benutzername: %[1]s · Widerrufen: %[2]s\x02«%[1" +
-	"]s» widerrufen? Das Gerät verliert sofort den Zugriff.\x02WebDAV-Zugangs" +
-	"daten\x02Feldattribut hinzufügen\x02Attribut hinzugefügt.\x02Dieses Attr" +
-	"ibut löschen? Bei Dateien erfasste Werte bleiben erhalten.\x02Tag-Gruppe" +
-	"n-Attribut hinzufügen\x02namensgebend\x02Dokumenttyp «%[1]s» löschen?" +
-	"\x02Dokumenttyp «%[1]s» löschen? Er wird von allen Dateien entfernt, die" +
-	" ihn verwenden (%[2]d). Ihre Tags und Feldwerte bleiben erhalten.\x02Att" +
-	"ribut «%[1]s» erstellt.\x02Keine weiteren Tag-Gruppen verfügbar.\x02Doku" +
-	"menttyp erstellen\x02Dokumenttyp erstellt.\x02Attribut gelöscht.\x02Doku" +
-	"menttyp gelöscht.\x02Details schliessen\x02Dokumenttypen\x02Aus der Bibl" +
-	"iothek importieren\x02Feldattribut bearbeiten\x02Attribut aktualisiert." +
-	"\x02Tag-Attribut bearbeiten\x02Attribut «%[1]s» aktualisiert.\x02Dokumen" +
-	"ttypen importiert.\x02Importieren\x02Der Import ist nur für Spaces ohne " +
-	"Dokumenttypen, Tags und Felder verfügbar.\x02Noch keine Dokumenttypen in" +
-	" der Bibliothek verfügbar.\x02Wähle Dokumenttypen zum Importieren:\x02ID" +
-	" konnte nicht in eine Ganzzahl umgewandelt werden.\x02Dokumenttyp umbene" +
-	"nnen\x02Dokumenttyp umbenannt zu «%[1]s».\x02Für Ordner ist keine Vorsch" +
-	"au verfügbar.\x02Die Vorschau der Originalquelle ist nur für HTML-Dateie" +
-	"n verfügbar.\x02Keine neuen Dateien gefunden.\x02Dateien hochgeladen." +
-	"\x02In eine andere Inbox verschieben\x02Metadaten neu laden\x02Aus der I" +
-	"nbox löschen\x02Diese Datei löschen? Du kannst sie aus dem Papierkorb wi" +
-	"ederherstellen.\x02Als erledigt markieren\x02Texterkennung (OCR) ist für" +
-	" Dateien über %[1]d MiB nicht möglich. Die Vorschläge basieren nur auf d" +
-	"em Dateinamen.\x02Texterkennung (OCR) ist noch nicht bereit, Vorschläge " +
-	"basieren nur auf dem Dateinamen.\x02Ziel manuell auswählen\x02Vorschläge" +
-	" basierend auf dem Dateinamen\x02Ungültiger Quellenfilter.\x02In «Inbox»" +
-	" suchen\x02Nach Quelle filtern\x02Datei ist nicht in der Inbox.\x02Keine" +
-	" passenden Ordner.\x02Datei «%[1]s» als erledigt markiert.\x02In die Inb" +
-	"ox von «%[1]s» verschoben.\x02Keine andere Inbox verfügbar. Du musst Mit" +
-	"glied eines anderen Space sein, oder dessen Inbox muss Übertragungen ann" +
-	"ehmen.\x02Inbox auswählen\x02Ziel-Inbox\x02Zur Auswahl stehen andere Spa" +
-	"ces dieser Organisation, in denen du Mitglied bist oder deren Inbox Über" +
-	"tragungen annimmt.\x02Nachricht (optional)\x02Deine Nachricht wird als N" +
-	"otiz mit deinem Namen gespeichert.\x02Beim Verschieben werden Dokumentty" +
-	"p, Tags und Felder entfernt. Versionen und Notizen bleiben erhalten.\x02" +
-	"Wenn du den Ziel-Space nicht öffnen kannst, verlierst du nach dem Versch" +
-	"ieben den Zugriff auf diese Datei.\x02Benutzer einem Space zuweisen\x02Z" +
-	"uweisen\x02Benutzer dem Space zugewiesen.\x02Kein Space ausgewählt. Bitt" +
-	"e wähle zuerst einen Space aus.\x02Du darfst Benutzer nicht Spaces zuwei" +
-	"sen, weil du nicht der Eigentümer bist.\x02Alle Benutzer der Organisatio" +
-	"n sind bereits zugewiesen.\x02Eigentümer der Organisation können Benutze" +
-	"r erstellen.\x02Benutzer\x02Benutzer zuweisen\x02Benutzer ist diesem Spa" +
-	"ce bereits zugewiesen.\x02Du kannst dich nicht selbst aus einem Space en" +
-	"tfernen.\x02Benutzer aus Space entfernen\x02Entfernen\x02Du darfst keine" +
-	" Benutzer aus Spaces entfernen, weil du nicht der Eigentümer bist.\x02Be" +
-	"nutzer aus dem Space entfernt.\x02«%[1]s» aus diesem Space entfernen?" +
-	"\x02%[1]s · %[2]s\x02Noch keine Benutzer zugewiesen.\x02Tag oder Gruppe " +
-	"erstellen\x02Tag «%[1]s» löschen? Er wird von allen Dateien entfernt." +
-	"\x02Tag-Gruppe «%[1]s» mit allen ihren Tags löschen? Sie werden von alle" +
-	"n Dateien entfernt.\x02Tags zuweisen\x02In Gruppe verschieben\x02Gruppe," +
-	" %[1]d Tag\x02Gruppe, %[1]d Tags\x02Super-Tag\x02Tag-Gruppen-ID ist erfo" +
-	"rderlich.\x02Tag ist keine Gruppe.\x02Benutzer erstellen\x02Du darfst ke" +
-	"ine Benutzer erstellen. Keine Organisation ausgewählt.\x02Du darfst kein" +
-	"e Benutzer erstellen, weil du nicht der Eigentümer bist.\x02Benutzer ers" +
-	"tellt. Der Link zur Anmeldung mit SSO wurde per E-Mail gesendet. Eigentü" +
-	"mer haben ohne weitere Einrichtung Zugriff auf alle Spaces.\x02Benutzer " +
-	"erstellt. Der Link zur Anmeldung mit SSO wurde per E-Mail gesendet. Weis" +
-	"e den Benutzer als Nächstes einem Space zu.\x02Benutzer erstellt. Das Pa" +
-	"sswort wurde per E-Mail gesendet. Eigentümer können ohne weitere Einrich" +
-	"tung auf alle Spaces zugreifen.\x02Benutzer erstellt. Das Passwort wurde" +
-	" per E-Mail gesendet. Weise den Benutzer als Nächstes einem Space zu." +
-	"\x02Du darfst keine Benutzer löschen. Keine Organisation ausgewählt.\x02" +
-	"Du darfst keine Benutzer löschen, weil du nicht der Eigentümer bist.\x02" +
-	"Benutzer aus der Organisation entfernt und Konto global gelöscht.\x02Ben" +
-	"utzer aus der Organisation entfernt.\x02Benutzer bearbeiten\x02Wenn jema" +
-	"nd austritt, lösche die Person auch hier. Sie beim Identitätsanbieter zu" +
-	" deaktivieren, reicht nicht.\x02SSO-Verknüpfung zurücksetzen\x02SSO-Verk" +
-	"nüpfung dieses Benutzers zurücksetzen? Der Benutzer wird abgemeldet und " +
-	"bei der nächsten Anmeldung mit SSO anhand der E-Mail-Adresse verknüpft. " +
-	"Falls SSO nicht vorgeschrieben ist, funktionieren Passwort und Zugangsda" +
-	"ten des Benutzers bis dahin.\x02Benutzer nicht gefunden.\x02Dieser Benut" +
-	"zer hat keine SSO-Verknüpfung.\x02SSO-Verknüpfung zurückgesetzt. Der Ben" +
-	"utzer wird bei der nächsten Anmeldung mit SSO neu verknüpft.\x02«%[1]s» " +
-	"aus der Organisation entfernen?\x02«%[1]s» aus der Organisation entferne" +
-	"n und das Konto global löschen?\x02Konto einer anderen Organisation\x02D" +
-	"ateien werden hochgeladen, bitte warte einen Moment.\x02Du kannst einen " +
-	"Space auswählen, sobald der Upload abgeschlossen ist. Falls nichts passi" +
-	"ert, öffne die Dateien erneut.\x02Die Dateien sind nicht mehr verfügbar." +
-	"\x02Dateien werden %[1]d Minuten aufbewahrt, bis du einen Space auswähls" +
-	"t. Bitte öffne oder teile sie erneut.\x02Erstelle einen Space oder bitte" +
-	" einen Eigentümer deiner Organisation, dich einem zuzuweisen. Öffne oder" +
-	" teile die Dateien danach erneut.\x02Wähle innert %[1]d Minuten einen Sp" +
-	"ace aus.\x02Space auswählen\x02Verarbeitung der geteilten Dateien fehlge" +
-	"schlagen.\x02Dateien hochgeladen, bitte wähle einen Space aus.\x02Du kan" +
-	"nst höchstens %[1]d Dateien auf einmal teilen.\x02Die Dateien sind zusam" +
-	"men grösser als %[1]s.\x02Fehlerhafter Upload-Inhalt.\x02Datei hochgelad" +
-	"en, bitte wähle einen Space aus.\x02Ungültige OpenCloud-Berechtigungs-ID" +
-	".\x02Ungültiger öffentlicher OpenCloud-Link.\x02Datei von URL importiere" +
-	"n\x02Eine aus OpenCloud geteilte Datei ist bereit zum Importieren.\x02He" +
-	"runterladen und fortfahren\x02Datei importieren\x02Feld erstellen\x02Fel" +
-	"d «%[1]s» erstellt.\x02Feld gelöscht.\x02Feld bearbeiten\x02Feld aktuali" +
-	"siert.\x02Feld «%[1]s» löschen?\x02Feld «%[1]s» löschen? Sein Wert wird " +
-	"von allen Dateien entfernt, die es verwenden (%[2]d). Das kann nicht rüc" +
-	"kgängig gemacht werden.\x02Space «%[1]s» erstellt.\x02Space nicht gefund" +
-	"en.\x02Space gelöscht.\x02Space bearbeiten\x02Privat\x02Standard\x02Ein " +
-	"Eigentümer deiner Organisation muss dich einem Space zuweisen.\x02Spaces" +
-	"\x02%[1]s (%[2]s)\x02aktiv\x02Erstelle deinen ersten Space\x02Ein Space " +
-	"hält die Dokumente eines Bereichs zusammen, zum Beispiel deiner Firma, e" +
-	"iner Abteilung oder deiner privaten Dokumente. Wähle einen vorgeschlagen" +
-	"en Namen oder gib einen eigenen ein.\x02Space «%[1]s» löschen? Auf seine" +
-	" Dokumente kann danach nicht mehr zugegriffen werden.\x02Die angefordert" +
-	"e Seite konnte nicht geladen werden.\x02«%[1]s» zugewiesen.\x02Tag erste" +
-	"llen und zuweisen\x02Tag-Gruppe «%[1]s» erstellt.\x02«%[1]s» erstellt un" +
-	"d zugewiesen.\x02Tag «%[1]s» erstellt.\x02«%[1]s» gelöscht.\x02Gruppe, %" +
-	"[1]d Tags, %[2]d ausgewählt\x02Gruppe, %[1]d Tag, %[2]d ausgewählt\x02Zu" +
-	"sammengesetzt aus %[1]s\x02Zugewiesene Tags anzeigen\x02Gruppe erstellen" +
-	"\x02Tags von «%[1]s»\x02Tag bearbeiten\x02«%[1]s» aktualisiert.\x02Layou" +
-	"t wird nicht unterstützt.\x02Zugewiesene Tags bearbeiten\x02Gruppe «%[1]" +
-	"s»\x02Tag in Gruppe verschieben\x02Aus der Gruppe entfernt.\x02In Gruppe" +
-	" «%[1]s» verschoben.\x02Aus Gruppe entfernen\x02Tag «%[1]s» vollständig " +
-	"löschen? Er wird von allen Dateien entfernt, nicht nur von dieser.\x02Zu" +
-	"weisung von «%[1]s» aufgehoben.\x02«%[1]s» endgültig gelöscht.\x02«%[1]s" +
-	"» endgültig löschen? Alle Versionen, Tags, Feldwerte und Notizen werden" +
-	" ebenfalls gelöscht. Das kann nicht rückgängig gemacht werden.\x02Papier" +
-	"korb geleert.\x02Geändert am\x02Keine Tags zugewiesen.\x02Ordner können " +
-	"nicht wiederhergestellt werden.\x02Datei ist nicht gelöscht.\x02Der ursp" +
-	"rüngliche übergeordnete Ordner fehlt. In die Inbox wiederhergestellt." +
-	"\x02«%[1]s» in der Inbox wiederhergestellt.\x02«%[1]s» wiederhergestellt" +
-	".\x02«%[1]s» in «%[2]s» wiederhergestellt.\x02Wiederherstellen\x02Endgül" +
-	"tig löschen\x02Deine Organisation erlaubt das endgültige Löschen von Dat" +
-	"eien nicht.\x02Die Datei ist nicht mehr im Papierkorb.\x02Papierkorb ist" +
-	" leer.\x02Gelöscht: %[1]s von %[2]s\x02Papierkorb leeren\x02Alle Dateien" +
-	" im Papierkorb dieses Space (%[1]d) endgültig löschen? Das kann nicht rü" +
-	"ckgängig gemacht werden.\x02Dateivorschau ist für Ordner nicht verfügbar" +
-	".\x02Web-Upload\x02Öffnen mit\x02URL-Import\x02WebDAV\x02Systemextraktio" +
-	"n\x02«%[1]s» ist erforderlich.\x02Bitte gib eine gültige E-Mail-Adresse " +
-	"ein.\x02«%[1]s» muss mindestens %[2]s sein.\x02«%[1]s» darf höchstens %[" +
-	"2]s Zeichen haben.\x02«%[1]s» darf höchstens %[2]s sein.\x02«%[1]s» ist " +
-	"ungültig.\x02Upload ist zu gross.\x02Datei kann nicht geparst werden." +
-	"\x02Das Formular ist zu gross.\x02Formular kann nicht geparst werden." +
-	"\x02Formular kann nicht dekodiert werden.\x02Formular kann nicht validie" +
-	"rt werden.\x02Aktuelle URL kann nicht geparst werden.\x02URL-Abfrage kan" +
-	"n nicht dekodiert werden.\x02Nur Eigentümer der Organisation können Spac" +
-	"es, Benutzer und Einstellungen verwalten.\x02Nicht möglich, die Datei is" +
-	"t grösser als %[1]d MiB\x02Fehlgeschlagen\x02Ausstehend\x02Du hast keine" +
-	" Berechtigung, auf diese Organisation zuzugreifen.\x02Du hast keine Bere" +
-	"chtigung, auf diesen Space zuzugreifen.\x02Space-Kontext nicht gefunden." +
-	"\x02Der Zugriff konnte nicht überprüft werden.\x02Organisationsdatenbank" +
-	" nicht gefunden.\x02Transaktion konnte nicht gestartet werden.\x02Datei " +
-	"konnte nicht gespeichert werden.\x02Die Daten konnten nicht gelesen werd" +
-	"en.\x02Es wurden keine Backup-Codes zurückgegeben.\x02Die Backup-Codes w" +
-	"urden neu generiert.\x02Backup-Codes konnten nicht neu generiert werden." +
-	"\x02Dialog schliessen\x02Schliessen\x02«%[1]s» herunterladen\x02Maximale" +
-	" Dateigrösse: %[1]s.\x02Vorschlag\x02optional\x02erforderlich\x02Aktione" +
-	"n\x02Bestätige beim Fortfahren mit deinem Passkey.\x02Stattdessen einen " +
-	"Backup-Code verwenden\x02Backup-Code\x02Diese Organisation befindet sich" +
-	" im Wartungsmodus. Einige Funktionen sind möglicherweise nicht verfügbar" +
-	". Bitte wende dich an deinen Administrator.\x02Anwendungspassphrase\x02A" +
-	"pp entsperren\x02Passphrase ist erforderlich.\x02Ungültige Passphrase." +
-	"\x02Ein Fehler ist aufgetreten. Bitte versuche es erneut.\x02Zu viele En" +
-	"tsperrversuche. Bitte versuche es in einer Minute erneut.\x02Anwendung e" +
-	"ntsperrt. Start wird fortgesetzt.\x02Hauptmenü\x02Gib diesem Passkey ein" +
-	"en optionalen Namen, damit du ihn später wiedererkennst.\x02Nach der Reg" +
-	"istrierung werden neue druckbare Backup-Codes einmal angezeigt. Speicher" +
-	"e sie, bevor du schliesst. Deine bisherigen Backup-Codes funktionieren d" +
-	"ann nicht mehr.\x02Nach der Registrierung werden druckbare Backup-Codes " +
-	"einmal angezeigt. Speichere sie, bevor du schliesst.\x02Nach der Einrich" +
-	"tung ist die Passwort-Anmeldung für dieses Konto deaktiviert. Verwende s" +
-	"tattdessen Passkeys und Backup-Codes.\x02Passkey-Name (optional)\x02Lädt" +
-	"…\x02Wichtig: Diese Backup-Codes werden nur einmal angezeigt. Speicher" +
-	"e, drucke oder lade sie jetzt herunter, bevor du diesen Dialog schliesst" +
-	".\x02Wenn du diese Codes und deinen Passkey verlierst, ist eine Kontowie" +
-	"derherstellung möglicherweise nicht mehr möglich.\x02SimpleDMS Backup-Co" +
-	"des\x02Erstellt\x02Bewahre diese Backup-Codes an einem sicheren Ort auf." +
-	"\x02Diese Codes werden nur einmal angezeigt.\x02Codes\x02Druckdialog wur" +
-	"de geöffnet.\x02Die Backup-Codes wurden in die Zwischenablage kopiert." +
-	"\x02Backup-Codes konnten nicht automatisch kopiert werden.\x02Die Backup" +
-	"-Codes wurden heruntergeladen.\x02Codes drucken\x02Codes kopieren\x02Ver" +
-	"rechnung per Rechnung akzeptieren\x02Übertragungen in die Inbox zulassen" +
-	"\x02Aktiver Tab\x02Mich als Space-Eigentümer hinzufügen\x02Zur Inbox hin" +
-	"zufügen\x02Admin\x02Österreich\x02Belgien\x02Text\x02Integrierte Spalte" +
-	"\x02Bulgarien\x02Dateien lesen\x02Inbox lesen\x02In Inbox hochladen\x02C" +
-	"heckbox\x02Bereinigung ausstehend\x02Client Secret\x02Neue Passphrase be" +
-	"stätigen\x02Passwort bestätigen\x02Warnung bestätigen\x02Erstelltes Ziel" +
-	"\x02Statuswerte der Zugangsdaten\x02Kroatien\x02Aktuelles oder temporäre" +
-	"s Passwort\x02Aktuelle Passphrase\x02Zypern\x02Tschechien\x02Archiv nach" +
-	" dem Entpacken löschen\x02Dänemark\x02Beschreibung\x02Ziel\x02E-Mail\x02" +
-	"E-Mail-Domains\x02Englisch\x02Estland\x02Feld\x02Datei\x02Dateityp\x02Fi" +
-	"nnland\x02Vorname\x02Ordnername\x02Frankreich\x02Französisch\x02Deutsch" +
-	"\x02Deutschland\x02Griechenland\x02Gruppe\x02Ungarn\x02Island\x02Irland" +
-	"\x02Ist Markdown\x02Wert im Dateinamen verwenden\x02Ist unbegrenzt\x02It" +
-	"alienisch\x02Italien\x02Bezeichnung\x02Sprache\x02Nachname\x02Lettland" +
-	"\x02Layout\x02Bibliothek-Vorlagenschlüssel\x02Liechtenstein\x02Litauen" +
-	"\x02Lokal\x02Luxemburg\x02MCP\x02Malta\x02Maximale Upload-Grösse MiB\x02" +
-	"Nachricht\x02Geld\x02Niederlande\x02Neuer Ordnername\x02Neuer Name\x02Ne" +
-	"ue Passphrase\x02Neues Passwort\x02Norwegen\x02Zahl\x02Nur zugewiesen" +
-	"\x02Aktion\x02Operator\x02Sonstiges\x02Eigentümer\x02Öffnen mit\x02Passw" +
-	"ort\x02Polen\x02Portugal\x02Vorschau-Tab\x02Pro\x02In Verarbeitung\x02Pu" +
-	"sh-URL\x02Bereit\x02Rolle\x02Rumänien\x02S3\x02Suchanfrage\x02Secret-Län" +
-	"ge\x02Verlauf anzeigen\x02Tags anzeigen\x02Einfach\x02Slowakei\x02Slowen" +
-	"ien\x02Spanien\x02Newsletter abonnieren\x02Super\x02Supporter\x02Schwede" +
-	"n\x02Schweiz\x02Tag\x02Vorlagenschlüssel\x02Temporäre Session\x02Text" +
-	"\x02Testphase\x02URL\x02URL-Import\x02Einheit\x02Unbekannt\x02Upload-Tok" +
-	"en\x02Wird hochgeladen\x02Benutzer\x02Wert\x02Wertende\x02Wertbeginn\x02" +
-	"Versionsnummer\x02Ansichtsmodus\x02WebDAV\x02Weboberfläche\x02Eigenschaf" +
-	"ten\x02Grössen\x02Registrieren\x02Registrierung\x02Kostenlose 30-Tage-Te" +
-	"stphase, keine Kreditkarte erforderlich.\x02Organisationsname\x02Persönl" +
-	"ich\x02Land\x02Nutzungsbedingungen akzeptieren\x02Datenschutzerklärung a" +
-	"kzeptieren\x02Registrierung erfolgreich, bitte überprüfe deine E-Mails f" +
-	"ür dein Passwort.\x02Bitte akzeptiere die Nutzungsbedingungen und die D" +
-	"atenschutzerklärung.\x02Bitte gib bei Registrierungen ausserhalb der Sch" +
-	"weiz den Namen einer Organisation an. Privatpersonen können sich nur aus" +
-	" der Schweiz registrieren.\x02Zu viele Registrierungsversuche. Bitte ver" +
-	"suche es in einer Stunde erneut.\x02Die Registrierung ist deaktiviert." +
-	"\x02Die Registrierung ist vorübergehend nicht verfügbar.\x02Organisation" +
-	" gelöscht.\x02%[1]s (%[2]d)\x02%[1]s, gelöscht am %[2]s\x02Für diese Org" +
-	"anisation läuft gerade ein Backup, eine Dateiprüfung oder das endgültige" +
-	" Löschen. Bitte versuche es später erneut.\x02Tatsächliche Grösse %[1]s" +
-	"\x02Alle Organisationen\x02Ein Eigentümer muss die SSO-Verbindung entfer" +
-	"nen, bevor du diese Organisation zurück in die Testphase versetzen kanns" +
-	"t.\x02Eine Organisation kann erst 30 Tage nach dem Löschen endgültig gel" +
-	"öscht werden.\x02Ein Konto mit der E-Mail-Adresse %[1]s existiert berei" +
-	"ts.\x02Die automatische Wiederherstellung braucht ein temporäres Objekt " +
-	"im Speicher dieser Organisation.\x02Zurück zu den Organisationen\x02Die " +
-	"E-Mail-Adresse eines Kontos fehlt im Backup.\x02Ein Dateiinhalt im Backu" +
-	"p passt nicht zur gespeicherten Datei.\x02Der Inhalt einer gespeicherten" +
-	" Datei fehlt im Backup.\x02Das Backup enthält einen ungültigen Eintrag." +
-	"\x02Das Backup enthält einen ungültigen Speicherdateinamen.\x02Das Backu" +
-	"p enthält doppelte Einträge.\x02Der Backup-Eintrag %[1]s ist ungültig." +
-	"\x02Der Backup-Eintrag %[1]s fehlt.\x02Der Backup-Eintrag %[1]s ist zu g" +
-	"ross.\x02Backup-Datei\x02Die Backup-Datei ist leer.\x02Das Backup hat zu" +
-	" viele Einträge.\x02Das Backup ist kein gültiges ZIP-Archiv.\x02Das Back" +
-	"up ist zu gross. Die maximal erlaubte Grösse ist %[1]s.\x02Backup als Or" +
-	"ganisation «%[1]s» wiederhergestellt.\x02Die E-Mail-Adresse eines Benutz" +
-	"ers fehlt im Backup.\x02Kann endgültig gelöscht werden ab: %[1]s\x02Der " +
-	"Wechsel von Plänen ist deaktiviert.\x02Dateien prüfen\x02Prüfe deine E-M" +
-	"ails\x02%[1]d gespeicherte Dateien mit %[2]d Listenabfragen in %[3]s gep" +
-	"rüft. Der Inhalt der Objekte wird nicht geprüft.\x02Organisation erstell" +
-	"en\x02Organisation «%[1]s» löschen? Alle Konten, die ihr gehören, werden" +
-	" global gelöscht.\x02«%[1]s» mit allen Versionen, Notizen, Tags und Feld" +
-	"ern endgültig löschen? Das kann nicht rückgängig gemacht werden.\x02Gelö" +
-	"schter Space «%[1]s»\x02Das Löschen von Organisationen ist deaktiviert." +
-	"\x02Dokument endgültig gelöscht.\x02Upload-Limit bearbeiten\x02Das entpa" +
-	"ckte Backup ist zu gross.\x02Erwartete Grösse %[1]s\x02Dateiprüfung\x02D" +
-	"ateiprüfung: %[1]s\x02Datei aus dem temporären Objekt wiederhergestellt." +
-	"\x02Dateien: %[1]s\x02Organisationen filtern\x02Wichtig\x02E-Mail des er" +
-	"sten Benutzers: %[1]s\x02Initialisiert: %[1]s\x02Wartungsmodus: %[1]s" +
-	"\x02Ungültiger Paginierungsbereich.\x02Fehlt im Speicher\x02Meiste Datei" +
-	"en zuerst\x02Höchster Speicherverbrauch zuerst\x02Kein Kontokontext verf" +
-	"ügbar.\x02Es ist weder eine Prüfsumme noch die ursprüngliche Upload-Grö" +
-	"sse erfasst. Die Speichergrösse wurde nicht korrigiert.\x02Für diese Dat" +
-	"ei wurde weder ein Inhalts- noch ein Speicher-Hash erfasst. Ihr hochgela" +
-	"dener Inhalt kann nicht automatisch geprüft werden.\x02Keine Probleme ge" +
-	"funden.\x02Keine Organisationen gefunden.\x02Kein temporäres Objekt\x02K" +
-	"eine Dokumentversion, zum Beispiel eine Vorschau\x02Nicht an den endgült" +
-	"igen Ort verschoben\x02Objekt %[1]s\x02Nur Dokumente im Papierkorb könne" +
-	"n endgültig gelöscht werden.\x02Stelle nur Backups aus vertrauenswürdige" +
-	"n Quellen wieder her. Backup-Dateien, besonders die Datenbank, können be" +
-	"schädigt oder schädlich sein. Benutzer aus diesem Backup dürfen in diese" +
-	"m System noch nicht existieren. Die Wiederherstellung schlägt fehl, wenn" +
-	" bereits ein Konto mit derselben E-Mail-Adresse existiert.\x02Die Organi" +
-	"sations-ID ist erforderlich.\x02Das Wiederherstellen von Organisations-B" +
-	"ackups ist deaktiviert.\x02Organisations-Backups sind deaktiviert.\x02Or" +
-	"ganisation erstellt. Der Eigentümer erhält das Passwort per E-Mail.\x02O" +
-	"rganisation endgültig gelöscht.\x02Die Organisation ist noch nicht initi" +
-	"alisiert.\x02Organisationen\x02Organisationen (%[1]d)\x02Das endgültige " +
-	"Löschen hat bereits begonnen.\x02Organisation «%[1]s» mit allen Dateien " +
-	"und Konten endgültig löschen? Dies kann nicht rückgängig gemacht werden." +
-	"\x02Plan auf «%[1]s» geändert.\x02Plan: %[1]s\x02Bitte öffne diese Seite" +
-	" aus SimpleDMS heraus.\x02Bitte wähle eine Backup-ZIP-Datei aus.\x02Erfa" +
-	"sste Speichergrösse korrigiert.\x02Aus temporärem Objekt wiederherstelle" +
-	"n\x02Backup wiederherstellen\x02Grösse weicht vom Upload ab\x02Organisat" +
-	"ionen sortieren\x02Space «%[1]s»\x02Spaces: %[1]s\x02Speicherkontingent:" +
-	" %[1]s\x02Belegter Speicher: %[1]s\x02Gespeicherte Datei %[1]s\x02Gespei" +
-	"cherte Datei nicht gefunden.\x02Ausserhalb des Organisationsspeichers ab" +
-	"gelegt\x02Temporäres Objekt vorhanden\x02Das Backup kann nicht erstellt " +
-	"werden, weil Dateien im Speicher fehlen oder beschädigt sind (%[1]d). Bi" +
-	"tte kontaktiere den Support.\x02Der Inhalt dieser Dateien ist nicht mehr" +
-	" verfügbar. Downloads und Backups schlagen fehl.\x02Die Datei gehört zu " +
-	"einem anderen Speicherort.\x02Der Inhalt der Datei stimmt nicht mit dem " +
-	"erfassten Inhalts-Hash überein. Die Datei wurde nicht repariert.\x02Das " +
-	"Problem besteht nicht mehr. Lade die Seite neu, um den aktuellen Stand z" +
-	"u sehen.\x02Die Datenbank dieser Organisation kann nicht gelesen werden." +
-	" Wenn sie sich nicht reparieren lässt, entferne ihre Datei und versuche " +
-	"es erneut.\x02Die Datenbank dieser Organisation fehlt oder ist beschädig" +
-	"t.\x02Das Objekt konnte nicht geprüft werden. Die Grösse wurde nicht kor" +
-	"rigiert.\x02Das Objekt stimmt nicht mit dem erfassten Speicher-Hash über" +
-	"ein und es ist kein Inhalts-Hash verfügbar. Die Datei wurde nicht repari" +
-	"ert.\x02Die entpackte Grösse des Objekts beträgt %[1]d Bytes, die erfass" +
-	"te Upload-Grösse aber %[2]d Bytes. Die Datei wurde nicht repariert.\x02D" +
-	"ie Datenbank der Organisation «%[1]s» (%[2]s) kann nicht gelesen werden." +
-	" Vielleicht braucht «%[1]s» noch Dateien im Speicher dieser Organisation" +
-	".\x02Die Organisation «%[1]s» (%[2]s) braucht noch Dateien im Speicher d" +
-	"ieser Organisation. Siehe die Dateiprüfung von «%[1]s».\x02Die gespeiche" +
-	"rte Datei hat sich geändert. Lade die Seite neu und versuche es erneut." +
-	"\x02Das temporäre Objekt konnte nicht geprüft werden. Die Datei wurde ni" +
-	"cht wiederhergestellt.\x02Das temporäre Objekt existiert nicht mehr.\x02" +
-	"Diese Dateien liegen im Speicher einer anderen Organisation, zum Beispie" +
-	"l nach einer Wiederherstellung mit einer älteren Version. Solange sie do" +
-	"rt liegen, kann die andere Organisation nicht endgültig gelöscht werden." +
-	"\x02Diese Dateien wurden im Speicher abgeschnitten oder ersetzt, oder ih" +
-	"re erfasste Grösse ist falsch. Erfasste Hashes müssen übereinstimmen. Be" +
-	"i älteren Dateien ohne Hashes kann nur die Speichergrösse korrigiert wer" +
-	"den, nachdem die Datei vollständig dekodiert und ihre ursprüngliche Grös" +
-	"se geprüft wurde.\x02Diese Uploads wurden vor mehr als einer Stunde abge" +
-	"schlossen, aber nicht an ihren endgültigen Ort verschoben. Ohne temporär" +
-	"es Objekt schlagen Downloads und Backups fehl.\x02Organisation ohne Name" +
-	"n\x02Diese Version des Backup-Formats wird nicht unterstützt.\x02Upload-" +
-	"Limit: %[1]s\x02Benutzer: %[1]s\x02Inhalt prüfen und Grösse korrigieren" +
-	"\x02Version %[1]d von «%[2]s»\x02Wir haben dir eine E-Mail mit einem tem" +
-	"porären Passwort gesendet. Melde dich damit und mit deiner E-Mail-Adress" +
-	"e an.\x02Mit Anmeldungen\x02Ja (%[1]s)\x02Du lädst bereits ein Backup di" +
-	"eser Organisation herunter.\x02Du darfst diese Organisation nicht lösche" +
-	"n.\x02Du darfst das Backup dieser Organisation nicht herunterladen.\x02D" +
-	"u musst Admin sein, um Pläne zu ändern.\x02Du musst Admin sein, um Datei" +
-	"en zu prüfen.\x02Du musst Admin sein, um Organisationen zu verwalten." +
-	"\x02Du musst Admin sein, um Dateien zu reparieren.\x02Du musst Admin sei" +
-	"n, um Organisations-Backups wiederherzustellen.\x02Du musst angemeldet s" +
-	"ein, um Pläne zu ändern.\x02ZIP-Datei, höchstens 512 MiB\x02Über\x02Rech" +
-	"tliches\x02Impressum\x02Datenschutzerklärung\x02Nutzungsbedingungen\x02C" +
-	"lient-ID\x02Hauptnavigation\x02Dein Browser kann dieses Video nicht absp" +
-	"ielen.\x02Dein Browser kann diese Audiodatei nicht abspielen.\x02Für Arc" +
-	"hive gibt es keine Vorschau. Lade die Datei herunter, um sie zu öffnen." +
-	"\x02Für diesen Dateityp gibt es keine Vorschau. Lade die Datei herunter," +
-	" um sie zu öffnen.\x02Hochladen fehlgeschlagen.\x02Die Anfrage hat zu la" +
-	"nge gedauert. Bitte versuche es erneut.\x02SimpleDMS ist nicht erreichba" +
-	"r. Prüfe deine Verbindung und versuche es erneut.\x02Öffnen / schliessen" +
-	"\x02Eingeklappte Abschnitte werden nicht gespeichert.\x02Mindestens 12 Z" +
-	"eichen\x02Trenne mehrere Domains mit Kommas\x02Die Backup-Codes konnten " +
-	"nicht angezeigt werden. Bitte generiere sie neu.\x02Dieser Browser unter" +
-	"stützt keine Passkeys.\x02Passkey-Anmeldung abgebrochen.\x02Passkey-Anme" +
-	"ldung fehlgeschlagen. Bitte versuche es erneut.\x02Bestätigung mit Passk" +
-	"ey abgebrochen.\x02Bestätigung mit Passkey fehlgeschlagen. Bitte versuch" +
-	"e es erneut.\x02Passkey registriert.\x02Dieses Gerät hat bereits einen P" +
-	"asskey für dein Konto.\x02Passkey-Registrierung abgebrochen.\x02Passkey-" +
-	"Registrierung fehlgeschlagen. Bitte versuche es erneut.\x02Bitte wähle e" +
-	"ine Tag-Gruppe aus.\x02Bitte wähle ein Feld aus.\x02Bitte wähle mindeste" +
-	"ns einen Dokumenttyp aus.\x02Bitte wähle einen Benutzer aus.\x02Bitte wä" +
-	"hle einen Space aus.\x02Du wirst abgemeldet, wenn du den Browser schlies" +
-	"st, spätestens nach 12 Stunden. MCP-Zugangsdaten sind nicht verfügbar." +
-	"\x02Alle Benutzer der Organisation können Dateien aus ihren Inboxes an d" +
-	"iesen Space senden, auch wenn sie ihm nicht zugewiesen sind.\x02Adresse " +
-	"des Identitätsanbieters, die mit https:// beginnt, zum Beispiel https://" +
-	"login.example.com\x02Muss bei jeder Änderung neu eingegeben werden\x02Fü" +
-	"r Zahlen und Beträge, zum Beispiel km oder CHF\x02Die App startet danach" +
-	", ohne dass sie entsperrt werden muss.\x02Unlimited\x02Dieses PDF kann n" +
-	"icht angezeigt werden. Es ist möglicherweise beschädigt oder mit einem P" +
-	"asswort geschützt. Lade die Datei herunter, um sie zu öffnen.\x02Die Ver" +
-	"ifizierung ist fehlgeschlagen. Bitte versuche es erneut.\x02Bitte warte," +
-	" bis die Verifizierung abgeschlossen ist.\x02Die Verifizierung ist abgel" +
-	"aufen. Bitte versuche es erneut.\x02Die Verifizierung ist vorübergehend " +
-	"nicht verfügbar. Bitte versuche es erneut.\x02Deine Registrierung wird ü" +
-	"bermittelt. Bitte warte.\x02Die Zeit für die Verifizierung ist abgelaufe" +
-	"n. Bitte versuche es erneut.\x02Für die Verifizierung ist JavaScript erf" +
-	"orderlich.\x02Temporäres Passwort abgelaufen.\x02Backup-Codes konnten ni" +
-	"cht generiert werden.\x02Neues Passwort muss sich vom aktuellen Passwort" +
-	" unterscheiden.\x02Ein Passwort ist bereits gesetzt. Bitte verwende stat" +
-	"tdessen das Formular «Passwort ändern».\x02Das Passwort muss mindestens " +
-	"zwölf Zeichen lang sein.\x02Passwörter stimmen nicht überein.\x02Salt ko" +
-	"nnte nicht generiert werden.\x02Ungültige Passkey-Anmeldung.\x02Passkey-" +
-	"Anmeldung fehlgeschlagen.\x02Die Passkey-Anmeldung ist für dieses Konto " +
-	"nicht aktiviert.\x02Passkey-Registrierung fehlgeschlagen.\x02Du benötigs" +
-	"t mindestens einen Passkey, bevor du Backup-Codes erstellen kannst.\x02U" +
-	"ngültige Anmeldedaten für die Backup-Anmeldung.\x02Konto nicht gefunden." +
-	"\x02Verwende für dein eigenes Konto «Backup-Codes neu generieren» auf de" +
-	"iner Kontoseite.\x02Nur Admins können die unterstützte Passkey-Wiederher" +
-	"stellung für Admins und Supporter ausführen.\x02Das Zielkonto hat keine " +
-	"Passkeys konfiguriert.\x02Passkey nicht gefunden.\x02Ungültige Konfigura" +
-	"tion der Passkey-Origin.\x02Fehlende Konfiguration für die Passkey-RP-ID" +
-	".\x02Der Passkey-Dienst konnte nicht initialisiert werden.\x02Die Passke" +
-	"y-Challenge ist ungültig oder abgelaufen.\x02Unbekannte Passkey-Anmeldei" +
-	"nformation.\x02Passkey-Konto nicht gefunden.\x02Temporäres Passwort konn" +
-	"te nicht generiert werden.\x02App bereits initialisiert.\x02Es läuft ab " +
-	"am\x02Neue Organisationsregistrierung\x02Die Organisation «%[1]s» wurde " +
-	"von %[2]s registriert.\x02Dies ist eine automatisierte Nachricht, bitte " +
-	"antworte nicht darauf.\x02Willkommen bei SimpleDMS\x02SimpleDMS Passwort" +
-	" zurücksetzen\x02Neuer Benutzer hat sich mit SSO angemeldet\x02%[1]s hat" +
-	" sich zum ersten Mal bei der Organisation «%[2]s» angemeldet. Ein Benutz" +
-	"erkonto wurde automatisch erstellt.\x02Weise den Benutzer als Nächstes e" +
-	"inem Space zu.\x02SSO-Verbindung geändert\x02Falls du diese Änderung nic" +
-	"ht erwartet hast, prüfe sofort die SSO-Einstellungen der Organisation." +
-	"\x02Einstellungen der Organisation öffnen\x02Neue %[1]s-Zugangsdaten ers" +
-	"tellt\x02Die %[1]s-Zugangsdaten «%[2]s» wurden für dein Konto erstellt. " +
-	"Sie gewähren Zugriff auf den Space «%[3]s» der Organisation «%[4]s».\x02" +
-	"Falls du diese Zugangsdaten nicht erstellt hast, melde dich an und wider" +
-	"rufe sie sofort.\x02Der neue Benutzer hat eine E-Mail mit einem temporär" +
-	"en Passwort erhalten.\x02Der neue Benutzer hat eine E-Mail mit dem Link " +
-	"zur Anmeldung mit SSO erhalten.\x02Neues Benutzerkonto erstellt\x02Du ha" +
-	"st in der Organisation «%[2]s» ein Benutzerkonto für %[1]s erstellt.\x02" +
-	"Falls du dieses Benutzerkonto nicht erstellt hast, melde dich an und lös" +
-	"che es sofort.\x02Backup-Code zur Anmeldung verwendet\x02Dein Konto wurd" +
-	"e mit einem Backup-Code angemeldet. Jeder Backup-Code kann nur einmal ve" +
-	"rwendet werden.\x02Falls du dich nicht angemeldet hast, generiere sofort" +
-	" deine Backup-Codes neu und lösche Passkeys, die du nicht erkennst.\x02A" +
-	"nmeldemethode geändert\x02Falls du diese Änderung nicht erwartet hast, h" +
-	"at möglicherweise jemand anderes Zugriff auf dein Konto. Setze dein Pass" +
-	"wort zurück, oder lösche Passkeys, die du nicht erkennst, und generiere " +
-	"deine Backup-Codes neu. Wenn du dich nicht mehr anmelden kannst, wende d" +
-	"ich an deinen Administrator.\x02Plan der Organisation geändert\x02%[4]s " +
-	"hat den Plan der Organisation «%[1]s» von %[2]s auf %[3]s geändert.\x02D" +
-	"ein Konto wurde erfolgreich erstellt.\x02Bitte melde dich an und ändere " +
-	"dein Passwort so bald wie möglich.\x02Anmeldeseite öffnen\x02Für dein Ko" +
-	"nto wurde eine Passwort-Zurücksetzung angefordert.\x02Dein altes Passwor" +
-	"t funktioniert weiterhin, bis du es änderst.\x02Falls du das nicht angef" +
-	"ordert hast, kannst du diese E-Mail ignorieren.\x02Dein Konto hat einen " +
-	"Passkey und verwendet deshalb kein Passwort. Melde dich mit deinem Passk" +
-	"ey oder einem Backup-Code an.\x02Falls du beides nicht hast, bitte deine" +
-	"n Administrator um neue Backup-Codes.\x02Melde dich mit dem Konto deiner" +
-	" Organisation an.\x02«%[1]s» hat dich zur Organisation «%[2]s» eingelade" +
-	"n.\x02«%[1]s» hat dich eingeladen.\x02Dein temporäres Passwort ist\x02Zu" +
-	"gangsdaten nicht gefunden.\x02Die MCP-Zugangsdaten haben keine Schreibbe" +
-	"rechtigung.\x02Bitte melde dich mit SSO bei SimpleDMS an. Danach funktio" +
-	"nieren diese Zugangsdaten wieder.\x02Ungültige MCP-Zugangsdaten.\x02Meld" +
-	"e dich ohne «Temporäre Session» erneut an, um MCP-Zugangsdaten zu verwal" +
-	"ten.\x02Bitte gib eine Client-Bezeichnung mit höchstens %[1]d Zeichen ei" +
-	"n.\x02Ein Konto mit dieser E-Mail-Adresse ist bereits vorhanden. Bitte m" +
-	"elde dich an oder setze dein Passwort zurück.\x02App ist nicht mit Passp" +
-	"hrase verschlüsselt.\x02Keine Passphrase gesetzt.\x02Neue Passphrase ist" +
-	" erforderlich.\x02Neue Passphrase stimmt nicht mit der Bestätigung übere" +
-	"in.\x02Die aktuelle Passphrase ist erforderlich.\x02Die maximale Upload-" +
-	"Grösse muss grösser oder gleich 0 sein.\x02Laufzeitumgebung\x02Listen-Po" +
-	"rt\x02Datenverzeichnis\x02CIDRs vertrauenswürdiger Proxys\x02Überschreib" +
-	"ungen durch Umgebungsvariablen beim Start\x02Diese zusätzlichen Umgebung" +
-	"swerte wurden beim Start erfasst. Nicht gesetzte Werte verwenden die Sta" +
-	"ndardwerte der Komponenten; ungültige Überschreibungen fallen möglicherw" +
-	"eise auf die Standardwerte zurück. Entwicklungseinstellungen gelten nur " +
-	"im Entwicklungsmodus. Passwörter und der Profiling-Pfad werden nur als g" +
-	"esetzt oder nicht gesetzt angezeigt.\x02Allgemein\x02Öffentlicher Origin" +
-	"\x02WebAuthn Relying Party ID\x02WebAuthn Relying Party Name\x02Schutz d" +
-	"urch Passphrase\x02Dateiverschlüsselung\x02Unsichere Cookies\x02Maximale" +
-	" Upload-Grösse\x02Gespeicherte Konfiguration beim Start überschreiben" +
-	"\x02Entwicklungsmodus\x02Der Entwicklungsmodus ist aktiviert. Verwende i" +
-	"hn nicht produktiv.\x02Es ist kein öffentlicher Origin gesetzt. E-Mails " +
-	"können nicht auf die App verlinken.\x02Der öffentliche Origin ist keine " +
-	"gültige URL.\x02Der öffentliche Origin verwendet kein HTTPS.\x02Die WebA" +
-	"uthn Relying Party ID passt nicht zum öffentlichen Origin. Passkeys funk" +
-	"tionieren nicht.\x02Session-Cookies werden auch über unverschlüsselte Ve" +
-	"rbindungen gesendet.\x02Aktuelle Anfrage\x02Öffne diese Seite über deine" +
-	"n Reverse Proxy. Der direkte Peer sollte dein Proxy sein, die ermittelte" +
-	" Client-IP sollte deine Client-Adresse sein, und das erkannte Protokoll " +
-	"sollte HTTPS sein, wenn du die Seite über HTTPS aufrufst. Empfangene For" +
-	"warded-Header allein beweisen nicht, dass der Proxy vertrauenswürdig ist" +
-	".\x02Direkter Peer\x02Ermittelte Client-IP\x02Erkanntes Protokoll\x02Dir" +
-	"ekte TLS-Verbindung\x02Empfangener X-Forwarded-For\x02Empfangener X-Forw" +
-	"arded-Proto\x02Turnstile\x02Modus\x02Testschlüssel für die Entwicklung" +
-	"\x02Gespeicherte Konfiguration\x02Bot-Schutz bei der Registrierung\x02We" +
-	"bsite-Schlüssel\x02Geheimer Schlüssel\x02Erwarteter Hostname\x02Die öffe" +
-	"ntliche Registrierung ist deaktiviert.\x02Turnstile benötigt beide Schlü" +
-	"ssel. Die Registrierung ist ohne Bot-Prüfung verfügbar.\x02Turnstile ver" +
-	"wendet im Entwicklungsmodus öffentliche Testschlüssel, keinen echten Bot" +
-	"-Schutz.\x02Turnstile-Testschlüssel können nicht im Produktivbetrieb ver" +
-	"wendet werden. Die öffentliche Registrierung ist blockiert.\x02Turnstile" +
-	" benötigt eine nicht-lokale öffentliche Herkunftsadresse. Die öffentlich" +
-	"e Registrierung ist blockiert.\x02Turnstile ist aktiviert. Tokens und Zu" +
-	"gangsdaten werden bei der Registrierung geprüft.\x02Endpunkt\x02Bucket" +
-	"\x02Access Key ID\x02Secret Access Key\x02SSL/TLS\x02Verbindung\x02Die V" +
-	"erbindung zum Speicher ist nicht verschlüsselt.\x02OCR\x02Textextraktion" +
-	"\x02Tika für die Suche, Xberg für LLMs\x02Deaktiviert\x02Weder Xberg noc" +
-	"h Tika ist konfiguriert. Text in Dokumenten wird nicht extrahiert und is" +
-	"t nicht durchsuchbar.\x02Maximale Dateigrösse\x02Xberg-URL\x02Die Xberg-" +
-	"URL ist ungültig.\x02Xberg-Verbindung\x02Tika-URL\x02Die Tika-URL ist un" +
-	"gültig.\x02Tika-Verbindung\x02PDF-Vorschauen\x02Gotenberg-URL\x02Gotenbe" +
-	"rg ist nicht konfiguriert. PDF-Vorschauen für Office-, HTML- und Markdow" +
-	"n-Dateien sind deaktiviert.\x02Die Gotenberg-URL ist ungültig.\x02Host" +
-	"\x02Port\x02Absenderadresse\x02Implizites SSL/TLS\x02Zertifikatsprüfung" +
-	"\x02E-Mails, die auf den Versand warten\x02E-Mails, die nicht gesendet w" +
-	"erden konnten\x02Es ist kein Mailserver konfiguriert. E-Mails, zum Beisp" +
-	"iel zum Zurücksetzen von Passwörtern, werden nicht gesendet.\x02Es ist k" +
-	"eine Absenderadresse konfiguriert. E-Mails können nicht gesendet werden." +
-	"\x02Das Zertifikat des Mailservers wird nicht geprüft.\x02%[1]d E-Mails " +
-	"konnten nach %[2]d Versuchen nicht gesendet werden.\x021 E-Mail konnte n" +
-	"ach %[1]d Versuchen nicht gesendet werden.\x02TLS\x02Automatische Zertif" +
-	"ikate von Let's Encrypt\x02Hosts\x02Für automatische Zertifikate sind ke" +
-	"ine Hosts konfiguriert.\x02HTTP, HTTPS muss ein Reverse Proxy bereitstel" +
-	"len\x02Nur Zertifikatsdatei oder private Schlüsseldatei ist gesetzt. TLS" +
-	" ist deaktiviert.\x02Zertifikatsdateien\x02Zertifikatsdatei\x02Private S" +
-	"chlüsseldatei\x02Das Zertifikat konnte nicht geladen werden: %[1]s\x02Ze" +
-	"rtifikat gültig bis\x02Das Zertifikat ist am %[1]s abgelaufen.\x02Das Ze" +
-	"rtifikat läuft am %[1]s ab.\x02Prüfung fehlgeschlagen\x02Prüfung von %[1" +
-	"]s fehlgeschlagen: %[2]s\x02Verbunden\x02Verbunden (%[1]s)\x02Nicht gese" +
-	"tzt\x02Gesetzt\x02Aktiviert\x02Nicht unterstützte URL-Quelle.\x02Datei k" +
-	"onnte nicht von der URL heruntergeladen werden.\x02SimpleDMS konnte die " +
-	"importierte Datei nicht speichern. Versuche es erneut oder bitte deine A" +
-	"dministration um Hilfe.\x02Die Verarbeitung der heruntergeladenen Datei " +
-	"ist fehlgeschlagen.\x02Ungültige URL.\x02Der Dateiname der OpenCloud-Dat" +
-	"ei wird nicht unterstützt. Benenne die Datei um und starte einen neuen E" +
-	"xport.\x02Dateiname konnte nicht ermittelt werden.\x02SimpleDMS konnte k" +
-	"eine sichere Verbindung zu OpenCloud herstellen. Bitte deine Administrat" +
-	"ion um Hilfe.\x02OpenCloud hat nicht rechtzeitig geantwortet. Versuche e" +
-	"s erneut.\x02SimpleDMS konnte keine Verbindung zu OpenCloud herstellen. " +
-	"Versuche es später erneut oder bitte deine Administration um Hilfe.\x02O" +
-	"penCloud hat das Integrationspasswort abgelehnt. Bitte deine Administrat" +
-	"ion, die Integrationseinstellungen zu prüfen.\x02OpenCloud erlaubt das H" +
-	"erunterladen dieser Datei nicht. Bitte die Person, der die Datei gehört," +
-	" oder deine Administration um Zugriff.\x02Der OpenCloud-Link ist abgelau" +
-	"fen oder nicht mehr verfügbar. Starte einen neuen Export aus OpenCloud." +
-	"\x02OpenCloud erhält zu viele Anfragen. Warte einen Moment und versuche " +
-	"es erneut.\x02SimpleDMS konnte die Datei nicht sicher herunterladen. Bit" +
-	"te deine Administration, die Integrationseinstellungen zu prüfen.\x02Ope" +
-	"nCloud konnte die Datei gerade nicht bereitstellen. Versuche es später e" +
-	"rneut.\x02Die Datei konnte nicht aus OpenCloud heruntergeladen werden. V" +
-	"ersuche es erneut oder bitte deine Administration um Hilfe.\x02URL ist e" +
-	"rforderlich.\x02Es sind nur HTTP- und HTTPS-URLs erlaubt.\x02URL-Zugangs" +
-	"daten sind nicht erlaubt.\x02Lokale URLs sind nicht erlaubt.\x02Ziel-Hos" +
-	"t ist nicht erlaubt.\x02Der OpenCloud-Import ist nicht konfiguriert.\x02" +
-	"Der OpenCloud-Import ist nicht korrekt konfiguriert.\x02Der OpenCloud-Im" +
-	"port erfordert HTTPS.\x02Der OpenCloud-Callback-Origin ist erforderlich." +
-	"\x02Ungültiger OpenCloud-Callback-Origin.\x02Zu viele Weiterleitungen." +
-	"\x02App noch nicht entsperrt. Bitte versuche es später erneut.\x02Organi" +
-	"sation noch nicht initialisiert. Bitte versuche es später erneut.\x02Feh" +
-	"ler beim Öffnen der Organisationsdatenbank. Bitte versuche es später ern" +
-	"eut.\x02Bitte gib einen Namen ein.\x02Deine Organisation kann innerhalb " +
-	"von 24 Stunden höchstens %[1]d Benutzer erstellen. Bitte versuche es spä" +
-	"ter erneut.\x02Ein Benutzer mit dieser E-Mail-Adresse existiert bereits." +
-	" Bitte kontaktiere den Support, wenn du diesen Benutzer dennoch hinzufüg" +
-	"en möchtest.\x02Du kannst deine eigene Rolle nicht ändern. Das muss ein " +
-	"anderer Eigentümer tun.\x02Deine Organisation schreibt SSO vor. Für den " +
-	"Fall, dass der Identitätsanbieter ausfällt, muss zuerst ein anderer Eige" +
-	"ntümer einen Passkey registrieren.\x02Du kannst deinen eigenen Benutzer " +
-	"in der Organisationsverwaltung nicht löschen.\x02Die maximale Upload-Grö" +
-	"sse muss grösser oder gleich 0 MiB sein.\x02Die maximale Upload-Grösse i" +
-	"st zu gross.\x02Die maximale Upload-Grösse muss grösser als 0 MiB sein, " +
-	"wenn «Unbegrenzt» deaktiviert ist.\x02Organisation ist erforderlich.\x02" +
-	"Du musst angemeldet sein, um Upload-Limits zu verwalten.\x02Du musst Adm" +
-	"in sein, um Upload-Limits zu verwalten.\x02Die Bezeichnung der Zugangsda" +
-	"ten ist erforderlich.\x02Die Zugangsdaten konnten nicht erstellt werden." +
-	"\x02Ein Eintrag mit diesem Namen existiert bereits.\x02Die Secret-Länge " +
-	"muss zwischen %[1]d und %[2]d Zeichen liegen.\x02Wähle mindestens eine B" +
-	"erechtigung aus.\x02Die Datei ist ein Ordner.\x02Dokumenttyp «%[1]s» exi" +
-	"stiert bereits.\x02Das Attribut muss auf eine Tag-Gruppe verweisen.\x02T" +
-	"ag-Gruppe «%[1]s» ist diesem Dokumenttyp bereits hinzugefügt.\x02Feld «%" +
-	"[1]s» ist diesem Dokumenttyp bereits hinzugefügt.\x02Notiz nicht gefunde" +
-	"n.\x02Der Notiztitel darf nicht leer sein.\x02Der Notiztext darf nicht l" +
-	"eer sein.\x02Quelle und Ziel müssen unterschiedliche Dateien sein.\x02Do" +
-	"kument nicht gefunden.\x02Du kannst nicht auf die Notizen dieses Dokumen" +
-	"ts zugreifen.\x02Die Notiz wurde bereits geändert. Bitte lade die Seite " +
-	"neu.\x02Datei hat keinen übergeordneten Ordner.\x02Ungültiger Textbereic" +
-	"h.\x02Quelldatei hat keine Versionen.\x02Quellversion konnte nicht geles" +
-	"en werden.\x02Quelldatei hat keine gespeicherte Datei.\x02Zielversionen " +
-	"konnten nicht gelesen werden.\x02Zieldatei konnte nicht aktualisiert wer" +
-	"den.\x02Quellversionen konnten nicht entfernt werden.\x02Quelldatei konn" +
-	"te nicht gelöscht werden.\x02Quell- und Zieldatei sind erforderlich.\x02" +
-	"Datei gehört nicht zum aktuellen Space.\x02Ordner können nicht zusammeng" +
-	"eführt werden.\x02Quelldatei ist gelöscht.\x02Quelldatei ist nicht in de" +
-	"r Inbox.\x02Ungültige Sortierreihenfolge.\x02Die Ziel-Inbox ist nicht ve" +
-	"rfügbar.\x02Inbox-Übertragung\x02Die Datei wurde geändert. Bitte lade di" +
-	"e Seite neu.\x02Nur Dateien in der Inbox können übertragen werden.\x02Di" +
-	"e hochgeladene Datei konnte nicht übernommen werden.\x02Die bereitgestel" +
-	"lte Datei konnte nicht überprüft werden.\x02App ist noch nicht entsperrt" +
-	".\x02Speicherdateiname stimmt nicht überein.\x02Die Integrität der berei" +
-	"tgestellten Datei stimmt nicht überein.\x02Die hochgeladene Datei wird b" +
-	"ereits verarbeitet.\x02Die Verarbeitung der hochgeladenen Datei wurde üb" +
-	"ernommen.\x02Ungültiger Download-Bereich.\x02Zum Fortsetzen des Download" +
-	"s ist eine Versionsnummer erforderlich.\x02Dateiversion nicht gefunden." +
-	"\x02Die Datei muss abgelegt sein, bevor sie organisiert werden kann.\x02" +
-	"Der Stammordner des Space kann nicht organisiert werden.\x02Ordnermodus " +
-	"ist nicht aktiviert.\x02Pfadelement ist eine Datei, kein Ordner.\x02Über" +
-	"geordnetes Element ist kein Ordner.\x02Ziel ist kein Ordner.\x02Ein Ordn" +
-	"er kann nicht in sich selbst verschoben werden.\x02Das ist bereits der a" +
-	"ktuelle Ort.\x02Ein Ordner kann nicht in einen seiner Unterordner versch" +
-	"oben werden.\x02Der Stammordner kann nicht umbenannt werden.\x02Der Name" +
-	" hat sich nicht geändert.\x02Zyklus im Ordnerbaum erkannt.\x02Dieser Nam" +
-	"e ist zu lang. Zeichen wie ä, é und Emojis zählen mehrfach.\x02«%[1]s» i" +
-	"st unter Windows ein reservierter Name. Bitte wähle einen anderen.\x02Di" +
-	"eser Name ist nicht erlaubt. Verwende höchstens 255 Zeichen, ohne / \\ :" +
-	" * ? \x22 < > |.\x02«%[1]s» existiert bereits.\x02Objektname konnte nich" +
-	"t ermittelt werden.\x02Datei konnte nicht geöffnet werden.\x02Ungültiger" +
-	" Speicherort für die Dateiwiederherstellung.\x02Ungültiger Speicherdatei" +
-	"name.\x02Speicherpfad ist leer.\x02Der Upload ist leer.\x02Die Upload-Gr" +
-	"össe stimmt nicht überein.\x02Der Upload ist nicht mehr aktiv.\x02Der O" +
-	"rdner wurde während des Hochladens gelöscht. Bitte lade die Datei in ein" +
-	"en anderen Ordner hoch.\x02Bucket-Name ist leer.\x02Dateiname existiert " +
-	"bereits.\x02Die gespeicherte Datei konnte nicht überprüft werden.\x02X25" +
-	"519-Identität konnte nicht abgerufen werden.\x02Temporäre Datei konnte n" +
-	"icht kopiert werden.\x02Upload-Grössenlimit konnte nicht überprüft werde" +
-	"n.\x02Upload ist zu gross. Die maximal erlaubte Grösse ist %[1]s.\x02Es " +
-	"ist nicht genug Speicher übrig. Die Organisation nutzt %[1]s von %[2]s. " +
-	"Lösche Dateien endgültig oder bitte einen Eigentümer, den Plan zu ändern" +
-	".\x02Speicherlimit konnte nicht überprüft werden.\x02Eine Datei mit dies" +
-	"em Namen existiert bereits.\x02Im Ziel existiert bereits eine Datei mit " +
-	"diesem Namen.\x02Rechnung\x02Rechnungsnummer\x02Rechnungsdatum\x02Liefer" +
-	"ant\x02Fälligkeitsdatum\x02Status\x02Offen\x02Bezahlt\x02Überfällig\x02R" +
-	"echnungsstatus\x02Beleg\x02Belegdatum\x02Händler\x02Zahlungsmethode\x02B" +
-	"elegkategorie\x02Reise\x02Mahlzeiten\x02Büro\x02Kategorie\x02Software" +
-	"\x02Vertrag\x02Vertragsname\x02Parteien\x02Startdatum\x02Enddatum\x02Ent" +
-	"wurf\x02Abgelaufen\x02Gekündigt\x02Vertragsstatus\x02Vertragstyp\x02Dien" +
-	"stleistung\x02Verkauf\x02NDA\x02Bestellauftrag\x02Bestellnummer\x02Beste" +
-	"lldatum\x02Angefordert von\x02Gesendet\x02Genehmigt\x02Erfüllt\x02Status" +
-	" des Bestellauftrags\x02Richtlinie\x02Richtlinienname\x02Gültig ab\x02Ar" +
-	"chiviert\x02Richtlinienstatus\x02Richtlinienabteilung\x02Abteilung\x02HR" +
-	"\x02IT\x02Finanzen\x02Betrieb\x02Projektdokument\x02Projektname\x02Zield" +
-	"atum\x02In Bearbeitung\x02Abgeschlossen\x02Pausiert\x02Projektstatus\x02" +
-	"Projekttyp\x02Bericht\x02Spezifikation\x02Besprechungsnotizen\x02Besprec" +
-	"hungsdatum\x02Organisator\x02Teilnehmende\x02Intern\x02Kunde\x02Final" +
-	"\x02Besprechungstyp\x02Besprechungsstatus\x02Spesenbericht\x02Berichtsze" +
-	"itraum\x02Mitarbeitende\x02Einreichungsdatum\x02Eingereicht\x02Abgelehnt" +
-	"\x02Spesenstatus\x02Spesenabteilung\x02Person\x02Unbekannte Dokumenttyp-" +
-	"Vorlage.\x02Der Wert passt nicht zum Feldtyp.\x02Ungültiger Feldfilter." +
-	"\x02Ungültiger Bereich des Feldfilters.\x02Ein Datumswert ist erforderli" +
-	"ch.\x02Der Zahlenwert liegt ausserhalb des zulässigen Bereichs.\x02Eine " +
-	"Tag-Gruppe kann nicht als Kind hinzugefügt werden.\x02Tag-Gruppen können" +
-	" nicht zugewiesen werden.\x02Der Tag ist noch Dateien zugewiesen.\x02Der" +
-	" Tag ist noch Teil eines zusammengesetzten Tags.\x02Die Tag-Gruppe wird " +
-	"noch verwendet.\x02Datei oder Tag nicht gefunden.\x02Das Ziel muss eine " +
-	"Tag-Gruppe sein.\x02Eine Zusammensetzung benötigt einen zusammengesetzte" +
-	"n Tag und einen einfachen Unter-Tag.\x02Fehler\x02Zum Dashboard\x02Eine " +
-	"Anmeldung als Systemadministrator ist erforderlich.\x02Seite nicht gefun" +
-	"den.\x02Dieses Element existiert nicht oder wurde gelöscht.\x02Dieser Ei" +
-	"ntrag wird noch verwendet und kann nicht gelöscht werden.\x02Die Änderun" +
-	"gen konnten nicht gespeichert werden. Bitte kontaktiere den Support.\x02" +
-	"Datenvalidierung fehlgeschlagen.\x02URL konnte nicht geparst werden.\x02" +
-	"Deine Session ist abgelaufen. Bitte lade die Seite neu und melde dich wi" +
-	"eder an.\x02Dein Identitätsanbieter muss deine Anmeldung bestätigen. Bit" +
-	"te lade die Seite neu und versuche es erneut.\x02Cookie konnte nicht gel" +
-	"esen werden.\x02Cookie gesetzt, aber nicht gültig.\x02Cookie gesetzt, ab" +
-	"er leer.\x02Wartungsmodus\x02Die App ist gesperrt, bis ein Administrator" +
-	" die Passphrase eingibt.\x02Anwendung wird entsperrt. Bitte warte.\x02Da" +
-	"tei-ID und Tag-ID sind erforderlich.\x02Tag nicht gefunden.\x02Datei-ID " +
-	"und Feld-ID sind erforderlich.\x02Feld nicht gefunden.\x02Genau ein typi" +
-	"sierter Wert ist erforderlich.\x02Das Datum muss das Format YYYY-MM-DD h" +
-	"aben.\x02Die Datei-ID ist erforderlich.\x02Datei-ID und Dokumenttyp-ID s" +
-	"ind erforderlich.\x02Dokumenttyp nicht gefunden.\x02Suche mit höchstens " +
-	"300 Zeichen und 16 Quellen.\x02Der Offset muss mindestens 0 und die Läng" +
-	"e 1 bis 50000 Zeichen betragen.\x02Ungültige Ordner-ID.\x02Ungültige Suc" +
-	"heingabe.\x02Filtere nach höchstens 32 Dateitypen, zum Beispiel .pdf, od" +
-	"er none für Dateien ohne Endung.\x02Der Text des Feldfilters ist zu lang" +
-	".\x02Der Offset muss zwischen 0 und 1000000 und das Limit zwischen 1 und" +
-	" 100 liegen.\x02Ungültiger Tag-Filter.\x02Ungültiger base64-Inhalt.\x02D" +
-	"ie Metadaten existieren bereits oder sind noch in Verwendung.\x02Die Met" +
-	"adaten-Aktualisierung läuft noch.\x02Tag-Gruppe nicht gefunden.\x02Die D" +
-	"okumenttyp-ID ist erforderlich.\x02Metadaten-Kennungen sind nicht verfüg" +
-	"bar.\x02Der Name muss 1 bis 300 Zeichen enthalten.\x02%[1]s ist erforder" +
-	"lich.\x02Ungültiger Tag-Typ.\x02Die Feldeinheit ist zu lang.\x02Ungültig" +
-	"er Feldtyp.\x02Genau eine Tag-ID oder Feld-ID ist erforderlich.\x02Dokum" +
-	"enttyp-Attribut nicht gefunden.\x02Wähle zwischen 1 und 64 Dokumenttyp-V" +
-	"orlagen aus.\x02Der Offset muss zwischen 0 und 1000000 und die Länge zwi" +
-	"schen 1 und 50000 Zeichen liegen.\x02Dokument- und Notiz-ID sind erforde" +
-	"rlich.\x02Der Titel kann bis zu 300 Zeichen und der Text bis zu 50000 Ze" +
-	"ichen haben.\x02Die Nachricht kann bis zu 50000 Zeichen haben.\x02Space " +
-	"verwalten\x02Bereich wechseln\x02MCP\x02Warnung\x02Abmelden\x02Über Simp" +
-	"leDMS\x02Keine Probleme gefunden\x021 Problem erfordert Aufmerksamkeit" +
+	"und Löschung\x02Organisation\x02Zeitzone\x02Zeitzone ändern\x02Endgültig" +
+	"es Löschen\x02Erlaubt\x02Benutzer können Dateien im Papierkorb ihrer Spa" +
+	"ces endgültig löschen.\x02Endgültiges Löschen deaktivieren\x02Nicht erla" +
+	"ubt\x02Gelöschte Dateien bleiben im Papierkorb und können jederzeit wied" +
+	"erhergestellt werden.\x02Endgültiges Löschen aktivieren\x02Endgültiges L" +
+	"öschen aktivieren? Danach können alle Benutzer Dateien im Papierkorb ih" +
+	"rer Spaces endgültig löschen.\x02Papierkorb\x02Abonnement\x02Plan\x02Pas" +
+	"skey-Pflicht aktivieren\x02Passkey-Pflicht deaktivieren\x02Single Sign-o" +
+	"n (SSO)\x02OpenID Connect\x02Redirect-URI\x02Nicht eingerichtet\x02SSO e" +
+	"inrichten\x02Issuer\x02Anmeldeseite\x02Benutzer können ein Passwort verw" +
+	"enden, bis sie sich zum ersten Mal mit SSO anmelden. Eigentümer können i" +
+	"mmer eines verwenden.\x02Verbindung testen\x02Benutzer können sich mit S" +
+	"SO anmelden, sobald du die Verbindung erfolgreich getestet hast.\x02SSO " +
+	"ist weiterhin vorgeschrieben. Nur Eigentümer können sich anmelden, bis d" +
+	"u die Verbindung erfolgreich getestet hast.\x02Verbindung testen\x02SSO " +
+	"vorschreiben\x02Registriere zuerst einen Passkey für dein Konto. Du brau" +
+	"chst ihn zum Anmelden, falls der Identitätsanbieter ausfällt.\x02Neue Be" +
+	"nutzer\x02Von Eigentümern erstellt\x02Du kannst Benutzer automatisch ers" +
+	"tellen lassen, wenn sie sich zum ersten Mal mit SSO anmelden.\x02Du kann" +
+	"st Benutzer automatisch erstellen lassen, wenn sie sich zum ersten Mal m" +
+	"it SSO anmelden. Jeder Benutzer wird beim Preis deines Plans mitgerechne" +
+	"t.\x02Benutzer automatisch erstellen\x02Automatisch erstellt\x02Benutzer" +
+	" mit der E-Mail-Domain %[1]s werden erstellt, wenn sie sich auf der Anme" +
+	"ldeseite deiner Organisation zum ersten Mal mit SSO anmelden. Du erhälts" +
+	"t eine E-Mail und weist sie Spaces zu. Gelöschte Benutzer werden nicht e" +
+	"rneut erstellt.\x02Ausschalten\x02Austretende Benutzer\x02Auch in Simple" +
+	"DMS löschen\x02Wenn du einen Benutzer beim Identitätsanbieter deaktivier" +
+	"st, wird er hier nicht gelöscht. Bis du ihn löschst, kann er bis zu 1 St" +
+	"unde angemeldet bleiben, oder 12 Stunden, falls der Identitätsanbieter n" +
+	"icht erreichbar ist. Seine MCP- und WebDAV-Zugangsdaten funktionieren bi" +
+	"s zu %[1]d Tage. Eigentümer und Benutzer, die noch ein Passwort verwende" +
+	"n können, behalten den Zugriff, bis du sie löschst.\x02Benutzer verwalte" +
+	"n\x02Nicht getestet\x02SSO freiwillig machen\x02Organisation löschen\x02" +
+	"Organisation «%[1]s» löschen? Alle ihre Spaces und Dateien gehen verlore" +
+	"n und alle Konten, die ihr gehören, werden global gelöscht. Lade zuerst " +
+	"ein Backup herunter, falls du die Dateien noch brauchst.\x02Backup herun" +
+	"terladen\x02Nutzung\x02Verbleibender Speicher\x02Uploads sind nicht mögl" +
+	"ich. Bitte einen Eigentümer der Organisation um mehr Speicher.\x02Upload" +
+	"s sind nicht möglich. Lösche Dateien endgültig oder ändere den Plan.\x02" +
+	"Speicher\x02Belegter Speicher\x02Speicherkontingent\x02Organisation umbe" +
+	"nennen\x02Organisation in «%[1]s» umbenannt.\x02MCP-Zugangsdaten widerru" +
+	"fen.\x02Du darfst diese Zugangsdaten nicht widerrufen.\x02WebDAV-Zugangs" +
+	"daten widerrufen.\x02SSO-Verbindung\x02SSO benötigt eine öffentliche Adr" +
+	"esse. Bitte deinen Administrator, SIMPLEDMS_PUBLIC_ORIGIN zu setzen.\x02" +
+	"Um SSO einzurichten oder den Aussteller oder die Client-ID zu ändern, bi" +
+	"tte deinen Administrator, SIMPLEDMS_SSO_LICENSE auf einen gültigen Lizen" +
+	"zschlüssel zu setzen.\x02%[1]s\x02Bitte gib eine gültige Issuer-URL ein," +
+	" die mit https:// beginnt.\x02Die SSO-Verbindung der Organisation «%[1]s" +
+	"» wurde von %[2]s gespeichert. Der Identitätsanbieter ist %[3]s.\x02SSO" +
+	"-Verbindung gespeichert.\x02Dateien können jetzt endgültig gelöscht werd" +
+	"en.\x02Dateien können nicht mehr endgültig gelöscht werden.\x02Bitte gib" +
+	" E-Mail-Domains wie example.com ein, getrennt durch Kommas.\x02Benutzer " +
+	"werden nicht mehr automatisch erstellt.\x02Benutzer werden jetzt bei der" +
+	" ersten Anmeldung mit SSO erstellt.\x02Zeitzone geändert.\x02Du musst Ad" +
+	"min sein, um auf Systemeinstellungen zuzugreifen.\x02Systemeinstellungen" +
+	"\x02Du musst Admin sein, um den Systemstatus aufzurufen.\x02Systemstatus" +
+	"\x02Erneut prüfen\x02Bestätigen\x02SSO für diese Organisation vorschreib" +
+	"en? Benutzer können sich nicht mehr mit einem Passwort anmelden und ande" +
+	"re Sessions ohne SSO werden beendet. MCP- und WebDAV-Zugangsdaten von Be" +
+	"nutzern, die sich in den letzten %[1]d Tagen nicht mit SSO angemeldet ha" +
+	"ben, funktionieren erst wieder, wenn sie das tun. Eigentümer können weit" +
+	"erhin einen Passkey verwenden und behalten ihre Zugangsdaten.\x02SSO für" +
+	" diese Organisation freiwillig machen? Benutzer, die sich noch nie mit S" +
+	"SO angemeldet haben, können wieder ein Passwort verwenden.\x02Bitte test" +
+	"e zuerst die SSO-Verbindung.\x02Bitte registriere zuerst einen Passkey f" +
+	"ür dein Konto. Du brauchst ihn zum Anmelden, falls der Identitätsanbiet" +
+	"er ausfällt.\x02SSO ist für die Organisation «%[1]s» jetzt freiwillig. D" +
+	"ie Änderung wurde von %[2]s vorgenommen.\x02SSO ist für die Organisation" +
+	" «%[1]s» jetzt vorgeschrieben. Die Änderung wurde von %[2]s vorgenommen." +
+	"\x02SSO ist jetzt vorgeschrieben. Andere Sessions ohne SSO wurden beende" +
+	"t.\x02SSO ist jetzt freiwillig.\x02Passkey-Pflicht\x02Passkey-Pflicht fü" +
+	"r diese Organisation aktivieren? Mitglieder brauchen dann einen Passkey," +
+	" um weiterzuarbeiten, und andere Sessions ohne SSO werden beendet.\x02Pa" +
+	"sskey-Pflicht für diese Organisation deaktivieren? Mitglieder können dan" +
+	"n wieder Passwörter nutzen, falls erlaubt.\x02Du musst angemeldet sein, " +
+	"um Organisationen zu verwalten.\x02Organisation nicht gefunden.\x02Nur E" +
+	"igentümer können die Passkey-Pflicht ändern.\x02Bitte registriere zuerst" +
+	" einen Passkey für dein Konto.\x02Passkey-Pflicht für die Organisation a" +
+	"ktiviert.\x02Passkey-Pflicht für die Organisation deaktiviert.\x02WebDAV" +
+	"-Zugangsdaten filtern\x02Noch keine WebDAV-Zugangsdaten.\x02Erstelle Zug" +
+	"angsdaten für ein Gerät, um Dateien per WebDAV hochzuladen oder zu lesen" +
+	".\x02WebDAV-URL kopieren\x02WebDAV-URL wurde in die Zwischenablage kopie" +
+	"rt.\x02WebDAV-URL konnte nicht kopiert werden.\x02Benutzername: %[1]s · " +
+	"Erstellt: %[2]s\x02Benutzername: %[1]s · Zuletzt verwendet: %[2]s\x02Ben" +
+	"utzername: %[1]s · Widerrufen: %[2]s\x02«%[1]s» widerrufen? Das Gerät ve" +
+	"rliert sofort den Zugriff.\x02WebDAV-Zugangsdaten\x02Feldattribut hinzuf" +
+	"ügen\x02Attribut hinzugefügt.\x02Dieses Attribut löschen? Bei Dateien e" +
+	"rfasste Werte bleiben erhalten.\x02Tag-Gruppen-Attribut hinzufügen\x02na" +
+	"mensgebend\x02Dokumenttyp «%[1]s» löschen?\x02Dokumenttyp «%[1]s» lösche" +
+	"n? Er wird von allen Dateien entfernt, die ihn verwenden (%[2]d). Ihre T" +
+	"ags und Feldwerte bleiben erhalten.\x02Attribut «%[1]s» erstellt.\x02Kei" +
+	"ne weiteren Tag-Gruppen verfügbar.\x02Dokumenttyp erstellen\x02Dokumentt" +
+	"yp erstellt.\x02Attribut gelöscht.\x02Dokumenttyp gelöscht.\x02Details s" +
+	"chliessen\x02Dokumenttypen\x02Aus der Bibliothek importieren\x02Feldattr" +
+	"ibut bearbeiten\x02Attribut aktualisiert.\x02Tag-Attribut bearbeiten\x02" +
+	"Attribut «%[1]s» aktualisiert.\x02Dokumenttypen importiert.\x02Importier" +
+	"en\x02Der Import ist nur für Spaces ohne Dokumenttypen, Tags und Felder " +
+	"verfügbar.\x02Noch keine Dokumenttypen in der Bibliothek verfügbar.\x02W" +
+	"ähle Dokumenttypen zum Importieren:\x02ID konnte nicht in eine Ganzzahl" +
+	" umgewandelt werden.\x02Dokumenttyp umbenennen\x02Dokumenttyp umbenannt " +
+	"zu «%[1]s».\x02Für Ordner ist keine Vorschau verfügbar.\x02Die Vorschau " +
+	"der Originalquelle ist nur für HTML-Dateien verfügbar.\x02Keine neuen Da" +
+	"teien gefunden.\x02Dateien hochgeladen.\x02In eine andere Inbox verschie" +
+	"ben\x02Metadaten neu laden\x02Aus der Inbox löschen\x02Diese Datei lösch" +
+	"en? Du kannst sie aus dem Papierkorb wiederherstellen.\x02Als erledigt m" +
+	"arkieren\x02Texterkennung (OCR) ist für Dateien über %[1]d MiB nicht mög" +
+	"lich. Die Vorschläge basieren nur auf dem Dateinamen.\x02Texterkennung (" +
+	"OCR) ist noch nicht bereit, Vorschläge basieren nur auf dem Dateinamen." +
+	"\x02Ziel manuell auswählen\x02Vorschläge basierend auf dem Dateinamen" +
+	"\x02Ungültiger Quellenfilter.\x02In «Inbox» suchen\x02Nach Quelle filter" +
+	"n\x02Datei ist nicht in der Inbox.\x02Keine passenden Ordner.\x02Datei «" +
+	"%[1]s» als erledigt markiert.\x02In die Inbox von «%[1]s» verschoben." +
+	"\x02Keine andere Inbox verfügbar. Du musst Mitglied eines anderen Space " +
+	"sein, oder dessen Inbox muss Übertragungen annehmen.\x02Inbox auswählen" +
+	"\x02Ziel-Inbox\x02Zur Auswahl stehen andere Spaces dieser Organisation, " +
+	"in denen du Mitglied bist oder deren Inbox Übertragungen annimmt.\x02Nac" +
+	"hricht (optional)\x02Deine Nachricht wird als Notiz mit deinem Namen ges" +
+	"peichert.\x02Beim Verschieben werden Dokumenttyp, Tags und Felder entfer" +
+	"nt. Versionen und Notizen bleiben erhalten.\x02Wenn du den Ziel-Space ni" +
+	"cht öffnen kannst, verlierst du nach dem Verschieben den Zugriff auf die" +
+	"se Datei.\x02Benutzer einem Space zuweisen\x02Zuweisen\x02Benutzer dem S" +
+	"pace zugewiesen.\x02Kein Space ausgewählt. Bitte wähle zuerst einen Spac" +
+	"e aus.\x02Du darfst Benutzer nicht Spaces zuweisen, weil du nicht der Ei" +
+	"gentümer bist.\x02Alle Benutzer der Organisation sind bereits zugewiesen" +
+	".\x02Eigentümer der Organisation können Benutzer erstellen.\x02Benutzer" +
+	"\x02Benutzer zuweisen\x02Benutzer ist diesem Space bereits zugewiesen." +
+	"\x02Du kannst dich nicht selbst aus einem Space entfernen.\x02Benutzer a" +
+	"us Space entfernen\x02Entfernen\x02Du darfst keine Benutzer aus Spaces e" +
+	"ntfernen, weil du nicht der Eigentümer bist.\x02Benutzer aus dem Space e" +
+	"ntfernt.\x02«%[1]s» aus diesem Space entfernen?\x02%[1]s · %[2]s\x02Noch" +
+	" keine Benutzer zugewiesen.\x02Tag oder Gruppe erstellen\x02Tag «%[1]s» " +
+	"löschen? Er wird von allen Dateien entfernt.\x02Tag-Gruppe «%[1]s» mit a" +
+	"llen ihren Tags löschen? Sie werden von allen Dateien entfernt.\x02Tags " +
+	"zuweisen\x02In Gruppe verschieben\x02Gruppe, %[1]d Tag\x02Gruppe, %[1]d " +
+	"Tags\x02Super-Tag\x02Tag-Gruppen-ID ist erforderlich.\x02Tag ist keine G" +
+	"ruppe.\x02Benutzer erstellen\x02Du darfst keine Benutzer erstellen. Kein" +
+	"e Organisation ausgewählt.\x02Du darfst keine Benutzer erstellen, weil d" +
+	"u nicht der Eigentümer bist.\x02Benutzer erstellt. Der Link zur Anmeldun" +
+	"g mit SSO wurde per E-Mail gesendet. Eigentümer haben ohne weitere Einri" +
+	"chtung Zugriff auf alle Spaces.\x02Benutzer erstellt. Der Link zur Anmel" +
+	"dung mit SSO wurde per E-Mail gesendet. Weise den Benutzer als Nächstes " +
+	"einem Space zu.\x02Benutzer erstellt. Das Passwort wurde per E-Mail gese" +
+	"ndet. Eigentümer können ohne weitere Einrichtung auf alle Spaces zugreif" +
+	"en.\x02Benutzer erstellt. Das Passwort wurde per E-Mail gesendet. Weise " +
+	"den Benutzer als Nächstes einem Space zu.\x02Du darfst keine Benutzer lö" +
+	"schen. Keine Organisation ausgewählt.\x02Du darfst keine Benutzer lösche" +
+	"n, weil du nicht der Eigentümer bist.\x02Benutzer aus der Organisation e" +
+	"ntfernt und Konto global gelöscht.\x02Benutzer aus der Organisation entf" +
+	"ernt.\x02Benutzer bearbeiten\x02Wenn jemand austritt, lösche die Person " +
+	"auch hier. Sie beim Identitätsanbieter zu deaktivieren, reicht nicht." +
+	"\x02SSO-Verknüpfung zurücksetzen\x02SSO-Verknüpfung dieses Benutzers zur" +
+	"ücksetzen? Der Benutzer wird abgemeldet und bei der nächsten Anmeldung " +
+	"mit SSO anhand der E-Mail-Adresse verknüpft. Falls SSO nicht vorgeschrie" +
+	"ben ist, funktionieren Passwort und Zugangsdaten des Benutzers bis dahin" +
+	".\x02Benutzer nicht gefunden.\x02Dieser Benutzer hat keine SSO-Verknüpfu" +
+	"ng.\x02SSO-Verknüpfung zurückgesetzt. Der Benutzer wird bei der nächsten" +
+	" Anmeldung mit SSO neu verknüpft.\x02«%[1]s» aus der Organisation entfer" +
+	"nen?\x02«%[1]s» aus der Organisation entfernen und das Konto global lösc" +
+	"hen?\x02Konto einer anderen Organisation\x02Dateien werden hochgeladen, " +
+	"bitte warte einen Moment.\x02Du kannst einen Space auswählen, sobald der" +
+	" Upload abgeschlossen ist. Falls nichts passiert, öffne die Dateien erne" +
+	"ut.\x02Die Dateien sind nicht mehr verfügbar.\x02Dateien werden %[1]d Mi" +
+	"nuten aufbewahrt, bis du einen Space auswählst. Bitte öffne oder teile s" +
+	"ie erneut.\x02Erstelle einen Space oder bitte einen Eigentümer deiner Or" +
+	"ganisation, dich einem zuzuweisen. Öffne oder teile die Dateien danach e" +
+	"rneut.\x02Wähle innert %[1]d Minuten einen Space aus.\x02Space auswählen" +
+	"\x02Verarbeitung der geteilten Dateien fehlgeschlagen.\x02Dateien hochge" +
+	"laden, bitte wähle einen Space aus.\x02Du kannst höchstens %[1]d Dateien" +
+	" auf einmal teilen.\x02Die Dateien sind zusammen grösser als %[1]s.\x02F" +
+	"ehlerhafter Upload-Inhalt.\x02Datei hochgeladen, bitte wähle einen Space" +
+	" aus.\x02Ungültige OpenCloud-Berechtigungs-ID.\x02Ungültiger öffentliche" +
+	"r OpenCloud-Link.\x02Datei von URL importieren\x02Eine aus OpenCloud get" +
+	"eilte Datei ist bereit zum Importieren.\x02Herunterladen und fortfahren" +
+	"\x02Datei importieren\x02Feld erstellen\x02Feld «%[1]s» erstellt.\x02Fel" +
+	"d gelöscht.\x02Feld bearbeiten\x02Feld aktualisiert.\x02Feld «%[1]s» lös" +
+	"chen?\x02Feld «%[1]s» löschen? Sein Wert wird von allen Dateien entfernt" +
+	", die es verwenden (%[2]d). Das kann nicht rückgängig gemacht werden." +
+	"\x02Space «%[1]s» erstellt.\x02Space nicht gefunden.\x02Space gelöscht." +
+	"\x02Space bearbeiten\x02Privat\x02Standard\x02Ein Eigentümer deiner Orga" +
+	"nisation muss dich einem Space zuweisen.\x02Spaces\x02%[1]s (%[2]s)\x02a" +
+	"ktiv\x02Erstelle deinen ersten Space\x02Ein Space hält die Dokumente ein" +
+	"es Bereichs zusammen, zum Beispiel deiner Firma, einer Abteilung oder de" +
+	"iner privaten Dokumente. Wähle einen vorgeschlagenen Namen oder gib eine" +
+	"n eigenen ein.\x02Space «%[1]s» löschen? Auf seine Dokumente kann danach" +
+	" nicht mehr zugegriffen werden.\x02Die angeforderte Seite konnte nicht g" +
+	"eladen werden.\x02«%[1]s» zugewiesen.\x02Tag erstellen und zuweisen\x02T" +
+	"ag-Gruppe «%[1]s» erstellt.\x02«%[1]s» erstellt und zugewiesen.\x02Tag «" +
+	"%[1]s» erstellt.\x02«%[1]s» gelöscht.\x02Gruppe, %[1]d Tags, %[2]d ausge" +
+	"wählt\x02Gruppe, %[1]d Tag, %[2]d ausgewählt\x02Zusammengesetzt aus %[1]" +
+	"s\x02Zugewiesene Tags anzeigen\x02Gruppe erstellen\x02Tags von «%[1]s»" +
+	"\x02Tag bearbeiten\x02«%[1]s» aktualisiert.\x02Layout wird nicht unterst" +
+	"ützt.\x02Zugewiesene Tags bearbeiten\x02Gruppe «%[1]s»\x02Tag in Gruppe" +
+	" verschieben\x02Aus der Gruppe entfernt.\x02In Gruppe «%[1]s» verschoben" +
+	".\x02Aus Gruppe entfernen\x02Tag «%[1]s» vollständig löschen? Er wird vo" +
+	"n allen Dateien entfernt, nicht nur von dieser.\x02Zuweisung von «%[1]s»" +
+	" aufgehoben.\x02«%[1]s» endgültig gelöscht.\x02«%[1]s» endgültig löschen" +
+	"? Alle Versionen, Tags, Feldwerte und Notizen werden ebenfalls gelöscht." +
+	" Das kann nicht rückgängig gemacht werden.\x02Papierkorb geleert.\x02Geä" +
+	"ndert am\x02Keine Tags zugewiesen.\x02Ordner können nicht wiederhergeste" +
+	"llt werden.\x02Datei ist nicht gelöscht.\x02Der ursprüngliche übergeordn" +
+	"ete Ordner fehlt. In die Inbox wiederhergestellt.\x02«%[1]s» in der Inbo" +
+	"x wiederhergestellt.\x02«%[1]s» wiederhergestellt.\x02«%[1]s» in «%[2]s»" +
+	" wiederhergestellt.\x02Wiederherstellen\x02Endgültig löschen\x02Deine Or" +
+	"ganisation erlaubt das endgültige Löschen von Dateien nicht.\x02Die Date" +
+	"i ist nicht mehr im Papierkorb.\x02Papierkorb ist leer.\x02Gelöscht: %[1" +
+	"]s von %[2]s\x02Papierkorb leeren\x02Alle Dateien im Papierkorb dieses S" +
+	"pace (%[1]d) endgültig löschen? Das kann nicht rückgängig gemacht werden" +
+	".\x02Dateivorschau ist für Ordner nicht verfügbar.\x02Web-Upload\x02Öffn" +
+	"en mit\x02URL-Import\x02WebDAV\x02Systemextraktion\x02«%[1]s» ist erford" +
+	"erlich.\x02Bitte gib eine gültige E-Mail-Adresse ein.\x02«%[1]s» muss mi" +
+	"ndestens %[2]s sein.\x02«%[1]s» darf höchstens %[2]s Zeichen haben.\x02«" +
+	"%[1]s» darf höchstens %[2]s sein.\x02«%[1]s» ist ungültig.\x02Upload ist" +
+	" zu gross.\x02Datei kann nicht geparst werden.\x02Das Formular ist zu gr" +
+	"oss.\x02Formular kann nicht geparst werden.\x02Formular kann nicht dekod" +
+	"iert werden.\x02Formular kann nicht validiert werden.\x02Aktuelle URL ka" +
+	"nn nicht geparst werden.\x02URL-Abfrage kann nicht dekodiert werden.\x02" +
+	"Nur Eigentümer der Organisation können Spaces, Benutzer und Einstellunge" +
+	"n verwalten.\x02Nicht möglich, die Datei ist grösser als %[1]d MiB\x02Fe" +
+	"hlgeschlagen\x02Ausstehend\x02Du hast keine Berechtigung, auf diese Orga" +
+	"nisation zuzugreifen.\x02Du hast keine Berechtigung, auf diesen Space zu" +
+	"zugreifen.\x02Space-Kontext nicht gefunden.\x02Der Zugriff konnte nicht " +
+	"überprüft werden.\x02Organisationsdatenbank nicht gefunden.\x02Transakt" +
+	"ion konnte nicht gestartet werden.\x02Datei konnte nicht gespeichert wer" +
+	"den.\x02Die Daten konnten nicht gelesen werden.\x02Es wurden keine Backu" +
+	"p-Codes zurückgegeben.\x02Die Backup-Codes wurden neu generiert.\x02Back" +
+	"up-Codes konnten nicht neu generiert werden.\x02Dialog schliessen\x02Sch" +
+	"liessen\x02«%[1]s» herunterladen\x02Maximale Dateigrösse: %[1]s.\x02Vors" +
+	"chlag\x02optional\x02erforderlich\x02Aktionen\x02Bestätige beim Fortfahr" +
+	"en mit deinem Passkey.\x02Stattdessen einen Backup-Code verwenden\x02Bac" +
+	"kup-Code\x02Diese Organisation befindet sich im Wartungsmodus. Einige Fu" +
+	"nktionen sind möglicherweise nicht verfügbar. Bitte wende dich an deinen" +
+	" Administrator.\x02Anwendungspassphrase\x02App entsperren\x02Passphrase " +
+	"ist erforderlich.\x02Ungültige Passphrase.\x02Ein Fehler ist aufgetreten" +
+	". Bitte versuche es erneut.\x02Zu viele Entsperrversuche. Bitte versuche" +
+	" es in einer Minute erneut.\x02Anwendung entsperrt. Start wird fortgeset" +
+	"zt.\x02Hauptmenü\x02Gib diesem Passkey einen optionalen Namen, damit du " +
+	"ihn später wiedererkennst.\x02Nach der Registrierung werden neue druckba" +
+	"re Backup-Codes einmal angezeigt. Speichere sie, bevor du schliesst. Dei" +
+	"ne bisherigen Backup-Codes funktionieren dann nicht mehr.\x02Nach der Re" +
+	"gistrierung werden druckbare Backup-Codes einmal angezeigt. Speichere si" +
+	"e, bevor du schliesst.\x02Nach der Einrichtung ist die Passwort-Anmeldun" +
+	"g für dieses Konto deaktiviert. Verwende stattdessen Passkeys und Backup" +
+	"-Codes.\x02Passkey-Name (optional)\x02Lädt…\x02Wichtig: Diese Backup-Cod" +
+	"es werden nur einmal angezeigt. Speichere, drucke oder lade sie jetzt he" +
+	"runter, bevor du diesen Dialog schliesst.\x02Wenn du diese Codes und dei" +
+	"nen Passkey verlierst, ist eine Kontowiederherstellung möglicherweise ni" +
+	"cht mehr möglich.\x02SimpleDMS Backup-Codes\x02Erstellt\x02Bewahre diese" +
+	" Backup-Codes an einem sicheren Ort auf.\x02Diese Codes werden nur einma" +
+	"l angezeigt.\x02Codes\x02Druckdialog wurde geöffnet.\x02Die Backup-Codes" +
+	" wurden in die Zwischenablage kopiert.\x02Backup-Codes konnten nicht aut" +
+	"omatisch kopiert werden.\x02Die Backup-Codes wurden heruntergeladen.\x02" +
+	"Codes drucken\x02Codes kopieren\x02Verrechnung per Rechnung akzeptieren" +
+	"\x02Übertragungen in die Inbox zulassen\x02Aktiver Tab\x02Mich als Space" +
+	"-Eigentümer hinzufügen\x02Zur Inbox hinzufügen\x02Admin\x02Österreich" +
+	"\x02Belgien\x02Text\x02Integrierte Spalte\x02Bulgarien\x02Dateien lesen" +
+	"\x02Inbox lesen\x02In Inbox hochladen\x02Checkbox\x02Bereinigung aussteh" +
+	"end\x02Client Secret\x02Neue Passphrase bestätigen\x02Passwort bestätige" +
+	"n\x02Warnung bestätigen\x02Erstelltes Ziel\x02Statuswerte der Zugangsdat" +
+	"en\x02Kroatien\x02Aktuelles oder temporäres Passwort\x02Aktuelle Passphr" +
+	"ase\x02Zypern\x02Tschechien\x02Archiv nach dem Entpacken löschen\x02Däne" +
+	"mark\x02Beschreibung\x02Ziel\x02E-Mail\x02E-Mail-Domains\x02Englisch\x02" +
+	"Estland\x02Feld\x02Datei\x02Dateityp\x02Finnland\x02Vorname\x02Ordnernam" +
+	"e\x02Frankreich\x02Französisch\x02Deutsch\x02Deutschland\x02Griechenland" +
+	"\x02Gruppe\x02Ungarn\x02Island\x02Irland\x02Ist Markdown\x02Wert im Date" +
+	"inamen verwenden\x02Ist unbegrenzt\x02Italienisch\x02Italien\x02Bezeichn" +
+	"ung\x02Sprache\x02Nachname\x02Lettland\x02Layout\x02Bibliothek-Vorlagens" +
+	"chlüssel\x02Liechtenstein\x02Litauen\x02Lokal\x02Luxemburg\x02MCP\x02Mal" +
+	"ta\x02Maximale Upload-Grösse MiB\x02Nachricht\x02Geld\x02Niederlande\x02" +
+	"Neuer Ordnername\x02Neuer Name\x02Neue Passphrase\x02Neues Passwort\x02N" +
+	"orwegen\x02Zahl\x02Nur zugewiesen\x02Aktion\x02Operator\x02Sonstiges\x02" +
+	"Eigentümer\x02Öffnen mit\x02Passwort\x02Polen\x02Portugal\x02Vorschau-Ta" +
+	"b\x02Pro\x02In Verarbeitung\x02Push-URL\x02Bereit\x02Rolle\x02Rumänien" +
+	"\x02S3\x02Suchanfrage\x02Secret-Länge\x02Verlauf anzeigen\x02Tags anzeig" +
+	"en\x02Einfach\x02Slowakei\x02Slowenien\x02Spanien\x02Newsletter abonnier" +
+	"en\x02Super\x02Supporter\x02Schweden\x02Schweiz\x02Tag\x02Vorlagenschlüs" +
+	"sel\x02Temporäre Session\x02Text\x02Testphase\x02URL\x02URL-Import\x02Ei" +
+	"nheit\x02Unbekannt\x02Upload-Token\x02Wird hochgeladen\x02Benutzer\x02We" +
+	"rt\x02Wertende\x02Wertbeginn\x02Versionsnummer\x02Ansichtsmodus\x02WebDA" +
+	"V\x02Weboberfläche\x02Eigenschaften\x02Grössen\x02Registrieren\x02Regist" +
+	"rierung\x02Kostenlose 30-Tage-Testphase, keine Kreditkarte erforderlich." +
+	"\x02Organisationsname\x02Persönlich\x02Land\x02Nutzungsbedingungen akzep" +
+	"tieren\x02Datenschutzerklärung akzeptieren\x02Registrierung erfolgreich," +
+	" bitte überprüfe deine E-Mails für dein Passwort.\x02Bitte akzeptiere di" +
+	"e Nutzungsbedingungen und die Datenschutzerklärung.\x02Bitte gib bei Reg" +
+	"istrierungen ausserhalb der Schweiz den Namen einer Organisation an. Pri" +
+	"vatpersonen können sich nur aus der Schweiz registrieren.\x02Zu viele Re" +
+	"gistrierungsversuche. Bitte versuche es in einer Stunde erneut.\x02Die R" +
+	"egistrierung ist deaktiviert.\x02Die Registrierung ist vorübergehend nic" +
+	"ht verfügbar.\x02Organisation gelöscht.\x02%[1]s (%[2]d)\x02%[1]s, gelös" +
+	"cht am %[2]s\x02Für diese Organisation läuft gerade ein Backup, eine Dat" +
+	"eiprüfung oder das endgültige Löschen. Bitte versuche es später erneut." +
+	"\x02Tatsächliche Grösse %[1]s\x02Alle Organisationen\x02Ein Eigentümer m" +
+	"uss die SSO-Verbindung entfernen, bevor du diese Organisation zurück in " +
+	"die Testphase versetzen kannst.\x02Eine Organisation kann erst 30 Tage n" +
+	"ach dem Löschen endgültig gelöscht werden.\x02Ein Konto mit der E-Mail-A" +
+	"dresse %[1]s existiert bereits.\x02Die automatische Wiederherstellung br" +
+	"aucht ein temporäres Objekt im Speicher dieser Organisation.\x02Zurück z" +
+	"u den Organisationen\x02Die E-Mail-Adresse eines Kontos fehlt im Backup." +
+	"\x02Ein Dateiinhalt im Backup passt nicht zur gespeicherten Datei.\x02De" +
+	"r Inhalt einer gespeicherten Datei fehlt im Backup.\x02Das Backup enthäl" +
+	"t einen ungültigen Eintrag.\x02Das Backup enthält einen ungültigen Speic" +
+	"herdateinamen.\x02Das Backup enthält doppelte Einträge.\x02Der Backup-Ei" +
+	"ntrag %[1]s ist ungültig.\x02Der Backup-Eintrag %[1]s fehlt.\x02Der Back" +
+	"up-Eintrag %[1]s ist zu gross.\x02Backup-Datei\x02Die Backup-Datei ist l" +
+	"eer.\x02Das Backup hat zu viele Einträge.\x02Das Backup ist kein gültige" +
+	"s ZIP-Archiv.\x02Das Backup ist zu gross. Die maximal erlaubte Grösse is" +
+	"t %[1]s.\x02Backup als Organisation «%[1]s» wiederhergestellt.\x02Die E-" +
+	"Mail-Adresse eines Benutzers fehlt im Backup.\x02Kann endgültig gelöscht" +
+	" werden ab: %[1]s\x02Der Wechsel von Plänen ist deaktiviert.\x02Dateien " +
+	"prüfen\x02Prüfe deine E-Mails\x02%[1]d gespeicherte Dateien mit %[2]d Li" +
+	"stenabfragen in %[3]s geprüft. Der Inhalt der Objekte wird nicht geprüft" +
+	".\x02Organisation erstellen\x02Organisation «%[1]s» löschen? Alle Konten" +
+	", die ihr gehören, werden global gelöscht.\x02«%[1]s» mit allen Versione" +
+	"n, Notizen, Tags und Feldern endgültig löschen? Das kann nicht rückgängi" +
+	"g gemacht werden.\x02Gelöschter Space «%[1]s»\x02Das Löschen von Organis" +
+	"ationen ist deaktiviert.\x02Dokument endgültig gelöscht.\x02Upload-Limit" +
+	" bearbeiten\x02Das entpackte Backup ist zu gross.\x02Erwartete Grösse %[" +
+	"1]s\x02Dateiprüfung\x02Dateiprüfung: %[1]s\x02Datei aus dem temporären O" +
+	"bjekt wiederhergestellt.\x02Dateien: %[1]s\x02Organisationen filtern\x02" +
+	"Wichtig\x02E-Mail des ersten Benutzers: %[1]s\x02Initialisiert: %[1]s" +
+	"\x02Wartungsmodus: %[1]s\x02Ungültiger Paginierungsbereich.\x02Fehlt im " +
+	"Speicher\x02Meiste Dateien zuerst\x02Höchster Speicherverbrauch zuerst" +
+	"\x02Kein Kontokontext verfügbar.\x02Es ist weder eine Prüfsumme noch die" +
+	" ursprüngliche Upload-Grösse erfasst. Die Speichergrösse wurde nicht kor" +
+	"rigiert.\x02Für diese Datei wurde weder ein Inhalts- noch ein Speicher-H" +
+	"ash erfasst. Ihr hochgeladener Inhalt kann nicht automatisch geprüft wer" +
+	"den.\x02Keine Probleme gefunden.\x02Keine Organisationen gefunden.\x02Ke" +
+	"in temporäres Objekt\x02Keine Dokumentversion, zum Beispiel eine Vorscha" +
+	"u\x02Nicht an den endgültigen Ort verschoben\x02Objekt %[1]s\x02Nur Doku" +
+	"mente im Papierkorb können endgültig gelöscht werden.\x02Stelle nur Back" +
+	"ups aus vertrauenswürdigen Quellen wieder her. Backup-Dateien, besonders" +
+	" die Datenbank, können beschädigt oder schädlich sein. Benutzer aus dies" +
+	"em Backup dürfen in diesem System noch nicht existieren. Die Wiederherst" +
+	"ellung schlägt fehl, wenn bereits ein Konto mit derselben E-Mail-Adresse" +
+	" existiert.\x02Die Organisations-ID ist erforderlich.\x02Das Wiederherst" +
+	"ellen von Organisations-Backups ist deaktiviert.\x02Organisations-Backup" +
+	"s sind deaktiviert.\x02Organisation erstellt. Der Eigentümer erhält das " +
+	"Passwort per E-Mail.\x02Organisation endgültig gelöscht.\x02Die Organisa" +
+	"tion ist noch nicht initialisiert.\x02Organisationen\x02Organisationen (" +
+	"%[1]d)\x02Das endgültige Löschen hat bereits begonnen.\x02Organisation «" +
+	"%[1]s» mit allen Dateien und Konten endgültig löschen? Dies kann nicht r" +
+	"ückgängig gemacht werden.\x02Plan auf «%[1]s» geändert.\x02Plan: %[1]s" +
+	"\x02Bitte öffne diese Seite aus SimpleDMS heraus.\x02Bitte wähle eine Ba" +
+	"ckup-ZIP-Datei aus.\x02Erfasste Speichergrösse korrigiert.\x02Aus tempor" +
+	"ärem Objekt wiederherstellen\x02Backup wiederherstellen\x02Grösse weich" +
+	"t vom Upload ab\x02Organisationen sortieren\x02Space «%[1]s»\x02Spaces: " +
+	"%[1]s\x02Speicherkontingent: %[1]s\x02Belegter Speicher: %[1]s\x02Gespei" +
+	"cherte Datei %[1]s\x02Gespeicherte Datei nicht gefunden.\x02Ausserhalb d" +
+	"es Organisationsspeichers abgelegt\x02Temporäres Objekt vorhanden\x02Das" +
+	" Backup kann nicht erstellt werden, weil Dateien im Speicher fehlen oder" +
+	" beschädigt sind (%[1]d). Bitte kontaktiere den Support.\x02Der Inhalt d" +
+	"ieser Dateien ist nicht mehr verfügbar. Downloads und Backups schlagen f" +
+	"ehl.\x02Die Datei gehört zu einem anderen Speicherort.\x02Der Inhalt der" +
+	" Datei stimmt nicht mit dem erfassten Inhalts-Hash überein. Die Datei wu" +
+	"rde nicht repariert.\x02Das Problem besteht nicht mehr. Lade die Seite n" +
+	"eu, um den aktuellen Stand zu sehen.\x02Die Datenbank dieser Organisatio" +
+	"n kann nicht gelesen werden. Wenn sie sich nicht reparieren lässt, entfe" +
+	"rne ihre Datei und versuche es erneut.\x02Die Datenbank dieser Organisat" +
+	"ion fehlt oder ist beschädigt.\x02Das Objekt konnte nicht geprüft werden" +
+	". Die Grösse wurde nicht korrigiert.\x02Das Objekt stimmt nicht mit dem " +
+	"erfassten Speicher-Hash überein und es ist kein Inhalts-Hash verfügbar. " +
+	"Die Datei wurde nicht repariert.\x02Die entpackte Grösse des Objekts bet" +
+	"rägt %[1]d Bytes, die erfasste Upload-Grösse aber %[2]d Bytes. Die Datei" +
+	" wurde nicht repariert.\x02Die Datenbank der Organisation «%[1]s» (%[2]s" +
+	") kann nicht gelesen werden. Vielleicht braucht «%[1]s» noch Dateien im " +
+	"Speicher dieser Organisation.\x02Die Organisation «%[1]s» (%[2]s) brauch" +
+	"t noch Dateien im Speicher dieser Organisation. Siehe die Dateiprüfung v" +
+	"on «%[1]s».\x02Die gespeicherte Datei hat sich geändert. Lade die Seite " +
+	"neu und versuche es erneut.\x02Das temporäre Objekt konnte nicht geprüft" +
+	" werden. Die Datei wurde nicht wiederhergestellt.\x02Das temporäre Objek" +
+	"t existiert nicht mehr.\x02Diese Dateien liegen im Speicher einer andere" +
+	"n Organisation, zum Beispiel nach einer Wiederherstellung mit einer älte" +
+	"ren Version. Solange sie dort liegen, kann die andere Organisation nicht" +
+	" endgültig gelöscht werden.\x02Diese Dateien wurden im Speicher abgeschn" +
+	"itten oder ersetzt, oder ihre erfasste Grösse ist falsch. Erfasste Hashe" +
+	"s müssen übereinstimmen. Bei älteren Dateien ohne Hashes kann nur die Sp" +
+	"eichergrösse korrigiert werden, nachdem die Datei vollständig dekodiert " +
+	"und ihre ursprüngliche Grösse geprüft wurde.\x02Diese Uploads wurden vor" +
+	" mehr als einer Stunde abgeschlossen, aber nicht an ihren endgültigen Or" +
+	"t verschoben. Ohne temporäres Objekt schlagen Downloads und Backups fehl" +
+	".\x02Organisation ohne Namen\x02Diese Version des Backup-Formats wird ni" +
+	"cht unterstützt.\x02Upload-Limit: %[1]s\x02Benutzer: %[1]s\x02Inhalt prü" +
+	"fen und Grösse korrigieren\x02Version %[1]d von «%[2]s»\x02Wir haben dir" +
+	" eine E-Mail mit einem temporären Passwort gesendet. Melde dich damit un" +
+	"d mit deiner E-Mail-Adresse an.\x02Mit Anmeldungen\x02Ja (%[1]s)\x02Du l" +
+	"ädst bereits ein Backup dieser Organisation herunter.\x02Du darfst dies" +
+	"e Organisation nicht löschen.\x02Du darfst das Backup dieser Organisatio" +
+	"n nicht herunterladen.\x02Du musst Admin sein, um Pläne zu ändern.\x02Du" +
+	" musst Admin sein, um Dateien zu prüfen.\x02Du musst Admin sein, um Orga" +
+	"nisationen zu verwalten.\x02Du musst Admin sein, um Dateien zu repariere" +
+	"n.\x02Du musst Admin sein, um Organisations-Backups wiederherzustellen." +
+	"\x02Du musst angemeldet sein, um Pläne zu ändern.\x02ZIP-Datei, höchsten" +
+	"s 512 MiB\x02Über\x02Rechtliches\x02Impressum\x02Datenschutzerklärung" +
+	"\x02Nutzungsbedingungen\x02Client-ID\x02Hauptnavigation\x02Dein Browser " +
+	"kann dieses Video nicht abspielen.\x02Dein Browser kann diese Audiodatei" +
+	" nicht abspielen.\x02Für Archive gibt es keine Vorschau. Lade die Datei " +
+	"herunter, um sie zu öffnen.\x02Für diesen Dateityp gibt es keine Vorscha" +
+	"u. Lade die Datei herunter, um sie zu öffnen.\x02Hochladen fehlgeschlage" +
+	"n.\x02Die Anfrage hat zu lange gedauert. Bitte versuche es erneut.\x02Si" +
+	"mpleDMS ist nicht erreichbar. Prüfe deine Verbindung und versuche es ern" +
+	"eut.\x02Öffnen / schliessen\x02Eingeklappte Abschnitte werden nicht gesp" +
+	"eichert.\x02Mindestens 12 Zeichen\x02Trenne mehrere Domains mit Kommas" +
+	"\x02Die Backup-Codes konnten nicht angezeigt werden. Bitte generiere sie" +
+	" neu.\x02Dieser Browser unterstützt keine Passkeys.\x02Passkey-Anmeldung" +
+	" abgebrochen.\x02Passkey-Anmeldung fehlgeschlagen. Bitte versuche es ern" +
+	"eut.\x02Bestätigung mit Passkey abgebrochen.\x02Bestätigung mit Passkey " +
+	"fehlgeschlagen. Bitte versuche es erneut.\x02Passkey registriert.\x02Die" +
+	"ses Gerät hat bereits einen Passkey für dein Konto.\x02Passkey-Registrie" +
+	"rung abgebrochen.\x02Passkey-Registrierung fehlgeschlagen. Bitte versuch" +
+	"e es erneut.\x02Bitte wähle eine Tag-Gruppe aus.\x02Bitte wähle ein Feld" +
+	" aus.\x02Bitte wähle mindestens einen Dokumenttyp aus.\x02Bitte wähle ei" +
+	"nen Benutzer aus.\x02Bitte wähle einen Space aus.\x02Du wirst abgemeldet" +
+	", wenn du den Browser schliesst, spätestens nach 12 Stunden. MCP-Zugangs" +
+	"daten sind nicht verfügbar.\x02Alle Benutzer der Organisation können Dat" +
+	"eien aus ihren Inboxes an diesen Space senden, auch wenn sie ihm nicht z" +
+	"ugewiesen sind.\x02Adresse des Identitätsanbieters, die mit https:// beg" +
+	"innt, zum Beispiel https://login.example.com\x02Muss bei jeder Änderung " +
+	"neu eingegeben werden\x02Für Zahlen und Beträge, zum Beispiel km oder CH" +
+	"F\x02Die App startet danach, ohne dass sie entsperrt werden muss.\x02Unl" +
+	"imited\x02Dieses PDF kann nicht angezeigt werden. Es ist möglicherweise " +
+	"beschädigt oder mit einem Passwort geschützt. Lade die Datei herunter, u" +
+	"m sie zu öffnen.\x02Die Verifizierung ist fehlgeschlagen. Bitte versuche" +
+	" es erneut.\x02Bitte warte, bis die Verifizierung abgeschlossen ist.\x02" +
+	"Die Verifizierung ist abgelaufen. Bitte versuche es erneut.\x02Die Verif" +
+	"izierung ist vorübergehend nicht verfügbar. Bitte versuche es erneut." +
+	"\x02Deine Registrierung wird übermittelt. Bitte warte.\x02Die Zeit für d" +
+	"ie Verifizierung ist abgelaufen. Bitte versuche es erneut.\x02Für die Ve" +
+	"rifizierung ist JavaScript erforderlich.\x02Temporäres Passwort abgelauf" +
+	"en.\x02Backup-Codes konnten nicht generiert werden.\x02Neues Passwort mu" +
+	"ss sich vom aktuellen Passwort unterscheiden.\x02Ein Passwort ist bereit" +
+	"s gesetzt. Bitte verwende stattdessen das Formular «Passwort ändern»." +
+	"\x02Das Passwort muss mindestens zwölf Zeichen lang sein.\x02Passwörter " +
+	"stimmen nicht überein.\x02Salt konnte nicht generiert werden.\x02Ungülti" +
+	"ge Passkey-Anmeldung.\x02Passkey-Anmeldung fehlgeschlagen.\x02Die Passke" +
+	"y-Anmeldung ist für dieses Konto nicht aktiviert.\x02Passkey-Registrieru" +
+	"ng fehlgeschlagen.\x02Du benötigst mindestens einen Passkey, bevor du Ba" +
+	"ckup-Codes erstellen kannst.\x02Ungültige Anmeldedaten für die Backup-An" +
+	"meldung.\x02Konto nicht gefunden.\x02Verwende für dein eigenes Konto «Ba" +
+	"ckup-Codes neu generieren» auf deiner Kontoseite.\x02Nur Admins können d" +
+	"ie unterstützte Passkey-Wiederherstellung für Admins und Supporter ausfü" +
+	"hren.\x02Das Zielkonto hat keine Passkeys konfiguriert.\x02Passkey nicht" +
+	" gefunden.\x02Ungültige Konfiguration der Passkey-Origin.\x02Fehlende Ko" +
+	"nfiguration für die Passkey-RP-ID.\x02Der Passkey-Dienst konnte nicht in" +
+	"itialisiert werden.\x02Die Passkey-Challenge ist ungültig oder abgelaufe" +
+	"n.\x02Unbekannte Passkey-Anmeldeinformation.\x02Passkey-Konto nicht gefu" +
+	"nden.\x02Temporäres Passwort konnte nicht generiert werden.\x02App berei" +
+	"ts initialisiert.\x02Es läuft ab am\x02Neue Organisationsregistrierung" +
+	"\x02Die Organisation «%[1]s» wurde von %[2]s registriert.\x02Dies ist ei" +
+	"ne automatisierte Nachricht, bitte antworte nicht darauf.\x02Willkommen " +
+	"bei SimpleDMS\x02SimpleDMS Passwort zurücksetzen\x02Neuer Benutzer hat s" +
+	"ich mit SSO angemeldet\x02%[1]s hat sich zum ersten Mal bei der Organisa" +
+	"tion «%[2]s» angemeldet. Ein Benutzerkonto wurde automatisch erstellt." +
+	"\x02Weise den Benutzer als Nächstes einem Space zu.\x02SSO-Verbindung ge" +
+	"ändert\x02Falls du diese Änderung nicht erwartet hast, prüfe sofort die" +
+	" SSO-Einstellungen der Organisation.\x02Einstellungen der Organisation ö" +
+	"ffnen\x02Neue %[1]s-Zugangsdaten erstellt\x02Die %[1]s-Zugangsdaten «%[2" +
+	"]s» wurden für dein Konto erstellt. Sie gewähren Zugriff auf den Space «" +
+	"%[3]s» der Organisation «%[4]s».\x02Falls du diese Zugangsdaten nicht er" +
+	"stellt hast, melde dich an und widerrufe sie sofort.\x02Der neue Benutze" +
+	"r hat eine E-Mail mit einem temporären Passwort erhalten.\x02Der neue Be" +
+	"nutzer hat eine E-Mail mit dem Link zur Anmeldung mit SSO erhalten.\x02N" +
+	"eues Benutzerkonto erstellt\x02Du hast in der Organisation «%[2]s» ein B" +
+	"enutzerkonto für %[1]s erstellt.\x02Falls du dieses Benutzerkonto nicht " +
+	"erstellt hast, melde dich an und lösche es sofort.\x02Backup-Code zur An" +
+	"meldung verwendet\x02Dein Konto wurde mit einem Backup-Code angemeldet. " +
+	"Jeder Backup-Code kann nur einmal verwendet werden.\x02Falls du dich nic" +
+	"ht angemeldet hast, generiere sofort deine Backup-Codes neu und lösche P" +
+	"asskeys, die du nicht erkennst.\x02Anmeldemethode geändert\x02Falls du d" +
+	"iese Änderung nicht erwartet hast, hat möglicherweise jemand anderes Zug" +
+	"riff auf dein Konto. Setze dein Passwort zurück, oder lösche Passkeys, d" +
+	"ie du nicht erkennst, und generiere deine Backup-Codes neu. Wenn du dich" +
+	" nicht mehr anmelden kannst, wende dich an deinen Administrator.\x02Plan" +
+	" der Organisation geändert\x02%[4]s hat den Plan der Organisation «%[1]s" +
+	"» von %[2]s auf %[3]s geändert.\x02Dein Konto wurde erfolgreich erstell" +
+	"t.\x02Bitte melde dich an und ändere dein Passwort so bald wie möglich." +
+	"\x02Anmeldeseite öffnen\x02Für dein Konto wurde eine Passwort-Zurücksetz" +
+	"ung angefordert.\x02Dein altes Passwort funktioniert weiterhin, bis du e" +
+	"s änderst.\x02Falls du das nicht angefordert hast, kannst du diese E-Mai" +
+	"l ignorieren.\x02Dein Konto hat einen Passkey und verwendet deshalb kein" +
+	" Passwort. Melde dich mit deinem Passkey oder einem Backup-Code an.\x02F" +
+	"alls du beides nicht hast, bitte deinen Administrator um neue Backup-Cod" +
+	"es.\x02Melde dich mit dem Konto deiner Organisation an.\x02«%[1]s» hat d" +
+	"ich zur Organisation «%[2]s» eingeladen.\x02«%[1]s» hat dich eingeladen." +
+	"\x02Dein temporäres Passwort ist\x02Zugangsdaten nicht gefunden.\x02Die " +
+	"MCP-Zugangsdaten haben keine Schreibberechtigung.\x02Bitte melde dich mi" +
+	"t SSO bei SimpleDMS an. Danach funktionieren diese Zugangsdaten wieder." +
+	"\x02Ungültige MCP-Zugangsdaten.\x02Melde dich ohne «Temporäre Session» e" +
+	"rneut an, um MCP-Zugangsdaten zu verwalten.\x02Bitte gib eine Client-Bez" +
+	"eichnung mit höchstens %[1]d Zeichen ein.\x02Ein Konto mit dieser E-Mail" +
+	"-Adresse ist bereits vorhanden. Bitte melde dich an oder setze dein Pass" +
+	"wort zurück.\x02App ist nicht mit Passphrase verschlüsselt.\x02Keine Pas" +
+	"sphrase gesetzt.\x02Neue Passphrase ist erforderlich.\x02Neue Passphrase" +
+	" stimmt nicht mit der Bestätigung überein.\x02Die aktuelle Passphrase is" +
+	"t erforderlich.\x02Die maximale Upload-Grösse muss grösser oder gleich 0" +
+	" sein.\x02Laufzeitumgebung\x02Listen-Port\x02Datenverzeichnis\x02CIDRs v" +
+	"ertrauenswürdiger Proxys\x02Überschreibungen durch Umgebungsvariablen be" +
+	"im Start\x02Diese zusätzlichen Umgebungswerte wurden beim Start erfasst." +
+	" Nicht gesetzte Werte verwenden die Standardwerte der Komponenten; ungül" +
+	"tige Überschreibungen fallen möglicherweise auf die Standardwerte zurück" +
+	". Entwicklungseinstellungen gelten nur im Entwicklungsmodus. Passwörter " +
+	"und der Profiling-Pfad werden nur als gesetzt oder nicht gesetzt angezei" +
+	"gt.\x02Allgemein\x02Öffentlicher Origin\x02WebAuthn Relying Party ID\x02" +
+	"WebAuthn Relying Party Name\x02Schutz durch Passphrase\x02Dateiverschlüs" +
+	"selung\x02Unsichere Cookies\x02Maximale Upload-Grösse\x02Gespeicherte Ko" +
+	"nfiguration beim Start überschreiben\x02Entwicklungsmodus\x02Der Entwick" +
+	"lungsmodus ist aktiviert. Verwende ihn nicht produktiv.\x02Es ist kein ö" +
+	"ffentlicher Origin gesetzt. E-Mails können nicht auf die App verlinken." +
+	"\x02Der öffentliche Origin ist keine gültige URL.\x02Der öffentliche Ori" +
+	"gin verwendet kein HTTPS.\x02Die WebAuthn Relying Party ID passt nicht z" +
+	"um öffentlichen Origin. Passkeys funktionieren nicht.\x02Session-Cookies" +
+	" werden auch über unverschlüsselte Verbindungen gesendet.\x02Aktuelle An" +
+	"frage\x02Öffne diese Seite über deinen Reverse Proxy. Der direkte Peer s" +
+	"ollte dein Proxy sein, die ermittelte Client-IP sollte deine Client-Adre" +
+	"sse sein, und das erkannte Protokoll sollte HTTPS sein, wenn du die Seit" +
+	"e über HTTPS aufrufst. Empfangene Forwarded-Header allein beweisen nicht" +
+	", dass der Proxy vertrauenswürdig ist.\x02Direkter Peer\x02Ermittelte Cl" +
+	"ient-IP\x02Erkanntes Protokoll\x02Direkte TLS-Verbindung\x02Empfangener " +
+	"X-Forwarded-For\x02Empfangener X-Forwarded-Proto\x02Turnstile\x02Modus" +
+	"\x02Testschlüssel für die Entwicklung\x02Gespeicherte Konfiguration\x02B" +
+	"ot-Schutz bei der Registrierung\x02Website-Schlüssel\x02Geheimer Schlüss" +
+	"el\x02Erwarteter Hostname\x02Die öffentliche Registrierung ist deaktivie" +
+	"rt.\x02Turnstile benötigt beide Schlüssel. Die Registrierung ist ohne Bo" +
+	"t-Prüfung verfügbar.\x02Turnstile verwendet im Entwicklungsmodus öffentl" +
+	"iche Testschlüssel, keinen echten Bot-Schutz.\x02Turnstile-Testschlüssel" +
+	" können nicht im Produktivbetrieb verwendet werden. Die öffentliche Regi" +
+	"strierung ist blockiert.\x02Turnstile benötigt eine nicht-lokale öffentl" +
+	"iche Herkunftsadresse. Die öffentliche Registrierung ist blockiert.\x02T" +
+	"urnstile ist aktiviert. Tokens und Zugangsdaten werden bei der Registrie" +
+	"rung geprüft.\x02Endpunkt\x02Bucket\x02Access Key ID\x02Secret Access Ke" +
+	"y\x02SSL/TLS\x02Verbindung\x02Die Verbindung zum Speicher ist nicht vers" +
+	"chlüsselt.\x02OCR\x02Textextraktion\x02Tika für die Suche, Xberg für LLM" +
+	"s\x02Deaktiviert\x02Weder Xberg noch Tika ist konfiguriert. Text in Doku" +
+	"menten wird nicht extrahiert und ist nicht durchsuchbar.\x02Maximale Dat" +
+	"eigrösse\x02Xberg-URL\x02Die Xberg-URL ist ungültig.\x02Xberg-Verbindung" +
+	"\x02Tika-URL\x02Die Tika-URL ist ungültig.\x02Tika-Verbindung\x02PDF-Vor" +
+	"schauen\x02Gotenberg-URL\x02Gotenberg ist nicht konfiguriert. PDF-Vorsch" +
+	"auen für Office-, HTML- und Markdown-Dateien sind deaktiviert.\x02Die Go" +
+	"tenberg-URL ist ungültig.\x02Host\x02Port\x02Absenderadresse\x02Implizit" +
+	"es SSL/TLS\x02Zertifikatsprüfung\x02E-Mails, die auf den Versand warten" +
+	"\x02E-Mails, die nicht gesendet werden konnten\x02Es ist kein Mailserver" +
+	" konfiguriert. E-Mails, zum Beispiel zum Zurücksetzen von Passwörtern, w" +
+	"erden nicht gesendet.\x02Es ist keine Absenderadresse konfiguriert. E-Ma" +
+	"ils können nicht gesendet werden.\x02Das Zertifikat des Mailservers wird" +
+	" nicht geprüft.\x02%[1]d E-Mails konnten nach %[2]d Versuchen nicht gese" +
+	"ndet werden.\x021 E-Mail konnte nach %[1]d Versuchen nicht gesendet werd" +
+	"en.\x02TLS\x02Automatische Zertifikate von Let's Encrypt\x02Hosts\x02Für" +
+	" automatische Zertifikate sind keine Hosts konfiguriert.\x02HTTP, HTTPS " +
+	"muss ein Reverse Proxy bereitstellen\x02Nur Zertifikatsdatei oder privat" +
+	"e Schlüsseldatei ist gesetzt. TLS ist deaktiviert.\x02Zertifikatsdateien" +
+	"\x02Zertifikatsdatei\x02Private Schlüsseldatei\x02Das Zertifikat konnte " +
+	"nicht geladen werden: %[1]s\x02Zertifikat gültig bis\x02Das Zertifikat i" +
+	"st am %[1]s abgelaufen.\x02Das Zertifikat läuft am %[1]s ab.\x02Prüfung " +
+	"fehlgeschlagen\x02Prüfung von %[1]s fehlgeschlagen: %[2]s\x02Verbunden" +
+	"\x02Verbunden (%[1]s)\x02Nicht gesetzt\x02Gesetzt\x02Aktiviert\x02Nicht " +
+	"unterstützte URL-Quelle.\x02Datei konnte nicht von der URL heruntergelad" +
+	"en werden.\x02SimpleDMS konnte die importierte Datei nicht speichern. Ve" +
+	"rsuche es erneut oder bitte deine Administration um Hilfe.\x02Die Verarb" +
+	"eitung der heruntergeladenen Datei ist fehlgeschlagen.\x02Ungültige URL." +
+	"\x02Der Dateiname der OpenCloud-Datei wird nicht unterstützt. Benenne di" +
+	"e Datei um und starte einen neuen Export.\x02Dateiname konnte nicht ermi" +
+	"ttelt werden.\x02SimpleDMS konnte keine sichere Verbindung zu OpenCloud " +
+	"herstellen. Bitte deine Administration um Hilfe.\x02OpenCloud hat nicht " +
+	"rechtzeitig geantwortet. Versuche es erneut.\x02SimpleDMS konnte keine V" +
+	"erbindung zu OpenCloud herstellen. Versuche es später erneut oder bitte " +
+	"deine Administration um Hilfe.\x02OpenCloud hat das Integrationspasswort" +
+	" abgelehnt. Bitte deine Administration, die Integrationseinstellungen zu" +
+	" prüfen.\x02OpenCloud erlaubt das Herunterladen dieser Datei nicht. Bitt" +
+	"e die Person, der die Datei gehört, oder deine Administration um Zugriff" +
+	".\x02Der OpenCloud-Link ist abgelaufen oder nicht mehr verfügbar. Starte" +
+	" einen neuen Export aus OpenCloud.\x02OpenCloud erhält zu viele Anfragen" +
+	". Warte einen Moment und versuche es erneut.\x02SimpleDMS konnte die Dat" +
+	"ei nicht sicher herunterladen. Bitte deine Administration, die Integrati" +
+	"onseinstellungen zu prüfen.\x02OpenCloud konnte die Datei gerade nicht b" +
+	"ereitstellen. Versuche es später erneut.\x02Die Datei konnte nicht aus O" +
+	"penCloud heruntergeladen werden. Versuche es erneut oder bitte deine Adm" +
+	"inistration um Hilfe.\x02URL ist erforderlich.\x02Es sind nur HTTP- und " +
+	"HTTPS-URLs erlaubt.\x02URL-Zugangsdaten sind nicht erlaubt.\x02Lokale UR" +
+	"Ls sind nicht erlaubt.\x02Ziel-Host ist nicht erlaubt.\x02Der OpenCloud-" +
+	"Import ist nicht konfiguriert.\x02Der OpenCloud-Import ist nicht korrekt" +
+	" konfiguriert.\x02Der OpenCloud-Import erfordert HTTPS.\x02Der OpenCloud" +
+	"-Callback-Origin ist erforderlich.\x02Ungültiger OpenCloud-Callback-Orig" +
+	"in.\x02Zu viele Weiterleitungen.\x02App noch nicht entsperrt. Bitte vers" +
+	"uche es später erneut.\x02Organisation noch nicht initialisiert. Bitte v" +
+	"ersuche es später erneut.\x02Fehler beim Öffnen der Organisationsdatenba" +
+	"nk. Bitte versuche es später erneut.\x02Bitte gib einen Namen ein.\x02Un" +
+	"gültige Zeitzone.\x02Deine Organisation kann innerhalb von 24 Stunden hö" +
+	"chstens %[1]d Benutzer erstellen. Bitte versuche es später erneut.\x02Ei" +
+	"n Benutzer mit dieser E-Mail-Adresse existiert bereits. Bitte kontaktier" +
+	"e den Support, wenn du diesen Benutzer dennoch hinzufügen möchtest.\x02D" +
+	"u kannst deine eigene Rolle nicht ändern. Das muss ein anderer Eigentüme" +
+	"r tun.\x02Deine Organisation schreibt SSO vor. Für den Fall, dass der Id" +
+	"entitätsanbieter ausfällt, muss zuerst ein anderer Eigentümer einen Pass" +
+	"key registrieren.\x02Du kannst deinen eigenen Benutzer in der Organisati" +
+	"onsverwaltung nicht löschen.\x02Die maximale Upload-Grösse muss grösser " +
+	"oder gleich 0 MiB sein.\x02Die maximale Upload-Grösse ist zu gross.\x02D" +
+	"ie maximale Upload-Grösse muss grösser als 0 MiB sein, wenn «Unbegrenzt»" +
+	" deaktiviert ist.\x02Organisation ist erforderlich.\x02Du musst angemeld" +
+	"et sein, um Upload-Limits zu verwalten.\x02Du musst Admin sein, um Uploa" +
+	"d-Limits zu verwalten.\x02Die Bezeichnung der Zugangsdaten ist erforderl" +
+	"ich.\x02Die Zugangsdaten konnten nicht erstellt werden.\x02Ein Eintrag m" +
+	"it diesem Namen existiert bereits.\x02Die Secret-Länge muss zwischen %[1" +
+	"]d und %[2]d Zeichen liegen.\x02Wähle mindestens eine Berechtigung aus." +
+	"\x02Die Datei ist ein Ordner.\x02Dokumenttyp «%[1]s» existiert bereits." +
+	"\x02Das Attribut muss auf eine Tag-Gruppe verweisen.\x02Tag-Gruppe «%[1]" +
+	"s» ist diesem Dokumenttyp bereits hinzugefügt.\x02Feld «%[1]s» ist diese" +
+	"m Dokumenttyp bereits hinzugefügt.\x02Notiz nicht gefunden.\x02Der Notiz" +
+	"titel darf nicht leer sein.\x02Der Notiztext darf nicht leer sein.\x02Qu" +
+	"elle und Ziel müssen unterschiedliche Dateien sein.\x02Dokument nicht ge" +
+	"funden.\x02Du kannst nicht auf die Notizen dieses Dokuments zugreifen." +
+	"\x02Die Notiz wurde bereits geändert. Bitte lade die Seite neu.\x02Datei" +
+	" hat keinen übergeordneten Ordner.\x02Ungültiger Textbereich.\x02Quellda" +
+	"tei hat keine Versionen.\x02Quellversion konnte nicht gelesen werden." +
+	"\x02Quelldatei hat keine gespeicherte Datei.\x02Zielversionen konnten ni" +
+	"cht gelesen werden.\x02Zieldatei konnte nicht aktualisiert werden.\x02Qu" +
+	"ellversionen konnten nicht entfernt werden.\x02Quelldatei konnte nicht g" +
+	"elöscht werden.\x02Quell- und Zieldatei sind erforderlich.\x02Datei gehö" +
+	"rt nicht zum aktuellen Space.\x02Ordner können nicht zusammengeführt wer" +
+	"den.\x02Quelldatei ist gelöscht.\x02Quelldatei ist nicht in der Inbox." +
+	"\x02Ungültige Sortierreihenfolge.\x02Die Ziel-Inbox ist nicht verfügbar." +
+	"\x02Inbox-Übertragung\x02Die Datei wurde geändert. Bitte lade die Seite " +
+	"neu.\x02Nur Dateien in der Inbox können übertragen werden.\x02Die hochge" +
+	"ladene Datei konnte nicht übernommen werden.\x02Die bereitgestellte Date" +
+	"i konnte nicht überprüft werden.\x02App ist noch nicht entsperrt.\x02Spe" +
+	"icherdateiname stimmt nicht überein.\x02Die Integrität der bereitgestell" +
+	"ten Datei stimmt nicht überein.\x02Die hochgeladene Datei wird bereits v" +
+	"erarbeitet.\x02Die Verarbeitung der hochgeladenen Datei wurde übernommen" +
+	".\x02Ungültiger Download-Bereich.\x02Zum Fortsetzen des Downloads ist ei" +
+	"ne Versionsnummer erforderlich.\x02Dateiversion nicht gefunden.\x02Die D" +
+	"atei muss abgelegt sein, bevor sie organisiert werden kann.\x02Der Stamm" +
+	"ordner des Space kann nicht organisiert werden.\x02Ordnermodus ist nicht" +
+	" aktiviert.\x02Pfadelement ist eine Datei, kein Ordner.\x02Übergeordnete" +
+	"s Element ist kein Ordner.\x02Ziel ist kein Ordner.\x02Ein Ordner kann n" +
+	"icht in sich selbst verschoben werden.\x02Das ist bereits der aktuelle O" +
+	"rt.\x02Ein Ordner kann nicht in einen seiner Unterordner verschoben werd" +
+	"en.\x02Der Stammordner kann nicht umbenannt werden.\x02Der Name hat sich" +
+	" nicht geändert.\x02Zyklus im Ordnerbaum erkannt.\x02Dieser Name ist zu " +
+	"lang. Zeichen wie ä, é und Emojis zählen mehrfach.\x02«%[1]s» ist unter " +
+	"Windows ein reservierter Name. Bitte wähle einen anderen.\x02Dieser Name" +
+	" ist nicht erlaubt. Verwende höchstens 255 Zeichen, ohne / \\ : * ? \x22" +
+	" < > |.\x02«%[1]s» existiert bereits.\x02Objektname konnte nicht ermitte" +
+	"lt werden.\x02Datei konnte nicht geöffnet werden.\x02Ungültiger Speicher" +
+	"ort für die Dateiwiederherstellung.\x02Ungültiger Speicherdateiname.\x02" +
+	"Speicherpfad ist leer.\x02Der Upload ist leer.\x02Die Upload-Grösse stim" +
+	"mt nicht überein.\x02Der Upload ist nicht mehr aktiv.\x02Der Ordner wurd" +
+	"e während des Hochladens gelöscht. Bitte lade die Datei in einen anderen" +
+	" Ordner hoch.\x02Bucket-Name ist leer.\x02Dateiname existiert bereits." +
+	"\x02Die gespeicherte Datei konnte nicht überprüft werden.\x02X25519-Iden" +
+	"tität konnte nicht abgerufen werden.\x02Temporäre Datei konnte nicht kop" +
+	"iert werden.\x02Upload-Grössenlimit konnte nicht überprüft werden.\x02Up" +
+	"load ist zu gross. Die maximal erlaubte Grösse ist %[1]s.\x02Es ist nich" +
+	"t genug Speicher übrig. Die Organisation nutzt %[1]s von %[2]s. Lösche D" +
+	"ateien endgültig oder bitte einen Eigentümer, den Plan zu ändern.\x02Spe" +
+	"icherlimit konnte nicht überprüft werden.\x02Eine Datei mit diesem Namen" +
+	" existiert bereits.\x02Im Ziel existiert bereits eine Datei mit diesem N" +
+	"amen.\x02Rechnung\x02Rechnungsnummer\x02Rechnungsdatum\x02Lieferant\x02F" +
+	"älligkeitsdatum\x02Status\x02Offen\x02Bezahlt\x02Überfällig\x02Rechnung" +
+	"sstatus\x02Beleg\x02Belegdatum\x02Händler\x02Zahlungsmethode\x02Belegkat" +
+	"egorie\x02Reise\x02Mahlzeiten\x02Büro\x02Kategorie\x02Software\x02Vertra" +
+	"g\x02Vertragsname\x02Parteien\x02Startdatum\x02Enddatum\x02Entwurf\x02Ab" +
+	"gelaufen\x02Gekündigt\x02Vertragsstatus\x02Vertragstyp\x02Dienstleistung" +
+	"\x02Verkauf\x02NDA\x02Bestellauftrag\x02Bestellnummer\x02Bestelldatum" +
+	"\x02Angefordert von\x02Gesendet\x02Genehmigt\x02Erfüllt\x02Status des Be" +
+	"stellauftrags\x02Richtlinie\x02Richtlinienname\x02Gültig ab\x02Archivier" +
+	"t\x02Richtlinienstatus\x02Richtlinienabteilung\x02Abteilung\x02HR\x02IT" +
+	"\x02Finanzen\x02Betrieb\x02Projektdokument\x02Projektname\x02Zieldatum" +
+	"\x02In Bearbeitung\x02Abgeschlossen\x02Pausiert\x02Projektstatus\x02Proj" +
+	"ekttyp\x02Bericht\x02Spezifikation\x02Besprechungsnotizen\x02Besprechung" +
+	"sdatum\x02Organisator\x02Teilnehmende\x02Intern\x02Kunde\x02Final\x02Bes" +
+	"prechungstyp\x02Besprechungsstatus\x02Spesenbericht\x02Berichtszeitraum" +
+	"\x02Mitarbeitende\x02Einreichungsdatum\x02Eingereicht\x02Abgelehnt\x02Sp" +
+	"esenstatus\x02Spesenabteilung\x02Person\x02Unbekannte Dokumenttyp-Vorlag" +
+	"e.\x02Der Wert passt nicht zum Feldtyp.\x02Ungültiger Feldfilter.\x02Ung" +
+	"ültiger Bereich des Feldfilters.\x02Ein Datumswert ist erforderlich." +
+	"\x02Der Zahlenwert liegt ausserhalb des zulässigen Bereichs.\x02Eine Tag" +
+	"-Gruppe kann nicht als Kind hinzugefügt werden.\x02Tag-Gruppen können ni" +
+	"cht zugewiesen werden.\x02Der Tag ist noch Dateien zugewiesen.\x02Der Ta" +
+	"g ist noch Teil eines zusammengesetzten Tags.\x02Die Tag-Gruppe wird noc" +
+	"h verwendet.\x02Datei oder Tag nicht gefunden.\x02Das Ziel muss eine Tag" +
+	"-Gruppe sein.\x02Eine Zusammensetzung benötigt einen zusammengesetzten T" +
+	"ag und einen einfachen Unter-Tag.\x02Fehler\x02Zum Dashboard\x02Eine Anm" +
+	"eldung als Systemadministrator ist erforderlich.\x02Seite nicht gefunden" +
+	".\x02Dieses Element existiert nicht oder wurde gelöscht.\x02Dieser Eintr" +
+	"ag wird noch verwendet und kann nicht gelöscht werden.\x02Die Änderungen" +
+	" konnten nicht gespeichert werden. Bitte kontaktiere den Support.\x02Dat" +
+	"envalidierung fehlgeschlagen.\x02URL konnte nicht geparst werden.\x02Dei" +
+	"ne Session ist abgelaufen. Bitte lade die Seite neu und melde dich wiede" +
+	"r an.\x02Dein Identitätsanbieter muss deine Anmeldung bestätigen. Bitte " +
+	"lade die Seite neu und versuche es erneut.\x02Cookie konnte nicht gelese" +
+	"n werden.\x02Cookie gesetzt, aber nicht gültig.\x02Cookie gesetzt, aber " +
+	"leer.\x02Wartungsmodus\x02Die App ist gesperrt, bis ein Administrator di" +
+	"e Passphrase eingibt.\x02Anwendung wird entsperrt. Bitte warte.\x02Datei" +
+	"-ID und Tag-ID sind erforderlich.\x02Tag nicht gefunden.\x02Datei-ID und" +
+	" Feld-ID sind erforderlich.\x02Feld nicht gefunden.\x02Genau ein typisie" +
+	"rter Wert ist erforderlich.\x02Das Datum muss das Format YYYY-MM-DD habe" +
+	"n.\x02Die Datei-ID ist erforderlich.\x02Datei-ID und Dokumenttyp-ID sind" +
+	" erforderlich.\x02Dokumenttyp nicht gefunden.\x02Suche mit höchstens 300" +
+	" Zeichen und 16 Quellen.\x02Der Offset muss mindestens 0 und die Länge 1" +
+	" bis 50000 Zeichen betragen.\x02Ungültige Ordner-ID.\x02Ungültige Suchei" +
+	"ngabe.\x02Filtere nach höchstens 32 Dateitypen, zum Beispiel .pdf, oder " +
+	"none für Dateien ohne Endung.\x02Der Text des Feldfilters ist zu lang." +
+	"\x02Der Offset muss zwischen 0 und 1000000 und das Limit zwischen 1 und " +
+	"100 liegen.\x02Ungültiger Tag-Filter.\x02Ungültiger base64-Inhalt.\x02Di" +
+	"e Metadaten existieren bereits oder sind noch in Verwendung.\x02Die Meta" +
+	"daten-Aktualisierung läuft noch.\x02Tag-Gruppe nicht gefunden.\x02Die Do" +
+	"kumenttyp-ID ist erforderlich.\x02Metadaten-Kennungen sind nicht verfügb" +
+	"ar.\x02Der Name muss 1 bis 300 Zeichen enthalten.\x02%[1]s ist erforderl" +
+	"ich.\x02Ungültiger Tag-Typ.\x02Die Feldeinheit ist zu lang.\x02Ungültige" +
+	"r Feldtyp.\x02Genau eine Tag-ID oder Feld-ID ist erforderlich.\x02Dokume" +
+	"nttyp-Attribut nicht gefunden.\x02Wähle zwischen 1 und 64 Dokumenttyp-Vo" +
+	"rlagen aus.\x02Der Offset muss zwischen 0 und 1000000 und die Länge zwis" +
+	"chen 1 und 50000 Zeichen liegen.\x02Dokument- und Notiz-ID sind erforder" +
+	"lich.\x02Der Titel kann bis zu 300 Zeichen und der Text bis zu 50000 Zei" +
+	"chen haben.\x02Die Nachricht kann bis zu 50000 Zeichen haben.\x02Space v" +
+	"erwalten\x02Bereich wechseln\x02MCP\x02Warnung\x02Abmelden\x02Über Simpl" +
+	"eDMS\x02Keine Probleme gefunden\x021 Problem erfordert Aufmerksamkeit" +
 	"\x02%[1]d Probleme erfordern Aufmerksamkeit\x02Zuletzt geprüft: %[1]s. Ä" +
 	"nderungen an der Konfiguration werden nach einem Neustart wirksam.\x02Ni" +
 	"cht konfiguriert\x02OK\x02Du bist bereits angemeldet. Bitte lade die Sei" +
 	"te neu.\x02Session-ID konnte nicht generiert werden.\x02Ungültige Upload" +
 	"-Grösse."
 
-var enIndex = []uint32{ // 1615 elements
+var enIndex = []uint32{ // 1619 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000012, 0x00000012, 0x00000012,
 	0x00000026, 0x00000026, 0x00000026, 0x00000026,
@@ -3308,9 +3314,9 @@ var enIndex = []uint32{ // 1615 elements
 	0x0000029c, 0x0000029c, 0x0000029c, 0x0000029c,
 	// Entry 320 - 33F
 	0x0000029c, 0x0000029c, 0x0000029c, 0x0000029c,
-	0x0000029c, 0x0000029c, 0x0000029c, 0x000002a7,
-	0x000002a7, 0x000002a7, 0x000002cf, 0x000002cf,
-	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
+	0x0000029c, 0x0000029c, 0x0000029c, 0x0000029c,
+	0x0000029c, 0x0000029c, 0x000002a7, 0x000002a7,
+	0x000002a7, 0x000002cf, 0x000002cf, 0x000002cf,
 	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
 	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
 	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
@@ -3322,15 +3328,15 @@ var enIndex = []uint32{ // 1615 elements
 	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
 	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
 	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
-	0x000002cf, 0x000002cf, 0x000002cf, 0x000002de,
-	0x000002fd, 0x000002fd, 0x000002fd, 0x000002fd,
+	0x000002cf, 0x000002cf, 0x000002cf, 0x000002cf,
+	0x000002cf, 0x000002cf, 0x000002de, 0x000002fd,
 	// Entry 360 - 37F
 	0x000002fd, 0x000002fd, 0x000002fd, 0x000002fd,
 	0x000002fd, 0x000002fd, 0x000002fd, 0x000002fd,
 	0x000002fd, 0x000002fd, 0x000002fd, 0x000002fd,
 	0x000002fd, 0x000002fd, 0x000002fd, 0x000002fd,
 	0x000002fd, 0x000002fd, 0x000002fd, 0x000002fd,
-	0x00000318, 0x00000318, 0x00000318, 0x00000318,
+	0x000002fd, 0x000002fd, 0x000002fd, 0x00000318,
 	0x00000318, 0x00000318, 0x00000318, 0x00000318,
 	0x00000318, 0x00000318, 0x00000318, 0x00000318,
 	// Entry 380 - 39F
@@ -3352,9 +3358,9 @@ var enIndex = []uint32{ // 1615 elements
 	0x00000318, 0x00000318, 0x00000318, 0x00000318,
 	0x00000318, 0x00000318, 0x00000318, 0x00000318,
 	// Entry 3C0 - 3DF
-	0x00000318, 0x00000320, 0x00000328, 0x00000328,
+	0x00000318, 0x00000318, 0x00000318, 0x00000318,
+	0x00000320, 0x00000328, 0x00000328, 0x00000328,
 	0x00000328, 0x00000328, 0x00000328, 0x00000328,
-	0x00000328, 0x0000036d, 0x0000036d, 0x0000036d,
 	0x0000036d, 0x0000036d, 0x0000036d, 0x0000036d,
 	0x0000036d, 0x0000036d, 0x0000036d, 0x0000036d,
 	0x0000036d, 0x0000036d, 0x0000036d, 0x0000036d,
@@ -3393,7 +3399,7 @@ var enIndex = []uint32{ // 1615 elements
 	0x0000036d, 0x0000036d, 0x0000036d, 0x0000036d,
 	0x0000036d, 0x0000036d, 0x0000036d, 0x0000036d,
 	0x0000036d, 0x0000036d, 0x0000036d, 0x0000036d,
-	0x0000036d, 0x00000377, 0x00000377, 0x00000377,
+	0x0000036d, 0x0000036d, 0x0000036d, 0x0000036d,
 	0x00000377, 0x00000377, 0x00000377, 0x00000377,
 	0x00000377, 0x00000377, 0x00000377, 0x00000377,
 	// Entry 460 - 47F
@@ -3402,14 +3408,14 @@ var enIndex = []uint32{ // 1615 elements
 	0x00000377, 0x00000377, 0x00000377, 0x00000377,
 	0x00000377, 0x00000377, 0x00000377, 0x00000377,
 	0x00000377, 0x00000377, 0x00000377, 0x00000377,
-	0x00000377, 0x00000377, 0x00000377, 0x00000381,
-	0x00000381, 0x00000381, 0x00000381, 0x00000381,
+	0x00000377, 0x00000377, 0x00000377, 0x00000377,
+	0x00000377, 0x00000377, 0x00000381, 0x00000381,
 	0x00000381, 0x00000381, 0x00000381, 0x00000381,
 	// Entry 480 - 49F
 	0x00000381, 0x00000381, 0x00000381, 0x00000381,
 	0x00000381, 0x00000381, 0x00000381, 0x00000381,
 	0x00000381, 0x00000381, 0x00000381, 0x00000381,
-	0x00000381, 0x00000394, 0x00000394, 0x00000394,
+	0x00000381, 0x00000381, 0x00000381, 0x00000381,
 	0x00000394, 0x00000394, 0x00000394, 0x00000394,
 	0x00000394, 0x00000394, 0x00000394, 0x00000394,
 	0x00000394, 0x00000394, 0x00000394, 0x00000394,
@@ -3519,9 +3525,9 @@ var enIndex = []uint32{ // 1615 elements
 	0x00000394, 0x00000394, 0x00000394, 0x00000394,
 	0x00000394, 0x00000394, 0x00000394, 0x00000394,
 	0x00000394, 0x00000394, 0x00000394, 0x00000394,
+	0x00000394, 0x00000394, 0x00000394, 0x00000394,
 	0x000003a9, 0x000003a9, 0x000003a9, 0x000003c0,
 	0x000003da, 0x000003f0, 0x00000401, 0x00000401,
-	0x00000401, 0x00000401, 0x00000401, 0x00000401,
 	// Entry 620 - 63F
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
@@ -3535,8 +3541,9 @@ var enIndex = []uint32{ // 1615 elements
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
 	0x00000401, 0x00000401, 0x00000401, 0x00000401,
+	0x00000401, 0x00000401, 0x00000401, 0x00000401,
 	0x00000401, 0x00000401, 0x00000401,
-} // Size: 6484 bytes
+} // Size: 6500 bytes
 
 const enData string = "" + // Size: 1025 bytes
 	"\x02Change passphrase\x02Passphrase changed.\x02Remove passphrase\x02Pas" +
@@ -3557,7 +3564,7 @@ const enData string = "" + // Size: 1025 bytes
 	"d cookie.\x02Cookie set but not valid.\x02Cookie set but empty.\x02Maint" +
 	"enance mode"
 
-var en_USIndex = []uint32{ // 1615 elements
+var en_USIndex = []uint32{ // 1619 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000012, 0x00000021, 0x000000a5,
 	0x000000b9, 0x000000c9, 0x000000f9, 0x00000128,
@@ -3690,332 +3697,333 @@ var en_USIndex = []uint32{ // 1615 elements
 	0x00003373, 0x0000338d, 0x000033a5, 0x000033ac,
 	0x000033eb, 0x000033fb, 0x00003408, 0x00003416,
 	0x0000341f, 0x00003428, 0x00003431, 0x00003448,
-	0x0000345c, 0x00003469, 0x0000347c, 0x00003484,
-	0x000034ce, 0x000034e9, 0x000034f5, 0x00003531,
-	0x0000354b, 0x000035b9, 0x000035bf, 0x000035cc,
+	0x0000345c, 0x00003469, 0x00003473, 0x00003484,
+	0x00003497, 0x0000349f, 0x000034e9, 0x00003504,
+	0x00003510, 0x0000354c, 0x00003566, 0x000035d4,
 	// Entry 1E0 - 1FF
-	0x000035d1, 0x000035ec, 0x00003608, 0x0000361d,
-	0x0000362c, 0x00003639, 0x00003644, 0x0000364f,
-	0x00003656, 0x00003663, 0x000036c7, 0x000036d7,
-	0x00003725, 0x00003787, 0x0000379b, 0x000037a7,
-	0x00003809, 0x00003813, 0x00003825, 0x0000387d,
-	0x00003907, 0x00003922, 0x00003938, 0x00003a13,
-	0x00003a1c, 0x00003a2c, 0x00003a4a, 0x00003b97,
-	0x00003ba4, 0x00003baf, 0x00003bc1, 0x00003bd5,
+	0x000035da, 0x000035e7, 0x000035ec, 0x00003607,
+	0x00003623, 0x00003638, 0x00003647, 0x00003654,
+	0x0000365f, 0x0000366a, 0x00003671, 0x0000367e,
+	0x000036e2, 0x000036f2, 0x00003740, 0x000037a2,
+	0x000037b6, 0x000037c2, 0x00003824, 0x0000382e,
+	0x00003840, 0x00003898, 0x00003922, 0x0000393d,
+	0x00003953, 0x00003a2e, 0x00003a37, 0x00003a47,
+	0x00003a65, 0x00003bb2, 0x00003bbf, 0x00003bca,
 	// Entry 200 - 21F
-	0x00003c87, 0x00003c97, 0x00003c9d, 0x00003caf,
-	0x00003cfc, 0x00003d43, 0x00003d4b, 0x00003d58,
-	0x00003d66, 0x00003d7a, 0x00003d9d, 0x00003db5,
-	0x00003de4, 0x00003dff, 0x00003e0e, 0x00003e6a,
-	0x00003ee7, 0x00003eed, 0x00003f28, 0x00003f8d,
-	0x00003fa3, 0x00003fc9, 0x00003ff5, 0x0000403a,
-	0x00004065, 0x00004097, 0x000040c7, 0x000040d7,
-	0x00004109, 0x00004117, 0x00004123, 0x0000412b,
+	0x00003bdc, 0x00003bf0, 0x00003ca2, 0x00003cb2,
+	0x00003cb8, 0x00003cca, 0x00003d17, 0x00003d5e,
+	0x00003d66, 0x00003d73, 0x00003d81, 0x00003d95,
+	0x00003db8, 0x00003dd0, 0x00003dff, 0x00003e1a,
+	0x00003e29, 0x00003e85, 0x00003f02, 0x00003f08,
+	0x00003f43, 0x00003fa8, 0x00003fbe, 0x00003fe4,
+	0x00004010, 0x00004055, 0x00004080, 0x000040b2,
+	0x000040c5, 0x000040f5, 0x00004105, 0x00004137,
 	// Entry 220 - 23F
-	0x0000425e, 0x000042c9, 0x000042ef, 0x00004358,
-	0x000043aa, 0x000043fc, 0x0000443d, 0x00004452,
-	0x00004466, 0x000044eb, 0x0000454a, 0x00004579,
-	0x00004591, 0x000045bd, 0x000045ef, 0x0000461d,
-	0x0000464c, 0x00004666, 0x00004681, 0x000046c1,
-	0x000046d1, 0x000046f1, 0x0000470c, 0x0000472e,
-	0x00004752, 0x00004774, 0x000047af, 0x000047c2,
-	0x000047d6, 0x000047e7, 0x00004818, 0x00004830,
+	0x00004145, 0x00004151, 0x00004159, 0x0000428c,
+	0x000042f7, 0x0000431d, 0x00004386, 0x000043d8,
+	0x0000442a, 0x0000446b, 0x00004480, 0x00004494,
+	0x00004519, 0x00004578, 0x000045a7, 0x000045bf,
+	0x000045eb, 0x0000461d, 0x0000464b, 0x0000467a,
+	0x00004694, 0x000046af, 0x000046ef, 0x000046ff,
+	0x0000471f, 0x0000473a, 0x0000475c, 0x00004780,
+	0x000047a2, 0x000047dd, 0x000047f0, 0x00004804,
 	// Entry 240 - 25F
-	0x0000483c, 0x00004860, 0x000048dd, 0x000048fa,
-	0x0000491e, 0x00004933, 0x0000494a, 0x0000495d,
-	0x00004974, 0x00004982, 0x00004991, 0x000049a5,
-	0x000049ba, 0x000049cd, 0x000049e0, 0x000049fd,
-	0x00004a16, 0x00004a1d, 0x00004a6b, 0x00004a94,
-	0x00004ab5, 0x00004ad6, 0x00004aeb, 0x00004b0f,
-	0x00004b2c, 0x00004b66, 0x00004b7a, 0x00004b8a,
-	0x00004ba0, 0x00004bb0, 0x00004bc2, 0x00004bf7,
+	0x00004815, 0x00004846, 0x0000485e, 0x0000486a,
+	0x0000488e, 0x0000490b, 0x00004928, 0x0000494c,
+	0x00004961, 0x00004978, 0x0000498b, 0x000049a2,
+	0x000049b0, 0x000049bf, 0x000049d3, 0x000049e8,
+	0x000049fb, 0x00004a0e, 0x00004a2b, 0x00004a44,
+	0x00004a4b, 0x00004a99, 0x00004ac2, 0x00004ae3,
+	0x00004b04, 0x00004b19, 0x00004b3d, 0x00004b5a,
+	0x00004b94, 0x00004ba8, 0x00004bb8, 0x00004bce,
 	// Entry 260 - 27F
-	0x00004c04, 0x00004c78, 0x00004ccd, 0x00004ce9,
-	0x00004d07, 0x00004d1e, 0x00004d32, 0x00004d43,
-	0x00004d5d, 0x00004d72, 0x00004d91, 0x00004db2,
-	0x00004e1a, 0x00004e2a, 0x00004e3c, 0x00004eaa,
-	0x00004ebd, 0x00004ef2, 0x00004f42, 0x00004f9f,
-	0x00004fb4, 0x00004fbb, 0x00004fd3, 0x00005003,
-	0x0000504f, 0x00005083, 0x000050a9, 0x000050af,
-	0x000050bb, 0x000050e3, 0x0000510e, 0x00005127,
+	0x00004bde, 0x00004bf0, 0x00004c25, 0x00004c32,
+	0x00004ca6, 0x00004cfb, 0x00004d17, 0x00004d35,
+	0x00004d4c, 0x00004d60, 0x00004d71, 0x00004d8b,
+	0x00004da0, 0x00004dbf, 0x00004de0, 0x00004e48,
+	0x00004e58, 0x00004e6a, 0x00004ed8, 0x00004eeb,
+	0x00004f20, 0x00004f70, 0x00004fcd, 0x00004fe2,
+	0x00004fe9, 0x00005001, 0x00005031, 0x0000507d,
+	0x000050b1, 0x000050d7, 0x000050dd, 0x000050e9,
 	// Entry 280 - 29F
-	0x00005130, 0x00005180, 0x0000519c, 0x000051c0,
-	0x000051cf, 0x000051e6, 0x000051fa, 0x0000523a,
-	0x00005294, 0x000052a0, 0x000052ae, 0x000052bf,
-	0x000052d1, 0x000052db, 0x000052f5, 0x00005309,
-	0x00005315, 0x00005354, 0x00005397, 0x00005409,
-	0x00005469, 0x000054cb, 0x0000551b, 0x0000555a,
-	0x0000559d, 0x000055da, 0x000055fa, 0x00005604,
-	0x00005668, 0x00005677, 0x00005729, 0x00005739,
+	0x00005111, 0x0000513c, 0x00005155, 0x0000515e,
+	0x000051ae, 0x000051ca, 0x000051ee, 0x000051fd,
+	0x00005214, 0x00005228, 0x00005268, 0x000052c2,
+	0x000052ce, 0x000052dc, 0x000052ed, 0x000052ff,
+	0x00005309, 0x00005323, 0x00005337, 0x00005343,
+	0x00005382, 0x000053c5, 0x00005437, 0x00005497,
+	0x000054f9, 0x00005549, 0x00005588, 0x000055cb,
+	0x00005608, 0x00005628, 0x00005632, 0x00005696,
 	// Entry 2A0 - 2BF
-	0x00005754, 0x00005796, 0x000057be, 0x00005808,
-	0x00005828, 0x0000584f, 0x000058ad, 0x000058d0,
-	0x0000592c, 0x0000599a, 0x000059bf, 0x000059cc,
-	0x000059ef, 0x00005a16, 0x00005a41, 0x00005a6b,
-	0x00005a82, 0x00005aa8, 0x00005ac9, 0x00005ae8,
-	0x00005afd, 0x00005b2e, 0x00005b44, 0x00005b50,
-	0x00005b5d, 0x00005b76, 0x00005b85, 0x00005b90,
-	0x00005b9f, 0x00005bbb, 0x00005c2c, 0x00005c45,
+	0x000056a5, 0x00005757, 0x00005767, 0x00005782,
+	0x000057c4, 0x000057ec, 0x00005836, 0x00005856,
+	0x0000587d, 0x000058db, 0x000058fe, 0x0000595a,
+	0x000059c8, 0x000059ed, 0x000059fa, 0x00005a1d,
+	0x00005a44, 0x00005a6f, 0x00005a99, 0x00005ab0,
+	0x00005ad6, 0x00005af7, 0x00005b16, 0x00005b2b,
+	0x00005b5c, 0x00005b72, 0x00005b7e, 0x00005b8b,
+	0x00005ba4, 0x00005bb3, 0x00005bbe, 0x00005bcd,
 	// Entry 2C0 - 2DF
-	0x00005c56, 0x00005c65, 0x00005c70, 0x00005c78,
-	0x00005c80, 0x00005cbc, 0x00005cc3, 0x00005cd1,
-	0x00005cd8, 0x00005cf0, 0x00005d8c, 0x00005dd4,
-	0x00005dfc, 0x00005e10, 0x00005e26, 0x00005e43,
-	0x00005e63, 0x00005e7a, 0x00005e8d, 0x00005eaf,
-	0x00005ed0, 0x00005ee2, 0x00005ef5, 0x00005f02,
-	0x00005f14, 0x00005f1d, 0x00005f30, 0x00005f46,
-	0x00005f59, 0x00005f69, 0x00005f7b, 0x00005f8f,
+	0x00005be9, 0x00005c5a, 0x00005c73, 0x00005c84,
+	0x00005c93, 0x00005c9e, 0x00005ca6, 0x00005cae,
+	0x00005cea, 0x00005cf1, 0x00005cff, 0x00005d06,
+	0x00005d1e, 0x00005dba, 0x00005e02, 0x00005e2a,
+	0x00005e3e, 0x00005e54, 0x00005e71, 0x00005e91,
+	0x00005ea8, 0x00005ebb, 0x00005edd, 0x00005efe,
+	0x00005f10, 0x00005f23, 0x00005f30, 0x00005f42,
+	0x00005f4b, 0x00005f5e, 0x00005f74, 0x00005f87,
 	// Entry 2E0 - 2FF
-	0x00005fa9, 0x00005fbb, 0x0000601c, 0x00006032,
-	0x00006051, 0x000060ce, 0x000060dd, 0x000060e9,
-	0x000060fb, 0x00006117, 0x0000612c, 0x00006166,
-	0x00006187, 0x0000619b, 0x000061bc, 0x000061c4,
-	0x000061d7, 0x00006214, 0x0000623a, 0x0000624a,
-	0x00006262, 0x0000626e, 0x000062c6, 0x000062f1,
-	0x000062fc, 0x00006306, 0x00006311, 0x00006318,
-	0x0000632a, 0x00006341, 0x00006365, 0x00006387,
+	0x00005f97, 0x00005fa9, 0x00005fbd, 0x00005fd7,
+	0x00005fe9, 0x0000604a, 0x00006060, 0x0000607f,
+	0x000060fc, 0x0000610b, 0x00006117, 0x00006129,
+	0x00006145, 0x0000615a, 0x00006194, 0x000061b5,
+	0x000061c9, 0x000061ea, 0x000061f2, 0x00006205,
+	0x00006242, 0x00006268, 0x00006278, 0x00006290,
+	0x0000629c, 0x000062f4, 0x0000631f, 0x0000632a,
+	0x00006334, 0x0000633f, 0x00006346, 0x00006358,
 	// Entry 300 - 31F
-	0x000063b4, 0x000063d5, 0x000063eb, 0x00006400,
-	0x00006413, 0x00006426, 0x00006439, 0x0000644d,
-	0x00006463, 0x0000647d, 0x00006496, 0x000064d6,
-	0x00006506, 0x0000650d, 0x00006515, 0x00006546,
-	0x00006570, 0x00006589, 0x000065a2, 0x000065c3,
-	0x000065e0, 0x000065f5, 0x0000660a, 0x00006629,
-	0x0000664c, 0x0000666f, 0x0000667c, 0x00006682,
-	0x00006695, 0x000066af, 0x000066ba, 0x000066c3,
+	0x0000636f, 0x00006393, 0x000063b5, 0x000063e2,
+	0x00006403, 0x00006419, 0x0000642e, 0x00006441,
+	0x00006454, 0x00006467, 0x0000647b, 0x00006491,
+	0x000064ab, 0x000064c4, 0x00006504, 0x00006534,
+	0x0000653b, 0x00006543, 0x00006574, 0x0000659e,
+	0x000065b7, 0x000065d0, 0x000065f1, 0x0000660e,
+	0x00006623, 0x00006638, 0x00006657, 0x0000667a,
+	0x0000669d, 0x000066aa, 0x000066b0, 0x000066c3,
 	// Entry 320 - 33F
-	0x000066cc, 0x000066d4, 0x00006702, 0x0000671c,
-	0x00006728, 0x00006791, 0x000067a8, 0x000067b3,
-	0x000067cb, 0x000067df, 0x00006807, 0x0000683f,
-	0x00006862, 0x0000686c, 0x000068ae, 0x00006933,
-	0x0000698c, 0x000069ef, 0x00006a07, 0x00006a12,
-	0x00006a83, 0x00006ad9, 0x00006af0, 0x00006afa,
-	0x00006b25, 0x00006b46, 0x00006b4c, 0x00006b61,
-	0x00006b8c, 0x00006bb7, 0x00006bd9, 0x00006be5,
+	0x000066dd, 0x000066e8, 0x000066f1, 0x000066fa,
+	0x00006702, 0x00006730, 0x0000674a, 0x00006756,
+	0x000067bf, 0x000067d6, 0x000067e1, 0x000067f9,
+	0x0000680d, 0x00006835, 0x0000686d, 0x00006890,
+	0x0000689a, 0x000068dc, 0x00006961, 0x000069ba,
+	0x00006a1d, 0x00006a35, 0x00006a40, 0x00006ab1,
+	0x00006b07, 0x00006b1e, 0x00006b28, 0x00006b53,
+	0x00006b74, 0x00006b7a, 0x00006b8f, 0x00006bba,
 	// Entry 340 - 35F
-	0x00006bf0, 0x00006c0a, 0x00006c22, 0x00006c2d,
-	0x00006c43, 0x00006c50, 0x00006c56, 0x00006c5e,
-	0x00006c66, 0x00006c6b, 0x00006c7b, 0x00006c84,
-	0x00006c93, 0x00006ca2, 0x00006cb6, 0x00006cbf,
-	0x00006ccf, 0x00006cdd, 0x00006cf4, 0x00006d05,
-	0x00006d15, 0x00006d29, 0x00006d42, 0x00006d4a,
-	0x00006d68, 0x00006d7b, 0x00006d82, 0x00006d91,
-	0x00006da3, 0x00006dab, 0x00006db7, 0x00006dc3,
+	0x00006be5, 0x00006c07, 0x00006c13, 0x00006c1e,
+	0x00006c38, 0x00006c50, 0x00006c5b, 0x00006c71,
+	0x00006c7e, 0x00006c84, 0x00006c8c, 0x00006c94,
+	0x00006c99, 0x00006ca9, 0x00006cb2, 0x00006cc1,
+	0x00006cd0, 0x00006ce4, 0x00006ced, 0x00006cfd,
+	0x00006d0b, 0x00006d22, 0x00006d33, 0x00006d43,
+	0x00006d57, 0x00006d70, 0x00006d78, 0x00006d96,
+	0x00006da9, 0x00006db0, 0x00006dbf, 0x00006dd1,
 	// Entry 360 - 37F
-	0x00006dc9, 0x00006dd7, 0x00006ddf, 0x00006de7,
-	0x00006ded, 0x00006df2, 0x00006dfc, 0x00006e04,
-	0x00006e0f, 0x00006e1b, 0x00006e22, 0x00006e29,
-	0x00006e30, 0x00006e38, 0x00006e3f, 0x00006e45,
-	0x00006e4d, 0x00006e55, 0x00006e5d, 0x00006e69,
-	0x00006e78, 0x00006e85, 0x00006e8d, 0x00006e93,
-	0x00006e99, 0x00006ea2, 0x00006eac, 0x00006eb3,
-	0x00006eba, 0x00006ed0, 0x00006ede, 0x00006ee8,
+	0x00006dd9, 0x00006de5, 0x00006df1, 0x00006df7,
+	0x00006e05, 0x00006e0d, 0x00006e15, 0x00006e1b,
+	0x00006e20, 0x00006e2a, 0x00006e32, 0x00006e3d,
+	0x00006e49, 0x00006e50, 0x00006e57, 0x00006e5e,
+	0x00006e66, 0x00006e6d, 0x00006e73, 0x00006e7b,
+	0x00006e83, 0x00006e8b, 0x00006e97, 0x00006ea6,
+	0x00006eb3, 0x00006ebb, 0x00006ec1, 0x00006ec7,
+	0x00006ed0, 0x00006eda, 0x00006ee1, 0x00006ee8,
 	// Entry 380 - 39F
-	0x00006eee, 0x00006ef9, 0x00006efd, 0x00006f03,
-	0x00006f17, 0x00006f1f, 0x00006f25, 0x00006f31,
-	0x00006f41, 0x00006f4a, 0x00006f59, 0x00006f66,
-	0x00006f6d, 0x00006f74, 0x00006f82, 0x00006f8c,
-	0x00006f95, 0x00006f9b, 0x00006fa1, 0x00006fac,
-	0x00006fb5, 0x00006fbc, 0x00006fc5, 0x00006fd1,
-	0x00006fd5, 0x00006fe0, 0x00006fe9, 0x00006fef,
-	0x00006ff4, 0x00006ffc, 0x00007000, 0x0000700d,
+	0x00006efe, 0x00006f0c, 0x00006f16, 0x00006f1c,
+	0x00006f27, 0x00006f2b, 0x00006f31, 0x00006f45,
+	0x00006f4d, 0x00006f53, 0x00006f5f, 0x00006f6f,
+	0x00006f78, 0x00006f87, 0x00006f94, 0x00006f9b,
+	0x00006fa2, 0x00006fb0, 0x00006fba, 0x00006fc3,
+	0x00006fc9, 0x00006fcf, 0x00006fda, 0x00006fe3,
+	0x00006fea, 0x00006ff3, 0x00006fff, 0x00007003,
+	0x0000700e, 0x00007017, 0x0000701d, 0x00007022,
 	// Entry 3A0 - 3BF
-	0x0000701b, 0x00007028, 0x00007032, 0x00007039,
-	0x00007042, 0x0000704b, 0x00007051, 0x00007069,
-	0x0000706f, 0x00007079, 0x00007080, 0x0000708c,
-	0x00007090, 0x0000709e, 0x000070b0, 0x000070b5,
-	0x000070bb, 0x000070bf, 0x000070ca, 0x000070cf,
-	0x000070de, 0x000070eb, 0x000070f5, 0x000070fa,
-	0x00007100, 0x0000710a, 0x00007116, 0x00007125,
-	0x0000712f, 0x00007137, 0x00007145, 0x00007150,
+	0x0000702a, 0x0000702e, 0x0000703b, 0x00007049,
+	0x00007056, 0x00007060, 0x00007067, 0x00007070,
+	0x00007079, 0x0000707f, 0x00007097, 0x0000709d,
+	0x000070a7, 0x000070ae, 0x000070ba, 0x000070be,
+	0x000070cc, 0x000070de, 0x000070e3, 0x000070e9,
+	0x000070ed, 0x000070f8, 0x000070fd, 0x0000710c,
+	0x00007119, 0x00007123, 0x00007128, 0x0000712e,
+	0x00007138, 0x00007144, 0x00007153, 0x0000715d,
 	// Entry 3C0 - 3DF
-	0x00007156, 0x0000715e, 0x00007170, 0x0000719c,
-	0x000071ae, 0x000071b7, 0x000071bf, 0x000071d7,
-	0x000071ed, 0x00007232, 0x00007269, 0x000072e5,
-	0x00007322, 0x00007337, 0x0000735b, 0x00007371,
-	0x0000737f, 0x00007397, 0x000073ff, 0x00007411,
-	0x00007423, 0x0000747d, 0x000074cb, 0x000074f7,
-	0x00007546, 0x0000755c, 0x0000757d, 0x000075a9,
-	0x000075d0, 0x000075f2, 0x0000761f, 0x00007642,
+	0x00007165, 0x00007173, 0x0000717e, 0x00007184,
+	0x0000718c, 0x0000719e, 0x000071ca, 0x000071dc,
+	0x000071e5, 0x000071ed, 0x00007205, 0x0000721b,
+	0x00007260, 0x00007297, 0x00007313, 0x00007350,
+	0x00007365, 0x00007389, 0x0000739f, 0x000073ad,
+	0x000073c5, 0x0000742d, 0x0000743f, 0x00007451,
+	0x000074ab, 0x000074f9, 0x00007525, 0x00007574,
+	0x0000758a, 0x000075ab, 0x000075d7, 0x000075fe,
 	// Entry 3E0 - 3FF
-	0x00007661, 0x00007680, 0x000076a1, 0x000076ad,
-	0x000076c3, 0x000076e0, 0x00007703, 0x00007737,
-	0x00007762, 0x00007780, 0x000077a7, 0x000077c3,
-	0x000077cf, 0x000077e1, 0x00007841, 0x00007855,
-	0x000078ab, 0x00007910, 0x00007928, 0x0000794c,
-	0x0000796a, 0x0000797c, 0x0000799a, 0x000079ae,
-	0x000079b9, 0x000079cb, 0x000079f5, 0x00007a02,
-	0x00007a17, 0x00007a21, 0x00007a3b, 0x00007a4e,
+	0x00007620, 0x0000764d, 0x00007670, 0x0000768f,
+	0x000076ae, 0x000076cf, 0x000076db, 0x000076f1,
+	0x0000770e, 0x00007731, 0x00007765, 0x00007790,
+	0x000077ae, 0x000077d5, 0x000077f1, 0x000077fd,
+	0x0000780f, 0x0000786f, 0x00007883, 0x000078d9,
+	0x0000793e, 0x00007956, 0x0000797a, 0x00007998,
+	0x000079aa, 0x000079c8, 0x000079dc, 0x000079e7,
+	0x000079f9, 0x00007a23, 0x00007a30, 0x00007a45,
 	// Entry 400 - 41F
-	0x00007a66, 0x00007a7a, 0x00007a8d, 0x00007a9e,
-	0x00007ab6, 0x00007ad4, 0x00007b29, 0x00007b97,
-	0x00007ba8, 0x00007bc0, 0x00007bd4, 0x00007c02,
-	0x00007c21, 0x00007c2e, 0x00007c66, 0x00007d59,
-	0x00007d76, 0x00007d9f, 0x00007dc2, 0x00007e02,
-	0x00007e24, 0x00007e49, 0x00007e57, 0x00007e6d,
-	0x00007e95, 0x00007efb, 0x00007f16, 0x00007f22,
-	0x00007f48, 0x00007f69, 0x00007f8a, 0x00007fa8,
+	0x00007a4f, 0x00007a69, 0x00007a7c, 0x00007a94,
+	0x00007aa8, 0x00007abb, 0x00007acc, 0x00007ae4,
+	0x00007b02, 0x00007b57, 0x00007bc5, 0x00007bd6,
+	0x00007bee, 0x00007c02, 0x00007c30, 0x00007c4f,
+	0x00007c5c, 0x00007c94, 0x00007d87, 0x00007da4,
+	0x00007dcd, 0x00007df0, 0x00007e30, 0x00007e52,
+	0x00007e77, 0x00007e85, 0x00007e9b, 0x00007ec3,
+	0x00007f29, 0x00007f44, 0x00007f50, 0x00007f76,
 	// Entry 420 - 43F
-	0x00007fb7, 0x00007fd0, 0x00007fe3, 0x00007ff3,
-	0x00008001, 0x00008016, 0x0000802a, 0x0000803c,
-	0x00008053, 0x0000807a, 0x00008092, 0x00008104,
-	0x00008155, 0x00008187, 0x000081dd, 0x00008229,
-	0x00008294, 0x000082cd, 0x0000830b, 0x0000837d,
-	0x000083f4, 0x00008474, 0x000084e2, 0x0000851a,
-	0x00008562, 0x0000858f, 0x00008652, 0x00008748,
-	0x000087de, 0x000087f3, 0x00008816, 0x0000882a,
+	0x00007f97, 0x00007fb8, 0x00007fd6, 0x00007fe5,
+	0x00007ffe, 0x00008011, 0x00008021, 0x0000802f,
+	0x00008044, 0x00008058, 0x0000806a, 0x00008081,
+	0x000080a8, 0x000080c0, 0x00008132, 0x00008183,
+	0x000081b5, 0x0000820b, 0x00008257, 0x000082c2,
+	0x000082fb, 0x00008339, 0x000083ab, 0x00008422,
+	0x000084a2, 0x00008510, 0x00008548, 0x00008590,
+	0x000085bd, 0x00008680, 0x00008776, 0x0000880c,
 	// Entry 440 - 45F
-	0x00008837, 0x00008857, 0x00008872, 0x000088cd,
-	0x000088de, 0x000088ea, 0x00008925, 0x00008956,
-	0x00008990, 0x000089b6, 0x000089db, 0x00008a09,
-	0x00008a2f, 0x00008a65, 0x00008a8c, 0x00008aa6,
-	0x00008aac, 0x00008ab2, 0x00008aba, 0x00008ac9,
-	0x00008ada, 0x00008ae4, 0x00008af7, 0x00008b1c,
-	0x00008b46, 0x00008b82, 0x00008bc4, 0x00008bd3,
-	0x00008bfc, 0x00008c41, 0x00008c4e, 0x00008c72,
+	0x00008821, 0x00008844, 0x00008858, 0x00008865,
+	0x00008885, 0x000088a0, 0x000088fb, 0x0000890c,
+	0x00008918, 0x00008953, 0x00008984, 0x000089be,
+	0x000089e4, 0x00008a09, 0x00008a37, 0x00008a5d,
+	0x00008a93, 0x00008aba, 0x00008ad4, 0x00008ada,
+	0x00008ae0, 0x00008ae8, 0x00008af7, 0x00008b08,
+	0x00008b12, 0x00008b25, 0x00008b4a, 0x00008b74,
+	0x00008bb0, 0x00008bf2, 0x00008c01, 0x00008c2a,
 	// Entry 460 - 47F
-	0x00008c89, 0x00008caf, 0x00008cec, 0x00008d14,
-	0x00008d33, 0x00008d5d, 0x00008d81, 0x00008db0,
-	0x00008dc4, 0x00008df8, 0x00008e1c, 0x00008e4b,
-	0x00008e66, 0x00008e7d, 0x00008ea7, 0x00008ebd,
-	0x00008ed4, 0x00008f44, 0x00008fb8, 0x0000901a,
-	0x00009041, 0x00009070, 0x0000909c, 0x000090ad,
-	0x0000910f, 0x00009136, 0x00009160, 0x00009188,
-	0x000091c3, 0x000091f1, 0x0000921b, 0x00009244,
+	0x00008c6f, 0x00008c7c, 0x00008ca0, 0x00008cb7,
+	0x00008cdd, 0x00008d1a, 0x00008d42, 0x00008d61,
+	0x00008d8b, 0x00008daf, 0x00008dde, 0x00008df2,
+	0x00008e26, 0x00008e4a, 0x00008e79, 0x00008e94,
+	0x00008eab, 0x00008ed5, 0x00008eeb, 0x00008f02,
+	0x00008f72, 0x00008fe6, 0x00009048, 0x0000906f,
+	0x0000909e, 0x000090ca, 0x000090db, 0x0000913d,
+	0x00009164, 0x0000918e, 0x000091b6, 0x000091f1,
 	// Entry 480 - 49F
-	0x00009260, 0x00009281, 0x000092b7, 0x000092ff,
-	0x00009331, 0x00009349, 0x00009362, 0x0000937b,
-	0x00009393, 0x000093c4, 0x000093e1, 0x0000941d,
-	0x00009441, 0x00009454, 0x0000949f, 0x000094e8,
-	0x00009513, 0x00009526, 0x0000954c, 0x00009571,
-	0x00009597, 0x000095c0, 0x000095dc, 0x000095f7,
-	0x0000961e, 0x00009637, 0x00009645, 0x00009663,
-	0x00009697, 0x000096ca, 0x000096df, 0x000096f8,
+	0x0000921f, 0x00009249, 0x00009272, 0x0000928e,
+	0x000092af, 0x000092e5, 0x0000932d, 0x0000935f,
+	0x00009377, 0x00009390, 0x000093a9, 0x000093c1,
+	0x000093f2, 0x0000940f, 0x0000944b, 0x0000946f,
+	0x00009482, 0x000094cd, 0x00009516, 0x00009541,
+	0x00009554, 0x0000957a, 0x0000959f, 0x000095c5,
+	0x000095ee, 0x0000960a, 0x00009625, 0x0000964c,
+	0x00009665, 0x00009673, 0x00009691, 0x000096c5,
 	// Entry 4A0 - 4BF
-	0x00009714, 0x00009780, 0x000097a2, 0x000097b9,
-	0x00009814, 0x0000982f, 0x0000984c, 0x000098d0,
-	0x0000991a, 0x00009954, 0x00009996, 0x000099af,
-	0x000099fa, 0x00009a46, 0x00009a62, 0x00009ab9,
-	0x00009b28, 0x00009b3f, 0x00009c2a, 0x00009c44,
-	0x00009c95, 0x00009cc1, 0x00009cfe, 0x00009d10,
-	0x00009d46, 0x00009d7d, 0x00009db5, 0x00009e1c,
-	0x00009e5e, 0x00009e8d, 0x00009ec2, 0x00009ed9,
+	0x000096f8, 0x0000970d, 0x00009726, 0x00009742,
+	0x000097ae, 0x000097d0, 0x000097e7, 0x00009842,
+	0x0000985d, 0x0000987a, 0x000098fe, 0x00009948,
+	0x00009982, 0x000099c4, 0x000099dd, 0x00009a28,
+	0x00009a74, 0x00009a90, 0x00009ae7, 0x00009b56,
+	0x00009b6d, 0x00009c58, 0x00009c72, 0x00009cc3,
+	0x00009cef, 0x00009d2c, 0x00009d3e, 0x00009d74,
+	0x00009dab, 0x00009de3, 0x00009e4a, 0x00009e8c,
 	// Entry 4C0 - 4DF
-	0x00009ef4, 0x00009f0a, 0x00009f27, 0x00009f75,
-	0x00009f8d, 0x00009fd4, 0x0000a00f, 0x0000a069,
-	0x0000a08f, 0x0000a0a2, 0x0000a0be, 0x0000a0ea,
-	0x0000a10a, 0x0000a13e, 0x0000a146, 0x0000a152,
-	0x0000a161, 0x0000a175, 0x0000a193, 0x0000a29b,
-	0x0000a2a3, 0x0000a2b1, 0x0000a2cb, 0x0000a2e7,
-	0x0000a2fd, 0x0000a30d, 0x0000a31e, 0x0000a32e,
-	0x0000a350, 0x0000a361, 0x0000a39b, 0x0000a3d3,
+	0x00009ebb, 0x00009ef0, 0x00009f07, 0x00009f22,
+	0x00009f38, 0x00009f55, 0x00009fa3, 0x00009fbb,
+	0x0000a002, 0x0000a03d, 0x0000a097, 0x0000a0bd,
+	0x0000a0d0, 0x0000a0ec, 0x0000a118, 0x0000a138,
+	0x0000a16c, 0x0000a174, 0x0000a180, 0x0000a18f,
+	0x0000a1a3, 0x0000a1c1, 0x0000a2c9, 0x0000a2d1,
+	0x0000a2df, 0x0000a2f9, 0x0000a315, 0x0000a32b,
+	0x0000a33b, 0x0000a34c, 0x0000a35c, 0x0000a37e,
 	// Entry 4E0 - 4FF
-	0x0000a3f9, 0x0000a41f, 0x0000a475, 0x0000a4b1,
-	0x0000a4c1, 0x0000a5e0, 0x0000a5ec, 0x0000a5ff,
-	0x0000a611, 0x0000a627, 0x0000a640, 0x0000a65b,
-	0x0000a665, 0x0000a66a, 0x0000a680, 0x0000a695,
-	0x0000a6ab, 0x0000a6b4, 0x0000a6bf, 0x0000a6d1,
-	0x0000a6ec, 0x0000a738, 0x0000a786, 0x0000a7d2,
-	0x0000a81a, 0x0000a864, 0x0000a86d, 0x0000a874,
-	0x0000a882, 0x0000a894, 0x0000a89c, 0x0000a8a7,
+	0x0000a38f, 0x0000a3c9, 0x0000a401, 0x0000a427,
+	0x0000a44d, 0x0000a4a3, 0x0000a4df, 0x0000a4ef,
+	0x0000a60e, 0x0000a61a, 0x0000a62d, 0x0000a63f,
+	0x0000a655, 0x0000a66e, 0x0000a689, 0x0000a693,
+	0x0000a698, 0x0000a6ae, 0x0000a6c3, 0x0000a6d9,
+	0x0000a6e2, 0x0000a6ed, 0x0000a6ff, 0x0000a71a,
+	0x0000a766, 0x0000a7b4, 0x0000a800, 0x0000a848,
+	0x0000a892, 0x0000a89b, 0x0000a8a2, 0x0000a8b0,
 	// Entry 500 - 51F
-	0x0000a8d7, 0x0000a8db, 0x0000a8eb, 0x0000a90b,
-	0x0000a914, 0x0000a975, 0x0000a983, 0x0000a98d,
-	0x0000a9a9, 0x0000a9ba, 0x0000a9c3, 0x0000a9de,
-	0x0000a9ee, 0x0000a9fb, 0x0000aa09, 0x0000aa64,
-	0x0000aa84, 0x0000aa89, 0x0000aa8e, 0x0000aa9d,
-	0x0000aaae, 0x0000aac7, 0x0000aae1, 0x0000aaff,
-	0x0000ab54, 0x0000ab8c, 0x0000abc0, 0x0000abf5,
-	0x0000ac25, 0x0000ac29, 0x0000ac53, 0x0000ac59,
+	0x0000a8c2, 0x0000a8ca, 0x0000a8d5, 0x0000a905,
+	0x0000a909, 0x0000a919, 0x0000a939, 0x0000a942,
+	0x0000a9a3, 0x0000a9b1, 0x0000a9bb, 0x0000a9d7,
+	0x0000a9e8, 0x0000a9f1, 0x0000aa0c, 0x0000aa1c,
+	0x0000aa29, 0x0000aa37, 0x0000aa92, 0x0000aab2,
+	0x0000aab7, 0x0000aabc, 0x0000aacb, 0x0000aadc,
+	0x0000aaf5, 0x0000ab0f, 0x0000ab2d, 0x0000ab82,
+	0x0000abba, 0x0000abee, 0x0000ac23, 0x0000ac53,
 	// Entry 520 - 53F
-	0x0000ac8d, 0x0000acbd, 0x0000ad08, 0x0000ad1a,
-	0x0000ad2b, 0x0000ad3c, 0x0000ad67, 0x0000ad7f,
-	0x0000ada1, 0x0000adc3, 0x0000add0, 0x0000adea,
-	0x0000adf4, 0x0000ae06, 0x0000ae0e, 0x0000ae12,
-	0x0000ae1a, 0x0000ae32, 0x0000ae54, 0x0000aeaf,
-	0x0000aed5, 0x0000aee2, 0x0000af3a, 0x0000af58,
-	0x0000afb9, 0x0000afe8, 0x0000b047, 0x0000b0ae,
-	0x0000b118, 0x0000b175, 0x0000b1bc, 0x0000b224,
+	0x0000ac57, 0x0000ac81, 0x0000ac87, 0x0000acbb,
+	0x0000aceb, 0x0000ad36, 0x0000ad48, 0x0000ad59,
+	0x0000ad6a, 0x0000ad95, 0x0000adad, 0x0000adcf,
+	0x0000adf1, 0x0000adfe, 0x0000ae18, 0x0000ae22,
+	0x0000ae34, 0x0000ae3c, 0x0000ae40, 0x0000ae48,
+	0x0000ae60, 0x0000ae82, 0x0000aedd, 0x0000af03,
+	0x0000af10, 0x0000af68, 0x0000af86, 0x0000afe7,
+	0x0000b016, 0x0000b075, 0x0000b0dc, 0x0000b146,
 	// Entry 540 - 55F
-	0x0000b265, 0x0000b2c0, 0x0000b2d1, 0x0000b2f7,
-	0x0000b318, 0x0000b334, 0x0000b350, 0x0000b374,
-	0x0000b3a2, 0x0000b3c3, 0x0000b3ea, 0x0000b40d,
-	0x0000b421, 0x0000b44f, 0x0000b489, 0x0000b4c6,
-	0x0000b4db, 0x0000b535, 0x0000b5a0, 0x0000b5dd,
-	0x0000b651, 0x0000b68d, 0x0000b6c5, 0x0000b6e3,
-	0x0000b72a, 0x0000b744, 0x0000b773, 0x0000b7a1,
-	0x0000b7bf, 0x0000b7dc, 0x0000b804, 0x0000b83e,
+	0x0000b1a3, 0x0000b1ea, 0x0000b252, 0x0000b293,
+	0x0000b2ee, 0x0000b2ff, 0x0000b325, 0x0000b346,
+	0x0000b362, 0x0000b37e, 0x0000b3a2, 0x0000b3d0,
+	0x0000b3f1, 0x0000b418, 0x0000b43b, 0x0000b44f,
+	0x0000b47d, 0x0000b4b7, 0x0000b4f4, 0x0000b509,
+	0x0000b51c, 0x0000b576, 0x0000b5e1, 0x0000b61e,
+	0x0000b692, 0x0000b6ce, 0x0000b706, 0x0000b724,
+	0x0000b76b, 0x0000b785, 0x0000b7b4, 0x0000b7e2,
 	// Entry 560 - 57F
-	0x0000b85e, 0x0000b870, 0x0000b898, 0x0000b8be,
-	0x0000b8fa, 0x0000b932, 0x0000b942, 0x0000b960,
-	0x0000b97d, 0x0000b9a8, 0x0000b9bc, 0x0000b9e5,
-	0x0000ba0e, 0x0000ba22, 0x0000ba36, 0x0000ba53,
-	0x0000ba72, 0x0000ba92, 0x0000bab2, 0x0000bad0,
-	0x0000baf2, 0x0000bb10, 0x0000bb36, 0x0000bb61,
-	0x0000bb77, 0x0000bb8f, 0x0000bbb0, 0x0000bbc4,
-	0x0000bbe6, 0x0000bbf5, 0x0000bc16, 0x0000bc42,
+	0x0000b800, 0x0000b81d, 0x0000b845, 0x0000b87f,
+	0x0000b89f, 0x0000b8b1, 0x0000b8d9, 0x0000b8ff,
+	0x0000b93b, 0x0000b973, 0x0000b983, 0x0000b9a1,
+	0x0000b9be, 0x0000b9e9, 0x0000b9fd, 0x0000ba26,
+	0x0000ba4f, 0x0000ba63, 0x0000ba77, 0x0000ba94,
+	0x0000bab3, 0x0000bad3, 0x0000baf3, 0x0000bb11,
+	0x0000bb33, 0x0000bb51, 0x0000bb77, 0x0000bba2,
+	0x0000bbb8, 0x0000bbd0, 0x0000bbf1, 0x0000bc05,
 	// Entry 580 - 59F
-	0x0000bc61, 0x0000bc7f, 0x0000bc95, 0x0000bcb0,
-	0x0000bcd0, 0x0000bcfa, 0x0000bd23, 0x0000bd3b,
-	0x0000bd73, 0x0000bd8b, 0x0000bdb3, 0x0000bdda,
-	0x0000bdf6, 0x0000be1c, 0x0000be34, 0x0000be51,
-	0x0000be73, 0x0000be99, 0x0000beca, 0x0000beed,
-	0x0000bf07, 0x0000bf26, 0x0000bf78, 0x0000bfbc,
-	0x0000c00b, 0x0000c025, 0x0000c040, 0x0000c055,
-	0x0000c075, 0x0000c08f, 0x0000c0a6, 0x0000c0b7,
+	0x0000bc27, 0x0000bc36, 0x0000bc57, 0x0000bc83,
+	0x0000bca2, 0x0000bcc0, 0x0000bcd6, 0x0000bcf1,
+	0x0000bd11, 0x0000bd3b, 0x0000bd64, 0x0000bd7c,
+	0x0000bdb4, 0x0000bdcc, 0x0000bdf4, 0x0000be1b,
+	0x0000be37, 0x0000be5d, 0x0000be75, 0x0000be92,
+	0x0000beb4, 0x0000beda, 0x0000bf0b, 0x0000bf2e,
+	0x0000bf48, 0x0000bf67, 0x0000bfb9, 0x0000bffd,
+	0x0000c04c, 0x0000c066, 0x0000c081, 0x0000c096,
 	// Entry 5A0 - 5BF
-	0x0000c0cd, 0x0000c0e9, 0x0000c13d, 0x0000c153,
-	0x0000c16c, 0x0000c18a, 0x0000c1a9, 0x0000c1c8,
-	0x0000c1ec, 0x0000c220, 0x0000c2a5, 0x0000c2c5,
-	0x0000c2eb, 0x0000c324, 0x0000c32c, 0x0000c33b,
-	0x0000c348, 0x0000c351, 0x0000c35a, 0x0000c361,
-	0x0000c366, 0x0000c36b, 0x0000c373, 0x0000c382,
-	0x0000c38a, 0x0000c397, 0x0000c39e, 0x0000c3ad,
-	0x0000c3be, 0x0000c3c5, 0x0000c3cb, 0x0000c3d2,
+	0x0000c0b6, 0x0000c0d0, 0x0000c0e7, 0x0000c0f8,
+	0x0000c10e, 0x0000c12a, 0x0000c17e, 0x0000c194,
+	0x0000c1ad, 0x0000c1cb, 0x0000c1ea, 0x0000c209,
+	0x0000c22d, 0x0000c261, 0x0000c2e6, 0x0000c306,
+	0x0000c32c, 0x0000c365, 0x0000c36d, 0x0000c37c,
+	0x0000c389, 0x0000c392, 0x0000c39b, 0x0000c3a2,
+	0x0000c3a7, 0x0000c3ac, 0x0000c3b4, 0x0000c3c3,
+	0x0000c3cb, 0x0000c3d8, 0x0000c3df, 0x0000c3ee,
 	// Entry 5C0 - 5DF
-	0x0000c3db, 0x0000c3e4, 0x0000c3ed, 0x0000c3fb,
-	0x0000c403, 0x0000c40e, 0x0000c417, 0x0000c41d,
-	0x0000c425, 0x0000c430, 0x0000c440, 0x0000c44e,
-	0x0000c456, 0x0000c45c, 0x0000c460, 0x0000c46f,
-	0x0000c479, 0x0000c484, 0x0000c491, 0x0000c496,
-	0x0000c49f, 0x0000c4a9, 0x0000c4bf, 0x0000c4c6,
-	0x0000c4d2, 0x0000c4e1, 0x0000c4ea, 0x0000c4f8,
-	0x0000c50a, 0x0000c515, 0x0000c518, 0x0000c51b,
+	0x0000c3ff, 0x0000c406, 0x0000c40c, 0x0000c413,
+	0x0000c41c, 0x0000c425, 0x0000c42e, 0x0000c43c,
+	0x0000c444, 0x0000c44f, 0x0000c458, 0x0000c45e,
+	0x0000c466, 0x0000c471, 0x0000c481, 0x0000c48f,
+	0x0000c497, 0x0000c49d, 0x0000c4a1, 0x0000c4b0,
+	0x0000c4ba, 0x0000c4c5, 0x0000c4d2, 0x0000c4d7,
+	0x0000c4e0, 0x0000c4ea, 0x0000c500, 0x0000c507,
+	0x0000c513, 0x0000c522, 0x0000c52b, 0x0000c539,
 	// Entry 5E0 - 5FF
-	0x0000c523, 0x0000c52e, 0x0000c53f, 0x0000c54c,
-	0x0000c558, 0x0000c564, 0x0000c56d, 0x0000c575,
-	0x0000c584, 0x0000c591, 0x0000c598, 0x0000c59d,
-	0x0000c5ab, 0x0000c5b8, 0x0000c5c2, 0x0000c5cf,
-	0x0000c5d8, 0x0000c5df, 0x0000c5e5, 0x0000c5f2,
-	0x0000c601, 0x0000c610, 0x0000c61e, 0x0000c627,
-	0x0000c637, 0x0000c641, 0x0000c64a, 0x0000c659,
-	0x0000c66c, 0x0000c673, 0x0000c693, 0x0000c6b8,
+	0x0000c54b, 0x0000c556, 0x0000c559, 0x0000c55c,
+	0x0000c564, 0x0000c56f, 0x0000c580, 0x0000c58d,
+	0x0000c599, 0x0000c5a5, 0x0000c5ae, 0x0000c5b6,
+	0x0000c5c5, 0x0000c5d2, 0x0000c5d9, 0x0000c5de,
+	0x0000c5ec, 0x0000c5f9, 0x0000c603, 0x0000c610,
+	0x0000c619, 0x0000c620, 0x0000c626, 0x0000c633,
+	0x0000c642, 0x0000c651, 0x0000c65f, 0x0000c668,
+	0x0000c678, 0x0000c682, 0x0000c68b, 0x0000c69a,
 	// Entry 600 - 61F
-	0x0000c6ce, 0x0000c6ea, 0x0000c702, 0x0000c720,
-	0x0000c741, 0x0000c760, 0x0000c780, 0x0000c7a5,
-	0x0000c7c0, 0x0000c7d7, 0x0000c7f8, 0x0000c832,
-	0x0000c838, 0x0000c848, 0x0000c872, 0x0000c882,
-	0x0000c8ab, 0x0000c8dd, 0x0000c915, 0x0000c92d,
-	0x0000c942, 0x0000c986, 0x0000c9e0, 0x0000c9f7,
-	0x0000ca11, 0x0000ca27, 0x0000ca38, 0x0000ca78,
-	0x0000ca9c, 0x0000cabd, 0x0000cacc, 0x0000caef,
+	0x0000c6ad, 0x0000c6b4, 0x0000c6d4, 0x0000c6f9,
+	0x0000c70f, 0x0000c72b, 0x0000c743, 0x0000c761,
+	0x0000c782, 0x0000c7a1, 0x0000c7c1, 0x0000c7e6,
+	0x0000c801, 0x0000c818, 0x0000c839, 0x0000c873,
+	0x0000c879, 0x0000c889, 0x0000c8b3, 0x0000c8c3,
+	0x0000c8ec, 0x0000c91e, 0x0000c956, 0x0000c96e,
+	0x0000c983, 0x0000c9c7, 0x0000ca21, 0x0000ca38,
+	0x0000ca52, 0x0000ca68, 0x0000ca79, 0x0000cab9,
 	// Entry 620 - 63F
-	0x0000cb00, 0x0000cb25, 0x0000cb3f, 0x0000cb54,
-	0x0000cb7f, 0x0000cb98, 0x0000cbcb, 0x0000cc0b,
-	0x0000cc1e, 0x0000cc34, 0x0000cc8b, 0x0000ccaa,
-	0x0000cce4, 0x0000ccf8, 0x0000cd10, 0x0000cd3c,
-	0x0000cd63, 0x0000cd78, 0x0000cd96, 0x0000cdbc,
-	0x0000cde3, 0x0000cdf6, 0x0000ce08, 0x0000ce20,
-	0x0000ce34, 0x0000ce60, 0x0000ce83, 0x0000ceb4,
-	0x0000cefc, 0x0000cf20, 0x0000cf62, 0x0000cf8f,
+	0x0000cadd, 0x0000cafe, 0x0000cb0d, 0x0000cb30,
+	0x0000cb41, 0x0000cb66, 0x0000cb80, 0x0000cb95,
+	0x0000cbc0, 0x0000cbd9, 0x0000cc0c, 0x0000cc4c,
+	0x0000cc5f, 0x0000cc75, 0x0000cccc, 0x0000cceb,
+	0x0000cd25, 0x0000cd39, 0x0000cd51, 0x0000cd7d,
+	0x0000cda4, 0x0000cdb9, 0x0000cdd7, 0x0000cdfd,
+	0x0000ce24, 0x0000ce37, 0x0000ce49, 0x0000ce61,
+	0x0000ce75, 0x0000cea1, 0x0000cec4, 0x0000cef5,
 	// Entry 640 - 65F
-	0x0000cf9c, 0x0000cfab, 0x0000cfaf, 0x0000cfb7,
-	0x0000cfc0, 0x0000cfd0, 0x0000cfe2, 0x0000cffc,
-	0x0000d01a, 0x0000d062, 0x0000d071, 0x0000d074,
-	0x0000d0a7, 0x0000d0c6, 0x0000d0db,
-} // Size: 6484 bytes
+	0x0000cf3d, 0x0000cf61, 0x0000cfa3, 0x0000cfd0,
+	0x0000cfdd, 0x0000cfec, 0x0000cff0, 0x0000cff8,
+	0x0000d001, 0x0000d011, 0x0000d023, 0x0000d03d,
+	0x0000d05b, 0x0000d0a3, 0x0000d0b2, 0x0000d0b5,
+	0x0000d0e8, 0x0000d107, 0x0000d11c,
+} // Size: 6500 bytes
 
-const en_USData string = "" + // Size: 53467 bytes
+const en_USData string = "" + // Size: 53532 bytes
 	"\x02Change passphrase\x02Set passphrase\x02After every restart, the app " +
 	"stays locked until someone enters the passphrase at %[1]s. Without the p" +
 	"assphrase, all files are lost.\x02Passphrase changed.\x02Passphrase set." +
@@ -4221,612 +4229,613 @@ const en_USData string = "" + // Size: 53467 bytes
 	"ed: %[2]s\x02%[1]s · Revoked: %[2]s\x02Revoke\x02Revoke «%[1]s»? Its MCP" +
 	" client will lose access immediately.\x02MCP credentials\x02Create Space" +
 	"\x02Search Spaces\x02Settings\x02Optional\x02Required\x02Sign in with a " +
-	"passkey\x02Backup and deletion\x02Organization\x02Permanent deletion\x02" +
-	"Allowed\x02Users can permanently delete files that are in the Trash of t" +
-	"heir Spaces.\x02Disable permanent deletion\x02Not allowed\x02Deleted fil" +
-	"es stay in the Trash and can always be restored.\x02Enable permanent del" +
-	"etion\x02Enable permanent deletion? All users can then permanently delet" +
-	"e files that are in the Trash of their Spaces.\x02Trash\x02Subscription" +
-	"\x02Plan\x02Enable passkey enforcement\x02Disable passkey enforcement" +
-	"\x02Single sign-on (SSO)\x02OpenID Connect\x02Redirect URI\x02Not set up" +
-	"\x02Set up SSO\x02Issuer\x02Sign-in page\x02Users can use a password unt" +
-	"il they sign in with SSO for the first time. Owners can always use one." +
-	"\x02Test connection\x02Users can sign in with SSO after you have tested " +
-	"the connection successfully.\x02SSO is still required. Only owners can s" +
-	"ign in until you have tested the connection successfully.\x02Test the co" +
-	"nnection\x02Require SSO\x02Register a passkey for your account first. Yo" +
-	"u need it to sign in if the identity provider fails.\x02New users\x02Cre" +
-	"ated by owners\x02You can have users created automatically when they sig" +
-	"n in with SSO for the first time.\x02You can have users created automati" +
-	"cally when they sign in with SSO for the first time. Every user counts t" +
-	"owards the price of your plan.\x02Create users automatically\x02Created " +
-	"automatically\x02Users with the email domain %[1]s are created when they" +
-	" sign in with SSO for the first time on the sign-in page of your organiz" +
-	"ation. You receive an email and assign them to Spaces. Deleted users are" +
-	" not created again.\x02Turn off\x02Users who leave\x02Delete them in Sim" +
-	"pleDMS, too\x02Disabling a user at the identity provider does not delete" +
-	" them here. Until you delete them, they can stay signed in for up to 1 h" +
-	"our, or 12 hours if the identity provider cannot be reached. Their MCP a" +
-	"nd WebDAV credentials work for up to %[1]d days. Owners, and users who c" +
-	"an still use a password, keep access until you delete them.\x02Manage us" +
-	"ers\x02Not tested\x02Make SSO optional\x02Delete organization\x02Delete " +
-	"the organization «%[1]s»? All its Spaces and files are lost, and all acc" +
-	"ounts owned by it will be deleted globally. Download a backup first if y" +
-	"ou still need the files.\x02Download backup\x02Usage\x02Storage remainin" +
-	"g\x02Uploads are not possible. Ask an owner of the organization for more" +
-	" storage.\x02Uploads are not possible. Permanently delete files or chang" +
-	"e the plan.\x02Storage\x02Storage used\x02Storage quota\x02Rename organi" +
-	"zation\x02Organization renamed to «%[1]s».\x02MCP credential revoked." +
-	"\x02You are not allowed to revoke this credential.\x02WebDAV credential " +
-	"revoked.\x02SSO connection\x02SSO requires a public origin. Please ask y" +
-	"our administrator to set SIMPLEDMS_PUBLIC_ORIGIN.\x02To set up SSO or ch" +
-	"ange the issuer or client ID, ask your administrator to set SIMPLEDMS_SS" +
-	"O_LICENSE to a valid license key.\x02%[1]s\x02Please enter a valid issue" +
-	"r URL that starts with https://.\x02The SSO connection of the organizati" +
-	"on «%[1]s» was saved by %[2]s. The identity provider is %[3]s.\x02SSO co" +
-	"nnection saved.\x02Files can now be deleted permanently.\x02Files can no" +
-	" longer be deleted permanently.\x02Please enter email domains such as ex" +
-	"ample.com, separated by commas.\x02Users are no longer created automatic" +
-	"ally.\x02Users are now created at their first SSO sign-in.\x02You must b" +
-	"e an admin to access system settings.\x02System settings\x02You must be " +
-	"an admin to access the system status.\x02System status\x02Check again" +
-	"\x02Confirm\x02Require SSO for this organization? Users can no longer si" +
-	"gn in with a password, and other sessions without SSO are signed out. MC" +
-	"P and WebDAV credentials stop working for users who have not signed in w" +
-	"ith SSO in the last %[1]d days, until they do. Owners can still use a pa" +
-	"sskey and keep their credentials.\x02Make SSO optional for this organiza" +
-	"tion? Users who have never signed in with SSO can use a password again." +
-	"\x02Please test the SSO connection first.\x02Please register a passkey f" +
-	"or your account first. You need it to sign in if the identity provider f" +
-	"ails.\x02SSO is now optional for the organization «%[1]s». The change wa" +
-	"s made by %[2]s.\x02SSO is now required for the organization «%[1]s». Th" +
-	"e change was made by %[2]s.\x02SSO is now required. Other sessions witho" +
-	"ut SSO were signed out.\x02SSO is now optional.\x02Passkey enforcement" +
-	"\x02Enable passkey enforcement for this organization? Members need a pas" +
-	"skey to continue, and other sessions without SSO are signed out.\x02Disa" +
-	"ble passkey enforcement for this organization? Members can use passwords" +
-	" again if allowed.\x02You must be signed in to manage organizations.\x02" +
-	"Organization not found.\x02Only owners can change passkey enforcement." +
-	"\x02Please register a passkey for your account first.\x02Passkey enforce" +
-	"ment enabled for organization.\x02Passkey enforcement disabled for organ" +
-	"ization.\x02Filter WebDAV credentials\x02No WebDAV credentials yet.\x02C" +
-	"reate a device credential to upload or read files over WebDAV.\x02Copy W" +
-	"ebDAV URL\x02WebDAV URL copied to clipboard.\x02Could not copy WebDAV UR" +
-	"L.\x02Username: %[1]s · Created: %[2]s\x02Username: %[1]s · Last used: %" +
-	"[2]s\x02Username: %[1]s · Revoked: %[2]s\x02Revoke «%[1]s»? Its device w" +
-	"ill lose access immediately.\x02WebDAV credentials\x02Add field attribut" +
-	"e\x02Attribute added.\x02Delete this attribute? Values on files are kept" +
-	".\x02Add tag group attribute\x02name-giving\x02Delete the document type " +
-	"«%[1]s»?\x02Delete the document type «%[1]s»? It will be removed from a" +
-	"ll files that use it (%[2]d). Their tags and field values stay.\x02Attri" +
-	"bute «%[1]s» created.\x02No unassigned tag groups available.\x02Create d" +
-	"ocument type\x02Document type created.\x02Attribute deleted.\x02Document" +
-	" type deleted.\x02Close details\x02Document types\x02Import from library" +
-	"\x02Edit field attribute\x02Attribute updated.\x02Edit tag attribute\x02" +
-	"Attribute «%[1]s» updated.\x02Document types imported.\x02Import\x02Impo" +
-	"rt is only available for Spaces without document types, tags, and fields" +
-	".\x02No library document types available yet.\x02Select document types t" +
-	"o import:\x02Could not convert id to integer.\x02Rename document type" +
-	"\x02Document type renamed to «%[1]s».\x02Folders cannot be previewed." +
-	"\x02Original source preview is only available for HTML files.\x02No new " +
-	"files found.\x02Files uploaded.\x02Move to another Inbox\x02Reload metad" +
-	"ata\x02Delete from Inbox\x02Delete this file? You can restore it from th" +
-	"e Trash.\x02Mark as done\x02Text recognition (OCR) is not possible for f" +
-	"iles larger than %[1]d MiB. Suggestions are based on the filename only." +
-	"\x02Text recognition (OCR) is not ready yet, suggestions are based on th" +
-	"e filename only.\x02Select destination manually\x02Suggestions based on " +
-	"filename\x02Invalid source filter.\x02Search in «Inbox»\x02Filter by sou" +
-	"rce\x02File is not in the Inbox.\x02No matching folders.\x02Marked file " +
-	"«%[1]s» as done.\x02Moved to the Inbox of «%[1]s».\x02No other Inbox is" +
-	" available. You must be a member of another Space, or its Inbox must acc" +
-	"ept transfers.\x02Choose an Inbox\x02Destination Inbox\x02You can choose" +
-	" other Spaces of this organization that you are a member of, or whose In" +
-	"boxes accept transfers.\x02Message (optional)\x02Your message will be sa" +
-	"ved as a note with your name.\x02Moving clears the document type, tags, " +
-	"and fields. Versions and notes are kept.\x02If you cannot open the desti" +
-	"nation Space, you will lose access to this file after moving it.\x02Assi" +
-	"gn user to Space\x02Assign\x02User assigned to Space.\x02No Space select" +
-	"ed. Please select a Space first.\x02You are not allowed to assign users " +
-	"to Spaces because you aren't the owner.\x02All users of the organization" +
-	" are already assigned.\x02Organization owners can create users.\x02Users" +
-	"\x02Assign user\x02User is already assigned to this Space.\x02You cannot" +
-	" unassign yourself from a Space.\x02Unassign user from Space\x02Unassign" +
-	"\x02You are not allowed to unassign users from Spaces because you aren't" +
-	" the owner.\x02User unassigned from Space.\x02Unassign «%[1]s» from this" +
-	" Space?\x02%[1]s · %[2]s\x02No users assigned yet.\x02Create tag or grou" +
-	"p\x02Delete the tag «%[1]s»? It will be unassigned from all files.\x02De" +
-	"lete the tag group «%[1]s» with all its tags? They will be unassigned fr" +
-	"om all files.\x02Assign tags\x02Move to group\x02Group, %[1]d tag\x02Gro" +
-	"up, %[1]d tags\x02Super tag\x02Tag group ID is required.\x02Tag is not a" +
-	" group.\x02Create user\x02You are not allowed to create users. No organi" +
-	"zation selected.\x02You are not allowed to create users because you are " +
-	"not the owner.\x02User created. The link to sign in with SSO was sent by" +
-	" email. Owners can access all Spaces without further setup.\x02User crea" +
-	"ted. The link to sign in with SSO was sent by email. Next, assign the us" +
-	"er to a Space.\x02User created. The password was sent by email. Owners c" +
-	"an access all Spaces without further setup.\x02User created. The passwor" +
-	"d was sent by email. Next, assign the user to a Space.\x02You are not al" +
-	"lowed to delete users. No organization selected.\x02You are not allowed " +
-	"to delete users because you are not the owner.\x02User removed from orga" +
-	"nization and account deleted globally.\x02User removed from organization" +
-	".\x02Edit user\x02When somebody leaves, delete them here, too. Disabling" +
-	" them at the identity provider is not enough.\x02Reset SSO link\x02Reset" +
-	" the SSO link of this user? They are signed out and linked by email addr" +
-	"ess at the next SSO sign-in. Unless SSO is required, their password and " +
-	"credentials work until then.\x02User not found.\x02This user has no SSO " +
-	"link.\x02SSO link reset. The user is linked again at the next SSO sign-i" +
-	"n.\x02Remove «%[1]s» from the organization?\x02Remove «%[1]s» from the o" +
-	"rganization and delete their account globally?\x02Account of another org" +
-	"anization\x02Uploading files, please wait a moment.\x02You can select a " +
-	"Space when the upload is finished. If nothing happens, open the files ag" +
-	"ain.\x02The files are no longer available.\x02Files are kept for %[1]d m" +
-	"inutes until you select a Space. Please open or share them again.\x02Cre" +
-	"ate a Space or ask an owner of your organization to assign you to one. T" +
-	"hen open or share the files again.\x02Select a Space within %[1]d minute" +
-	"s.\x02Select Space\x02Processing of shared files failed.\x02Files upload" +
-	"ed, please select a Space.\x02You can share at most %[1]d files at once." +
-	"\x02The files are larger than %[1]s in total.\x02Malformed upload body." +
-	"\x02File uploaded, please select a Space.\x02Invalid OpenCloud permissio" +
-	"n ID.\x02Invalid OpenCloud public link.\x02Import file from URL\x02A fil" +
-	"e shared from OpenCloud is ready to import.\x02Download and continue\x02" +
-	"Import file\x02Create field\x02Field «%[1]s» created.\x02Field deleted." +
-	"\x02Edit field\x02Field updated.\x02Delete the field «%[1]s»?\x02Delete " +
-	"the field «%[1]s»? Its value will be removed from all files that use it " +
-	"(%[2]d). This cannot be undone.\x02Space «%[1]s» created.\x02Space not f" +
-	"ound.\x02Space deleted.\x02Edit Space\x02Private\x02Default\x02An owner " +
-	"of your organization has to assign you to a Space.\x02Spaces\x02%[1]s (%" +
-	"[2]s)\x02active\x02Create your first Space\x02A Space keeps the document" +
-	"s of one area together, such as your company, a department, or your priv" +
-	"ate documents. Choose a suggested name or enter your own.\x02Delete the " +
-	"Space «%[1]s»? Its documents will no longer be accessible.\x02The reques" +
-	"ted page could not be loaded.\x02«%[1]s» assigned.\x02Create and assign " +
-	"tag\x02Tag group «%[1]s» created.\x02«%[1]s» created and assigned.\x02Ta" +
-	"g «%[1]s» created.\x02«%[1]s» deleted.\x02Group, %[1]d tags, %[2]d selec" +
-	"ted\x02Group, %[1]d tag, %[2]d selected\x02Composed of %[1]s\x02Show ass" +
-	"igned tags\x02Create group\x02Tags of «%[1]s»\x02Edit tag\x02«%[1]s» upd" +
-	"ated.\x02Layout not supported.\x02Edit assigned tags\x02Group «%[1]s»" +
-	"\x02Move tag to group\x02Removed from group.\x02Moved to group «%[1]s»." +
-	"\x02Remove from group\x02Delete the tag «%[1]s» entirely? It will be una" +
-	"ssigned from all files, not only from this one.\x02«%[1]s» unassigned." +
-	"\x02«%[1]s» deleted permanently.\x02Delete «%[1]s» permanently? All its " +
-	"versions, tags, field values and notes will be deleted as well. This can" +
-	"not be undone.\x02Trash emptied.\x02Modified at\x02No tags assigned.\x02" +
-	"Folders cannot be restored.\x02File is not deleted.\x02The original pare" +
-	"nt folder is missing. Restored to Inbox.\x02«%[1]s» restored to the Inbo" +
-	"x.\x02«%[1]s» restored.\x02«%[1]s» restored to «%[2]s».\x02Restore\x02De" +
-	"lete permanently\x02Your organization does not allow deleting files perm" +
-	"anently.\x02The file is not in the Trash anymore.\x02Trash is empty.\x02" +
-	"Deleted: %[1]s by %[2]s\x02Empty Trash\x02Delete all files in the Trash " +
-	"of this Space (%[1]d) permanently? This cannot be undone.\x02File previe" +
-	"w is not available for folders.\x02Web upload\x02Open with\x02URL import" +
-	"\x02WebDAV\x02System extraction\x02«%[1]s» is required.\x02Please enter " +
-	"a valid email address.\x02«%[1]s» must be at least %[2]s.\x02«%[1]s» can" +
-	" have at most %[2]s characters.\x02«%[1]s» must be at most %[2]s.\x02«%[" +
-	"1]s» is invalid.\x02Upload is too large.\x02Cannot parse file.\x02Form i" +
-	"s too large.\x02Cannot parse form.\x02Cannot decode form.\x02Cannot vali" +
-	"date form.\x02Cannot parse current URL.\x02Cannot decode url query.\x02O" +
-	"nly organization owners can manage Spaces, users and settings.\x02Not po" +
-	"ssible, the file is larger than %[1]d MiB\x02Failed\x02Pending\x02You ar" +
-	"e not allowed to access this organization.\x02You are not allowed to acc" +
-	"ess this Space.\x02Space context not found.\x02Could not verify access." +
-	"\x02Organization database not found.\x02Could not start transaction.\x02" +
-	"Could not save file.\x02Could not read data.\x02No backup codes were ret" +
-	"urned.\x02The backup codes were regenerated.\x02Could not regenerate bac" +
-	"kup codes.\x02Close dialog\x02Close\x02Download «%[1]s»\x02Maximum file " +
-	"size: %[1]s.\x02Suggestion\x02optional\x02required\x02Actions\x02When yo" +
-	"u continue, confirm with your passkey.\x02Use a backup code instead\x02B" +
-	"ackup code\x02This organization is in maintenance mode. Some features ma" +
-	"y not work. Please contact your administrator.\x02Application passphrase" +
-	"\x02Unlock app\x02Passphrase is required.\x02Invalid passphrase.\x02Some" +
-	"thing went wrong. Please try again.\x02Too many unlock attempts. Please " +
-	"try again in a minute.\x02Application unlocked. Starting up.\x02Main men" +
-	"u\x02Give this passkey an optional name so you can recognize it later." +
-	"\x02After registration, new printable backup codes will be shown once. S" +
-	"ave them before closing. Your current backup codes stop working.\x02Afte" +
-	"r registration, printable backup codes will be shown once. Save them bef" +
-	"ore closing.\x02After setup, password sign-in is disabled for this accou" +
-	"nt. Use passkeys and backup codes instead.\x02Passkey name (optional)" +
-	"\x02Loading…\x02Important: these backup codes are shown only once. Save," +
-	" print, or download them now before closing this dialog.\x02If you lose " +
-	"these codes and your passkey, account recovery may no longer be possible" +
-	".\x02SimpleDMS backup codes\x02Generated\x02Keep these backup codes in a" +
-	" secure place.\x02These codes are shown only once.\x02Codes\x02Print dia" +
-	"log opened.\x02The backup codes were copied to clipboard.\x02Could not c" +
-	"opy backup codes automatically.\x02The backup codes were downloaded.\x02" +
-	"Print codes\x02Copy codes\x02Accept charges by invoice\x02Accepts Inbox " +
-	"transfers\x02Active tab\x02Add me as Space owner\x02Add to Inbox\x02Admi" +
-	"n\x02Austria\x02Belgium\x02Body\x02Built in column\x02Bulgaria\x02Can re" +
-	"ad files\x02Can read Inbox\x02Can upload to Inbox\x02Checkbox\x02Cleanup" +
-	" pending\x02Client secret\x02Confirm new passphrase\x02Confirm password" +
-	"\x02Confirm warning\x02Created destination\x02Credential status values" +
-	"\x02Croatia\x02Current or temporary password\x02Current passphrase\x02Cy" +
-	"prus\x02Czech republic\x02Delete on success\x02Denmark\x02Description" +
-	"\x02Destination\x02Email\x02Email domains\x02English\x02Estonia\x02Field" +
-	"\x02File\x02File type\x02Finland\x02First name\x02Folder name\x02France" +
-	"\x02French\x02German\x02Germany\x02Greece\x02Group\x02Hungary\x02Iceland" +
-	"\x02Ireland\x02Is markdown\x02Is name giving\x02Is unlimited\x02Italian" +
-	"\x02Italy\x02Label\x02Language\x02Last name\x02Latvia\x02Layout\x02Libra" +
-	"ry template keys\x02Liechtenstein\x02Lithuania\x02Local\x02Luxembourg" +
-	"\x02Mcp\x02Malta\x02Max upload size mib\x02Message\x02Money\x02Netherlan" +
-	"ds\x02New folder name\x02New name\x02New passphrase\x02New password\x02N" +
-	"orway\x02Number\x02Only assigned\x02Operation\x02Operator\x02Other\x02Ow" +
-	"ner\x02Pwaos open\x02Password\x02Poland\x02Portugal\x02Preview tab\x02Pr" +
-	"o\x02Processing\x02Push url\x02Ready\x02Role\x02Romania\x02S 3\x02Search" +
-	" query\x02Secret length\x02Show history\x02Show tags\x02Simple\x02Slovak" +
-	"ia\x02Slovenia\x02Spain\x02Subscribe to newsletter\x02Super\x02Supporter" +
-	"\x02Sweden\x02Switzerland\x02Tag\x02Template keys\x02Temporary session" +
-	"\x02Text\x02Trial\x02Url\x02Url import\x02Unit\x02Unknown legacy\x02Uplo" +
-	"ad token\x02Uploading\x02User\x02Value\x02Value end\x02Value start\x02Ve" +
-	"rsion number\x02View mode\x02Web dav\x02Web interface\x02Properties\x02S" +
-	"izes\x02Sign up\x02Sign up [subject]\x02Free 30-day trial, no credit car" +
-	"d required.\x02Organization name\x02Personal\x02Country\x02Accept terms " +
-	"of service\x02Accept privacy policy\x02Registration successful, please c" +
-	"heck your emails for your password.\x02Please accept the terms of servic" +
-	"e and privacy policy.\x02For registrations outside Switzerland, please p" +
-	"rovide an organization name. Individuals can only register from Switzerl" +
-	"and.\x02Too many registration attempts. Please try again in an hour.\x02" +
-	"Sign up is disabled.\x02Sign up is temporarily unavailable.\x02Organizat" +
-	"ion deleted.\x02%[1]s (%[2]d)\x02%[1]s, deleted on %[2]s\x02A backup, fi" +
-	"le check or permanent deletion of this organization is in progress. Plea" +
-	"se try again later.\x02Actual size %[1]s\x02All organizations\x02An owne" +
-	"r must remove the SSO connection before you can switch this organization" +
-	" to Trial.\x02An organization can only be deleted permanently 30 days af" +
-	"ter it was deleted.\x02An account with email %[1]s already exists.\x02Au" +
-	"tomatic recovery requires a temporary object in this organization's stor" +
-	"age.\x02Back to organizations\x02Backup account email is missing.\x02Bac" +
-	"kup blob does not match its stored file.\x02Backup blob not found for st" +
-	"ored file.\x02Backup contains an invalid entry.\x02Backup contains an in" +
-	"valid storage filename.\x02Backup contains duplicate entries.\x02Backup " +
-	"entry %[1]s is invalid.\x02Backup entry %[1]s is missing.\x02Backup entr" +
-	"y %[1]s is too large.\x02Backup file\x02Backup file is empty.\x02Backup " +
-	"has too many entries.\x02Backup is not a valid ZIP archive.\x02Backup is" +
-	" too large. Maximum allowed size is %[1]s.\x02Backup restored as organiz" +
-	"ation «%[1]s».\x02Backup user email is missing.\x02Can be deleted perman" +
-	"ently from: %[1]s\x02Changing plans is disabled.\x02Check files\x02Check" +
-	" your emails\x02Checked %[1]d stored files with %[2]d list requests in %" +
-	"[3]s. Object contents are not verified.\x02Create organization\x02Delete" +
-	" the organization «%[1]s»? All accounts owned by it will be deleted glob" +
-	"ally.\x02Delete «%[1]s» permanently, with all its versions, notes, tags," +
-	" and fields? This cannot be undone.\x02Deleted Space «%[1]s»\x02Deleting" +
-	" organizations is disabled.\x02Document deleted permanently.\x02Edit upl" +
-	"oad limit\x02Expanded backup is too large.\x02Expected size %[1]s\x02Fil" +
-	"e check\x02File check: %[1]s\x02File recovered from its temporary object" +
-	".\x02Files: %[1]s\x02Filter organizations\x02Important\x02Initial user e" +
-	"mail: %[1]s\x02Initialized: %[1]s\x02Maintenance mode: %[1]s\x02Invalid " +
-	"page range.\x02Missing in storage\x02Most files first\x02Most storage us" +
-	"ed first\x02No account context available.\x02No checksum or original upl" +
-	"oad size is recorded. The storage size was not corrected.\x02No content " +
-	"or storage hash was recorded for this file. Its uploaded content cannot " +
-	"be verified automatically.\x02No issues found.\x02No organizations found" +
-	".\x02No temporary object\x02Not a document version, for example a previe" +
-	"w\x02Not moved to final destination\x02Object %[1]s\x02Only documents in" +
-	" the Trash can be deleted permanently.\x02Only restore backups from trus" +
-	"tworthy sources. Backup files, especially the database, can be corrupted" +
-	" or malicious. Users from this backup must not already exist in this sys" +
-	"tem. Restore fails if an account with the same email already exists.\x02" +
-	"Organization ID is required.\x02Organization backup restore is disabled." +
-	"\x02Organization backups are disabled.\x02Organization created. The owne" +
-	"r receives the password by email.\x02Organization deleted permanently." +
-	"\x02Organization is not initialized yet.\x02Organizations\x02Organizatio" +
-	"ns (%[1]d)\x02Permanent deletion has already started.\x02Permanently del" +
-	"ete the organization «%[1]s» with all its files and accounts? This canno" +
-	"t be undone.\x02Plan changed to «%[1]s».\x02Plan: %[1]s\x02Please open t" +
-	"his page from SimpleDMS.\x02Please select a backup ZIP file.\x02Recorded" +
-	" storage size corrected.\x02Recover from temporary object\x02Restore bac" +
-	"kup\x02Size differs from upload\x02Sort organizations\x02Space «%[1]s»" +
-	"\x02Spaces: %[1]s\x02Storage quota: %[1]s\x02Storage used: %[1]s\x02Stor" +
-	"ed file %[1]s\x02Stored file not found.\x02Stored outside of organizatio" +
-	"n storage\x02Temporary object exists\x02The backup cannot be created bec" +
-	"ause files are missing or damaged in the storage (%[1]d). Please contact" +
-	" support.\x02The content of these files is not available anymore. Downlo" +
-	"ads and backups fail.\x02The file belongs to a different storage locatio" +
-	"n.\x02The file content does not match the recorded content hash. The fil" +
-	"e was not repaired.\x02The issue does not exist anymore. Reload the page" +
-	" to see the current state.\x02The database of this organization cannot b" +
-	"e read. If it cannot be repaired, remove its file and try again.\x02The " +
-	"database of this organization is missing or damaged.\x02The object could" +
-	" not be verified. The size was not corrected.\x02The object does not mat" +
-	"ch the recorded storage hash, and no content hash is available. The file" +
-	" was not repaired.\x02The object's decompressed size is %[1]d bytes, but" +
-	" the recorded upload size is %[2]d bytes. The file was not repaired.\x02" +
-	"The database of the organization «%[1]s» (%[2]s) cannot be read. It may " +
-	"still need files in the storage of this organization.\x02The organizatio" +
-	"n «%[1]s» (%[2]s) still needs files in the storage of this organization." +
-	" See its file check.\x02The stored file changed. Reload the page and try" +
-	" again.\x02The temporary object could not be verified. The file was not " +
-	"recovered.\x02The temporary object does not exist anymore.\x02These file" +
-	"s are stored in the storage of another organization, for example after a" +
-	" restore with an older version. As long as they are there, the other org" +
-	"anization cannot be deleted permanently.\x02These files were truncated o" +
-	"r replaced in storage, or their recorded size is wrong. Recorded hashes " +
-	"must match. For legacy files without hashes, only the storage size can b" +
-	"e corrected after fully decoding the file and checking its original size" +
-	".\x02These uploads succeeded more than an hour ago, but were not moved t" +
-	"o their final destination. Without a temporary object, downloads and bac" +
-	"kups fail.\x02Unnamed organization\x02Unsupported backup format version." +
-	"\x02Upload limit: %[1]s\x02Users: %[1]s\x02Verify content and correct si" +
-	"ze\x02Version %[1]d of «%[2]s»\x02We sent you an email with a temporary " +
-	"password. Use it to sign in with your email address.\x02With user logins" +
-	"\x02Yes (%[1]s)\x02You are already downloading a backup of this organiza" +
-	"tion.\x02You are not allowed to delete this organization.\x02You are not" +
-	" allowed to download this organization backup.\x02You must be an admin t" +
-	"o change plans.\x02You must be an admin to check files.\x02You must be a" +
-	"n admin to manage organizations.\x02You must be an admin to repair files" +
-	".\x02You must be an admin to restore organization backups.\x02You must b" +
-	"e signed in to change plans.\x02ZIP file, at most 512 MiB\x02About\x02Le" +
-	"gal\x02Imprint\x02Privacy policy\x02Terms of service\x02Client id\x02Pri" +
-	"mary navigation\x02Your browser cannot play this video.\x02Your browser " +
-	"cannot play this audio file.\x02Archives cannot be previewed. Download t" +
-	"he file to open it.\x02This file type cannot be previewed. Download the " +
-	"file to open it.\x02Upload failed.\x02The request timed out. Please try " +
-	"again.\x02SimpleDMS could not be reached. Check your connection and try " +
-	"again.\x02Open / close\x02Collapsed sections don't get saved.\x02At leas" +
-	"t 12 characters\x02Separate multiple domains with commas\x02The backup c" +
-	"odes could not be shown. Please regenerate them.\x02This browser does no" +
-	"t support passkeys.\x02Passkey sign-in was cancelled.\x02Passkey sign-in" +
-	" failed. Please try again.\x02Passkey confirmation was cancelled.\x02Pas" +
-	"skey confirmation failed. Please try again.\x02Passkey registered.\x02Th" +
-	"is device already has a passkey for your account.\x02Passkey registratio" +
-	"n was cancelled.\x02Passkey registration failed. Please try again.\x02Pl" +
-	"ease select a tag group.\x02Please select a field.\x02Please select at l" +
-	"east one document type.\x02Please select a user.\x02Please select a Spac" +
-	"e.\x02You are signed out when you close the browser, after 12 hours at t" +
-	"he latest. MCP credentials are not available.\x02All users of the organi" +
-	"zation can send files from their Inboxes to this Space, even if they are" +
-	" not assigned to it.\x02Address of the identity provider that starts wit" +
-	"h https://, for example https://login.example.com\x02Must be entered aga" +
-	"in for every change\x02For numbers and amounts, for example km or CHF" +
-	"\x02The app then starts without being unlocked.\x02Unlimited [plan]\x02T" +
-	"his PDF cannot be displayed. It may be damaged or need a password. Downl" +
-	"oad the file to open it.\x02Verification failed. Please try again.\x02Pl" +
-	"ease wait for verification to complete.\x02Verification expired. Please " +
-	"try again.\x02Verification is temporarily unavailable. Please try again." +
-	"\x02Registration is being submitted. Please wait.\x02Verification timed " +
-	"out. Please try again.\x02JavaScript is required for verification.\x02Te" +
-	"mporary password expired.\x02Could not generate backup codes.\x02New pas" +
-	"sword must be different from current password.\x02A password is already " +
-	"set. Please use the change password form instead.\x02Password must be at" +
-	" least twelve characters long.\x02Passwords do not match.\x02Could not g" +
-	"enerate salt.\x02Invalid passkey sign-in.\x02Passkey sign-in failed.\x02" +
-	"Passkey sign-in is not enabled for this account.\x02Passkey registration" +
-	" failed.\x02You need at least one passkey before creating backup codes." +
-	"\x02Invalid backup sign-in credentials.\x02Account not found.\x02Use «Re" +
-	"generate backup codes» on your account page for your own account.\x02Onl" +
-	"y admins can run assisted passkey recovery for admins and supporters." +
-	"\x02Target account has no passkeys configured.\x02Passkey not found.\x02" +
-	"Invalid passkey origin configuration.\x02Missing passkey rp id configura" +
-	"tion.\x02Could not initialize passkey service.\x02Passkey challenge is i" +
-	"nvalid or expired.\x02Unknown passkey credential.\x02Passkey account not" +
-	" found.\x02Could not generate temporary password.\x02App already initial" +
-	"ized.\x02It expires at\x02New organization registration\x02The organizat" +
-	"ion «%[1]s» was registered by %[2]s.\x02This is an automated message, pl" +
-	"ease do not reply.\x02Welcome to SimpleDMS\x02SimpleDMS password reset" +
-	"\x02New user signed in with SSO\x02%[1]s signed in to the organization «" +
-	"%[2]s» for the first time. A user account was created automatically.\x02" +
-	"Next, assign the user to a Space.\x02SSO connection changed\x02If you di" +
-	"d not expect this change, check the SSO settings of the organization imm" +
-	"ediately.\x02Open organization settings\x02New %[1]s credential created" +
-	"\x02The %[1]s credential «%[2]s» was created for your account. It grants" +
-	" access to the Space «%[3]s» of the organization «%[4]s».\x02If you did " +
-	"not create this credential, sign in and revoke it immediately.\x02The ne" +
-	"w user received an email with a temporary password.\x02The new user rece" +
-	"ived an email with the link to sign in with SSO.\x02New user account cre" +
-	"ated\x02A user account for %[1]s was created by you in the organization " +
-	"«%[2]s».\x02If you did not create this user account, sign in and delete" +
-	" it immediately.\x02Backup code used to sign in\x02Your account was sign" +
-	"ed in with a backup code. Each backup code can be used only once.\x02If " +
-	"you did not sign in, immediately regenerate your backup codes and delete" +
-	" any passkeys you do not recognize.\x02Sign-in method changed\x02If you " +
-	"did not expect this change, somebody else may have access to your accoun" +
-	"t. Reset your password, or delete passkeys you do not recognize and rege" +
-	"nerate your backup codes. If you can no longer sign in, contact your adm" +
-	"inistrator.\x02Organization plan changed\x02The plan of the organization" +
-	" «%[1]s» was changed from %[2]s to %[3]s by %[4]s.\x02Your account has b" +
-	"een created successfully.\x02Please sign in and change your password as " +
-	"soon as possible.\x02Open sign in page\x02A password reset has been requ" +
-	"ested for your account.\x02Your old password will still work until you c" +
-	"hange it.\x02If you did not request this, you can ignore this email.\x02" +
-	"Your account has a passkey, so it does not use a password. Sign in with " +
-	"your passkey or a backup code.\x02If you have neither, ask your administ" +
-	"rator for new backup codes.\x02Sign in with the account of your organiza" +
-	"tion.\x02«%[1]s» invited you to the organization «%[2]s».\x02«%[1]s» inv" +
-	"ited you.\x02Your temporary password is\x02Credential not found.\x02MCP " +
-	"credential cannot write.\x02Please sign in to SimpleDMS with SSO. This c" +
-	"redential works again afterwards.\x02Invalid MCP credential.\x02Sign in " +
-	"again without «Temporary session» to manage MCP credentials.\x02Please e" +
-	"nter a client label with at most %[1]d characters.\x02An account with th" +
-	"is email address already exists. Please sign in or reset your password." +
-	"\x02App is not encrypted with passphrase.\x02No passphrase set.\x02New p" +
-	"assphrase is required.\x02New passphrase does not match confirmation." +
-	"\x02Current passphrase is required.\x02Max upload size must be greater t" +
-	"han or equal to 0.\x02Runtime\x02Listen port\x02Data directory\x02Truste" +
-	"d proxy CIDRs\x02Startup environment overrides\x02These additional envir" +
-	"onment values were captured at startup. Unset values use component defau" +
-	"lts; invalid overrides may fall back to defaults. Development settings a" +
-	"pply only in development mode. Passwords and the profiling path are show" +
-	"n only as set or not set.\x02General\x02Public origin\x02WebAuthn relyin" +
-	"g party ID\x02WebAuthn relying party name\x02Passphrase protection\x02Fi" +
-	"le encryption\x02Insecure cookies\x02Max upload size\x02Override stored " +
-	"config on startup\x02Development mode\x02Development mode is enabled. Do" +
-	" not use it in production.\x02No public origin is set. Emails cannot lin" +
-	"k to the app.\x02The public origin is not a valid URL.\x02The public ori" +
-	"gin does not use HTTPS.\x02The WebAuthn relying party ID does not match " +
-	"the public origin. Passkeys do not work.\x02Session cookies are also sen" +
-	"t over unencrypted connections.\x02Current request\x02Open this page thr" +
-	"ough your reverse proxy. The direct peer should be your proxy, the resol" +
-	"ved client IP should be your client address, and the detected protocol s" +
-	"hould be HTTPS when you access the site over HTTPS. Received forwarded h" +
-	"eaders alone do not prove that the proxy is trusted.\x02Direct peer\x02R" +
-	"esolved client IP\x02Detected protocol\x02Direct TLS connection\x02Recei" +
-	"ved X-Forwarded-For\x02Received X-Forwarded-Proto\x02Turnstile\x02Mode" +
-	"\x02Development test keys\x02Stored configuration\x02Signup bot protecti" +
-	"on\x02Site key\x02Secret key\x02Expected hostname\x02Public signup is di" +
-	"sabled.\x02Turnstile requires both keys. Signup is available without bot" +
-	" verification.\x02Turnstile uses public test keys in development mode, n" +
-	"ot real bot protection.\x02Turnstile test keys cannot be used in product" +
-	"ion. Public signup is blocked.\x02Turnstile requires a non-local public " +
-	"origin. Public signup is blocked.\x02Turnstile is enabled. Tokens and cr" +
-	"edentials are validated during signup.\x02Endpoint\x02Bucket\x02Access k" +
-	"ey ID\x02Secret access key\x02SSL/TLS\x02Connection\x02The connection to" +
-	" the storage is not encrypted.\x02OCR\x02Text extraction\x02Tika for sea" +
-	"rch, Xberg for LLMs\x02Disabled\x02Neither Xberg nor Tika is configured." +
-	" Text in documents is not extracted and cannot be searched.\x02Max file " +
-	"size\x02Xberg URL\x02The Xberg URL is not valid.\x02Xberg connection\x02" +
-	"Tika URL\x02The Tika URL is not valid.\x02Tika connection\x02PDF preview" +
-	"s\x02Gotenberg URL\x02Gotenberg is not configured. PDF previews of offic" +
-	"e, HTML and Markdown files are disabled.\x02The Gotenberg URL is not val" +
-	"id.\x02Host\x02Port\x02Sender address\x02Implicit SSL/TLS\x02Certificate" +
-	" verification\x02Emails waiting to be sent\x02Emails that could not be s" +
-	"ent\x02No mail server is configured. Emails, for example for password re" +
-	"sets, are not sent.\x02No sender address is configured. Emails cannot be" +
-	" sent.\x02The certificate of the mail server is not verified.\x02%[1]d e" +
-	"mails could not be sent after %[2]d attempts.\x021 email could not be se" +
-	"nt after %[1]d attempts.\x02TLS\x02Automatic certificates from Let's Enc" +
-	"rypt\x02Hosts\x02No hosts are configured for automatic certificates.\x02" +
-	"HTTP, HTTPS must be provided by a reverse proxy\x02Only one of certifica" +
-	"te file and private key file is set. TLS is disabled.\x02Certificate fil" +
-	"es\x02Certificate file\x02Private key file\x02The certificate could not " +
-	"be loaded: %[1]s\x02Certificate valid until\x02The certificate expired o" +
-	"n %[1]s.\x02The certificate expires on %[1]s.\x02Check failed\x02%[1]s c" +
-	"heck failed: %[2]s\x02Connected\x02Connected (%[1]s)\x02Not set\x02Set" +
-	"\x02Enabled\x02Unsupported URL source.\x02Could not download file from U" +
-	"RL.\x02SimpleDMS could not save the imported file. Try again, or ask you" +
-	"r administrator for help.\x02Processing of downloaded file failed.\x02In" +
-	"valid URL.\x02The OpenCloud file has an unsupported filename. Rename the" +
-	" file and start a new export.\x02Could not determine filename.\x02Simple" +
-	"DMS could not establish a secure connection to OpenCloud. Ask your admin" +
-	"istrator for help.\x02OpenCloud took too long to respond. Try again.\x02" +
-	"SimpleDMS could not connect to OpenCloud. Try again later, or ask your a" +
-	"dministrator for help.\x02OpenCloud rejected the integration password. A" +
-	"sk your administrator to check the integration settings.\x02OpenCloud do" +
-	"es not allow this file to be downloaded. Ask the file owner or your admi" +
-	"nistrator for access.\x02The OpenCloud link has expired or is no longer " +
-	"available. Start a new export from OpenCloud.\x02OpenCloud is receiving " +
-	"too many requests. Wait a moment and try again.\x02SimpleDMS could not d" +
-	"ownload the file safely. Ask your administrator to check the integration" +
-	" settings.\x02OpenCloud could not provide the file right now. Try again " +
-	"later.\x02Could not download the file from OpenCloud. Try again, or ask " +
-	"your administrator for help.\x02URL is required.\x02Only HTTP and HTTPS " +
-	"URLs are allowed.\x02URL credentials are not allowed.\x02Local URLs are " +
-	"not allowed.\x02Target host is not allowed.\x02OpenCloud import is not c" +
-	"onfigured.\x02OpenCloud import is not configured correctly.\x02OpenCloud" +
-	" import requires HTTPS.\x02OpenCloud callback origin is required.\x02Inv" +
-	"alid OpenCloud callback origin.\x02Too many redirects.\x02App not unlock" +
-	"ed yet. Please try again later.\x02Organization not initialized yet. Ple" +
-	"ase try again later.\x02Error opening organization database. Please try " +
-	"again later.\x02Please enter a name.\x02Your organization can create at " +
-	"most %[1]d users within 24 hours. Please try again later.\x02A user with" +
-	" this email address already exists, please contact support if you want t" +
-	"o add this user anyway.\x02You cannot change your own role. Another owne" +
-	"r has to do it.\x02Your organization requires SSO, so another owner must" +
-	" register a passkey first in case the identity provider fails.\x02You ca" +
-	"nnot delete your own user in organization management.\x02Max upload size" +
-	" must be greater than or equal to 0 MiB.\x02Max upload size is too large" +
-	".\x02Max upload size must be greater than 0 MiB when unlimited is disabl" +
-	"ed.\x02Organization is required.\x02You must be signed in to manage uplo" +
-	"ad limits.\x02You must be an admin to manage upload limits.\x02Credentia" +
-	"l label is required.\x02Could not create credential.\x02An entry with th" +
-	"is name already exists.\x02Secret length must be between %[1]d and %[2]d" +
-	" characters.\x02Select at least one permission.\x02File is a folder.\x02" +
-	"Document type «%[1]s» already exists.\x02Attribute must reference a Tag " +
-	"group.\x02Tag group «%[1]s» is already added to this document type.\x02F" +
-	"ield «%[1]s» is already added to this document type.\x02Note not found." +
-	"\x02Note title must not be empty.\x02Note text must not be empty.\x02Sou" +
-	"rce and target must be different files.\x02Document not found.\x02You ca" +
-	"nnot access this document's notes.\x02Note has already changed. Please r" +
-	"eload.\x02File has no parent.\x02Invalid text range.\x02Source file has " +
-	"no versions.\x02Could not read source version.\x02Source file has no sto" +
-	"red file.\x02Could not read target versions.\x02Could not update target " +
-	"file.\x02Could not remove source versions.\x02Could not delete source fi" +
-	"le.\x02Source and target files are required.\x02File does not belong to " +
-	"the current Space.\x02Cannot merge folders.\x02Source file is deleted." +
-	"\x02Source file is not in the Inbox.\x02Invalid sort order.\x02Destinati" +
-	"on Inbox is unavailable.\x02Inbox transfer\x02File has changed. Please r" +
-	"eload.\x02Only files in the Inbox can be transferred.\x02Could not claim" +
-	" uploaded file.\x02Could not verify staged file.\x02App not unlocked yet" +
-	".\x02Storage filename mismatch.\x02Staged file integrity mismatch.\x02Up" +
-	"loaded file is already being processed.\x02Uploaded file processing was " +
-	"taken over.\x02Invalid download range.\x02A version number is required f" +
-	"or download continuation.\x02File version not found.\x02File must be fil" +
-	"ed before organization.\x02Cannot organize the Space root folder.\x02Fol" +
-	"der mode is not enabled.\x02Path element is a file, not a folder.\x02Par" +
-	"ent is not a folder.\x02Destination is not a folder.\x02Cannot move a fo" +
-	"lder into itself.\x02This is already the current location.\x02Cannot mov" +
-	"e a folder into one of its subfolders.\x02The root folder cannot be rena" +
-	"med.\x02The name has not changed.\x02Detected cycle in folder tree.\x02T" +
-	"his name is too long. Characters such as ä, é and emojis count more than" +
-	" once.\x02«%[1]s» is a reserved name on Windows. Please choose another o" +
-	"ne.\x02This name is not allowed. Use up to 255 characters, without / \\ " +
-	": * ? \x22 < > |.\x02«%[1]s» already exists.\x02Could not get object nam" +
-	"e.\x02Could not open file.\x02Invalid file recovery location.\x02Invalid" +
-	" storage filename.\x02Storage path is empty.\x02Upload is empty.\x02Uplo" +
-	"ad size mismatch.\x02Upload is no longer active.\x02The folder was delet" +
-	"ed during the upload. Please upload the file to another folder.\x02Bucke" +
-	"t name is empty.\x02Filename already exists.\x02Could not verify stored " +
-	"file.\x02Could not get x25519 identity.\x02Could not copy temporary file" +
-	".\x02Could not verify upload size limit.\x02Upload is too large. Maximum" +
-	" allowed size is %[1]s.\x02There is not enough storage left. The organiz" +
-	"ation uses %[1]s of %[2]s. Permanently delete files or ask an owner to c" +
-	"hange the plan.\x02Could not verify storage limit.\x02A file with this n" +
-	"ame already exists.\x02A file with this name already exists in the desti" +
-	"nation.\x02Invoice\x02Invoice number\x02Invoice date\x02Supplier\x02Due " +
-	"date\x02Status\x02Open\x02Paid\x02Overdue\x02Invoice status\x02Receipt" +
-	"\x02Receipt date\x02Vendor\x02Payment method\x02Receipt category\x02Trav" +
-	"el\x02Meals\x02Office\x02Category\x02Software\x02Contract\x02Contract na" +
-	"me\x02Parties\x02Start date\x02End date\x02Draft\x02Expired\x02Terminate" +
-	"d\x02Contract status\x02Contract type\x02Service\x02Sales\x02NDA\x02Purc" +
-	"hase order\x02PO number\x02Order date\x02Requested by\x02Sent\x02Approve" +
-	"d\x02Fulfilled\x02Purchase order status\x02Policy\x02Policy name\x02Effe" +
-	"ctive date\x02Archived\x02Policy status\x02Policy department\x02Departme" +
-	"nt\x02HR\x02IT\x02Finance\x02Operations\x02Project document\x02Project n" +
-	"ame\x02Target date\x02In progress\x02Complete\x02On hold\x02Project stat" +
-	"us\x02Project type\x02Report\x02Spec\x02Meeting notes\x02Meeting date" +
-	"\x02Organizer\x02Participants\x02Internal\x02Client\x02Final\x02Meeting " +
-	"type\x02Meeting status\x02Expense report\x02Report period\x02Employee" +
-	"\x02Submission date\x02Submitted\x02Rejected\x02Expense status\x02Expens" +
-	"e department\x02Person\x02Unknown document type template.\x02Value does " +
-	"not match the field type.\x02Invalid field filter.\x02Invalid field filt" +
-	"er range.\x02Date value is required.\x02Number value is out of range." +
-	"\x02Cannot add a tag group as child.\x02Tag groups cannot be assigned." +
-	"\x02Tag is still assigned to files.\x02Tag is still part of a composed t" +
-	"ag.\x02Tag group is still in use.\x02File or Tag not found.\x02Destinati" +
-	"on must be a Tag group.\x02Composition requires a composed Tag and a sim" +
-	"ple sub-Tag.\x02Error\x02Go to dashboard\x02System administrator sign-in" +
-	" is required.\x02Page not found.\x02This item does not exist or was dele" +
-	"ted.\x02This entry is still in use and cannot be deleted.\x02The changes" +
-	" could not be saved. Please contact support.\x02Data validation failed." +
-	"\x02Could not parse url.\x02Your session has expired. Please reload the " +
-	"page and sign in again.\x02Your identity provider has to confirm your si" +
-	"gn-in. Please reload the page and try again.\x02Could not read cookie." +
-	"\x02Cookie set but not valid.\x02Cookie set but empty.\x02Maintenance mo" +
-	"de\x02The app is locked until an administrator enters the passphrase." +
-	"\x02Unlocking application. Please wait.\x02File ID and Tag ID are requir" +
-	"ed.\x02Tag not found.\x02File ID and field ID are required.\x02Field not" +
-	" found.\x02Exactly one typed value is required.\x02Date must use YYYY-MM" +
-	"-DD.\x02File ID is required.\x02File ID and document type ID are require" +
-	"d.\x02Document type not found.\x02Search with at most 300 characters and" +
-	" 16 sources.\x02Offset must be 0 or more and length from 1 to 50000 char" +
-	"acters.\x02Invalid folder ID.\x02Invalid search input.\x02Filter by at m" +
-	"ost 32 file types, such as .pdf, or none for files without an extension." +
-	"\x02Field filter text is too long.\x02Offset must be from 0 to 1000000 a" +
-	"nd limit from 1 to 100.\x02Invalid Tag filter.\x02Invalid base64 content" +
-	".\x02Metadata already exists or is still in use.\x02Metadata upgrade is " +
-	"still in progress.\x02Tag group not found.\x02Document type ID is requir" +
-	"ed.\x02Metadata identifiers are unavailable.\x02Name must contain 1 to 3" +
-	"00 characters.\x02%[1]s is required.\x02Invalid Tag type.\x02Field unit " +
-	"is too long.\x02Invalid field type.\x02Exactly one Tag ID or field ID is" +
-	" required.\x02Document type attribute not found.\x02Select between 1 and" +
-	" 64 document type templates.\x02Offset must be from 0 to 1000000 and len" +
-	"gth from 1 to 50000 characters.\x02Document and note IDs are required." +
-	"\x02The title can have up to 300 characters and the body up to 50000." +
-	"\x02The message can have up to 50000 characters.\x02Manage Space\x02Swit" +
-	"ch section\x02MCP\x02Warning\x02Sign out\x02About SimpleDMS\x02No proble" +
-	"ms found\x021 problem needs attention\x02%[1]d problems need attention" +
-	"\x02Last checked: %[1]s. Configuration changes take effect after a resta" +
-	"rt.\x02Not configured\x02OK\x02You are already signed in. Please reload " +
-	"the page.\x02Could not generate session id.\x02Invalid upload size."
+	"passkey\x02Backup and deletion\x02Organization\x02Time zone\x02Change ti" +
+	"me zone\x02Permanent deletion\x02Allowed\x02Users can permanently delete" +
+	" files that are in the Trash of their Spaces.\x02Disable permanent delet" +
+	"ion\x02Not allowed\x02Deleted files stay in the Trash and can always be " +
+	"restored.\x02Enable permanent deletion\x02Enable permanent deletion? All" +
+	" users can then permanently delete files that are in the Trash of their " +
+	"Spaces.\x02Trash\x02Subscription\x02Plan\x02Enable passkey enforcement" +
+	"\x02Disable passkey enforcement\x02Single sign-on (SSO)\x02OpenID Connec" +
+	"t\x02Redirect URI\x02Not set up\x02Set up SSO\x02Issuer\x02Sign-in page" +
+	"\x02Users can use a password until they sign in with SSO for the first t" +
+	"ime. Owners can always use one.\x02Test connection\x02Users can sign in " +
+	"with SSO after you have tested the connection successfully.\x02SSO is st" +
+	"ill required. Only owners can sign in until you have tested the connecti" +
+	"on successfully.\x02Test the connection\x02Require SSO\x02Register a pas" +
+	"skey for your account first. You need it to sign in if the identity prov" +
+	"ider fails.\x02New users\x02Created by owners\x02You can have users crea" +
+	"ted automatically when they sign in with SSO for the first time.\x02You " +
+	"can have users created automatically when they sign in with SSO for the " +
+	"first time. Every user counts towards the price of your plan.\x02Create " +
+	"users automatically\x02Created automatically\x02Users with the email dom" +
+	"ain %[1]s are created when they sign in with SSO for the first time on t" +
+	"he sign-in page of your organization. You receive an email and assign th" +
+	"em to Spaces. Deleted users are not created again.\x02Turn off\x02Users " +
+	"who leave\x02Delete them in SimpleDMS, too\x02Disabling a user at the id" +
+	"entity provider does not delete them here. Until you delete them, they c" +
+	"an stay signed in for up to 1 hour, or 12 hours if the identity provider" +
+	" cannot be reached. Their MCP and WebDAV credentials work for up to %[1]" +
+	"d days. Owners, and users who can still use a password, keep access unti" +
+	"l you delete them.\x02Manage users\x02Not tested\x02Make SSO optional" +
+	"\x02Delete organization\x02Delete the organization «%[1]s»? All its Spac" +
+	"es and files are lost, and all accounts owned by it will be deleted glob" +
+	"ally. Download a backup first if you still need the files.\x02Download b" +
+	"ackup\x02Usage\x02Storage remaining\x02Uploads are not possible. Ask an " +
+	"owner of the organization for more storage.\x02Uploads are not possible." +
+	" Permanently delete files or change the plan.\x02Storage\x02Storage used" +
+	"\x02Storage quota\x02Rename organization\x02Organization renamed to «%[1" +
+	"]s».\x02MCP credential revoked.\x02You are not allowed to revoke this cr" +
+	"edential.\x02WebDAV credential revoked.\x02SSO connection\x02SSO require" +
+	"s a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC" +
+	"_ORIGIN.\x02To set up SSO or change the issuer or client ID, ask your ad" +
+	"ministrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.\x02%[1]" +
+	"s\x02Please enter a valid issuer URL that starts with https://.\x02The S" +
+	"SO connection of the organization «%[1]s» was saved by %[2]s. The identi" +
+	"ty provider is %[3]s.\x02SSO connection saved.\x02Files can now be delet" +
+	"ed permanently.\x02Files can no longer be deleted permanently.\x02Please" +
+	" enter email domains such as example.com, separated by commas.\x02Users " +
+	"are no longer created automatically.\x02Users are now created at their f" +
+	"irst SSO sign-in.\x02Time zone changed.\x02You must be an admin to acces" +
+	"s system settings.\x02System settings\x02You must be an admin to access " +
+	"the system status.\x02System status\x02Check again\x02Confirm\x02Require" +
+	" SSO for this organization? Users can no longer sign in with a password," +
+	" and other sessions without SSO are signed out. MCP and WebDAV credentia" +
+	"ls stop working for users who have not signed in with SSO in the last %[" +
+	"1]d days, until they do. Owners can still use a passkey and keep their c" +
+	"redentials.\x02Make SSO optional for this organization? Users who have n" +
+	"ever signed in with SSO can use a password again.\x02Please test the SSO" +
+	" connection first.\x02Please register a passkey for your account first. " +
+	"You need it to sign in if the identity provider fails.\x02SSO is now opt" +
+	"ional for the organization «%[1]s». The change was made by %[2]s.\x02SSO" +
+	" is now required for the organization «%[1]s». The change was made by %[" +
+	"2]s.\x02SSO is now required. Other sessions without SSO were signed out." +
+	"\x02SSO is now optional.\x02Passkey enforcement\x02Enable passkey enforc" +
+	"ement for this organization? Members need a passkey to continue, and oth" +
+	"er sessions without SSO are signed out.\x02Disable passkey enforcement f" +
+	"or this organization? Members can use passwords again if allowed.\x02You" +
+	" must be signed in to manage organizations.\x02Organization not found." +
+	"\x02Only owners can change passkey enforcement.\x02Please register a pas" +
+	"skey for your account first.\x02Passkey enforcement enabled for organiza" +
+	"tion.\x02Passkey enforcement disabled for organization.\x02Filter WebDAV" +
+	" credentials\x02No WebDAV credentials yet.\x02Create a device credential" +
+	" to upload or read files over WebDAV.\x02Copy WebDAV URL\x02WebDAV URL c" +
+	"opied to clipboard.\x02Could not copy WebDAV URL.\x02Username: %[1]s · C" +
+	"reated: %[2]s\x02Username: %[1]s · Last used: %[2]s\x02Username: %[1]s ·" +
+	" Revoked: %[2]s\x02Revoke «%[1]s»? Its device will lose access immediate" +
+	"ly.\x02WebDAV credentials\x02Add field attribute\x02Attribute added.\x02" +
+	"Delete this attribute? Values on files are kept.\x02Add tag group attrib" +
+	"ute\x02name-giving\x02Delete the document type «%[1]s»?\x02Delete the do" +
+	"cument type «%[1]s»? It will be removed from all files that use it (%[2]" +
+	"d). Their tags and field values stay.\x02Attribute «%[1]s» created.\x02N" +
+	"o unassigned tag groups available.\x02Create document type\x02Document t" +
+	"ype created.\x02Attribute deleted.\x02Document type deleted.\x02Close de" +
+	"tails\x02Document types\x02Import from library\x02Edit field attribute" +
+	"\x02Attribute updated.\x02Edit tag attribute\x02Attribute «%[1]s» update" +
+	"d.\x02Document types imported.\x02Import\x02Import is only available for" +
+	" Spaces without document types, tags, and fields.\x02No library document" +
+	" types available yet.\x02Select document types to import:\x02Could not c" +
+	"onvert id to integer.\x02Rename document type\x02Document type renamed t" +
+	"o «%[1]s».\x02Folders cannot be previewed.\x02Original source preview is" +
+	" only available for HTML files.\x02No new files found.\x02Files uploaded" +
+	".\x02Move to another Inbox\x02Reload metadata\x02Delete from Inbox\x02De" +
+	"lete this file? You can restore it from the Trash.\x02Mark as done\x02Te" +
+	"xt recognition (OCR) is not possible for files larger than %[1]d MiB. Su" +
+	"ggestions are based on the filename only.\x02Text recognition (OCR) is n" +
+	"ot ready yet, suggestions are based on the filename only.\x02Select dest" +
+	"ination manually\x02Suggestions based on filename\x02Invalid source filt" +
+	"er.\x02Search in «Inbox»\x02Filter by source\x02File is not in the Inbox" +
+	".\x02No matching folders.\x02Marked file «%[1]s» as done.\x02Moved to th" +
+	"e Inbox of «%[1]s».\x02No other Inbox is available. You must be a member" +
+	" of another Space, or its Inbox must accept transfers.\x02Choose an Inbo" +
+	"x\x02Destination Inbox\x02You can choose other Spaces of this organizati" +
+	"on that you are a member of, or whose Inboxes accept transfers.\x02Messa" +
+	"ge (optional)\x02Your message will be saved as a note with your name." +
+	"\x02Moving clears the document type, tags, and fields. Versions and note" +
+	"s are kept.\x02If you cannot open the destination Space, you will lose a" +
+	"ccess to this file after moving it.\x02Assign user to Space\x02Assign" +
+	"\x02User assigned to Space.\x02No Space selected. Please select a Space " +
+	"first.\x02You are not allowed to assign users to Spaces because you aren" +
+	"'t the owner.\x02All users of the organization are already assigned.\x02" +
+	"Organization owners can create users.\x02Users\x02Assign user\x02User is" +
+	" already assigned to this Space.\x02You cannot unassign yourself from a " +
+	"Space.\x02Unassign user from Space\x02Unassign\x02You are not allowed to" +
+	" unassign users from Spaces because you aren't the owner.\x02User unassi" +
+	"gned from Space.\x02Unassign «%[1]s» from this Space?\x02%[1]s · %[2]s" +
+	"\x02No users assigned yet.\x02Create tag or group\x02Delete the tag «%[1" +
+	"]s»? It will be unassigned from all files.\x02Delete the tag group «%[1]" +
+	"s» with all its tags? They will be unassigned from all files.\x02Assign " +
+	"tags\x02Move to group\x02Group, %[1]d tag\x02Group, %[1]d tags\x02Super " +
+	"tag\x02Tag group ID is required.\x02Tag is not a group.\x02Create user" +
+	"\x02You are not allowed to create users. No organization selected.\x02Yo" +
+	"u are not allowed to create users because you are not the owner.\x02User" +
+	" created. The link to sign in with SSO was sent by email. Owners can acc" +
+	"ess all Spaces without further setup.\x02User created. The link to sign " +
+	"in with SSO was sent by email. Next, assign the user to a Space.\x02User" +
+	" created. The password was sent by email. Owners can access all Spaces w" +
+	"ithout further setup.\x02User created. The password was sent by email. N" +
+	"ext, assign the user to a Space.\x02You are not allowed to delete users." +
+	" No organization selected.\x02You are not allowed to delete users becaus" +
+	"e you are not the owner.\x02User removed from organization and account d" +
+	"eleted globally.\x02User removed from organization.\x02Edit user\x02When" +
+	" somebody leaves, delete them here, too. Disabling them at the identity " +
+	"provider is not enough.\x02Reset SSO link\x02Reset the SSO link of this " +
+	"user? They are signed out and linked by email address at the next SSO si" +
+	"gn-in. Unless SSO is required, their password and credentials work until" +
+	" then.\x02User not found.\x02This user has no SSO link.\x02SSO link rese" +
+	"t. The user is linked again at the next SSO sign-in.\x02Remove «%[1]s» f" +
+	"rom the organization?\x02Remove «%[1]s» from the organization and delete" +
+	" their account globally?\x02Account of another organization\x02Uploading" +
+	" files, please wait a moment.\x02You can select a Space when the upload " +
+	"is finished. If nothing happens, open the files again.\x02The files are " +
+	"no longer available.\x02Files are kept for %[1]d minutes until you selec" +
+	"t a Space. Please open or share them again.\x02Create a Space or ask an " +
+	"owner of your organization to assign you to one. Then open or share the " +
+	"files again.\x02Select a Space within %[1]d minutes.\x02Select Space\x02" +
+	"Processing of shared files failed.\x02Files uploaded, please select a Sp" +
+	"ace.\x02You can share at most %[1]d files at once.\x02The files are larg" +
+	"er than %[1]s in total.\x02Malformed upload body.\x02File uploaded, plea" +
+	"se select a Space.\x02Invalid OpenCloud permission ID.\x02Invalid OpenCl" +
+	"oud public link.\x02Import file from URL\x02A file shared from OpenCloud" +
+	" is ready to import.\x02Download and continue\x02Import file\x02Create f" +
+	"ield\x02Field «%[1]s» created.\x02Field deleted.\x02Edit field\x02Field " +
+	"updated.\x02Delete the field «%[1]s»?\x02Delete the field «%[1]s»? Its v" +
+	"alue will be removed from all files that use it (%[2]d). This cannot be " +
+	"undone.\x02Space «%[1]s» created.\x02Space not found.\x02Space deleted." +
+	"\x02Edit Space\x02Private\x02Default\x02An owner of your organization ha" +
+	"s to assign you to a Space.\x02Spaces\x02%[1]s (%[2]s)\x02active\x02Crea" +
+	"te your first Space\x02A Space keeps the documents of one area together," +
+	" such as your company, a department, or your private documents. Choose a" +
+	" suggested name or enter your own.\x02Delete the Space «%[1]s»? Its docu" +
+	"ments will no longer be accessible.\x02The requested page could not be l" +
+	"oaded.\x02«%[1]s» assigned.\x02Create and assign tag\x02Tag group «%[1]s" +
+	"» created.\x02«%[1]s» created and assigned.\x02Tag «%[1]s» created.\x02" +
+	"«%[1]s» deleted.\x02Group, %[1]d tags, %[2]d selected\x02Group, %[1]d t" +
+	"ag, %[2]d selected\x02Composed of %[1]s\x02Show assigned tags\x02Create " +
+	"group\x02Tags of «%[1]s»\x02Edit tag\x02«%[1]s» updated.\x02Layout not s" +
+	"upported.\x02Edit assigned tags\x02Group «%[1]s»\x02Move tag to group" +
+	"\x02Removed from group.\x02Moved to group «%[1]s».\x02Remove from group" +
+	"\x02Delete the tag «%[1]s» entirely? It will be unassigned from all file" +
+	"s, not only from this one.\x02«%[1]s» unassigned.\x02«%[1]s» deleted per" +
+	"manently.\x02Delete «%[1]s» permanently? All its versions, tags, field v" +
+	"alues and notes will be deleted as well. This cannot be undone.\x02Trash" +
+	" emptied.\x02Modified at\x02No tags assigned.\x02Folders cannot be resto" +
+	"red.\x02File is not deleted.\x02The original parent folder is missing. R" +
+	"estored to Inbox.\x02«%[1]s» restored to the Inbox.\x02«%[1]s» restored." +
+	"\x02«%[1]s» restored to «%[2]s».\x02Restore\x02Delete permanently\x02You" +
+	"r organization does not allow deleting files permanently.\x02The file is" +
+	" not in the Trash anymore.\x02Trash is empty.\x02Deleted: %[1]s by %[2]s" +
+	"\x02Empty Trash\x02Delete all files in the Trash of this Space (%[1]d) p" +
+	"ermanently? This cannot be undone.\x02File preview is not available for " +
+	"folders.\x02Web upload\x02Open with\x02URL import\x02WebDAV\x02System ex" +
+	"traction\x02«%[1]s» is required.\x02Please enter a valid email address." +
+	"\x02«%[1]s» must be at least %[2]s.\x02«%[1]s» can have at most %[2]s ch" +
+	"aracters.\x02«%[1]s» must be at most %[2]s.\x02«%[1]s» is invalid.\x02Up" +
+	"load is too large.\x02Cannot parse file.\x02Form is too large.\x02Cannot" +
+	" parse form.\x02Cannot decode form.\x02Cannot validate form.\x02Cannot p" +
+	"arse current URL.\x02Cannot decode url query.\x02Only organization owner" +
+	"s can manage Spaces, users and settings.\x02Not possible, the file is la" +
+	"rger than %[1]d MiB\x02Failed\x02Pending\x02You are not allowed to acces" +
+	"s this organization.\x02You are not allowed to access this Space.\x02Spa" +
+	"ce context not found.\x02Could not verify access.\x02Organization databa" +
+	"se not found.\x02Could not start transaction.\x02Could not save file." +
+	"\x02Could not read data.\x02No backup codes were returned.\x02The backup" +
+	" codes were regenerated.\x02Could not regenerate backup codes.\x02Close " +
+	"dialog\x02Close\x02Download «%[1]s»\x02Maximum file size: %[1]s.\x02Sugg" +
+	"estion\x02optional\x02required\x02Actions\x02When you continue, confirm " +
+	"with your passkey.\x02Use a backup code instead\x02Backup code\x02This o" +
+	"rganization is in maintenance mode. Some features may not work. Please c" +
+	"ontact your administrator.\x02Application passphrase\x02Unlock app\x02Pa" +
+	"ssphrase is required.\x02Invalid passphrase.\x02Something went wrong. Pl" +
+	"ease try again.\x02Too many unlock attempts. Please try again in a minut" +
+	"e.\x02Application unlocked. Starting up.\x02Main menu\x02Give this passk" +
+	"ey an optional name so you can recognize it later.\x02After registration" +
+	", new printable backup codes will be shown once. Save them before closin" +
+	"g. Your current backup codes stop working.\x02After registration, printa" +
+	"ble backup codes will be shown once. Save them before closing.\x02After " +
+	"setup, password sign-in is disabled for this account. Use passkeys and b" +
+	"ackup codes instead.\x02Passkey name (optional)\x02Loading…\x02Important" +
+	": these backup codes are shown only once. Save, print, or download them " +
+	"now before closing this dialog.\x02If you lose these codes and your pass" +
+	"key, account recovery may no longer be possible.\x02SimpleDMS backup cod" +
+	"es\x02Generated\x02Keep these backup codes in a secure place.\x02These c" +
+	"odes are shown only once.\x02Codes\x02Print dialog opened.\x02The backup" +
+	" codes were copied to clipboard.\x02Could not copy backup codes automati" +
+	"cally.\x02The backup codes were downloaded.\x02Print codes\x02Copy codes" +
+	"\x02Accept charges by invoice\x02Accepts Inbox transfers\x02Active tab" +
+	"\x02Add me as Space owner\x02Add to Inbox\x02Admin\x02Austria\x02Belgium" +
+	"\x02Body\x02Built in column\x02Bulgaria\x02Can read files\x02Can read In" +
+	"box\x02Can upload to Inbox\x02Checkbox\x02Cleanup pending\x02Client secr" +
+	"et\x02Confirm new passphrase\x02Confirm password\x02Confirm warning\x02C" +
+	"reated destination\x02Credential status values\x02Croatia\x02Current or " +
+	"temporary password\x02Current passphrase\x02Cyprus\x02Czech republic\x02" +
+	"Delete on success\x02Denmark\x02Description\x02Destination\x02Email\x02E" +
+	"mail domains\x02English\x02Estonia\x02Field\x02File\x02File type\x02Finl" +
+	"and\x02First name\x02Folder name\x02France\x02French\x02German\x02German" +
+	"y\x02Greece\x02Group\x02Hungary\x02Iceland\x02Ireland\x02Is markdown\x02" +
+	"Is name giving\x02Is unlimited\x02Italian\x02Italy\x02Label\x02Language" +
+	"\x02Last name\x02Latvia\x02Layout\x02Library template keys\x02Liechtenst" +
+	"ein\x02Lithuania\x02Local\x02Luxembourg\x02Mcp\x02Malta\x02Max upload si" +
+	"ze mib\x02Message\x02Money\x02Netherlands\x02New folder name\x02New name" +
+	"\x02New passphrase\x02New password\x02Norway\x02Number\x02Only assigned" +
+	"\x02Operation\x02Operator\x02Other\x02Owner\x02Pwaos open\x02Password" +
+	"\x02Poland\x02Portugal\x02Preview tab\x02Pro\x02Processing\x02Push url" +
+	"\x02Ready\x02Role\x02Romania\x02S 3\x02Search query\x02Secret length\x02" +
+	"Show history\x02Show tags\x02Simple\x02Slovakia\x02Slovenia\x02Spain\x02" +
+	"Subscribe to newsletter\x02Super\x02Supporter\x02Sweden\x02Switzerland" +
+	"\x02Tag\x02Template keys\x02Temporary session\x02Text\x02Trial\x02Url" +
+	"\x02Url import\x02Unit\x02Unknown legacy\x02Upload token\x02Uploading" +
+	"\x02User\x02Value\x02Value end\x02Value start\x02Version number\x02View " +
+	"mode\x02Web dav\x02Web interface\x02Properties\x02Sizes\x02Sign up\x02Si" +
+	"gn up [subject]\x02Free 30-day trial, no credit card required.\x02Organi" +
+	"zation name\x02Personal\x02Country\x02Accept terms of service\x02Accept " +
+	"privacy policy\x02Registration successful, please check your emails for " +
+	"your password.\x02Please accept the terms of service and privacy policy." +
+	"\x02For registrations outside Switzerland, please provide an organizatio" +
+	"n name. Individuals can only register from Switzerland.\x02Too many regi" +
+	"stration attempts. Please try again in an hour.\x02Sign up is disabled." +
+	"\x02Sign up is temporarily unavailable.\x02Organization deleted.\x02%[1]" +
+	"s (%[2]d)\x02%[1]s, deleted on %[2]s\x02A backup, file check or permanen" +
+	"t deletion of this organization is in progress. Please try again later." +
+	"\x02Actual size %[1]s\x02All organizations\x02An owner must remove the S" +
+	"SO connection before you can switch this organization to Trial.\x02An or" +
+	"ganization can only be deleted permanently 30 days after it was deleted." +
+	"\x02An account with email %[1]s already exists.\x02Automatic recovery re" +
+	"quires a temporary object in this organization's storage.\x02Back to org" +
+	"anizations\x02Backup account email is missing.\x02Backup blob does not m" +
+	"atch its stored file.\x02Backup blob not found for stored file.\x02Backu" +
+	"p contains an invalid entry.\x02Backup contains an invalid storage filen" +
+	"ame.\x02Backup contains duplicate entries.\x02Backup entry %[1]s is inva" +
+	"lid.\x02Backup entry %[1]s is missing.\x02Backup entry %[1]s is too larg" +
+	"e.\x02Backup file\x02Backup file is empty.\x02Backup has too many entrie" +
+	"s.\x02Backup is not a valid ZIP archive.\x02Backup is too large. Maximum" +
+	" allowed size is %[1]s.\x02Backup restored as organization «%[1]s».\x02B" +
+	"ackup user email is missing.\x02Can be deleted permanently from: %[1]s" +
+	"\x02Changing plans is disabled.\x02Check files\x02Check your emails\x02C" +
+	"hecked %[1]d stored files with %[2]d list requests in %[3]s. Object cont" +
+	"ents are not verified.\x02Create organization\x02Delete the organization" +
+	" «%[1]s»? All accounts owned by it will be deleted globally.\x02Delete «" +
+	"%[1]s» permanently, with all its versions, notes, tags, and fields? This" +
+	" cannot be undone.\x02Deleted Space «%[1]s»\x02Deleting organizations is" +
+	" disabled.\x02Document deleted permanently.\x02Edit upload limit\x02Expa" +
+	"nded backup is too large.\x02Expected size %[1]s\x02File check\x02File c" +
+	"heck: %[1]s\x02File recovered from its temporary object.\x02Files: %[1]s" +
+	"\x02Filter organizations\x02Important\x02Initial user email: %[1]s\x02In" +
+	"itialized: %[1]s\x02Maintenance mode: %[1]s\x02Invalid page range.\x02Mi" +
+	"ssing in storage\x02Most files first\x02Most storage used first\x02No ac" +
+	"count context available.\x02No checksum or original upload size is recor" +
+	"ded. The storage size was not corrected.\x02No content or storage hash w" +
+	"as recorded for this file. Its uploaded content cannot be verified autom" +
+	"atically.\x02No issues found.\x02No organizations found.\x02No temporary" +
+	" object\x02Not a document version, for example a preview\x02Not moved to" +
+	" final destination\x02Object %[1]s\x02Only documents in the Trash can be" +
+	" deleted permanently.\x02Only restore backups from trustworthy sources. " +
+	"Backup files, especially the database, can be corrupted or malicious. Us" +
+	"ers from this backup must not already exist in this system. Restore fail" +
+	"s if an account with the same email already exists.\x02Organization ID i" +
+	"s required.\x02Organization backup restore is disabled.\x02Organization " +
+	"backups are disabled.\x02Organization created. The owner receives the pa" +
+	"ssword by email.\x02Organization deleted permanently.\x02Organization is" +
+	" not initialized yet.\x02Organizations\x02Organizations (%[1]d)\x02Perma" +
+	"nent deletion has already started.\x02Permanently delete the organizatio" +
+	"n «%[1]s» with all its files and accounts? This cannot be undone.\x02Pla" +
+	"n changed to «%[1]s».\x02Plan: %[1]s\x02Please open this page from Simpl" +
+	"eDMS.\x02Please select a backup ZIP file.\x02Recorded storage size corre" +
+	"cted.\x02Recover from temporary object\x02Restore backup\x02Size differs" +
+	" from upload\x02Sort organizations\x02Space «%[1]s»\x02Spaces: %[1]s\x02" +
+	"Storage quota: %[1]s\x02Storage used: %[1]s\x02Stored file %[1]s\x02Stor" +
+	"ed file not found.\x02Stored outside of organization storage\x02Temporar" +
+	"y object exists\x02The backup cannot be created because files are missin" +
+	"g or damaged in the storage (%[1]d). Please contact support.\x02The cont" +
+	"ent of these files is not available anymore. Downloads and backups fail." +
+	"\x02The file belongs to a different storage location.\x02The file conten" +
+	"t does not match the recorded content hash. The file was not repaired." +
+	"\x02The issue does not exist anymore. Reload the page to see the current" +
+	" state.\x02The database of this organization cannot be read. If it canno" +
+	"t be repaired, remove its file and try again.\x02The database of this or" +
+	"ganization is missing or damaged.\x02The object could not be verified. T" +
+	"he size was not corrected.\x02The object does not match the recorded sto" +
+	"rage hash, and no content hash is available. The file was not repaired." +
+	"\x02The object's decompressed size is %[1]d bytes, but the recorded uplo" +
+	"ad size is %[2]d bytes. The file was not repaired.\x02The database of th" +
+	"e organization «%[1]s» (%[2]s) cannot be read. It may still need files i" +
+	"n the storage of this organization.\x02The organization «%[1]s» (%[2]s) " +
+	"still needs files in the storage of this organization. See its file chec" +
+	"k.\x02The stored file changed. Reload the page and try again.\x02The tem" +
+	"porary object could not be verified. The file was not recovered.\x02The " +
+	"temporary object does not exist anymore.\x02These files are stored in th" +
+	"e storage of another organization, for example after a restore with an o" +
+	"lder version. As long as they are there, the other organization cannot b" +
+	"e deleted permanently.\x02These files were truncated or replaced in stor" +
+	"age, or their recorded size is wrong. Recorded hashes must match. For le" +
+	"gacy files without hashes, only the storage size can be corrected after " +
+	"fully decoding the file and checking its original size.\x02These uploads" +
+	" succeeded more than an hour ago, but were not moved to their final dest" +
+	"ination. Without a temporary object, downloads and backups fail.\x02Unna" +
+	"med organization\x02Unsupported backup format version.\x02Upload limit: " +
+	"%[1]s\x02Users: %[1]s\x02Verify content and correct size\x02Version %[1]" +
+	"d of «%[2]s»\x02We sent you an email with a temporary password. Use it t" +
+	"o sign in with your email address.\x02With user logins\x02Yes (%[1]s)" +
+	"\x02You are already downloading a backup of this organization.\x02You ar" +
+	"e not allowed to delete this organization.\x02You are not allowed to dow" +
+	"nload this organization backup.\x02You must be an admin to change plans." +
+	"\x02You must be an admin to check files.\x02You must be an admin to mana" +
+	"ge organizations.\x02You must be an admin to repair files.\x02You must b" +
+	"e an admin to restore organization backups.\x02You must be signed in to " +
+	"change plans.\x02ZIP file, at most 512 MiB\x02About\x02Legal\x02Imprint" +
+	"\x02Privacy policy\x02Terms of service\x02Client id\x02Primary navigatio" +
+	"n\x02Your browser cannot play this video.\x02Your browser cannot play th" +
+	"is audio file.\x02Archives cannot be previewed. Download the file to ope" +
+	"n it.\x02This file type cannot be previewed. Download the file to open i" +
+	"t.\x02Upload failed.\x02The request timed out. Please try again.\x02Simp" +
+	"leDMS could not be reached. Check your connection and try again.\x02Open" +
+	" / close\x02Collapsed sections don't get saved.\x02At least 12 character" +
+	"s\x02Separate multiple domains with commas\x02The backup codes could not" +
+	" be shown. Please regenerate them.\x02This browser does not support pass" +
+	"keys.\x02Passkey sign-in was cancelled.\x02Passkey sign-in failed. Pleas" +
+	"e try again.\x02Passkey confirmation was cancelled.\x02Passkey confirmat" +
+	"ion failed. Please try again.\x02Passkey registered.\x02This device alre" +
+	"ady has a passkey for your account.\x02Passkey registration was cancelle" +
+	"d.\x02Passkey registration failed. Please try again.\x02Please select a " +
+	"tag group.\x02Please select a field.\x02Please select at least one docum" +
+	"ent type.\x02Please select a user.\x02Please select a Space.\x02You are " +
+	"signed out when you close the browser, after 12 hours at the latest. MCP" +
+	" credentials are not available.\x02All users of the organization can sen" +
+	"d files from their Inboxes to this Space, even if they are not assigned " +
+	"to it.\x02Address of the identity provider that starts with https://, fo" +
+	"r example https://login.example.com\x02Must be entered again for every c" +
+	"hange\x02For numbers and amounts, for example km or CHF\x02The app then " +
+	"starts without being unlocked.\x02Unlimited [plan]\x02This PDF cannot be" +
+	" displayed. It may be damaged or need a password. Download the file to o" +
+	"pen it.\x02Verification failed. Please try again.\x02Please wait for ver" +
+	"ification to complete.\x02Verification expired. Please try again.\x02Ver" +
+	"ification is temporarily unavailable. Please try again.\x02Registration " +
+	"is being submitted. Please wait.\x02Verification timed out. Please try a" +
+	"gain.\x02JavaScript is required for verification.\x02Temporary password " +
+	"expired.\x02Could not generate backup codes.\x02New password must be dif" +
+	"ferent from current password.\x02A password is already set. Please use t" +
+	"he change password form instead.\x02Password must be at least twelve cha" +
+	"racters long.\x02Passwords do not match.\x02Could not generate salt.\x02" +
+	"Invalid passkey sign-in.\x02Passkey sign-in failed.\x02Passkey sign-in i" +
+	"s not enabled for this account.\x02Passkey registration failed.\x02You n" +
+	"eed at least one passkey before creating backup codes.\x02Invalid backup" +
+	" sign-in credentials.\x02Account not found.\x02Use «Regenerate backup co" +
+	"des» on your account page for your own account.\x02Only admins can run a" +
+	"ssisted passkey recovery for admins and supporters.\x02Target account ha" +
+	"s no passkeys configured.\x02Passkey not found.\x02Invalid passkey origi" +
+	"n configuration.\x02Missing passkey rp id configuration.\x02Could not in" +
+	"itialize passkey service.\x02Passkey challenge is invalid or expired." +
+	"\x02Unknown passkey credential.\x02Passkey account not found.\x02Could n" +
+	"ot generate temporary password.\x02App already initialized.\x02It expire" +
+	"s at\x02New organization registration\x02The organization «%[1]s» was re" +
+	"gistered by %[2]s.\x02This is an automated message, please do not reply." +
+	"\x02Welcome to SimpleDMS\x02SimpleDMS password reset\x02New user signed " +
+	"in with SSO\x02%[1]s signed in to the organization «%[2]s» for the first" +
+	" time. A user account was created automatically.\x02Next, assign the use" +
+	"r to a Space.\x02SSO connection changed\x02If you did not expect this ch" +
+	"ange, check the SSO settings of the organization immediately.\x02Open or" +
+	"ganization settings\x02New %[1]s credential created\x02The %[1]s credent" +
+	"ial «%[2]s» was created for your account. It grants access to the Space " +
+	"«%[3]s» of the organization «%[4]s».\x02If you did not create this cred" +
+	"ential, sign in and revoke it immediately.\x02The new user received an e" +
+	"mail with a temporary password.\x02The new user received an email with t" +
+	"he link to sign in with SSO.\x02New user account created\x02A user accou" +
+	"nt for %[1]s was created by you in the organization «%[2]s».\x02If you d" +
+	"id not create this user account, sign in and delete it immediately.\x02B" +
+	"ackup code used to sign in\x02Your account was signed in with a backup c" +
+	"ode. Each backup code can be used only once.\x02If you did not sign in, " +
+	"immediately regenerate your backup codes and delete any passkeys you do " +
+	"not recognize.\x02Sign-in method changed\x02If you did not expect this c" +
+	"hange, somebody else may have access to your account. Reset your passwor" +
+	"d, or delete passkeys you do not recognize and regenerate your backup co" +
+	"des. If you can no longer sign in, contact your administrator.\x02Organi" +
+	"zation plan changed\x02The plan of the organization «%[1]s» was changed " +
+	"from %[2]s to %[3]s by %[4]s.\x02Your account has been created successfu" +
+	"lly.\x02Please sign in and change your password as soon as possible.\x02" +
+	"Open sign in page\x02A password reset has been requested for your accoun" +
+	"t.\x02Your old password will still work until you change it.\x02If you d" +
+	"id not request this, you can ignore this email.\x02Your account has a pa" +
+	"sskey, so it does not use a password. Sign in with your passkey or a bac" +
+	"kup code.\x02If you have neither, ask your administrator for new backup " +
+	"codes.\x02Sign in with the account of your organization.\x02«%[1]s» invi" +
+	"ted you to the organization «%[2]s».\x02«%[1]s» invited you.\x02Your tem" +
+	"porary password is\x02Credential not found.\x02MCP credential cannot wri" +
+	"te.\x02Please sign in to SimpleDMS with SSO. This credential works again" +
+	" afterwards.\x02Invalid MCP credential.\x02Sign in again without «Tempor" +
+	"ary session» to manage MCP credentials.\x02Please enter a client label w" +
+	"ith at most %[1]d characters.\x02An account with this email address alre" +
+	"ady exists. Please sign in or reset your password.\x02App is not encrypt" +
+	"ed with passphrase.\x02No passphrase set.\x02New passphrase is required." +
+	"\x02New passphrase does not match confirmation.\x02Current passphrase is" +
+	" required.\x02Max upload size must be greater than or equal to 0.\x02Run" +
+	"time\x02Listen port\x02Data directory\x02Trusted proxy CIDRs\x02Startup " +
+	"environment overrides\x02These additional environment values were captur" +
+	"ed at startup. Unset values use component defaults; invalid overrides ma" +
+	"y fall back to defaults. Development settings apply only in development " +
+	"mode. Passwords and the profiling path are shown only as set or not set." +
+	"\x02General\x02Public origin\x02WebAuthn relying party ID\x02WebAuthn re" +
+	"lying party name\x02Passphrase protection\x02File encryption\x02Insecure" +
+	" cookies\x02Max upload size\x02Override stored config on startup\x02Deve" +
+	"lopment mode\x02Development mode is enabled. Do not use it in production" +
+	".\x02No public origin is set. Emails cannot link to the app.\x02The publ" +
+	"ic origin is not a valid URL.\x02The public origin does not use HTTPS." +
+	"\x02The WebAuthn relying party ID does not match the public origin. Pass" +
+	"keys do not work.\x02Session cookies are also sent over unencrypted conn" +
+	"ections.\x02Current request\x02Open this page through your reverse proxy" +
+	". The direct peer should be your proxy, the resolved client IP should be" +
+	" your client address, and the detected protocol should be HTTPS when you" +
+	" access the site over HTTPS. Received forwarded headers alone do not pro" +
+	"ve that the proxy is trusted.\x02Direct peer\x02Resolved client IP\x02De" +
+	"tected protocol\x02Direct TLS connection\x02Received X-Forwarded-For\x02" +
+	"Received X-Forwarded-Proto\x02Turnstile\x02Mode\x02Development test keys" +
+	"\x02Stored configuration\x02Signup bot protection\x02Site key\x02Secret " +
+	"key\x02Expected hostname\x02Public signup is disabled.\x02Turnstile requ" +
+	"ires both keys. Signup is available without bot verification.\x02Turnsti" +
+	"le uses public test keys in development mode, not real bot protection." +
+	"\x02Turnstile test keys cannot be used in production. Public signup is b" +
+	"locked.\x02Turnstile requires a non-local public origin. Public signup i" +
+	"s blocked.\x02Turnstile is enabled. Tokens and credentials are validated" +
+	" during signup.\x02Endpoint\x02Bucket\x02Access key ID\x02Secret access " +
+	"key\x02SSL/TLS\x02Connection\x02The connection to the storage is not enc" +
+	"rypted.\x02OCR\x02Text extraction\x02Tika for search, Xberg for LLMs\x02" +
+	"Disabled\x02Neither Xberg nor Tika is configured. Text in documents is n" +
+	"ot extracted and cannot be searched.\x02Max file size\x02Xberg URL\x02Th" +
+	"e Xberg URL is not valid.\x02Xberg connection\x02Tika URL\x02The Tika UR" +
+	"L is not valid.\x02Tika connection\x02PDF previews\x02Gotenberg URL\x02G" +
+	"otenberg is not configured. PDF previews of office, HTML and Markdown fi" +
+	"les are disabled.\x02The Gotenberg URL is not valid.\x02Host\x02Port\x02" +
+	"Sender address\x02Implicit SSL/TLS\x02Certificate verification\x02Emails" +
+	" waiting to be sent\x02Emails that could not be sent\x02No mail server i" +
+	"s configured. Emails, for example for password resets, are not sent.\x02" +
+	"No sender address is configured. Emails cannot be sent.\x02The certifica" +
+	"te of the mail server is not verified.\x02%[1]d emails could not be sent" +
+	" after %[2]d attempts.\x021 email could not be sent after %[1]d attempts" +
+	".\x02TLS\x02Automatic certificates from Let's Encrypt\x02Hosts\x02No hos" +
+	"ts are configured for automatic certificates.\x02HTTP, HTTPS must be pro" +
+	"vided by a reverse proxy\x02Only one of certificate file and private key" +
+	" file is set. TLS is disabled.\x02Certificate files\x02Certificate file" +
+	"\x02Private key file\x02The certificate could not be loaded: %[1]s\x02Ce" +
+	"rtificate valid until\x02The certificate expired on %[1]s.\x02The certif" +
+	"icate expires on %[1]s.\x02Check failed\x02%[1]s check failed: %[2]s\x02" +
+	"Connected\x02Connected (%[1]s)\x02Not set\x02Set\x02Enabled\x02Unsupport" +
+	"ed URL source.\x02Could not download file from URL.\x02SimpleDMS could n" +
+	"ot save the imported file. Try again, or ask your administrator for help" +
+	".\x02Processing of downloaded file failed.\x02Invalid URL.\x02The OpenCl" +
+	"oud file has an unsupported filename. Rename the file and start a new ex" +
+	"port.\x02Could not determine filename.\x02SimpleDMS could not establish " +
+	"a secure connection to OpenCloud. Ask your administrator for help.\x02Op" +
+	"enCloud took too long to respond. Try again.\x02SimpleDMS could not conn" +
+	"ect to OpenCloud. Try again later, or ask your administrator for help." +
+	"\x02OpenCloud rejected the integration password. Ask your administrator " +
+	"to check the integration settings.\x02OpenCloud does not allow this file" +
+	" to be downloaded. Ask the file owner or your administrator for access." +
+	"\x02The OpenCloud link has expired or is no longer available. Start a ne" +
+	"w export from OpenCloud.\x02OpenCloud is receiving too many requests. Wa" +
+	"it a moment and try again.\x02SimpleDMS could not download the file safe" +
+	"ly. Ask your administrator to check the integration settings.\x02OpenClo" +
+	"ud could not provide the file right now. Try again later.\x02Could not d" +
+	"ownload the file from OpenCloud. Try again, or ask your administrator fo" +
+	"r help.\x02URL is required.\x02Only HTTP and HTTPS URLs are allowed.\x02" +
+	"URL credentials are not allowed.\x02Local URLs are not allowed.\x02Targe" +
+	"t host is not allowed.\x02OpenCloud import is not configured.\x02OpenClo" +
+	"ud import is not configured correctly.\x02OpenCloud import requires HTTP" +
+	"S.\x02OpenCloud callback origin is required.\x02Invalid OpenCloud callba" +
+	"ck origin.\x02Too many redirects.\x02App not unlocked yet. Please try ag" +
+	"ain later.\x02Organization not initialized yet. Please try again later." +
+	"\x02Error opening organization database. Please try again later.\x02Plea" +
+	"se enter a name.\x02Invalid time zone.\x02Your organization can create a" +
+	"t most %[1]d users within 24 hours. Please try again later.\x02A user wi" +
+	"th this email address already exists, please contact support if you want" +
+	" to add this user anyway.\x02You cannot change your own role. Another ow" +
+	"ner has to do it.\x02Your organization requires SSO, so another owner mu" +
+	"st register a passkey first in case the identity provider fails.\x02You " +
+	"cannot delete your own user in organization management.\x02Max upload si" +
+	"ze must be greater than or equal to 0 MiB.\x02Max upload size is too lar" +
+	"ge.\x02Max upload size must be greater than 0 MiB when unlimited is disa" +
+	"bled.\x02Organization is required.\x02You must be signed in to manage up" +
+	"load limits.\x02You must be an admin to manage upload limits.\x02Credent" +
+	"ial label is required.\x02Could not create credential.\x02An entry with " +
+	"this name already exists.\x02Secret length must be between %[1]d and %[2" +
+	"]d characters.\x02Select at least one permission.\x02File is a folder." +
+	"\x02Document type «%[1]s» already exists.\x02Attribute must reference a " +
+	"Tag group.\x02Tag group «%[1]s» is already added to this document type." +
+	"\x02Field «%[1]s» is already added to this document type.\x02Note not fo" +
+	"und.\x02Note title must not be empty.\x02Note text must not be empty." +
+	"\x02Source and target must be different files.\x02Document not found." +
+	"\x02You cannot access this document's notes.\x02Note has already changed" +
+	". Please reload.\x02File has no parent.\x02Invalid text range.\x02Source" +
+	" file has no versions.\x02Could not read source version.\x02Source file " +
+	"has no stored file.\x02Could not read target versions.\x02Could not upda" +
+	"te target file.\x02Could not remove source versions.\x02Could not delete" +
+	" source file.\x02Source and target files are required.\x02File does not " +
+	"belong to the current Space.\x02Cannot merge folders.\x02Source file is " +
+	"deleted.\x02Source file is not in the Inbox.\x02Invalid sort order.\x02D" +
+	"estination Inbox is unavailable.\x02Inbox transfer\x02File has changed. " +
+	"Please reload.\x02Only files in the Inbox can be transferred.\x02Could n" +
+	"ot claim uploaded file.\x02Could not verify staged file.\x02App not unlo" +
+	"cked yet.\x02Storage filename mismatch.\x02Staged file integrity mismatc" +
+	"h.\x02Uploaded file is already being processed.\x02Uploaded file process" +
+	"ing was taken over.\x02Invalid download range.\x02A version number is re" +
+	"quired for download continuation.\x02File version not found.\x02File mus" +
+	"t be filed before organization.\x02Cannot organize the Space root folder" +
+	".\x02Folder mode is not enabled.\x02Path element is a file, not a folder" +
+	".\x02Parent is not a folder.\x02Destination is not a folder.\x02Cannot m" +
+	"ove a folder into itself.\x02This is already the current location.\x02Ca" +
+	"nnot move a folder into one of its subfolders.\x02The root folder cannot" +
+	" be renamed.\x02The name has not changed.\x02Detected cycle in folder tr" +
+	"ee.\x02This name is too long. Characters such as ä, é and emojis count m" +
+	"ore than once.\x02«%[1]s» is a reserved name on Windows. Please choose a" +
+	"nother one.\x02This name is not allowed. Use up to 255 characters, witho" +
+	"ut / \\ : * ? \x22 < > |.\x02«%[1]s» already exists.\x02Could not get ob" +
+	"ject name.\x02Could not open file.\x02Invalid file recovery location." +
+	"\x02Invalid storage filename.\x02Storage path is empty.\x02Upload is emp" +
+	"ty.\x02Upload size mismatch.\x02Upload is no longer active.\x02The folde" +
+	"r was deleted during the upload. Please upload the file to another folde" +
+	"r.\x02Bucket name is empty.\x02Filename already exists.\x02Could not ver" +
+	"ify stored file.\x02Could not get x25519 identity.\x02Could not copy tem" +
+	"porary file.\x02Could not verify upload size limit.\x02Upload is too lar" +
+	"ge. Maximum allowed size is %[1]s.\x02There is not enough storage left. " +
+	"The organization uses %[1]s of %[2]s. Permanently delete files or ask an" +
+	" owner to change the plan.\x02Could not verify storage limit.\x02A file " +
+	"with this name already exists.\x02A file with this name already exists i" +
+	"n the destination.\x02Invoice\x02Invoice number\x02Invoice date\x02Suppl" +
+	"ier\x02Due date\x02Status\x02Open\x02Paid\x02Overdue\x02Invoice status" +
+	"\x02Receipt\x02Receipt date\x02Vendor\x02Payment method\x02Receipt categ" +
+	"ory\x02Travel\x02Meals\x02Office\x02Category\x02Software\x02Contract\x02" +
+	"Contract name\x02Parties\x02Start date\x02End date\x02Draft\x02Expired" +
+	"\x02Terminated\x02Contract status\x02Contract type\x02Service\x02Sales" +
+	"\x02NDA\x02Purchase order\x02PO number\x02Order date\x02Requested by\x02" +
+	"Sent\x02Approved\x02Fulfilled\x02Purchase order status\x02Policy\x02Poli" +
+	"cy name\x02Effective date\x02Archived\x02Policy status\x02Policy departm" +
+	"ent\x02Department\x02HR\x02IT\x02Finance\x02Operations\x02Project docume" +
+	"nt\x02Project name\x02Target date\x02In progress\x02Complete\x02On hold" +
+	"\x02Project status\x02Project type\x02Report\x02Spec\x02Meeting notes" +
+	"\x02Meeting date\x02Organizer\x02Participants\x02Internal\x02Client\x02F" +
+	"inal\x02Meeting type\x02Meeting status\x02Expense report\x02Report perio" +
+	"d\x02Employee\x02Submission date\x02Submitted\x02Rejected\x02Expense sta" +
+	"tus\x02Expense department\x02Person\x02Unknown document type template." +
+	"\x02Value does not match the field type.\x02Invalid field filter.\x02Inv" +
+	"alid field filter range.\x02Date value is required.\x02Number value is o" +
+	"ut of range.\x02Cannot add a tag group as child.\x02Tag groups cannot be" +
+	" assigned.\x02Tag is still assigned to files.\x02Tag is still part of a " +
+	"composed tag.\x02Tag group is still in use.\x02File or Tag not found." +
+	"\x02Destination must be a Tag group.\x02Composition requires a composed " +
+	"Tag and a simple sub-Tag.\x02Error\x02Go to dashboard\x02System administ" +
+	"rator sign-in is required.\x02Page not found.\x02This item does not exis" +
+	"t or was deleted.\x02This entry is still in use and cannot be deleted." +
+	"\x02The changes could not be saved. Please contact support.\x02Data vali" +
+	"dation failed.\x02Could not parse url.\x02Your session has expired. Plea" +
+	"se reload the page and sign in again.\x02Your identity provider has to c" +
+	"onfirm your sign-in. Please reload the page and try again.\x02Could not " +
+	"read cookie.\x02Cookie set but not valid.\x02Cookie set but empty.\x02Ma" +
+	"intenance mode\x02The app is locked until an administrator enters the pa" +
+	"ssphrase.\x02Unlocking application. Please wait.\x02File ID and Tag ID a" +
+	"re required.\x02Tag not found.\x02File ID and field ID are required.\x02" +
+	"Field not found.\x02Exactly one typed value is required.\x02Date must us" +
+	"e YYYY-MM-DD.\x02File ID is required.\x02File ID and document type ID ar" +
+	"e required.\x02Document type not found.\x02Search with at most 300 chara" +
+	"cters and 16 sources.\x02Offset must be 0 or more and length from 1 to 5" +
+	"0000 characters.\x02Invalid folder ID.\x02Invalid search input.\x02Filte" +
+	"r by at most 32 file types, such as .pdf, or none for files without an e" +
+	"xtension.\x02Field filter text is too long.\x02Offset must be from 0 to " +
+	"1000000 and limit from 1 to 100.\x02Invalid Tag filter.\x02Invalid base6" +
+	"4 content.\x02Metadata already exists or is still in use.\x02Metadata up" +
+	"grade is still in progress.\x02Tag group not found.\x02Document type ID " +
+	"is required.\x02Metadata identifiers are unavailable.\x02Name must conta" +
+	"in 1 to 300 characters.\x02%[1]s is required.\x02Invalid Tag type.\x02Fi" +
+	"eld unit is too long.\x02Invalid field type.\x02Exactly one Tag ID or fi" +
+	"eld ID is required.\x02Document type attribute not found.\x02Select betw" +
+	"een 1 and 64 document type templates.\x02Offset must be from 0 to 100000" +
+	"0 and length from 1 to 50000 characters.\x02Document and note IDs are re" +
+	"quired.\x02The title can have up to 300 characters and the body up to 50" +
+	"000.\x02The message can have up to 50000 characters.\x02Manage Space\x02" +
+	"Switch section\x02MCP\x02Warning\x02Sign out\x02About SimpleDMS\x02No pr" +
+	"oblems found\x021 problem needs attention\x02%[1]d problems need attenti" +
+	"on\x02Last checked: %[1]s. Configuration changes take effect after a res" +
+	"tart.\x02Not configured\x02OK\x02You are already signed in. Please reloa" +
+	"d the page.\x02Could not generate session id.\x02Invalid upload size."
 
-var frIndex = []uint32{ // 1615 elements
+var frIndex = []uint32{ // 1619 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000001b, 0x00000037, 0x000000f6,
 	0x00000111, 0x0000012b, 0x00000167, 0x000001a8,
@@ -4959,332 +4968,333 @@ var frIndex = []uint32{ // 1615 elements
 	0x000043bd, 0x000043e4, 0x000043ff, 0x00004409,
 	0x0000444e, 0x0000445f, 0x0000446f, 0x00004485,
 	0x00004491, 0x0000449c, 0x000044a8, 0x000044c5,
-	0x000044df, 0x000044ec, 0x00004504, 0x0000450e,
-	0x0000456f, 0x00004596, 0x000045a4, 0x000045fc,
-	0x0000461f, 0x000046b1, 0x000046bb, 0x000046c6,
+	0x000044df, 0x000044ec, 0x000044fb, 0x00004516,
+	0x0000452e, 0x00004538, 0x00004599, 0x000045c0,
+	0x000045ce, 0x00004626, 0x00004649, 0x000046db,
 	// Entry 1E0 - 1FF
-	0x000046cb, 0x000046dd, 0x000046f7, 0x00004715,
-	0x00004724, 0x00004737, 0x00004746, 0x00004758,
-	0x0000475f, 0x00004771, 0x00004806, 0x0000481a,
-	0x00004885, 0x00004903, 0x00004917, 0x00004925,
-	0x000049ae, 0x000049c4, 0x000049e3, 0x00004a5a,
-	0x00004b07, 0x00004b2f, 0x00004b47, 0x00004c56,
-	0x00004c62, 0x00004c7b, 0x00004c9e, 0x00004e64,
-	0x00004e7c, 0x00004e87, 0x00004ea0, 0x00004eb9,
+	0x000046e5, 0x000046f0, 0x000046f5, 0x00004707,
+	0x00004721, 0x0000473f, 0x0000474e, 0x00004761,
+	0x00004770, 0x00004782, 0x00004789, 0x0000479b,
+	0x00004830, 0x00004844, 0x000048af, 0x0000492d,
+	0x00004941, 0x0000494f, 0x000049d8, 0x000049ee,
+	0x00004a0d, 0x00004a84, 0x00004b31, 0x00004b59,
+	0x00004b71, 0x00004c80, 0x00004c8c, 0x00004ca5,
+	0x00004cc8, 0x00004e8e, 0x00004ea6, 0x00004eb1,
 	// Entry 200 - 21F
-	0x00004f9f, 0x00004fbb, 0x00004fc7, 0x00004fd8,
-	0x00005045, 0x000050ac, 0x000050b5, 0x000050c7,
-	0x000050d9, 0x000050f1, 0x00005116, 0x00005131,
-	0x0000516d, 0x0000518d, 0x0000519b, 0x00005209,
-	0x000052b9, 0x000052bf, 0x00005301, 0x00005374,
-	0x00005390, 0x000053d2, 0x00005411, 0x0000545e,
-	0x00005495, 0x000054e4, 0x0000552c, 0x00005541,
-	0x00005589, 0x0000559b, 0x000055b0, 0x000055ba,
+	0x00004eca, 0x00004ee3, 0x00004fc9, 0x00004fe5,
+	0x00004ff1, 0x00005002, 0x0000506f, 0x000050d6,
+	0x000050df, 0x000050f1, 0x00005103, 0x0000511b,
+	0x00005140, 0x0000515b, 0x00005197, 0x000051b7,
+	0x000051c5, 0x00005233, 0x000052e3, 0x000052e9,
+	0x0000532b, 0x0000539e, 0x000053ba, 0x000053fc,
+	0x0000543b, 0x00005488, 0x000054bf, 0x0000550e,
+	0x00005527, 0x0000556f, 0x00005584, 0x000055cc,
 	// Entry 220 - 23F
-	0x0000576e, 0x0000580d, 0x00005837, 0x000058c7,
-	0x00005935, 0x000059a4, 0x000059fe, 0x00005a20,
-	0x00005a34, 0x00005ace, 0x00005b52, 0x00005b8c,
-	0x00005ba6, 0x00005bf4, 0x00005c2f, 0x00005c5b,
-	0x00005c83, 0x00005ca3, 0x00005ccc, 0x00005d22,
-	0x00005d38, 0x00005d6f, 0x00005d94, 0x00005dc2,
-	0x00005dff, 0x00005e30, 0x00005e73, 0x00005e87,
-	0x00005ea4, 0x00005eb6, 0x00005efa, 0x00005f20,
+	0x000055de, 0x000055f3, 0x000055fd, 0x000057b1,
+	0x00005850, 0x0000587a, 0x0000590a, 0x00005978,
+	0x000059e7, 0x00005a41, 0x00005a63, 0x00005a77,
+	0x00005b11, 0x00005b95, 0x00005bcf, 0x00005be9,
+	0x00005c37, 0x00005c72, 0x00005c9e, 0x00005cc6,
+	0x00005ce6, 0x00005d0f, 0x00005d65, 0x00005d7b,
+	0x00005db2, 0x00005dd7, 0x00005e05, 0x00005e42,
+	0x00005e73, 0x00005eb6, 0x00005eca, 0x00005ee7,
 	// Entry 240 - 25F
-	0x00005f40, 0x00005f6a, 0x0000600d, 0x00006028,
-	0x0000604f, 0x0000606a, 0x00006083, 0x00006097,
-	0x000060b3, 0x000060c7, 0x000060d9, 0x000060fa,
-	0x00006117, 0x0000612d, 0x00006148, 0x00006168,
-	0x00006186, 0x0000618f, 0x000061ea, 0x0000622d,
-	0x00006260, 0x00006291, 0x000062ae, 0x000062d6,
-	0x00006309, 0x00006357, 0x00006376, 0x0000638e,
-	0x000063ad, 0x000063c9, 0x000063de, 0x00006423,
+	0x00005ef9, 0x00005f3d, 0x00005f63, 0x00005f83,
+	0x00005fad, 0x00006050, 0x0000606b, 0x00006092,
+	0x000060ad, 0x000060c6, 0x000060da, 0x000060f6,
+	0x0000610a, 0x0000611c, 0x0000613d, 0x0000615a,
+	0x00006170, 0x0000618b, 0x000061ab, 0x000061c9,
+	0x000061d2, 0x0000622d, 0x00006270, 0x000062a3,
+	0x000062d4, 0x000062f1, 0x00006319, 0x0000634c,
+	0x0000639a, 0x000063b9, 0x000063d1, 0x000063f0,
 	// Entry 260 - 27F
-	0x0000643a, 0x000064d2, 0x00006548, 0x00006572,
-	0x0000659c, 0x000065b7, 0x000065d1, 0x000065e4,
-	0x00006607, 0x00006624, 0x0000664e, 0x00006675,
-	0x000066ef, 0x00006701, 0x00006716, 0x0000678f,
-	0x000067a4, 0x000067de, 0x0000684e, 0x000068c0,
-	0x000068e2, 0x000068ec, 0x0000690c, 0x00006950,
-	0x000069be, 0x000069fd, 0x00006a43, 0x00006a50,
-	0x00006a69, 0x00006a99, 0x00006acb, 0x00006af0,
+	0x0000640c, 0x00006421, 0x00006466, 0x0000647d,
+	0x00006515, 0x0000658b, 0x000065b5, 0x000065df,
+	0x000065fa, 0x00006614, 0x00006627, 0x0000664a,
+	0x00006667, 0x00006691, 0x000066b8, 0x00006732,
+	0x00006744, 0x00006759, 0x000067d2, 0x000067e7,
+	0x00006821, 0x00006891, 0x00006903, 0x00006925,
+	0x0000692f, 0x0000694f, 0x00006993, 0x00006a01,
+	0x00006a40, 0x00006a86, 0x00006a93, 0x00006aac,
 	// Entry 280 - 29F
-	0x00006afe, 0x00006b6b, 0x00006b8f, 0x00006baf,
-	0x00006bbe, 0x00006bea, 0x00006c05, 0x00006c48,
-	0x00006cad, 0x00006cc0, 0x00006cd9, 0x00006ceb,
-	0x00006cfe, 0x00006d08, 0x00006d34, 0x00006d50,
-	0x00006d66, 0x00006dc1, 0x00006e1e, 0x00006ebf,
-	0x00006f45, 0x00006fe0, 0x0000704d, 0x000070ab,
-	0x0000710e, 0x00007155, 0x0000717c, 0x00007193,
-	0x00007203, 0x0000721e, 0x00007317, 0x00007330,
+	0x00006adc, 0x00006b0e, 0x00006b33, 0x00006b41,
+	0x00006bae, 0x00006bd2, 0x00006bf2, 0x00006c01,
+	0x00006c2d, 0x00006c48, 0x00006c8b, 0x00006cf0,
+	0x00006d03, 0x00006d1c, 0x00006d2e, 0x00006d41,
+	0x00006d4b, 0x00006d77, 0x00006d93, 0x00006da9,
+	0x00006e04, 0x00006e61, 0x00006f02, 0x00006f88,
+	0x00007023, 0x00007090, 0x000070ee, 0x00007151,
+	0x00007198, 0x000071bf, 0x000071d6, 0x00007246,
 	// Entry 2A0 - 2BF
-	0x00007355, 0x000073b5, 0x000073db, 0x00007425,
-	0x00007445, 0x00007481, 0x00007500, 0x00007527,
-	0x000075b6, 0x00007649, 0x00007678, 0x0000768f,
-	0x000076c0, 0x000076f9, 0x00007734, 0x0000775c,
-	0x00007781, 0x000077b8, 0x000077e7, 0x00007807,
-	0x0000782a, 0x0000786c, 0x00007887, 0x0000789b,
-	0x000078ab, 0x000078c3, 0x000078d4, 0x000078e6,
-	0x000078f9, 0x00007918, 0x0000799d, 0x000079b5,
+	0x00007261, 0x0000735a, 0x00007373, 0x00007398,
+	0x000073f8, 0x0000741e, 0x00007468, 0x00007488,
+	0x000074c4, 0x00007543, 0x0000756a, 0x000075f9,
+	0x0000768c, 0x000076bb, 0x000076d2, 0x00007703,
+	0x0000773c, 0x00007777, 0x0000779f, 0x000077c4,
+	0x000077fb, 0x0000782a, 0x0000784a, 0x0000786d,
+	0x000078af, 0x000078ca, 0x000078de, 0x000078ee,
+	0x00007906, 0x00007917, 0x00007929, 0x0000793c,
 	// Entry 2C0 - 2DF
-	0x000079c8, 0x000079d9, 0x000079eb, 0x000079f2,
-	0x000079fe, 0x00007a43, 0x00007a4a, 0x00007a58,
-	0x00007a5e, 0x00007a79, 0x00007b1d, 0x00007b66,
-	0x00007b93, 0x00007ba8, 0x00007bc3, 0x00007be4,
-	0x00007c03, 0x00007c19, 0x00007c2e, 0x00007c59,
-	0x00007c83, 0x00007c95, 0x00007cb2, 0x00007cc3,
-	0x00007cd5, 0x00007ce5, 0x00007cfc, 0x00007d1e,
-	0x00007d3b, 0x00007d4c, 0x00007d6c, 0x00007d7f,
+	0x0000795b, 0x000079e0, 0x000079f8, 0x00007a0b,
+	0x00007a1c, 0x00007a2e, 0x00007a35, 0x00007a41,
+	0x00007a86, 0x00007a8d, 0x00007a9b, 0x00007aa1,
+	0x00007abc, 0x00007b60, 0x00007ba9, 0x00007bd6,
+	0x00007beb, 0x00007c06, 0x00007c27, 0x00007c46,
+	0x00007c5c, 0x00007c71, 0x00007c9c, 0x00007cc6,
+	0x00007cd8, 0x00007cf5, 0x00007d06, 0x00007d18,
+	0x00007d28, 0x00007d3f, 0x00007d61, 0x00007d7e,
 	// Entry 2E0 - 2FF
-	0x00007da3, 0x00007db5, 0x00007e21, 0x00007e3a,
-	0x00007e5f, 0x00007f09, 0x00007f1b, 0x00007f27,
-	0x00007f3c, 0x00007f6a, 0x00007f8a, 0x00007fcc,
-	0x00007fee, 0x00008003, 0x00008027, 0x00008031,
-	0x0000804b, 0x00008097, 0x000080c0, 0x000080d7,
-	0x000080f3, 0x00008106, 0x00008178, 0x000081b5,
-	0x000081c9, 0x000081d5, 0x000081e0, 0x000081e7,
-	0x000081fb, 0x00008216, 0x00008241, 0x00008268,
+	0x00007d8f, 0x00007daf, 0x00007dc2, 0x00007de6,
+	0x00007df8, 0x00007e64, 0x00007e7d, 0x00007ea2,
+	0x00007f4c, 0x00007f5e, 0x00007f6a, 0x00007f7f,
+	0x00007fad, 0x00007fcd, 0x0000800f, 0x00008031,
+	0x00008046, 0x0000806a, 0x00008074, 0x0000808e,
+	0x000080da, 0x00008103, 0x0000811a, 0x00008136,
+	0x00008149, 0x000081bb, 0x000081f8, 0x0000820c,
+	0x00008218, 0x00008223, 0x0000822a, 0x0000823e,
 	// Entry 300 - 31F
-	0x0000829f, 0x000082c6, 0x000082e2, 0x0000830a,
-	0x0000832c, 0x0000834f, 0x00008374, 0x0000839a,
-	0x000083bf, 0x000083e5, 0x0000840d, 0x00008478,
-	0x000084a2, 0x000084a9, 0x000084b4, 0x000084f2,
-	0x00008526, 0x00008545, 0x00008567, 0x00008597,
-	0x000085bf, 0x000085e4, 0x00008605, 0x0000862f,
-	0x0000865d, 0x0000868e, 0x000086ab, 0x000086b2,
-	0x000086ca, 0x000086f0, 0x000086fb, 0x00008706,
+	0x00008259, 0x00008284, 0x000082ab, 0x000082e2,
+	0x00008309, 0x00008325, 0x0000834d, 0x0000836f,
+	0x00008392, 0x000083b7, 0x000083dd, 0x00008402,
+	0x00008428, 0x00008450, 0x000084bb, 0x000084e5,
+	0x000084ec, 0x000084f7, 0x00008535, 0x00008569,
+	0x00008588, 0x000085aa, 0x000085da, 0x00008602,
+	0x00008627, 0x00008648, 0x00008672, 0x000086a0,
+	0x000086d1, 0x000086ee, 0x000086f5, 0x0000870d,
 	// Entry 320 - 33F
-	0x0000870d, 0x00008715, 0x00008743, 0x00008767,
-	0x00008777, 0x00008803, 0x00008826, 0x00008843,
-	0x00008863, 0x0000887d, 0x000088ad, 0x000088f9,
-	0x0000892b, 0x0000893a, 0x00008981, 0x00008a3a,
-	0x00008ab6, 0x00008b45, 0x00008b61, 0x00008b6f,
-	0x00008c13, 0x00008c7b, 0x00008c96, 0x00008ca0,
-	0x00008cd2, 0x00008d03, 0x00008d09, 0x00008d3b,
-	0x00008d7a, 0x00008dbb, 0x00008dea, 0x00008dfd,
+	0x00008733, 0x0000873e, 0x00008749, 0x00008750,
+	0x00008758, 0x00008786, 0x000087aa, 0x000087ba,
+	0x00008846, 0x00008869, 0x00008886, 0x000088a6,
+	0x000088c0, 0x000088f0, 0x0000893c, 0x0000896e,
+	0x0000897d, 0x000089c4, 0x00008a7d, 0x00008af9,
+	0x00008b88, 0x00008ba4, 0x00008bb2, 0x00008c56,
+	0x00008cbe, 0x00008cd9, 0x00008ce3, 0x00008d15,
+	0x00008d46, 0x00008d4c, 0x00008d7e, 0x00008dbd,
 	// Entry 340 - 35F
-	0x00008e0e, 0x00008e32, 0x00008e59, 0x00008e66,
-	0x00008e8d, 0x00008ea0, 0x00008eaf, 0x00008eb8,
-	0x00008ec1, 0x00008ec7, 0x00008eda, 0x00008ee3,
-	0x00008ef5, 0x00008f04, 0x00008f20, 0x00008f29,
-	0x00008f3e, 0x00008f4c, 0x00008f72, 0x00008f8c,
-	0x00008fa6, 0x00008fba, 0x00008fdd, 0x00008fe5,
-	0x00009007, 0x00009020, 0x00009027, 0x0000903c,
-	0x00009066, 0x0000906f, 0x0000907b, 0x00009087,
+	0x00008dfe, 0x00008e2d, 0x00008e40, 0x00008e51,
+	0x00008e75, 0x00008e9c, 0x00008ea9, 0x00008ed0,
+	0x00008ee3, 0x00008ef2, 0x00008efb, 0x00008f04,
+	0x00008f0a, 0x00008f1d, 0x00008f26, 0x00008f38,
+	0x00008f47, 0x00008f63, 0x00008f6c, 0x00008f81,
+	0x00008f8f, 0x00008fb5, 0x00008fcf, 0x00008fe9,
+	0x00008ffd, 0x00009020, 0x00009028, 0x0000904a,
+	0x00009063, 0x0000906a, 0x0000907f, 0x000090a9,
 	// Entry 360 - 37F
-	0x0000908e, 0x0000909e, 0x000090a6, 0x000090ae,
-	0x000090b4, 0x000090bc, 0x000090cc, 0x000090d5,
-	0x000090dd, 0x000090ec, 0x000090f3, 0x000090fd,
-	0x00009106, 0x00009110, 0x00009117, 0x0000911e,
-	0x00009126, 0x0000912e, 0x00009136, 0x00009146,
-	0x00009170, 0x0000917e, 0x00009186, 0x0000918d,
-	0x00009196, 0x0000919d, 0x000091a1, 0x000091aa,
-	0x000091b6, 0x000091d9, 0x000091e7, 0x000091f0,
+	0x000090b2, 0x000090be, 0x000090ca, 0x000090d1,
+	0x000090e1, 0x000090e9, 0x000090f1, 0x000090f7,
+	0x000090ff, 0x0000910f, 0x00009118, 0x00009120,
+	0x0000912f, 0x00009136, 0x00009140, 0x00009149,
+	0x00009153, 0x0000915a, 0x00009161, 0x00009169,
+	0x00009171, 0x00009179, 0x00009189, 0x000091b3,
+	0x000091c1, 0x000091c9, 0x000091d0, 0x000091d9,
+	0x000091e0, 0x000091e4, 0x000091ed, 0x000091f9,
 	// Entry 380 - 39F
-	0x000091f6, 0x00009201, 0x00009205, 0x0000920b,
-	0x0000922d, 0x00009235, 0x0000923c, 0x00009245,
-	0x0000925c, 0x00009268, 0x00009281, 0x00009296,
-	0x0000929f, 0x000092a6, 0x000092bc, 0x000092c7,
-	0x000092d2, 0x000092d8, 0x000092e6, 0x000092f2,
-	0x000092ff, 0x00009307, 0x00009310, 0x00009323,
-	0x00009327, 0x0000933e, 0x00009347, 0x0000934d,
-	0x00009353, 0x0000935c, 0x00009360, 0x00009376,
+	0x0000921c, 0x0000922a, 0x00009233, 0x00009239,
+	0x00009244, 0x00009248, 0x0000924e, 0x00009270,
+	0x00009278, 0x0000927f, 0x00009288, 0x0000929f,
+	0x000092ab, 0x000092c4, 0x000092d9, 0x000092e2,
+	0x000092e9, 0x000092ff, 0x0000930a, 0x00009315,
+	0x0000931b, 0x00009329, 0x00009335, 0x00009342,
+	0x0000934a, 0x00009353, 0x00009366, 0x0000936a,
+	0x00009381, 0x0000938a, 0x00009390, 0x00009396,
 	// Entry 3A0 - 3BF
-	0x00009389, 0x000093a1, 0x000093b3, 0x000093ba,
-	0x000093c4, 0x000093ce, 0x000093d6, 0x000093f1,
-	0x000093f7, 0x00009401, 0x00009408, 0x0000940f,
-	0x00009413, 0x00009424, 0x00009437, 0x0000943d,
-	0x00009443, 0x00009447, 0x00009452, 0x00009459,
-	0x00009461, 0x0000947a, 0x00009493, 0x0000949f,
-	0x000094a6, 0x000094b4, 0x000094c5, 0x000094d8,
-	0x000094e9, 0x000094f0, 0x000094fe, 0x00009505,
+	0x0000939f, 0x000093a3, 0x000093b9, 0x000093cc,
+	0x000093e4, 0x000093f6, 0x000093fd, 0x00009407,
+	0x00009411, 0x00009419, 0x00009434, 0x0000943a,
+	0x00009444, 0x0000944b, 0x00009452, 0x00009456,
+	0x00009467, 0x0000947a, 0x00009480, 0x00009486,
+	0x0000948a, 0x00009495, 0x0000949c, 0x000094a4,
+	0x000094bd, 0x000094d6, 0x000094e2, 0x000094e9,
+	0x000094f7, 0x00009508, 0x0000951b, 0x0000952c,
 	// Entry 3C0 - 3DF
-	0x0000950d, 0x00009518, 0x00009524, 0x0000955e,
-	0x00009574, 0x0000957e, 0x00009583, 0x000095a9,
-	0x000095d3, 0x00009621, 0x00009675, 0x00009704,
-	0x0000974a, 0x0000976a, 0x00009799, 0x000097b2,
-	0x000097c0, 0x000097e2, 0x00009873, 0x00009888,
-	0x000098a1, 0x00009923, 0x00009981, 0x000099b6,
-	0x00009a1b, 0x00009a34, 0x00009a6c, 0x00009ab9,
-	0x00009af4, 0x00009b23, 0x00009b64, 0x00009b93,
+	0x00009533, 0x00009541, 0x00009548, 0x00009550,
+	0x0000955b, 0x00009567, 0x000095a1, 0x000095b7,
+	0x000095c1, 0x000095c6, 0x000095ec, 0x00009616,
+	0x00009664, 0x000096b8, 0x00009747, 0x0000978d,
+	0x000097ad, 0x000097dc, 0x000097f5, 0x00009803,
+	0x00009825, 0x000098b6, 0x000098cb, 0x000098e4,
+	0x00009966, 0x000099c4, 0x000099f9, 0x00009a5e,
+	0x00009a77, 0x00009aaf, 0x00009afc, 0x00009b37,
 	// Entry 3E0 - 3FF
-	0x00009bc6, 0x00009bf6, 0x00009c2d, 0x00009c43,
-	0x00009c66, 0x00009c8e, 0x00009cbe, 0x00009d0b,
-	0x00009d44, 0x00009d81, 0x00009db7, 0x00009dde,
-	0x00009df5, 0x00009e0b, 0x00009e81, 0x00009e99,
-	0x00009f04, 0x00009f7a, 0x00009f94, 0x00009fc5,
-	0x00009fe9, 0x0000a004, 0x0000a037, 0x0000a04d,
-	0x0000a068, 0x0000a08b, 0x0000a0c2, 0x0000a0d3,
-	0x0000a0ed, 0x0000a0f7, 0x0000a11d, 0x0000a132,
+	0x00009b66, 0x00009ba7, 0x00009bd6, 0x00009c09,
+	0x00009c39, 0x00009c70, 0x00009c86, 0x00009ca9,
+	0x00009cd1, 0x00009d01, 0x00009d4e, 0x00009d87,
+	0x00009dc4, 0x00009dfa, 0x00009e21, 0x00009e38,
+	0x00009e4e, 0x00009ec4, 0x00009edc, 0x00009f47,
+	0x00009fbd, 0x00009fd7, 0x0000a008, 0x0000a02c,
+	0x0000a047, 0x0000a07a, 0x0000a090, 0x0000a0ab,
+	0x0000a0ce, 0x0000a105, 0x0000a116, 0x0000a130,
 	// Entry 400 - 41F
-	0x0000a14b, 0x0000a169, 0x0000a183, 0x0000a19f,
-	0x0000a1c4, 0x0000a1e9, 0x0000a269, 0x0000a2fb,
-	0x0000a316, 0x0000a334, 0x0000a34b, 0x0000a37f,
-	0x0000a3a6, 0x0000a3b2, 0x0000a400, 0x0000a54e,
-	0x0000a571, 0x0000a5b3, 0x0000a5e7, 0x0000a632,
-	0x0000a65b, 0x0000a689, 0x0000a697, 0x0000a6ad,
-	0x0000a6dc, 0x0000a753, 0x0000a76e, 0x0000a77b,
-	0x0000a7a8, 0x0000a7dd, 0x0000a808, 0x0000a834,
+	0x0000a13a, 0x0000a160, 0x0000a175, 0x0000a18e,
+	0x0000a1ac, 0x0000a1c6, 0x0000a1e2, 0x0000a207,
+	0x0000a22c, 0x0000a2ac, 0x0000a33e, 0x0000a359,
+	0x0000a377, 0x0000a38e, 0x0000a3c2, 0x0000a3e9,
+	0x0000a3f5, 0x0000a443, 0x0000a591, 0x0000a5b4,
+	0x0000a5f6, 0x0000a62a, 0x0000a675, 0x0000a69e,
+	0x0000a6cc, 0x0000a6da, 0x0000a6f0, 0x0000a71f,
+	0x0000a796, 0x0000a7b1, 0x0000a7be, 0x0000a7eb,
 	// Entry 420 - 43F
-	0x0000a84c, 0x0000a872, 0x0000a88a, 0x0000a89a,
-	0x0000a8a9, 0x0000a8c3, 0x0000a8dd, 0x0000a8f3,
-	0x0000a910, 0x0000a940, 0x0000a95a, 0x0000a9ea,
-	0x0000aa50, 0x0000aa8b, 0x0000aaf6, 0x0000ab3e,
-	0x0000abc9, 0x0000ac13, 0x0000ac5a, 0x0000ace2,
-	0x0000ad87, 0x0000ae2f, 0x0000aeca, 0x0000af09,
-	0x0000af5e, 0x0000af80, 0x0000b060, 0x0000b19c,
-	0x0000b25e, 0x0000b274, 0x0000b2b5, 0x0000b2cc,
+	0x0000a820, 0x0000a84b, 0x0000a877, 0x0000a88f,
+	0x0000a8b5, 0x0000a8cd, 0x0000a8dd, 0x0000a8ec,
+	0x0000a906, 0x0000a920, 0x0000a936, 0x0000a953,
+	0x0000a983, 0x0000a99d, 0x0000aa2d, 0x0000aa93,
+	0x0000aace, 0x0000ab39, 0x0000ab81, 0x0000ac0c,
+	0x0000ac56, 0x0000ac9d, 0x0000ad25, 0x0000adca,
+	0x0000ae72, 0x0000af0d, 0x0000af4c, 0x0000afa1,
+	0x0000afc3, 0x0000b0a3, 0x0000b1df, 0x0000b2a1,
 	// Entry 440 - 45F
-	0x0000b2e1, 0x0000b30c, 0x0000b327, 0x0000b3a5,
-	0x0000b3c4, 0x0000b3d0, 0x0000b410, 0x0000b44c,
-	0x0000b49d, 0x0000b4d5, 0x0000b512, 0x0000b551,
-	0x0000b58d, 0x0000b5dd, 0x0000b610, 0x0000b630,
-	0x0000b63a, 0x0000b652, 0x0000b664, 0x0000b682,
-	0x0000b69b, 0x0000b6a5, 0x0000b6bb, 0x0000b6eb,
-	0x0000b71f, 0x0000b769, 0x0000b7b7, 0x0000b7d2,
-	0x0000b7fe, 0x0000b848, 0x0000b858, 0x0000b88a,
+	0x0000b2b7, 0x0000b2f8, 0x0000b30f, 0x0000b324,
+	0x0000b34f, 0x0000b36a, 0x0000b3e8, 0x0000b407,
+	0x0000b413, 0x0000b453, 0x0000b48f, 0x0000b4e0,
+	0x0000b518, 0x0000b555, 0x0000b594, 0x0000b5d0,
+	0x0000b620, 0x0000b653, 0x0000b673, 0x0000b67d,
+	0x0000b695, 0x0000b6a7, 0x0000b6c5, 0x0000b6de,
+	0x0000b6e8, 0x0000b6fe, 0x0000b72e, 0x0000b762,
+	0x0000b7ac, 0x0000b7fa, 0x0000b815, 0x0000b841,
 	// Entry 460 - 47F
-	0x0000b8a2, 0x0000b8cf, 0x0000b91d, 0x0000b950,
-	0x0000b97c, 0x0000b9b7, 0x0000b9e6, 0x0000ba24,
-	0x0000ba39, 0x0000ba74, 0x0000baa1, 0x0000bade,
-	0x0000bb08, 0x0000bb29, 0x0000bb5e, 0x0000bb85,
-	0x0000bba6, 0x0000bc2a, 0x0000bcb3, 0x0000bd16,
-	0x0000bd42, 0x0000bd7a, 0x0000bdbc, 0x0000bdc6,
-	0x0000be50, 0x0000be82, 0x0000beba, 0x0000beeb,
-	0x0000bf32, 0x0000bf6e, 0x0000bfa9, 0x0000bfdb,
+	0x0000b88b, 0x0000b89b, 0x0000b8cd, 0x0000b8e5,
+	0x0000b912, 0x0000b960, 0x0000b993, 0x0000b9bf,
+	0x0000b9fa, 0x0000ba29, 0x0000ba67, 0x0000ba7c,
+	0x0000bab7, 0x0000bae4, 0x0000bb21, 0x0000bb4b,
+	0x0000bb6c, 0x0000bba1, 0x0000bbc8, 0x0000bbe9,
+	0x0000bc6d, 0x0000bcf6, 0x0000bd59, 0x0000bd85,
+	0x0000bdbd, 0x0000bdff, 0x0000be09, 0x0000be93,
+	0x0000bec5, 0x0000befd, 0x0000bf2e, 0x0000bf75,
 	// Entry 480 - 49F
-	0x0000c001, 0x0000c02f, 0x0000c075, 0x0000c0de,
-	0x0000c118, 0x0000c140, 0x0000c160, 0x0000c181,
-	0x0000c1a6, 0x0000c1e3, 0x0000c20a, 0x0000c257,
-	0x0000c283, 0x0000c297, 0x0000c2fd, 0x0000c37c,
-	0x0000c3aa, 0x0000c3bf, 0x0000c3e9, 0x0000c415,
-	0x0000c442, 0x0000c484, 0x0000c4a1, 0x0000c4bd,
-	0x0000c4f1, 0x0000c518, 0x0000c522, 0x0000c546,
-	0x0000c57f, 0x0000c5bb, 0x0000c5d3, 0x0000c5ff,
+	0x0000bfb1, 0x0000bfec, 0x0000c01e, 0x0000c044,
+	0x0000c072, 0x0000c0b8, 0x0000c121, 0x0000c15b,
+	0x0000c183, 0x0000c1a3, 0x0000c1c4, 0x0000c1e9,
+	0x0000c226, 0x0000c24d, 0x0000c29a, 0x0000c2c6,
+	0x0000c2da, 0x0000c340, 0x0000c3bf, 0x0000c3ed,
+	0x0000c402, 0x0000c42c, 0x0000c458, 0x0000c485,
+	0x0000c4c7, 0x0000c4e4, 0x0000c500, 0x0000c534,
+	0x0000c55b, 0x0000c565, 0x0000c589, 0x0000c5c2,
 	// Entry 4A0 - 4BF
-	0x0000c628, 0x0000c6a8, 0x0000c6d5, 0x0000c6ed,
-	0x0000c762, 0x0000c78b, 0x0000c7af, 0x0000c838,
-	0x0000c894, 0x0000c8dd, 0x0000c931, 0x0000c953,
-	0x0000c9a4, 0x0000ca04, 0x0000ca2f, 0x0000caba,
-	0x0000cb58, 0x0000cb78, 0x0000ccab, 0x0000cccb,
-	0x0000cd36, 0x0000cd60, 0x0000cda9, 0x0000cdc5,
-	0x0000ce10, 0x0000ce60, 0x0000cea7, 0x0000cf21,
-	0x0000cf83, 0x0000cfb8, 0x0000cff8, 0x0000d012,
+	0x0000c5fe, 0x0000c616, 0x0000c642, 0x0000c66b,
+	0x0000c6eb, 0x0000c718, 0x0000c730, 0x0000c7a5,
+	0x0000c7ce, 0x0000c7f2, 0x0000c87b, 0x0000c8d7,
+	0x0000c920, 0x0000c974, 0x0000c996, 0x0000c9e7,
+	0x0000ca47, 0x0000ca72, 0x0000cafd, 0x0000cb9b,
+	0x0000cbbb, 0x0000ccee, 0x0000cd0e, 0x0000cd79,
+	0x0000cda3, 0x0000cdec, 0x0000ce08, 0x0000ce53,
+	0x0000cea3, 0x0000ceea, 0x0000cf64, 0x0000cfc6,
 	// Entry 4C0 - 4DF
-	0x0000d034, 0x0000d04f, 0x0000d080, 0x0000d0e6,
-	0x0000d100, 0x0000d14f, 0x0000d196, 0x0000d207,
-	0x0000d243, 0x0000d264, 0x0000d28d, 0x0000d2cf,
-	0x0000d2f8, 0x0000d340, 0x0000d35b, 0x0000d36a,
-	0x0000d382, 0x0000d39f, 0x0000d3d9, 0x0000d56e,
-	0x0000d578, 0x0000d589, 0x0000d5af, 0x0000d5d6,
-	0x0000d5f5, 0x0000d60e, 0x0000d626, 0x0000d649,
-	0x0000d67f, 0x0000d693, 0x0000d6da, 0x0000d746,
+	0x0000cffb, 0x0000d03b, 0x0000d055, 0x0000d077,
+	0x0000d092, 0x0000d0c3, 0x0000d129, 0x0000d143,
+	0x0000d192, 0x0000d1d9, 0x0000d24a, 0x0000d286,
+	0x0000d2a7, 0x0000d2d0, 0x0000d312, 0x0000d33b,
+	0x0000d383, 0x0000d39e, 0x0000d3ad, 0x0000d3c5,
+	0x0000d3e2, 0x0000d41c, 0x0000d5b1, 0x0000d5bb,
+	0x0000d5cc, 0x0000d5f2, 0x0000d619, 0x0000d638,
+	0x0000d651, 0x0000d669, 0x0000d68c, 0x0000d6c2,
 	// Entry 4E0 - 4FF
-	0x0000d777, 0x0000d7a3, 0x0000d816, 0x0000d864,
-	0x0000d876, 0x0000d9ab, 0x0000d9b7, 0x0000d9ca,
-	0x0000d9de, 0x0000d9f4, 0x0000da0a, 0x0000da22,
-	0x0000da2c, 0x0000da31, 0x0000da51, 0x0000da6c,
-	0x0000da9a, 0x0000daa7, 0x0000dab5, 0x0000dac9,
-	0x0000daf2, 0x0000db54, 0x0000dbc6, 0x0000dc36,
-	0x0000dc91, 0x0000dcee, 0x0000dd03, 0x0000dd0a,
-	0x0000dd20, 0x0000dd39, 0x0000dd41, 0x0000dd4b,
+	0x0000d6d6, 0x0000d71d, 0x0000d789, 0x0000d7ba,
+	0x0000d7e6, 0x0000d859, 0x0000d8a7, 0x0000d8b9,
+	0x0000d9ee, 0x0000d9fa, 0x0000da0d, 0x0000da21,
+	0x0000da37, 0x0000da4d, 0x0000da65, 0x0000da6f,
+	0x0000da74, 0x0000da94, 0x0000daaf, 0x0000dadd,
+	0x0000daea, 0x0000daf8, 0x0000db0c, 0x0000db35,
+	0x0000db97, 0x0000dc09, 0x0000dc79, 0x0000dcd4,
+	0x0000dd31, 0x0000dd46, 0x0000dd4d, 0x0000dd63,
 	// Entry 500 - 51F
-	0x0000dd7b, 0x0000dd7f, 0x0000dd93, 0x0000ddbe,
-	0x0000ddca, 0x0000de3b, 0x0000de56, 0x0000de60,
-	0x0000de82, 0x0000de92, 0x0000de9b, 0x0000debc,
-	0x0000decb, 0x0000ded8, 0x0000dee6, 0x0000df52,
-	0x0000df78, 0x0000df7e, 0x0000df83, 0x0000df9e,
-	0x0000dfb0, 0x0000dfcc, 0x0000dfe9, 0x0000e013,
-	0x0000e097, 0x0000e0f6, 0x0000e134, 0x0000e179,
-	0x0000e1b4, 0x0000e1b8, 0x0000e1e2, 0x0000e1e9,
+	0x0000dd7c, 0x0000dd84, 0x0000dd8e, 0x0000ddbe,
+	0x0000ddc2, 0x0000ddd6, 0x0000de01, 0x0000de0d,
+	0x0000de7e, 0x0000de99, 0x0000dea3, 0x0000dec5,
+	0x0000ded5, 0x0000dede, 0x0000deff, 0x0000df0e,
+	0x0000df1b, 0x0000df29, 0x0000df95, 0x0000dfbb,
+	0x0000dfc1, 0x0000dfc6, 0x0000dfe1, 0x0000dff3,
+	0x0000e00f, 0x0000e02c, 0x0000e056, 0x0000e0da,
+	0x0000e139, 0x0000e177, 0x0000e1bc, 0x0000e1f7,
 	// Entry 520 - 53F
-	0x0000e22b, 0x0000e25e, 0x0000e2bc, 0x0000e2d3,
-	0x0000e2e9, 0x0000e301, 0x0000e332, 0x0000e34f,
-	0x0000e371, 0x0000e390, 0x0000e3ab, 0x0000e3d7,
-	0x0000e3e1, 0x0000e3f3, 0x0000e3ff, 0x0000e407,
-	0x0000e40f, 0x0000e431, 0x0000e468, 0x0000e4e2,
-	0x0000e515, 0x0000e523, 0x0000e589, 0x0000e5b6,
-	0x0000e633, 0x0000e66b, 0x0000e6e9, 0x0000e77b,
-	0x0000e817, 0x0000e877, 0x0000e8c0, 0x0000e95e,
+	0x0000e1fb, 0x0000e225, 0x0000e22c, 0x0000e26e,
+	0x0000e2a1, 0x0000e2ff, 0x0000e316, 0x0000e32c,
+	0x0000e344, 0x0000e375, 0x0000e392, 0x0000e3b4,
+	0x0000e3d3, 0x0000e3ee, 0x0000e41a, 0x0000e424,
+	0x0000e436, 0x0000e442, 0x0000e44a, 0x0000e452,
+	0x0000e474, 0x0000e4ab, 0x0000e525, 0x0000e558,
+	0x0000e566, 0x0000e5cc, 0x0000e5f9, 0x0000e676,
+	0x0000e6ae, 0x0000e72c, 0x0000e7be, 0x0000e85a,
 	// Entry 540 - 55F
-	0x0000e9ac, 0x0000ea29, 0x0000ea42, 0x0000ea71,
-	0x0000eaa7, 0x0000ead0, 0x0000eaf7, 0x0000eb20,
-	0x0000eb56, 0x0000eb7b, 0x0000eba8, 0x0000ebd0,
-	0x0000ebe6, 0x0000ec35, 0x0000ec82, 0x0000ece6,
-	0x0000ecfe, 0x0000ed68, 0x0000edf9, 0x0000ee4f,
-	0x0000eed7, 0x0000ef30, 0x0000ef7c, 0x0000efae,
-	0x0000f018, 0x0000f038, 0x0000f07f, 0x0000f0cb,
-	0x0000f0f9, 0x0000f120, 0x0000f14a, 0x0000f196,
+	0x0000e8ba, 0x0000e903, 0x0000e9a1, 0x0000e9ef,
+	0x0000ea6c, 0x0000ea85, 0x0000eab4, 0x0000eaea,
+	0x0000eb13, 0x0000eb3a, 0x0000eb63, 0x0000eb99,
+	0x0000ebbe, 0x0000ebeb, 0x0000ec13, 0x0000ec29,
+	0x0000ec78, 0x0000ecc5, 0x0000ed29, 0x0000ed41,
+	0x0000ed5c, 0x0000edc6, 0x0000ee57, 0x0000eead,
+	0x0000ef35, 0x0000ef8e, 0x0000efda, 0x0000f00c,
+	0x0000f076, 0x0000f096, 0x0000f0dd, 0x0000f129,
 	// Entry 560 - 57F
-	0x0000f1bf, 0x0000f1da, 0x0000f207, 0x0000f241,
-	0x0000f288, 0x0000f2c6, 0x0000f2d8, 0x0000f304,
-	0x0000f330, 0x0000f368, 0x0000f37e, 0x0000f3b4,
-	0x0000f3f2, 0x0000f418, 0x0000f431, 0x0000f458,
-	0x0000f47e, 0x0000f4ac, 0x0000f4d4, 0x0000f503,
-	0x0000f530, 0x0000f55b, 0x0000f585, 0x0000f5b2,
-	0x0000f5d8, 0x0000f5f9, 0x0000f623, 0x0000f63a,
-	0x0000f66b, 0x0000f684, 0x0000f6bd, 0x0000f6fb,
+	0x0000f157, 0x0000f17e, 0x0000f1a8, 0x0000f1f4,
+	0x0000f21d, 0x0000f238, 0x0000f265, 0x0000f29f,
+	0x0000f2e6, 0x0000f324, 0x0000f336, 0x0000f362,
+	0x0000f38e, 0x0000f3c6, 0x0000f3dc, 0x0000f412,
+	0x0000f450, 0x0000f476, 0x0000f48f, 0x0000f4b6,
+	0x0000f4dc, 0x0000f50a, 0x0000f532, 0x0000f561,
+	0x0000f58e, 0x0000f5b9, 0x0000f5e3, 0x0000f610,
+	0x0000f636, 0x0000f657, 0x0000f681, 0x0000f698,
 	// Entry 580 - 59F
-	0x0000f734, 0x0000f763, 0x0000f793, 0x0000f7c4,
-	0x0000f7fd, 0x0000f838, 0x0000f86e, 0x0000f892,
-	0x0000f8d7, 0x0000f8f7, 0x0000f937, 0x0000f96a,
-	0x0000f98d, 0x0000f9c3, 0x0000f9ec, 0x0000fa11,
-	0x0000fa44, 0x0000fa67, 0x0000faaa, 0x0000fad8,
-	0x0000faf0, 0x0000fb22, 0x0000fb7c, 0x0000fbc7,
-	0x0000fc20, 0x0000fc39, 0x0000fc61, 0x0000fc81,
-	0x0000fcb4, 0x0000fcd9, 0x0000fcf9, 0x0000fd16,
+	0x0000f6c9, 0x0000f6e2, 0x0000f71b, 0x0000f759,
+	0x0000f792, 0x0000f7c1, 0x0000f7f1, 0x0000f822,
+	0x0000f85b, 0x0000f896, 0x0000f8cc, 0x0000f8f0,
+	0x0000f935, 0x0000f955, 0x0000f995, 0x0000f9c8,
+	0x0000f9eb, 0x0000fa21, 0x0000fa4a, 0x0000fa6f,
+	0x0000faa2, 0x0000fac5, 0x0000fb08, 0x0000fb36,
+	0x0000fb4e, 0x0000fb80, 0x0000fbda, 0x0000fc25,
+	0x0000fc7e, 0x0000fc97, 0x0000fcbf, 0x0000fcdf,
 	// Entry 5A0 - 5BF
-	0x0000fd46, 0x0000fd6d, 0x0000fdde, 0x0000fdf9,
-	0x0000fe1a, 0x0000fe46, 0x0000fe6f, 0x0000fe9b,
-	0x0000fedb, 0x0000ff2c, 0x0000ffd2, 0x00010001,
-	0x0001002a, 0x00010067, 0x0001006f, 0x00010082,
-	0x00010092, 0x0001009e, 0x000100b0, 0x000100b7,
-	0x000100be, 0x000100c4, 0x000100ce, 0x000100e0,
-	0x000100e6, 0x000100f4, 0x000100fc, 0x0001010d,
-	0x00010121, 0x00010128, 0x0001012e, 0x00010135,
+	0x0000fd12, 0x0000fd37, 0x0000fd57, 0x0000fd74,
+	0x0000fda4, 0x0000fdcb, 0x0000fe3c, 0x0000fe57,
+	0x0000fe78, 0x0000fea4, 0x0000fecd, 0x0000fef9,
+	0x0000ff39, 0x0000ff8a, 0x00010030, 0x0001005f,
+	0x00010088, 0x000100c5, 0x000100cd, 0x000100e0,
+	0x000100f0, 0x000100fc, 0x0001010e, 0x00010115,
+	0x0001011c, 0x00010122, 0x0001012c, 0x0001013e,
+	0x00010144, 0x00010152, 0x0001015a, 0x0001016b,
 	// Entry 5C0 - 5DF
-	0x00010140, 0x00010149, 0x00010151, 0x00010160,
-	0x00010168, 0x00010177, 0x00010183, 0x0001018d,
-	0x00010195, 0x0001019f, 0x000101b1, 0x000101c1,
-	0x000101c9, 0x000101cf, 0x000101d3, 0x000101e3,
-	0x000101f7, 0x00010208, 0x00010215, 0x0001021d,
-	0x00010227, 0x00010231, 0x0001024b, 0x00010255,
-	0x00010269, 0x00010283, 0x0001028c, 0x000102a3,
-	0x000102c0, 0x000102cd, 0x000102d0, 0x000102d3,
+	0x0001017f, 0x00010186, 0x0001018c, 0x00010193,
+	0x0001019e, 0x000101a7, 0x000101af, 0x000101be,
+	0x000101c6, 0x000101d5, 0x000101e1, 0x000101eb,
+	0x000101f3, 0x000101fd, 0x0001020f, 0x0001021f,
+	0x00010227, 0x0001022d, 0x00010231, 0x00010241,
+	0x00010255, 0x00010266, 0x00010273, 0x0001027b,
+	0x00010285, 0x0001028f, 0x000102a9, 0x000102b3,
+	0x000102c7, 0x000102e1, 0x000102ea, 0x00010301,
 	// Entry 5E0 - 5FF
-	0x000102db, 0x000102e7, 0x000102fa, 0x00010308,
-	0x00010313, 0x0001031c, 0x00010325, 0x0001032e,
-	0x0001033f, 0x0001034e, 0x00010356, 0x00010365,
-	0x00010377, 0x00010388, 0x00010395, 0x000103a2,
-	0x000103aa, 0x000103b1, 0x000103b7, 0x000103c8,
-	0x000103de, 0x000103ec, 0x00010400, 0x00010409,
-	0x0001041c, 0x00010423, 0x0001042b, 0x0001043c,
-	0x00010453, 0x0001045c, 0x00010481, 0x000104af,
+	0x0001031e, 0x0001032b, 0x0001032e, 0x00010331,
+	0x00010339, 0x00010345, 0x00010358, 0x00010366,
+	0x00010371, 0x0001037a, 0x00010383, 0x0001038c,
+	0x0001039d, 0x000103ac, 0x000103b4, 0x000103c3,
+	0x000103d5, 0x000103e6, 0x000103f3, 0x00010400,
+	0x00010408, 0x0001040f, 0x00010415, 0x00010426,
+	0x0001043c, 0x0001044a, 0x0001045e, 0x00010467,
+	0x0001047a, 0x00010481, 0x00010489, 0x0001049a,
 	// Entry 600 - 61F
-	0x000104c9, 0x000104ec, 0x0001050c, 0x00010533,
-	0x00010568, 0x0001059d, 0x000105ca, 0x000105f7,
-	0x0001061e, 0x0001063a, 0x00010667, 0x000106a9,
-	0x000106b0, 0x000106c9, 0x00010707, 0x00010719,
-	0x0001074a, 0x0001078e, 0x000107e1, 0x00010808,
-	0x00010825, 0x0001086e, 0x000108d6, 0x000108f4,
-	0x00010914, 0x0001092e, 0x0001093f, 0x0001099c,
-	0x000109dd, 0x00010a1b, 0x00010a2c, 0x00010a6c,
+	0x000104b1, 0x000104ba, 0x000104df, 0x0001050d,
+	0x00010527, 0x0001054a, 0x0001056a, 0x00010591,
+	0x000105c6, 0x000105fb, 0x00010628, 0x00010655,
+	0x0001067c, 0x00010698, 0x000106c5, 0x00010707,
+	0x0001070e, 0x00010727, 0x00010765, 0x00010777,
+	0x000107a8, 0x000107ec, 0x0001083f, 0x00010866,
+	0x00010883, 0x000108cc, 0x00010934, 0x00010952,
+	0x00010972, 0x0001098c, 0x0001099d, 0x000109fa,
 	// Entry 620 - 63F
-	0x00010a7f, 0x00010aa9, 0x00010ad5, 0x00010b01,
-	0x00010b4c, 0x00010b6a, 0x00010ba4, 0x00010c07,
-	0x00010c28, 0x00010c46, 0x00010caf, 0x00010cda,
-	0x00010d26, 0x00010d3e, 0x00010d57, 0x00010d94,
-	0x00010dcd, 0x00010de9, 0x00010e17, 0x00010e53,
-	0x00010e84, 0x00010e9b, 0x00010eb1, 0x00010ed4,
-	0x00010eec, 0x00010f34, 0x00010f5e, 0x00010f98,
-	0x00010ff4, 0x0001102c, 0x00011079, 0x000110af,
+	0x00010a3b, 0x00010a79, 0x00010a8a, 0x00010aca,
+	0x00010add, 0x00010b07, 0x00010b33, 0x00010b5f,
+	0x00010baa, 0x00010bc8, 0x00010c02, 0x00010c65,
+	0x00010c86, 0x00010ca4, 0x00010d0d, 0x00010d38,
+	0x00010d84, 0x00010d9c, 0x00010db5, 0x00010df2,
+	0x00010e2b, 0x00010e47, 0x00010e75, 0x00010eb1,
+	0x00010ee2, 0x00010ef9, 0x00010f0f, 0x00010f32,
+	0x00010f4a, 0x00010f92, 0x00010fbc, 0x00010ff6,
 	// Entry 640 - 65F
-	0x000110bf, 0x000110d2, 0x000110d6, 0x000110e4,
-	0x000110f1, 0x00011108, 0x00011120, 0x00011147,
-	0x00011175, 0x000111e3, 0x000111f2, 0x000111f5,
-	0x0001122e, 0x00011260, 0x00011284,
-} // Size: 6484 bytes
+	0x00011052, 0x0001108a, 0x000110d7, 0x0001110d,
+	0x0001111d, 0x00011130, 0x00011134, 0x00011142,
+	0x0001114f, 0x00011166, 0x0001117e, 0x000111a5,
+	0x000111d3, 0x00011241, 0x00011250, 0x00011253,
+	0x0001128c, 0x000112be, 0x000112e2,
+} // Size: 6500 bytes
 
-const frData string = "" + // Size: 70276 bytes
+const frData string = "" + // Size: 70370 bytes
 	"\x02Changer la phrase secrète\x02Définir la phrase secrète\x02Après chaq" +
 	"ue redémarrage, l'application reste verrouillée jusqu'à ce que quelqu'un" +
 	" saisisse la phrase secrète à l'adresse %[1]s. Sans la phrase secrète, t" +
@@ -5542,764 +5552,765 @@ const frData string = "" + // Size: 70276 bytes
 	"quer «%[1]s» ? Son client MCP perdra immédiatement l'accès.\x02Identifia" +
 	"nts MCP\x02Créer un Space\x02Rechercher des Spaces\x02Paramètres\x02Facu" +
 	"ltatif\x02Obligatoire\x02Se connecter avec un Passkey\x02Sauvegarde et s" +
-	"uppression\x02Organisation\x02Suppression définitive\x02Autorisé\x02Les " +
-	"utilisateurs peuvent supprimer définitivement les fichiers de la Corbeil" +
-	"le de leurs Spaces.\x02Désactiver la suppression définitive\x02Non autor" +
-	"isé\x02Les fichiers supprimés restent dans la Corbeille et peuvent toujo" +
-	"urs être restaurés.\x02Activer la suppression définitive\x02Activer la s" +
-	"uppression définitive ? Tous les utilisateurs pourront alors supprimer d" +
-	"éfinitivement les fichiers de la Corbeille de leurs Spaces.\x02Corbeill" +
-	"e\x02Abonnement\x02Plan\x02Exiger un Passkey\x02Ne plus exiger de Passke" +
-	"y\x02Authentification unique (SSO)\x02OpenID Connect\x02URI de redirecti" +
-	"on\x02Non configuré\x02Configurer le SSO\x02Issuer\x02Page de connexion" +
-	"\x02Les utilisateurs peuvent utiliser un mot de passe jusqu'à leur premi" +
-	"ère connexion avec le SSO. Les propriétaires peuvent toujours en utilis" +
-	"er un.\x02Tester la connexion\x02Les utilisateurs peuvent se connecter a" +
-	"vec le SSO une fois que vous avez testé la connexion avec succès.\x02Le " +
-	"SSO reste exigé. Seuls les propriétaires peuvent se connecter tant que v" +
-	"ous n'avez pas testé la connexion avec succès.\x02Tester la connexion" +
-	"\x02Exiger le SSO\x02Enregistrez d'abord un Passkey pour votre compte. V" +
-	"ous en aurez besoin pour vous connecter si le fournisseur d'identité tom" +
-	"be en panne.\x02Nouveaux utilisateurs\x02Créés par les propriétaires\x02" +
-	"Vous pouvez faire créer les utilisateurs automatiquement lorsqu'ils se c" +
-	"onnectent avec le SSO pour la première fois.\x02Vous pouvez faire créer " +
-	"les utilisateurs automatiquement lorsqu'ils se connectent avec le SSO po" +
-	"ur la première fois. Chaque utilisateur compte dans le prix de votre pla" +
-	"n.\x02Créer les utilisateurs automatiquement\x02Créés automatiquement" +
-	"\x02Les utilisateurs avec le domaine e-mail %[1]s sont créés lorsqu'ils " +
-	"se connectent avec le SSO pour la première fois sur la page de connexion" +
-	" de votre organisation. Vous recevez un e-mail et leur attribuez des Spa" +
-	"ces. Les utilisateurs supprimés ne sont pas recréés.\x02Désactiver\x02Ut" +
-	"ilisateurs qui partent\x02Supprimez-les aussi dans SimpleDMS\x02Désactiv" +
-	"er un utilisateur chez le fournisseur d'identité ne le supprime pas ici." +
-	" Tant que vous ne l'avez pas supprimé, il peut rester connecté pendant 1" +
-	" heure au maximum, ou 12 heures si le fournisseur d'identité n'est pas j" +
-	"oignable. Ses identifiants MCP et WebDAV fonctionnent pendant %[1]d jour" +
-	"s au maximum. Les propriétaires, et les utilisateurs qui peuvent encore " +
-	"utiliser un mot de passe, gardent l'accès jusqu'à ce que vous les suppri" +
-	"miez.\x02Gérer les utilisateurs\x02Non testé\x02Rendre le SSO facultatif" +
-	"\x02Supprimer l'organisation\x02Supprimer l'organisation «%[1]s» ? Tous " +
-	"ses Spaces et fichiers seront perdus et tous les comptes qui lui apparti" +
-	"ennent seront supprimés globalement. Téléchargez d'abord une sauvegarde " +
-	"si vous avez encore besoin des fichiers.\x02Télécharger la sauvegarde" +
-	"\x02Utilisation\x02Stockage restant\x02Les téléversements ne sont pas po" +
-	"ssibles. Demandez plus de stockage à un propriétaire de l'organisation." +
-	"\x02Les téléversements ne sont pas possibles. Supprimez définitivement d" +
-	"es fichiers ou changez de plan.\x02Stockage\x02Stockage utilisé\x02Quota" +
-	" de stockage\x02Renommer l'organisation\x02Organisation renommée en «%[1" +
-	"]s».\x02Identifiant MCP révoqué.\x02Vous n’êtes pas autorisé à révoquer " +
-	"ces identifiants.\x02Identifiants WebDAV révoqués.\x02Connexion SSO\x02L" +
-	"e SSO nécessite une origine publique. Demandez à votre administrateur de" +
-	" définir SIMPLEDMS_PUBLIC_ORIGIN.\x02Pour configurer le SSO ou modifier " +
-	"l’émetteur ou l’identifiant client, demandez à votre administrateur de d" +
-	"éfinir SIMPLEDMS_SSO_LICENSE avec une clé de licence valide.\x02%[1]s" +
-	"\x02Veuillez saisir une URL d'issuer valide commençant par https://.\x02" +
-	"La connexion SSO de l'organisation «%[1]s» a été enregistrée par %[2]s. " +
-	"Le fournisseur d'identité est %[3]s.\x02Connexion SSO enregistrée.\x02Le" +
-	"s fichiers peuvent maintenant être supprimés définitivement.\x02Les fich" +
-	"iers ne peuvent plus être supprimés définitivement.\x02Saisissez des dom" +
-	"aines e-mail comme example.com, séparés par des virgules.\x02Les utilisa" +
-	"teurs ne sont plus créés automatiquement.\x02Les utilisateurs sont désor" +
-	"mais créés lors de leur première connexion SSO.\x02Vous devez être admin" +
-	"istrateur pour accéder aux paramètres système.\x02Paramètres système\x02" +
-	"Vous devez être administrateur pour accéder à l’état du système.\x02État" +
-	" du système\x02Vérifier à nouveau\x02Confirmer\x02Exiger le SSO pour cet" +
-	"te organisation ? Les utilisateurs ne pourront plus se connecter avec un" +
-	" mot de passe et les autres Sessions sans SSO seront déconnectées. Les i" +
-	"dentifiants MCP et WebDAV des utilisateurs qui ne se sont pas connectés " +
-	"avec le SSO au cours des %[1]d derniers jours cesseront de fonctionner j" +
-	"usqu'à ce qu'ils le fassent. Les propriétaires pourront toujours utilise" +
-	"r un Passkey et conserveront leurs identifiants.\x02Rendre le SSO facult" +
-	"atif pour cette organisation ? Les utilisateurs qui ne se sont jamais co" +
-	"nnectés avec le SSO pourront à nouveau utiliser un mot de passe.\x02Veui" +
-	"llez d'abord tester la connexion SSO.\x02Veuillez d'abord enregistrer un" +
-	" Passkey pour votre compte. Vous en aurez besoin pour vous connecter si " +
-	"le fournisseur d'identité est en panne.\x02Le SSO est maintenant faculta" +
-	"tif pour l'organisation «%[1]s». La modification a été effectuée par %[2" +
-	"]s.\x02Le SSO est maintenant obligatoire pour l'organisation «%[1]s». La" +
-	" modification a été effectuée par %[2]s.\x02Le SSO est maintenant obliga" +
-	"toire. Les autres Sessions sans SSO ont été déconnectées.\x02Le SSO est " +
-	"maintenant facultatif.\x02Passkey obligatoire\x02Exiger un Passkey dans " +
-	"cette organisation ? Les membres auront besoin d'un Passkey pour continu" +
-	"er, et les autres Sessions sans SSO seront déconnectées.\x02Ne plus exig" +
-	"er de Passkey dans cette organisation ? Les membres pourront à nouveau u" +
-	"tiliser un mot de passe si cela est autorisé.\x02Vous devez être connect" +
-	"é pour gérer les organisations.\x02Organisation introuvable.\x02Seuls l" +
-	"es propriétaires peuvent modifier l'obligation d'utiliser un Passkey." +
-	"\x02Veuillez d'abord enregistrer un Passkey pour votre compte.\x02L'orga" +
-	"nisation exige maintenant un Passkey.\x02L'organisation n'exige plus de " +
-	"Passkey.\x02Filtrer les identifiants WebDAV\x02Aucun identifiant WebDAV " +
-	"pour le moment.\x02Créez des identifiants d'appareil pour téléverser ou " +
-	"lire des fichiers via WebDAV.\x02Copier l’URL WebDAV\x02L’URL WebDAV a é" +
-	"té copiée dans le presse-papiers.\x02Impossible de copier l’URL WebDAV." +
-	"\x02Nom d’utilisateur : %[1]s · Créé : %[2]s\x02Nom d’utilisateur : %[1]" +
-	"s · Dernière utilisation : %[2]s\x02Nom d’utilisateur : %[1]s · Révoqué " +
-	": %[2]s\x02Révoquer «%[1]s» ? Son appareil perdra immédiatement l'accès." +
-	"\x02Identifiants WebDAV\x02Ajouter un attribut de champ\x02Attribut ajou" +
-	"té.\x02Supprimer cet attribut ? Les valeurs des fichiers sont conservées" +
-	".\x02Ajouter un attribut de groupe de Tags\x02utilisé dans le nom du fic" +
-	"hier\x02Supprimer le type de document «%[1]s» ?\x02Supprimer le type de " +
-	"document «%[1]s» ? Il sera retiré de tous les fichiers qui l'utilisent (" +
-	"%[2]d). Leurs Tags et les valeurs de leurs champs sont conservés.\x02Att" +
-	"ribut «%[1]s» créé.\x02Aucun autre groupe de Tags disponible.\x02Créer u" +
-	"n type de document\x02Type de document créé.\x02Attribut supprimé.\x02Ty" +
-	"pe de document supprimé.\x02Fermer les détails\x02Types de document\x02I" +
-	"mporter depuis la bibliothèque\x02Modifier l'attribut du champ\x02Attrib" +
-	"ut mis à jour.\x02Modifier l'attribut du Tag\x02Attribut «%[1]s» mis à j" +
-	"our.\x02Types de documents importés.\x02Importer\x02L'importation n'est " +
-	"disponible que pour les Spaces sans types de document, Tags ni champs." +
-	"\x02Aucun type de document de bibliothèque disponible pour le moment." +
-	"\x02Sélectionnez les types de documents à importer :\x02Impossible de co" +
-	"nvertir l'identifiant en entier.\x02Renommer le type de document\x02Type" +
-	" de document renommé en «%[1]s».\x02Les dossiers ne peuvent pas être pré" +
-	"visualisés.\x02L'aperçu de la source originale n'est disponible que pour" +
-	" les fichiers HTML.\x02Aucun nouveau fichier trouvé.\x02Fichiers téléver" +
-	"sés.\x02Déplacer vers une autre Inbox\x02Recharger les métadonnées\x02Su" +
-	"pprimer de l'Inbox\x02Supprimer ce fichier ? Vous pouvez le restaurer de" +
-	"puis la Corbeille.\x02Marquer comme terminé\x02La reconnaissance de text" +
-	"e (OCR) n'est pas possible pour les fichiers de plus de %[1]d MiB. Les s" +
-	"uggestions se basent uniquement sur le nom du fichier.\x02La reconnaissa" +
-	"nce de texte (OCR) n'est pas encore prête, les suggestions se basent uni" +
-	"quement sur le nom de fichier.\x02Sélectionner la destination manuelleme" +
-	"nt\x02Suggestions basées sur le nom de fichier\x02Filtre de source inval" +
-	"ide.\x02Rechercher dans «Inbox»\x02Filtrer par source\x02Le fichier n'es" +
-	"t pas dans l'Inbox.\x02Aucun dossier correspondant.\x02Fichier «%[1]s» m" +
-	"arqué comme terminé.\x02Déplacé vers l’Inbox de «%[1]s».\x02Aucune autre" +
-	" Inbox n'est disponible. Vous devez être membre d'un autre Space, ou son" +
-	" Inbox doit accepter les transferts.\x02Choisir une Inbox\x02Inbox de de" +
-	"stination\x02Vous pouvez choisir d'autres Spaces de cette organisation d" +
-	"ont vous êtes membre ou dont l'Inbox accepte les transferts.\x02Message " +
-	"(facultatif)\x02Votre message sera enregistré comme note avec votre nom." +
-	"\x02Le déplacement efface le type de document, les Tags et les champs. L" +
-	"es versions et les notes sont conservées.\x02Si vous ne pouvez pas ouvri" +
-	"r le Space de destination, vous perdrez l'accès à ce fichier après le dé" +
-	"placement.\x02Attribuer un utilisateur au Space\x02Attribuer\x02Utilisat" +
-	"eur attribué au Space.\x02Aucun Space sélectionné. Veuillez d'abord séle" +
-	"ctionner un Space.\x02Vous n'êtes pas autorisé à attribuer des utilisate" +
-	"urs à des Spaces car vous n'êtes pas le propriétaire.\x02Tous les utilis" +
-	"ateurs de l'organisation sont déjà affectés.\x02Les propriétaires de l'o" +
-	"rganisation peuvent créer des utilisateurs.\x02Utilisateurs\x02Attribuer" +
-	" un utilisateur\x02L'utilisateur est déjà attribué à ce Space.\x02Vous n" +
-	"e pouvez pas vous désattribuer d'un Space.\x02Désattribuer l'utilisateur" +
-	" du Space\x02Désattribuer\x02Vous n'êtes pas autorisé à retirer des util" +
-	"isateurs des Spaces, car vous n'en êtes pas le propriétaire.\x02Utilisat" +
-	"eur désattribué du Space.\x02Retirer «%[1]s» de ce Space ?\x02%[1]s · %[" +
-	"2]s\x02Aucun utilisateur attribué pour le moment.\x02Créer un Tag ou un " +
-	"groupe\x02Supprimer le Tag «%[1]s» ? Il sera retiré de tous les fichiers" +
-	".\x02Supprimer le groupe de Tags «%[1]s» avec tous ses Tags ? Ils seront" +
-	" retirés de tous les fichiers.\x02Attribuer des Tags\x02Déplacer vers le" +
-	" groupe\x02Groupe, %[1]d Tag\x02Groupe, %[1]d Tags\x02Super Tag\x02L'ide" +
-	"ntifiant du groupe de Tags est requis.\x02Le Tag n'est pas un groupe." +
-	"\x02Créer un utilisateur\x02Vous n'êtes pas autorisé à créer des utilisa" +
-	"teurs. Aucune organisation sélectionnée.\x02Vous n'êtes pas autorisé à c" +
-	"réer des utilisateurs car vous n'êtes pas le propriétaire.\x02Utilisateu" +
-	"r créé. Le lien pour se connecter avec le SSO a été envoyé par e-mail. L" +
-	"es propriétaires ont accès à tous les Spaces sans autre configuration." +
-	"\x02Utilisateur créé. Le lien pour se connecter avec le SSO a été envoyé" +
-	" par e-mail. Attribuez maintenant l'utilisateur à un Space.\x02Utilisate" +
-	"ur créé. Le mot de passe a été envoyé par e-mail. Les propriétaires peuv" +
-	"ent accéder à tous les Spaces sans configuration supplémentaire.\x02Util" +
-	"isateur créé. Le mot de passe a été envoyé par e-mail. Attribuez ensuite" +
-	" l'utilisateur à un Space.\x02Vous n'êtes pas autorisé à supprimer des u" +
-	"tilisateurs. Aucune organisation sélectionnée.\x02Vous n'êtes pas autori" +
-	"sé à supprimer des utilisateurs parce que vous n'êtes pas propriétaire." +
-	"\x02Utilisateur retiré de l'organisation et compte supprimé globalement." +
-	"\x02Utilisateur retiré de l'organisation.\x02Modifier l'utilisateur\x02L" +
-	"orsqu'une personne part, supprimez-la aussi ici. La désactiver chez le f" +
-	"ournisseur d'identité ne suffit pas.\x02Réinitialiser le lien SSO\x02Réi" +
-	"nitialiser le lien SSO de cet utilisateur ? Il sera déconnecté, puis de " +
-	"nouveau lié au moyen de son adresse e-mail lors de la prochaine connexio" +
-	"n SSO. Si le SSO n'est pas exigé, son mot de passe et ses identifiants f" +
-	"onctionneront d'ici là.\x02Utilisateur introuvable.\x02Cet utilisateur n" +
-	"'a pas de lien SSO.\x02Lien SSO réinitialisé. L'utilisateur sera à nouve" +
-	"au lié lors de la prochaine connexion SSO.\x02Retirer «%[1]s» de l'organ" +
-	"isation ?\x02Retirer «%[1]s» de l'organisation et supprimer son compte g" +
-	"lobalement ?\x02Compte d'une autre organisation\x02Téléversement des fic" +
-	"hiers, veuillez patienter un moment.\x02Vous pourrez sélectionner un Spa" +
-	"ce une fois le téléversement terminé. Si rien ne se passe, ouvrez à nouv" +
-	"eau les fichiers.\x02Les fichiers ne sont plus disponibles.\x02Les fichi" +
-	"ers sont conservés pendant %[1]d minutes, le temps que vous sélectionnie" +
-	"z un Space. Veuillez les ouvrir ou les partager à nouveau.\x02Créez un S" +
-	"pace ou demandez à un propriétaire de votre organisation de vous en attr" +
-	"ibuer un. Ouvrez ou partagez ensuite à nouveau les fichiers.\x02Sélectio" +
-	"nnez un Space dans les %[1]d minutes.\x02Sélectionner un Space\x02Le tra" +
-	"itement des fichiers partagés a échoué.\x02Fichiers téléversés, veuillez" +
-	" sélectionner un Space.\x02Vous pouvez partager au maximum %[1]d fichier" +
-	"s à la fois.\x02Les fichiers dépassent %[1]s au total.\x02Corps du télév" +
-	"ersement mal formé.\x02Fichier téléversé, veuillez sélectionner un Space" +
-	".\x02Identifiant d'autorisation OpenCloud invalide.\x02Lien public OpenC" +
-	"loud invalide.\x02Importer un fichier depuis une URL\x02Un fichier parta" +
-	"gé depuis OpenCloud est prêt à être importé.\x02Télécharger et continuer" +
-	"\x02Importer un fichier\x02Créer un champ\x02Champ «%[1]s» créé.\x02Cham" +
-	"p supprimé.\x02Modifier le champ\x02Champ mis à jour.\x02Supprimer le ch" +
-	"amp «%[1]s» ?\x02Supprimer le champ «%[1]s» ? Sa valeur sera retirée de " +
-	"tous les fichiers qui l'utilisent (%[2]d). Cette action est irréversible" +
-	".\x02Space «%[1]s» créé.\x02Space introuvable.\x02Space supprimé.\x02Mod" +
-	"ifier le Space\x02Privé\x02Par défaut\x02Un propriétaire de votre organi" +
-	"sation doit vous attribuer un Space.\x02Spaces\x02%[1]s (%[2]s)\x02actif" +
-	"\x02Créez votre premier Space\x02Un Space regroupe les documents d'un do" +
-	"maine, par exemple votre entreprise, un service ou vos documents privés." +
-	" Choisissez un nom proposé ou saisissez le vôtre.\x02Supprimer le Space " +
-	"«%[1]s» ? Ses documents ne seront plus accessibles.\x02La page demandée" +
-	" n'a pas pu être chargée.\x02«%[1]s» attribué.\x02Créer et attribuer un " +
-	"Tag\x02Groupe de Tags «%[1]s» créé.\x02«%[1]s» créé et attribué.\x02Tag " +
-	"«%[1]s» créé.\x02«%[1]s» supprimé.\x02Groupe, %[1]d Tags, %[2]d sélecti" +
-	"onné(s)\x02Groupe, %[1]d Tag, %[2]d sélectionné(s)\x02Composé de %[1]s" +
-	"\x02Afficher les Tags attribués\x02Créer un groupe\x02Tags de «%[1]s»" +
-	"\x02Modifier le Tag\x02«%[1]s» mis à jour.\x02Mise en page non prise en " +
-	"charge.\x02Modifier les Tags attribués\x02Groupe «%[1]s»\x02Déplacer le " +
-	"Tag vers le groupe\x02Retiré du groupe.\x02Déplacé vers le groupe «%[1]s" +
-	"».\x02Retirer du groupe\x02Supprimer complètement le Tag «%[1]s» ? Il s" +
-	"era retiré de tous les fichiers, pas seulement de celui-ci.\x02«%[1]s» d" +
-	"ésattribué.\x02«%[1]s» supprimé définitivement.\x02Supprimer définitive" +
-	"ment «%[1]s» ? Toutes ses versions, ses Tags, les valeurs de ses champs " +
-	"et ses notes seront également supprimés. Cette action est irréversible." +
-	"\x02Corbeille vidée.\x02Modifié le\x02Aucun Tag attribué.\x02Les dossier" +
-	"s ne peuvent pas être restaurés.\x02Le fichier n'est pas supprimé.\x02Le" +
-	" dossier parent d'origine est manquant. Restauré dans l'Inbox.\x02«%[1]s" +
-	"» restauré dans l'Inbox.\x02«%[1]s» restauré.\x02«%[1]s» restauré dans " +
-	"«%[2]s».\x02Restaurer\x02Supprimer définitivement\x02Votre organisation" +
-	" ne permet pas de supprimer définitivement des fichiers.\x02Le fichier n" +
-	"'est plus dans la Corbeille.\x02La Corbeille est vide.\x02Supprimé : %[1" +
-	"]s par %[2]s\x02Vider la Corbeille\x02Supprimer définitivement tous les " +
-	"fichiers de la Corbeille de ce Space (%[1]d) ? Cette action est irrévers" +
-	"ible.\x02L'aperçu de fichier n'est pas disponible pour les dossiers.\x02" +
-	"Téléversement web\x02Ouvrir avec\x02Import URL\x02WebDAV\x02Extraction s" +
-	"ystème\x02«%[1]s» est obligatoire.\x02Veuillez saisir une adresse e-mail" +
-	" valide.\x02«%[1]s» doit être d'au moins %[2]s.\x02«%[1]s» peut comporte" +
-	"r au maximum %[2]s caractères.\x02«%[1]s» ne doit pas dépasser %[2]s." +
-	"\x02«%[1]s» n'est pas valide.\x02Le téléversement est trop volumineux." +
-	"\x02Impossible d'analyser le fichier.\x02Le formulaire est trop volumine" +
-	"ux.\x02Impossible d'analyser le formulaire.\x02Impossible de décoder le " +
-	"formulaire.\x02Impossible de valider le formulaire.\x02Impossible d'anal" +
-	"yser l'URL actuelle.\x02Impossible de décoder la requête URL.\x02Seuls l" +
-	"es propriétaires de l'organisation peuvent gérer les Spaces, les utilisa" +
-	"teurs et les paramètres.\x02Impossible, le fichier dépasse %[1]d MiB\x02" +
-	"Échec\x02En attente\x02Vous n'êtes pas autorisé à accéder à cette organ" +
-	"isation.\x02Vous n'êtes pas autorisé à accéder à ce Space.\x02Contexte d" +
-	"u Space introuvable.\x02Impossible de vérifier l'accès.\x02Base de donné" +
-	"es de l'organisation introuvable.\x02Impossible de démarrer la transacti" +
-	"on.\x02Impossible d'enregistrer le fichier.\x02Impossible de lire les do" +
-	"nnées.\x02Aucun code de secours n'a été renvoyé.\x02Les codes de secours" +
-	" ont été régénérés.\x02Impossible de régénérer les codes de secours.\x02" +
-	"Fermer la boîte de dialogue\x02Fermer\x02Télécharger «%[1]s»\x02Taille m" +
-	"aximale des fichiers : %[1]s.\x02Suggestion\x02facultatif\x02requis\x02A" +
-	"ctions\x02Pour continuer, confirmez avec votre Passkey.\x02Utiliser plut" +
-	"ôt un code de secours\x02Code de secours\x02Cette organisation est en m" +
-	"ode maintenance. Certaines fonctionnalités peuvent ne pas fonctionner. V" +
-	"euillez contacter votre administrateur.\x02Phrase secrète de l’applicati" +
-	"on\x02Déverrouiller l'application\x02La phrase secrète est requise.\x02P" +
-	"hrase secrète invalide.\x02Une erreur s'est produite. Veuillez réessayer" +
-	".\x02Trop de tentatives de déverrouillage. Veuillez réessayer dans une m" +
-	"inute.\x02Application déverrouillée. Démarrage en cours.\x02Menu princip" +
-	"al\x02Donnez à ce Passkey un nom facultatif pour le reconnaître plus tar" +
-	"d.\x02Après l'enregistrement, de nouveaux codes de secours imprimables s" +
-	"eront affichés une seule fois. Enregistrez-les avant de fermer. Vos code" +
-	"s de secours actuels ne fonctionneront plus.\x02Après l'enregistrement, " +
-	"des codes de secours imprimables seront affichés une seule fois. Enregis" +
-	"trez-les avant de fermer.\x02Après la configuration, la connexion par mo" +
-	"t de passe est désactivée pour ce compte. Utilisez plutôt les Passkeys e" +
-	"t les codes de secours.\x02Nom du Passkey (facultatif)\x02Chargement…" +
-	"\x02Important : ces codes de secours ne sont affichés qu'une seule fois." +
-	" Enregistrez-les, imprimez-les ou téléchargez-les maintenant avant de fe" +
-	"rmer cette fenêtre.\x02Si vous perdez ces codes et votre Passkey, la réc" +
-	"upération du compte pourrait ne plus être possible.\x02Codes de secours " +
-	"SimpleDMS\x02Généré\x02Gardez ces codes de secours dans un endroit sûr." +
-	"\x02Ces codes ne sont affichés qu’une seule fois.\x02Codes\x02La boîte d" +
-	"e dialogue d’impression est ouverte.\x02Les codes de secours ont été cop" +
-	"iés dans le presse-papiers.\x02Les codes de secours n'ont pas pu être co" +
-	"piés automatiquement.\x02Les codes de secours ont été téléchargés.\x02Im" +
-	"primer les codes\x02Copier les codes\x02Accepter la facturation sur fact" +
-	"ure\x02Accepter les transferts vers l’Inbox\x02Onglet actif\x02M'ajouter" +
-	" comme propriétaire du Space\x02Ajouter à l'Inbox\x02Administrateur\x02A" +
-	"utriche\x02Belgique\x02Texte\x02Colonne intégrée\x02Bulgarie\x02Lire les" +
-	" fichiers\x02Lire l’Inbox\x02Téléverser vers l’Inbox\x02Checkbox\x02Nett" +
-	"oyage en attente\x02Secret client\x02Confirmer la nouvelle phrase secrèt" +
-	"e\x02Confirmer le mot de passe\x02Confirmer l'avertissement\x02Destinati" +
-	"on créée\x02Valeurs d’état des identifiants\x02Croatie\x02Mot de passe a" +
-	"ctuel ou temporaire\x02Phrase secrète actuelle\x02Chypre\x02République t" +
-	"chèque\x02Supprimer l'archive après décompression\x02Danemark\x02Descrip" +
-	"tion\x02Destination\x02E-mail\x02Domaines e-mail\x02Anglais\x02Estonie" +
-	"\x02Champ\x02Fichier\x02Type de fichier\x02Finlande\x02Prénom\x02Nom du " +
-	"dossier\x02France\x02Français\x02Allemand\x02Allemagne\x02Grèce\x02Group" +
-	"e\x02Hongrie\x02Islande\x02Irlande\x02Est du Markdown\x02Utiliser la val" +
-	"eur dans le nom du fichier\x02Est illimité\x02Italien\x02Italie\x02Libel" +
-	"lé\x02Langue\x02Nom\x02Lettonie\x02Disposition\x02Clés de modèles de bib" +
-	"liothèque\x02Liechtenstein\x02Lituanie\x02Local\x02Luxembourg\x02MCP\x02" +
-	"Malte\x02Taille max du téléversement MiB\x02Message\x02Argent\x02Pays-Ba" +
-	"s\x02Nouveau nom de dossier\x02Nouveau nom\x02Nouvelle phrase secrète" +
-	"\x02Nouveau mot de passe\x02Norvège\x02Nombre\x02Attribués uniquement" +
-	"\x02Opération\x02Opérateur\x02Autre\x02Propriétaire\x02Ouvrir avec\x02Mo" +
-	"t de passe\x02Pologne\x02Portugal\x02Onglet d’aperçu\x02Pro\x02En cours " +
-	"de traitement\x02URL push\x02Prêt\x02Rôle\x02Roumanie\x02S 3\x02Requête " +
-	"de recherche\x02Longueur du secret\x02Afficher l’historique\x02Afficher " +
-	"les Tags\x02Simple\x02Slovaquie\x02Slovénie\x02Espagne\x02S'abonner à la" +
-	" newsletter\x02Super\x02Supporter\x02Suède\x02Suisse\x02Tag\x02Clés de m" +
-	"odèle\x02Session temporaire\x02Texte\x02Essai\x02URL\x02Import URL\x02Un" +
-	"ité\x02Inconnu\x02Jeton de téléversement\x02Téléversement en cours\x02Ut" +
-	"ilisateur\x02Valeur\x02Valeur de fin\x02Valeur de début\x02Numéro de ver" +
-	"sion\x02Mode d'affichage\x02WebDAV\x02Interface web\x02Champs\x02Tailles" +
-	"\x02S'inscrire\x02Inscription\x02Essai gratuit de 30 jours, sans carte d" +
-	"e crédit requise.\x02Nom de l'organisation\x02Personnel\x02Pays\x02Accep" +
-	"ter les conditions d'utilisation\x02Accepter la politique de confidentia" +
-	"lité\x02Inscription réussie, veuillez vérifier vos e-mails pour votre mo" +
-	"t de passe.\x02Veuillez accepter les conditions d'utilisation et la poli" +
-	"tique de confidentialité.\x02Pour une inscription hors de Suisse, veuill" +
-	"ez indiquer le nom d'une organisation. Les particuliers ne peuvent s'ins" +
-	"crire que depuis la Suisse.\x02Trop de tentatives d'inscription. Veuille" +
-	"z réessayer dans une heure.\x02L'inscription est désactivée.\x02L'inscri" +
-	"ption est temporairement indisponible.\x02Organisation supprimée.\x02%[1" +
-	"]s (%[2]d)\x02%[1]s, fichier supprimé le %[2]s\x02Une sauvegarde, une vé" +
-	"rification des fichiers ou une suppression définitive de cette organisat" +
-	"ion est en cours. Veuillez réessayer plus tard.\x02Taille réelle %[1]s" +
-	"\x02Toutes les organisations\x02Un propriétaire doit supprimer la connex" +
-	"ion SSO avant que vous puissiez rétablir la période d’essai pour cette o" +
-	"rganisation.\x02Une organisation ne peut être supprimée définitivement q" +
-	"ue 30 jours après sa suppression.\x02Un compte avec l'adresse e-mail %[1" +
-	"]s existe déjà.\x02La récupération automatique nécessite un objet tempor" +
-	"aire dans le stockage de cette organisation.\x02Retour aux organisations" +
-	"\x02L'adresse e-mail d'un compte manque dans la sauvegarde.\x02Un conten" +
-	"u de fichier de la sauvegarde ne correspond pas au fichier stocké.\x02Le" +
-	" contenu d'un fichier stocké manque dans la sauvegarde.\x02La sauvegarde" +
-	" contient une entrée non valide.\x02La sauvegarde contient un nom de fic" +
-	"hier de stockage non valide.\x02La sauvegarde contient des entrées en do" +
-	"uble.\x02L'entrée %[1]s de la sauvegarde n'est pas valide.\x02L'entrée %" +
-	"[1]s de la sauvegarde est manquante.\x02L'entrée %[1]s de la sauvegarde " +
-	"est trop volumineuse.\x02Fichier de sauvegarde\x02Le fichier de sauvegar" +
-	"de est vide.\x02La sauvegarde contient trop d'entrées.\x02La sauvegarde " +
-	"n'est pas une archive ZIP valide.\x02La sauvegarde est trop volumineuse." +
-	" La taille maximale autorisée est %[1]s.\x02Sauvegarde restaurée en tant" +
-	" qu'organisation «%[1]s».\x02L'adresse e-mail d'un utilisateur manque da" +
-	"ns la sauvegarde.\x02Suppression définitive possible à partir du : %[1]s" +
-	"\x02Le changement de plan est désactivé.\x02Vérifier les fichiers\x02Con" +
-	"sultez vos e-mails\x02%[1]d fichiers stockés vérifiés avec %[2]d requête" +
-	"s de liste en %[3]s. Le contenu des objets n'est pas vérifié.\x02Créer u" +
-	"ne organisation\x02Supprimer l'organisation «%[1]s» ? Tous les comptes q" +
-	"ui lui appartiennent seront supprimés globalement.\x02Supprimer définiti" +
-	"vement «%[1]s» avec toutes ses versions, notes, Tags et champs ? Cette a" +
-	"ction est irréversible.\x02Space supprimé «%[1]s»\x02La suppression d'or" +
-	"ganisations est désactivée.\x02Document supprimé définitivement.\x02Modi" +
-	"fier la limite d'envoi\x02La sauvegarde décompressée est trop volumineus" +
-	"e.\x02Taille attendue %[1]s\x02Vérification des fichiers\x02Vérification" +
-	" des fichiers : %[1]s\x02Fichier récupéré à partir de son objet temporai" +
-	"re.\x02Fichiers : %[1]s\x02Filtrer les organisations\x02Important\x02E-m" +
-	"ail du premier utilisateur : %[1]s\x02Initialisée : %[1]s\x02Mode mainte" +
-	"nance : %[1]s\x02Plage de pagination invalide.\x02Manquant dans le stock" +
-	"age\x02Le plus de fichiers d'abord\x02Le plus de stockage utilisé d'abor" +
-	"d\x02Aucun contexte de compte disponible.\x02Ni somme de contrôle ni tai" +
-	"lle d'origine du téléversement n'est enregistrée. La taille de stockage " +
-	"n'a pas été corrigée.\x02Aucun hash de contenu ou de stockage n'a été en" +
-	"registré pour ce fichier. Son contenu téléversé ne peut pas être vérifié" +
-	" automatiquement.\x02Aucun problème détecté.\x02Aucune organisation trou" +
-	"vée.\x02Aucun objet temporaire\x02Pas une version de document, par exemp" +
-	"le un aperçu\x02Non déplacé vers l'emplacement final\x02Objet %[1]s\x02S" +
-	"euls les documents de la Corbeille peuvent être supprimés définitivement" +
-	".\x02Ne restaurez que des sauvegardes provenant de sources fiables. Les " +
-	"fichiers de sauvegarde, en particulier la base de données, peuvent être " +
-	"corrompus ou malveillants. Les utilisateurs de cette sauvegarde ne doive" +
-	"nt pas déjà exister dans ce système. La restauration échoue si un compte" +
-	" avec la même adresse e-mail existe déjà.\x02L'ID de l'organisation est " +
-	"requis.\x02La restauration des sauvegardes d'organisations est désactivé" +
-	"e.\x02Les sauvegardes d'organisations sont désactivées.\x02Organisation " +
-	"créée. Le propriétaire reçoit le mot de passe par e-mail.\x02Organisatio" +
-	"n supprimée définitivement.\x02L'organisation n'est pas encore initialis" +
-	"ée.\x02Organisations\x02Organisations (%[1]d)\x02La suppression définit" +
-	"ive a déjà commencé.\x02Supprimer définitivement l'organisation «%[1]s» " +
-	"avec tous ses fichiers et comptes ? Cette action est irréversible.\x02Pl" +
-	"an changé en «%[1]s».\x02Plan : %[1]s\x02Veuillez ouvrir cette page depu" +
-	"is SimpleDMS.\x02Veuillez sélectionner un fichier ZIP de sauvegarde.\x02" +
-	"Taille de stockage enregistrée corrigée.\x02Récupérer à partir de l'obje" +
-	"t temporaire\x02Restaurer la sauvegarde\x02Taille différente du télévers" +
-	"ement\x02Trier les organisations\x02Space «%[1]s»\x02Spaces : %[1]s\x02Q" +
-	"uota de stockage : %[1]s\x02Stockage utilisé : %[1]s\x02Fichier stocké %" +
-	"[1]s\x02Fichier stocké introuvable.\x02Stocké en dehors du stockage de l" +
-	"'organisation\x02Objet temporaire présent\x02La sauvegarde ne peut pas ê" +
-	"tre créée, car des fichiers manquent ou sont endommagés dans le stockage" +
-	" (%[1]d). Veuillez contacter le support.\x02Le contenu de ces fichiers n" +
-	"'est plus disponible. Les téléchargements et les sauvegardes échouent." +
-	"\x02Le fichier appartient à un autre emplacement de stockage.\x02Le cont" +
-	"enu du fichier ne correspond pas au hash de contenu enregistré. Le fichi" +
-	"er n'a pas été réparé.\x02Le problème n'existe plus. Rechargez la page p" +
-	"our voir l'état actuel.\x02La base de données de cette organisation ne p" +
-	"eut pas être lue. Si elle ne peut pas être réparée, supprimez son fichie" +
-	"r et réessayez.\x02La base de données de cette organisation est introuva" +
-	"ble ou endommagée.\x02L'objet n'a pas pu être vérifié. La taille n'a pas" +
-	" été corrigée.\x02L'objet ne correspond pas au hash de stockage enregist" +
-	"ré et aucun hash de contenu n'est disponible. Le fichier n'a pas été rép" +
-	"aré.\x02La taille décompressée de l'objet est de %[1]d octets, alors que" +
-	" la taille enregistrée du téléversement est de %[2]d octets. Le fichier " +
-	"n'a pas été réparé.\x02La base de données de l'organisation «%[1]s» (%[2" +
-	"]s) ne peut pas être lue. «%[1]s» a peut-être encore besoin de fichiers " +
-	"dans le stockage de cette organisation.\x02L'organisation «%[1]s» (%[2]s" +
-	") a encore besoin de fichiers dans le stockage de cette organisation. Co" +
-	"nsultez la vérification des fichiers de «%[1]s».\x02Le fichier stocké a " +
-	"changé. Rechargez la page et réessayez.\x02L'objet temporaire n'a pas pu" +
-	" être vérifié. Le fichier n'a pas été récupéré.\x02L'objet temporaire n'" +
-	"existe plus.\x02Ces fichiers se trouvent dans le stockage d'une autre or" +
-	"ganisation, par exemple après une restauration avec une ancienne version" +
-	". Tant qu'ils s'y trouvent, l'autre organisation ne peut pas être suppri" +
-	"mée définitivement.\x02Ces fichiers ont été tronqués ou remplacés dans l" +
-	"e stockage, ou leur taille enregistrée est erronée. Les hashs enregistré" +
-	"s doivent correspondre. Pour les anciens fichiers sans hash, seule la ta" +
-	"ille de stockage peut être corrigée, après décodage complet du fichier e" +
-	"t vérification de sa taille d'origine.\x02Ces téléversements ont réussi " +
-	"il y a plus d'une heure, mais n'ont pas été déplacés vers leur emplaceme" +
-	"nt final. Sans objet temporaire, les téléchargements et les sauvegardes " +
-	"échouent.\x02Organisation sans nom\x02Cette version du format de sauveg" +
-	"arde n'est pas prise en charge.\x02Limite d'envoi : %[1]s\x02Utilisateur" +
-	"s : %[1]s\x02Vérifier le contenu et corriger la taille\x02Version %[1]d " +
-	"de «%[2]s»\x02Nous vous avons envoyé un e-mail avec un mot de passe temp" +
-	"oraire. Utilisez-le pour vous connecter avec votre adresse e-mail.\x02Av" +
-	"ec connexions d'utilisateurs\x02Oui (%[1]s)\x02Vous téléchargez déjà une" +
-	" sauvegarde de cette organisation.\x02Vous n'êtes pas autorisé à supprim" +
-	"er cette organisation.\x02Vous n'êtes pas autorisé à télécharger la sauv" +
-	"egarde de cette organisation.\x02Vous devez être administrateur pour cha" +
-	"nger les plans.\x02Vous devez être administrateur pour vérifier les fich" +
-	"iers.\x02Vous devez être administrateur pour gérer les organisations." +
-	"\x02Vous devez être administrateur pour réparer les fichiers.\x02Vous de" +
-	"vez être administrateur pour restaurer des sauvegardes d'organisations." +
-	"\x02Vous devez être connecté pour changer les plans.\x02Fichier ZIP, 512" +
-	" MiB au maximum\x02À propos\x02Informations juridiques\x02Mentions légal" +
-	"es\x02Politique de confidentialité\x02Conditions d'utilisation\x02ID cli" +
-	"ent\x02Navigation principale\x02Votre navigateur ne peut pas lire cette " +
-	"vidéo.\x02Votre navigateur ne peut pas lire ce fichier audio.\x02Les arc" +
-	"hives n'ont pas d'aperçu. Téléchargez le fichier pour l'ouvrir.\x02Ce ty" +
-	"pe de fichier n'a pas d'aperçu. Téléchargez le fichier pour l'ouvrir." +
-	"\x02Échec du téléversement.\x02La requête a expiré. Veuillez réessayer." +
-	"\x02Impossible de joindre SimpleDMS. Vérifiez votre connexion et réessay" +
-	"ez.\x02Ouvrir / fermer\x02Les sections réduites ne sont pas enregistrées" +
-	".\x02Au moins 12 caractères\x02Séparez plusieurs domaines par des virgul" +
-	"es\x02Les codes de secours n'ont pas pu être affichés. Veuillez les régé" +
-	"nérer.\x02Ce navigateur ne prend pas en charge les Passkeys.\x02La conne" +
-	"xion avec Passkey a été annulée.\x02La connexion avec Passkey a échoué. " +
-	"Veuillez réessayer.\x02La confirmation avec Passkey a été annulée.\x02La" +
-	" confirmation avec Passkey a échoué. Veuillez réessayer.\x02Passkey enre" +
-	"gistré.\x02Cet appareil possède déjà un Passkey pour votre compte.\x02L'" +
-	"enregistrement du Passkey a été annulé.\x02L'enregistrement du Passkey a" +
-	" échoué. Veuillez réessayer.\x02Veuillez sélectionner un groupe de Tags." +
-	"\x02Veuillez sélectionner un champ.\x02Veuillez sélectionner au moins un" +
-	" type de document.\x02Veuillez sélectionner un utilisateur.\x02Veuillez " +
-	"sélectionner un Space.\x02Vous êtes déconnecté à la fermeture du navigat" +
-	"eur, au plus tard après 12 heures. Les identifiants MCP ne sont pas disp" +
-	"onibles.\x02Tous les utilisateurs de l'organisation peuvent envoyer des " +
-	"fichiers de leurs Inboxes vers ce Space, même s'ils n'y sont pas affecté" +
-	"s.\x02Adresse du fournisseur d'identité commençant par https://, par exe" +
-	"mple https://login.example.com\x02À saisir de nouveau à chaque modificat" +
-	"ion\x02Pour les nombres et les montants, par exemple km ou CHF\x02L'appl" +
-	"ication démarre ensuite sans devoir être déverrouillée.\x02Unlimited\x02" +
-	"Ce PDF ne peut pas être affiché. Il est peut-être endommagé ou protégé p" +
-	"ar un mot de passe. Téléchargez le fichier pour l'ouvrir.\x02La vérifica" +
-	"tion a échoué. Veuillez réessayer.\x02Veuillez patienter jusqu'à la fin " +
-	"de la vérification.\x02La vérification a expiré. Veuillez réessayer.\x02" +
-	"La vérification est temporairement indisponible. Veuillez réessayer.\x02" +
-	"Votre inscription est en cours d'envoi. Veuillez patienter.\x02Le délai " +
-	"de vérification a expiré. Veuillez réessayer.\x02JavaScript est nécessai" +
-	"re pour la vérification.\x02Le mot de passe temporaire a expiré.\x02Impo" +
-	"ssible de générer les codes de secours.\x02Le nouveau mot de passe doit " +
-	"être différent du mot de passe actuel.\x02Un mot de passe est déjà défi" +
-	"ni. Veuillez plutôt utiliser le formulaire «Changer le mot de passe»." +
-	"\x02Le mot de passe doit contenir au moins douze caractères.\x02Les mots" +
-	" de passe ne correspondent pas.\x02Impossible de générer le sel.\x02Conn" +
-	"exion avec Passkey invalide.\x02Échec de la connexion avec Passkey.\x02L" +
-	"a connexion avec Passkey n'est pas activée pour ce compte.\x02Échec de l" +
-	"'enregistrement du Passkey.\x02Vous avez besoin d'au moins un Passkey av" +
-	"ant de créer des codes de secours.\x02Adresse e-mail ou code de secours " +
-	"invalide.\x02Compte non trouvé.\x02Pour votre propre compte, utilisez «R" +
-	"égénérer les codes de secours» sur la page de votre compte.\x02Seuls le" +
-	"s administrateurs peuvent exécuter la récupération assistée de Passkey p" +
-	"our les administrateurs et les supporters.\x02Le compte cible n'a aucun " +
-	"Passkey configuré.\x02Passkey introuvable.\x02Configuration d'origine Pa" +
-	"sskey invalide.\x02Configuration de l'ID RP Passkey manquante.\x02Imposs" +
-	"ible d'initialiser le service Passkey.\x02La demande de vérification du " +
-	"Passkey est invalide ou a expiré.\x02Identifiant Passkey inconnu.\x02Com" +
-	"pte Passkey introuvable.\x02Impossible de générer le mot de passe tempor" +
-	"aire.\x02L'application est déjà initialisée.\x02Expire le\x02Nouvelle in" +
-	"scription d'organisation\x02L'organisation «%[1]s» a été enregistrée par" +
-	" %[2]s.\x02Ceci est un message automatisé, veuillez ne pas répondre.\x02" +
-	"Bienvenue sur SimpleDMS\x02Réinitialisation du mot de passe SimpleDMS" +
-	"\x02Nouvel utilisateur connecté avec le SSO\x02%[1]s s'est connecté à l'" +
-	"organisation «%[2]s» pour la première fois. Un compte utilisateur a été " +
-	"créé automatiquement.\x02Attribuez ensuite un Space à l'utilisateur.\x02" +
-	"Connexion SSO modifiée\x02Si vous ne vous attendiez pas à cette modifica" +
-	"tion, vérifiez immédiatement les paramètres SSO de l'organisation.\x02Ou" +
-	"vrir les paramètres de l'organisation\x02Nouveaux identifiants %[1]s cré" +
-	"és\x02Les identifiants %[1]s «%[2]s» ont été créés pour votre compte. I" +
-	"ls donnent accès au Space «%[3]s» de l'organisation «%[4]s».\x02Si vous " +
-	"n'avez pas créé ces identifiants, connectez-vous et révoquez-les immédia" +
-	"tement.\x02Le nouvel utilisateur a reçu un e-mail avec un mot de passe t" +
-	"emporaire.\x02Le nouvel utilisateur a reçu un e-mail avec le lien pour s" +
-	"e connecter avec le SSO.\x02Nouveau compte utilisateur créé\x02Vous avez" +
-	" créé un compte utilisateur pour %[1]s dans l'organisation «%[2]s».\x02S" +
-	"i vous n'avez pas créé ce compte utilisateur, connectez-vous et supprime" +
-	"z-le immédiatement.\x02Code de secours utilisé pour se connecter\x02Une " +
-	"connexion à votre compte a été effectuée avec un code de secours. Chaque" +
-	" code de secours ne peut être utilisé qu'une seule fois.\x02Si vous n'êt" +
-	"es pas à l'origine de cette connexion, régénérez immédiatement vos codes" +
-	" de secours et supprimez les Passkeys que vous ne reconnaissez pas.\x02M" +
-	"éthode de connexion modifiée\x02Si vous ne vous attendiez pas à cette m" +
-	"odification, quelqu'un d'autre a peut-être accès à votre compte. Réiniti" +
-	"alisez votre mot de passe, ou supprimez les Passkeys que vous ne reconna" +
-	"issez pas et régénérez vos codes de secours. Si vous ne pouvez plus vous" +
-	" connecter, contactez votre administrateur.\x02Plan de l'organisation mo" +
-	"difié\x02Le plan de l'organisation «%[1]s» a été modifié par %[4]s. Anci" +
-	"en plan : %[2]s, nouveau plan : %[3]s.\x02Votre compte a été créé avec s" +
-	"uccès.\x02Veuillez vous connecter et changer votre mot de passe dès que " +
-	"possible.\x02Ouvrir la page de connexion\x02Une réinitialisation du mot " +
-	"de passe a été demandée pour votre compte.\x02Votre ancien mot de passe " +
-	"fonctionnera encore jusqu'à ce que vous le changiez.\x02Si vous n'avez p" +
-	"as fait cette demande, vous pouvez ignorer cet e-mail.\x02Votre compte a" +
-	" un Passkey et n'utilise donc pas de mot de passe. Connectez-vous avec v" +
-	"otre Passkey ou un code de secours.\x02Si vous n'avez ni l'un ni l'autre" +
-	", demandez de nouveaux codes de secours à votre administrateur.\x02Conne" +
-	"ctez-vous avec le compte de votre organisation.\x02«%[1]s» vous a invité" +
-	" à rejoindre l'organisation «%[2]s».\x02«%[1]s» vous a invité.\x02Votre " +
-	"mot de passe temporaire est\x02Identifiants introuvables.\x02L'identifia" +
-	"nt MCP n'a pas d'accès en écriture.\x02Veuillez vous connecter à SimpleD" +
-	"MS avec le SSO. Ces identifiants fonctionneront ensuite à nouveau.\x02Id" +
-	"entifiant MCP invalide.\x02Reconnectez-vous sans «Session temporaire» po" +
-	"ur gérer les identifiants MCP.\x02Veuillez saisir un libellé de client d" +
-	"e %[1]d caractères au maximum.\x02Un compte avec cette adresse e-mail ex" +
-	"iste déjà. Veuillez vous connecter ou réinitialiser votre mot de passe." +
-	"\x02L'application n'est pas chiffrée avec une phrase secrète.\x02Aucune " +
-	"phrase secrète définie.\x02La nouvelle phrase secrète est requise.\x02La" +
-	" nouvelle phrase secrète ne correspond pas à la confirmation.\x02La phra" +
-	"se secrète actuelle est requise.\x02La taille max du téléversement doit " +
-	"être supérieure ou égale à 0.\x02Environnement d'exécution\x02Port d'éc" +
-	"oute\x02Répertoire de données\x02CIDR des proxys de confiance\x02Remplac" +
-	"ements par variables d'environnement au démarrage\x02Ces valeurs d'envir" +
-	"onnement supplémentaires ont été relevées au démarrage. Les valeurs non " +
-	"définies utilisent les valeurs par défaut des composants ; les remplacem" +
-	"ents invalides peuvent revenir aux valeurs par défaut. Les paramètres de" +
-	" développement ne s'appliquent qu'en mode développement. Les mots de pas" +
-	"se et le chemin de profilage sont uniquement affichés comme définis ou n" +
-	"on définis.\x02Général\x02Origine publique\x02ID de la partie de confian" +
-	"ce WebAuthn\x02Nom de la partie de confiance WebAuthn\x02Protection par " +
-	"phrase secrète\x02Chiffrement des fichiers\x02Cookies non sécurisés\x02T" +
-	"aille maximale de téléversement\x02Remplacer la configuration enregistré" +
-	"e au démarrage\x02Mode développement\x02Le mode développement est activé" +
-	". Ne l’utilisez pas en production.\x02Aucune origine publique n’est défi" +
-	"nie. Les e-mails ne peuvent pas contenir de lien vers l’application.\x02" +
-	"L’origine publique n’est pas une URL valide.\x02L’origine publique n’uti" +
-	"lise pas HTTPS.\x02L'ID de la partie de confiance WebAuthn ne correspond" +
-	" pas à l'origine publique. Les Passkeys ne fonctionnent pas.\x02Les cook" +
-	"ies de Session sont aussi envoyés via des connexions non chiffrées.\x02R" +
-	"equête actuelle\x02Ouvrez cette page via votre reverse proxy. Le pair di" +
-	"rect doit être votre proxy, l'IP client résolue doit être votre adresse " +
-	"client et le protocole détecté doit être HTTPS lorsque vous accédez au s" +
-	"ite en HTTPS. Les en-têtes forwarded reçus ne prouvent pas à eux seuls q" +
-	"ue le proxy est de confiance.\x02Pair direct\x02IP client résolue\x02Pro" +
-	"tocole détecté\x02Connexion TLS directe\x02X-Forwarded-For reçu\x02X-For" +
-	"warded-Proto reçu\x02Turnstile\x02Mode\x02Clés de test de développement" +
-	"\x02Configuration enregistrée\x02Protection contre les robots à l'inscri" +
-	"ption\x02Clé de site\x02Clé secrète\x02Nom d'hôte attendu\x02L'inscripti" +
-	"on publique est désactivée.\x02Turnstile nécessite les deux clés. L'insc" +
-	"ription est disponible sans vérification anti-robots.\x02En mode dévelop" +
-	"pement, Turnstile utilise des clés de test publiques, sans protection ré" +
-	"elle contre les robots.\x02Les clés de test Turnstile ne peuvent pas êtr" +
-	"e utilisées en production. L'inscription publique est bloquée.\x02Turnst" +
-	"ile nécessite une origine publique non locale. L'inscription publique es" +
-	"t bloquée.\x02Turnstile est activé. Les jetons et les identifiants sont " +
-	"vérifiés lors de l'inscription.\x02Point de terminaison\x02Bucket\x02ID " +
-	"de clé d’accès\x02Clé d’accès secrète\x02SSL/TLS\x02Connexion\x02La conn" +
-	"exion au stockage n’est pas chiffrée.\x02OCR\x02Extraction de texte\x02T" +
-	"ika pour la recherche, Xberg pour les LLM\x02Désactivé\x02Ni Xberg ni Ti" +
-	"ka n’est configuré. Le texte des documents n’est pas extrait et ne peut " +
-	"pas être recherché.\x02Taille maximale de fichier\x02URL Xberg\x02L’URL " +
-	"Xberg n’est pas valide.\x02Connexion Xberg\x02URL Tika\x02L’URL Tika n’e" +
-	"st pas valide.\x02Connexion Tika\x02Aperçus PDF\x02URL Gotenberg\x02Gote" +
-	"nberg n’est pas configuré. Les aperçus PDF des fichiers Office, HTML et " +
-	"Markdown sont désactivés.\x02L’URL Gotenberg n’est pas valide.\x02Hôte" +
-	"\x02Port\x02Adresse de l’expéditeur\x02SSL/TLS implicite\x02Vérification" +
-	" du certificat\x02E-mails en attente d’envoi\x02E-mails qui n’ont pas pu" +
-	" être envoyés\x02Aucun serveur de messagerie n’est configuré. Les e-mail" +
-	"s, par exemple pour réinitialiser un mot de passe, ne sont pas envoyés." +
-	"\x02Aucune adresse d’expéditeur n’est configurée. Les e-mails ne peuvent" +
-	" pas être envoyés.\x02Le certificat du serveur de messagerie n’est pas v" +
-	"érifié.\x02%[1]d e-mails n’ont pas pu être envoyés après %[2]d tentativ" +
-	"es.\x021 e-mail n'a pas pu être envoyé après %[1]d tentatives.\x02TLS" +
-	"\x02Certificats automatiques de Let's Encrypt\x02Hôtes\x02Aucun hôte n’e" +
-	"st configuré pour les certificats automatiques.\x02HTTP, HTTPS doit être" +
-	" fourni par un reverse proxy\x02Seul le fichier de certificat ou le fich" +
-	"ier de clé privée est défini. TLS est désactivé.\x02Fichiers de certific" +
-	"at\x02Fichier de certificat\x02Fichier de clé privée\x02Le certificat n’" +
-	"a pas pu être chargé : %[1]s\x02Certificat valide jusqu’au\x02Le certifi" +
-	"cat a expiré le %[1]s.\x02Le certificat expire le %[1]s.\x02Échec de la " +
-	"vérification\x02Échec de la vérification de %[1]s : %[2]s\x02Connecté" +
-	"\x02Connecté (%[1]s)\x02Non défini\x02Défini\x02Activé\x02Source d'URL n" +
-	"on prise en charge.\x02Impossible de télécharger le fichier depuis l’URL" +
-	".\x02SimpleDMS n'a pas pu enregistrer le fichier importé. Réessayez ou d" +
-	"emandez de l'aide à votre équipe d'administration.\x02Le traitement du f" +
-	"ichier téléchargé a échoué.\x02URL invalide.\x02Le nom du fichier OpenCl" +
-	"oud n'est pas pris en charge. Renommez le fichier et lancez un nouvel ex" +
-	"port.\x02Impossible de déterminer le nom du fichier.\x02SimpleDMS n'a pa" +
-	"s pu établir de connexion sécurisée avec OpenCloud. Demandez de l'aide à" +
-	" votre équipe d'administration.\x02OpenCloud a mis trop de temps à répon" +
-	"dre. Réessayez.\x02SimpleDMS n'a pas pu se connecter à OpenCloud. Réessa" +
-	"yez plus tard ou demandez de l'aide à votre équipe d'administration.\x02" +
-	"OpenCloud a refusé le mot de passe de l'intégration. Demandez à votre éq" +
-	"uipe d'administration de vérifier les paramètres de l'intégration.\x02Op" +
-	"enCloud n'autorise pas le téléchargement de ce fichier. Demandez l'accès" +
-	" à la personne propriétaire du fichier ou à votre équipe d'administratio" +
-	"n.\x02Le lien OpenCloud a expiré ou n'est plus disponible. Lancez un nou" +
-	"vel export depuis OpenCloud.\x02OpenCloud reçoit trop de requêtes. Patie" +
-	"ntez un instant et réessayez.\x02SimpleDMS n'a pas pu télécharger le fic" +
-	"hier en toute sécurité. Demandez à votre équipe d'administration de véri" +
-	"fier les paramètres de l'intégration.\x02OpenCloud n'a pas pu fournir le" +
-	" fichier pour le moment. Réessayez plus tard.\x02Impossible de télécharg" +
-	"er le fichier depuis OpenCloud. Réessayez ou demandez de l'aide à votre " +
-	"équipe d'administration.\x02L’URL est obligatoire.\x02Seules les URL HT" +
-	"TP et HTTPS sont autorisées.\x02Les identifiants dans l’URL ne sont pas " +
-	"autorisés.\x02Les URL locales ne sont pas autorisées.\x02L’hôte cible n’" +
-	"est pas autorisé.\x02L'import OpenCloud n'est pas configuré.\x02L'import" +
-	" OpenCloud n'est pas correctement configuré.\x02L'import OpenCloud néces" +
-	"site HTTPS.\x02L'origine de callback OpenCloud est requise.\x02Origine d" +
-	"e callback OpenCloud invalide.\x02Trop de redirections.\x02L'application" +
-	" n'est pas encore déverrouillée. Veuillez réessayer plus tard.\x02L'orga" +
-	"nisation n'est pas encore initialisée. Veuillez réessayer plus tard.\x02" +
-	"Erreur lors de l'ouverture de la base de données de l'organisation. Veui" +
-	"llez réessayer plus tard.\x02Veuillez saisir un nom.\x02Votre organisati" +
-	"on peut créer au maximum %[1]d utilisateurs en 24 heures. Veuillez réess" +
-	"ayer plus tard.\x02Un utilisateur avec cette adresse e-mail existe déjà," +
-	" veuillez contacter l'assistance si vous souhaitez tout de même ajouter " +
-	"cet utilisateur.\x02Vous ne pouvez pas modifier votre propre rôle. Un au" +
-	"tre propriétaire doit le faire.\x02Votre organisation exige le SSO. Un a" +
-	"utre propriétaire doit d'abord enregistrer un Passkey en cas de panne du" +
-	" fournisseur d'identité.\x02Vous ne pouvez pas supprimer votre propre ut" +
-	"ilisateur dans la gestion de l'organisation.\x02La taille max du téléver" +
-	"sement doit être supérieure ou égale à 0 MiB.\x02La taille max du téléve" +
-	"rsement est trop grande.\x02La taille max du téléversement doit être sup" +
-	"érieure à 0 MiB lorsque « Illimité » est désactivé.\x02L'organisation e" +
-	"st obligatoire.\x02Vous devez être connecté pour gérer les limites de té" +
-	"léversement.\x02Vous devez être administrateur pour gérer les limites de" +
-	" téléversement.\x02Le libellé des identifiants est obligatoire.\x02Impos" +
-	"sible de créer les identifiants.\x02Une entrée portant ce nom existe déj" +
-	"à.\x02La longueur du secret doit être comprise entre %[1]d et %[2]d car" +
-	"actères.\x02Sélectionnez au moins une autorisation.\x02Le fichier est un" +
-	" dossier.\x02Le type de document «%[1]s» existe déjà.\x02L’attribut doit" +
-	" faire référence à un groupe de Tags.\x02Le groupe de Tags «%[1]s» est d" +
-	"éjà ajouté à ce type de document.\x02Le champ «%[1]s» est déjà ajouté à" +
-	" ce type de document.\x02Note introuvable.\x02Le titre de la note ne doi" +
-	"t pas être vide.\x02Le texte de la note ne doit pas être vide.\x02Les fi" +
-	"chiers source et cible doivent être différents.\x02Document introuvable." +
-	"\x02Vous ne pouvez pas accéder aux notes de ce document.\x02La note a dé" +
-	"jà été modifiée. Veuillez recharger la page.\x02Le fichier n'a pas de do" +
-	"ssier parent.\x02Plage de texte invalide.\x02Le fichier source n'a pas d" +
-	"e versions.\x02Impossible de lire la version source.\x02Le fichier sourc" +
-	"e n'a pas de fichier stocké.\x02Impossible de lire les versions cibles." +
-	"\x02Impossible de mettre à jour le fichier cible.\x02Impossible de suppr" +
-	"imer les versions source.\x02Impossible de supprimer le fichier source." +
-	"\x02Les fichiers source et cible sont requis.\x02Le fichier n'appartient" +
-	" pas au Space actuel.\x02Impossible de fusionner les dossiers.\x02Le fic" +
-	"hier source est supprimé.\x02Le fichier source n'est pas dans l'Inbox." +
-	"\x02Ordre de tri invalide.\x02L’Inbox de destination n’est pas disponibl" +
-	"e.\x02Transfert vers l’Inbox\x02Le fichier a été modifié. Veuillez recha" +
-	"rger la page.\x02Seuls les fichiers dans l’Inbox peuvent être transférés" +
-	".\x02Impossible de prendre en charge le fichier téléversé.\x02Impossible" +
-	" de vérifier le fichier temporaire.\x02L'application n'est pas encore dé" +
-	"verrouillée.\x02Le nom de fichier de stockage ne correspond pas.\x02L’in" +
-	"tégrité du fichier temporaire ne correspond pas.\x02Le fichier téléversé" +
-	" est déjà en cours de traitement.\x02Le traitement du fichier téléversé " +
-	"a été repris.\x02Plage de téléchargement invalide.\x02Un numéro de versi" +
-	"on est requis pour reprendre le téléchargement.\x02Version du fichier in" +
-	"trouvable.\x02Le fichier doit être classé avant de pouvoir être organisé" +
-	".\x02Impossible d'organiser le dossier racine du Space.\x02Le mode dossi" +
-	"er n'est pas activé.\x02L'élément du chemin est un fichier, pas un dossi" +
-	"er.\x02L'élément parent n'est pas un dossier.\x02La destination n'est pa" +
-	"s un dossier.\x02Impossible de déplacer un dossier dans lui-même.\x02C'e" +
-	"st déjà l'emplacement actuel.\x02Impossible de déplacer un dossier dans " +
-	"l'un de ses sous-dossiers.\x02Le dossier racine ne peut pas être renommé" +
-	".\x02Le nom n'a pas changé.\x02Cycle détecté dans l'arborescence des dos" +
-	"siers.\x02Ce nom est trop long. Les caractères comme ä, é et les emojis " +
-	"comptent plusieurs fois.\x02«%[1]s» est un nom réservé sous Windows. Veu" +
-	"illez en choisir un autre.\x02Ce nom n'est pas autorisé. Utilisez 255 ca" +
-	"ractères au maximum, sans / \\ : * ? \x22 < > |.\x02«%[1]s» existe déjà." +
-	"\x02Impossible d'obtenir le nom de l'objet.\x02Impossible d'ouvrir le fi" +
-	"chier.\x02Emplacement de récupération du fichier invalide.\x02Nom de fic" +
-	"hier de stockage invalide.\x02Le chemin de stockage est vide.\x02Le télé" +
-	"versement est vide.\x02La taille du téléversement ne correspond pas.\x02" +
-	"Le téléversement n’est plus actif.\x02Le dossier a été supprimé pendant " +
-	"le téléversement. Veuillez téléverser le fichier dans un autre dossier." +
-	"\x02Le nom du bucket est vide.\x02Le nom de fichier existe déjà.\x02Impo" +
-	"ssible de vérifier le fichier stocké.\x02Impossible d'obtenir l'identité" +
-	" x25519.\x02Impossible de copier le fichier temporaire.\x02Impossible de" +
-	" vérifier la limite de taille de téléversement.\x02Le téléversement est " +
-	"trop volumineux. La taille maximale autorisée est %[1]s.\x02Il ne reste " +
-	"pas assez de stockage. L'organisation utilise %[1]s sur %[2]s. Supprimez" +
-	" définitivement des fichiers ou demandez à un propriétaire de changer de" +
-	" plan.\x02Impossible de vérifier la limite de stockage.\x02Un fichier po" +
-	"rtant ce nom existe déjà.\x02Un fichier portant ce nom existe déjà dans " +
-	"la destination.\x02Facture\x02Numéro de facture\x02Date de facture\x02Fo" +
-	"urnisseur\x02Date d'échéance\x02Statut\x02Ouvert\x02Payé\x02En retard" +
-	"\x02Statut de facture\x02Reçu\x02Date du reçu\x02Vendeur\x02Mode de paie" +
-	"ment\x02Catégorie du reçu\x02Voyage\x02Repas\x02Bureau\x02Catégorie\x02L" +
-	"ogiciel\x02Contrat\x02Nom du contrat\x02Parties\x02Date de début\x02Date" +
-	" de fin\x02Brouillon\x02Expiré\x02Résilié\x02Statut du contrat\x02Type d" +
-	"e contrat\x02Service\x02Vente\x02NDA\x02Bon de commande\x02Numéro de com" +
-	"mande\x02Date de commande\x02Demandé par\x02Envoyé\x02Approuvé\x02Exécut" +
-	"é\x02Statut du bon de commande\x02Politique\x02Nom de la politique\x02D" +
-	"ate d'entrée en vigueur\x02Archivé\x02Statut de la politique\x02Départem" +
-	"ent de la politique\x02Département\x02RH\x02IT\x02Finance\x02Opérations" +
-	"\x02Document de projet\x02Nom du projet\x02Date cible\x02En cours\x02Ter" +
-	"miné\x02En pause\x02Statut du projet\x02Type de projet\x02Rapport\x02Spé" +
-	"cification\x02Notes de réunion\x02Date de réunion\x02Organisateur\x02Par" +
-	"ticipants\x02Interne\x02Client\x02Final\x02Type de réunion\x02Statut de " +
-	"la réunion\x02Note de frais\x02Période du rapport\x02Employé\x02Date de " +
-	"soumission\x02Soumis\x02Rejeté\x02Statut des frais\x02Département des fr" +
-	"ais\x02Personne\x02Modèle de type de document inconnu.\x02La valeur ne c" +
-	"orrespond pas au type de champ.\x02Filtre de champ invalide.\x02Plage du" +
-	" filtre de champ invalide.\x02Une valeur de date est requise.\x02La vale" +
-	"ur numérique est hors limites.\x02Impossible d'ajouter un groupe de Tags" +
-	" comme enfant.\x02Les groupes de Tags ne peuvent pas être attribués.\x02" +
-	"Le Tag est encore attribué à des fichiers.\x02Le Tag fait encore partie " +
-	"d'un Tag composé.\x02Le groupe de Tags est encore utilisé.\x02Fichier ou" +
-	" Tag introuvable.\x02La destination doit être un groupe de Tags.\x02Une " +
-	"composition nécessite un Tag composé et un sous-Tag simple.\x02Erreur" +
-	"\x02Aller au tableau de bord\x02Une connexion en tant qu'administrateur " +
-	"système est requise.\x02Page introuvable.\x02Cet élément n'existe pas ou" +
-	" a été supprimé.\x02Cette entrée est encore utilisée et ne peut pas être" +
-	" supprimée.\x02Les modifications n'ont pas pu être enregistrées. Veuille" +
-	"z contacter le support.\x02La validation des données a échoué.\x02Imposs" +
-	"ible d'analyser l'URL.\x02Votre Session a expiré. Veuillez recharger la " +
-	"page et vous reconnecter.\x02Votre fournisseur d'identité doit confirmer" +
-	" votre connexion. Veuillez recharger la page et réessayer.\x02Impossible" +
-	" de lire le cookie.\x02Cookie défini mais non valide.\x02Cookie défini m" +
-	"ais vide.\x02Mode maintenance\x02L'application est verrouillée jusqu'à c" +
-	"e qu'un administrateur saisisse la phrase secrète.\x02Déverrouillage de " +
-	"l’application en cours. Veuillez patienter.\x02L'identifiant du fichier " +
-	"et l'identifiant du Tag sont requis.\x02Tag introuvable.\x02L'identifian" +
-	"t du fichier et l'identifiant du champ sont requis.\x02Champ introuvable" +
-	".\x02Exactement une valeur typée est requise.\x02La date doit utiliser l" +
-	"e format YYYY-MM-DD.\x02L’identifiant du fichier est nécessaire.\x02L'id" +
-	"entifiant du fichier et l'identifiant du type de document sont requis." +
-	"\x02Type de document introuvable.\x02Recherchez avec 300 caractères et 1" +
-	"6 sources au maximum.\x02L'offset doit être supérieur ou égal à 0 et la " +
-	"longueur comprise entre 1 et 50000 caractères.\x02Identifiant de dossier" +
-	" invalide.\x02Saisie de recherche invalide.\x02Filtrez sur 32 types de f" +
-	"ichiers au maximum, par exemple .pdf, ou none pour les fichiers sans ext" +
-	"ension.\x02Le texte du filtre de champ est trop long.\x02L'offset doit ê" +
-	"tre compris entre 0 et 1000000 et la limite entre 1 et 100.\x02Filtre de" +
-	" Tag invalide.\x02Contenu base64 invalide.\x02Les métadonnées existent d" +
-	"éjà ou sont encore utilisées.\x02La mise à niveau des métadonnées est e" +
-	"ncore en cours.\x02Groupe de Tags introuvable.\x02L'identifiant du type " +
-	"de document est requis.\x02Les identifiants des métadonnées ne sont pas " +
-	"disponibles.\x02Le nom doit contenir entre 1 et 300 caractères.\x02%[1]s" +
-	" est obligatoire.\x02Type de Tag invalide.\x02L'unité du champ est trop " +
-	"longue.\x02Type de champ invalide.\x02Exactement un identifiant de Tag o" +
-	"u un identifiant de champ est requis.\x02Attribut du type de document in" +
-	"trouvable.\x02Sélectionnez entre 1 et 64 modèles de type de document." +
-	"\x02L'offset doit être compris entre 0 et 1000000 et la longueur entre 1" +
-	" et 50000 caractères.\x02Les identifiants du document et de la note sont" +
-	" requis.\x02Le titre peut comporter jusqu'à 300 caractères et le texte j" +
-	"usqu'à 50000.\x02Le message peut comporter jusqu'à 50000 caractères.\x02" +
-	"Gérer le Space\x02Changer de section\x02MCP\x02Avertissement\x02Déconnex" +
-	"ion\x02À propos de SimpleDMS\x02Aucun problème trouvé\x021 problème néce" +
-	"ssite votre attention\x02%[1]d problèmes nécessitent votre attention\x02" +
-	"Dernière vérification : %[1]s. Les modifications de la configuration pre" +
-	"nnent effet après un redémarrage.\x02Non configuré\x02OK\x02Vous êtes dé" +
-	"jà connecté. Veuillez recharger la page.\x02Impossible de générer l'iden" +
-	"tifiant de Session.\x02Taille de téléversement invalide."
+	"uppression\x02Organisation\x02Fuseau horaire\x02Modifier le fuseau horai" +
+	"re\x02Suppression définitive\x02Autorisé\x02Les utilisateurs peuvent sup" +
+	"primer définitivement les fichiers de la Corbeille de leurs Spaces.\x02D" +
+	"ésactiver la suppression définitive\x02Non autorisé\x02Les fichiers sup" +
+	"primés restent dans la Corbeille et peuvent toujours être restaurés.\x02" +
+	"Activer la suppression définitive\x02Activer la suppression définitive ?" +
+	" Tous les utilisateurs pourront alors supprimer définitivement les fichi" +
+	"ers de la Corbeille de leurs Spaces.\x02Corbeille\x02Abonnement\x02Plan" +
+	"\x02Exiger un Passkey\x02Ne plus exiger de Passkey\x02Authentification u" +
+	"nique (SSO)\x02OpenID Connect\x02URI de redirection\x02Non configuré\x02" +
+	"Configurer le SSO\x02Issuer\x02Page de connexion\x02Les utilisateurs peu" +
+	"vent utiliser un mot de passe jusqu'à leur première connexion avec le SS" +
+	"O. Les propriétaires peuvent toujours en utiliser un.\x02Tester la conne" +
+	"xion\x02Les utilisateurs peuvent se connecter avec le SSO une fois que v" +
+	"ous avez testé la connexion avec succès.\x02Le SSO reste exigé. Seuls le" +
+	"s propriétaires peuvent se connecter tant que vous n'avez pas testé la c" +
+	"onnexion avec succès.\x02Tester la connexion\x02Exiger le SSO\x02Enregis" +
+	"trez d'abord un Passkey pour votre compte. Vous en aurez besoin pour vou" +
+	"s connecter si le fournisseur d'identité tombe en panne.\x02Nouveaux uti" +
+	"lisateurs\x02Créés par les propriétaires\x02Vous pouvez faire créer les " +
+	"utilisateurs automatiquement lorsqu'ils se connectent avec le SSO pour l" +
+	"a première fois.\x02Vous pouvez faire créer les utilisateurs automatique" +
+	"ment lorsqu'ils se connectent avec le SSO pour la première fois. Chaque " +
+	"utilisateur compte dans le prix de votre plan.\x02Créer les utilisateurs" +
+	" automatiquement\x02Créés automatiquement\x02Les utilisateurs avec le do" +
+	"maine e-mail %[1]s sont créés lorsqu'ils se connectent avec le SSO pour " +
+	"la première fois sur la page de connexion de votre organisation. Vous re" +
+	"cevez un e-mail et leur attribuez des Spaces. Les utilisateurs supprimés" +
+	" ne sont pas recréés.\x02Désactiver\x02Utilisateurs qui partent\x02Suppr" +
+	"imez-les aussi dans SimpleDMS\x02Désactiver un utilisateur chez le fourn" +
+	"isseur d'identité ne le supprime pas ici. Tant que vous ne l'avez pas su" +
+	"pprimé, il peut rester connecté pendant 1 heure au maximum, ou 12 heures" +
+	" si le fournisseur d'identité n'est pas joignable. Ses identifiants MCP " +
+	"et WebDAV fonctionnent pendant %[1]d jours au maximum. Les propriétaires" +
+	", et les utilisateurs qui peuvent encore utiliser un mot de passe, garde" +
+	"nt l'accès jusqu'à ce que vous les supprimiez.\x02Gérer les utilisateurs" +
+	"\x02Non testé\x02Rendre le SSO facultatif\x02Supprimer l'organisation" +
+	"\x02Supprimer l'organisation «%[1]s» ? Tous ses Spaces et fichiers seron" +
+	"t perdus et tous les comptes qui lui appartiennent seront supprimés glob" +
+	"alement. Téléchargez d'abord une sauvegarde si vous avez encore besoin d" +
+	"es fichiers.\x02Télécharger la sauvegarde\x02Utilisation\x02Stockage res" +
+	"tant\x02Les téléversements ne sont pas possibles. Demandez plus de stock" +
+	"age à un propriétaire de l'organisation.\x02Les téléversements ne sont p" +
+	"as possibles. Supprimez définitivement des fichiers ou changez de plan." +
+	"\x02Stockage\x02Stockage utilisé\x02Quota de stockage\x02Renommer l'orga" +
+	"nisation\x02Organisation renommée en «%[1]s».\x02Identifiant MCP révoqué" +
+	".\x02Vous n’êtes pas autorisé à révoquer ces identifiants.\x02Identifian" +
+	"ts WebDAV révoqués.\x02Connexion SSO\x02Le SSO nécessite une origine pub" +
+	"lique. Demandez à votre administrateur de définir SIMPLEDMS_PUBLIC_ORIGI" +
+	"N.\x02Pour configurer le SSO ou modifier l’émetteur ou l’identifiant cli" +
+	"ent, demandez à votre administrateur de définir SIMPLEDMS_SSO_LICENSE av" +
+	"ec une clé de licence valide.\x02%[1]s\x02Veuillez saisir une URL d'issu" +
+	"er valide commençant par https://.\x02La connexion SSO de l'organisation" +
+	" «%[1]s» a été enregistrée par %[2]s. Le fournisseur d'identité est %[3]" +
+	"s.\x02Connexion SSO enregistrée.\x02Les fichiers peuvent maintenant être" +
+	" supprimés définitivement.\x02Les fichiers ne peuvent plus être supprimé" +
+	"s définitivement.\x02Saisissez des domaines e-mail comme example.com, sé" +
+	"parés par des virgules.\x02Les utilisateurs ne sont plus créés automatiq" +
+	"uement.\x02Les utilisateurs sont désormais créés lors de leur première c" +
+	"onnexion SSO.\x02Fuseau horaire modifié.\x02Vous devez être administrate" +
+	"ur pour accéder aux paramètres système.\x02Paramètres système\x02Vous de" +
+	"vez être administrateur pour accéder à l’état du système.\x02État du sys" +
+	"tème\x02Vérifier à nouveau\x02Confirmer\x02Exiger le SSO pour cette orga" +
+	"nisation ? Les utilisateurs ne pourront plus se connecter avec un mot de" +
+	" passe et les autres Sessions sans SSO seront déconnectées. Les identifi" +
+	"ants MCP et WebDAV des utilisateurs qui ne se sont pas connectés avec le" +
+	" SSO au cours des %[1]d derniers jours cesseront de fonctionner jusqu'à " +
+	"ce qu'ils le fassent. Les propriétaires pourront toujours utiliser un Pa" +
+	"sskey et conserveront leurs identifiants.\x02Rendre le SSO facultatif po" +
+	"ur cette organisation ? Les utilisateurs qui ne se sont jamais connectés" +
+	" avec le SSO pourront à nouveau utiliser un mot de passe.\x02Veuillez d'" +
+	"abord tester la connexion SSO.\x02Veuillez d'abord enregistrer un Passke" +
+	"y pour votre compte. Vous en aurez besoin pour vous connecter si le four" +
+	"nisseur d'identité est en panne.\x02Le SSO est maintenant facultatif pou" +
+	"r l'organisation «%[1]s». La modification a été effectuée par %[2]s.\x02" +
+	"Le SSO est maintenant obligatoire pour l'organisation «%[1]s». La modifi" +
+	"cation a été effectuée par %[2]s.\x02Le SSO est maintenant obligatoire. " +
+	"Les autres Sessions sans SSO ont été déconnectées.\x02Le SSO est mainten" +
+	"ant facultatif.\x02Passkey obligatoire\x02Exiger un Passkey dans cette o" +
+	"rganisation ? Les membres auront besoin d'un Passkey pour continuer, et " +
+	"les autres Sessions sans SSO seront déconnectées.\x02Ne plus exiger de P" +
+	"asskey dans cette organisation ? Les membres pourront à nouveau utiliser" +
+	" un mot de passe si cela est autorisé.\x02Vous devez être connecté pour " +
+	"gérer les organisations.\x02Organisation introuvable.\x02Seuls les propr" +
+	"iétaires peuvent modifier l'obligation d'utiliser un Passkey.\x02Veuille" +
+	"z d'abord enregistrer un Passkey pour votre compte.\x02L'organisation ex" +
+	"ige maintenant un Passkey.\x02L'organisation n'exige plus de Passkey." +
+	"\x02Filtrer les identifiants WebDAV\x02Aucun identifiant WebDAV pour le " +
+	"moment.\x02Créez des identifiants d'appareil pour téléverser ou lire des" +
+	" fichiers via WebDAV.\x02Copier l’URL WebDAV\x02L’URL WebDAV a été copié" +
+	"e dans le presse-papiers.\x02Impossible de copier l’URL WebDAV.\x02Nom d" +
+	"’utilisateur : %[1]s · Créé : %[2]s\x02Nom d’utilisateur : %[1]s · Der" +
+	"nière utilisation : %[2]s\x02Nom d’utilisateur : %[1]s · Révoqué : %[2]s" +
+	"\x02Révoquer «%[1]s» ? Son appareil perdra immédiatement l'accès.\x02Ide" +
+	"ntifiants WebDAV\x02Ajouter un attribut de champ\x02Attribut ajouté.\x02" +
+	"Supprimer cet attribut ? Les valeurs des fichiers sont conservées.\x02Aj" +
+	"outer un attribut de groupe de Tags\x02utilisé dans le nom du fichier" +
+	"\x02Supprimer le type de document «%[1]s» ?\x02Supprimer le type de docu" +
+	"ment «%[1]s» ? Il sera retiré de tous les fichiers qui l'utilisent (%[2]" +
+	"d). Leurs Tags et les valeurs de leurs champs sont conservés.\x02Attribu" +
+	"t «%[1]s» créé.\x02Aucun autre groupe de Tags disponible.\x02Créer un ty" +
+	"pe de document\x02Type de document créé.\x02Attribut supprimé.\x02Type d" +
+	"e document supprimé.\x02Fermer les détails\x02Types de document\x02Impor" +
+	"ter depuis la bibliothèque\x02Modifier l'attribut du champ\x02Attribut m" +
+	"is à jour.\x02Modifier l'attribut du Tag\x02Attribut «%[1]s» mis à jour." +
+	"\x02Types de documents importés.\x02Importer\x02L'importation n'est disp" +
+	"onible que pour les Spaces sans types de document, Tags ni champs.\x02Au" +
+	"cun type de document de bibliothèque disponible pour le moment.\x02Sélec" +
+	"tionnez les types de documents à importer :\x02Impossible de convertir l" +
+	"'identifiant en entier.\x02Renommer le type de document\x02Type de docum" +
+	"ent renommé en «%[1]s».\x02Les dossiers ne peuvent pas être prévisualisé" +
+	"s.\x02L'aperçu de la source originale n'est disponible que pour les fich" +
+	"iers HTML.\x02Aucun nouveau fichier trouvé.\x02Fichiers téléversés.\x02D" +
+	"éplacer vers une autre Inbox\x02Recharger les métadonnées\x02Supprimer " +
+	"de l'Inbox\x02Supprimer ce fichier ? Vous pouvez le restaurer depuis la " +
+	"Corbeille.\x02Marquer comme terminé\x02La reconnaissance de texte (OCR) " +
+	"n'est pas possible pour les fichiers de plus de %[1]d MiB. Les suggestio" +
+	"ns se basent uniquement sur le nom du fichier.\x02La reconnaissance de t" +
+	"exte (OCR) n'est pas encore prête, les suggestions se basent uniquement " +
+	"sur le nom de fichier.\x02Sélectionner la destination manuellement\x02Su" +
+	"ggestions basées sur le nom de fichier\x02Filtre de source invalide.\x02" +
+	"Rechercher dans «Inbox»\x02Filtrer par source\x02Le fichier n'est pas da" +
+	"ns l'Inbox.\x02Aucun dossier correspondant.\x02Fichier «%[1]s» marqué co" +
+	"mme terminé.\x02Déplacé vers l’Inbox de «%[1]s».\x02Aucune autre Inbox n" +
+	"'est disponible. Vous devez être membre d'un autre Space, ou son Inbox d" +
+	"oit accepter les transferts.\x02Choisir une Inbox\x02Inbox de destinatio" +
+	"n\x02Vous pouvez choisir d'autres Spaces de cette organisation dont vous" +
+	" êtes membre ou dont l'Inbox accepte les transferts.\x02Message (faculta" +
+	"tif)\x02Votre message sera enregistré comme note avec votre nom.\x02Le d" +
+	"éplacement efface le type de document, les Tags et les champs. Les vers" +
+	"ions et les notes sont conservées.\x02Si vous ne pouvez pas ouvrir le Sp" +
+	"ace de destination, vous perdrez l'accès à ce fichier après le déplaceme" +
+	"nt.\x02Attribuer un utilisateur au Space\x02Attribuer\x02Utilisateur att" +
+	"ribué au Space.\x02Aucun Space sélectionné. Veuillez d'abord sélectionne" +
+	"r un Space.\x02Vous n'êtes pas autorisé à attribuer des utilisateurs à d" +
+	"es Spaces car vous n'êtes pas le propriétaire.\x02Tous les utilisateurs " +
+	"de l'organisation sont déjà affectés.\x02Les propriétaires de l'organisa" +
+	"tion peuvent créer des utilisateurs.\x02Utilisateurs\x02Attribuer un uti" +
+	"lisateur\x02L'utilisateur est déjà attribué à ce Space.\x02Vous ne pouve" +
+	"z pas vous désattribuer d'un Space.\x02Désattribuer l'utilisateur du Spa" +
+	"ce\x02Désattribuer\x02Vous n'êtes pas autorisé à retirer des utilisateur" +
+	"s des Spaces, car vous n'en êtes pas le propriétaire.\x02Utilisateur dés" +
+	"attribué du Space.\x02Retirer «%[1]s» de ce Space ?\x02%[1]s · %[2]s\x02" +
+	"Aucun utilisateur attribué pour le moment.\x02Créer un Tag ou un groupe" +
+	"\x02Supprimer le Tag «%[1]s» ? Il sera retiré de tous les fichiers.\x02S" +
+	"upprimer le groupe de Tags «%[1]s» avec tous ses Tags ? Ils seront retir" +
+	"és de tous les fichiers.\x02Attribuer des Tags\x02Déplacer vers le grou" +
+	"pe\x02Groupe, %[1]d Tag\x02Groupe, %[1]d Tags\x02Super Tag\x02L'identifi" +
+	"ant du groupe de Tags est requis.\x02Le Tag n'est pas un groupe.\x02Crée" +
+	"r un utilisateur\x02Vous n'êtes pas autorisé à créer des utilisateurs. A" +
+	"ucune organisation sélectionnée.\x02Vous n'êtes pas autorisé à créer des" +
+	" utilisateurs car vous n'êtes pas le propriétaire.\x02Utilisateur créé. " +
+	"Le lien pour se connecter avec le SSO a été envoyé par e-mail. Les propr" +
+	"iétaires ont accès à tous les Spaces sans autre configuration.\x02Utilis" +
+	"ateur créé. Le lien pour se connecter avec le SSO a été envoyé par e-mai" +
+	"l. Attribuez maintenant l'utilisateur à un Space.\x02Utilisateur créé. L" +
+	"e mot de passe a été envoyé par e-mail. Les propriétaires peuvent accéde" +
+	"r à tous les Spaces sans configuration supplémentaire.\x02Utilisateur cr" +
+	"éé. Le mot de passe a été envoyé par e-mail. Attribuez ensuite l'utilis" +
+	"ateur à un Space.\x02Vous n'êtes pas autorisé à supprimer des utilisateu" +
+	"rs. Aucune organisation sélectionnée.\x02Vous n'êtes pas autorisé à supp" +
+	"rimer des utilisateurs parce que vous n'êtes pas propriétaire.\x02Utilis" +
+	"ateur retiré de l'organisation et compte supprimé globalement.\x02Utilis" +
+	"ateur retiré de l'organisation.\x02Modifier l'utilisateur\x02Lorsqu'une " +
+	"personne part, supprimez-la aussi ici. La désactiver chez le fournisseur" +
+	" d'identité ne suffit pas.\x02Réinitialiser le lien SSO\x02Réinitialiser" +
+	" le lien SSO de cet utilisateur ? Il sera déconnecté, puis de nouveau li" +
+	"é au moyen de son adresse e-mail lors de la prochaine connexion SSO. Si" +
+	" le SSO n'est pas exigé, son mot de passe et ses identifiants fonctionne" +
+	"ront d'ici là.\x02Utilisateur introuvable.\x02Cet utilisateur n'a pas de" +
+	" lien SSO.\x02Lien SSO réinitialisé. L'utilisateur sera à nouveau lié lo" +
+	"rs de la prochaine connexion SSO.\x02Retirer «%[1]s» de l'organisation ?" +
+	"\x02Retirer «%[1]s» de l'organisation et supprimer son compte globalemen" +
+	"t ?\x02Compte d'une autre organisation\x02Téléversement des fichiers, ve" +
+	"uillez patienter un moment.\x02Vous pourrez sélectionner un Space une fo" +
+	"is le téléversement terminé. Si rien ne se passe, ouvrez à nouveau les f" +
+	"ichiers.\x02Les fichiers ne sont plus disponibles.\x02Les fichiers sont " +
+	"conservés pendant %[1]d minutes, le temps que vous sélectionniez un Spac" +
+	"e. Veuillez les ouvrir ou les partager à nouveau.\x02Créez un Space ou d" +
+	"emandez à un propriétaire de votre organisation de vous en attribuer un." +
+	" Ouvrez ou partagez ensuite à nouveau les fichiers.\x02Sélectionnez un S" +
+	"pace dans les %[1]d minutes.\x02Sélectionner un Space\x02Le traitement d" +
+	"es fichiers partagés a échoué.\x02Fichiers téléversés, veuillez sélectio" +
+	"nner un Space.\x02Vous pouvez partager au maximum %[1]d fichiers à la fo" +
+	"is.\x02Les fichiers dépassent %[1]s au total.\x02Corps du téléversement " +
+	"mal formé.\x02Fichier téléversé, veuillez sélectionner un Space.\x02Iden" +
+	"tifiant d'autorisation OpenCloud invalide.\x02Lien public OpenCloud inva" +
+	"lide.\x02Importer un fichier depuis une URL\x02Un fichier partagé depuis" +
+	" OpenCloud est prêt à être importé.\x02Télécharger et continuer\x02Impor" +
+	"ter un fichier\x02Créer un champ\x02Champ «%[1]s» créé.\x02Champ supprim" +
+	"é.\x02Modifier le champ\x02Champ mis à jour.\x02Supprimer le champ «%[1" +
+	"]s» ?\x02Supprimer le champ «%[1]s» ? Sa valeur sera retirée de tous les" +
+	" fichiers qui l'utilisent (%[2]d). Cette action est irréversible.\x02Spa" +
+	"ce «%[1]s» créé.\x02Space introuvable.\x02Space supprimé.\x02Modifier le" +
+	" Space\x02Privé\x02Par défaut\x02Un propriétaire de votre organisation d" +
+	"oit vous attribuer un Space.\x02Spaces\x02%[1]s (%[2]s)\x02actif\x02Crée" +
+	"z votre premier Space\x02Un Space regroupe les documents d'un domaine, p" +
+	"ar exemple votre entreprise, un service ou vos documents privés. Choisis" +
+	"sez un nom proposé ou saisissez le vôtre.\x02Supprimer le Space «%[1]s» " +
+	"? Ses documents ne seront plus accessibles.\x02La page demandée n'a pas " +
+	"pu être chargée.\x02«%[1]s» attribué.\x02Créer et attribuer un Tag\x02Gr" +
+	"oupe de Tags «%[1]s» créé.\x02«%[1]s» créé et attribué.\x02Tag «%[1]s» c" +
+	"réé.\x02«%[1]s» supprimé.\x02Groupe, %[1]d Tags, %[2]d sélectionné(s)" +
+	"\x02Groupe, %[1]d Tag, %[2]d sélectionné(s)\x02Composé de %[1]s\x02Affic" +
+	"her les Tags attribués\x02Créer un groupe\x02Tags de «%[1]s»\x02Modifier" +
+	" le Tag\x02«%[1]s» mis à jour.\x02Mise en page non prise en charge.\x02M" +
+	"odifier les Tags attribués\x02Groupe «%[1]s»\x02Déplacer le Tag vers le " +
+	"groupe\x02Retiré du groupe.\x02Déplacé vers le groupe «%[1]s».\x02Retire" +
+	"r du groupe\x02Supprimer complètement le Tag «%[1]s» ? Il sera retiré de" +
+	" tous les fichiers, pas seulement de celui-ci.\x02«%[1]s» désattribué." +
+	"\x02«%[1]s» supprimé définitivement.\x02Supprimer définitivement «%[1]s»" +
+	" ? Toutes ses versions, ses Tags, les valeurs de ses champs et ses notes" +
+	" seront également supprimés. Cette action est irréversible.\x02Corbeille" +
+	" vidée.\x02Modifié le\x02Aucun Tag attribué.\x02Les dossiers ne peuvent " +
+	"pas être restaurés.\x02Le fichier n'est pas supprimé.\x02Le dossier pare" +
+	"nt d'origine est manquant. Restauré dans l'Inbox.\x02«%[1]s» restauré da" +
+	"ns l'Inbox.\x02«%[1]s» restauré.\x02«%[1]s» restauré dans «%[2]s».\x02Re" +
+	"staurer\x02Supprimer définitivement\x02Votre organisation ne permet pas " +
+	"de supprimer définitivement des fichiers.\x02Le fichier n'est plus dans " +
+	"la Corbeille.\x02La Corbeille est vide.\x02Supprimé : %[1]s par %[2]s" +
+	"\x02Vider la Corbeille\x02Supprimer définitivement tous les fichiers de " +
+	"la Corbeille de ce Space (%[1]d) ? Cette action est irréversible.\x02L'a" +
+	"perçu de fichier n'est pas disponible pour les dossiers.\x02Téléversemen" +
+	"t web\x02Ouvrir avec\x02Import URL\x02WebDAV\x02Extraction système\x02«%" +
+	"[1]s» est obligatoire.\x02Veuillez saisir une adresse e-mail valide.\x02" +
+	"«%[1]s» doit être d'au moins %[2]s.\x02«%[1]s» peut comporter au maximu" +
+	"m %[2]s caractères.\x02«%[1]s» ne doit pas dépasser %[2]s.\x02«%[1]s» n'" +
+	"est pas valide.\x02Le téléversement est trop volumineux.\x02Impossible d" +
+	"'analyser le fichier.\x02Le formulaire est trop volumineux.\x02Impossibl" +
+	"e d'analyser le formulaire.\x02Impossible de décoder le formulaire.\x02I" +
+	"mpossible de valider le formulaire.\x02Impossible d'analyser l'URL actue" +
+	"lle.\x02Impossible de décoder la requête URL.\x02Seuls les propriétaires" +
+	" de l'organisation peuvent gérer les Spaces, les utilisateurs et les par" +
+	"amètres.\x02Impossible, le fichier dépasse %[1]d MiB\x02Échec\x02En atte" +
+	"nte\x02Vous n'êtes pas autorisé à accéder à cette organisation.\x02Vous " +
+	"n'êtes pas autorisé à accéder à ce Space.\x02Contexte du Space introuvab" +
+	"le.\x02Impossible de vérifier l'accès.\x02Base de données de l'organisat" +
+	"ion introuvable.\x02Impossible de démarrer la transaction.\x02Impossible" +
+	" d'enregistrer le fichier.\x02Impossible de lire les données.\x02Aucun c" +
+	"ode de secours n'a été renvoyé.\x02Les codes de secours ont été régénéré" +
+	"s.\x02Impossible de régénérer les codes de secours.\x02Fermer la boîte d" +
+	"e dialogue\x02Fermer\x02Télécharger «%[1]s»\x02Taille maximale des fichi" +
+	"ers : %[1]s.\x02Suggestion\x02facultatif\x02requis\x02Actions\x02Pour co" +
+	"ntinuer, confirmez avec votre Passkey.\x02Utiliser plutôt un code de sec" +
+	"ours\x02Code de secours\x02Cette organisation est en mode maintenance. C" +
+	"ertaines fonctionnalités peuvent ne pas fonctionner. Veuillez contacter " +
+	"votre administrateur.\x02Phrase secrète de l’application\x02Déverrouille" +
+	"r l'application\x02La phrase secrète est requise.\x02Phrase secrète inva" +
+	"lide.\x02Une erreur s'est produite. Veuillez réessayer.\x02Trop de tenta" +
+	"tives de déverrouillage. Veuillez réessayer dans une minute.\x02Applicat" +
+	"ion déverrouillée. Démarrage en cours.\x02Menu principal\x02Donnez à ce " +
+	"Passkey un nom facultatif pour le reconnaître plus tard.\x02Après l'enre" +
+	"gistrement, de nouveaux codes de secours imprimables seront affichés une" +
+	" seule fois. Enregistrez-les avant de fermer. Vos codes de secours actue" +
+	"ls ne fonctionneront plus.\x02Après l'enregistrement, des codes de secou" +
+	"rs imprimables seront affichés une seule fois. Enregistrez-les avant de " +
+	"fermer.\x02Après la configuration, la connexion par mot de passe est dés" +
+	"activée pour ce compte. Utilisez plutôt les Passkeys et les codes de sec" +
+	"ours.\x02Nom du Passkey (facultatif)\x02Chargement…\x02Important : ces c" +
+	"odes de secours ne sont affichés qu'une seule fois. Enregistrez-les, imp" +
+	"rimez-les ou téléchargez-les maintenant avant de fermer cette fenêtre." +
+	"\x02Si vous perdez ces codes et votre Passkey, la récupération du compte" +
+	" pourrait ne plus être possible.\x02Codes de secours SimpleDMS\x02Généré" +
+	"\x02Gardez ces codes de secours dans un endroit sûr.\x02Ces codes ne son" +
+	"t affichés qu’une seule fois.\x02Codes\x02La boîte de dialogue d’impress" +
+	"ion est ouverte.\x02Les codes de secours ont été copiés dans le presse-p" +
+	"apiers.\x02Les codes de secours n'ont pas pu être copiés automatiquement" +
+	".\x02Les codes de secours ont été téléchargés.\x02Imprimer les codes\x02" +
+	"Copier les codes\x02Accepter la facturation sur facture\x02Accepter les " +
+	"transferts vers l’Inbox\x02Onglet actif\x02M'ajouter comme propriétaire " +
+	"du Space\x02Ajouter à l'Inbox\x02Administrateur\x02Autriche\x02Belgique" +
+	"\x02Texte\x02Colonne intégrée\x02Bulgarie\x02Lire les fichiers\x02Lire l" +
+	"’Inbox\x02Téléverser vers l’Inbox\x02Checkbox\x02Nettoyage en attente" +
+	"\x02Secret client\x02Confirmer la nouvelle phrase secrète\x02Confirmer l" +
+	"e mot de passe\x02Confirmer l'avertissement\x02Destination créée\x02Vale" +
+	"urs d’état des identifiants\x02Croatie\x02Mot de passe actuel ou tempora" +
+	"ire\x02Phrase secrète actuelle\x02Chypre\x02République tchèque\x02Suppri" +
+	"mer l'archive après décompression\x02Danemark\x02Description\x02Destinat" +
+	"ion\x02E-mail\x02Domaines e-mail\x02Anglais\x02Estonie\x02Champ\x02Fichi" +
+	"er\x02Type de fichier\x02Finlande\x02Prénom\x02Nom du dossier\x02France" +
+	"\x02Français\x02Allemand\x02Allemagne\x02Grèce\x02Groupe\x02Hongrie\x02I" +
+	"slande\x02Irlande\x02Est du Markdown\x02Utiliser la valeur dans le nom d" +
+	"u fichier\x02Est illimité\x02Italien\x02Italie\x02Libellé\x02Langue\x02N" +
+	"om\x02Lettonie\x02Disposition\x02Clés de modèles de bibliothèque\x02Liec" +
+	"htenstein\x02Lituanie\x02Local\x02Luxembourg\x02MCP\x02Malte\x02Taille m" +
+	"ax du téléversement MiB\x02Message\x02Argent\x02Pays-Bas\x02Nouveau nom " +
+	"de dossier\x02Nouveau nom\x02Nouvelle phrase secrète\x02Nouveau mot de p" +
+	"asse\x02Norvège\x02Nombre\x02Attribués uniquement\x02Opération\x02Opérat" +
+	"eur\x02Autre\x02Propriétaire\x02Ouvrir avec\x02Mot de passe\x02Pologne" +
+	"\x02Portugal\x02Onglet d’aperçu\x02Pro\x02En cours de traitement\x02URL " +
+	"push\x02Prêt\x02Rôle\x02Roumanie\x02S 3\x02Requête de recherche\x02Longu" +
+	"eur du secret\x02Afficher l’historique\x02Afficher les Tags\x02Simple" +
+	"\x02Slovaquie\x02Slovénie\x02Espagne\x02S'abonner à la newsletter\x02Sup" +
+	"er\x02Supporter\x02Suède\x02Suisse\x02Tag\x02Clés de modèle\x02Session t" +
+	"emporaire\x02Texte\x02Essai\x02URL\x02Import URL\x02Unité\x02Inconnu\x02" +
+	"Jeton de téléversement\x02Téléversement en cours\x02Utilisateur\x02Valeu" +
+	"r\x02Valeur de fin\x02Valeur de début\x02Numéro de version\x02Mode d'aff" +
+	"ichage\x02WebDAV\x02Interface web\x02Champs\x02Tailles\x02S'inscrire\x02" +
+	"Inscription\x02Essai gratuit de 30 jours, sans carte de crédit requise." +
+	"\x02Nom de l'organisation\x02Personnel\x02Pays\x02Accepter les condition" +
+	"s d'utilisation\x02Accepter la politique de confidentialité\x02Inscripti" +
+	"on réussie, veuillez vérifier vos e-mails pour votre mot de passe.\x02Ve" +
+	"uillez accepter les conditions d'utilisation et la politique de confiden" +
+	"tialité.\x02Pour une inscription hors de Suisse, veuillez indiquer le no" +
+	"m d'une organisation. Les particuliers ne peuvent s'inscrire que depuis " +
+	"la Suisse.\x02Trop de tentatives d'inscription. Veuillez réessayer dans " +
+	"une heure.\x02L'inscription est désactivée.\x02L'inscription est tempora" +
+	"irement indisponible.\x02Organisation supprimée.\x02%[1]s (%[2]d)\x02%[1" +
+	"]s, fichier supprimé le %[2]s\x02Une sauvegarde, une vérification des fi" +
+	"chiers ou une suppression définitive de cette organisation est en cours." +
+	" Veuillez réessayer plus tard.\x02Taille réelle %[1]s\x02Toutes les orga" +
+	"nisations\x02Un propriétaire doit supprimer la connexion SSO avant que v" +
+	"ous puissiez rétablir la période d’essai pour cette organisation.\x02Une" +
+	" organisation ne peut être supprimée définitivement que 30 jours après s" +
+	"a suppression.\x02Un compte avec l'adresse e-mail %[1]s existe déjà.\x02" +
+	"La récupération automatique nécessite un objet temporaire dans le stocka" +
+	"ge de cette organisation.\x02Retour aux organisations\x02L'adresse e-mai" +
+	"l d'un compte manque dans la sauvegarde.\x02Un contenu de fichier de la " +
+	"sauvegarde ne correspond pas au fichier stocké.\x02Le contenu d'un fichi" +
+	"er stocké manque dans la sauvegarde.\x02La sauvegarde contient une entré" +
+	"e non valide.\x02La sauvegarde contient un nom de fichier de stockage no" +
+	"n valide.\x02La sauvegarde contient des entrées en double.\x02L'entrée %" +
+	"[1]s de la sauvegarde n'est pas valide.\x02L'entrée %[1]s de la sauvegar" +
+	"de est manquante.\x02L'entrée %[1]s de la sauvegarde est trop volumineus" +
+	"e.\x02Fichier de sauvegarde\x02Le fichier de sauvegarde est vide.\x02La " +
+	"sauvegarde contient trop d'entrées.\x02La sauvegarde n'est pas une archi" +
+	"ve ZIP valide.\x02La sauvegarde est trop volumineuse. La taille maximale" +
+	" autorisée est %[1]s.\x02Sauvegarde restaurée en tant qu'organisation «%" +
+	"[1]s».\x02L'adresse e-mail d'un utilisateur manque dans la sauvegarde." +
+	"\x02Suppression définitive possible à partir du : %[1]s\x02Le changement" +
+	" de plan est désactivé.\x02Vérifier les fichiers\x02Consultez vos e-mail" +
+	"s\x02%[1]d fichiers stockés vérifiés avec %[2]d requêtes de liste en %[3" +
+	"]s. Le contenu des objets n'est pas vérifié.\x02Créer une organisation" +
+	"\x02Supprimer l'organisation «%[1]s» ? Tous les comptes qui lui appartie" +
+	"nnent seront supprimés globalement.\x02Supprimer définitivement «%[1]s» " +
+	"avec toutes ses versions, notes, Tags et champs ? Cette action est irrév" +
+	"ersible.\x02Space supprimé «%[1]s»\x02La suppression d'organisations est" +
+	" désactivée.\x02Document supprimé définitivement.\x02Modifier la limite " +
+	"d'envoi\x02La sauvegarde décompressée est trop volumineuse.\x02Taille at" +
+	"tendue %[1]s\x02Vérification des fichiers\x02Vérification des fichiers :" +
+	" %[1]s\x02Fichier récupéré à partir de son objet temporaire.\x02Fichiers" +
+	" : %[1]s\x02Filtrer les organisations\x02Important\x02E-mail du premier " +
+	"utilisateur : %[1]s\x02Initialisée : %[1]s\x02Mode maintenance : %[1]s" +
+	"\x02Plage de pagination invalide.\x02Manquant dans le stockage\x02Le plu" +
+	"s de fichiers d'abord\x02Le plus de stockage utilisé d'abord\x02Aucun co" +
+	"ntexte de compte disponible.\x02Ni somme de contrôle ni taille d'origine" +
+	" du téléversement n'est enregistrée. La taille de stockage n'a pas été c" +
+	"orrigée.\x02Aucun hash de contenu ou de stockage n'a été enregistré pour" +
+	" ce fichier. Son contenu téléversé ne peut pas être vérifié automatiquem" +
+	"ent.\x02Aucun problème détecté.\x02Aucune organisation trouvée.\x02Aucun" +
+	" objet temporaire\x02Pas une version de document, par exemple un aperçu" +
+	"\x02Non déplacé vers l'emplacement final\x02Objet %[1]s\x02Seuls les doc" +
+	"uments de la Corbeille peuvent être supprimés définitivement.\x02Ne rest" +
+	"aurez que des sauvegardes provenant de sources fiables. Les fichiers de " +
+	"sauvegarde, en particulier la base de données, peuvent être corrompus ou" +
+	" malveillants. Les utilisateurs de cette sauvegarde ne doivent pas déjà " +
+	"exister dans ce système. La restauration échoue si un compte avec la mêm" +
+	"e adresse e-mail existe déjà.\x02L'ID de l'organisation est requis.\x02L" +
+	"a restauration des sauvegardes d'organisations est désactivée.\x02Les sa" +
+	"uvegardes d'organisations sont désactivées.\x02Organisation créée. Le pr" +
+	"opriétaire reçoit le mot de passe par e-mail.\x02Organisation supprimée " +
+	"définitivement.\x02L'organisation n'est pas encore initialisée.\x02Organ" +
+	"isations\x02Organisations (%[1]d)\x02La suppression définitive a déjà co" +
+	"mmencé.\x02Supprimer définitivement l'organisation «%[1]s» avec tous ses" +
+	" fichiers et comptes ? Cette action est irréversible.\x02Plan changé en " +
+	"«%[1]s».\x02Plan : %[1]s\x02Veuillez ouvrir cette page depuis SimpleDMS" +
+	".\x02Veuillez sélectionner un fichier ZIP de sauvegarde.\x02Taille de st" +
+	"ockage enregistrée corrigée.\x02Récupérer à partir de l'objet temporaire" +
+	"\x02Restaurer la sauvegarde\x02Taille différente du téléversement\x02Tri" +
+	"er les organisations\x02Space «%[1]s»\x02Spaces : %[1]s\x02Quota de stoc" +
+	"kage : %[1]s\x02Stockage utilisé : %[1]s\x02Fichier stocké %[1]s\x02Fich" +
+	"ier stocké introuvable.\x02Stocké en dehors du stockage de l'organisatio" +
+	"n\x02Objet temporaire présent\x02La sauvegarde ne peut pas être créée, c" +
+	"ar des fichiers manquent ou sont endommagés dans le stockage (%[1]d). Ve" +
+	"uillez contacter le support.\x02Le contenu de ces fichiers n'est plus di" +
+	"sponible. Les téléchargements et les sauvegardes échouent.\x02Le fichier" +
+	" appartient à un autre emplacement de stockage.\x02Le contenu du fichier" +
+	" ne correspond pas au hash de contenu enregistré. Le fichier n'a pas été" +
+	" réparé.\x02Le problème n'existe plus. Rechargez la page pour voir l'éta" +
+	"t actuel.\x02La base de données de cette organisation ne peut pas être l" +
+	"ue. Si elle ne peut pas être réparée, supprimez son fichier et réessayez" +
+	".\x02La base de données de cette organisation est introuvable ou endomma" +
+	"gée.\x02L'objet n'a pas pu être vérifié. La taille n'a pas été corrigée." +
+	"\x02L'objet ne correspond pas au hash de stockage enregistré et aucun ha" +
+	"sh de contenu n'est disponible. Le fichier n'a pas été réparé.\x02La tai" +
+	"lle décompressée de l'objet est de %[1]d octets, alors que la taille enr" +
+	"egistrée du téléversement est de %[2]d octets. Le fichier n'a pas été ré" +
+	"paré.\x02La base de données de l'organisation «%[1]s» (%[2]s) ne peut pa" +
+	"s être lue. «%[1]s» a peut-être encore besoin de fichiers dans le stocka" +
+	"ge de cette organisation.\x02L'organisation «%[1]s» (%[2]s) a encore bes" +
+	"oin de fichiers dans le stockage de cette organisation. Consultez la vér" +
+	"ification des fichiers de «%[1]s».\x02Le fichier stocké a changé. Rechar" +
+	"gez la page et réessayez.\x02L'objet temporaire n'a pas pu être vérifié." +
+	" Le fichier n'a pas été récupéré.\x02L'objet temporaire n'existe plus." +
+	"\x02Ces fichiers se trouvent dans le stockage d'une autre organisation, " +
+	"par exemple après une restauration avec une ancienne version. Tant qu'il" +
+	"s s'y trouvent, l'autre organisation ne peut pas être supprimée définiti" +
+	"vement.\x02Ces fichiers ont été tronqués ou remplacés dans le stockage, " +
+	"ou leur taille enregistrée est erronée. Les hashs enregistrés doivent co" +
+	"rrespondre. Pour les anciens fichiers sans hash, seule la taille de stoc" +
+	"kage peut être corrigée, après décodage complet du fichier et vérificati" +
+	"on de sa taille d'origine.\x02Ces téléversements ont réussi il y a plus " +
+	"d'une heure, mais n'ont pas été déplacés vers leur emplacement final. Sa" +
+	"ns objet temporaire, les téléchargements et les sauvegardes échouent." +
+	"\x02Organisation sans nom\x02Cette version du format de sauvegarde n'est" +
+	" pas prise en charge.\x02Limite d'envoi : %[1]s\x02Utilisateurs : %[1]s" +
+	"\x02Vérifier le contenu et corriger la taille\x02Version %[1]d de «%[2]s" +
+	"»\x02Nous vous avons envoyé un e-mail avec un mot de passe temporaire. " +
+	"Utilisez-le pour vous connecter avec votre adresse e-mail.\x02Avec conne" +
+	"xions d'utilisateurs\x02Oui (%[1]s)\x02Vous téléchargez déjà une sauvega" +
+	"rde de cette organisation.\x02Vous n'êtes pas autorisé à supprimer cette" +
+	" organisation.\x02Vous n'êtes pas autorisé à télécharger la sauvegarde d" +
+	"e cette organisation.\x02Vous devez être administrateur pour changer les" +
+	" plans.\x02Vous devez être administrateur pour vérifier les fichiers." +
+	"\x02Vous devez être administrateur pour gérer les organisations.\x02Vous" +
+	" devez être administrateur pour réparer les fichiers.\x02Vous devez être" +
+	" administrateur pour restaurer des sauvegardes d'organisations.\x02Vous " +
+	"devez être connecté pour changer les plans.\x02Fichier ZIP, 512 MiB au m" +
+	"aximum\x02À propos\x02Informations juridiques\x02Mentions légales\x02Pol" +
+	"itique de confidentialité\x02Conditions d'utilisation\x02ID client\x02Na" +
+	"vigation principale\x02Votre navigateur ne peut pas lire cette vidéo." +
+	"\x02Votre navigateur ne peut pas lire ce fichier audio.\x02Les archives " +
+	"n'ont pas d'aperçu. Téléchargez le fichier pour l'ouvrir.\x02Ce type de " +
+	"fichier n'a pas d'aperçu. Téléchargez le fichier pour l'ouvrir.\x02Échec" +
+	" du téléversement.\x02La requête a expiré. Veuillez réessayer.\x02Imposs" +
+	"ible de joindre SimpleDMS. Vérifiez votre connexion et réessayez.\x02Ouv" +
+	"rir / fermer\x02Les sections réduites ne sont pas enregistrées.\x02Au mo" +
+	"ins 12 caractères\x02Séparez plusieurs domaines par des virgules\x02Les " +
+	"codes de secours n'ont pas pu être affichés. Veuillez les régénérer.\x02" +
+	"Ce navigateur ne prend pas en charge les Passkeys.\x02La connexion avec " +
+	"Passkey a été annulée.\x02La connexion avec Passkey a échoué. Veuillez r" +
+	"éessayer.\x02La confirmation avec Passkey a été annulée.\x02La confirma" +
+	"tion avec Passkey a échoué. Veuillez réessayer.\x02Passkey enregistré." +
+	"\x02Cet appareil possède déjà un Passkey pour votre compte.\x02L'enregis" +
+	"trement du Passkey a été annulé.\x02L'enregistrement du Passkey a échoué" +
+	". Veuillez réessayer.\x02Veuillez sélectionner un groupe de Tags.\x02Veu" +
+	"illez sélectionner un champ.\x02Veuillez sélectionner au moins un type d" +
+	"e document.\x02Veuillez sélectionner un utilisateur.\x02Veuillez sélecti" +
+	"onner un Space.\x02Vous êtes déconnecté à la fermeture du navigateur, au" +
+	" plus tard après 12 heures. Les identifiants MCP ne sont pas disponibles" +
+	".\x02Tous les utilisateurs de l'organisation peuvent envoyer des fichier" +
+	"s de leurs Inboxes vers ce Space, même s'ils n'y sont pas affectés.\x02A" +
+	"dresse du fournisseur d'identité commençant par https://, par exemple ht" +
+	"tps://login.example.com\x02À saisir de nouveau à chaque modification\x02" +
+	"Pour les nombres et les montants, par exemple km ou CHF\x02L'application" +
+	" démarre ensuite sans devoir être déverrouillée.\x02Unlimited\x02Ce PDF " +
+	"ne peut pas être affiché. Il est peut-être endommagé ou protégé par un m" +
+	"ot de passe. Téléchargez le fichier pour l'ouvrir.\x02La vérification a " +
+	"échoué. Veuillez réessayer.\x02Veuillez patienter jusqu'à la fin de la " +
+	"vérification.\x02La vérification a expiré. Veuillez réessayer.\x02La vér" +
+	"ification est temporairement indisponible. Veuillez réessayer.\x02Votre " +
+	"inscription est en cours d'envoi. Veuillez patienter.\x02Le délai de vér" +
+	"ification a expiré. Veuillez réessayer.\x02JavaScript est nécessaire pou" +
+	"r la vérification.\x02Le mot de passe temporaire a expiré.\x02Impossible" +
+	" de générer les codes de secours.\x02Le nouveau mot de passe doit être d" +
+	"ifférent du mot de passe actuel.\x02Un mot de passe est déjà défini. Veu" +
+	"illez plutôt utiliser le formulaire «Changer le mot de passe».\x02Le mot" +
+	" de passe doit contenir au moins douze caractères.\x02Les mots de passe " +
+	"ne correspondent pas.\x02Impossible de générer le sel.\x02Connexion avec" +
+	" Passkey invalide.\x02Échec de la connexion avec Passkey.\x02La connexio" +
+	"n avec Passkey n'est pas activée pour ce compte.\x02Échec de l'enregistr" +
+	"ement du Passkey.\x02Vous avez besoin d'au moins un Passkey avant de cré" +
+	"er des codes de secours.\x02Adresse e-mail ou code de secours invalide." +
+	"\x02Compte non trouvé.\x02Pour votre propre compte, utilisez «Régénérer " +
+	"les codes de secours» sur la page de votre compte.\x02Seuls les administ" +
+	"rateurs peuvent exécuter la récupération assistée de Passkey pour les ad" +
+	"ministrateurs et les supporters.\x02Le compte cible n'a aucun Passkey co" +
+	"nfiguré.\x02Passkey introuvable.\x02Configuration d'origine Passkey inva" +
+	"lide.\x02Configuration de l'ID RP Passkey manquante.\x02Impossible d'ini" +
+	"tialiser le service Passkey.\x02La demande de vérification du Passkey es" +
+	"t invalide ou a expiré.\x02Identifiant Passkey inconnu.\x02Compte Passke" +
+	"y introuvable.\x02Impossible de générer le mot de passe temporaire.\x02L" +
+	"'application est déjà initialisée.\x02Expire le\x02Nouvelle inscription " +
+	"d'organisation\x02L'organisation «%[1]s» a été enregistrée par %[2]s." +
+	"\x02Ceci est un message automatisé, veuillez ne pas répondre.\x02Bienven" +
+	"ue sur SimpleDMS\x02Réinitialisation du mot de passe SimpleDMS\x02Nouvel" +
+	" utilisateur connecté avec le SSO\x02%[1]s s'est connecté à l'organisati" +
+	"on «%[2]s» pour la première fois. Un compte utilisateur a été créé autom" +
+	"atiquement.\x02Attribuez ensuite un Space à l'utilisateur.\x02Connexion " +
+	"SSO modifiée\x02Si vous ne vous attendiez pas à cette modification, véri" +
+	"fiez immédiatement les paramètres SSO de l'organisation.\x02Ouvrir les p" +
+	"aramètres de l'organisation\x02Nouveaux identifiants %[1]s créés\x02Les " +
+	"identifiants %[1]s «%[2]s» ont été créés pour votre compte. Ils donnent " +
+	"accès au Space «%[3]s» de l'organisation «%[4]s».\x02Si vous n'avez pas " +
+	"créé ces identifiants, connectez-vous et révoquez-les immédiatement.\x02" +
+	"Le nouvel utilisateur a reçu un e-mail avec un mot de passe temporaire." +
+	"\x02Le nouvel utilisateur a reçu un e-mail avec le lien pour se connecte" +
+	"r avec le SSO.\x02Nouveau compte utilisateur créé\x02Vous avez créé un c" +
+	"ompte utilisateur pour %[1]s dans l'organisation «%[2]s».\x02Si vous n'a" +
+	"vez pas créé ce compte utilisateur, connectez-vous et supprimez-le imméd" +
+	"iatement.\x02Code de secours utilisé pour se connecter\x02Une connexion " +
+	"à votre compte a été effectuée avec un code de secours. Chaque code de " +
+	"secours ne peut être utilisé qu'une seule fois.\x02Si vous n'êtes pas à " +
+	"l'origine de cette connexion, régénérez immédiatement vos codes de secou" +
+	"rs et supprimez les Passkeys que vous ne reconnaissez pas.\x02Méthode de" +
+	" connexion modifiée\x02Si vous ne vous attendiez pas à cette modificatio" +
+	"n, quelqu'un d'autre a peut-être accès à votre compte. Réinitialisez vot" +
+	"re mot de passe, ou supprimez les Passkeys que vous ne reconnaissez pas " +
+	"et régénérez vos codes de secours. Si vous ne pouvez plus vous connecter" +
+	", contactez votre administrateur.\x02Plan de l'organisation modifié\x02L" +
+	"e plan de l'organisation «%[1]s» a été modifié par %[4]s. Ancien plan : " +
+	"%[2]s, nouveau plan : %[3]s.\x02Votre compte a été créé avec succès.\x02" +
+	"Veuillez vous connecter et changer votre mot de passe dès que possible." +
+	"\x02Ouvrir la page de connexion\x02Une réinitialisation du mot de passe " +
+	"a été demandée pour votre compte.\x02Votre ancien mot de passe fonctionn" +
+	"era encore jusqu'à ce que vous le changiez.\x02Si vous n'avez pas fait c" +
+	"ette demande, vous pouvez ignorer cet e-mail.\x02Votre compte a un Passk" +
+	"ey et n'utilise donc pas de mot de passe. Connectez-vous avec votre Pass" +
+	"key ou un code de secours.\x02Si vous n'avez ni l'un ni l'autre, demande" +
+	"z de nouveaux codes de secours à votre administrateur.\x02Connectez-vous" +
+	" avec le compte de votre organisation.\x02«%[1]s» vous a invité à rejoin" +
+	"dre l'organisation «%[2]s».\x02«%[1]s» vous a invité.\x02Votre mot de pa" +
+	"sse temporaire est\x02Identifiants introuvables.\x02L'identifiant MCP n'" +
+	"a pas d'accès en écriture.\x02Veuillez vous connecter à SimpleDMS avec l" +
+	"e SSO. Ces identifiants fonctionneront ensuite à nouveau.\x02Identifiant" +
+	" MCP invalide.\x02Reconnectez-vous sans «Session temporaire» pour gérer " +
+	"les identifiants MCP.\x02Veuillez saisir un libellé de client de %[1]d c" +
+	"aractères au maximum.\x02Un compte avec cette adresse e-mail existe déjà" +
+	". Veuillez vous connecter ou réinitialiser votre mot de passe.\x02L'appl" +
+	"ication n'est pas chiffrée avec une phrase secrète.\x02Aucune phrase sec" +
+	"rète définie.\x02La nouvelle phrase secrète est requise.\x02La nouvelle " +
+	"phrase secrète ne correspond pas à la confirmation.\x02La phrase secrète" +
+	" actuelle est requise.\x02La taille max du téléversement doit être supér" +
+	"ieure ou égale à 0.\x02Environnement d'exécution\x02Port d'écoute\x02Rép" +
+	"ertoire de données\x02CIDR des proxys de confiance\x02Remplacements par " +
+	"variables d'environnement au démarrage\x02Ces valeurs d'environnement su" +
+	"pplémentaires ont été relevées au démarrage. Les valeurs non définies ut" +
+	"ilisent les valeurs par défaut des composants ; les remplacements invali" +
+	"des peuvent revenir aux valeurs par défaut. Les paramètres de développem" +
+	"ent ne s'appliquent qu'en mode développement. Les mots de passe et le ch" +
+	"emin de profilage sont uniquement affichés comme définis ou non définis." +
+	"\x02Général\x02Origine publique\x02ID de la partie de confiance WebAuthn" +
+	"\x02Nom de la partie de confiance WebAuthn\x02Protection par phrase secr" +
+	"ète\x02Chiffrement des fichiers\x02Cookies non sécurisés\x02Taille maxi" +
+	"male de téléversement\x02Remplacer la configuration enregistrée au démar" +
+	"rage\x02Mode développement\x02Le mode développement est activé. Ne l’uti" +
+	"lisez pas en production.\x02Aucune origine publique n’est définie. Les e" +
+	"-mails ne peuvent pas contenir de lien vers l’application.\x02L’origine " +
+	"publique n’est pas une URL valide.\x02L’origine publique n’utilise pas H" +
+	"TTPS.\x02L'ID de la partie de confiance WebAuthn ne correspond pas à l'o" +
+	"rigine publique. Les Passkeys ne fonctionnent pas.\x02Les cookies de Ses" +
+	"sion sont aussi envoyés via des connexions non chiffrées.\x02Requête act" +
+	"uelle\x02Ouvrez cette page via votre reverse proxy. Le pair direct doit " +
+	"être votre proxy, l'IP client résolue doit être votre adresse client et" +
+	" le protocole détecté doit être HTTPS lorsque vous accédez au site en HT" +
+	"TPS. Les en-têtes forwarded reçus ne prouvent pas à eux seuls que le pro" +
+	"xy est de confiance.\x02Pair direct\x02IP client résolue\x02Protocole dé" +
+	"tecté\x02Connexion TLS directe\x02X-Forwarded-For reçu\x02X-Forwarded-Pr" +
+	"oto reçu\x02Turnstile\x02Mode\x02Clés de test de développement\x02Config" +
+	"uration enregistrée\x02Protection contre les robots à l'inscription\x02C" +
+	"lé de site\x02Clé secrète\x02Nom d'hôte attendu\x02L'inscription publiqu" +
+	"e est désactivée.\x02Turnstile nécessite les deux clés. L'inscription es" +
+	"t disponible sans vérification anti-robots.\x02En mode développement, Tu" +
+	"rnstile utilise des clés de test publiques, sans protection réelle contr" +
+	"e les robots.\x02Les clés de test Turnstile ne peuvent pas être utilisée" +
+	"s en production. L'inscription publique est bloquée.\x02Turnstile nécess" +
+	"ite une origine publique non locale. L'inscription publique est bloquée." +
+	"\x02Turnstile est activé. Les jetons et les identifiants sont vérifiés l" +
+	"ors de l'inscription.\x02Point de terminaison\x02Bucket\x02ID de clé d’a" +
+	"ccès\x02Clé d’accès secrète\x02SSL/TLS\x02Connexion\x02La connexion au s" +
+	"tockage n’est pas chiffrée.\x02OCR\x02Extraction de texte\x02Tika pour l" +
+	"a recherche, Xberg pour les LLM\x02Désactivé\x02Ni Xberg ni Tika n’est c" +
+	"onfiguré. Le texte des documents n’est pas extrait et ne peut pas être r" +
+	"echerché.\x02Taille maximale de fichier\x02URL Xberg\x02L’URL Xberg n’es" +
+	"t pas valide.\x02Connexion Xberg\x02URL Tika\x02L’URL Tika n’est pas val" +
+	"ide.\x02Connexion Tika\x02Aperçus PDF\x02URL Gotenberg\x02Gotenberg n’es" +
+	"t pas configuré. Les aperçus PDF des fichiers Office, HTML et Markdown s" +
+	"ont désactivés.\x02L’URL Gotenberg n’est pas valide.\x02Hôte\x02Port\x02" +
+	"Adresse de l’expéditeur\x02SSL/TLS implicite\x02Vérification du certific" +
+	"at\x02E-mails en attente d’envoi\x02E-mails qui n’ont pas pu être envoyé" +
+	"s\x02Aucun serveur de messagerie n’est configuré. Les e-mails, par exemp" +
+	"le pour réinitialiser un mot de passe, ne sont pas envoyés.\x02Aucune ad" +
+	"resse d’expéditeur n’est configurée. Les e-mails ne peuvent pas être env" +
+	"oyés.\x02Le certificat du serveur de messagerie n’est pas vérifié.\x02%[" +
+	"1]d e-mails n’ont pas pu être envoyés après %[2]d tentatives.\x021 e-mai" +
+	"l n'a pas pu être envoyé après %[1]d tentatives.\x02TLS\x02Certificats a" +
+	"utomatiques de Let's Encrypt\x02Hôtes\x02Aucun hôte n’est configuré pour" +
+	" les certificats automatiques.\x02HTTP, HTTPS doit être fourni par un re" +
+	"verse proxy\x02Seul le fichier de certificat ou le fichier de clé privée" +
+	" est défini. TLS est désactivé.\x02Fichiers de certificat\x02Fichier de " +
+	"certificat\x02Fichier de clé privée\x02Le certificat n’a pas pu être cha" +
+	"rgé : %[1]s\x02Certificat valide jusqu’au\x02Le certificat a expiré le %" +
+	"[1]s.\x02Le certificat expire le %[1]s.\x02Échec de la vérification\x02É" +
+	"chec de la vérification de %[1]s : %[2]s\x02Connecté\x02Connecté (%[1]s)" +
+	"\x02Non défini\x02Défini\x02Activé\x02Source d'URL non prise en charge." +
+	"\x02Impossible de télécharger le fichier depuis l’URL.\x02SimpleDMS n'a " +
+	"pas pu enregistrer le fichier importé. Réessayez ou demandez de l'aide à" +
+	" votre équipe d'administration.\x02Le traitement du fichier téléchargé a" +
+	" échoué.\x02URL invalide.\x02Le nom du fichier OpenCloud n'est pas pris " +
+	"en charge. Renommez le fichier et lancez un nouvel export.\x02Impossible" +
+	" de déterminer le nom du fichier.\x02SimpleDMS n'a pas pu établir de con" +
+	"nexion sécurisée avec OpenCloud. Demandez de l'aide à votre équipe d'adm" +
+	"inistration.\x02OpenCloud a mis trop de temps à répondre. Réessayez.\x02" +
+	"SimpleDMS n'a pas pu se connecter à OpenCloud. Réessayez plus tard ou de" +
+	"mandez de l'aide à votre équipe d'administration.\x02OpenCloud a refusé " +
+	"le mot de passe de l'intégration. Demandez à votre équipe d'administrati" +
+	"on de vérifier les paramètres de l'intégration.\x02OpenCloud n'autorise " +
+	"pas le téléchargement de ce fichier. Demandez l'accès à la personne prop" +
+	"riétaire du fichier ou à votre équipe d'administration.\x02Le lien OpenC" +
+	"loud a expiré ou n'est plus disponible. Lancez un nouvel export depuis O" +
+	"penCloud.\x02OpenCloud reçoit trop de requêtes. Patientez un instant et " +
+	"réessayez.\x02SimpleDMS n'a pas pu télécharger le fichier en toute sécur" +
+	"ité. Demandez à votre équipe d'administration de vérifier les paramètres" +
+	" de l'intégration.\x02OpenCloud n'a pas pu fournir le fichier pour le mo" +
+	"ment. Réessayez plus tard.\x02Impossible de télécharger le fichier depui" +
+	"s OpenCloud. Réessayez ou demandez de l'aide à votre équipe d'administra" +
+	"tion.\x02L’URL est obligatoire.\x02Seules les URL HTTP et HTTPS sont aut" +
+	"orisées.\x02Les identifiants dans l’URL ne sont pas autorisés.\x02Les UR" +
+	"L locales ne sont pas autorisées.\x02L’hôte cible n’est pas autorisé." +
+	"\x02L'import OpenCloud n'est pas configuré.\x02L'import OpenCloud n'est " +
+	"pas correctement configuré.\x02L'import OpenCloud nécessite HTTPS.\x02L'" +
+	"origine de callback OpenCloud est requise.\x02Origine de callback OpenCl" +
+	"oud invalide.\x02Trop de redirections.\x02L'application n'est pas encore" +
+	" déverrouillée. Veuillez réessayer plus tard.\x02L'organisation n'est pa" +
+	"s encore initialisée. Veuillez réessayer plus tard.\x02Erreur lors de l'" +
+	"ouverture de la base de données de l'organisation. Veuillez réessayer pl" +
+	"us tard.\x02Veuillez saisir un nom.\x02Fuseau horaire non valide.\x02Vot" +
+	"re organisation peut créer au maximum %[1]d utilisateurs en 24 heures. V" +
+	"euillez réessayer plus tard.\x02Un utilisateur avec cette adresse e-mail" +
+	" existe déjà, veuillez contacter l'assistance si vous souhaitez tout de " +
+	"même ajouter cet utilisateur.\x02Vous ne pouvez pas modifier votre propr" +
+	"e rôle. Un autre propriétaire doit le faire.\x02Votre organisation exige" +
+	" le SSO. Un autre propriétaire doit d'abord enregistrer un Passkey en ca" +
+	"s de panne du fournisseur d'identité.\x02Vous ne pouvez pas supprimer vo" +
+	"tre propre utilisateur dans la gestion de l'organisation.\x02La taille m" +
+	"ax du téléversement doit être supérieure ou égale à 0 MiB.\x02La taille " +
+	"max du téléversement est trop grande.\x02La taille max du téléversement " +
+	"doit être supérieure à 0 MiB lorsque « Illimité » est désactivé.\x02L'or" +
+	"ganisation est obligatoire.\x02Vous devez être connecté pour gérer les l" +
+	"imites de téléversement.\x02Vous devez être administrateur pour gérer le" +
+	"s limites de téléversement.\x02Le libellé des identifiants est obligatoi" +
+	"re.\x02Impossible de créer les identifiants.\x02Une entrée portant ce no" +
+	"m existe déjà.\x02La longueur du secret doit être comprise entre %[1]d e" +
+	"t %[2]d caractères.\x02Sélectionnez au moins une autorisation.\x02Le fic" +
+	"hier est un dossier.\x02Le type de document «%[1]s» existe déjà.\x02L’at" +
+	"tribut doit faire référence à un groupe de Tags.\x02Le groupe de Tags «%" +
+	"[1]s» est déjà ajouté à ce type de document.\x02Le champ «%[1]s» est déj" +
+	"à ajouté à ce type de document.\x02Note introuvable.\x02Le titre de la " +
+	"note ne doit pas être vide.\x02Le texte de la note ne doit pas être vide" +
+	".\x02Les fichiers source et cible doivent être différents.\x02Document i" +
+	"ntrouvable.\x02Vous ne pouvez pas accéder aux notes de ce document.\x02L" +
+	"a note a déjà été modifiée. Veuillez recharger la page.\x02Le fichier n'" +
+	"a pas de dossier parent.\x02Plage de texte invalide.\x02Le fichier sourc" +
+	"e n'a pas de versions.\x02Impossible de lire la version source.\x02Le fi" +
+	"chier source n'a pas de fichier stocké.\x02Impossible de lire les versio" +
+	"ns cibles.\x02Impossible de mettre à jour le fichier cible.\x02Impossibl" +
+	"e de supprimer les versions source.\x02Impossible de supprimer le fichie" +
+	"r source.\x02Les fichiers source et cible sont requis.\x02Le fichier n'a" +
+	"ppartient pas au Space actuel.\x02Impossible de fusionner les dossiers." +
+	"\x02Le fichier source est supprimé.\x02Le fichier source n'est pas dans " +
+	"l'Inbox.\x02Ordre de tri invalide.\x02L’Inbox de destination n’est pas d" +
+	"isponible.\x02Transfert vers l’Inbox\x02Le fichier a été modifié. Veuill" +
+	"ez recharger la page.\x02Seuls les fichiers dans l’Inbox peuvent être tr" +
+	"ansférés.\x02Impossible de prendre en charge le fichier téléversé.\x02Im" +
+	"possible de vérifier le fichier temporaire.\x02L'application n'est pas e" +
+	"ncore déverrouillée.\x02Le nom de fichier de stockage ne correspond pas." +
+	"\x02L’intégrité du fichier temporaire ne correspond pas.\x02Le fichier t" +
+	"éléversé est déjà en cours de traitement.\x02Le traitement du fichier t" +
+	"éléversé a été repris.\x02Plage de téléchargement invalide.\x02Un numér" +
+	"o de version est requis pour reprendre le téléchargement.\x02Version du " +
+	"fichier introuvable.\x02Le fichier doit être classé avant de pouvoir êtr" +
+	"e organisé.\x02Impossible d'organiser le dossier racine du Space.\x02Le " +
+	"mode dossier n'est pas activé.\x02L'élément du chemin est un fichier, pa" +
+	"s un dossier.\x02L'élément parent n'est pas un dossier.\x02La destinatio" +
+	"n n'est pas un dossier.\x02Impossible de déplacer un dossier dans lui-mê" +
+	"me.\x02C'est déjà l'emplacement actuel.\x02Impossible de déplacer un dos" +
+	"sier dans l'un de ses sous-dossiers.\x02Le dossier racine ne peut pas êt" +
+	"re renommé.\x02Le nom n'a pas changé.\x02Cycle détecté dans l'arborescen" +
+	"ce des dossiers.\x02Ce nom est trop long. Les caractères comme ä, é et l" +
+	"es emojis comptent plusieurs fois.\x02«%[1]s» est un nom réservé sous Wi" +
+	"ndows. Veuillez en choisir un autre.\x02Ce nom n'est pas autorisé. Utili" +
+	"sez 255 caractères au maximum, sans / \\ : * ? \x22 < > |.\x02«%[1]s» ex" +
+	"iste déjà.\x02Impossible d'obtenir le nom de l'objet.\x02Impossible d'ou" +
+	"vrir le fichier.\x02Emplacement de récupération du fichier invalide.\x02" +
+	"Nom de fichier de stockage invalide.\x02Le chemin de stockage est vide." +
+	"\x02Le téléversement est vide.\x02La taille du téléversement ne correspo" +
+	"nd pas.\x02Le téléversement n’est plus actif.\x02Le dossier a été suppri" +
+	"mé pendant le téléversement. Veuillez téléverser le fichier dans un autr" +
+	"e dossier.\x02Le nom du bucket est vide.\x02Le nom de fichier existe déj" +
+	"à.\x02Impossible de vérifier le fichier stocké.\x02Impossible d'obtenir" +
+	" l'identité x25519.\x02Impossible de copier le fichier temporaire.\x02Im" +
+	"possible de vérifier la limite de taille de téléversement.\x02Le téléver" +
+	"sement est trop volumineux. La taille maximale autorisée est %[1]s.\x02I" +
+	"l ne reste pas assez de stockage. L'organisation utilise %[1]s sur %[2]s" +
+	". Supprimez définitivement des fichiers ou demandez à un propriétaire de" +
+	" changer de plan.\x02Impossible de vérifier la limite de stockage.\x02Un" +
+	" fichier portant ce nom existe déjà.\x02Un fichier portant ce nom existe" +
+	" déjà dans la destination.\x02Facture\x02Numéro de facture\x02Date de fa" +
+	"cture\x02Fournisseur\x02Date d'échéance\x02Statut\x02Ouvert\x02Payé\x02E" +
+	"n retard\x02Statut de facture\x02Reçu\x02Date du reçu\x02Vendeur\x02Mode" +
+	" de paiement\x02Catégorie du reçu\x02Voyage\x02Repas\x02Bureau\x02Catégo" +
+	"rie\x02Logiciel\x02Contrat\x02Nom du contrat\x02Parties\x02Date de début" +
+	"\x02Date de fin\x02Brouillon\x02Expiré\x02Résilié\x02Statut du contrat" +
+	"\x02Type de contrat\x02Service\x02Vente\x02NDA\x02Bon de commande\x02Num" +
+	"éro de commande\x02Date de commande\x02Demandé par\x02Envoyé\x02Approuv" +
+	"é\x02Exécuté\x02Statut du bon de commande\x02Politique\x02Nom de la pol" +
+	"itique\x02Date d'entrée en vigueur\x02Archivé\x02Statut de la politique" +
+	"\x02Département de la politique\x02Département\x02RH\x02IT\x02Finance" +
+	"\x02Opérations\x02Document de projet\x02Nom du projet\x02Date cible\x02E" +
+	"n cours\x02Terminé\x02En pause\x02Statut du projet\x02Type de projet\x02" +
+	"Rapport\x02Spécification\x02Notes de réunion\x02Date de réunion\x02Organ" +
+	"isateur\x02Participants\x02Interne\x02Client\x02Final\x02Type de réunion" +
+	"\x02Statut de la réunion\x02Note de frais\x02Période du rapport\x02Emplo" +
+	"yé\x02Date de soumission\x02Soumis\x02Rejeté\x02Statut des frais\x02Dépa" +
+	"rtement des frais\x02Personne\x02Modèle de type de document inconnu.\x02" +
+	"La valeur ne correspond pas au type de champ.\x02Filtre de champ invalid" +
+	"e.\x02Plage du filtre de champ invalide.\x02Une valeur de date est requi" +
+	"se.\x02La valeur numérique est hors limites.\x02Impossible d'ajouter un " +
+	"groupe de Tags comme enfant.\x02Les groupes de Tags ne peuvent pas être " +
+	"attribués.\x02Le Tag est encore attribué à des fichiers.\x02Le Tag fait " +
+	"encore partie d'un Tag composé.\x02Le groupe de Tags est encore utilisé." +
+	"\x02Fichier ou Tag introuvable.\x02La destination doit être un groupe de" +
+	" Tags.\x02Une composition nécessite un Tag composé et un sous-Tag simple" +
+	".\x02Erreur\x02Aller au tableau de bord\x02Une connexion en tant qu'admi" +
+	"nistrateur système est requise.\x02Page introuvable.\x02Cet élément n'ex" +
+	"iste pas ou a été supprimé.\x02Cette entrée est encore utilisée et ne pe" +
+	"ut pas être supprimée.\x02Les modifications n'ont pas pu être enregistré" +
+	"es. Veuillez contacter le support.\x02La validation des données a échoué" +
+	".\x02Impossible d'analyser l'URL.\x02Votre Session a expiré. Veuillez re" +
+	"charger la page et vous reconnecter.\x02Votre fournisseur d'identité doi" +
+	"t confirmer votre connexion. Veuillez recharger la page et réessayer." +
+	"\x02Impossible de lire le cookie.\x02Cookie défini mais non valide.\x02C" +
+	"ookie défini mais vide.\x02Mode maintenance\x02L'application est verroui" +
+	"llée jusqu'à ce qu'un administrateur saisisse la phrase secrète.\x02Déve" +
+	"rrouillage de l’application en cours. Veuillez patienter.\x02L'identifia" +
+	"nt du fichier et l'identifiant du Tag sont requis.\x02Tag introuvable." +
+	"\x02L'identifiant du fichier et l'identifiant du champ sont requis.\x02C" +
+	"hamp introuvable.\x02Exactement une valeur typée est requise.\x02La date" +
+	" doit utiliser le format YYYY-MM-DD.\x02L’identifiant du fichier est néc" +
+	"essaire.\x02L'identifiant du fichier et l'identifiant du type de documen" +
+	"t sont requis.\x02Type de document introuvable.\x02Recherchez avec 300 c" +
+	"aractères et 16 sources au maximum.\x02L'offset doit être supérieur ou é" +
+	"gal à 0 et la longueur comprise entre 1 et 50000 caractères.\x02Identifi" +
+	"ant de dossier invalide.\x02Saisie de recherche invalide.\x02Filtrez sur" +
+	" 32 types de fichiers au maximum, par exemple .pdf, ou none pour les fic" +
+	"hiers sans extension.\x02Le texte du filtre de champ est trop long.\x02L" +
+	"'offset doit être compris entre 0 et 1000000 et la limite entre 1 et 100" +
+	".\x02Filtre de Tag invalide.\x02Contenu base64 invalide.\x02Les métadonn" +
+	"ées existent déjà ou sont encore utilisées.\x02La mise à niveau des mét" +
+	"adonnées est encore en cours.\x02Groupe de Tags introuvable.\x02L'identi" +
+	"fiant du type de document est requis.\x02Les identifiants des métadonnée" +
+	"s ne sont pas disponibles.\x02Le nom doit contenir entre 1 et 300 caract" +
+	"ères.\x02%[1]s est obligatoire.\x02Type de Tag invalide.\x02L'unité du " +
+	"champ est trop longue.\x02Type de champ invalide.\x02Exactement un ident" +
+	"ifiant de Tag ou un identifiant de champ est requis.\x02Attribut du type" +
+	" de document introuvable.\x02Sélectionnez entre 1 et 64 modèles de type " +
+	"de document.\x02L'offset doit être compris entre 0 et 1000000 et la long" +
+	"ueur entre 1 et 50000 caractères.\x02Les identifiants du document et de " +
+	"la note sont requis.\x02Le titre peut comporter jusqu'à 300 caractères e" +
+	"t le texte jusqu'à 50000.\x02Le message peut comporter jusqu'à 50000 car" +
+	"actères.\x02Gérer le Space\x02Changer de section\x02MCP\x02Avertissement" +
+	"\x02Déconnexion\x02À propos de SimpleDMS\x02Aucun problème trouvé\x021 p" +
+	"roblème nécessite votre attention\x02%[1]d problèmes nécessitent votre a" +
+	"ttention\x02Dernière vérification : %[1]s. Les modifications de la confi" +
+	"guration prennent effet après un redémarrage.\x02Non configuré\x02OK\x02" +
+	"Vous êtes déjà connecté. Veuillez recharger la page.\x02Impossible de gé" +
+	"nérer l'identifiant de Session.\x02Taille de téléversement invalide."
 
-var itIndex = []uint32{ // 1615 elements
+var itIndex = []uint32{ // 1619 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000012, 0x00000025, 0x000000bd,
 	0x000000d4, 0x000000ea, 0x00000125, 0x0000015c,
@@ -6432,332 +6443,333 @@ var itIndex = []uint32{ // 1615 elements
 	0x00003d5a, 0x00003d7a, 0x00003d93, 0x00003d9a,
 	0x00003ddb, 0x00003deb, 0x00003df6, 0x00003e02,
 	0x00003e0f, 0x00003e1b, 0x00003e28, 0x00003e3e,
-	0x00003e55, 0x00003e64, 0x00003e7c, 0x00003e87,
-	0x00003ed7, 0x00003ef9, 0x00003f08, 0x00003f53,
-	0x00003f72, 0x00003fed, 0x00003ff5, 0x00004001,
+	0x00003e55, 0x00003e64, 0x00003e70, 0x00003e83,
+	0x00003e9b, 0x00003ea6, 0x00003ef6, 0x00003f18,
+	0x00003f27, 0x00003f72, 0x00003f91, 0x0000400c,
 	// Entry 1E0 - 1FF
-	0x00004007, 0x0000401e, 0x00004038, 0x0000404d,
-	0x0000405c, 0x00004074, 0x00004084, 0x00004092,
-	0x00004099, 0x000040ab, 0x00004119, 0x0000412b,
-	0x00004183, 0x000041f6, 0x0000420b, 0x00004224,
-	0x00004292, 0x0000429f, 0x000042b6, 0x0000430d,
-	0x00004391, 0x000043ad, 0x000043c4, 0x000044bd,
-	0x000044c7, 0x000044ec, 0x00004509, 0x0000467a,
-	0x0000468a, 0x00004696, 0x000046ae, 0x000046c5,
+	0x00004014, 0x00004020, 0x00004026, 0x0000403d,
+	0x00004057, 0x0000406c, 0x0000407b, 0x00004093,
+	0x000040a3, 0x000040b1, 0x000040b8, 0x000040ca,
+	0x00004138, 0x0000414a, 0x000041a2, 0x00004215,
+	0x0000422a, 0x00004243, 0x000042b1, 0x000042be,
+	0x000042d5, 0x0000432c, 0x000043b0, 0x000043cc,
+	0x000043e3, 0x000044dc, 0x000044e6, 0x0000450b,
+	0x00004528, 0x00004699, 0x000046a9, 0x000046b5,
 	// Entry 200 - 21F
-	0x00004792, 0x000047a1, 0x000047aa, 0x000047cc,
-	0x00004839, 0x0000488f, 0x0000489d, 0x000048c0,
-	0x000048d7, 0x000048ef, 0x00004917, 0x00004931,
-	0x00004964, 0x00004981, 0x00004991, 0x000049f8,
-	0x00004a97, 0x00004a9d, 0x00004ad9, 0x00004b48,
-	0x00004b61, 0x00004b96, 0x00004bd0, 0x00004c0f,
-	0x00004c43, 0x00004c77, 0x00004cbd, 0x00004cd5,
-	0x00004d15, 0x00004d27, 0x00004d39, 0x00004d42,
+	0x000046cd, 0x000046e4, 0x000047b1, 0x000047c0,
+	0x000047c9, 0x000047eb, 0x00004858, 0x000048ae,
+	0x000048bc, 0x000048df, 0x000048f6, 0x0000490e,
+	0x00004936, 0x00004950, 0x00004983, 0x000049a0,
+	0x000049b0, 0x00004a17, 0x00004ab6, 0x00004abc,
+	0x00004af8, 0x00004b67, 0x00004b80, 0x00004bb5,
+	0x00004bef, 0x00004c2e, 0x00004c62, 0x00004c96,
+	0x00004cae, 0x00004cf4, 0x00004d0c, 0x00004d4c,
 	// Entry 220 - 23F
-	0x00004ed4, 0x00004f69, 0x00004f89, 0x00004ff7,
-	0x0000505a, 0x000050be, 0x0000510c, 0x00005126,
-	0x00005136, 0x000051d5, 0x0000524c, 0x0000528a,
-	0x000052a6, 0x000052df, 0x0000530d, 0x0000533c,
-	0x0000536e, 0x0000538b, 0x000053ae, 0x000053fe,
-	0x00005413, 0x00005442, 0x00005466, 0x0000548a,
-	0x000054b7, 0x000054dd, 0x0000551f, 0x00005532,
-	0x0000554b, 0x0000555f, 0x000055a0, 0x000055c1,
+	0x00004d5e, 0x00004d70, 0x00004d79, 0x00004f0b,
+	0x00004fa0, 0x00004fc0, 0x0000502e, 0x00005091,
+	0x000050f5, 0x00005143, 0x0000515d, 0x0000516d,
+	0x0000520c, 0x00005283, 0x000052c1, 0x000052dd,
+	0x00005316, 0x00005344, 0x00005373, 0x000053a5,
+	0x000053c2, 0x000053e5, 0x00005435, 0x0000544a,
+	0x00005479, 0x0000549d, 0x000054c1, 0x000054ee,
+	0x00005514, 0x00005556, 0x00005569, 0x00005582,
 	// Entry 240 - 25F
-	0x000055d9, 0x00005603, 0x0000568b, 0x000056a7,
-	0x000056cf, 0x000056e6, 0x000056fd, 0x00005712,
-	0x0000572c, 0x0000573c, 0x0000574b, 0x00005764,
-	0x0000577d, 0x00005793, 0x000057aa, 0x000057ca,
-	0x000057e7, 0x000057ef, 0x00005846, 0x00005888,
-	0x000058b4, 0x000058db, 0x000058f6, 0x0000591e,
-	0x00005958, 0x000059a2, 0x000059bd, 0x000059cc,
-	0x000059e7, 0x000059f9, 0x00005a0c, 0x00005a43,
+	0x00005596, 0x000055d7, 0x000055f8, 0x00005610,
+	0x0000563a, 0x000056c2, 0x000056de, 0x00005706,
+	0x0000571d, 0x00005734, 0x00005749, 0x00005763,
+	0x00005773, 0x00005782, 0x0000579b, 0x000057b4,
+	0x000057ca, 0x000057e1, 0x00005801, 0x0000581e,
+	0x00005826, 0x0000587d, 0x000058bf, 0x000058eb,
+	0x00005912, 0x0000592d, 0x00005955, 0x0000598f,
+	0x000059d9, 0x000059f4, 0x00005a03, 0x00005a1e,
 	// Entry 260 - 27F
-	0x00005a59, 0x00005add, 0x00005b42, 0x00005b65,
-	0x00005b87, 0x00005ba2, 0x00005bb5, 0x00005bc6,
-	0x00005be1, 0x00005c02, 0x00005c2a, 0x00005c4e,
-	0x00005cc6, 0x00005cd8, 0x00005cee, 0x00005d5a,
-	0x00005d72, 0x00005dad, 0x00005e14, 0x00005e79,
-	0x00005e93, 0x00005e9b, 0x00005eb8, 0x00005eee,
-	0x00005f3f, 0x00005f79, 0x00005fb2, 0x00005fb9,
-	0x00005fc8, 0x00005ff3, 0x00006028, 0x00006050,
+	0x00005a30, 0x00005a43, 0x00005a7a, 0x00005a90,
+	0x00005b14, 0x00005b79, 0x00005b9c, 0x00005bbe,
+	0x00005bd9, 0x00005bec, 0x00005bfd, 0x00005c18,
+	0x00005c39, 0x00005c61, 0x00005c85, 0x00005cfd,
+	0x00005d0f, 0x00005d25, 0x00005d91, 0x00005da9,
+	0x00005de4, 0x00005e4b, 0x00005eb0, 0x00005eca,
+	0x00005ed2, 0x00005eef, 0x00005f25, 0x00005f76,
+	0x00005fb0, 0x00005fe9, 0x00005ff0, 0x00005fff,
 	// Entry 280 - 29F
-	0x00006065, 0x000060ac, 0x000060d5, 0x000060fa,
-	0x00006109, 0x00006129, 0x0000613b, 0x00006177,
-	0x000061d4, 0x000061e0, 0x000061f2, 0x00006204,
-	0x00006216, 0x00006220, 0x00006248, 0x00006261,
-	0x0000626d, 0x000062b3, 0x000062f5, 0x0000638f,
-	0x000063fa, 0x00006483, 0x000064dc, 0x00006527,
-	0x0000656e, 0x000065b2, 0x000065d6, 0x000065e6,
-	0x0000665c, 0x00006677, 0x00006766, 0x0000677a,
+	0x0000602a, 0x0000605f, 0x00006087, 0x0000609c,
+	0x000060e3, 0x0000610c, 0x00006131, 0x00006140,
+	0x00006160, 0x00006172, 0x000061ae, 0x0000620b,
+	0x00006217, 0x00006229, 0x0000623b, 0x0000624d,
+	0x00006257, 0x0000627f, 0x00006298, 0x000062a4,
+	0x000062ea, 0x0000632c, 0x000063c6, 0x00006431,
+	0x000064ba, 0x00006513, 0x0000655e, 0x000065a5,
+	0x000065e9, 0x0000660d, 0x0000661d, 0x00006693,
 	// Entry 2A0 - 2BF
-	0x000067a4, 0x000067fe, 0x00006827, 0x00006878,
-	0x0000689b, 0x000068ce, 0x00006933, 0x00006955,
-	0x000069c0, 0x00006a3e, 0x00006a66, 0x00006a76,
-	0x00006aa4, 0x00006ac8, 0x00006afb, 0x00006b1c,
-	0x00006b3e, 0x00006b62, 0x00006b8d, 0x00006bb1,
-	0x00006bc5, 0x00006c02, 0x00006c15, 0x00006c22,
-	0x00006c2d, 0x00006c45, 0x00006c56, 0x00006c65,
-	0x00006c77, 0x00006c95, 0x00006d1f, 0x00006d37,
+	0x000066ae, 0x0000679d, 0x000067b1, 0x000067db,
+	0x00006835, 0x0000685e, 0x000068af, 0x000068d2,
+	0x00006905, 0x0000696a, 0x0000698c, 0x000069f7,
+	0x00006a75, 0x00006a9d, 0x00006aad, 0x00006adb,
+	0x00006aff, 0x00006b32, 0x00006b53, 0x00006b75,
+	0x00006b99, 0x00006bc4, 0x00006be8, 0x00006bfc,
+	0x00006c39, 0x00006c4c, 0x00006c59, 0x00006c64,
+	0x00006c7c, 0x00006c8d, 0x00006c9c, 0x00006cae,
 	// Entry 2C0 - 2DF
-	0x00006d4a, 0x00006d5b, 0x00006d6a, 0x00006d72,
-	0x00006d7e, 0x00006dc4, 0x00006dca, 0x00006dd8,
-	0x00006ddf, 0x00006df7, 0x00006e97, 0x00006ee4,
-	0x00006f12, 0x00006f27, 0x00006f3a, 0x00006f5a,
-	0x00006f78, 0x00006f8e, 0x00006fa3, 0x00006fc8,
-	0x00006fed, 0x00006fff, 0x00007014, 0x00007020,
-	0x00007031, 0x0000703e, 0x00007054, 0x0000706b,
-	0x00007082, 0x00007093, 0x000070a9, 0x000070bd,
+	0x00006ccc, 0x00006d56, 0x00006d6e, 0x00006d81,
+	0x00006d92, 0x00006da1, 0x00006da9, 0x00006db5,
+	0x00006dfb, 0x00006e01, 0x00006e0f, 0x00006e16,
+	0x00006e2e, 0x00006ece, 0x00006f1b, 0x00006f49,
+	0x00006f5e, 0x00006f71, 0x00006f91, 0x00006faf,
+	0x00006fc5, 0x00006fda, 0x00006fff, 0x00007024,
+	0x00007036, 0x0000704b, 0x00007057, 0x00007068,
+	0x00007075, 0x0000708b, 0x000070a2, 0x000070b9,
 	// Entry 2E0 - 2FF
-	0x000070dc, 0x000070ef, 0x0000714d, 0x00007166,
-	0x0000718b, 0x0000722e, 0x00007240, 0x0000724e,
-	0x00007264, 0x00007291, 0x000072ab, 0x000072e9,
-	0x0000730c, 0x00007324, 0x00007349, 0x00007354,
-	0x0000736c, 0x000073b4, 0x000073d5, 0x000073ea,
-	0x00007404, 0x00007413, 0x00007488, 0x000074c1,
-	0x000074d1, 0x000074da, 0x000074eb, 0x000074f2,
-	0x00007508, 0x00007523, 0x00007549, 0x0000756d,
+	0x000070ca, 0x000070e0, 0x000070f4, 0x00007113,
+	0x00007126, 0x00007184, 0x0000719d, 0x000071c2,
+	0x00007265, 0x00007277, 0x00007285, 0x0000729b,
+	0x000072c8, 0x000072e2, 0x00007320, 0x00007343,
+	0x0000735b, 0x00007380, 0x0000738b, 0x000073a3,
+	0x000073eb, 0x0000740c, 0x00007421, 0x0000743b,
+	0x0000744a, 0x000074bf, 0x000074f8, 0x00007508,
+	0x00007511, 0x00007522, 0x00007529, 0x0000753f,
 	// Entry 300 - 31F
-	0x0000759e, 0x000075c6, 0x000075df, 0x00007600,
-	0x00007620, 0x0000763c, 0x0000765e, 0x00007682,
-	0x000076a2, 0x000076c9, 0x000076f0, 0x00007745,
-	0x0000776d, 0x0000777a, 0x00007785, 0x000077be,
-	0x000077ee, 0x00007810, 0x00007832, 0x0000785c,
-	0x00007880, 0x0000789d, 0x000078b9, 0x000078e9,
-	0x00007913, 0x0000793e, 0x0000794e, 0x00007955,
-	0x00007967, 0x0000798b, 0x00007998, 0x000079a4,
+	0x0000755a, 0x00007580, 0x000075a4, 0x000075d5,
+	0x000075fd, 0x00007616, 0x00007637, 0x00007657,
+	0x00007673, 0x00007695, 0x000076b9, 0x000076d9,
+	0x00007700, 0x00007727, 0x0000777c, 0x000077a4,
+	0x000077b1, 0x000077bc, 0x000077f5, 0x00007825,
+	0x00007847, 0x00007869, 0x00007893, 0x000078b7,
+	0x000078d4, 0x000078f0, 0x00007920, 0x0000794a,
+	0x00007975, 0x00007985, 0x0000798c, 0x0000799e,
 	// Entry 320 - 33F
-	0x000079b1, 0x000079b8, 0x000079e5, 0x00007a04,
-	0x00007a12, 0x00007a96, 0x00007ab5, 0x00007ac1,
-	0x00007ae0, 0x00007af7, 0x00007b26, 0x00007b5a,
-	0x00007b82, 0x00007b92, 0x00007be2, 0x00007c8f,
-	0x00007cfe, 0x00007d7b, 0x00007d9a, 0x00007da9,
-	0x00007e3e, 0x00007ea4, 0x00007ebf, 0x00007ec8,
-	0x00007efd, 0x00007f2c, 0x00007f33, 0x00007f4e,
-	0x00007f83, 0x00007fbb, 0x00007fe4, 0x00007ff2,
+	0x000079c2, 0x000079cf, 0x000079db, 0x000079e8,
+	0x000079ef, 0x00007a1c, 0x00007a3b, 0x00007a49,
+	0x00007acd, 0x00007aec, 0x00007af8, 0x00007b17,
+	0x00007b2e, 0x00007b5d, 0x00007b91, 0x00007bb9,
+	0x00007bc9, 0x00007c19, 0x00007cc6, 0x00007d35,
+	0x00007db2, 0x00007dd1, 0x00007de0, 0x00007e75,
+	0x00007edb, 0x00007ef6, 0x00007eff, 0x00007f34,
+	0x00007f63, 0x00007f6a, 0x00007f85, 0x00007fba,
 	// Entry 340 - 35F
-	0x00007fff, 0x00008024, 0x00008047, 0x00008055,
-	0x0000807e, 0x00008091, 0x00008097, 0x0000809f,
-	0x000080a6, 0x000080ac, 0x000080be, 0x000080c7,
-	0x000080d4, 0x000080e2, 0x000080f4, 0x000080fd,
-	0x00008110, 0x0000811e, 0x00008138, 0x0000814a,
-	0x0000815a, 0x0000816e, 0x00008190, 0x00008198,
-	0x000081b6, 0x000081c9, 0x000081cf, 0x000081df,
-	0x00008204, 0x0000820e, 0x0000821a, 0x00008227,
+	0x00007ff2, 0x0000801b, 0x00008029, 0x00008036,
+	0x0000805b, 0x0000807e, 0x0000808c, 0x000080b5,
+	0x000080c8, 0x000080ce, 0x000080d6, 0x000080dd,
+	0x000080e3, 0x000080f5, 0x000080fe, 0x0000810b,
+	0x00008119, 0x0000812b, 0x00008134, 0x00008147,
+	0x00008155, 0x0000816f, 0x00008181, 0x00008191,
+	0x000081a5, 0x000081c7, 0x000081cf, 0x000081ed,
+	0x00008200, 0x00008206, 0x00008216, 0x0000823b,
 	// Entry 360 - 37F
-	0x0000822d, 0x0000823b, 0x00008243, 0x0000824b,
-	0x00008251, 0x00008256, 0x00008263, 0x0000826d,
-	0x00008272, 0x00008280, 0x00008288, 0x00008291,
-	0x00008299, 0x000082a2, 0x000082a9, 0x000082b0,
-	0x000082b9, 0x000082c1, 0x000082c9, 0x000082d5,
-	0x000082f5, 0x00008303, 0x0000830c, 0x00008313,
-	0x0000831d, 0x00008324, 0x0000832c, 0x00008335,
-	0x0000833c, 0x00008360, 0x0000836e, 0x00008377,
+	0x00008245, 0x00008251, 0x0000825e, 0x00008264,
+	0x00008272, 0x0000827a, 0x00008282, 0x00008288,
+	0x0000828d, 0x0000829a, 0x000082a4, 0x000082a9,
+	0x000082b7, 0x000082bf, 0x000082c8, 0x000082d0,
+	0x000082d9, 0x000082e0, 0x000082e7, 0x000082f0,
+	0x000082f8, 0x00008300, 0x0000830c, 0x0000832c,
+	0x0000833a, 0x00008343, 0x0000834a, 0x00008354,
+	0x0000835b, 0x00008363, 0x0000836c, 0x00008373,
 	// Entry 380 - 39F
-	0x0000837e, 0x0000838a, 0x0000838e, 0x00008394,
-	0x000083b7, 0x000083c1, 0x000083c8, 0x000083d4,
-	0x000083e8, 0x000083f3, 0x00008404, 0x00008413,
-	0x0000841c, 0x00008423, 0x00008432, 0x0000843d,
-	0x00008447, 0x0000844d, 0x0000845a, 0x00008463,
-	0x0000846c, 0x00008474, 0x0000847f, 0x00008490,
-	0x00008494, 0x000084a4, 0x000084ad, 0x000084b4,
-	0x000084ba, 0x000084c2, 0x000084c6, 0x000084d7,
+	0x00008397, 0x000083a5, 0x000083ae, 0x000083b5,
+	0x000083c1, 0x000083c5, 0x000083cb, 0x000083ee,
+	0x000083f8, 0x000083ff, 0x0000840b, 0x0000841f,
+	0x0000842a, 0x0000843b, 0x0000844a, 0x00008453,
+	0x0000845a, 0x00008469, 0x00008474, 0x0000847e,
+	0x00008484, 0x00008491, 0x0000849a, 0x000084a3,
+	0x000084ab, 0x000084b6, 0x000084c7, 0x000084cb,
+	0x000084db, 0x000084e4, 0x000084eb, 0x000084f1,
 	// Entry 3A0 - 3BF
-	0x000084ed, 0x000084ff, 0x0000850c, 0x00008515,
-	0x00008520, 0x00008529, 0x00008530, 0x0000854a,
-	0x00008550, 0x0000855c, 0x00008563, 0x0000856c,
-	0x00008570, 0x00008583, 0x00008596, 0x0000859c,
-	0x000085a2, 0x000085a6, 0x000085b7, 0x000085be,
-	0x000085ca, 0x000085df, 0x000085f4, 0x000085fb,
-	0x00008602, 0x00008610, 0x00008620, 0x00008630,
-	0x0000864d, 0x00008654, 0x00008664, 0x0000866a,
+	0x000084f9, 0x000084fd, 0x0000850e, 0x00008524,
+	0x00008536, 0x00008543, 0x0000854c, 0x00008557,
+	0x00008560, 0x00008567, 0x00008581, 0x00008587,
+	0x00008593, 0x0000859a, 0x000085a3, 0x000085a7,
+	0x000085ba, 0x000085cd, 0x000085d3, 0x000085d9,
+	0x000085dd, 0x000085ee, 0x000085f5, 0x00008601,
+	0x00008616, 0x0000862b, 0x00008632, 0x00008639,
+	0x00008647, 0x00008657, 0x00008667, 0x00008684,
 	// Entry 3C0 - 3DF
-	0x00008675, 0x00008680, 0x0000868e, 0x000086cf,
-	0x000086e3, 0x000086ed, 0x000086f3, 0x00008711,
-	0x00008735, 0x00008777, 0x000087b4, 0x00008837,
-	0x0000886e, 0x0000888f, 0x000088c4, 0x000088de,
-	0x000088ec, 0x00008906, 0x0000897f, 0x0000899a,
-	0x000089b2, 0x00008a2c, 0x00008a8d, 0x00008ac2,
-	0x00008b25, 0x00008b3f, 0x00008b72, 0x00008bb9,
-	0x00008bee, 0x00008c16, 0x00008c56, 0x00008c79,
+	0x0000868b, 0x0000869b, 0x000086a1, 0x000086ac,
+	0x000086b7, 0x000086c5, 0x00008706, 0x0000871a,
+	0x00008724, 0x0000872a, 0x00008748, 0x0000876c,
+	0x000087ae, 0x000087eb, 0x0000886e, 0x000088a5,
+	0x000088c6, 0x000088fb, 0x00008915, 0x00008923,
+	0x0000893d, 0x000089b6, 0x000089d1, 0x000089e9,
+	0x00008a63, 0x00008ac4, 0x00008af9, 0x00008b5c,
+	0x00008b76, 0x00008ba9, 0x00008bf0, 0x00008c25,
 	// Entry 3E0 - 3FF
-	0x00008ca1, 0x00008cc7, 0x00008cf2, 0x00008d01,
-	0x00008d1d, 0x00008d3d, 0x00008d66, 0x00008dad,
-	0x00008de0, 0x00008e12, 0x00008e3f, 0x00008e62,
-	0x00008e73, 0x00008e8b, 0x00008f06, 0x00008f1a,
-	0x00008f84, 0x00008fff, 0x00009019, 0x0000904a,
-	0x0000906f, 0x0000908e, 0x000090b6, 0x000090d0,
-	0x000090e3, 0x000090fd, 0x00009129, 0x00009135,
-	0x0000914b, 0x00009156, 0x00009175, 0x0000918a,
+	0x00008c4d, 0x00008c8d, 0x00008cb0, 0x00008cd8,
+	0x00008cfe, 0x00008d29, 0x00008d38, 0x00008d54,
+	0x00008d74, 0x00008d9d, 0x00008de4, 0x00008e17,
+	0x00008e49, 0x00008e76, 0x00008e99, 0x00008eaa,
+	0x00008ec2, 0x00008f3d, 0x00008f51, 0x00008fbb,
+	0x00009036, 0x00009050, 0x00009081, 0x000090a6,
+	0x000090c5, 0x000090ed, 0x00009107, 0x0000911a,
+	0x00009134, 0x00009160, 0x0000916c, 0x00009182,
 	// Entry 400 - 41F
-	0x000091a8, 0x000091ce, 0x000091ea, 0x000091fe,
-	0x0000921f, 0x00009244, 0x000092d3, 0x0000936a,
-	0x00009383, 0x000093a3, 0x000093bd, 0x000093fa,
-	0x00009421, 0x0000942f, 0x00009476, 0x0000959d,
-	0x000095c7, 0x00009605, 0x00009635, 0x0000967b,
-	0x000096a5, 0x000096d3, 0x000096e2, 0x000096f9,
-	0x00009725, 0x000097a8, 0x000097c5, 0x000097d2,
-	0x000097f3, 0x00009814, 0x00009851, 0x00009872,
+	0x0000918d, 0x000091ac, 0x000091c1, 0x000091df,
+	0x00009205, 0x00009221, 0x00009235, 0x00009256,
+	0x0000927b, 0x0000930a, 0x000093a1, 0x000093ba,
+	0x000093da, 0x000093f4, 0x00009431, 0x00009458,
+	0x00009466, 0x000094ad, 0x000095d4, 0x000095fe,
+	0x0000963c, 0x0000966c, 0x000096b2, 0x000096dc,
+	0x0000970a, 0x00009719, 0x00009730, 0x0000975c,
+	0x000097df, 0x000097fc, 0x00009809, 0x0000982a,
 	// Entry 420 - 43F
-	0x00009884, 0x000098a7, 0x000098c0, 0x000098d0,
-	0x000098dd, 0x000098fb, 0x00009914, 0x0000992a,
-	0x00009947, 0x0000997c, 0x00009998, 0x00009a1a,
-	0x00009a73, 0x00009aad, 0x00009b15, 0x00009b62,
-	0x00009bda, 0x00009c17, 0x00009c69, 0x00009cf6,
-	0x00009d8c, 0x00009e32, 0x00009ec5, 0x00009f03,
-	0x00009f5c, 0x00009f82, 0x0000a05d, 0x0000a1a9,
-	0x0000a251, 0x0000a26b, 0x0000a2a4, 0x0000a2c1,
+	0x0000984b, 0x00009888, 0x000098a9, 0x000098bb,
+	0x000098de, 0x000098f7, 0x00009907, 0x00009914,
+	0x00009932, 0x0000994b, 0x00009961, 0x0000997e,
+	0x000099b3, 0x000099cf, 0x00009a51, 0x00009aaa,
+	0x00009ae4, 0x00009b4c, 0x00009b99, 0x00009c11,
+	0x00009c4e, 0x00009ca0, 0x00009d2d, 0x00009dc3,
+	0x00009e69, 0x00009efc, 0x00009f3a, 0x00009f93,
+	0x00009fb9, 0x0000a094, 0x0000a1e0, 0x0000a288,
 	// Entry 440 - 45F
-	0x0000a2cf, 0x0000a2fe, 0x0000a31a, 0x0000a384,
-	0x0000a39d, 0x0000a3a9, 0x0000a3e2, 0x0000a418,
-	0x0000a45b, 0x0000a48c, 0x0000a4bf, 0x0000a4f9,
-	0x0000a529, 0x0000a574, 0x0000a5a9, 0x0000a5c3,
-	0x0000a5d0, 0x0000a5e4, 0x0000a5f0, 0x0000a60a,
-	0x0000a61e, 0x0000a628, 0x0000a63f, 0x0000a670,
-	0x0000a6a6, 0x0000a6f4, 0x0000a74a, 0x0000a764,
-	0x0000a786, 0x0000a7cd, 0x0000a7db, 0x0000a805,
+	0x0000a2a2, 0x0000a2db, 0x0000a2f8, 0x0000a306,
+	0x0000a335, 0x0000a351, 0x0000a3bb, 0x0000a3d4,
+	0x0000a3e0, 0x0000a419, 0x0000a44f, 0x0000a492,
+	0x0000a4c3, 0x0000a4f6, 0x0000a530, 0x0000a560,
+	0x0000a5ab, 0x0000a5e0, 0x0000a5fa, 0x0000a607,
+	0x0000a61b, 0x0000a627, 0x0000a641, 0x0000a655,
+	0x0000a65f, 0x0000a676, 0x0000a6a7, 0x0000a6dd,
+	0x0000a72b, 0x0000a781, 0x0000a79b, 0x0000a7bd,
 	// Entry 460 - 47F
-	0x0000a819, 0x0000a83c, 0x0000a87c, 0x0000a8a3,
-	0x0000a8c2, 0x0000a8ed, 0x0000a90d, 0x0000a939,
-	0x0000a94d, 0x0000a987, 0x0000a9ac, 0x0000a9dd,
-	0x0000a9f9, 0x0000aa0d, 0x0000aa34, 0x0000aa49,
-	0x0000aa5e, 0x0000aad0, 0x0000ab4b, 0x0000abad,
-	0x0000abd2, 0x0000abfc, 0x0000ac2d, 0x0000ac37,
-	0x0000acb5, 0x0000acdb, 0x0000ad04, 0x0000ad25,
-	0x0000ad5e, 0x0000ad91, 0x0000adbf, 0x0000ade9,
+	0x0000a804, 0x0000a812, 0x0000a83c, 0x0000a850,
+	0x0000a873, 0x0000a8b3, 0x0000a8da, 0x0000a8f9,
+	0x0000a924, 0x0000a944, 0x0000a970, 0x0000a984,
+	0x0000a9be, 0x0000a9e3, 0x0000aa14, 0x0000aa30,
+	0x0000aa44, 0x0000aa6b, 0x0000aa80, 0x0000aa95,
+	0x0000ab07, 0x0000ab82, 0x0000abe4, 0x0000ac09,
+	0x0000ac33, 0x0000ac64, 0x0000ac6e, 0x0000acec,
+	0x0000ad12, 0x0000ad3b, 0x0000ad5c, 0x0000ad95,
 	// Entry 480 - 49F
-	0x0000ae06, 0x0000ae2f, 0x0000ae6d, 0x0000aeb7,
-	0x0000aeeb, 0x0000af0a, 0x0000af28, 0x0000af48,
-	0x0000af6a, 0x0000afa5, 0x0000afcd, 0x0000b00c,
-	0x0000b03c, 0x0000b051, 0x0000b0a7, 0x0000b100,
-	0x0000b136, 0x0000b14b, 0x0000b17b, 0x0000b1a7,
-	0x0000b1d6, 0x0000b217, 0x0000b238, 0x0000b255,
-	0x0000b282, 0x0000b29f, 0x0000b2a8, 0x0000b2d0,
-	0x0000b309, 0x0000b33c, 0x0000b353, 0x0000b375,
+	0x0000adc8, 0x0000adf6, 0x0000ae20, 0x0000ae3d,
+	0x0000ae66, 0x0000aea4, 0x0000aeee, 0x0000af22,
+	0x0000af41, 0x0000af5f, 0x0000af7f, 0x0000afa1,
+	0x0000afdc, 0x0000b004, 0x0000b043, 0x0000b073,
+	0x0000b088, 0x0000b0de, 0x0000b137, 0x0000b16d,
+	0x0000b182, 0x0000b1b2, 0x0000b1de, 0x0000b20d,
+	0x0000b24e, 0x0000b26f, 0x0000b28c, 0x0000b2b9,
+	0x0000b2d6, 0x0000b2df, 0x0000b307, 0x0000b340,
 	// Entry 4A0 - 4BF
-	0x0000b3a5, 0x0000b427, 0x0000b449, 0x0000b464,
-	0x0000b4c3, 0x0000b4ec, 0x0000b50b, 0x0000b599,
-	0x0000b5e1, 0x0000b624, 0x0000b66c, 0x0000b688,
-	0x0000b6ce, 0x0000b71b, 0x0000b73c, 0x0000b7ba,
-	0x0000b833, 0x0000b850, 0x0000b950, 0x0000b975,
-	0x0000b9ea, 0x0000ba17, 0x0000ba4b, 0x0000ba62,
-	0x0000baab, 0x0000baf2, 0x0000bb32, 0x0000bba3,
-	0x0000bbfa, 0x0000bc29, 0x0000bc61, 0x0000bc7b,
+	0x0000b373, 0x0000b38a, 0x0000b3ac, 0x0000b3dc,
+	0x0000b45e, 0x0000b480, 0x0000b49b, 0x0000b4fa,
+	0x0000b523, 0x0000b542, 0x0000b5d0, 0x0000b618,
+	0x0000b65b, 0x0000b6a3, 0x0000b6bf, 0x0000b705,
+	0x0000b752, 0x0000b773, 0x0000b7f1, 0x0000b86a,
+	0x0000b887, 0x0000b987, 0x0000b9ac, 0x0000ba21,
+	0x0000ba4e, 0x0000ba82, 0x0000ba99, 0x0000bae2,
+	0x0000bb29, 0x0000bb69, 0x0000bbda, 0x0000bc31,
 	// Entry 4C0 - 4DF
-	0x0000bc99, 0x0000bcb2, 0x0000bce2, 0x0000bd38,
-	0x0000bd54, 0x0000bda1, 0x0000bddf, 0x0000be37,
-	0x0000be5d, 0x0000be7b, 0x0000bea0, 0x0000bed3,
-	0x0000befa, 0x0000bf43, 0x0000bf5a, 0x0000bf6b,
-	0x0000bf7e, 0x0000bf99, 0x0000bfcf, 0x0000c13d,
-	0x0000c146, 0x0000c157, 0x0000c177, 0x0000c199,
-	0x0000c1b3, 0x0000c1c9, 0x0000c1db, 0x0000c1fd,
-	0x0000c22f, 0x0000c245, 0x0000c283, 0x0000c2d7,
+	0x0000bc60, 0x0000bc98, 0x0000bcb2, 0x0000bcd0,
+	0x0000bce9, 0x0000bd19, 0x0000bd6f, 0x0000bd8b,
+	0x0000bdd8, 0x0000be16, 0x0000be6e, 0x0000be94,
+	0x0000beb2, 0x0000bed7, 0x0000bf0a, 0x0000bf31,
+	0x0000bf7a, 0x0000bf91, 0x0000bfa2, 0x0000bfb5,
+	0x0000bfd0, 0x0000c006, 0x0000c174, 0x0000c17d,
+	0x0000c18e, 0x0000c1ae, 0x0000c1d0, 0x0000c1ea,
+	0x0000c200, 0x0000c212, 0x0000c234, 0x0000c266,
 	// Entry 4E0 - 4FF
-	0x0000c302, 0x0000c326, 0x0000c388, 0x0000c3d9,
-	0x0000c3ec, 0x0000c52e, 0x0000c53b, 0x0000c54d,
-	0x0000c561, 0x0000c579, 0x0000c592, 0x0000c5ad,
-	0x0000c5b7, 0x0000c5c1, 0x0000c5e0, 0x0000c5f7,
-	0x0000c623, 0x0000c633, 0x0000c642, 0x0000c655,
-	0x0000c67f, 0x0000c6df, 0x0000c741, 0x0000c7ac,
-	0x0000c806, 0x0000c861, 0x0000c86a, 0x0000c871,
-	0x0000c886, 0x0000c8a0, 0x0000c8a8, 0x0000c8b4,
+	0x0000c27c, 0x0000c2ba, 0x0000c30e, 0x0000c339,
+	0x0000c35d, 0x0000c3bf, 0x0000c410, 0x0000c423,
+	0x0000c565, 0x0000c572, 0x0000c584, 0x0000c598,
+	0x0000c5b0, 0x0000c5c9, 0x0000c5e4, 0x0000c5ee,
+	0x0000c5f8, 0x0000c617, 0x0000c62e, 0x0000c65a,
+	0x0000c66a, 0x0000c679, 0x0000c68c, 0x0000c6b6,
+	0x0000c716, 0x0000c778, 0x0000c7e3, 0x0000c83d,
+	0x0000c898, 0x0000c8a1, 0x0000c8a8, 0x0000c8bd,
 	// Entry 500 - 51F
-	0x0000c8ed, 0x0000c8f1, 0x0000c906, 0x0000c92d,
-	0x0000c939, 0x0000c99e, 0x0000c9ba, 0x0000c9c4,
-	0x0000c9e1, 0x0000c9f3, 0x0000c9fc, 0x0000ca18,
-	0x0000ca29, 0x0000ca37, 0x0000ca45, 0x0000caa7,
-	0x0000cac8, 0x0000cacd, 0x0000cad3, 0x0000caea,
-	0x0000cafc, 0x0000cb15, 0x0000cb2f, 0x0000cb59,
-	0x0000cbc5, 0x0000cc16, 0x0000cc4f, 0x0000cc91,
-	0x0000cccf, 0x0000ccd3, 0x0000ccfb, 0x0000cd00,
+	0x0000c8d7, 0x0000c8df, 0x0000c8eb, 0x0000c924,
+	0x0000c928, 0x0000c93d, 0x0000c964, 0x0000c970,
+	0x0000c9d5, 0x0000c9f1, 0x0000c9fb, 0x0000ca18,
+	0x0000ca2a, 0x0000ca33, 0x0000ca4f, 0x0000ca60,
+	0x0000ca6e, 0x0000ca7c, 0x0000cade, 0x0000caff,
+	0x0000cb04, 0x0000cb0a, 0x0000cb21, 0x0000cb33,
+	0x0000cb4c, 0x0000cb66, 0x0000cb90, 0x0000cbfc,
+	0x0000cc4d, 0x0000cc86, 0x0000ccc8, 0x0000cd06,
 	// Entry 520 - 53F
-	0x0000cd36, 0x0000cd6a, 0x0000cdc8, 0x0000cddd,
-	0x0000cdf2, 0x0000ce0c, 0x0000ce37, 0x0000ce52,
-	0x0000ce76, 0x0000ce95, 0x0000ceab, 0x0000ced1,
-	0x0000ceda, 0x0000ceeb, 0x0000cef9, 0x0000cf03,
-	0x0000cf0c, 0x0000cf26, 0x0000cf4e, 0x0000cfb4,
-	0x0000cfe7, 0x0000cff7, 0x0000d056, 0x0000d07c,
-	0x0000d0ed, 0x0000d128, 0x0000d197, 0x0000d220,
-	0x0000d2a3, 0x0000d306, 0x0000d34e, 0x0000d3db,
+	0x0000cd0a, 0x0000cd32, 0x0000cd37, 0x0000cd6d,
+	0x0000cda1, 0x0000cdff, 0x0000ce14, 0x0000ce29,
+	0x0000ce43, 0x0000ce6e, 0x0000ce89, 0x0000cead,
+	0x0000cecc, 0x0000cee2, 0x0000cf08, 0x0000cf11,
+	0x0000cf22, 0x0000cf30, 0x0000cf3a, 0x0000cf43,
+	0x0000cf5d, 0x0000cf85, 0x0000cfeb, 0x0000d01e,
+	0x0000d02e, 0x0000d08d, 0x0000d0b3, 0x0000d124,
+	0x0000d15f, 0x0000d1ce, 0x0000d257, 0x0000d2da,
 	// Entry 540 - 55F
-	0x0000d423, 0x0000d482, 0x0000d494, 0x0000d4bb,
-	0x0000d4e8, 0x0000d50c, 0x0000d536, 0x0000d566,
-	0x0000d5a4, 0x0000d5d0, 0x0000d601, 0x0000d62b,
-	0x0000d644, 0x0000d677, 0x0000d6b9, 0x0000d704,
-	0x0000d717, 0x0000d770, 0x0000d7e2, 0x0000d824,
-	0x0000d8b7, 0x0000d903, 0x0000d950, 0x0000d988,
-	0x0000d9f2, 0x0000da14, 0x0000da58, 0x0000da98,
-	0x0000dac9, 0x0000daec, 0x0000db12, 0x0000db5d,
+	0x0000d33d, 0x0000d385, 0x0000d412, 0x0000d45a,
+	0x0000d4b9, 0x0000d4cb, 0x0000d4f2, 0x0000d51f,
+	0x0000d543, 0x0000d56d, 0x0000d59d, 0x0000d5db,
+	0x0000d607, 0x0000d638, 0x0000d662, 0x0000d67b,
+	0x0000d6ae, 0x0000d6f0, 0x0000d73b, 0x0000d74e,
+	0x0000d766, 0x0000d7bf, 0x0000d831, 0x0000d873,
+	0x0000d906, 0x0000d952, 0x0000d99f, 0x0000d9d7,
+	0x0000da41, 0x0000da63, 0x0000daa7, 0x0000dae7,
 	// Entry 560 - 57F
-	0x0000db83, 0x0000db9c, 0x0000dbc8, 0x0000dc00,
-	0x0000dc45, 0x0000dc82, 0x0000dc94, 0x0000dcc0,
-	0x0000dceb, 0x0000dd1f, 0x0000dd36, 0x0000dd67,
-	0x0000dd9d, 0x0000ddc4, 0x0000dde4, 0x0000de06,
-	0x0000de30, 0x0000de5c, 0x0000de8d, 0x0000debd,
-	0x0000dee9, 0x0000df11, 0x0000df41, 0x0000df6d,
-	0x0000df8c, 0x0000dfab, 0x0000dfcf, 0x0000dfe7,
-	0x0000e015, 0x0000e030, 0x0000e061, 0x0000e093,
+	0x0000db18, 0x0000db3b, 0x0000db61, 0x0000dbac,
+	0x0000dbd2, 0x0000dbeb, 0x0000dc17, 0x0000dc4f,
+	0x0000dc94, 0x0000dcd1, 0x0000dce3, 0x0000dd0f,
+	0x0000dd3a, 0x0000dd6e, 0x0000dd85, 0x0000ddb6,
+	0x0000ddec, 0x0000de13, 0x0000de33, 0x0000de55,
+	0x0000de7f, 0x0000deab, 0x0000dedc, 0x0000df0c,
+	0x0000df38, 0x0000df60, 0x0000df90, 0x0000dfbc,
+	0x0000dfdb, 0x0000dffa, 0x0000e01e, 0x0000e036,
 	// Entry 580 - 59F
-	0x0000e0bb, 0x0000e0e6, 0x0000e105, 0x0000e134,
-	0x0000e168, 0x0000e19a, 0x0000e1d7, 0x0000e1fa,
-	0x0000e23c, 0x0000e25b, 0x0000e29d, 0x0000e2d9,
-	0x0000e301, 0x0000e337, 0x0000e361, 0x0000e386,
-	0x0000e3b7, 0x0000e3dc, 0x0000e41e, 0x0000e451,
-	0x0000e46a, 0x0000e498, 0x0000e4f3, 0x0000e531,
-	0x0000e587, 0x0000e59e, 0x0000e5c9, 0x0000e5e5,
-	0x0000e612, 0x0000e639, 0x0000e660, 0x0000e679,
+	0x0000e064, 0x0000e07f, 0x0000e0b0, 0x0000e0e2,
+	0x0000e10a, 0x0000e135, 0x0000e154, 0x0000e183,
+	0x0000e1b7, 0x0000e1e9, 0x0000e226, 0x0000e249,
+	0x0000e28b, 0x0000e2aa, 0x0000e2ec, 0x0000e328,
+	0x0000e350, 0x0000e386, 0x0000e3b0, 0x0000e3d5,
+	0x0000e406, 0x0000e42b, 0x0000e46d, 0x0000e4a0,
+	0x0000e4b9, 0x0000e4e7, 0x0000e542, 0x0000e580,
+	0x0000e5d6, 0x0000e5ed, 0x0000e618, 0x0000e634,
 	// Entry 5A0 - 5BF
-	0x0000e6a8, 0x0000e6cb, 0x0000e727, 0x0000e744,
-	0x0000e75e, 0x0000e789, 0x0000e7b2, 0x0000e7da,
-	0x0000e81a, 0x0000e866, 0x0000e90a, 0x0000e93d,
-	0x0000e962, 0x0000e99a, 0x0000e9a2, 0x0000e9b1,
-	0x0000e9be, 0x0000e9c8, 0x0000e9d9, 0x0000e9df,
-	0x0000e9e6, 0x0000e9ed, 0x0000e9f8, 0x0000ea06,
-	0x0000ea0f, 0x0000ea1d, 0x0000ea27, 0x0000ea3b,
-	0x0000ea4e, 0x0000ea56, 0x0000ea5c, 0x0000ea64,
+	0x0000e661, 0x0000e688, 0x0000e6af, 0x0000e6c8,
+	0x0000e6f7, 0x0000e71a, 0x0000e776, 0x0000e793,
+	0x0000e7ad, 0x0000e7d8, 0x0000e801, 0x0000e829,
+	0x0000e869, 0x0000e8b5, 0x0000e959, 0x0000e98c,
+	0x0000e9b1, 0x0000e9e9, 0x0000e9f1, 0x0000ea00,
+	0x0000ea0d, 0x0000ea17, 0x0000ea28, 0x0000ea2e,
+	0x0000ea35, 0x0000ea3c, 0x0000ea47, 0x0000ea55,
+	0x0000ea5e, 0x0000ea6c, 0x0000ea76, 0x0000ea8a,
 	// Entry 5C0 - 5DF
-	0x0000ea6e, 0x0000ea77, 0x0000ea81, 0x0000ea90,
-	0x0000ea96, 0x0000eaa2, 0x0000eaac, 0x0000eab2,
-	0x0000eaba, 0x0000eac4, 0x0000ead4, 0x0000eae6,
-	0x0000eaef, 0x0000eaf7, 0x0000eafb, 0x0000eb0e,
-	0x0000eb1c, 0x0000eb28, 0x0000eb35, 0x0000eb3d,
-	0x0000eb47, 0x0000eb4d, 0x0000eb66, 0x0000eb6f,
-	0x0000eb83, 0x0000eb95, 0x0000eba0, 0x0000ebb5,
-	0x0000ebcc, 0x0000ebd4, 0x0000ebd7, 0x0000ebda,
+	0x0000ea9d, 0x0000eaa5, 0x0000eaab, 0x0000eab3,
+	0x0000eabd, 0x0000eac6, 0x0000ead0, 0x0000eadf,
+	0x0000eae5, 0x0000eaf1, 0x0000eafb, 0x0000eb01,
+	0x0000eb09, 0x0000eb13, 0x0000eb23, 0x0000eb35,
+	0x0000eb3e, 0x0000eb46, 0x0000eb4a, 0x0000eb5d,
+	0x0000eb6b, 0x0000eb77, 0x0000eb84, 0x0000eb8c,
+	0x0000eb96, 0x0000eb9c, 0x0000ebb5, 0x0000ebbe,
+	0x0000ebd2, 0x0000ebe4, 0x0000ebef, 0x0000ec04,
 	// Entry 5E0 - 5FF
-	0x0000ebe2, 0x0000ebed, 0x0000ec03, 0x0000ec11,
-	0x0000ec20, 0x0000ec29, 0x0000ec34, 0x0000ec3d,
-	0x0000ec50, 0x0000ec61, 0x0000ec6a, 0x0000ec75,
-	0x0000ec83, 0x0000ec91, 0x0000ec9f, 0x0000ecac,
-	0x0000ecb4, 0x0000ecbc, 0x0000ecc3, 0x0000ecd4,
-	0x0000ece9, 0x0000ecf4, 0x0000ed09, 0x0000ed14,
-	0x0000ed22, 0x0000ed2a, 0x0000ed34, 0x0000ed40,
-	0x0000ed4e, 0x0000ed56, 0x0000ed80, 0x0000edac,
+	0x0000ec1b, 0x0000ec23, 0x0000ec26, 0x0000ec29,
+	0x0000ec31, 0x0000ec3c, 0x0000ec52, 0x0000ec60,
+	0x0000ec6f, 0x0000ec78, 0x0000ec83, 0x0000ec8c,
+	0x0000ec9f, 0x0000ecb0, 0x0000ecb9, 0x0000ecc4,
+	0x0000ecd2, 0x0000ece0, 0x0000ecee, 0x0000ecfb,
+	0x0000ed03, 0x0000ed0b, 0x0000ed12, 0x0000ed23,
+	0x0000ed38, 0x0000ed43, 0x0000ed58, 0x0000ed63,
+	0x0000ed71, 0x0000ed79, 0x0000ed83, 0x0000ed8f,
 	// Entry 600 - 61F
-	0x0000edc8, 0x0000edf3, 0x0000ee13, 0x0000ee3b,
-	0x0000ee70, 0x0000ee9e, 0x0000eec5, 0x0000eef0,
-	0x0000ef13, 0x0000ef2b, 0x0000ef59, 0x0000ef9c,
-	0x0000efa3, 0x0000efb6, 0x0000eff0, 0x0000f004,
-	0x0000f035, 0x0000f06f, 0x0000f0b2, 0x0000f0d0,
-	0x0000f0ee, 0x0000f12f, 0x0000f185, 0x0000f1a4,
-	0x0000f1c4, 0x0000f1df, 0x0000f1f6, 0x0000f23f,
-	0x0000f26e, 0x0000f29d, 0x0000f2ae, 0x0000f2df,
+	0x0000ed9d, 0x0000eda5, 0x0000edcf, 0x0000edfb,
+	0x0000ee17, 0x0000ee42, 0x0000ee62, 0x0000ee8a,
+	0x0000eebf, 0x0000eeed, 0x0000ef14, 0x0000ef3f,
+	0x0000ef62, 0x0000ef7a, 0x0000efa8, 0x0000efeb,
+	0x0000eff2, 0x0000f005, 0x0000f03f, 0x0000f053,
+	0x0000f084, 0x0000f0be, 0x0000f101, 0x0000f11f,
+	0x0000f13d, 0x0000f17e, 0x0000f1d4, 0x0000f1f3,
+	0x0000f213, 0x0000f22e, 0x0000f245, 0x0000f28e,
 	// Entry 620 - 63F
-	0x0000f2f2, 0x0000f323, 0x0000f34d, 0x0000f36c,
-	0x0000f3a9, 0x0000f3c8, 0x0000f3f6, 0x0000f445,
-	0x0000f45d, 0x0000f47a, 0x0000f4d3, 0x0000f501,
-	0x0000f548, 0x0000f55f, 0x0000f57c, 0x0000f5ab,
-	0x0000f5dc, 0x0000f5f7, 0x0000f623, 0x0000f659,
-	0x0000f686, 0x0000f69d, 0x0000f6b5, 0x0000f6d9,
-	0x0000f6f3, 0x0000f72e, 0x0000f75b, 0x0000f78d,
-	0x0000f7e3, 0x0000f817, 0x0000f85a, 0x0000f88a,
+	0x0000f2bd, 0x0000f2ec, 0x0000f2fd, 0x0000f32e,
+	0x0000f341, 0x0000f372, 0x0000f39c, 0x0000f3bb,
+	0x0000f3f8, 0x0000f417, 0x0000f445, 0x0000f494,
+	0x0000f4ac, 0x0000f4c9, 0x0000f522, 0x0000f550,
+	0x0000f597, 0x0000f5ae, 0x0000f5cb, 0x0000f5fa,
+	0x0000f62b, 0x0000f646, 0x0000f672, 0x0000f6a8,
+	0x0000f6d5, 0x0000f6ec, 0x0000f704, 0x0000f728,
+	0x0000f742, 0x0000f77d, 0x0000f7aa, 0x0000f7dc,
 	// Entry 640 - 65F
-	0x0000f899, 0x0000f8a8, 0x0000f8ac, 0x0000f8b3,
-	0x0000f8bf, 0x0000f8d9, 0x0000f8f1, 0x0000f910,
-	0x0000f935, 0x0000f98e, 0x0000f99e, 0x0000f9a1,
-	0x0000f9d4, 0x0000f9fd, 0x0000fa24,
-} // Size: 6484 bytes
+	0x0000f832, 0x0000f866, 0x0000f8a9, 0x0000f8d9,
+	0x0000f8e8, 0x0000f8f7, 0x0000f8fb, 0x0000f902,
+	0x0000f90e, 0x0000f928, 0x0000f940, 0x0000f95f,
+	0x0000f984, 0x0000f9dd, 0x0000f9ed, 0x0000f9f0,
+	0x0000fa23, 0x0000fa4c, 0x0000fa73,
+} // Size: 6500 bytes
 
-const itData string = "" + // Size: 64036 bytes
+const itData string = "" + // Size: 64115 bytes
 	"\x02Cambia passphrase\x02Imposta passphrase\x02Dopo ogni riavvio, l'app " +
 	"resta bloccata finché qualcuno non inserisce la passphrase all'indirizzo" +
 	" %[1]s. Senza la passphrase, tutti i file sono persi.\x02Passphrase modi" +
@@ -6997,258 +7009,259 @@ const itData string = "" + // Size: 64036 bytes
 	"\x02%[1]s · Revocato: %[2]s\x02Revoca\x02Revocare «%[1]s»? Il suo client" +
 	" MCP perderà subito l'accesso.\x02Credenziali MCP\x02Crea Space\x02Cerca" +
 	" Space\x02Impostazioni\x02Facoltativo\x02Obbligatorio\x02Accedi con un P" +
-	"asskey\x02Backup ed eliminazione\x02Organizzazione\x02Eliminazione defin" +
-	"itiva\x02Consentito\x02Gli utenti possono eliminare definitivamente i fi" +
-	"le nel Cestino dei loro Space.\x02Disattiva eliminazione definitiva\x02N" +
-	"on consentito\x02I file eliminati restano nel Cestino e possono sempre e" +
-	"ssere ripristinati.\x02Attiva eliminazione definitiva\x02Attivare l'elim" +
-	"inazione definitiva? Tutti gli utenti potranno eliminare definitivamente" +
-	" i file nel Cestino dei loro Space.\x02Cestino\x02Abbonamento\x02Piano" +
-	"\x02Attiva obbligo Passkey\x02Disattiva obbligo Passkey\x02Single sign-o" +
-	"n (SSO)\x02OpenID Connect\x02URI di reindirizzamento\x02Non configurato" +
-	"\x02Configura SSO\x02Issuer\x02Pagina di accesso\x02Gli utenti possono u" +
-	"sare una password fino al primo accesso con SSO. I proprietari possono s" +
-	"empre usarne una.\x02Testa connessione\x02Gli utenti possono accedere co" +
-	"n l'SSO dopo che hai testato la connessione con successo.\x02L'SSO resta" +
-	" obbligatorio. Solo i proprietari possono accedere finché non hai testat" +
-	"o la connessione con successo.\x02Testa la connessione\x02Rendi obbligat" +
-	"orio l'SSO\x02Registra prima un Passkey per il tuo account. Ti serve per" +
-	" accedere se il provider di identità non funziona.\x02Nuovi utenti\x02Cr" +
-	"eati dai proprietari\x02Puoi far creare gli utenti automaticamente quand" +
-	"o accedono con SSO per la prima volta.\x02Puoi far creare gli utenti aut" +
-	"omaticamente quando accedono con SSO per la prima volta. Ogni utente inc" +
-	"ide sul prezzo del tuo piano.\x02Crea utenti automaticamente\x02Creati a" +
-	"utomaticamente\x02Gli utenti con il dominio e-mail %[1]s vengono creati " +
-	"quando accedono con SSO per la prima volta dalla pagina di accesso della" +
-	" tua organizzazione. Riceverai un'e-mail e potrai assegnarli agli Space." +
-	" Gli utenti eliminati non vengono creati di nuovo.\x02Disattiva\x02Utent" +
-	"i che lasciano l'organizzazione\x02Eliminali anche in SimpleDMS\x02Disat" +
-	"tivare un utente presso il provider di identità non lo elimina qui. Finc" +
-	"hé non lo elimini, può restare connesso fino a 1 ora, o 12 ore se il pro" +
-	"vider di identità non è raggiungibile. Le sue credenziali MCP e WebDAV f" +
-	"unzionano fino a %[1]d giorni. I proprietari, e gli utenti che possono a" +
-	"ncora usare una password, mantengono l'accesso finché non li elimini." +
-	"\x02Gestisci utenti\x02Non testato\x02Rendi facoltativo l'SSO\x02Elimina" +
-	" organizzazione\x02Eliminare l'organizzazione «%[1]s»? Tutti i suoi Spac" +
-	"e e file andranno persi e tutti gli account di sua proprietà verranno el" +
-	"iminati globalmente. Scarica prima un backup se hai ancora bisogno dei f" +
-	"ile.\x02Scarica backup\x02Utilizzo\x02Spazio di archiviazione rimanente" +
-	"\x02I caricamenti non sono possibili. Chiedi più spazio di archiviazione" +
-	" a un proprietario dell'organizzazione.\x02I caricamenti non sono possib" +
-	"ili. Elimina definitivamente dei file o cambia il piano.\x02Archiviazion" +
-	"e\x02Spazio di archiviazione utilizzato\x02Quota di archiviazione\x02Rin" +
-	"omina organizzazione\x02Organizzazione rinominata in «%[1]s».\x02Credenz" +
-	"iale MCP revocata.\x02Non sei autorizzato a revocare queste credenziali." +
-	"\x02Credenziali WebDAV revocate.\x02Connessione SSO\x02L'SSO richiede un" +
-	"'origine pubblica. Chiedi al tuo amministratore di impostare SIMPLEDMS_P" +
-	"UBLIC_ORIGIN.\x02Per configurare l'SSO o modificare l'emittente o l'ID c" +
-	"lient, chiedi al tuo amministratore di impostare SIMPLEDMS_SSO_LICENSE s" +
-	"u una chiave di licenza valida.\x02%[1]s\x02Inserisci un URL dell'issuer" +
-	" valido che inizi con https://.\x02La connessione SSO dell'organizzazion" +
-	"e «%[1]s» è stata salvata da %[2]s. Il provider di identità è %[3]s.\x02" +
-	"Connessione SSO salvata.\x02Ora i file possono essere eliminati definiti" +
-	"vamente.\x02I file non possono più essere eliminati definitivamente.\x02" +
-	"Inserisci domini e-mail come example.com, separati da virgole.\x02Gli ut" +
-	"enti non vengono più creati automaticamente.\x02Gli utenti vengono ora c" +
-	"reati al primo accesso SSO.\x02Devi essere amministratore per accedere a" +
-	"lle impostazioni di sistema.\x02Impostazioni di sistema\x02Devi essere a" +
-	"mministratore per accedere allo stato del sistema.\x02Stato del sistema" +
-	"\x02Verifica di nuovo\x02Conferma\x02Rendere obbligatorio l'SSO per ques" +
-	"ta organizzazione? Gli utenti non potranno più accedere con una password" +
-	" e le altre Session senza SSO verranno disconnesse. Le credenziali MCP e" +
-	" WebDAV degli utenti che non hanno effettuato l'accesso con SSO negli ul" +
-	"timi %[1]d giorni smetteranno di funzionare finché non lo faranno. I pro" +
-	"prietari potranno ancora usare un Passkey e manterranno le loro credenzi" +
-	"ali.\x02Rendere facoltativo l'SSO per questa organizzazione? Gli utenti " +
-	"che non hanno mai effettuato l'accesso con SSO potranno di nuovo usare u" +
-	"na password.\x02Testa prima la connessione SSO.\x02Registra prima un Pas" +
-	"skey per il tuo account. Ti serve per accedere se il provider di identit" +
-	"à non funziona.\x02L'SSO è ora facoltativo per l'organizzazione «%[1]s»" +
-	". La modifica è stata effettuata da %[2]s.\x02L'SSO è ora obbligatorio p" +
-	"er l'organizzazione «%[1]s». La modifica è stata effettuata da %[2]s." +
-	"\x02L'SSO è ora obbligatorio. Le altre Session senza SSO sono state disc" +
-	"onnesse.\x02L'SSO è ora facoltativo.\x02Obbligo Passkey\x02Attivare l'ob" +
-	"bligo Passkey per questa organizzazione? I membri avranno bisogno di un " +
-	"Passkey per continuare e le altre Session senza SSO verranno disconnesse" +
-	".\x02Disattivare l'obbligo Passkey per questa organizzazione? I membri p" +
-	"otranno di nuovo usare una password, se consentito.\x02Devi aver effettu" +
-	"ato l'accesso per gestire le organizzazioni.\x02Organizzazione non trova" +
-	"ta.\x02Solo i proprietari possono modificare l'obbligo Passkey.\x02Regis" +
-	"tra prima un Passkey per il tuo account.\x02Obbligo Passkey attivato per" +
-	" l'organizzazione.\x02Obbligo Passkey disattivato per l'organizzazione." +
-	"\x02Filtra le credenziali WebDAV\x02Ancora nessuna credenziale WebDAV." +
-	"\x02Crea credenziali per un dispositivo per caricare o leggere file tram" +
-	"ite WebDAV.\x02Copia l’URL WebDAV\x02L’URL WebDAV è stato copiato negli " +
-	"appunti.\x02Impossibile copiare l’URL WebDAV.\x02Nome utente: %[1]s · Cr" +
-	"eato: %[2]s\x02Nome utente: %[1]s · Ultimo utilizzo: %[2]s\x02Nome utent" +
-	"e: %[1]s · Revocato: %[2]s\x02Revocare «%[1]s»? Il suo dispositivo perde" +
-	"rà subito l'accesso.\x02Credenziali WebDAV\x02Aggiungi attributo campo" +
-	"\x02Attributo aggiunto.\x02Eliminare questo attributo? I valori nei file" +
-	" vengono mantenuti.\x02Aggiungi attributo gruppo di Tag\x02usato nel nom" +
-	"e del file\x02Eliminare il tipo di documento «%[1]s»?\x02Eliminare il ti" +
-	"po di documento «%[1]s»? Verrà rimosso da tutti i file che lo usano (%[2" +
-	"]d). I loro Tag e i valori dei campi restano.\x02Attributo «%[1]s» creat" +
-	"o.\x02Nessun altro gruppo di Tag disponibile.\x02Crea tipo di documento" +
-	"\x02Tipo documento creato.\x02Attributo eliminato.\x02Tipo documento eli" +
-	"minato.\x02Chiudi dettagli\x02Tipi documento\x02Importa dalla biblioteca" +
-	"\x02Modifica attributo campo\x02Attributo aggiornato.\x02Modifica attrib" +
-	"uto Tag\x02Attributo «%[1]s» aggiornato.\x02Tipi di documento importati." +
-	"\x02Importa\x02L'importazione è disponibile solo per gli Space senza tip" +
-	"i di documento, Tag e campi.\x02Nessun tipo di documento della bibliotec" +
-	"a disponibile al momento.\x02Seleziona i tipi di documento da importare:" +
-	"\x02Impossibile convertire l'id in intero.\x02Rinomina tipo di documento" +
-	"\x02Tipo documento rinominato in «%[1]s».\x02Non è possibile visualizzar" +
-	"e l'anteprima delle cartelle.\x02L'anteprima della sorgente originale è " +
-	"disponibile solo per i file HTML.\x02Nessun nuovo file trovato.\x02File " +
-	"caricati.\x02Sposta in un’altra Inbox\x02Ricarica metadati\x02Elimina da" +
-	"ll'Inbox\x02Eliminare questo file? Puoi ripristinarlo dal Cestino.\x02Se" +
-	"gna come completato\x02Il riconoscimento del testo (OCR) non è possibile" +
-	" per file superiori a %[1]d MiB. I suggerimenti si basano solo sul nome " +
-	"del file.\x02Il riconoscimento del testo (OCR) non è ancora pronto, i su" +
-	"ggerimenti si basano solo sul nome file.\x02Seleziona destinazione manua" +
-	"lmente\x02Suggerimenti basati sul nome file\x02Filtro origine non valido" +
-	".\x02Cerca in «Inbox»\x02Filtra per fonte\x02Il file non è nell'Inbox." +
-	"\x02Nessuna cartella corrispondente.\x02File «%[1]s» segnato come comple" +
-	"tato.\x02Spostato nell’Inbox di «%[1]s».\x02Nessun'altra Inbox disponibi" +
-	"le. Devi essere membro di un altro Space, oppure la sua Inbox deve accet" +
-	"tare trasferimenti.\x02Scegli un’Inbox\x02Inbox di destinazione\x02Puoi " +
-	"scegliere altri Space di questa organizzazione di cui sei membro o la cu" +
-	"i Inbox accetta trasferimenti.\x02Messaggio (facoltativo)\x02Il tuo mess" +
-	"aggio verrà salvato come nota con il tuo nome.\x02Lo spostamento rimuove" +
-	" il tipo di documento, i Tag e i campi. Le versioni e le note vengono ma" +
-	"ntenute.\x02Se non puoi aprire il Space di destinazione, perderai l’acce" +
-	"sso a questo file dopo lo spostamento.\x02Assegna utente allo Space\x02A" +
-	"ssegna\x02Utente assegnato allo Space.\x02Nessuno Space selezionato. Sel" +
-	"eziona prima uno Space.\x02Non ti è permesso assegnare utenti agli Space" +
-	"s perché non sei il proprietario.\x02Tutti gli utenti dell'organizzazion" +
-	"e sono già assegnati.\x02I proprietari dell'organizzazione possono crear" +
-	"e utenti.\x02Utenti\x02Assegna utente\x02L'utente è già assegnato a ques" +
-	"to Space.\x02Non puoi rimuovere la tua assegnazione da uno Space.\x02Rim" +
-	"uovi assegnazione utente dallo Space\x02Rimuovi assegnazione\x02Non puoi" +
-	" rimuovere utenti dagli Space perché non sei il proprietario.\x02Assegna" +
-	"zione utente rimossa dallo Space.\x02Rimuovere «%[1]s» da questo Space?" +
-	"\x02%[1]s · %[2]s\x02Ancora nessun utente assegnato.\x02Crea Tag o grupp" +
-	"o\x02Eliminare il Tag «%[1]s»? Verrà rimosso da tutti i file.\x02Elimina" +
-	"re il gruppo di Tag «%[1]s» con tutti i suoi Tag? Verranno rimossi da tu" +
-	"tti i file.\x02Assegna Tag\x02Sposta nel gruppo\x02Gruppo, %[1]d Tag\x02" +
-	"Gruppo, %[1]d Tag\x02Super Tag\x02L'ID del gruppo di Tag è obbligatorio." +
-	"\x02Il Tag non è un gruppo.\x02Crea utente\x02Non ti è permesso creare u" +
-	"tenti. Nessuna organizzazione selezionata.\x02Non ti è permesso creare u" +
-	"tenti perché non sei il proprietario.\x02Utente creato. Il link per acce" +
-	"dere con SSO è stato inviato via e-mail. I proprietari possono accedere " +
-	"a tutti gli Space senza ulteriori configurazioni.\x02Utente creato. Il l" +
-	"ink per accedere con SSO è stato inviato via e-mail. Ora assegna l'utent" +
-	"e a uno Space.\x02Utente creato. La password è stata inviata via email. " +
-	"I proprietari possono accedere a tutti gli Spaces senza ulteriori config" +
-	"urazioni.\x02Utente creato. La password è stata inviata via email. Ora a" +
-	"ssegna l'utente a uno Space.\x02Non ti è consentito eliminare utenti. Ne" +
-	"ssuna organizzazione selezionata.\x02Non ti è consentito eliminare utent" +
-	"i perché non sei il proprietario.\x02Utente rimosso dall'organizzazione " +
-	"e account eliminato globalmente.\x02Utente rimosso dall'organizzazione." +
-	"\x02Modifica utente\x02Quando qualcuno lascia l'organizzazione, eliminal" +
-	"o anche qui. Disattivarlo presso il provider di identità non basta.\x02R" +
-	"eimposta collegamento SSO\x02Reimpostare il collegamento SSO di questo u" +
-	"tente? L'utente verrà disconnesso e collegato tramite l'indirizzo e-mail" +
-	" al prossimo accesso SSO. Se l'SSO non è obbligatorio, fino ad allora la" +
-	" sua password e le sue credenziali funzioneranno.\x02Utente non trovato." +
-	"\x02Questo utente non ha un collegamento SSO.\x02Collegamento SSO reimpo" +
-	"stato. L'utente verrà collegato di nuovo al prossimo accesso SSO.\x02Rim" +
-	"uovere «%[1]s» dall'organizzazione?\x02Rimuovere «%[1]s» dall'organizzaz" +
-	"ione ed eliminare il suo account globalmente?\x02Account di un'altra org" +
-	"anizzazione\x02Caricamento dei file in corso, attendi un momento.\x02Pot" +
-	"rai selezionare uno Space al termine del caricamento. Se non succede nul" +
-	"la, apri di nuovo i file.\x02I file non sono più disponibili.\x02I file " +
-	"vengono conservati per %[1]d minuti finché non selezioni uno Space. Apri" +
-	"li o condividili di nuovo.\x02Crea uno Space o chiedi a un proprietario " +
-	"della tua organizzazione di assegnartene uno. Poi apri o condividi di nu" +
-	"ovo i file.\x02Seleziona uno Space entro %[1]d minuti.\x02Seleziona Spac" +
-	"e\x02L'elaborazione dei file condivisi è fallita.\x02File caricati, sele" +
-	"ziona uno Space.\x02Puoi condividere al massimo %[1]d file alla volta." +
-	"\x02I file superano %[1]s in totale.\x02Corpo del caricamento non valido" +
-	".\x02File caricato, seleziona uno Space.\x02ID di autorizzazione OpenClo" +
-	"ud non valido.\x02Link pubblico OpenCloud non valido.\x02Importa file da" +
-	" URL\x02Un file condiviso da OpenCloud è pronto per l'importazione.\x02S" +
-	"carica e continua\x02Importa file\x02Crea campo\x02Campo «%[1]s» creato." +
-	"\x02Campo eliminato.\x02Modifica campo\x02Campo aggiornato.\x02Eliminare" +
-	" il campo «%[1]s»?\x02Eliminare il campo «%[1]s»? Il suo valore verrà ri" +
-	"mosso da tutti i file che lo usano (%[2]d). Questa azione non può essere" +
-	" annullata.\x02Space «%[1]s» creato.\x02Space non trovato.\x02Space elim" +
-	"inato.\x02Modifica Space\x02Privato\x02Predefinito\x02Un proprietario de" +
-	"lla tua organizzazione deve assegnarti a uno Space.\x02Space\x02%[1]s (%" +
-	"[2]s)\x02attivo\x02Crea il tuo primo Space\x02Uno Space raccoglie i docu" +
-	"menti di un ambito, ad esempio la tua azienda, un reparto o i tuoi docum" +
-	"enti privati. Scegli un nome suggerito o inseriscine uno tuo.\x02Elimina" +
-	"re lo Space «%[1]s»? I suoi documenti non saranno più accessibili.\x02La" +
-	" pagina richiesta non può essere caricata.\x02«%[1]s» assegnato.\x02Crea" +
-	" e assegna Tag\x02Gruppo di Tag «%[1]s» creato.\x02«%[1]s» creato e asse" +
-	"gnato.\x02Tag «%[1]s» creato.\x02«%[1]s» eliminato.\x02Gruppo, %[1]d Tag" +
-	", %[2]d selezionati\x02Gruppo, %[1]d Tag, %[2]d selezionati\x02Composto " +
-	"da %[1]s\x02Mostra Tag assegnati\x02Crea gruppo\x02Tag di «%[1]s»\x02Mod" +
-	"ifica Tag\x02«%[1]s» aggiornato.\x02Layout non supportato.\x02Modifica T" +
-	"ag assegnati\x02Gruppo «%[1]s»\x02Sposta Tag nel gruppo\x02Rimosso dal g" +
-	"ruppo.\x02Spostato nel gruppo «%[1]s».\x02Rimuovi dal gruppo\x02Eliminar" +
-	"e completamente il Tag «%[1]s»? Verrà rimosso da tutti i file, non solo " +
-	"da questo.\x02«%[1]s» non assegnato.\x02«%[1]s» eliminato definitivament" +
-	"e.\x02Eliminare definitivamente «%[1]s»? Anche tutte le sue versioni, i " +
-	"Tag, i valori dei campi e le note verranno eliminati. Questa azione non " +
-	"può essere annullata.\x02Cestino svuotato.\x02Modificato il\x02Nessun Ta" +
-	"g assegnato.\x02Le cartelle non possono essere ripristinate.\x02Il file " +
-	"non è eliminato.\x02La cartella superiore originale manca. Ripristinato " +
-	"in Inbox.\x02«%[1]s» ripristinato nell'Inbox.\x02«%[1]s» ripristinato." +
-	"\x02«%[1]s» ripristinato in «%[2]s».\x02Ripristina\x02Elimina definitiva" +
-	"mente\x02La tua organizzazione non consente di eliminare definitivamente" +
-	" i file.\x02Il file non è più nel Cestino.\x02Il Cestino è vuoto.\x02Eli" +
-	"minato: %[1]s da %[2]s\x02Svuota Cestino\x02Eliminare definitivamente tu" +
-	"tti i file nel Cestino di questo Space (%[1]d)? Questa azione non può es" +
-	"sere annullata.\x02L'anteprima del file non è disponibile per le cartell" +
-	"e.\x02Caricamento web\x02Apri con\x02Importazione URL\x02WebDAV\x02Estra" +
-	"zione di sistema\x02«%[1]s» è obbligatorio.\x02Inserisci un indirizzo e-" +
-	"mail valido.\x02«%[1]s» deve essere almeno %[2]s.\x02«%[1]s» può avere a" +
-	"l massimo %[2]s caratteri.\x02«%[1]s» deve essere al massimo %[2]s.\x02«" +
-	"%[1]s» non è valido.\x02Il caricamento è troppo grande.\x02Impossibile a" +
-	"nalizzare il file.\x02Il modulo è troppo grande.\x02Impossibile analizza" +
-	"re il modulo.\x02Impossibile decodificare il modulo.\x02Impossibile vali" +
-	"dare il modulo.\x02Impossibile analizzare l'URL corrente.\x02Impossibile" +
-	" decodificare la query url.\x02Solo i proprietari dell'organizzazione po" +
-	"ssono gestire Space, utenti e impostazioni.\x02Non possibile, il file su" +
-	"pera %[1]d MiB\x02Non riuscito\x02In sospeso\x02Non sei autorizzato ad a" +
-	"ccedere a questa organizzazione.\x02Non sei autorizzato ad accedere a qu" +
-	"esto Space.\x02Contesto dello Space non trovato.\x02Impossibile verifica" +
-	"re l'accesso.\x02Database dell'organizzazione non trovato.\x02Impossibil" +
-	"e avviare la transazione.\x02Impossibile salvare il file.\x02Impossibile" +
-	" leggere i dati.\x02Non è stato restituito alcun codice di backup.\x02I " +
-	"codici di backup sono stati rigenerati.\x02Impossibile rigenerare i codi" +
-	"ci di backup.\x02Chiudi finestra\x02Chiudi\x02Scarica «%[1]s»\x02Dimensi" +
-	"one massima dei file: %[1]s.\x02Suggerimento\x02facoltativo\x02obbligato" +
-	"rio\x02Azioni\x02Per continuare, conferma con il tuo Passkey.\x02Usa inv" +
-	"ece un codice di backup\x02Codice Backup\x02Questa organizzazione è in m" +
-	"odalità manutenzione. Alcune funzionalità potrebbero non funzionare. Con" +
-	"tatta il tuo amministratore.\x02Passphrase dell’applicazione\x02Sblocca " +
-	"app\x02La passphrase è obbligatoria.\x02Passphrase non valida.\x02Qualco" +
-	"sa è andato storto. Riprova per favore.\x02Troppi tentativi di sblocco. " +
-	"Riprova tra un minuto.\x02Applicazione sbloccata. Avvio in corso.\x02Men" +
-	"u principale\x02Dai a questo Passkey un nome facoltativo, così potrai ri" +
-	"conoscerlo in seguito.\x02Dopo la registrazione verranno mostrati una so" +
-	"la volta nuovi codici di backup stampabili. Salvali prima di chiudere. I" +
-	" tuoi codici di backup attuali non funzioneranno più.\x02Dopo la registr" +
-	"azione verranno mostrati una sola volta codici di backup stampabili. Sal" +
-	"vali prima di chiudere.\x02Dopo la configurazione, l'accesso con passwor" +
-	"d è disattivato per questo account. Usa invece i Passkey e i codici di b" +
-	"ackup.\x02Nome del Passkey (facoltativo)\x02Caricamento…\x02Importante: " +
-	"questi codici di backup vengono mostrati una sola volta. Salvali, stampa" +
-	"li o scaricali ora prima di chiudere questa finestra di dialogo.\x02Se p" +
-	"erdi questi codici e il tuo Passkey, il recupero dell'account potrebbe n" +
-	"on essere più possibile.\x02Codici di backup SimpleDMS\x02Generato\x02Co" +
-	"nserva questi codici di backup in un luogo sicuro.\x02Questi codici veng" +
-	"ono mostrati una sola volta.\x02Codici\x02Finestra di stampa aperta.\x02" +
-	"I codici di backup sono stati copiati negli appunti.\x02Impossibile copi" +
-	"are automaticamente i codici di backup.\x02I codici di backup sono stati" +
-	" scaricati.\x02Stampa codici\x02Copia codici\x02Accettare l'addebito tra" +
-	"mite fattura\x02Accetta trasferimenti nell’Inbox\x02Scheda attiva\x02Agg" +
-	"iungimi come proprietario dello Space\x02Aggiungi all'Inbox\x02Admin\x02" +
-	"Austria\x02Belgio\x02Testo\x02Colonna integrata\x02Bulgaria\x02Leggi i f" +
-	"ile\x02Leggi l'Inbox\x02Carica nell'Inbox\x02Checkbox\x02Pulizia in sosp" +
-	"eso\x02Client secret\x02Conferma nuova passphrase\x02Conferma password" +
+	"asskey\x02Backup ed eliminazione\x02Organizzazione\x02Fuso orario\x02Cam" +
+	"bia fuso orario\x02Eliminazione definitiva\x02Consentito\x02Gli utenti p" +
+	"ossono eliminare definitivamente i file nel Cestino dei loro Space.\x02D" +
+	"isattiva eliminazione definitiva\x02Non consentito\x02I file eliminati r" +
+	"estano nel Cestino e possono sempre essere ripristinati.\x02Attiva elimi" +
+	"nazione definitiva\x02Attivare l'eliminazione definitiva? Tutti gli uten" +
+	"ti potranno eliminare definitivamente i file nel Cestino dei loro Space." +
+	"\x02Cestino\x02Abbonamento\x02Piano\x02Attiva obbligo Passkey\x02Disatti" +
+	"va obbligo Passkey\x02Single sign-on (SSO)\x02OpenID Connect\x02URI di r" +
+	"eindirizzamento\x02Non configurato\x02Configura SSO\x02Issuer\x02Pagina " +
+	"di accesso\x02Gli utenti possono usare una password fino al primo access" +
+	"o con SSO. I proprietari possono sempre usarne una.\x02Testa connessione" +
+	"\x02Gli utenti possono accedere con l'SSO dopo che hai testato la connes" +
+	"sione con successo.\x02L'SSO resta obbligatorio. Solo i proprietari poss" +
+	"ono accedere finché non hai testato la connessione con successo.\x02Test" +
+	"a la connessione\x02Rendi obbligatorio l'SSO\x02Registra prima un Passke" +
+	"y per il tuo account. Ti serve per accedere se il provider di identità n" +
+	"on funziona.\x02Nuovi utenti\x02Creati dai proprietari\x02Puoi far crear" +
+	"e gli utenti automaticamente quando accedono con SSO per la prima volta." +
+	"\x02Puoi far creare gli utenti automaticamente quando accedono con SSO p" +
+	"er la prima volta. Ogni utente incide sul prezzo del tuo piano.\x02Crea " +
+	"utenti automaticamente\x02Creati automaticamente\x02Gli utenti con il do" +
+	"minio e-mail %[1]s vengono creati quando accedono con SSO per la prima v" +
+	"olta dalla pagina di accesso della tua organizzazione. Riceverai un'e-ma" +
+	"il e potrai assegnarli agli Space. Gli utenti eliminati non vengono crea" +
+	"ti di nuovo.\x02Disattiva\x02Utenti che lasciano l'organizzazione\x02Eli" +
+	"minali anche in SimpleDMS\x02Disattivare un utente presso il provider di" +
+	" identità non lo elimina qui. Finché non lo elimini, può restare conness" +
+	"o fino a 1 ora, o 12 ore se il provider di identità non è raggiungibile." +
+	" Le sue credenziali MCP e WebDAV funzionano fino a %[1]d giorni. I propr" +
+	"ietari, e gli utenti che possono ancora usare una password, mantengono l" +
+	"'accesso finché non li elimini.\x02Gestisci utenti\x02Non testato\x02Ren" +
+	"di facoltativo l'SSO\x02Elimina organizzazione\x02Eliminare l'organizzaz" +
+	"ione «%[1]s»? Tutti i suoi Space e file andranno persi e tutti gli accou" +
+	"nt di sua proprietà verranno eliminati globalmente. Scarica prima un bac" +
+	"kup se hai ancora bisogno dei file.\x02Scarica backup\x02Utilizzo\x02Spa" +
+	"zio di archiviazione rimanente\x02I caricamenti non sono possibili. Chie" +
+	"di più spazio di archiviazione a un proprietario dell'organizzazione." +
+	"\x02I caricamenti non sono possibili. Elimina definitivamente dei file o" +
+	" cambia il piano.\x02Archiviazione\x02Spazio di archiviazione utilizzato" +
+	"\x02Quota di archiviazione\x02Rinomina organizzazione\x02Organizzazione " +
+	"rinominata in «%[1]s».\x02Credenziale MCP revocata.\x02Non sei autorizza" +
+	"to a revocare queste credenziali.\x02Credenziali WebDAV revocate.\x02Con" +
+	"nessione SSO\x02L'SSO richiede un'origine pubblica. Chiedi al tuo ammini" +
+	"stratore di impostare SIMPLEDMS_PUBLIC_ORIGIN.\x02Per configurare l'SSO " +
+	"o modificare l'emittente o l'ID client, chiedi al tuo amministratore di " +
+	"impostare SIMPLEDMS_SSO_LICENSE su una chiave di licenza valida.\x02%[1]" +
+	"s\x02Inserisci un URL dell'issuer valido che inizi con https://.\x02La c" +
+	"onnessione SSO dell'organizzazione «%[1]s» è stata salvata da %[2]s. Il " +
+	"provider di identità è %[3]s.\x02Connessione SSO salvata.\x02Ora i file " +
+	"possono essere eliminati definitivamente.\x02I file non possono più esse" +
+	"re eliminati definitivamente.\x02Inserisci domini e-mail come example.co" +
+	"m, separati da virgole.\x02Gli utenti non vengono più creati automaticam" +
+	"ente.\x02Gli utenti vengono ora creati al primo accesso SSO.\x02Fuso ora" +
+	"rio modificato.\x02Devi essere amministratore per accedere alle impostaz" +
+	"ioni di sistema.\x02Impostazioni di sistema\x02Devi essere amministrator" +
+	"e per accedere allo stato del sistema.\x02Stato del sistema\x02Verifica " +
+	"di nuovo\x02Conferma\x02Rendere obbligatorio l'SSO per questa organizzaz" +
+	"ione? Gli utenti non potranno più accedere con una password e le altre S" +
+	"ession senza SSO verranno disconnesse. Le credenziali MCP e WebDAV degli" +
+	" utenti che non hanno effettuato l'accesso con SSO negli ultimi %[1]d gi" +
+	"orni smetteranno di funzionare finché non lo faranno. I proprietari potr" +
+	"anno ancora usare un Passkey e manterranno le loro credenziali.\x02Rende" +
+	"re facoltativo l'SSO per questa organizzazione? Gli utenti che non hanno" +
+	" mai effettuato l'accesso con SSO potranno di nuovo usare una password." +
+	"\x02Testa prima la connessione SSO.\x02Registra prima un Passkey per il " +
+	"tuo account. Ti serve per accedere se il provider di identità non funzio" +
+	"na.\x02L'SSO è ora facoltativo per l'organizzazione «%[1]s». La modifica" +
+	" è stata effettuata da %[2]s.\x02L'SSO è ora obbligatorio per l'organizz" +
+	"azione «%[1]s». La modifica è stata effettuata da %[2]s.\x02L'SSO è ora " +
+	"obbligatorio. Le altre Session senza SSO sono state disconnesse.\x02L'SS" +
+	"O è ora facoltativo.\x02Obbligo Passkey\x02Attivare l'obbligo Passkey pe" +
+	"r questa organizzazione? I membri avranno bisogno di un Passkey per cont" +
+	"inuare e le altre Session senza SSO verranno disconnesse.\x02Disattivare" +
+	" l'obbligo Passkey per questa organizzazione? I membri potranno di nuovo" +
+	" usare una password, se consentito.\x02Devi aver effettuato l'accesso pe" +
+	"r gestire le organizzazioni.\x02Organizzazione non trovata.\x02Solo i pr" +
+	"oprietari possono modificare l'obbligo Passkey.\x02Registra prima un Pas" +
+	"skey per il tuo account.\x02Obbligo Passkey attivato per l'organizzazion" +
+	"e.\x02Obbligo Passkey disattivato per l'organizzazione.\x02Filtra le cre" +
+	"denziali WebDAV\x02Ancora nessuna credenziale WebDAV.\x02Crea credenzial" +
+	"i per un dispositivo per caricare o leggere file tramite WebDAV.\x02Copi" +
+	"a l’URL WebDAV\x02L’URL WebDAV è stato copiato negli appunti.\x02Impossi" +
+	"bile copiare l’URL WebDAV.\x02Nome utente: %[1]s · Creato: %[2]s\x02Nome" +
+	" utente: %[1]s · Ultimo utilizzo: %[2]s\x02Nome utente: %[1]s · Revocato" +
+	": %[2]s\x02Revocare «%[1]s»? Il suo dispositivo perderà subito l'accesso" +
+	".\x02Credenziali WebDAV\x02Aggiungi attributo campo\x02Attributo aggiunt" +
+	"o.\x02Eliminare questo attributo? I valori nei file vengono mantenuti." +
+	"\x02Aggiungi attributo gruppo di Tag\x02usato nel nome del file\x02Elimi" +
+	"nare il tipo di documento «%[1]s»?\x02Eliminare il tipo di documento «%[" +
+	"1]s»? Verrà rimosso da tutti i file che lo usano (%[2]d). I loro Tag e i" +
+	" valori dei campi restano.\x02Attributo «%[1]s» creato.\x02Nessun altro " +
+	"gruppo di Tag disponibile.\x02Crea tipo di documento\x02Tipo documento c" +
+	"reato.\x02Attributo eliminato.\x02Tipo documento eliminato.\x02Chiudi de" +
+	"ttagli\x02Tipi documento\x02Importa dalla biblioteca\x02Modifica attribu" +
+	"to campo\x02Attributo aggiornato.\x02Modifica attributo Tag\x02Attributo" +
+	" «%[1]s» aggiornato.\x02Tipi di documento importati.\x02Importa\x02L'imp" +
+	"ortazione è disponibile solo per gli Space senza tipi di documento, Tag " +
+	"e campi.\x02Nessun tipo di documento della biblioteca disponibile al mom" +
+	"ento.\x02Seleziona i tipi di documento da importare:\x02Impossibile conv" +
+	"ertire l'id in intero.\x02Rinomina tipo di documento\x02Tipo documento r" +
+	"inominato in «%[1]s».\x02Non è possibile visualizzare l'anteprima delle " +
+	"cartelle.\x02L'anteprima della sorgente originale è disponibile solo per" +
+	" i file HTML.\x02Nessun nuovo file trovato.\x02File caricati.\x02Sposta " +
+	"in un’altra Inbox\x02Ricarica metadati\x02Elimina dall'Inbox\x02Eliminar" +
+	"e questo file? Puoi ripristinarlo dal Cestino.\x02Segna come completato" +
+	"\x02Il riconoscimento del testo (OCR) non è possibile per file superiori" +
+	" a %[1]d MiB. I suggerimenti si basano solo sul nome del file.\x02Il ric" +
+	"onoscimento del testo (OCR) non è ancora pronto, i suggerimenti si basan" +
+	"o solo sul nome file.\x02Seleziona destinazione manualmente\x02Suggerime" +
+	"nti basati sul nome file\x02Filtro origine non valido.\x02Cerca in «Inbo" +
+	"x»\x02Filtra per fonte\x02Il file non è nell'Inbox.\x02Nessuna cartella " +
+	"corrispondente.\x02File «%[1]s» segnato come completato.\x02Spostato nel" +
+	"l’Inbox di «%[1]s».\x02Nessun'altra Inbox disponibile. Devi essere membr" +
+	"o di un altro Space, oppure la sua Inbox deve accettare trasferimenti." +
+	"\x02Scegli un’Inbox\x02Inbox di destinazione\x02Puoi scegliere altri Spa" +
+	"ce di questa organizzazione di cui sei membro o la cui Inbox accetta tra" +
+	"sferimenti.\x02Messaggio (facoltativo)\x02Il tuo messaggio verrà salvato" +
+	" come nota con il tuo nome.\x02Lo spostamento rimuove il tipo di documen" +
+	"to, i Tag e i campi. Le versioni e le note vengono mantenute.\x02Se non " +
+	"puoi aprire il Space di destinazione, perderai l’accesso a questo file d" +
+	"opo lo spostamento.\x02Assegna utente allo Space\x02Assegna\x02Utente as" +
+	"segnato allo Space.\x02Nessuno Space selezionato. Seleziona prima uno Sp" +
+	"ace.\x02Non ti è permesso assegnare utenti agli Spaces perché non sei il" +
+	" proprietario.\x02Tutti gli utenti dell'organizzazione sono già assegnat" +
+	"i.\x02I proprietari dell'organizzazione possono creare utenti.\x02Utenti" +
+	"\x02Assegna utente\x02L'utente è già assegnato a questo Space.\x02Non pu" +
+	"oi rimuovere la tua assegnazione da uno Space.\x02Rimuovi assegnazione u" +
+	"tente dallo Space\x02Rimuovi assegnazione\x02Non puoi rimuovere utenti d" +
+	"agli Space perché non sei il proprietario.\x02Assegnazione utente rimoss" +
+	"a dallo Space.\x02Rimuovere «%[1]s» da questo Space?\x02%[1]s · %[2]s" +
+	"\x02Ancora nessun utente assegnato.\x02Crea Tag o gruppo\x02Eliminare il" +
+	" Tag «%[1]s»? Verrà rimosso da tutti i file.\x02Eliminare il gruppo di T" +
+	"ag «%[1]s» con tutti i suoi Tag? Verranno rimossi da tutti i file.\x02As" +
+	"segna Tag\x02Sposta nel gruppo\x02Gruppo, %[1]d Tag\x02Gruppo, %[1]d Tag" +
+	"\x02Super Tag\x02L'ID del gruppo di Tag è obbligatorio.\x02Il Tag non è " +
+	"un gruppo.\x02Crea utente\x02Non ti è permesso creare utenti. Nessuna or" +
+	"ganizzazione selezionata.\x02Non ti è permesso creare utenti perché non " +
+	"sei il proprietario.\x02Utente creato. Il link per accedere con SSO è st" +
+	"ato inviato via e-mail. I proprietari possono accedere a tutti gli Space" +
+	" senza ulteriori configurazioni.\x02Utente creato. Il link per accedere " +
+	"con SSO è stato inviato via e-mail. Ora assegna l'utente a uno Space." +
+	"\x02Utente creato. La password è stata inviata via email. I proprietari " +
+	"possono accedere a tutti gli Spaces senza ulteriori configurazioni.\x02U" +
+	"tente creato. La password è stata inviata via email. Ora assegna l'utent" +
+	"e a uno Space.\x02Non ti è consentito eliminare utenti. Nessuna organizz" +
+	"azione selezionata.\x02Non ti è consentito eliminare utenti perché non s" +
+	"ei il proprietario.\x02Utente rimosso dall'organizzazione e account elim" +
+	"inato globalmente.\x02Utente rimosso dall'organizzazione.\x02Modifica ut" +
+	"ente\x02Quando qualcuno lascia l'organizzazione, eliminalo anche qui. Di" +
+	"sattivarlo presso il provider di identità non basta.\x02Reimposta colleg" +
+	"amento SSO\x02Reimpostare il collegamento SSO di questo utente? L'utente" +
+	" verrà disconnesso e collegato tramite l'indirizzo e-mail al prossimo ac" +
+	"cesso SSO. Se l'SSO non è obbligatorio, fino ad allora la sua password e" +
+	" le sue credenziali funzioneranno.\x02Utente non trovato.\x02Questo uten" +
+	"te non ha un collegamento SSO.\x02Collegamento SSO reimpostato. L'utente" +
+	" verrà collegato di nuovo al prossimo accesso SSO.\x02Rimuovere «%[1]s» " +
+	"dall'organizzazione?\x02Rimuovere «%[1]s» dall'organizzazione ed elimina" +
+	"re il suo account globalmente?\x02Account di un'altra organizzazione\x02" +
+	"Caricamento dei file in corso, attendi un momento.\x02Potrai selezionare" +
+	" uno Space al termine del caricamento. Se non succede nulla, apri di nuo" +
+	"vo i file.\x02I file non sono più disponibili.\x02I file vengono conserv" +
+	"ati per %[1]d minuti finché non selezioni uno Space. Aprili o condividil" +
+	"i di nuovo.\x02Crea uno Space o chiedi a un proprietario della tua organ" +
+	"izzazione di assegnartene uno. Poi apri o condividi di nuovo i file.\x02" +
+	"Seleziona uno Space entro %[1]d minuti.\x02Seleziona Space\x02L'elaboraz" +
+	"ione dei file condivisi è fallita.\x02File caricati, seleziona uno Space" +
+	".\x02Puoi condividere al massimo %[1]d file alla volta.\x02I file supera" +
+	"no %[1]s in totale.\x02Corpo del caricamento non valido.\x02File caricat" +
+	"o, seleziona uno Space.\x02ID di autorizzazione OpenCloud non valido." +
+	"\x02Link pubblico OpenCloud non valido.\x02Importa file da URL\x02Un fil" +
+	"e condiviso da OpenCloud è pronto per l'importazione.\x02Scarica e conti" +
+	"nua\x02Importa file\x02Crea campo\x02Campo «%[1]s» creato.\x02Campo elim" +
+	"inato.\x02Modifica campo\x02Campo aggiornato.\x02Eliminare il campo «%[1" +
+	"]s»?\x02Eliminare il campo «%[1]s»? Il suo valore verrà rimosso da tutti" +
+	" i file che lo usano (%[2]d). Questa azione non può essere annullata." +
+	"\x02Space «%[1]s» creato.\x02Space non trovato.\x02Space eliminato.\x02M" +
+	"odifica Space\x02Privato\x02Predefinito\x02Un proprietario della tua org" +
+	"anizzazione deve assegnarti a uno Space.\x02Space\x02%[1]s (%[2]s)\x02at" +
+	"tivo\x02Crea il tuo primo Space\x02Uno Space raccoglie i documenti di un" +
+	" ambito, ad esempio la tua azienda, un reparto o i tuoi documenti privat" +
+	"i. Scegli un nome suggerito o inseriscine uno tuo.\x02Eliminare lo Space" +
+	" «%[1]s»? I suoi documenti non saranno più accessibili.\x02La pagina ric" +
+	"hiesta non può essere caricata.\x02«%[1]s» assegnato.\x02Crea e assegna " +
+	"Tag\x02Gruppo di Tag «%[1]s» creato.\x02«%[1]s» creato e assegnato.\x02T" +
+	"ag «%[1]s» creato.\x02«%[1]s» eliminato.\x02Gruppo, %[1]d Tag, %[2]d sel" +
+	"ezionati\x02Gruppo, %[1]d Tag, %[2]d selezionati\x02Composto da %[1]s" +
+	"\x02Mostra Tag assegnati\x02Crea gruppo\x02Tag di «%[1]s»\x02Modifica Ta" +
+	"g\x02«%[1]s» aggiornato.\x02Layout non supportato.\x02Modifica Tag asseg" +
+	"nati\x02Gruppo «%[1]s»\x02Sposta Tag nel gruppo\x02Rimosso dal gruppo." +
+	"\x02Spostato nel gruppo «%[1]s».\x02Rimuovi dal gruppo\x02Eliminare comp" +
+	"letamente il Tag «%[1]s»? Verrà rimosso da tutti i file, non solo da que" +
+	"sto.\x02«%[1]s» non assegnato.\x02«%[1]s» eliminato definitivamente.\x02" +
+	"Eliminare definitivamente «%[1]s»? Anche tutte le sue versioni, i Tag, i" +
+	" valori dei campi e le note verranno eliminati. Questa azione non può es" +
+	"sere annullata.\x02Cestino svuotato.\x02Modificato il\x02Nessun Tag asse" +
+	"gnato.\x02Le cartelle non possono essere ripristinate.\x02Il file non è " +
+	"eliminato.\x02La cartella superiore originale manca. Ripristinato in Inb" +
+	"ox.\x02«%[1]s» ripristinato nell'Inbox.\x02«%[1]s» ripristinato.\x02«%[1" +
+	"]s» ripristinato in «%[2]s».\x02Ripristina\x02Elimina definitivamente" +
+	"\x02La tua organizzazione non consente di eliminare definitivamente i fi" +
+	"le.\x02Il file non è più nel Cestino.\x02Il Cestino è vuoto.\x02Eliminat" +
+	"o: %[1]s da %[2]s\x02Svuota Cestino\x02Eliminare definitivamente tutti i" +
+	" file nel Cestino di questo Space (%[1]d)? Questa azione non può essere " +
+	"annullata.\x02L'anteprima del file non è disponibile per le cartelle." +
+	"\x02Caricamento web\x02Apri con\x02Importazione URL\x02WebDAV\x02Estrazi" +
+	"one di sistema\x02«%[1]s» è obbligatorio.\x02Inserisci un indirizzo e-ma" +
+	"il valido.\x02«%[1]s» deve essere almeno %[2]s.\x02«%[1]s» può avere al " +
+	"massimo %[2]s caratteri.\x02«%[1]s» deve essere al massimo %[2]s.\x02«%[" +
+	"1]s» non è valido.\x02Il caricamento è troppo grande.\x02Impossibile ana" +
+	"lizzare il file.\x02Il modulo è troppo grande.\x02Impossibile analizzare" +
+	" il modulo.\x02Impossibile decodificare il modulo.\x02Impossibile valida" +
+	"re il modulo.\x02Impossibile analizzare l'URL corrente.\x02Impossibile d" +
+	"ecodificare la query url.\x02Solo i proprietari dell'organizzazione poss" +
+	"ono gestire Space, utenti e impostazioni.\x02Non possibile, il file supe" +
+	"ra %[1]d MiB\x02Non riuscito\x02In sospeso\x02Non sei autorizzato ad acc" +
+	"edere a questa organizzazione.\x02Non sei autorizzato ad accedere a ques" +
+	"to Space.\x02Contesto dello Space non trovato.\x02Impossibile verificare" +
+	" l'accesso.\x02Database dell'organizzazione non trovato.\x02Impossibile " +
+	"avviare la transazione.\x02Impossibile salvare il file.\x02Impossibile l" +
+	"eggere i dati.\x02Non è stato restituito alcun codice di backup.\x02I co" +
+	"dici di backup sono stati rigenerati.\x02Impossibile rigenerare i codici" +
+	" di backup.\x02Chiudi finestra\x02Chiudi\x02Scarica «%[1]s»\x02Dimension" +
+	"e massima dei file: %[1]s.\x02Suggerimento\x02facoltativo\x02obbligatori" +
+	"o\x02Azioni\x02Per continuare, conferma con il tuo Passkey.\x02Usa invec" +
+	"e un codice di backup\x02Codice Backup\x02Questa organizzazione è in mod" +
+	"alità manutenzione. Alcune funzionalità potrebbero non funzionare. Conta" +
+	"tta il tuo amministratore.\x02Passphrase dell’applicazione\x02Sblocca ap" +
+	"p\x02La passphrase è obbligatoria.\x02Passphrase non valida.\x02Qualcosa" +
+	" è andato storto. Riprova per favore.\x02Troppi tentativi di sblocco. Ri" +
+	"prova tra un minuto.\x02Applicazione sbloccata. Avvio in corso.\x02Menu " +
+	"principale\x02Dai a questo Passkey un nome facoltativo, così potrai rico" +
+	"noscerlo in seguito.\x02Dopo la registrazione verranno mostrati una sola" +
+	" volta nuovi codici di backup stampabili. Salvali prima di chiudere. I t" +
+	"uoi codici di backup attuali non funzioneranno più.\x02Dopo la registraz" +
+	"ione verranno mostrati una sola volta codici di backup stampabili. Salva" +
+	"li prima di chiudere.\x02Dopo la configurazione, l'accesso con password " +
+	"è disattivato per questo account. Usa invece i Passkey e i codici di ba" +
+	"ckup.\x02Nome del Passkey (facoltativo)\x02Caricamento…\x02Importante: q" +
+	"uesti codici di backup vengono mostrati una sola volta. Salvali, stampal" +
+	"i o scaricali ora prima di chiudere questa finestra di dialogo.\x02Se pe" +
+	"rdi questi codici e il tuo Passkey, il recupero dell'account potrebbe no" +
+	"n essere più possibile.\x02Codici di backup SimpleDMS\x02Generato\x02Con" +
+	"serva questi codici di backup in un luogo sicuro.\x02Questi codici vengo" +
+	"no mostrati una sola volta.\x02Codici\x02Finestra di stampa aperta.\x02I" +
+	" codici di backup sono stati copiati negli appunti.\x02Impossibile copia" +
+	"re automaticamente i codici di backup.\x02I codici di backup sono stati " +
+	"scaricati.\x02Stampa codici\x02Copia codici\x02Accettare l'addebito tram" +
+	"ite fattura\x02Accetta trasferimenti nell’Inbox\x02Scheda attiva\x02Aggi" +
+	"ungimi come proprietario dello Space\x02Aggiungi all'Inbox\x02Admin\x02A" +
+	"ustria\x02Belgio\x02Testo\x02Colonna integrata\x02Bulgaria\x02Leggi i fi" +
+	"le\x02Leggi l'Inbox\x02Carica nell'Inbox\x02Checkbox\x02Pulizia in sospe" +
+	"so\x02Client secret\x02Conferma nuova passphrase\x02Conferma password" +
 	"\x02Conferma avviso\x02Destinazione creata\x02Valori di stato delle cred" +
 	"enziali\x02Croazia\x02Password attuale o temporanea\x02Passphrase attual" +
 	"e\x02Cipro\x02Repubblica Ceca\x02Elimina l'archivio dopo l'estrazione" +
@@ -7572,140 +7585,141 @@ const itData string = "" + // Size: 64036 bytes
 	"llback OpenCloud non valida.\x02Troppi reindirizzamenti.\x02L'app non è " +
 	"ancora sbloccata. Riprova più tardi.\x02L'organizzazione non è ancora in" +
 	"izializzata. Riprova più tardi.\x02Errore nell'apertura del database del" +
-	"l'organizzazione. Riprova più tardi.\x02Inserisci un nome.\x02La tua org" +
-	"anizzazione può creare al massimo %[1]d utenti in 24 ore. Riprova più ta" +
-	"rdi.\x02Esiste già un utente con questo indirizzo email, contatta il sup" +
-	"porto se vuoi comunque aggiungere questo utente.\x02Non puoi cambiare il" +
-	" tuo ruolo. Deve farlo un altro proprietario.\x02La tua organizzazione r" +
-	"ichiede l'SSO. Prima un altro proprietario deve registrare un Passkey da" +
-	" usare in caso di guasto del provider di identità.\x02Non puoi eliminare" +
-	" il tuo stesso utente nella gestione dell'organizzazione.\x02La dimensio" +
-	"ne massima del caricamento deve essere maggiore o uguale a 0 MiB.\x02La " +
-	"dimensione massima del caricamento è troppo grande.\x02La dimensione mas" +
-	"sima del caricamento deve essere maggiore di 0 MiB quando «Illimitato» è" +
-	" disattivato.\x02L'organizzazione è obbligatoria.\x02Devi aver effettuat" +
-	"o l'accesso per gestire i limiti di caricamento.\x02Devi essere amminist" +
-	"ratore per gestire i limiti di caricamento.\x02L’etichetta delle credenz" +
-	"iali è obbligatoria.\x02Impossibile creare le credenziali.\x02Esiste già" +
-	" una voce con questo nome.\x02La lunghezza del segreto deve essere compr" +
-	"esa tra %[1]d e %[2]d caratteri.\x02Seleziona almeno un’autorizzazione." +
-	"\x02Il file è una cartella.\x02Il tipo di documento «%[1]s» esiste già." +
-	"\x02L’attributo deve fare riferimento a un gruppo di Tag.\x02Il gruppo d" +
-	"i Tag «%[1]s» è già aggiunto a questo tipo documento.\x02Il campo «%[1]s" +
-	"» è già aggiunto a questo tipo documento.\x02Nota non trovata.\x02Il ti" +
-	"tolo della nota non può essere vuoto.\x02Il testo della nota non deve es" +
-	"sere vuoto.\x02Sorgente e destinazione devono essere file diversi.\x02Do" +
-	"cumento non trovato.\x02Non puoi accedere alle note di questo documento." +
-	"\x02La nota è già stata modificata. Ricarica la pagina.\x02Il file non h" +
-	"a una cartella superiore.\x02Intervallo di testo non valido.\x02Il file " +
-	"sorgente non ha versioni.\x02Impossibile leggere la versione sorgente." +
-	"\x02Il file sorgente non ha un file archiviato.\x02Impossibile leggere l" +
-	"e versioni di destinazione.\x02Impossibile aggiornare il file di destina" +
-	"zione.\x02Impossibile rimuovere le versioni sorgente.\x02Impossibile eli" +
-	"minare il file sorgente.\x02Sono richiesti file sorgente e di destinazio" +
-	"ne.\x02Il file non appartiene allo Space corrente.\x02Impossibile unire " +
-	"le cartelle.\x02Il file sorgente è eliminato.\x02Il file sorgente non è " +
-	"nell'Inbox.\x02Ordinamento non valido.\x02L’Inbox di destinazione non è " +
-	"disponibile.\x02Trasferimento nell’Inbox\x02Il file è stato modificato. " +
-	"Ricarica la pagina.\x02È possibile trasferire solo i file nell’Inbox." +
-	"\x02Impossibile acquisire il file caricato.\x02Impossibile verificare il" +
-	" file temporaneo.\x02L'app non è ancora sbloccata.\x02Il nome file di ar" +
-	"chiviazione non corrisponde.\x02L’integrità del file temporaneo non corr" +
-	"isponde.\x02Il file caricato è già in fase di elaborazione.\x02L’elabora" +
-	"zione del file caricato è stata presa in carico.\x02Intervallo di downlo" +
-	"ad non valido.\x02Per continuare il download è obbligatorio un numero di" +
-	" versione.\x02Versione del file non trovata.\x02Il file deve essere arch" +
-	"iviato prima di poter essere organizzato.\x02Impossibile organizzare la " +
-	"cartella principale dello Space.\x02La modalità cartella non è abilitata" +
-	".\x02L'elemento del percorso è un file, non una cartella.\x02L'elemento " +
-	"superiore non è una cartella.\x02La destinazione non è una cartella.\x02" +
-	"Impossibile spostare una cartella in sé stessa.\x02Questa è già la posiz" +
-	"ione attuale.\x02Impossibile spostare una cartella in una delle sue sott" +
-	"ocartelle.\x02La cartella principale non può essere rinominata.\x02Il no" +
-	"me non è cambiato.\x02Rilevato un ciclo nell'albero delle cartelle.\x02Q" +
-	"uesto nome è troppo lungo. I caratteri come ä, é e le emoji contano più " +
-	"di una volta.\x02«%[1]s» è un nome riservato in Windows. Scegline un alt" +
-	"ro.\x02Questo nome non è consentito. Usa al massimo 255 caratteri, senza" +
-	" / \\ : * ? \x22 < > |.\x02«%[1]s» esiste già.\x02Impossibile ottenere i" +
-	"l nome dell'oggetto.\x02Impossibile aprire il file.\x02Posizione di ripr" +
-	"istino del file non valida.\x02Nome file di archiviazione non valido." +
-	"\x02Il percorso di archiviazione è vuoto.\x02Il caricamento è vuoto.\x02" +
-	"La dimensione del caricamento non corrisponde.\x02Il caricamento non è p" +
-	"iù attivo.\x02La cartella è stata eliminata durante il caricamento. Cari" +
-	"ca il file in un'altra cartella.\x02Il nome del bucket è vuoto.\x02Il no" +
-	"me file esiste già.\x02Impossibile verificare il file archiviato.\x02Imp" +
-	"ossibile ottenere l'identità x25519.\x02Impossibile copiare il file temp" +
-	"oraneo.\x02Impossibile verificare il limite di dimensione del caricament" +
-	"o.\x02Il caricamento è troppo grande. La dimensione massima consentita è" +
-	" %[1]s.\x02Non c'è abbastanza spazio di archiviazione. L'organizzazione " +
-	"usa %[1]s di %[2]s. Elimina definitivamente dei file o chiedi a un propr" +
-	"ietario di cambiare il piano.\x02Impossibile verificare il limite di arc" +
-	"hiviazione.\x02Esiste già un file con questo nome.\x02Nella destinazione" +
-	" esiste già un file con questo nome.\x02Fattura\x02Numero fattura\x02Dat" +
-	"a fattura\x02Fornitore\x02Data di scadenza\x02Stato\x02Aperto\x02Pagato" +
-	"\x02In ritardo\x02Stato fattura\x02Ricevuta\x02Data ricevuta\x02Venditor" +
-	"e\x02Metodo di pagamento\x02Categoria ricevuta\x02Viaggio\x02Pasti\x02Uf" +
-	"ficio\x02Categoria\x02Software\x02Contratto\x02Nome contratto\x02Parti" +
-	"\x02Data inizio\x02Data fine\x02Bozza\x02Scaduto\x02Terminato\x02Stato c" +
-	"ontratto\x02Tipo di contratto\x02Servizio\x02Vendita\x02NDA\x02Ordine di" +
-	" acquisto\x02Numero ordine\x02Data ordine\x02Richiesto da\x02Inviato\x02" +
-	"Approvato\x02Evaso\x02Stato ordine di acquisto\x02Politica\x02Nome della" +
-	" politica\x02Data di validità\x02Archiviato\x02Stato della politica\x02R" +
-	"eparto della politica\x02Reparto\x02HR\x02IT\x02Finanza\x02Operazioni" +
-	"\x02Documento di progetto\x02Nome progetto\x02Data obiettivo\x02In corso" +
-	"\x02Completato\x02In pausa\x02Stato del progetto\x02Tipo di progetto\x02" +
-	"Rapporto\x02Specifiche\x02Note riunione\x02Data riunione\x02Organizzator" +
-	"e\x02Partecipanti\x02Interno\x02Cliente\x02Finale\x02Tipo di riunione" +
-	"\x02Stato della riunione\x02Nota spese\x02Periodo del rapporto\x02Dipend" +
-	"ente\x02Data di invio\x02Inviato\x02Rifiutato\x02Stato spese\x02Reparto " +
-	"spese\x02Persona\x02Modello di tipo di documento sconosciuto.\x02Il valo" +
-	"re non corrisponde al tipo di campo.\x02Filtro di campo non valido.\x02I" +
-	"ntervallo del filtro di campo non valido.\x02Il valore data è obbligator" +
-	"io.\x02Il valore numerico è fuori intervallo.\x02Impossibile aggiungere " +
-	"un gruppo di Tag come figlio.\x02I gruppi di Tag non possono essere asse" +
-	"gnati.\x02Il Tag è ancora assegnato a dei file.\x02Il Tag fa ancora part" +
-	"e di un Tag composto.\x02Il gruppo di Tag è ancora in uso.\x02File o Tag" +
-	" non trovato.\x02La destinazione deve essere un gruppo di Tag.\x02Una co" +
-	"mposizione richiede un Tag composto e un sotto-Tag semplice.\x02Errore" +
-	"\x02Vai alla dashboard\x02È obbligatorio l'accesso come amministratore d" +
-	"i sistema.\x02Pagina non trovata.\x02Questo elemento non esiste o è stat" +
-	"o eliminato.\x02Questa voce è ancora in uso e non può essere eliminata." +
-	"\x02Non è stato possibile salvare le modifiche. Contatta il supporto." +
-	"\x02Validazione dei dati fallita.\x02Impossibile analizzare l'URL.\x02La" +
-	" tua Session è scaduta. Ricarica la pagina e accedi di nuovo.\x02Il tuo " +
-	"provider di identità deve confermare l'accesso. Ricarica la pagina e rip" +
-	"rova.\x02Impossibile leggere il cookie.\x02Cookie impostato ma non valid" +
-	"o.\x02Cookie impostato ma vuoto.\x02Modalità manutenzione\x02L'app è blo" +
-	"ccata finché un amministratore non inserisce la passphrase.\x02Sblocco d" +
-	"ell’applicazione in corso. Attendi.\x02L'ID del file e l'ID del Tag sono" +
-	" obbligatori.\x02Tag non trovato.\x02L'ID del file e l'ID del campo sono" +
-	" obbligatori.\x02Campo non trovato.\x02È obbligatorio esattamente un val" +
-	"ore tipizzato.\x02La data deve usare il formato YYYY-MM-DD.\x02L’ID del " +
-	"file è necessario.\x02L'ID del file e l'ID del tipo di documento sono ob" +
-	"bligatori.\x02Tipo di documento non trovato.\x02Cerca con massimo 300 ca" +
-	"ratteri e 16 origini.\x02L'offset deve essere almeno 0 e la lunghezza co" +
-	"mpresa tra 1 e 50000 caratteri.\x02ID cartella non valido.\x02Input di r" +
-	"icerca non valido.\x02Filtra per massimo 32 tipi di file, ad esempio .pd" +
-	"f, o none per i file senza estensione.\x02Il testo del filtro di campo è" +
-	" troppo lungo.\x02L'offset deve essere compreso tra 0 e 1000000 e il lim" +
-	"ite tra 1 e 100.\x02Filtro Tag non valido.\x02Contenuto base64 non valid" +
-	"o.\x02I metadati esistono già o sono ancora in uso.\x02L'aggiornamento d" +
-	"ei metadati è ancora in corso.\x02Gruppo di Tag non trovato.\x02L'ID del" +
-	" tipo di documento è obbligatorio.\x02Gli identificatori dei metadati no" +
-	"n sono disponibili.\x02Il nome deve contenere da 1 a 300 caratteri.\x02%" +
-	"[1]s è obbligatorio.\x02Tipo di Tag non valido.\x02L'unità del campo è t" +
-	"roppo lunga.\x02Tipo di campo non valido.\x02È obbligatorio esattamente " +
-	"un ID di Tag o un ID di campo.\x02Attributo del tipo di documento non tr" +
-	"ovato.\x02Seleziona da 1 a 64 modelli di tipo di documento.\x02L'offset " +
-	"deve essere compreso tra 0 e 1000000 e la lunghezza tra 1 e 50000 caratt" +
-	"eri.\x02Gli ID del documento e della nota sono obbligatori.\x02Il titolo" +
-	" può avere fino a 300 caratteri e il testo fino a 50000.\x02Il messaggio" +
-	" può avere fino a 50000 caratteri.\x02Gestisci Space\x02Cambia sezione" +
-	"\x02MCP\x02Avviso\x02Disconnetti\x02Informazioni su SimpleDMS\x02Nessun " +
-	"problema trovato\x021 problema richiede attenzione\x02%[1]d problemi ric" +
-	"hiedono attenzione\x02Ultimo controllo: %[1]s. Le modifiche alla configu" +
-	"razione hanno effetto dopo un riavvio.\x02Non configurato\x02OK\x02Hai g" +
-	"ià effettuato l'accesso. Ricarica la pagina.\x02Impossibile generare l'I" +
-	"D della Session.\x02Dimensione del caricamento non valida."
+	"l'organizzazione. Riprova più tardi.\x02Inserisci un nome.\x02Fuso orari" +
+	"o non valido.\x02La tua organizzazione può creare al massimo %[1]d utent" +
+	"i in 24 ore. Riprova più tardi.\x02Esiste già un utente con questo indir" +
+	"izzo email, contatta il supporto se vuoi comunque aggiungere questo uten" +
+	"te.\x02Non puoi cambiare il tuo ruolo. Deve farlo un altro proprietario." +
+	"\x02La tua organizzazione richiede l'SSO. Prima un altro proprietario de" +
+	"ve registrare un Passkey da usare in caso di guasto del provider di iden" +
+	"tità.\x02Non puoi eliminare il tuo stesso utente nella gestione dell'org" +
+	"anizzazione.\x02La dimensione massima del caricamento deve essere maggio" +
+	"re o uguale a 0 MiB.\x02La dimensione massima del caricamento è troppo g" +
+	"rande.\x02La dimensione massima del caricamento deve essere maggiore di " +
+	"0 MiB quando «Illimitato» è disattivato.\x02L'organizzazione è obbligato" +
+	"ria.\x02Devi aver effettuato l'accesso per gestire i limiti di caricamen" +
+	"to.\x02Devi essere amministratore per gestire i limiti di caricamento." +
+	"\x02L’etichetta delle credenziali è obbligatoria.\x02Impossibile creare " +
+	"le credenziali.\x02Esiste già una voce con questo nome.\x02La lunghezza " +
+	"del segreto deve essere compresa tra %[1]d e %[2]d caratteri.\x02Selezio" +
+	"na almeno un’autorizzazione.\x02Il file è una cartella.\x02Il tipo di do" +
+	"cumento «%[1]s» esiste già.\x02L’attributo deve fare riferimento a un gr" +
+	"uppo di Tag.\x02Il gruppo di Tag «%[1]s» è già aggiunto a questo tipo do" +
+	"cumento.\x02Il campo «%[1]s» è già aggiunto a questo tipo documento.\x02" +
+	"Nota non trovata.\x02Il titolo della nota non può essere vuoto.\x02Il te" +
+	"sto della nota non deve essere vuoto.\x02Sorgente e destinazione devono " +
+	"essere file diversi.\x02Documento non trovato.\x02Non puoi accedere alle" +
+	" note di questo documento.\x02La nota è già stata modificata. Ricarica l" +
+	"a pagina.\x02Il file non ha una cartella superiore.\x02Intervallo di tes" +
+	"to non valido.\x02Il file sorgente non ha versioni.\x02Impossibile legge" +
+	"re la versione sorgente.\x02Il file sorgente non ha un file archiviato." +
+	"\x02Impossibile leggere le versioni di destinazione.\x02Impossibile aggi" +
+	"ornare il file di destinazione.\x02Impossibile rimuovere le versioni sor" +
+	"gente.\x02Impossibile eliminare il file sorgente.\x02Sono richiesti file" +
+	" sorgente e di destinazione.\x02Il file non appartiene allo Space corren" +
+	"te.\x02Impossibile unire le cartelle.\x02Il file sorgente è eliminato." +
+	"\x02Il file sorgente non è nell'Inbox.\x02Ordinamento non valido.\x02L’I" +
+	"nbox di destinazione non è disponibile.\x02Trasferimento nell’Inbox\x02I" +
+	"l file è stato modificato. Ricarica la pagina.\x02È possibile trasferire" +
+	" solo i file nell’Inbox.\x02Impossibile acquisire il file caricato.\x02I" +
+	"mpossibile verificare il file temporaneo.\x02L'app non è ancora sbloccat" +
+	"a.\x02Il nome file di archiviazione non corrisponde.\x02L’integrità del " +
+	"file temporaneo non corrisponde.\x02Il file caricato è già in fase di el" +
+	"aborazione.\x02L’elaborazione del file caricato è stata presa in carico." +
+	"\x02Intervallo di download non valido.\x02Per continuare il download è o" +
+	"bbligatorio un numero di versione.\x02Versione del file non trovata.\x02" +
+	"Il file deve essere archiviato prima di poter essere organizzato.\x02Imp" +
+	"ossibile organizzare la cartella principale dello Space.\x02La modalità " +
+	"cartella non è abilitata.\x02L'elemento del percorso è un file, non una " +
+	"cartella.\x02L'elemento superiore non è una cartella.\x02La destinazione" +
+	" non è una cartella.\x02Impossibile spostare una cartella in sé stessa." +
+	"\x02Questa è già la posizione attuale.\x02Impossibile spostare una carte" +
+	"lla in una delle sue sottocartelle.\x02La cartella principale non può es" +
+	"sere rinominata.\x02Il nome non è cambiato.\x02Rilevato un ciclo nell'al" +
+	"bero delle cartelle.\x02Questo nome è troppo lungo. I caratteri come ä, " +
+	"é e le emoji contano più di una volta.\x02«%[1]s» è un nome riservato i" +
+	"n Windows. Scegline un altro.\x02Questo nome non è consentito. Usa al ma" +
+	"ssimo 255 caratteri, senza / \\ : * ? \x22 < > |.\x02«%[1]s» esiste già." +
+	"\x02Impossibile ottenere il nome dell'oggetto.\x02Impossibile aprire il " +
+	"file.\x02Posizione di ripristino del file non valida.\x02Nome file di ar" +
+	"chiviazione non valido.\x02Il percorso di archiviazione è vuoto.\x02Il c" +
+	"aricamento è vuoto.\x02La dimensione del caricamento non corrisponde." +
+	"\x02Il caricamento non è più attivo.\x02La cartella è stata eliminata du" +
+	"rante il caricamento. Carica il file in un'altra cartella.\x02Il nome de" +
+	"l bucket è vuoto.\x02Il nome file esiste già.\x02Impossibile verificare " +
+	"il file archiviato.\x02Impossibile ottenere l'identità x25519.\x02Imposs" +
+	"ibile copiare il file temporaneo.\x02Impossibile verificare il limite di" +
+	" dimensione del caricamento.\x02Il caricamento è troppo grande. La dimen" +
+	"sione massima consentita è %[1]s.\x02Non c'è abbastanza spazio di archiv" +
+	"iazione. L'organizzazione usa %[1]s di %[2]s. Elimina definitivamente de" +
+	"i file o chiedi a un proprietario di cambiare il piano.\x02Impossibile v" +
+	"erificare il limite di archiviazione.\x02Esiste già un file con questo n" +
+	"ome.\x02Nella destinazione esiste già un file con questo nome.\x02Fattur" +
+	"a\x02Numero fattura\x02Data fattura\x02Fornitore\x02Data di scadenza\x02" +
+	"Stato\x02Aperto\x02Pagato\x02In ritardo\x02Stato fattura\x02Ricevuta\x02" +
+	"Data ricevuta\x02Venditore\x02Metodo di pagamento\x02Categoria ricevuta" +
+	"\x02Viaggio\x02Pasti\x02Ufficio\x02Categoria\x02Software\x02Contratto" +
+	"\x02Nome contratto\x02Parti\x02Data inizio\x02Data fine\x02Bozza\x02Scad" +
+	"uto\x02Terminato\x02Stato contratto\x02Tipo di contratto\x02Servizio\x02" +
+	"Vendita\x02NDA\x02Ordine di acquisto\x02Numero ordine\x02Data ordine\x02" +
+	"Richiesto da\x02Inviato\x02Approvato\x02Evaso\x02Stato ordine di acquist" +
+	"o\x02Politica\x02Nome della politica\x02Data di validità\x02Archiviato" +
+	"\x02Stato della politica\x02Reparto della politica\x02Reparto\x02HR\x02I" +
+	"T\x02Finanza\x02Operazioni\x02Documento di progetto\x02Nome progetto\x02" +
+	"Data obiettivo\x02In corso\x02Completato\x02In pausa\x02Stato del proget" +
+	"to\x02Tipo di progetto\x02Rapporto\x02Specifiche\x02Note riunione\x02Dat" +
+	"a riunione\x02Organizzatore\x02Partecipanti\x02Interno\x02Cliente\x02Fin" +
+	"ale\x02Tipo di riunione\x02Stato della riunione\x02Nota spese\x02Periodo" +
+	" del rapporto\x02Dipendente\x02Data di invio\x02Inviato\x02Rifiutato\x02" +
+	"Stato spese\x02Reparto spese\x02Persona\x02Modello di tipo di documento " +
+	"sconosciuto.\x02Il valore non corrisponde al tipo di campo.\x02Filtro di" +
+	" campo non valido.\x02Intervallo del filtro di campo non valido.\x02Il v" +
+	"alore data è obbligatorio.\x02Il valore numerico è fuori intervallo.\x02" +
+	"Impossibile aggiungere un gruppo di Tag come figlio.\x02I gruppi di Tag " +
+	"non possono essere assegnati.\x02Il Tag è ancora assegnato a dei file." +
+	"\x02Il Tag fa ancora parte di un Tag composto.\x02Il gruppo di Tag è anc" +
+	"ora in uso.\x02File o Tag non trovato.\x02La destinazione deve essere un" +
+	" gruppo di Tag.\x02Una composizione richiede un Tag composto e un sotto-" +
+	"Tag semplice.\x02Errore\x02Vai alla dashboard\x02È obbligatorio l'access" +
+	"o come amministratore di sistema.\x02Pagina non trovata.\x02Questo eleme" +
+	"nto non esiste o è stato eliminato.\x02Questa voce è ancora in uso e non" +
+	" può essere eliminata.\x02Non è stato possibile salvare le modifiche. Co" +
+	"ntatta il supporto.\x02Validazione dei dati fallita.\x02Impossibile anal" +
+	"izzare l'URL.\x02La tua Session è scaduta. Ricarica la pagina e accedi d" +
+	"i nuovo.\x02Il tuo provider di identità deve confermare l'accesso. Ricar" +
+	"ica la pagina e riprova.\x02Impossibile leggere il cookie.\x02Cookie imp" +
+	"ostato ma non valido.\x02Cookie impostato ma vuoto.\x02Modalità manutenz" +
+	"ione\x02L'app è bloccata finché un amministratore non inserisce la passp" +
+	"hrase.\x02Sblocco dell’applicazione in corso. Attendi.\x02L'ID del file " +
+	"e l'ID del Tag sono obbligatori.\x02Tag non trovato.\x02L'ID del file e " +
+	"l'ID del campo sono obbligatori.\x02Campo non trovato.\x02È obbligatorio" +
+	" esattamente un valore tipizzato.\x02La data deve usare il formato YYYY-" +
+	"MM-DD.\x02L’ID del file è necessario.\x02L'ID del file e l'ID del tipo d" +
+	"i documento sono obbligatori.\x02Tipo di documento non trovato.\x02Cerca" +
+	" con massimo 300 caratteri e 16 origini.\x02L'offset deve essere almeno " +
+	"0 e la lunghezza compresa tra 1 e 50000 caratteri.\x02ID cartella non va" +
+	"lido.\x02Input di ricerca non valido.\x02Filtra per massimo 32 tipi di f" +
+	"ile, ad esempio .pdf, o none per i file senza estensione.\x02Il testo de" +
+	"l filtro di campo è troppo lungo.\x02L'offset deve essere compreso tra 0" +
+	" e 1000000 e il limite tra 1 e 100.\x02Filtro Tag non valido.\x02Contenu" +
+	"to base64 non valido.\x02I metadati esistono già o sono ancora in uso." +
+	"\x02L'aggiornamento dei metadati è ancora in corso.\x02Gruppo di Tag non" +
+	" trovato.\x02L'ID del tipo di documento è obbligatorio.\x02Gli identific" +
+	"atori dei metadati non sono disponibili.\x02Il nome deve contenere da 1 " +
+	"a 300 caratteri.\x02%[1]s è obbligatorio.\x02Tipo di Tag non valido.\x02" +
+	"L'unità del campo è troppo lunga.\x02Tipo di campo non valido.\x02È obbl" +
+	"igatorio esattamente un ID di Tag o un ID di campo.\x02Attributo del tip" +
+	"o di documento non trovato.\x02Seleziona da 1 a 64 modelli di tipo di do" +
+	"cumento.\x02L'offset deve essere compreso tra 0 e 1000000 e la lunghezza" +
+	" tra 1 e 50000 caratteri.\x02Gli ID del documento e della nota sono obbl" +
+	"igatori.\x02Il titolo può avere fino a 300 caratteri e il testo fino a 5" +
+	"0000.\x02Il messaggio può avere fino a 50000 caratteri.\x02Gestisci Spac" +
+	"e\x02Cambia sezione\x02MCP\x02Avviso\x02Disconnetti\x02Informazioni su S" +
+	"impleDMS\x02Nessun problema trovato\x021 problema richiede attenzione" +
+	"\x02%[1]d problemi richiedono attenzione\x02Ultimo controllo: %[1]s. Le " +
+	"modifiche alla configurazione hanno effetto dopo un riavvio.\x02Non conf" +
+	"igurato\x02OK\x02Hai già effettuato l'accesso. Ricarica la pagina.\x02Im" +
+	"possibile generare l'ID della Session.\x02Dimensione del caricamento non" +
+	" valida."
 
-	// Total table size 286532 bytes (279KiB); checksum: F43508A1
+	// Total table size 286917 bytes (280KiB); checksum: A3BC25FC

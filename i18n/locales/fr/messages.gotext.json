@@ -2,6 +2,34 @@
     "language": "fr",
     "messages": [
         {
+            "id": "Time zone",
+            "message": "Time zone",
+            "translation": "Fuseau horaire",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Change time zone",
+            "message": "Change time zone",
+            "translation": "Modifier le fuseau horaire",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Invalid time zone.",
+            "message": "Invalid time zone.",
+            "translation": "Fuseau horaire non valide.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Time zone changed.",
+            "message": "Time zone changed.",
+            "translation": "Fuseau horaire modifié.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "Request payload is too large.",
             "message": "Request payload is too large.",
             "translation": "La charge utile de la requête est trop volumineuse.",

@@ -3,6 +3,7 @@ package ctxx
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
@@ -22,7 +23,7 @@ func TestDerivedContextsKeepParentContextsUnchanged(t *testing.T) {
 	baseKey := baseContextKey{}
 	base := context.WithValue(context.Background(), baseKey, "base value")
 	i18nx := i18n.NewI18n()
-	visitorCtx := NewVisitorContext(base, nil, i18nx, "", "", false, false, false)
+	visitorCtx := NewVisitorContext(base, nil, i18nx, "", false, false, false)
 	visitorParent := visitorCtx.Context
 
 	mainCtx := NewMainContext(
@@ -90,7 +91,7 @@ func TestWithoutCancelRebuildsSpaceContextHierarchy(t *testing.T) {
 	base, cancel := context.WithCancel(
 		context.WithValue(context.Background(), baseKey, "base value"),
 	)
-	visitorCtx := NewVisitorContext(base, nil, i18n.NewI18n(), "", "", false, false, false)
+	visitorCtx := NewVisitorContext(base, nil, i18n.NewI18n(), "", false, false, false)
 	mainCtx := NewMainContext(
 		visitorCtx,
 		&entmain.Account{Language: language.English},
@@ -145,5 +146,31 @@ func TestWithoutCancelRebuildsSpaceContextHierarchy(t *testing.T) {
 	}
 	if got, ok := SpaceCtx(detached); !ok || got != detached.SpaceCtx() {
 		t.Fatal("detached space context value is inconsistent")
+	}
+}
+
+func TestOrganizationTimesStayIndependentAcrossMidnightAndDaylightSaving(t *testing.T) {
+	i18nx := i18n.NewI18n()
+	visitor := NewVisitorContext(t.Context(), nil, i18nx, "en", false, false, false)
+	main := NewMainContext(visitor, &entmain.Account{Language: language.English}, i18nx, nil, nil, true)
+	zurich := NewTenantContextWithUser(main, nil, &entmain.Tenant{TimeZone: "Europe/Zurich"}, nil, true)
+	tokyo := NewTenantContextWithUser(main, nil, &entmain.Tenant{TimeZone: "Asia/Tokyo"}, nil, true)
+	for _, tc := range []struct {
+		month time.Month
+		want  string
+	}{
+		{time.January, "2026-01-01, 23:30"},
+		{time.July, "2026-07-02, 00:30"},
+	} {
+		instant := time.Date(2026, tc.month, 1, 22, 30, 0, 0, time.UTC)
+		if got := FormatDateTime(zurich, instant); got != tc.want {
+			t.Errorf("Zurich: got %q, want %q", got, tc.want)
+		}
+		if got := instant.In(tokyo.Location()); got.Day() != 2 || got.Hour() != 7 {
+			t.Errorf("Tokyo: got %v", got)
+		}
+		if main.Location() != time.UTC {
+			t.Error("tenant changed the parent time zone")
+		}
 	}
 }

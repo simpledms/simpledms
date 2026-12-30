@@ -139,6 +139,7 @@ func formFieldsGotextHelper() {
 	pp.Sprintf("Template keys")
 	pp.Sprintf("Temporary session")
 	pp.Sprintf("Text")
+	pp.Sprintf("Time zone")
 	pp.Sprintf("Title")
 	pp.Sprintf("Token")
 	pp.Sprintf("Trial")

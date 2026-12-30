@@ -31,7 +31,7 @@ func TestSharedTextsKeepTheLanguageOfEachRequest(t *testing.T) {
 	var requests sync.WaitGroup
 	for language, want := range map[string]string{"en": "Save", "de": "Speichern"} {
 		requests.Go(func() {
-			ctx := ctxx.NewVisitorContext(t.Context(), nil, i18nx, language, "", false, false, false)
+			ctx := ctxx.NewVisitorContext(t.Context(), nil, i18nx, language, false, false, false)
 			for range 2_000 {
 				rr := httptest.NewRecorder()
 				err := renderer.Render(

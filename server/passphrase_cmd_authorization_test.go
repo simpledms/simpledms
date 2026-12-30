@@ -107,7 +107,6 @@ func TestPassphraseCmdsTellSignedOutVisitorWhichActionIsDenied(t *testing.T) {
 				mainTx,
 				h.i18n,
 				"",
-				"",
 				true,
 				false,
 				h.infra.SystemConfig().CommercialLicenseEnabled(),

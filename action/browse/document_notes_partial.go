@@ -180,7 +180,7 @@ func (qq *DocumentNotesPartial) noteContent(
 		}
 		if note.AuthoredAt != nil {
 			entry.Metadata[1] = widget.Tf("Created: %s",
-				ctx.VisitorCtx().FormatDateTime(*note.AuthoredAt))
+				ctxx.FormatDateTime(ctx, *note.AuthoredAt))
 		}
 		if note.EditedAt != nil {
 			editor := widget.T("Unknown").String(ctx)
@@ -188,13 +188,13 @@ func (qq *DocumentNotesPartial) noteContent(
 				editor = user.NewUser(note.Edges.Editor).Name()
 			}
 			entry.Tooltip = widget.Tf("Edited by %s: %s", editor,
-				ctx.VisitorCtx().FormatDateTime(*note.EditedAt))
+				ctxx.FormatDateTime(ctx, *note.EditedAt))
 			entry.Metadata = append(entry.Metadata, entry.Tooltip)
 		}
 		if note.DeletedAt != nil {
 			entry.Status = widget.T("Deleted")
 			entry.Metadata = append(entry.Metadata, widget.Tf("Deleted: %s",
-				ctx.VisitorCtx().FormatDateTime(*note.DeletedAt)))
+				ctxx.FormatDateTime(ctx, *note.DeletedAt)))
 		}
 		if note.ReplacedByID != 0 {
 			entry.Status = widget.T("Replaced")

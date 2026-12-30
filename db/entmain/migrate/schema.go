@@ -492,6 +492,7 @@ var (
 		{Name: "postal_code", Type: field.TypeString, Default: ""},
 		{Name: "city", Type: field.TypeString, Default: ""},
 		{Name: "country", Type: field.TypeEnum, Enums: []string{"Unknown", "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "CzechRepublic", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta", "Netherlands", "Norway", "Other", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland"}},
+		{Name: "time_zone", Type: field.TypeString, Nullable: true},
 		{Name: "plan", Type: field.TypeEnum, Enums: []string{"Unknown", "Trial", "Pro", "Unlimited"}, Default: "Unknown"},
 		{Name: "vat_id", Type: field.TypeString, Default: ""},
 		{Name: "invoice_charges_accepted_at", Type: field.TypeTime, Nullable: true},
@@ -516,19 +517,19 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "tenants_accounts_creator",
-				Columns:    []*schema.Column{TenantsColumns[28]},
-				RefColumns: []*schema.Column{AccountsColumns[0]},
-				OnDelete:   schema.NoAction,
-			},
-			{
-				Symbol:     "tenants_accounts_updater",
 				Columns:    []*schema.Column{TenantsColumns[29]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
-				Symbol:     "tenants_accounts_deleter",
+				Symbol:     "tenants_accounts_updater",
 				Columns:    []*schema.Column{TenantsColumns[30]},
+				RefColumns: []*schema.Column{AccountsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+			{
+				Symbol:     "tenants_accounts_deleter",
+				Columns:    []*schema.Column{TenantsColumns[31]},
 				RefColumns: []*schema.Column{AccountsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},

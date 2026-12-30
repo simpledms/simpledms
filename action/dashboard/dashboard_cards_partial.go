@@ -546,10 +546,10 @@ func (qq *DashboardCardsPartial) passkeyCredentialCard(
 	isLastPasskey bool,
 ) *widget.Card {
 	supportingText := widget.Tf("Created: %s",
-		ctx.VisitorCtx().FormatDateTime(credentialx.CreatedAt))
+		ctxx.FormatDateTime(ctx, credentialx.CreatedAt))
 	if credentialx.LastUsedAt != nil {
 		supportingText = widget.Tf("Last used: %s",
-			ctx.VisitorCtx().FormatDateTime(*credentialx.LastUsedAt))
+			ctxx.FormatDateTime(ctx, *credentialx.LastUsedAt))
 	}
 
 	credentialName := strings.TrimSpace(credentialx.Name)

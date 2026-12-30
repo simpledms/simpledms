@@ -13974,6 +13974,7 @@ type TenantMutation struct {
 	postal_code                     *string
 	city                            *string
 	country                         *country.Country
+	time_zone                       *string
 	plan                            *plan.Plan
 	vat_id                          *string
 	invoice_charges_accepted_at     *time.Time
@@ -14837,6 +14838,55 @@ func (m *TenantMutation) ResetCountry() {
 	m.country = nil
 }
 
+// SetTimeZone sets the "time_zone" field.
+func (m *TenantMutation) SetTimeZone(s string) {
+	m.time_zone = &s
+}
+
+// TimeZone returns the value of the "time_zone" field in the mutation.
+func (m *TenantMutation) TimeZone() (r string, exists bool) {
+	v := m.time_zone
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldTimeZone returns the old "time_zone" field's value of the Tenant entity.
+// If the Tenant object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TenantMutation) OldTimeZone(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldTimeZone is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldTimeZone requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldTimeZone: %w", err)
+	}
+	return oldValue.TimeZone, nil
+}
+
+// ClearTimeZone clears the value of the "time_zone" field.
+func (m *TenantMutation) ClearTimeZone() {
+	m.time_zone = nil
+	m.clearedFields[tenant.FieldTimeZone] = struct{}{}
+}
+
+// TimeZoneCleared returns if the "time_zone" field was cleared in this mutation.
+func (m *TenantMutation) TimeZoneCleared() bool {
+	_, ok := m.clearedFields[tenant.FieldTimeZone]
+	return ok
+}
+
+// ResetTimeZone resets all changes to the "time_zone" field.
+func (m *TenantMutation) ResetTimeZone() {
+	m.time_zone = nil
+	delete(m.clearedFields, tenant.FieldTimeZone)
+}
+
 // SetPlan sets the "plan" field.
 func (m *TenantMutation) SetPlan(pl plan.Plan) {
 	m.plan = &pl
@@ -15669,7 +15719,7 @@ func (m *TenantMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TenantMutation) Fields() []string {
-	fields := make([]string, 0, 30)
+	fields := make([]string, 0, 31)
 	if m.created_at != nil {
 		fields = append(fields, tenant.FieldCreatedAt)
 	}
@@ -15723,6 +15773,9 @@ func (m *TenantMutation) Fields() []string {
 	}
 	if m.country != nil {
 		fields = append(fields, tenant.FieldCountry)
+	}
+	if m.time_zone != nil {
+		fields = append(fields, tenant.FieldTimeZone)
 	}
 	if m.plan != nil {
 		fields = append(fields, tenant.FieldPlan)
@@ -15804,6 +15857,8 @@ func (m *TenantMutation) Field(name string) (ent.Value, bool) {
 		return m.City()
 	case tenant.FieldCountry:
 		return m.Country()
+	case tenant.FieldTimeZone:
+		return m.TimeZone()
 	case tenant.FieldPlan:
 		return m.Plan()
 	case tenant.FieldVatID:
@@ -15873,6 +15928,8 @@ func (m *TenantMutation) OldField(ctx context.Context, name string) (ent.Value, 
 		return m.OldCity(ctx)
 	case tenant.FieldCountry:
 		return m.OldCountry(ctx)
+	case tenant.FieldTimeZone:
+		return m.OldTimeZone(ctx)
 	case tenant.FieldPlan:
 		return m.OldPlan(ctx)
 	case tenant.FieldVatID:
@@ -16032,6 +16089,13 @@ func (m *TenantMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetCountry(v)
 		return nil
+	case tenant.FieldTimeZone:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetTimeZone(v)
+		return nil
 	case tenant.FieldPlan:
 		v, ok := value.(plan.Plan)
 		if !ok {
@@ -16179,6 +16243,9 @@ func (m *TenantMutation) ClearedFields() []string {
 	if m.FieldCleared(tenant.FieldStorageCheckedAt) {
 		fields = append(fields, tenant.FieldStorageCheckedAt)
 	}
+	if m.FieldCleared(tenant.FieldTimeZone) {
+		fields = append(fields, tenant.FieldTimeZone)
+	}
 	if m.FieldCleared(tenant.FieldInvoiceChargesAcceptedAt) {
 		fields = append(fields, tenant.FieldInvoiceChargesAcceptedAt)
 	}
@@ -16228,6 +16295,9 @@ func (m *TenantMutation) ClearField(name string) error {
 		return nil
 	case tenant.FieldStorageCheckedAt:
 		m.ClearStorageCheckedAt()
+		return nil
+	case tenant.FieldTimeZone:
+		m.ClearTimeZone()
 		return nil
 	case tenant.FieldInvoiceChargesAcceptedAt:
 		m.ClearInvoiceChargesAcceptedAt()
@@ -16308,6 +16378,9 @@ func (m *TenantMutation) ResetField(name string) error {
 		return nil
 	case tenant.FieldCountry:
 		m.ResetCountry()
+		return nil
+	case tenant.FieldTimeZone:
+		m.ResetTimeZone()
 		return nil
 	case tenant.FieldPlan:
 		m.ResetPlan()

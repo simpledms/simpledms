@@ -262,6 +262,20 @@ func (_c *TenantCreate) SetCountry(v country.Country) *TenantCreate {
 	return _c
 }
 
+// SetTimeZone sets the "time_zone" field.
+func (_c *TenantCreate) SetTimeZone(v string) *TenantCreate {
+	_c.mutation.SetTimeZone(v)
+	return _c
+}
+
+// SetNillableTimeZone sets the "time_zone" field if the given value is not nil.
+func (_c *TenantCreate) SetNillableTimeZone(v *string) *TenantCreate {
+	if v != nil {
+		_c.SetTimeZone(*v)
+	}
+	return _c
+}
+
 // SetPlan sets the "plan" field.
 func (_c *TenantCreate) SetPlan(v plan.Plan) *TenantCreate {
 	_c.mutation.SetPlan(v)
@@ -783,6 +797,10 @@ func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Country(); ok {
 		_spec.SetField(tenant.FieldCountry, field.TypeEnum, value)
 		_node.Country = value
+	}
+	if value, ok := _c.mutation.TimeZone(); ok {
+		_spec.SetField(tenant.FieldTimeZone, field.TypeString, value)
+		_node.TimeZone = value
 	}
 	if value, ok := _c.mutation.Plan(); ok {
 		_spec.SetField(tenant.FieldPlan, field.TypeEnum, value)

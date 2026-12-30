@@ -940,7 +940,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.AuthoredAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *note.AuthoredAt)"
                 }
             ]
         },
@@ -968,7 +968,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.EditedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *note.EditedAt)"
                 }
             ]
         },
@@ -988,7 +988,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.DeletedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *note.DeletedAt)"
                 }
             ]
         },
@@ -1133,7 +1133,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(match.UploadedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, match.UploadedAt)"
                 }
             ]
         },
@@ -1338,7 +1338,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(filex.CreatedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, filex.CreatedAt)"
                 }
             ]
         },
@@ -2736,7 +2736,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*credentialx.LastUsedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *credentialx.LastUsedAt)"
                 }
             ]
         },
@@ -2990,6 +2990,16 @@
         {
             "id": "Organization",
             "message": "Organization",
+            "translation": ""
+        },
+        {
+            "id": "Time zone",
+            "message": "Time zone",
+            "translation": ""
+        },
+        {
+            "id": "Change time zone",
+            "message": "Change time zone",
             "translation": ""
         },
         {
@@ -3406,6 +3416,11 @@
         {
             "id": "Users are now created at their first SSO sign-in.",
             "message": "Users are now created at their first SSO sign-in.",
+            "translation": ""
+        },
+        {
+            "id": "Time zone changed.",
+            "message": "Time zone changed.",
             "translation": ""
         },
         {
@@ -8986,6 +9001,11 @@
         {
             "id": "Please enter a name.",
             "message": "Please enter a name.",
+            "translation": ""
+        },
+        {
+            "id": "Invalid time zone.",
+            "message": "Invalid time zone.",
             "translation": ""
         },
         {

@@ -12,7 +12,7 @@ import (
 
 func TestOCRStatusExplainsMissingText(t *testing.T) {
 	ctx := ctxx.NewVisitorContext(
-		context.Background(), nil, i18n.NewI18n(), "en", "UTC", false, false, false,
+		context.Background(), nil, i18n.NewI18n(), "en", false, false, false,
 	)
 	tooLarge := ocrutil.MaxFileSizeBytes() + 1
 

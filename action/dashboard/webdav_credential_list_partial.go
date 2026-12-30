@@ -350,5 +350,5 @@ func webDAVCredentialTabID(label string) string {
 }
 
 func formatCredentialTime(ctx ctxx.Context, value time.Time) string {
-	return ctx.VisitorCtx().FormatDateTime(value)
+	return ctxx.FormatDateTime(ctx, value)
 }

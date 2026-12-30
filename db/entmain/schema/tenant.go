@@ -41,6 +41,8 @@ func (Tenant) Fields() []ent.Field {
 		field.String("city").Default(""),
 		// TODO state?
 		field.Enum("country").GoType(country.Unknown),
+		// Older organizations use their country default until an owner selects a zone.
+		field.String("time_zone").Optional(),
 		field.Enum("plan").
 			GoType(plan.Unknown).
 			Annotations(entsql.Default(plan.Unknown.String())), // for migrations

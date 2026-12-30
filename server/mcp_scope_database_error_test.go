@@ -47,7 +47,7 @@ func TestMCPAccountAndTenantLookupDatabaseErrorsAreNotReportedAsForbidden(t *tes
 	}
 	t.Cleanup(func() { _ = mainTx.Rollback() })
 	visitor := ctxx.NewVisitorContext(
-		context.Background(), mainTx, h.i18n, "", "UTC", false, false, false,
+		context.Background(), mainTx, h.i18n, "", false, false, false,
 	)
 	mainCtx := ctxx.NewMainContext(visitor, f.account, h.i18n, h.mainDB, h.tenantDBs, true)
 	_, _, err = service.Scope(mainCtx, f.tenant.PublicID.String(), "space")

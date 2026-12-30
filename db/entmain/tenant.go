@@ -58,6 +58,8 @@ type Tenant struct {
 	City string `json:"city,omitempty"`
 	// Country holds the value of the "country" field.
 	Country country.Country `json:"country,omitempty"`
+	// TimeZone holds the value of the "time_zone" field.
+	TimeZone string `json:"time_zone,omitempty"`
 	// Plan holds the value of the "plan" field.
 	Plan plan.Plan `json:"plan,omitempty"`
 	// VatID holds the value of the "vat_id" field.
@@ -186,7 +188,7 @@ func (*Tenant) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullBool)
 		case tenant.FieldID, tenant.FieldCreatedBy, tenant.FieldUpdatedBy, tenant.FieldDeletedBy, tenant.FieldMaxUploadSizeMibOverride:
 			values[i] = new(sql.NullInt64)
-		case tenant.FieldName, tenant.FieldFirstName, tenant.FieldLastName, tenant.FieldStreet, tenant.FieldHouseNumber, tenant.FieldAdditionalAddressInfo, tenant.FieldPostalCode, tenant.FieldCity, tenant.FieldVatID:
+		case tenant.FieldName, tenant.FieldFirstName, tenant.FieldLastName, tenant.FieldStreet, tenant.FieldHouseNumber, tenant.FieldAdditionalAddressInfo, tenant.FieldPostalCode, tenant.FieldCity, tenant.FieldTimeZone, tenant.FieldVatID:
 			values[i] = new(sql.NullString)
 		case tenant.FieldCreatedAt, tenant.FieldUpdatedAt, tenant.FieldDeletedAt, tenant.FieldPurgeStartedAt, tenant.FieldStorageCheckedAt, tenant.FieldInvoiceChargesAcceptedAt, tenant.FieldTermsOfServiceAccepted, tenant.FieldPrivacyPolicyAccepted, tenant.FieldMaintenanceModeEnabledAt, tenant.FieldPermanentDeletionDisabledAt, tenant.FieldInitializedAt:
 			values[i] = new(sql.NullTime)
@@ -320,6 +322,12 @@ func (_m *Tenant) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field country", values[i])
 			} else if value != nil {
 				_m.Country = *value
+			}
+		case tenant.FieldTimeZone:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field time_zone", values[i])
+			} else if value.Valid {
+				_m.TimeZone = value.String
 			}
 		case tenant.FieldPlan:
 			if value, ok := values[i].(*plan.Plan); !ok {
@@ -521,6 +529,9 @@ func (_m *Tenant) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("country=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Country))
+	builder.WriteString(", ")
+	builder.WriteString("time_zone=")
+	builder.WriteString(_m.TimeZone)
 	builder.WriteString(", ")
 	builder.WriteString("plan=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Plan))

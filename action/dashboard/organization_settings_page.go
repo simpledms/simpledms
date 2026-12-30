@@ -22,6 +22,7 @@ import (
 	partial2 "github.com/simpledms/simpledms/ui/uix/partial"
 	route2 "github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/ui/util"
+	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -103,7 +104,7 @@ func (qq *OrganizationSettingsPage) appBar(ctx ctxx.Context) *widget.AppBar {
 
 func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
 	tenantx := ctx.TenantCtx().Tenant
-	grids := []*widget.Grid{qq.organizationGrid(tenantx)}
+	grids := []*widget.Grid{qq.organizationGrid(ctx)}
 
 	if grid, ok := qq.subscriptionGrid(tenantx); ok {
 		grids = append(grids, grid)
@@ -150,7 +151,8 @@ func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
 	return grids
 }
 
-func (qq *OrganizationSettingsPage) organizationGrid(tenantx *entmain.Tenant) *widget.Grid {
+func (qq *OrganizationSettingsPage) organizationGrid(ctx ctxx.Context) *widget.Grid {
+	tenantx := ctx.TenantCtx().Tenant
 	return &widget.Grid{
 		Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Organization")),
 		Children: []*widget.Card{{
@@ -163,6 +165,20 @@ func (qq *OrganizationSettingsPage) organizationGrid(tenantx *entmain.Tenant) *w
 				HTMXAttrs: qq.actions.RenameOrganizationCmd.ModalLinkAttrs(
 					qq.actions.RenameOrganizationCmd.Data(tenantx.Name), "",
 				),
+			}},
+		}, {
+			Style:    widget.CardStyleFilled,
+			Subhead:  widget.T("Time zone"),
+			Headline: widget.H(widget.HeadingTypeTitleLg, widget.Tu(ctx.Location().String())),
+			Actions: []*widget.Button{{
+				Label:     widget.T("Change time zone"),
+				StyleType: widget.ButtonStyleTypeOutlined,
+				HTMXAttrs: widget.HTMXAttrs{
+					HxPost: qq.actions.SetTimeZoneCmd.FormEndpointWithParams(
+						actionx.ResponseWrapperDialog, "",
+					),
+					LoadInPopover: true,
+				},
 			}},
 		}},
 	}

@@ -165,7 +165,7 @@ func (qq *TrashListPartial) listItem(
 }
 
 func (qq *TrashListPartial) deletedText(ctx ctxx.Context, filex *enttenant.File) *widget.Text {
-	deletedAtDate := timex.NewDate(filex.DeletedAt.In(ctx.VisitorCtx().Location))
+	deletedAtDate := timex.NewDate(filex.DeletedAt.In(ctx.Location()))
 	deletedAt := deletedAtDate.String(ctx.MainCtx().LanguageBCP47)
 	if filex.Edges.Deleter == nil {
 		return widget.Tf("Deleted: %s", deletedAt)

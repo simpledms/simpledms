@@ -71,7 +71,6 @@ func withMainContext(
 		mainTx,
 		harness.i18n,
 		"",
-		"",
 		true,
 		false,
 		harness.infra.SystemConfig().CommercialLicenseEnabled(),

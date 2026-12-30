@@ -199,7 +199,7 @@ func (qq *FileTableColumns) withNarrowTexts(
 }
 
 func fileTableDate(ctx ctxx.Context, filex *enttenant.File) string {
-	return ctx.VisitorCtx().FormatDateTime(filex.CreatedAt)
+	return ctxx.FormatDateTime(ctx, filex.CreatedAt)
 }
 
 func fileTablePropertyColumns(

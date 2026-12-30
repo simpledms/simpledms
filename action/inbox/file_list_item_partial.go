@@ -86,7 +86,7 @@ func (qq *FileListItemPartial) Widget(
 	if showUploadDate {
 		supportingText = widget.Tf(
 			"Uploaded %s",
-			ctx.VisitorCtx().FormatDateTime(fileWithChildren.CreatedAt),
+			ctxx.FormatDateTime(ctx, fileWithChildren.CreatedAt),
 		)
 	}
 

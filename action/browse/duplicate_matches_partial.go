@@ -169,7 +169,7 @@ func (qq *DuplicateMatchesPartial) matchSupportingText(
 		qq.versionLabel(ctx, match),
 		widget.Tf(
 			"Uploaded %s",
-			ctx.VisitorCtx().FormatDateTime(match.UploadedAt),
+			ctxx.FormatDateTime(ctx, match.UploadedAt),
 		).String(ctx),
 		fileutil.FormatSize(match.Size),
 	)

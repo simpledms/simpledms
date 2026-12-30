@@ -55,6 +55,8 @@ const (
 	FieldCity = "city"
 	// FieldCountry holds the string denoting the country field in the database.
 	FieldCountry = "country"
+	// FieldTimeZone holds the string denoting the time_zone field in the database.
+	FieldTimeZone = "time_zone"
 	// FieldPlan holds the string denoting the plan field in the database.
 	FieldPlan = "plan"
 	// FieldVatID holds the string denoting the vat_id field in the database.
@@ -156,6 +158,7 @@ var Columns = []string{
 	FieldPostalCode,
 	FieldCity,
 	FieldCountry,
+	FieldTimeZone,
 	FieldPlan,
 	FieldVatID,
 	FieldInvoiceChargesAcceptedAt,
@@ -342,6 +345,11 @@ func ByCity(opts ...sql.OrderTermOption) OrderOption {
 // ByCountry orders the results by the country field.
 func ByCountry(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldCountry, opts...).ToFunc()
+}
+
+// ByTimeZone orders the results by the time_zone field.
+func ByTimeZone(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldTimeZone, opts...).ToFunc()
 }
 
 // ByPlan orders the results by the plan field.

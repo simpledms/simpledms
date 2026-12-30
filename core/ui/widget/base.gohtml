@@ -565,13 +565,7 @@
 				}, 100)
 			});
 
-			// for full page loads, which cannot send the header below
-			document.cookie = 'simpledms_timezone=' + Intl.DateTimeFormat().resolvedOptions().timeZone
-				+ '; Path=/; Max-Age=31536000; SameSite=Lax'
-				+ (window.location.protocol === 'https:' ? '; Secure' : '');
-
 			document.addEventListener('htmx:configRequest', function(e) {
-				e.detail.headers['X-Client-Timezone'] = Intl.DateTimeFormat().resolvedOptions().timeZone;
 				if (updateTWAState()) {
 					e.detail.headers['X-Is-TWA'] = 'true';
 				}

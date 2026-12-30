@@ -64,6 +64,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Works differently
 
+- Everyone in an organization sees timestamps in the same time zone. Owners can change it under "Settings" in the organization. Pages outside an organization use UTC.
 - Open filters or file details at the right end of the toolbar. When the panel is open, close it in its header. On smaller screens, use the filter or dialog icon and close the dialog with the X.
 
 - Deleting a document type, field or tag group in use is now possible. After you confirm, it is removed from all files that use it. A field is deleted with its values and a tag group with its tags. MCP clients can still delete only unused ones.
@@ -103,7 +104,6 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Two files in a folder can no longer have the same name if one comes from macOS and stores umlauts differently.
 - The message about a name that is too long says that umlauts and emojis count more than once.
 - Lists of users and Spaces are sorted regardless of capital letters and umlauts.
-- Dates and times use your time zone everywhere. Before, many were in the time zone of the server.
 - File, folder and tag names are no longer translated, and names with "%" are shown correctly.
 - The Fields and Versions tabs work in the Trash.
 - Unzipping an archive no longer fails. If a file in the archive cannot be saved, a message says why, and no empty folders are left. Umlauts in archives from Windows are kept.
@@ -174,7 +174,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - The migration of every organization database adds a list of files that still have to be removed from the storage.
 - If SimpleDMS serves HTTPS itself, it closes an HTTP/2 connection that accepts no data for ten minutes.
 - Existing MCP credentials with write access can now delete files in the Trash permanently and move Inbox files to other Spaces. Revoke credentials that must not do this. Owners can also disable permanent deletion for the whole organization.
-- The browser sends its time zone in the new cookie `simpledms_timezone`. If your privacy policy lists cookies, add it.
+- The main database migration adds the organization time zone. Existing organizations use the time zone of their country's capital or UTC if the country is unknown.
 - For self-hosted SSO, set `SIMPLEDMS_PUBLIC_ORIGIN` and `SIMPLEDMS_SSO_LICENSE` for that origin and restart. The server must be able to reach the provider. After expiry, sign-in and client secret rotation still work. New connections and changes to the issuer or client ID require a valid key.
 - Behind a reverse proxy, check that `SIMPLEDMS_TRUSTED_PROXY_CIDRS` is set. Without it, all visitors count as one client for the limits on sign-in attempts.
 - SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.

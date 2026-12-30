@@ -49,6 +49,7 @@ func (qq *Mailer) SignUp(
 	expiresAt time.Time,
 	signInURL string,
 ) {
+	expiresAt = expiresAt.In(ctx.Location())
 	ctx = qq.recipientLanguageCtx(ctx, accountx)
 
 	// wx.T for translations
@@ -69,6 +70,7 @@ func (qq *Mailer) ResetPassword(
 	expiresAt time.Time,
 	signInURL string,
 ) {
+	expiresAt = expiresAt.In(ctx.Location())
 	ctx = qq.recipientLanguageCtx(ctx, accountx)
 
 	// wx.T for translations
@@ -99,6 +101,7 @@ func (qq *Mailer) CreateUser(
 	expiresAt time.Time,
 	signInURL string,
 ) {
+	expiresAt = expiresAt.In(ctx.Location())
 	invitation := invitationText(ctx)
 	ctx = qq.recipientLanguageCtx(ctx, accountx)
 
@@ -342,7 +345,6 @@ func (qq *Mailer) recipientLanguageCtx(ctx ctxx.Context, accountx *entmain.Accou
 }
 
 func (qq *Mailer) formatExpiresAt(ctx ctxx.Context, expiresAt time.Time) string {
-	expiresAt = expiresAt.In(ctx.VisitorCtx().Location)
 	// The recipient can be in another time zone than the person who triggered the mail.
 	return i18n.FormatDateTime(expiresAt, ctx.VisitorCtx().LanguageBCP47) +
 		" (" + expiresAt.Format("MST") + ")"

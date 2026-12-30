@@ -93,7 +93,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 
 	items = append(items, &widget.ListItem{
 		Headline:       widget.T("Uploaded at"),
-		SupportingText: widget.Tu(ctx.VisitorCtx().FormatDateTime(filem.Data.CreatedAt)),
+		SupportingText: widget.Tu(ctxx.FormatDateTime(ctx, filem.Data.CreatedAt)),
 	})
 	items = append(items, autil.OCRInfoListItem(
 		widget.T("Text recognition (OCR)"),
@@ -126,7 +126,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 	if !filem.Data.DeletedAt.IsZero() {
 		items = append(items, &widget.ListItem{
 			Headline:       widget.T("Deleted at"),
-			SupportingText: widget.T(ctx.VisitorCtx().FormatDateTime(filem.Data.DeletedAt)),
+			SupportingText: widget.T(ctxx.FormatDateTime(ctx, filem.Data.DeletedAt)),
 		})
 	}
 

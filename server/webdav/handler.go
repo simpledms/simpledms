@@ -415,7 +415,6 @@ func (qq *Handler) webDAVSpaceContext(
 		mainTx,
 		qq.i18n,
 		"",
-		"",
 		false,
 		false,
 		qq.infra.SystemConfig().CommercialLicenseEnabled(),

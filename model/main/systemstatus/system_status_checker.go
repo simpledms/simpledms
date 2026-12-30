@@ -581,7 +581,7 @@ func (qq *SystemStatusChecker) tlsStatus(ctx ctxx.Context) *ComponentStatus {
 		}
 	}
 
-	validUntil := ctx.VisitorCtx().FormatDateTime(leaf.NotAfter)
+	validUntil := ctxx.FormatDateTime(ctx, leaf.NotAfter)
 	status.AddSetting(widget.T("Certificate valid until"), widget.Tu(validUntil))
 
 	if time.Now().After(leaf.NotAfter) {

@@ -244,7 +244,7 @@ func newStaticPageTestSetup(t *testing.T) (*StaticPage, *ctxx.MainContext) {
 	})
 
 	i18nx := i18n.NewI18n()
-	visitorCtx := ctxx.NewVisitorContext(ctx, mainTx, i18nx, "", "UTC", true, false, false)
+	visitorCtx := ctxx.NewVisitorContext(ctx, mainTx, i18nx, "", true, false, false)
 	mainCtx := ctxx.NewMainContext(visitorCtx, account, i18nx, nil, tenantdbs.NewTenantDBs(nil), true)
 
 	return page, mainCtx

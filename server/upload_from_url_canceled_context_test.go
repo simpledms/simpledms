@@ -77,7 +77,7 @@ func canceledRequestScopeForURLUpload(
 		t.Fatalf("start main read transaction: %v", err)
 	}
 	visitorCtx := ctxx.NewVisitorContext(
-		requestCtx, mainTx, harness.i18n, "", "", false, false,
+		requestCtx, mainTx, harness.i18n, "", false, false,
 		harness.infra.SystemConfig().CommercialLicenseEnabled(),
 	)
 	mainCtx := ctxx.NewMainContext(

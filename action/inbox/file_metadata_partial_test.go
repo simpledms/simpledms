@@ -41,7 +41,7 @@ func TestOcrStatusMessageForTooLargeFile(t *testing.T) {
 	}
 
 	want := "Text recognition (OCR) is not possible for files larger than 1 MiB. Suggestions are based on the filename only."
-	if got := msg.String(ctxx.NewVisitorContext(t.Context(), nil, i18n.NewI18n(), "en", "", false, false, false)); got != want {
+	if got := msg.String(ctxx.NewVisitorContext(t.Context(), nil, i18n.NewI18n(), "en", false, false, false)); got != want {
 		t.Fatalf("expected %q, got %q", want, got)
 	}
 }

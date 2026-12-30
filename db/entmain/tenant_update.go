@@ -267,6 +267,26 @@ func (_u *TenantUpdate) SetNillableCountry(v *country.Country) *TenantUpdate {
 	return _u
 }
 
+// SetTimeZone sets the "time_zone" field.
+func (_u *TenantUpdate) SetTimeZone(v string) *TenantUpdate {
+	_u.mutation.SetTimeZone(v)
+	return _u
+}
+
+// SetNillableTimeZone sets the "time_zone" field if the given value is not nil.
+func (_u *TenantUpdate) SetNillableTimeZone(v *string) *TenantUpdate {
+	if v != nil {
+		_u.SetTimeZone(*v)
+	}
+	return _u
+}
+
+// ClearTimeZone clears the value of the "time_zone" field.
+func (_u *TenantUpdate) ClearTimeZone() *TenantUpdate {
+	_u.mutation.ClearTimeZone()
+	return _u
+}
+
 // SetPlan sets the "plan" field.
 func (_u *TenantUpdate) SetPlan(v plan.Plan) *TenantUpdate {
 	_u.mutation.SetPlan(v)
@@ -752,6 +772,12 @@ func (_u *TenantUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.Country(); ok {
 		_spec.SetField(tenant.FieldCountry, field.TypeEnum, value)
+	}
+	if value, ok := _u.mutation.TimeZone(); ok {
+		_spec.SetField(tenant.FieldTimeZone, field.TypeString, value)
+	}
+	if _u.mutation.TimeZoneCleared() {
+		_spec.ClearField(tenant.FieldTimeZone, field.TypeString)
 	}
 	if value, ok := _u.mutation.Plan(); ok {
 		_spec.SetField(tenant.FieldPlan, field.TypeEnum, value)
@@ -1250,6 +1276,26 @@ func (_u *TenantUpdateOne) SetNillableCountry(v *country.Country) *TenantUpdateO
 	if v != nil {
 		_u.SetCountry(*v)
 	}
+	return _u
+}
+
+// SetTimeZone sets the "time_zone" field.
+func (_u *TenantUpdateOne) SetTimeZone(v string) *TenantUpdateOne {
+	_u.mutation.SetTimeZone(v)
+	return _u
+}
+
+// SetNillableTimeZone sets the "time_zone" field if the given value is not nil.
+func (_u *TenantUpdateOne) SetNillableTimeZone(v *string) *TenantUpdateOne {
+	if v != nil {
+		_u.SetTimeZone(*v)
+	}
+	return _u
+}
+
+// ClearTimeZone clears the value of the "time_zone" field.
+func (_u *TenantUpdateOne) ClearTimeZone() *TenantUpdateOne {
+	_u.mutation.ClearTimeZone()
 	return _u
 }
 
@@ -1768,6 +1814,12 @@ func (_u *TenantUpdateOne) sqlSave(ctx context.Context) (_node *Tenant, err erro
 	}
 	if value, ok := _u.mutation.Country(); ok {
 		_spec.SetField(tenant.FieldCountry, field.TypeEnum, value)
+	}
+	if value, ok := _u.mutation.TimeZone(); ok {
+		_spec.SetField(tenant.FieldTimeZone, field.TypeString, value)
+	}
+	if _u.mutation.TimeZoneCleared() {
+		_spec.ClearField(tenant.FieldTimeZone, field.TypeString)
 	}
 	if value, ok := _u.mutation.Plan(); ok {
 		_spec.SetField(tenant.FieldPlan, field.TypeEnum, value)

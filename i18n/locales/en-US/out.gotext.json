@@ -1275,7 +1275,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.AuthoredAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *note.AuthoredAt)"
                 }
             ],
             "fuzzy": true
@@ -1307,7 +1307,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.EditedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *note.EditedAt)"
                 }
             ],
             "fuzzy": true
@@ -1331,7 +1331,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.DeletedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *note.DeletedAt)"
                 }
             ],
             "fuzzy": true
@@ -1514,7 +1514,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(match.UploadedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, match.UploadedAt)"
                 }
             ],
             "fuzzy": true
@@ -1773,7 +1773,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(filex.CreatedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, filex.CreatedAt)"
                 }
             ],
             "fuzzy": true
@@ -3599,7 +3599,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "ctx.VisitorCtx().FormatDateTime(*credentialx.LastUsedAt)"
+                    "expr": "ctxx.FormatDateTime(ctx, *credentialx.LastUsedAt)"
                 }
             ],
             "fuzzy": true
@@ -3921,6 +3921,20 @@
             "id": "Organization",
             "message": "Organization",
             "translation": "Organization",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Time zone",
+            "message": "Time zone",
+            "translation": "Time zone",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Change time zone",
+            "message": "Change time zone",
+            "translation": "Change time zone",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4473,6 +4487,13 @@
             "id": "Users are now created at their first SSO sign-in.",
             "message": "Users are now created at their first SSO sign-in.",
             "translation": "Users are now created at their first SSO sign-in.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Time zone changed.",
+            "message": "Time zone changed.",
+            "translation": "Time zone changed.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -11689,6 +11710,13 @@
             "id": "Please enter a name.",
             "message": "Please enter a name.",
             "translation": "Please enter a name.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Invalid time zone.",
+            "message": "Invalid time zone.",
+            "translation": "Invalid time zone.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },

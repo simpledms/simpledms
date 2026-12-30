@@ -56,7 +56,7 @@ func TestFormDataXValidationLogsDoNotExposeInput(t *testing.T) {
 	const secret = "patient-private-record-secret"
 	req := httptest.NewRequest("POST", "/", strings.NewReader("Email="+url.QueryEscape(secret)))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	ctx := ctxx.NewVisitorContext(context.Background(), nil, i18n.NewI18n(), "en", "UTC", false, false, false)
+	ctx := ctxx.NewVisitorContext(context.Background(), nil, i18n.NewI18n(), "en", false, false, false)
 	var output bytes.Buffer
 	previous := log.Writer()
 	log.SetOutput(&output)

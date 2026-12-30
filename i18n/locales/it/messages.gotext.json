@@ -2,6 +2,34 @@
     "language": "it",
     "messages": [
         {
+            "id": "Time zone",
+            "message": "Time zone",
+            "translation": "Fuso orario",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Change time zone",
+            "message": "Change time zone",
+            "translation": "Cambia fuso orario",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Invalid time zone.",
+            "message": "Invalid time zone.",
+            "translation": "Fuso orario non valido.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Time zone changed.",
+            "message": "Time zone changed.",
+            "translation": "Fuso orario modificato.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "Request payload is too large.",
             "message": "Request payload is too large.",
             "translation": "Il payload della richiesta è troppo grande.",

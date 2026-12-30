@@ -95,7 +95,7 @@ func (qq *FileVersionsPartial) Widget(
 			}
 
 			listItem := &widget.ListItem{
-				Headline:       widget.Tu(ctx.VisitorCtx().FormatDateTime(versionm.Data.CreatedAt)),
+				Headline:       widget.Tu(ctxx.FormatDateTime(ctx, versionm.Data.CreatedAt)),
 				SupportingText: widget.Tu(strings.Join(supportingParts, " - ")),
 			}
 			if !isDeleted {

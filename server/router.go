@@ -537,7 +537,6 @@ func (qq *Router) newVisitorContext(req *http.Request, mainTx *entmain.Tx) *ctxx
 		mainTx,
 		qq.i18n,
 		req.Header.Get("Accept-Language"),
-		clientTimeZone(req),
 		req.Header.Get("HX-Request") != "",
 		isTWARequest(req),
 		qq.infra.SystemConfig().CommercialLicenseEnabled(),

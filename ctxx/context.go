@@ -2,10 +2,14 @@ package ctxx
 
 import (
 	"context"
+	"time"
+
+	"github.com/simpledms/simpledms/i18n"
 )
 
 type Context interface {
 	context.Context
+	Location() *time.Location
 	VisitorCtx() *VisitorContext
 	MainCtx() *MainContext
 	TenantCtx() *TenantContext
@@ -15,6 +19,11 @@ type Context interface {
 	IsMainCtx() bool
 	IsTenantCtx() bool
 	IsSpaceCtx() bool
+}
+
+// FormatDateTime uses the visitor's language and the organization's time zone.
+func FormatDateTime(ctx Context, value time.Time) string {
+	return i18n.FormatDateTime(value.In(ctx.Location()), ctx.VisitorCtx().LanguageBCP47)
 }
 
 type contextKey string

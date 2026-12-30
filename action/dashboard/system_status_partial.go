@@ -90,7 +90,7 @@ func (qq *SystemStatusPartial) Widget(
 		},
 		Child: &partial.SystemStatusReport{
 			Status:    status,
-			CheckedAt: ctx.VisitorCtx().FormatDateTime(status.CheckedAt()),
+			CheckedAt: ctxx.FormatDateTime(ctx, status.CheckedAt()),
 		},
 	}, nil
 }

@@ -20,7 +20,7 @@ func OCRStatus(
 	switch ocrutil.NewStatus(isConfigured, isDone, attemptCount, fileSize) {
 	case ocrutil.StatusDone:
 		return widget.Tu(
-			ctx.VisitorCtx().FormatDateTime(*nilableSucceededAt),
+			ctxx.FormatDateTime(ctx, *nilableSucceededAt),
 		)
 	case ocrutil.StatusNotSetUp:
 		return widget.T("Not set up")

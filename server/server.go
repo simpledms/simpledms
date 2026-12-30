@@ -259,7 +259,6 @@ func newMaintenancePageHandler(
 			mainTx,
 			i18nx,
 			req.Header.Get("Accept-Language"),
-			clientTimeZone(req),
 			false,
 			// Maintenance mode does not execute app navigation/HTMX flows, so there is no
 			// meaningful TWA signal to propagate to this context.
@@ -1276,7 +1275,6 @@ func (qq *Server) initInitialUser(
 		i18n.NewI18n(),
 		// TODO are there better defaults? or provide config?
 		"en",
-		"UTC",
 		false,
 		false,
 		qq.commercialLicenseEnabled,

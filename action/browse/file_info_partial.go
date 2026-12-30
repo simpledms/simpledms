@@ -89,7 +89,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 		},
 		{
 			Headline:       widget.T("Uploaded at"),
-			SupportingText: widget.Tu(ctx.VisitorCtx().FormatDateTime(filem.Data.CreatedAt)),
+			SupportingText: widget.Tu(ctxx.FormatDateTime(ctx, filem.Data.CreatedAt)),
 		},
 		{
 			Headline:       widget.T("Version"),
@@ -97,7 +97,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 		},
 		{
 			Headline:       widget.T("Current version uploaded at"),
-			SupportingText: widget.Tu(ctx.VisitorCtx().FormatDateTime(currentVersion.Data.CreatedAt)),
+			SupportingText: widget.Tu(ctxx.FormatDateTime(ctx, currentVersion.Data.CreatedAt)),
 		},
 		/*
 			{
@@ -142,7 +142,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 		items = append(items, []*widget.ListItem{
 			{
 				Headline:       widget.T("Deleted at"),
-				SupportingText: widget.T(ctx.VisitorCtx().FormatDateTime(filem.Data.DeletedAt)),
+				SupportingText: widget.T(ctxx.FormatDateTime(ctx, filem.Data.DeletedAt)),
 			},
 			/* TODO
 			{

@@ -28,6 +28,7 @@ import (
 	"github.com/simpledms/simpledms/encryptor"
 	accountm "github.com/simpledms/simpledms/model/main/account"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
+	"github.com/simpledms/simpledms/model/main/common/timezone"
 	"github.com/simpledms/simpledms/pathx"
 	"github.com/simpledms/simpledms/util/e"
 )
@@ -454,6 +455,20 @@ func (qq *Tenant) Rename(ctx ctxx.Context, name string) error {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Please enter a name.")
 	}
 	tenantx, err := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID).SetName(name).Save(ctx)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	qq.Data = tenantx
+	return nil
+}
+
+// SetTimeZone changes how members see timestamps without changing stored instants.
+func (qq *Tenant) SetTimeZone(ctx ctxx.Context, name string) error {
+	if !timezone.IsValid(name) {
+		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid time zone.")
+	}
+	tenantx, err := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID).SetTimeZone(name).Save(ctx)
 	if err != nil {
 		log.Println(err)
 		return err

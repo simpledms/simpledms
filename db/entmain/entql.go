@@ -322,6 +322,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tenant.FieldPostalCode:                  {Type: field.TypeString, Column: tenant.FieldPostalCode},
 			tenant.FieldCity:                        {Type: field.TypeString, Column: tenant.FieldCity},
 			tenant.FieldCountry:                     {Type: field.TypeEnum, Column: tenant.FieldCountry},
+			tenant.FieldTimeZone:                    {Type: field.TypeString, Column: tenant.FieldTimeZone},
 			tenant.FieldPlan:                        {Type: field.TypeEnum, Column: tenant.FieldPlan},
 			tenant.FieldVatID:                       {Type: field.TypeString, Column: tenant.FieldVatID},
 			tenant.FieldInvoiceChargesAcceptedAt:    {Type: field.TypeTime, Column: tenant.FieldInvoiceChargesAcceptedAt},
@@ -2601,6 +2602,11 @@ func (f *TenantFilter) WhereCity(p entql.StringP) {
 // WhereCountry applies the entql string predicate on the country field.
 func (f *TenantFilter) WhereCountry(p entql.StringP) {
 	f.Where(p.Field(tenant.FieldCountry))
+}
+
+// WhereTimeZone applies the entql string predicate on the time_zone field.
+func (f *TenantFilter) WhereTimeZone(p entql.StringP) {
+	f.Where(p.Field(tenant.FieldTimeZone))
 }
 
 // WherePlan applies the entql string predicate on the plan field.

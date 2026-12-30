@@ -30,7 +30,6 @@ type VisitorContext struct {
 	// IsSSOSession is true if the organization's identity provider signed the account in.
 	IsSSOSession  bool
 	LanguageBCP47 string // used in widgets
-	Location      *time.Location
 	// also stored in system config
 	CommercialLicenseEnabled bool
 }
@@ -40,7 +39,6 @@ func NewVisitorContext(
 	mainTx *entmain.Tx,
 	i18nx *i18n.I18n,
 	acceptLanguageStr string,
-	clientTimezone string,
 	isHTMXRequest bool,
 	isTWARequest bool,
 	commercialLicenseEnabled bool,
@@ -66,17 +64,6 @@ func NewVisitorContext(
 	langTagBase, _ := langTag.Base() // TODO evaluate confidence?
 	printer := i18nx.Printer(langTag)
 
-	location := time.Local
-	// LoadLocation would return UTC for an empty name
-	if clientTimezone != "" {
-		clientLocation, err := time.LoadLocation(clientTimezone)
-		if err != nil {
-			log.Println("failed to load location", clientTimezone, err)
-		} else {
-			location = clientLocation
-		}
-	}
-
 	visitorCtx := &VisitorContext{
 		Context:                  ctx,
 		MainTx:                   mainTx,
@@ -84,7 +71,6 @@ func NewVisitorContext(
 		IsHTMXRequest:            isHTMXRequest,
 		IsTWA:                    isTWARequest,
 		LanguageBCP47:            langTagBase.String(),
-		Location:                 location,
 		CommercialLicenseEnabled: commercialLicenseEnabled,
 	}
 	visitorCtx.Context = context.WithValue(ctx, visitorCtxKey, visitorCtx)
@@ -98,10 +84,9 @@ func (qq *VisitorContext) UseLanguage(tag language.Tag) {
 	qq.LanguageBCP47 = langTagBase.String()
 }
 
-// FormatDateTime returns the time in the language and time zone of the visitor. The server can run in
-// another time zone.
-func (qq *VisitorContext) FormatDateTime(value time.Time) string {
-	return i18n.FormatDateTime(value.In(qq.Location), qq.LanguageBCP47)
+// Location is UTC on pages outside an organization.
+func (qq *VisitorContext) Location() *time.Location {
+	return time.UTC
 }
 
 func (qq *VisitorContext) VisitorCtx() *VisitorContext {

@@ -95,7 +95,6 @@ func TestGenericURLRedirectFailureRedactsURLFromErrorsAndLogs(t *testing.T) {
 		nil,
 		i18n.NewI18n(),
 		"",
-		"",
 		false,
 		false,
 		false,

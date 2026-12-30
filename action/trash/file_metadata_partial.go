@@ -73,7 +73,7 @@ func (qq *FileMetadataPartial) Widget(ctx ctxx.Context, data *FileMetadataPartia
 		}
 		items = append(items, &widget.ListItem{
 			Headline:       widget.T(label),
-			SupportingText: widget.Tu(ctx.VisitorCtx().FormatDateTime(timeValue)),
+			SupportingText: widget.Tu(ctxx.FormatDateTime(ctx, timeValue)),
 		})
 	}
 
