@@ -35,21 +35,23 @@ For production CPU and memory diagnostics, see [runtime profiling](docs/profilin
 
 This app has no analytics or tracking integrated. Therefore, I have no way of knowing how it is used or if it is useful to you. If you have any feedback, please let me know. I would highly appreciate it. Open an issue or discussion on GitHub or email me at <email@marcobeierer.ch>.
 
-## Open Source philosophy and business model
+## Open source and business model
 
-The SimpleDMS app in this repository contains all features relevant for the use by a single company or family.
+My goal is to keep all current and future features of self-hosted SimpleDMS open source. This repository includes the code for single sign-on (SSO).
 
-The goal is to keep all features, including future features, available for free. However, it cannot be guaranteed that all future features are included in the free open source version, as the development of SimpleDMS has to be sustainable in the long term.
+If you host SimpleDMS yourself, you need a **SimpleDMS Business** license key to set up SSO or change the issuer or client ID. The hosted Pro and Unlimited plans include SSO.
 
-To prevent making competing the SimpleDMS SaaS offering (simpledms.eu / simpledms.ch) too easy, a control plane to manage multi-tenant setups (customer management, billing integration, per customer storage limits, maybe white-labeling in the future, etc.) is locked behind a paywall. The code in the paywalled repo is source-available and modification is allowed.
+The Business key does not change the [source code license](#license). A separate non-copyleft license is available.
 
-**SimpleDMS Business** unlocks SSO setup in self-hosted installations. Set `SIMPLEDMS_PUBLIC_ORIGIN` to your public URL, set `SIMPLEDMS_LICENSE_KEY` to the Business key for that origin and restart SimpleDMS. The server verifies the key offline. Keys can be perpetual or valid through a specified date in UTC. After expiry, existing connections keep working and owners can still rotate client secrets.
+The control plane for managing multiple customers, billing and storage limits is in a separate repository. Paid access includes the source code and permission to modify it.
 
-The Business key does not change the source code license. A separate non-copyleft license is available.
+On request, you can purchase a version of SimpleDMS with long-term support (LTS) or a support plan. See [SimpleDMS pricing](https://simpledms.eu/en/pricing).
 
-On demand, paid access to a SimpleDMS version with long-term support (LTS) and support plans can be offered.
+### Self-hosted SSO setup
 
-You can find the [prices on the SimpleDMS website](https://simpledms.eu/en/pricing).
+Set `SIMPLEDMS_PUBLIC_ORIGIN` to your public URL, including the port if applicable. Set `SIMPLEDMS_LICENSE_KEY` to the Business key for that origin and restart SimpleDMS. An organization owner can then select "Set up SSO" in the organization settings.
+
+SimpleDMS verifies the key offline. Keys can be perpetual or valid through a specified date in UTC. If the key expires, existing connections keep working and owners can still rotate client secrets.
 
 ## Tech stack
 
