@@ -37,11 +37,11 @@ This app has no analytics or tracking integrated. Therefore, I have no way of kn
 
 ## Open source and business model
 
-My goal is to keep all current and future features of self-hosted SimpleDMS open source. This repository includes the code for single sign-on (SSO).
+This repository contains the source code for every feature of self-hosted SimpleDMS. Some features require a **SimpleDMS Business** license key to activate.
 
-If you host SimpleDMS yourself, you need a **SimpleDMS Business** license key to set up SSO or change the issuer or client ID. The hosted Pro and Unlimited plans include SSO.
+For example, you need a valid key to set up single sign-on (SSO) or change the issuer or client ID. The hosted Pro and Unlimited plans include SSO.
 
-The Business key does not change the [source code license](#license). A separate non-copyleft license is available.
+My goal is to keep all current and future features of self-hosted SimpleDMS open source. The Business key does not change the [source code license](#license). A separate non-copyleft license is available.
 
 The control plane for managing multiple customers, billing and storage limits is in a separate repository. Paid access includes the source code and permission to modify it.
 
