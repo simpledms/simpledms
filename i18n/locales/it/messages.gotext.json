@@ -2,6 +2,83 @@
     "language": "it",
     "messages": [
         {
+            "id": "Change country",
+            "message": "Change country",
+            "translation": "Cambia paese",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Country changed.",
+            "message": "Country changed.",
+            "translation": "Paese modificato.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Billing address",
+            "message": "Billing address",
+            "translation": "Indirizzo di fatturazione",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Street",
+            "message": "Street",
+            "translation": "Via",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "House number",
+            "message": "House number",
+            "translation": "Numero civico",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Additional address info",
+            "message": "Additional address info",
+            "translation": "Informazioni aggiuntive sull’indirizzo",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Postal code",
+            "message": "Postal code",
+            "translation": "Codice postale",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "City",
+            "message": "City",
+            "translation": "Località",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "VAT number",
+            "message": "VAT number",
+            "translation": "Partita IVA",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Required for companies in the EU or EEA.",
+            "message": "Required for companies in the EU or EEA.",
+            "translation": "Obbligatoria per le aziende dell’UE o del SEE.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Enter a VAT number for companies in the EU or EEA.",
+            "message": "Enter a VAT number for companies in the EU or EEA.",
+            "translation": "Inserisci la partita IVA per le aziende dell’UE o del SEE.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "Use country default",
             "message": "Use country default",
             "translation": "Usa il fuso orario predefinito del paese",

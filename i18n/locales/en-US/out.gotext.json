@@ -3016,6 +3016,13 @@
             "fuzzy": true
         },
         {
+            "id": "Accept charges by invoice",
+            "message": "Accept charges by invoice",
+            "translation": "Accept charges by invoice",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Change plan",
             "message": "Change plan",
             "translation": "Change plan",
@@ -3918,9 +3925,30 @@
             "fuzzy": true
         },
         {
+            "id": "Not set",
+            "message": "Not set",
+            "translation": "Not set",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Organization",
             "message": "Organization",
             "translation": "Organization",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Country",
+            "message": "Country",
+            "translation": "Country",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Change country",
+            "message": "Change country",
+            "translation": "Change country",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4452,6 +4480,13 @@
             "id": "SSO connection saved.",
             "message": "SSO connection saved.",
             "translation": "SSO connection saved.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Country changed.",
+            "message": "Country changed.",
+            "translation": "Country changed.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -7315,13 +7350,6 @@
             "fuzzy": true
         },
         {
-            "id": "Accept charges by invoice",
-            "message": "Accept charges by invoice",
-            "translation": "Accept charges by invoice",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Accepts Inbox transfers",
             "message": "Accepts Inbox transfers",
             "translation": "Accepts Inbox transfers",
@@ -8246,9 +8274,37 @@
             "fuzzy": true
         },
         {
-            "id": "Country",
-            "message": "Country",
-            "translation": "Country",
+            "id": "Street",
+            "message": "Street",
+            "translation": "Street",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "House number",
+            "message": "House number",
+            "translation": "House number",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Additional address info",
+            "message": "Additional address info",
+            "translation": "Additional address info",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Postal code",
+            "message": "Postal code",
+            "translation": "Postal code",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "City",
+            "message": "City",
+            "translation": "City",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -11469,13 +11525,6 @@
             "fuzzy": true
         },
         {
-            "id": "Not set",
-            "message": "Not set",
-            "translation": "Not set",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Set",
             "message": "Set",
             "translation": "Set",
@@ -11682,6 +11731,13 @@
             "id": "Too many redirects.",
             "message": "Too many redirects.",
             "translation": "Too many redirects.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Enter a VAT number for companies in the EU or EEA.",
+            "message": "Enter a VAT number for companies in the EU or EEA.",
+            "translation": "Enter a VAT number for companies in the EU or EEA.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -13518,6 +13574,27 @@
             "id": "The message can have up to 50000 characters.",
             "message": "The message can have up to 50000 characters.",
             "translation": "The message can have up to 50000 characters.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Billing address",
+            "message": "Billing address",
+            "translation": "Billing address",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "VAT number",
+            "message": "VAT number",
+            "translation": "VAT number",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Required for companies in the EU or EEA.",
+            "message": "Required for companies in the EU or EEA.",
+            "translation": "Required for companies in the EU or EEA.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },

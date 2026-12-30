@@ -3016,6 +3016,13 @@
             "fuzzy": true
         },
         {
+            "id": "Accept charges by invoice",
+            "message": "Accept charges by invoice",
+            "translation": "Accepter la facturation sur facture",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Change plan",
             "message": "Change plan",
             "translation": "Changer de plan",
@@ -3918,9 +3925,30 @@
             "fuzzy": true
         },
         {
+            "id": "Not set",
+            "message": "Not set",
+            "translation": "Non défini",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Organization",
             "message": "Organization",
             "translation": "Organisation",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Country",
+            "message": "Country",
+            "translation": "Pays",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Change country",
+            "message": "Change country",
+            "translation": "Modifier le pays",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -4453,6 +4481,13 @@
             "message": "SSO connection saved.",
             "translation": "Connexion SSO enregistrée.",
             "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Country changed.",
+            "message": "Country changed.",
+            "translation": "Pays modifié.",
+            "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {
@@ -7315,13 +7350,6 @@
             "fuzzy": true
         },
         {
-            "id": "Accept charges by invoice",
-            "message": "Accept charges by invoice",
-            "translation": "Accepter la facturation sur facture",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Accepts Inbox transfers",
             "message": "Accepts Inbox transfers",
             "translation": "Accepter les transferts vers l’Inbox",
@@ -8244,9 +8272,37 @@
             "fuzzy": true
         },
         {
-            "id": "Country",
-            "message": "Country",
-            "translation": "Pays",
+            "id": "Street",
+            "message": "Street",
+            "translation": "Rue",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "House number",
+            "message": "House number",
+            "translation": "Numéro",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Additional address info",
+            "message": "Additional address info",
+            "translation": "Complément d’adresse",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Postal code",
+            "message": "Postal code",
+            "translation": "Code postal",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "City",
+            "message": "City",
+            "translation": "Localité",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -11467,13 +11523,6 @@
             "fuzzy": true
         },
         {
-            "id": "Not set",
-            "message": "Not set",
-            "translation": "Non défini",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Set",
             "message": "Set",
             "translation": "Défini",
@@ -11680,6 +11729,13 @@
             "id": "Too many redirects.",
             "message": "Too many redirects.",
             "translation": "Trop de redirections.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Enter a VAT number for companies in the EU or EEA.",
+            "message": "Enter a VAT number for companies in the EU or EEA.",
+            "translation": "Saisissez un numéro de TVA pour les entreprises de l’UE ou de l’EEE.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -13517,6 +13573,27 @@
             "message": "The message can have up to 50000 characters.",
             "translation": "Le message peut comporter jusqu'à 50000 caractères.",
             "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Billing address",
+            "message": "Billing address",
+            "translation": "Adresse de facturation",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "VAT number",
+            "message": "VAT number",
+            "translation": "Numéro de TVA",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Required for companies in the EU or EEA.",
+            "message": "Required for companies in the EU or EEA.",
+            "translation": "Obligatoire pour les entreprises de l’UE ou de l’EEE.",
+            "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {

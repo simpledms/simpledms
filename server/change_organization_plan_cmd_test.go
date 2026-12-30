@@ -22,7 +22,7 @@ import (
 	"github.com/simpledms/simpledms/util/cookiex"
 )
 
-// Owners switch the plan themselves in the organization's Settings; there is no billing yet.
+// Owners switch the plan themselves in the organization's Settings.
 // The owner and the system administrator get an email about each change.
 func TestChangeOrganizationPlanCmdLetsOwnersSwitchAndNotifiesOwnerAndAdmin(t *testing.T) {
 	harness := newActionTestHarnessWithSaaS(t, true)
@@ -140,7 +140,9 @@ func TestChangeOrganizationPlanCmdRequiresAcceptingInvoiceChargesForPaidPlans(t 
 	}
 
 	for _, paidPlan := range []plan.Plan{plan.Pro, plan.Unlimited} {
-		rr := postChangeOrganizationPlanForm(t, harness, ownerAccount.ID, tenantID, url.Values{"Plan": {paidPlan.String()}})
+		form := paidPlanForm(paidPlan.String())
+		form.Del("AcceptChargesByInvoice")
+		rr := postChangeOrganizationPlanForm(t, harness, ownerAccount.ID, tenantID, form)
 		if rr.Code != http.StatusBadRequest {
 			t.Fatalf("switch to %s without accepting invoice charges: status %d, want 400", paidPlan, rr.Code)
 		}
@@ -196,10 +198,19 @@ func postChangeOrganizationPlan(
 	planName string,
 ) *httptest.ResponseRecorder {
 	t.Helper()
-	return postChangeOrganizationPlanForm(t, harness, accountID, tenantID, url.Values{
+	return postChangeOrganizationPlanForm(t, harness, accountID, tenantID, paidPlanForm(planName))
+}
+
+func paidPlanForm(planName string) url.Values {
+	return url.Values{
 		"Plan":                   {planName},
 		"AcceptChargesByInvoice": {"true"},
-	})
+		"Street":                 {"Bahnhofstrasse"},
+		"HouseNumber":            {"2a"},
+		"PostalCode":             {"8001"},
+		"City":                   {"Zürich"},
+		"Country":                {"Switzerland"},
+	}
 }
 
 func postChangeOrganizationPlanForm(
@@ -264,4 +275,67 @@ func planChangedMailCount(harness *actionTestHarness, receiverID int64) int {
 	return harness.mainDB.ReadWriteConn.Mail.Query().
 		Where(mail.HasReceiverWith(account.ID(receiverID)), mail.SubjectEQ("Organization plan changed")).
 		CountX(context.Background())
+}
+
+func TestPaidPlanRequiresBillingAddressAndVATForEUAndEEACompanies(t *testing.T) {
+	h := newActionTestHarnessWithSaaS(t, true)
+	owner, organization := signUpAccount(t, h, "billing@example.com")
+	initTenantDB(t, h, organization)
+	id := organization.PublicID.String()
+	ctx := context.Background()
+	h.mainDB.ReadWriteConn.Tenant.UpdateOneID(organization.ID).SetTimeZone("Asia/Tokyo").ExecX(ctx)
+	submit := func(form url.Values, want int) {
+		t.Helper()
+		rr := postChangeOrganizationPlanForm(t, h, owner.ID, id, form)
+		if rr.Code != want {
+			t.Fatalf("switch plan: got %d, want %d: %s", rr.Code, want, rr.Body)
+		}
+	}
+	for _, field := range []string{"Street", "PostalCode", "City", "Country"} {
+		form := paidPlanForm("Pro")
+		form.Set(field, "  ")
+		submit(form, http.StatusBadRequest)
+	}
+	form := paidPlanForm("Pro")
+	for _, countryName := range []string{"Germany", "Norway", "Unknown", "Atlantis"} {
+		form.Set("Country", countryName)
+		form.Set("VATNumber", "  ")
+		submit(form, http.StatusBadRequest)
+	}
+	current := h.mainDB.ReadWriteConn.Tenant.GetX(ctx, organization.ID)
+	if current.Plan != organization.Plan || current.InvoiceChargesAcceptedAt != nil ||
+		current.Street != "" || current.Country != organization.Country ||
+		planChangedMailCount(h, owner.ID) != 0 {
+		t.Fatal("rejected billing details changed the organization or queued a plan email")
+	}
+
+	form.Set("Street", "  Hauptstrasse ")
+	form.Set("AdditionalAddressInfo", "c/o Example")
+	form.Set("PostalCode", "01067")
+	form.Set("City", "Dresden")
+	form.Set("Country", "Germany")
+	form.Set("VATNumber", " DE123456789 ")
+	submit(form, http.StatusOK)
+	current = h.mainDB.ReadWriteConn.Tenant.GetX(ctx, organization.ID)
+	if current.TimeZone != "Asia/Tokyo" || current.VatID != "DE123456789" {
+		t.Fatal("billing update lost the time zone override or failed to save the VAT number")
+	}
+	dialog := postChangeOrganizationPlanDialog(t, h, owner.ID, id, plan.Pro)
+	for _, field := range []string{"Street", "HouseNumber", "AdditionalAddressInfo", "PostalCode",
+		"City", "Country", "VATNumber"} {
+		assertContains(t, dialog.Body.String(), `name="`+field+`"`)
+		assertContains(t, dialog.Body.String(), `value="`+strings.TrimSpace(form.Get(field))+`"`)
+	}
+	assertContains(t, dialog.Body.String(), `value="Germany" selected`)
+
+	form.Set("Plan", "Unlimited")
+	form.Set("Country", "Other")
+	form.Del("HouseNumber")
+	form.Del("AdditionalAddressInfo")
+	form.Del("VATNumber")
+	submit(form, http.StatusOK)
+	current = h.mainDB.ReadWriteConn.Tenant.GetX(ctx, organization.ID)
+	if current.VatID != "" || current.HouseNumber != "" || current.AdditionalAddressInfo != "" {
+		t.Fatal("outdated optional billing details retained")
+	}
 }

@@ -133,3 +133,54 @@ func TestPagesOutsideOrganizationsAlwaysUseUTC(t *testing.T) {
 		t.Fatalf("visitor location = %v, want UTC", got)
 	}
 }
+
+func TestOnlyOwnersCanChangeCountryAndOnlyTheDefaultZoneFollows(t *testing.T) {
+	h := newActionTestHarness(t)
+	h.router.RegisterPage(
+		route.OrganizationSettingsRoute(), h.actions.Dashboard.OrganizationSettingsPage.Handler,
+	)
+	f := newMCPFixtureWithWrites(t, h, "country-settings")
+	settings := route.OrganizationSettings(f.tenant.PublicID.String())
+	cmd := h.actions.Dashboard.SetCountryCmd
+	formURL := cmd.FormEndpoint() + "?wrapper=dialog"
+	assertContains(t, f.get(settings), formURL)
+	dialog := f.browserAt(settings, formURL, nil)
+	assertContains(t, dialog.Body.String(), `value="Switzerland" selected`)
+	setCountry := func(value string, want int) {
+		t.Helper()
+		rr := f.browserAt(settings, cmd.Endpoint(), url.Values{"Country": {value}})
+		if rr.Code != want {
+			t.Fatalf("country %q: got %d, want %d", value, rr.Code, want)
+		}
+		if want == http.StatusOK && rr.Header().Get("HX-Trigger") != "organizationUpdated" {
+			t.Error("country change did not refresh settings")
+		}
+	}
+	setZone := func(zone string) {
+		t.Helper()
+		rr := f.browserAt(settings, h.actions.Dashboard.SetTimeZoneCmd.Endpoint(),
+			url.Values{"TimeZone": {zone}})
+		if rr.Code != http.StatusOK {
+			t.Fatalf("time zone %q: got %d", zone, rr.Code)
+		}
+	}
+	setCountry("Portugal", http.StatusOK)
+	for _, invalid := range []string{"", "Unknown", "Atlantis"} {
+		setCountry(invalid, http.StatusBadRequest)
+	}
+	page := f.get(settings)
+	assertContains(t, page, "Portugal")
+	assertContains(t, page, "Europe/Lisbon")
+	setZone("Asia/Tokyo")
+	setCountry("Germany", http.StatusOK)
+	assertContains(t, f.get(settings), "Asia/Tokyo")
+	setZone("")
+	assertContains(t, f.get(settings), "Europe/Berlin")
+	documentTypeInSpace(t, h, f, func(sc *ctxx.SpaceContext) {
+		sc.User.Update().SetRole(tenantrole.User).ExecX(sc)
+	})
+	setCountry("Switzerland", http.StatusForbidden)
+	if code := f.browserAt(settings, formURL, nil).Code; code != http.StatusForbidden {
+		t.Errorf("non-owner opened form: %d", code)
+	}
+}

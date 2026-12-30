@@ -15,7 +15,12 @@ func saasFormFieldsGotextHelper() {
 	pp.Sprintf("Free 30-day trial, no credit card required.")
 	pp.Sprintf("Organization name")
 	pp.Sprintf("Personal")
-	pp.Sprintf("Country")
+	// BillingAddressData lives in the tenant model, outside the action form extractor.
+	pp.Sprintf("Street")
+	pp.Sprintf("House number")
+	pp.Sprintf("Additional address info")
+	pp.Sprintf("Postal code")
+	pp.Sprintf("City")
 	pp.Sprintf("Accept terms of service")
 	pp.Sprintf("Accept privacy policy")
 	pp.Sprintf("Registration successful, please check your emails for your password.")

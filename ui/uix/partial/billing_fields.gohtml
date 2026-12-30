@@ -1,0 +1,22 @@
+{{- define "BillingFields" }}
+	<fieldset id="{{ .GetID }}" class="min-w-0">
+		<div class="flex flex-col gap-y-4">
+			{{ render .GetContext .Heading }}
+			{{ render .GetContext .Address }}
+			{{ render .GetContext .VATNumber }}
+		</div>
+	</fieldset>
+	<script>
+		(() => {
+			const billing = document.getElementById({{ .GetID }})
+			const { Plan, Country, VATNumber } = billing.form.elements
+			function updateFields() {
+				billing.hidden = billing.disabled = Plan.value === "Trial"
+				VATNumber.required = !["", "Switzerland", "Other"].includes(Country.value)
+			}
+			Plan.addEventListener("change", updateFields)
+			Country.addEventListener("change", updateFields)
+			updateFields()
+		})()
+	</script>
+{{ end }}

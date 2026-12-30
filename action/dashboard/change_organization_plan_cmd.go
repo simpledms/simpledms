@@ -78,11 +78,13 @@ func (qq *ChangeOrganizationPlanCmd) Handler(rw httpx.ResponseWriter, req *httpx
 	if !data.AcceptChargesByInvoice {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Please accept that paid plans are charged by invoice.")
 	}
-	err = mainCtx.MainTx.Tenant.UpdateOneID(tenantx.ID).
+	update := mainCtx.MainTx.Tenant.UpdateOneID(tenantx.ID).
 		SetPlan(targetPlan).
-		SetInvoiceChargesAcceptedAt(time.Now()).
-		Exec(ctx)
-	if err != nil {
+		SetInvoiceChargesAcceptedAt(time.Now())
+	if err := autil.ApplyBillingDetails(rw, req, ctx, update); err != nil {
+		return err
+	}
+	if err := update.Exec(ctx); err != nil {
 		log.Println(err)
 		return err
 	}

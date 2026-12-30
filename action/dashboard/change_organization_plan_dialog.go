@@ -11,6 +11,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
+	"github.com/simpledms/simpledms/ui/uix/partial"
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
@@ -90,6 +91,12 @@ func (qq *ChangeOrganizationPlanDialog) FormHandler(rw httpx.ResponseWriter, req
 		Children: append(
 			facts,
 			widget.NewFormFields(ctx, &ChangeOrganizationPlanFormData{Plan: selectedPlan}),
+			partial.NewBillingFields(ctx, ctx.TenantCtx().Tenant),
+			&widget.Checkbox{
+				Name:       "AcceptChargesByInvoice",
+				Label:      widget.T("Accept charges by invoice"),
+				IsRequired: true,
+			},
 		),
 	}
 

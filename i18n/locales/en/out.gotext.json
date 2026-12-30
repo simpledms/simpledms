@@ -2292,6 +2292,11 @@
             "translation": ""
         },
         {
+            "id": "Accept charges by invoice",
+            "message": "Accept charges by invoice",
+            "translation": ""
+        },
+        {
             "id": "Change plan",
             "message": "Change plan",
             "translation": ""
@@ -2988,8 +2993,23 @@
             "translation": ""
         },
         {
+            "id": "Not set",
+            "message": "Not set",
+            "translation": ""
+        },
+        {
             "id": "Organization",
             "message": "Organization",
+            "translation": ""
+        },
+        {
+            "id": "Country",
+            "message": "Country",
+            "translation": ""
+        },
+        {
+            "id": "Change country",
+            "message": "Change country",
             "translation": ""
         },
         {
@@ -3391,6 +3411,11 @@
         {
             "id": "SSO connection saved.",
             "message": "SSO connection saved.",
+            "translation": ""
+        },
+        {
+            "id": "Country changed.",
+            "message": "Country changed.",
             "translation": ""
         },
         {
@@ -5651,11 +5676,6 @@
             "translation": ""
         },
         {
-            "id": "Accept charges by invoice",
-            "message": "Accept charges by invoice",
-            "translation": ""
-        },
-        {
             "id": "Accepts Inbox transfers",
             "message": "Accepts Inbox transfers",
             "translation": ""
@@ -6322,8 +6342,28 @@
             "translation": ""
         },
         {
-            "id": "Country",
-            "message": "Country",
+            "id": "Street",
+            "message": "Street",
+            "translation": ""
+        },
+        {
+            "id": "House number",
+            "message": "House number",
+            "translation": ""
+        },
+        {
+            "id": "Additional address info",
+            "message": "Additional address info",
+            "translation": ""
+        },
+        {
+            "id": "Postal code",
+            "message": "Postal code",
+            "translation": ""
+        },
+        {
+            "id": "City",
+            "message": "City",
             "translation": ""
         },
         {
@@ -8829,11 +8869,6 @@
             ]
         },
         {
-            "id": "Not set",
-            "message": "Not set",
-            "translation": ""
-        },
-        {
             "id": "Set",
             "message": "Set",
             "translation": ""
@@ -8981,6 +9016,11 @@
         {
             "id": "Too many redirects.",
             "message": "Too many redirects.",
+            "translation": ""
+        },
+        {
+            "id": "Enter a VAT number for companies in the EU or EEA.",
+            "message": "Enter a VAT number for companies in the EU or EEA.",
             "translation": ""
         },
         {
@@ -10329,6 +10369,21 @@
         {
             "id": "The message can have up to 50000 characters.",
             "message": "The message can have up to 50000 characters.",
+            "translation": ""
+        },
+        {
+            "id": "Billing address",
+            "message": "Billing address",
+            "translation": ""
+        },
+        {
+            "id": "VAT number",
+            "message": "VAT number",
+            "translation": ""
+        },
+        {
+            "id": "Required for companies in the EU or EEA.",
+            "message": "Required for companies in the EU or EEA.",
             "translation": ""
         },
         {

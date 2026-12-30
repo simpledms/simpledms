@@ -38,6 +38,7 @@ func formFieldsGotextHelper() {
 	pp.Sprintf("Confirm new passphrase")
 	pp.Sprintf("Confirm password")
 	pp.Sprintf("Confirm warning")
+	pp.Sprintf("Country")
 	pp.Sprintf("Created destination")
 	pp.Sprintf("Credential status values")
 	pp.Sprintf("Croatia")

@@ -14,6 +14,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	accountmodel "github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/model/main/common/country"
 	"github.com/simpledms/simpledms/model/main/sso"
 	tenantmodel "github.com/simpledms/simpledms/model/main/tenant"
 	trashmodel "github.com/simpledms/simpledms/model/tenant/trash"
@@ -153,6 +154,10 @@ func (qq *OrganizationSettingsPage) content(ctx ctxx.Context) widget.IWidget {
 
 func (qq *OrganizationSettingsPage) organizationGrid(ctx ctxx.Context) *widget.Grid {
 	tenantx := ctx.TenantCtx().Tenant
+	countryName := widget.T("Not set")
+	if tenantx.Country != country.Unknown {
+		countryName = widget.T(widget.LabelFromIdentifier(tenantx.Country.String()))
+	}
 	return &widget.Grid{
 		Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Organization")),
 		Children: []*widget.Card{{
@@ -165,6 +170,20 @@ func (qq *OrganizationSettingsPage) organizationGrid(ctx ctxx.Context) *widget.G
 				HTMXAttrs: qq.actions.RenameOrganizationCmd.ModalLinkAttrs(
 					qq.actions.RenameOrganizationCmd.Data(tenantx.Name), "",
 				),
+			}},
+		}, {
+			Style:    widget.CardStyleFilled,
+			Subhead:  widget.T("Country"),
+			Headline: widget.H(widget.HeadingTypeTitleLg, countryName),
+			Actions: []*widget.Button{{
+				Label:     widget.T("Change country"),
+				StyleType: widget.ButtonStyleTypeOutlined,
+				HTMXAttrs: widget.HTMXAttrs{
+					HxPost: qq.actions.SetCountryCmd.FormEndpointWithParams(
+						actionx.ResponseWrapperDialog, "",
+					),
+					LoadInPopover: true,
+				},
 			}},
 		}, {
 			Style:    widget.CardStyleFilled,

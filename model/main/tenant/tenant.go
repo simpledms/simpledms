@@ -27,6 +27,7 @@ import (
 	"github.com/simpledms/simpledms/db/sqlx"
 	"github.com/simpledms/simpledms/encryptor"
 	accountm "github.com/simpledms/simpledms/model/main/account"
+	"github.com/simpledms/simpledms/model/main/common/country"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	"github.com/simpledms/simpledms/model/main/common/timezone"
 	"github.com/simpledms/simpledms/pathx"
@@ -457,6 +458,16 @@ func (qq *Tenant) Rename(ctx ctxx.Context, name string) error {
 	tenantx, err := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID).SetName(name).Save(ctx)
 	if err != nil {
 		log.Println(err)
+		return err
+	}
+	qq.Data = tenantx
+	return nil
+}
+
+// SetCountry leaves explicit time zone overrides intact.
+func (qq *Tenant) SetCountry(ctx ctxx.Context, value country.Country) error {
+	tenantx, err := ctx.MainCtx().MainTx.Tenant.UpdateOneID(qq.Data.ID).SetCountry(value).Save(ctx)
+	if err != nil {
 		return err
 	}
 	qq.Data = tenantx
