@@ -57,6 +57,7 @@ type ssoTestBrowser struct {
 func newSSOTestHarness(t *testing.T) *actionTestHarness {
 	t.Helper()
 	t.Setenv("SIMPLEDMS_PUBLIC_ORIGIN", ssoTestOrigin)
+	t.Setenv("SIMPLEDMS_SSO_LICENSE", ssoTestLicense)
 	// The test provider listens on a loopback address, which SaaS mode blocks.
 	harness := newActionTestHarnessWithSaaS(t, false)
 	harness.router.RegisterPage(route.DashboardRoute(), harness.actions.Dashboard.DashboardPage.Handler)

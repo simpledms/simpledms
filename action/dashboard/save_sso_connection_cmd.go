@@ -1,6 +1,7 @@
 package dashboard
 
 import (
+	"errors"
 	"log"
 	"net/http"
 	"strings"
@@ -56,6 +57,10 @@ func publicOriginRequiredText() *widget.Text {
 	)
 }
 
+func ssoLicenseRequiredText() *widget.Text {
+	return widget.T("To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.")
+}
+
 func (qq *SaveSSOConnectionCmd) Data(issuer, clientID string) *SaveSSOConnectionCmdData {
 	return &SaveSSOConnectionCmdData{
 		Issuer:   issuer,
@@ -95,7 +100,11 @@ func (qq *SaveSSOConnectionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Requ
 		strings.TrimSpace(data.ClientID),
 		data.ClientSecret,
 		sessionHash,
+		qq.infra.SystemConfig().CanConfigureSSO(),
 	)
+	if errors.Is(err, sso.ErrLicenseRequired) {
+		return e.NewHTTPErrorf(http.StatusForbidden, "%s", ssoLicenseRequiredText())
+	}
 	if err != nil {
 		log.Println(err)
 		return err

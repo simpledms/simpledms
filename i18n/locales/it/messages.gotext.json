@@ -10063,6 +10063,13 @@
             "fuzzy": true
         },
         {
+            "id": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
+            "message": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
+            "translation": "Per configurare l'SSO o modificare l'emittente o l'ID client, chiedi al tuo amministratore di impostare SIMPLEDMS_SSO_LICENSE su una chiave di licenza valida.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
             "message": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
             "translation": "L'SSO richiede un'origine pubblica. Chiedi al tuo amministratore di impostare SIMPLEDMS_PUBLIC_ORIGIN.",

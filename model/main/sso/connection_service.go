@@ -124,9 +124,13 @@ func (qq *ConnectionService) Save(
 	clientID string,
 	clientSecret string,
 	currentSessionHash string,
+	canConfigureSSO bool,
 ) error {
 	connection, err := qq.ByTenantID(ctx, mainTx, tenantID)
 	if errors.Is(err, ErrNotConfigured) {
+		if !canConfigureSSO {
+			return ErrLicenseRequired
+		}
 		return mainTx.SSOConnection.Create().
 			SetTenantID(tenantID).
 			SetIssuer(issuer).
@@ -143,6 +147,9 @@ func (qq *ConnectionService) Save(
 		SetClientID(clientID).
 		SetClientSecret(entx.NewEncryptedString(clientSecret))
 	if connection.Issuer != issuer || connection.ClientID != clientID {
+		if !canConfigureSSO {
+			return ErrLicenseRequired
+		}
 		if err := qq.endSSOSessions(ctx, mainTx, connection, currentSessionHash); err != nil {
 			return err
 		}

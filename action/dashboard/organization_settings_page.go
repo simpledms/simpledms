@@ -294,6 +294,10 @@ func (qq *OrganizationSettingsPage) ssoGrid(ctx ctxx.Context) (*widget.Grid, boo
 			card.SupportingText = publicOriginRequiredText()
 			return grid, true
 		}
+		if !systemConfig.CanConfigureSSO() {
+			card.SupportingText = ssoLicenseRequiredText()
+			return grid, true
+		}
 		card.Content = &widget.Column{GapYSize: widget.Gap4, AutoHeight: true, NoOverflowHidden: true, Children: values}
 		card.Actions = []*widget.Button{qq.saveSSOConnectionBtn(widget.T("Set up SSO"), "", "")}
 		return grid, true
@@ -306,6 +310,9 @@ func (qq *OrganizationSettingsPage) ssoGrid(ctx ctxx.Context) (*widget.Grid, boo
 			"Sign-in page",
 			systemConfig.AbsoluteURL(route2.OrganizationSignInPage(tenantCtx.TenantID)),
 		))
+	}
+	if !systemConfig.CanConfigureSSO() {
+		values = append(values, ssoLicenseRequiredText())
 	}
 	card.Headline = widget.H(widget.HeadingTypeTitleLg, ssoStatusText(connection))
 	card.Content = &widget.Column{GapYSize: widget.Gap4, AutoHeight: true, NoOverflowHidden: true, Children: values}

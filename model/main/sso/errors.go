@@ -8,6 +8,7 @@ import (
 )
 
 var (
+	ErrLicenseRequired     = errors.New("a valid license is required to configure SSO")
 	ErrInvalidIssuer       = errors.New("invalid issuer URL")
 	ErrProviderUnavailable = errors.New("could not load the provider configuration")
 	// ErrProviderUnreachable is an outage. An answer that is not valid is not one, because a

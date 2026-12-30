@@ -7,7 +7,9 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
+	"time"
 
 	"filippo.io/age"
 	"github.com/simpledms/simpledms/ctxx"
@@ -201,6 +203,16 @@ func (qq *SystemConfig) ChangePassphrase(
 
 func (qq *SystemConfig) IsSaaSModeEnabled() bool {
 	return qq.isSaaSModeEnabled
+}
+
+// CanConfigureSSO controls new connections and provider changes only. Sign-in and
+// enforcement must keep working even when the operator loses the license key.
+func (qq *SystemConfig) CanConfigureSSO() bool {
+	if qq.isSaaSModeEnabled {
+		return true
+	}
+	key := strings.TrimSpace(os.Getenv("SIMPLEDMS_SSO_LICENSE"))
+	return validSSOLicense(qq.publicOrigin, key, time.Now())
 }
 
 func (qq *SystemConfig) CommercialLicenseEnabled() bool {

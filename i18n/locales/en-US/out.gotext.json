@@ -4361,6 +4361,13 @@
             "fuzzy": true
         },
         {
+            "id": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
+            "message": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
+            "translation": "To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "{PublicOriginRequiredText}",
             "message": "{PublicOriginRequiredText}",
             "translation": "{PublicOriginRequiredText}",
