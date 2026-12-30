@@ -559,6 +559,14 @@ body {
 		font-weight: 500;
 		src: url('./fonts/montserrat-v29-latin_latin-ext-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 	}
+	/* montserrat-700 - latin, for the name in the navigation rail */
+	@font-face {
+		font-display: swap;
+		font-family: 'Montserrat';
+		font-style: normal;
+		font-weight: 700;
+		src: url('./fonts/montserrat-v31-latin-700.woff2') format('woff2');
+	}
 
 	/* applies to all view transitions, see
 	https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API/Using

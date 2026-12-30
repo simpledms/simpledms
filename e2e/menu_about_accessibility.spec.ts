@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { expectVisibleMenuEntries, goToSpaces, goToUsers, signIn } from "./helpers";
+import { expandMenu, expectVisibleMenuEntries, goToSpaces, goToUsers, signIn } from "./helpers";
 
 test.describe("menu, about, and access control", () => {
 	test.use({ storageState: "e2e/.auth/admin.json" });
@@ -26,6 +26,24 @@ test.describe("menu, about, and access control", () => {
 		await expect(page.getByRole("link", { name: "https://github.com/simpledms/simpledms" })).toBeVisible();
 		await expect(page.getByRole("heading", { name: "License", exact: true })).toBeVisible();
 	});
+});
+
+test("the expanded navigation rail loads Montserrat Bold for the SimpleDMS name", async ({ page }) => {
+	await page.goto("/");
+	const rail = page.locator("#navigationRailAndBar");
+	await expandMenu(rail.getByRole("button", { name: "Main menu", exact: true }));
+	const name = rail.getByText("SimpleDMS", { exact: true });
+	await expect(name).toBeVisible();
+
+	// A computed weight of 700 alone also passes when the browser synthesizes bold.
+	const faces = await name.evaluate(async element => {
+		const style = getComputedStyle(element);
+		const fonts = await document.fonts.load(
+			`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`, element.innerText,
+		);
+		return fonts.map(font => [font.family, font.weight]);
+	});
+	expect(faces).toContainEqual(["Montserrat", "700"]);
 });
 
 test("shows Powered by SimpleDMS link on sign-in page", async ({ page }) => {

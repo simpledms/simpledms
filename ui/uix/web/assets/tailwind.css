@@ -3251,6 +3251,13 @@ body {
     font-weight: 500;
     src: url('./fonts/montserrat-v29-latin_latin-ext-500.woff2') format('woff2');
   }
+  @font-face {
+    font-display: swap;
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 700;
+    src: url('./fonts/montserrat-v31-latin-700.woff2') format('woff2');
+  }
   ::view-transition-group(root) {
     animation-duration: 0.05s;
   }
