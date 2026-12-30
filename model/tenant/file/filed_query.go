@@ -100,22 +100,22 @@ func (qq *FiledQuery) Apply(
 		query.Order(
 			entquery.OrderFileSearchRank(search, ctx.SpaceCtx().Space.ID, false),
 			dbfile.ByIsDirectory(sql.OrderDesc()),
-			dbfile.ByName(),
+			entquery.OrderFileName,
 		)
 	case filedSortNewestFirst:
 		query.Order(
 			dbfile.ByIsDirectory(sql.OrderDesc()),
 			dbfile.ByCreatedAt(sql.OrderDesc()),
-			dbfile.ByName(),
+			entquery.OrderFileName,
 		)
 	case filedSortOldestFirst:
 		query.Order(
 			dbfile.ByIsDirectory(sql.OrderDesc()),
 			dbfile.ByCreatedAt(),
-			dbfile.ByName(),
+			entquery.OrderFileName,
 		)
 	case "", filedSortName:
-		query.Order(dbfile.ByIsDirectory(sql.OrderDesc()), dbfile.ByName())
+		query.Order(dbfile.ByIsDirectory(sql.OrderDesc()), entquery.OrderFileName)
 	default:
 		log.Println("invalid filed-file sort order")
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Invalid sort order.")

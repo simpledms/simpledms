@@ -58,7 +58,7 @@ func (qq *InboxQuery) Query(
 			search, ctx.SpaceCtx().Space.ID, true, false,
 		), dbfile.ByCreatedAt(sql.OrderDesc()))
 	case "name":
-		query.Order(dbfile.ByName())
+		query.Order(entquery.OrderFileName)
 	case "oldestFirst":
 		query.Order(dbfile.ByCreatedAt())
 	case "", "newestFirst":

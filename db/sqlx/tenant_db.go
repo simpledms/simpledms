@@ -1,15 +1,26 @@
 package sqlx
 
 import (
+	stdsql "database/sql"
 	"log"
 	"sync/atomic"
 	"time"
 
-	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
+	"github.com/mattn/go-sqlite3"
 
 	"github.com/simpledms/simpledms/db/enttenant"
 )
+
+const tenantDriver = "sqlite3_tenant"
+
+func init() {
+	// ICU collations belong to individual SQLite connections, including those opened later by the pool.
+	stdsql.Register(tenantDriver, &sqlite3.SQLiteDriver{ConnectHook: func(conn *sqlite3.SQLiteConn) error {
+		_, err := conn.Exec("SELECT icu_load_collation('root', 'file_name', 'SECONDARY')", nil)
+		return err
+	}})
+}
 
 type TenantDB struct {
 	*DB[*enttenant.Client, *enttenant.Tx]
@@ -21,7 +32,7 @@ func NewTenantDB(readOnlyDataSourceURL, readWriteDataSourceURL string) *TenantDB
 	tenantDB := &TenantDB{}
 
 	// read only
-	readOnlyDrv, err := sql.Open(dialect.SQLite, readOnlyDataSourceURL)
+	readOnlyDrv, err := sql.Open(tenantDriver, readOnlyDataSourceURL)
 	if err != nil {
 		log.Fatalf("failed opening connection to sqlite: %v", err)
 	}
@@ -29,7 +40,7 @@ func NewTenantDB(readOnlyDataSourceURL, readWriteDataSourceURL string) *TenantDB
 	readOnlyConn := enttenant.NewClient(enttenant.Driver(newTimingDriver(readOnlyDrv)))
 
 	// read write
-	readWriteDrv, err := sql.Open(dialect.SQLite, readWriteDataSourceURL)
+	readWriteDrv, err := sql.Open(tenantDriver, readWriteDataSourceURL)
 	if err != nil {
 		log.Fatalf("failed opening connection to sqlite: %v", err)
 	}

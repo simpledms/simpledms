@@ -183,3 +183,8 @@ func boolInt(value bool) int {
 	}
 	return 0
 }
+
+// OrderFileName ignores case while retaining accent differences.
+func OrderFileName(selector *sql.Selector) {
+	selector.OrderExpr(sql.Expr(selector.C(file.FieldName) + " COLLATE file_name"))
+}

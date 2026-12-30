@@ -124,3 +124,22 @@ func TestMoveMessageNamesNewlyCreatedFolder(t *testing.T) {
 		})
 	}
 }
+
+func TestFileListSortsNamesAlphabetically(t *testing.T) {
+	h := newActionTestHarness(t)
+	f := newBrowseFileListFixture(t, h, "alphabet")
+	if err := withTenantContext(t, h, f.account, f.tenant, f.db, func(_ *entmain.Tx, _ *enttenant.Tx, tc *ctxx.TenantContext) error {
+		sc := ctxx.NewSpaceContext(tc, tc.TTx.Space.Query().Where(space.Name("MCP alphabet")).OnlyX(tc))
+		for _, name := range []string{"Zebra.pdf", "Äpfel.pdf", "abend.pdf"} {
+			createRegularFileForTest(sc, sc.SpaceRootDir().ID, name)
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	body := f.list(t, url.Values{"sort_by": {"name"}})
+	a, b, c := strings.Index(body, "abend.pdf"), strings.Index(body, "Äpfel.pdf"), strings.Index(body, "Zebra.pdf")
+	if a < 0 || b <= a || c <= b {
+		t.Fatalf("expected abend, Äpfel, Zebra in order, got positions %d, %d, %d", a, b, c)
+	}
+}

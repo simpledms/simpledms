@@ -174,7 +174,7 @@ func (qq *FilingService) ListDirectory(
 		entquery.FileIsInInbox(false),
 	).Order(
 		dbfile.ByIsDirectory(sql.OrderDesc()),
-		dbfile.ByName(),
+		entquery.OrderFileName,
 		dbfile.ByID(),
 	).Offset(offset).Limit(limit + 1).All(ctx)
 	if err != nil {

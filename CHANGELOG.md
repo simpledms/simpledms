@@ -83,6 +83,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Fixed
 
+- Sorting files by name now ignores capitalisation and places umlauts alongside their base letters.
 - An expired session no longer looks like a successful save. The app says that the session has expired.
 - Pages that fail to load show an error page instead of a blank one.
 - Clearing a number or money field removes the value instead of saving 0.
@@ -166,6 +167,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Upgrade notes
 
+- If you build SimpleDMS from source, include the `sqlite_icu` build tag for filename sorting. The Docker image already includes ICU.
 - Database migrations run on startup. Back up your data before the upgrade.
 - The migrations of the main database add tables and columns for SSO, permanent deletion, the last use of MCP credentials and the organization of an email, and allow the same WebDAV label for several users. They also tie passkey registrations to sessions, so restart any registration that was in progress during the update.
 - The migration of every organization database adds a list of files that still have to be removed from the storage.

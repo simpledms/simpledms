@@ -14,6 +14,7 @@ import (
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/entquery"
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
@@ -282,7 +283,7 @@ func (qq *MoveFile) formFilesListItems(
 			})
 	}
 
-	childDirs := childDirsQuery.Order(file.ByName()).Offset(offset).Limit(qq.pageSize() + 1).AllX(ctx)
+	childDirs := childDirsQuery.Order(entquery.OrderFileName, file.ByID()).Offset(offset).Limit(qq.pageSize() + 1).AllX(ctx)
 	hasMore := len(childDirs) > qq.pageSize()
 	if hasMore {
 		// conditional necessary to prevent out of bounce access

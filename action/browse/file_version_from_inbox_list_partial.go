@@ -80,7 +80,7 @@ func (qq *FileVersionFromInboxListPartial) listFiles(ctx ctxx.Context, data *Fil
 		})
 		query = query.Limit(51)
 	} else {
-		query = query.Order(file.ByName(sql.OrderAsc()))
+		query = query.Order(entquery.OrderFileName, file.ByID())
 	}
 
 	return query.All(ctx)
