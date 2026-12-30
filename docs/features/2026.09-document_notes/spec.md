@@ -225,9 +225,9 @@ architecture decisions. Reuse this feature directory for the feature's lifetime.
   Its setting survives note actions within the currently displayed Notes tab.
 - Plain text, newest-first order, and creation/edit attribution provide the
   baseline list experience without adding a rich-text or audit subsystem.
-- Author names follow existing account display-name behaviour. If an author is
-  unavailable, show an explicit fallback without attributing their note to
-  another person. Historical name snapshots are not required.
+- Show the author's and last editor's display names even after their accounts
+  are soft-deleted. Use the names on their organization user records. Show
+  "Unknown" when there is no corresponding user record.
 - Legacy document notes are preserved and shown with unknown authorship where
   necessary. Only eligible owners can change an authorless current legacy note.
 

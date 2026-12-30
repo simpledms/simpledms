@@ -38,7 +38,8 @@ func (qq *DocumentNotes) List(
 	if err != nil {
 		return nil, nil, err
 	}
-	notes, err := query.All(ctx)
+	// Keep deleted authors and editors visible only after checking the viewer's access.
+	notes, err := query.All(schema.SkipSoftDelete(ctx))
 	if err != nil {
 		log.Printf("read document notes: %v", err)
 		return nil, nil, err
@@ -80,7 +81,7 @@ func (qq *DocumentNotes) Get(
 	}
 	note, err := ctx.TenantCtx().TTx.DocumentNote.Query().Where(
 		documentnote.FileID(doc.ID), documentnote.PublicID(entx.NewCIText(noteID)),
-	).WithAuthor().WithEditor().WithReplacement().Only(ctx)
+	).WithAuthor().WithEditor().WithReplacement().Only(schema.SkipSoftDelete(ctx))
 	if err != nil {
 		log.Printf("read document note: %v", err)
 		return nil, nil, qq.failure(http.StatusNotFound, "Note not found.")

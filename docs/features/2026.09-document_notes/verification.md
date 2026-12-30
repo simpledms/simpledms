@@ -208,8 +208,8 @@ the outer focus outline; unlabeled OCR/recovery-code styling is unchanged.
   all three tab sets in both folder modes, two competing replacements, and rollback after
   a real SQLite constraint failure during legacy replacement. The losing concurrent
   request may return a SQLite BUSY-derived 500 rather than a domain 409; exactly one
-  successor must commit. Removed-author rendering preserves stored author/editor IDs
-  while showing unknown attribution, without bypassing the deleted-user filter.
+  successor must commit. The list and details retain the author's name after
+  soft deletion. Details also retain the last editor's name.
 - `server/document_notes_filing_test.go`: HTTP Inbox-root filing, missing-parent restore
   into Inbox, and non-folder Mark as done, retaining current/deleted/replaced history.
 - `server/document_notes_migration_test.go`: fresh/populated production migration replay.

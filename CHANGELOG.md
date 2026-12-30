@@ -22,6 +22,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Improved
 
+- Document notes keep showing the names of authors and editors after you delete their accounts.
 - The new SimpleDMS favicon adapts to light and dark mode.
 
 - The file tables in Files and Inbox adapt to narrow windows and show the other values below the file name.

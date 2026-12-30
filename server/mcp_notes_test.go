@@ -178,6 +178,7 @@ func TestMCPNotesHistory(t *testing.T) {
 			SetTitle("Other").SetBody("other").SetAuthorID(otherAuthor.ID).
 			SetAuthoredAt(time.Now()).SaveX(ctx)
 		otherNoteID = note.PublicID.String()
+		tc.TTx.User.UpdateOne(otherAuthor).SetDeletedAt(time.Now()).SaveX(ctx)
 		assignment := tc.TTx.SpaceUserAssignment.Query().Where(
 			spaceuserassignment.SpaceID(spacex.ID), spaceuserassignment.UserID(tc.User.ID),
 		).OnlyX(ctx)
@@ -196,6 +197,14 @@ func TestMCPNotesHistory(t *testing.T) {
 		return nil
 	}); err != nil {
 		t.Fatal(err)
+	}
+	latest := callMCP(t, client, "list_document_notes", map[string]any{
+		"file_id": fixture.fileID, "limit": 1,
+	})["notes"].([]any)[0].(map[string]any)
+	removedAuthor, _ := latest["author"].(map[string]any)
+	if latest["note_id"] != otherNoteID || removedAuthor["name"] != "Other" ||
+		latest["can_change"] != false {
+		t.Fatalf("note by deleted user = %v", latest)
 	}
 	assertMCPToolErrorCode(t, client, "edit_document_note", map[string]any{
 		"file_id": fixture.fileID, "note_id": otherNoteID, "title": "no", "body": "no",

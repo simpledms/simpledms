@@ -696,9 +696,10 @@ func TestDocumentNotesHTTPAllViewTabsAndFolderModes(t *testing.T) {
 	}
 }
 
-func TestDocumentNotesHTTPUnavailableAuthorRetainsAttribution(t *testing.T) {
+func TestDocumentNotesHTTPKeepsNamesAfterUserDeletion(t *testing.T) {
 	h, run, request, doc := newDocumentNotesRequestTest(t)
 	var authorID, noteID int64
+	var notePublicID string
 	if err := run(func(ctx *ctxx.SpaceContext) error {
 		author := ctx.TTx.User.Create().SetAccountID(ctx.User.AccountID + 10000).
 			SetEmail(entx.NewCIText("removed-author@example.com")).SetFirstName("Removed author").
@@ -708,32 +709,40 @@ func TestDocumentNotesHTTPUnavailableAuthorRetainsAttribution(t *testing.T) {
 			SetBody("Retained text after author removal").SetAuthorID(authorID).
 			SetEditorID(authorID).SetAuthoredAt(time.Now()).SetEditedAt(time.Now()).SaveX(ctx)
 		noteID = note.ID
+		notePublicID = note.PublicID.String()
 		ctx.TTx.User.UpdateOneID(authorID).SetDeletedAt(time.Now()).SaveX(ctx)
 		return nil
 	}); err != nil {
 		t.Fatal(err)
 	}
-	rr := request(h.actions.Browse.DocumentNotesPartial.Endpoint(),
+	list := request(h.actions.Browse.DocumentNotesPartial.Endpoint(),
 		url.Values{"FileID": {doc.PublicID.String()}, "ShowHistory": {"true"}})
-	if rr.Code != http.StatusOK {
-		t.Fatalf("read removed author's note: %d %s", rr.Code, rr.Body.String())
-	}
-	for _, text := range []string{
-		"Retained text after author removal", "Author: Unknown", `data-tooltip="Created:`,
-	} {
-		if !strings.Contains(rr.Body.String(), text) {
-			t.Fatalf("missing %q: %s", text, rr.Body.String())
+	details := request(h.actions.Browse.DocumentNoteDialog.Endpoint(),
+		documentNoteForm(doc, "view", notePublicID, ""))
+	for view, rr := range map[string]*httptest.ResponseRecorder{"list": list, "details": details} {
+		if rr.Code != http.StatusOK {
+			t.Fatalf("%s: status %d: %s", view, rr.Code, rr.Body.String())
+		}
+		for _, want := range []string{"Retained text after author removal", "Author: Removed author"} {
+			if !strings.Contains(rr.Body.String(), want) {
+				t.Errorf("%s missing %q", view, want)
+			}
+		}
+		if strings.Contains(rr.Body.String(), "removed-author@example.com") {
+			t.Errorf("%s exposed the author's email alongside their name", view)
 		}
 	}
-	if strings.Contains(rr.Body.String(), "Removed author") ||
-		strings.Contains(rr.Body.String(), "removed-author@example.com") {
-		t.Fatal("unavailable author was loaded through the deleted-user filter")
+	if !strings.Contains(list.Body.String(), `data-tooltip="Created:`) {
+		t.Error("missing creation time in the list tooltip")
+	}
+	if !strings.Contains(details.Body.String(), "Edited by Removed author") {
+		t.Error("missing editor name in details")
 	}
 	if err := run(func(ctx *ctxx.SpaceContext) error {
 		note := ctx.TTx.DocumentNote.GetX(ctx, noteID)
 		if note.AuthorID != authorID || note.EditorID != authorID ||
 			ctx.TTx.File.GetX(ctx, doc.ID).Notes != "legacy note" {
-			t.Fatal("reading an unavailable author changed attribution or materialized legacy text")
+			t.Fatal("reading a deleted user's note changed attribution or materialized legacy text")
 		}
 		return nil
 	}); err != nil {

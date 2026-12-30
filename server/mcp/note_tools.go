@@ -8,6 +8,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
+	"github.com/simpledms/simpledms/db/enttenant/schema"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
 	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/util/e"
@@ -38,7 +39,7 @@ func (qq *noteTools) listDocumentNotes(
 	if err != nil {
 		return result, err
 	}
-	notes, err := query.Offset(input.Offset).Limit(limit + 1).All(ctx)
+	notes, err := query.Offset(input.Offset).Limit(limit + 1).All(schema.SkipSoftDelete(ctx))
 	if err != nil {
 		return result, err
 	}
