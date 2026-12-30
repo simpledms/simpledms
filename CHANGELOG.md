@@ -4,18 +4,20 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ## Unreleased
 
+## 1.20.0 (2026-12-31)
+
 ### New
 
 - **Single sign-on (SSO).** Sign in with your organization's OpenID Connect provider. Owners connect and test the provider in organization settings, then share the organization's sign-in page. Hosted plans Pro and Unlimited include SSO. Self-hosted installations need a SimpleDMS Business key for setup.
-- **Automatic user creation.** Owners can list email domains whose users are created on their first SSO sign-in, so nobody has to create them by hand. Owners get an email about each new user and assign them to Spaces.
+- **Automatic user creation.** Owners can choose which email domains qualify for automatic registration. When someone from one of those domains first signs in with SSO, SimpleDMS creates their account and emails the owners. Owners then assign the new user to Spaces.
 - **New layout.** Navigation, lists, details and side sheets are separate rounded panes, in light and dark mode. The expanded menu shows the SimpleDMS name in bold beside the menu button. On phones, document previews fill the space below the toolbar. On touch screens, PDF pages fit the preview width. Selected items have a muted cyan color. The panes animate when they open and close, unless your device is set to reduce motion.
-- **Permanent deletion.** Files in the Trash can be deleted permanently, one by one or all at once with "Empty Trash". This frees storage and removes data you must not keep. Everyone who can open a Space can do this by default. Owners can turn it off for the whole organization with "Disable permanent deletion" in the settings.
+- **Permanent deletion.** Delete individual files permanently or use "Empty Trash" to free storage. Only a backup can restore these files and their versions. By default, anyone who can open a Space can permanently delete files in its Trash. Owners can turn it off for the whole organization with "Disable permanent deletion" in the settings.
 - **Editing users and the organization.** Owners can change the name and role of a user in the user's menu, and rename the organization in the settings. A new role no longer means deleting the user and creating them again.
 - **Keyboard use.** Files, Spaces, tables, menus, and the sort and view options can be reached with Tab and opened with Enter, so you can work without a mouse.
 - **Scanners that reuse a file name.** If a device sends another scan over WebDAV under a name it has already used, the scan is saved with a number, such as `scan (2).pdf`. Before, it was refused until somebody had filed the earlier one, and only the scanner showed the error. If a device sends the same scan twice, it is saved once as long as the first one is in the Inbox.
 - **French and Italian accounts.** Users can choose French or Italian under "Edit account", and owners when they create a user. The whole app and all emails then use that language. Before, only pages for signed-out visitors were available in French and Italian. Accounts that are created with SSO start in the language of the browser.
-- **More MCP tools.** AI assistants can list the Trash and delete files in it permanently. They can also move an Inbox file to the Inbox of another Space and search for file types, such as `.pdf`. Deleting and moving need a credential with write access.
-- Admins can issue new backup codes under "Create backup codes" in system settings. Supporters can do this from their account page.
+- **More MCP tools.** AI assistants can list the Trash and delete files in it permanently. They can also list transfer destinations, move an Inbox file to another Space, list file types and filter searches by file type, such as `.pdf`. Deleting and moving need a credential with write access.
+- **Passkey recovery.** To help a user who lost their passkey, select "Create backup codes" in system settings as an admin or on your account page as a supporter. Issuing codes ends the user's active sessions.
 - The menu of a file has a "Download" entry.
 - The MCP credentials page shows the last use of each credential. The time updates at most once every 15 minutes.
 - You get an email when your password, your passkeys or your backup codes change.
@@ -63,7 +65,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Works differently
 
-- After your first SSO sign-in, use SSO to sign in again. Owners can still use a passkey. SSO sessions end after 12 hours.
+- Members must use SSO after their first SSO sign-in. Owners can still use a passkey or backup code, and a password if the organization allows it. SSO sessions end after 12 hours.
 - On the hosted service, switching to a paid plan requires a billing address. Companies in the EU or EEA must also provide a VAT number.
 - Everyone in an organization sees timestamps in the same time zone. In Settings, owners can change the country, choose a time zone or restore the country default. Pages outside an organization use UTC.
 - Open filters or file details at the right end of the toolbar. When the panel is open, close it in its header. On smaller screens, use the filter or dialog icon and close the dialog with the X.
@@ -162,18 +164,17 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Breaking changes
 
-- **WebDAV accepts repeated names.** Uploading or renaming a different file to a name the same credential already used in the Inbox now saves a numbered copy. Clients that expect HTTP 409 must handle success and check the saved name.
+- **WebDAV accepts repeated names.** Uploading or renaming a different file to a name the same credential already used in the Inbox now saves a numbered copy. Clients that expect HTTP 409 must handle success and check the saved name. The original path now refers to the latest upload. Use SimpleDMS to rename earlier scans.
 - **WebDAV rate limits return HTTP 429.** After too many failed sign-ins with the same username from one client, wait for the interval in `Retry-After` before retrying. Clients that only handle HTTP 401 must also handle 429.
 - **MCP reports used names as `conflict`.** This applies to `create_directory`, `upload_file`, the `filename` of `file_inbox_document` and the `new_directory_name` of `move_file` and `file_inbox_document`. Before, the code was `invalid_input`. `mark_inbox_file_done` returned `internal_error` and now also returns `conflict`. If your client checks for the old codes, adapt it.
 - **MCP refuses document types with a used name.** `create_document_type` and `rename_document_type` return `invalid_input` if the Space already has a document type with that name. Before, they created a second one. Look for an existing type with `list_document_types` first.
 - **MCP refuses to delete tags in a composed tag.** `delete_tag` returns `invalid_input` for them. Before, it deleted them and changed the composed tag without a warning. Remove the tag from the composed tag with `unassign_sub_tag` first.
-- **Assisted passkey recovery requires identity confirmation.** Scripts that submit only the email address to `admin-passkey-recovery-cmd` will fail. Use "Create backup codes" or send the operator's password or passkey response in `IdentityConfirmation`. See `docs/passkey_operations.md`.
+- **Assisted passkey recovery requires identity confirmation.** Scripts that submit only the email address to `admin-passkey-recovery-cmd` will fail. Use "Create backup codes" or send the operator's password or passkey response in `IdentityConfirmation`. See the [passkey recovery guide](docs/passkey_operations.md#admin-assisted-recovery-runbook).
 
 ### Upgrade notes
 
-- If you build SimpleDMS from source, include the `sqlite_icu` build tag for filename sorting. The Docker image already includes ICU.
 - **Back up before upgrading.** Stop the service and take a consistent backup of the main database, all organization databases, object storage and configuration. Migrations run at startup. To return to 1.19.0, stop the service, restore the complete backup and start the previous version. The SSO migration cannot be reversed with the generated SQL. Changes made after the backup will be lost.
-- The migrations of the main database add tables and columns for SSO, permanent deletion, the last use of MCP credentials and the organization of an email, and allow the same WebDAV label for several users. They also tie passkey registrations to sessions, so restart any registration that was in progress during the update.
+- The main database migrations add SSO, permanent deletion, the last use of MCP credentials and the organization associated with each email. They allow different users to reuse a WebDAV label. They also tie passkey registrations to sessions, so restart any registration that was in progress during the update.
 - The migration of every organization database adds a list of files that still have to be removed from the storage.
 - The server allows 20 seconds to read a request body for an ordinary page or form. The size limit is 1 MiB. File uploads use separate limits.
 - If SimpleDMS serves HTTPS itself, it closes an HTTP/2 connection that accepts no data for ten minutes.
@@ -184,7 +185,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.
 - Delete departing users in SimpleDMS as well as at the identity provider. Provider checks can take up to an hour, or up to 12 hours during an outage. For members who require SSO, MCP and WebDAV credentials pause seven days after the last SSO confirmation until the next SSO sign-in. Owners are exempt.
 - The Docker image is based on Debian 13 (trixie) instead of Debian 12. You only have to act if you build your own image on top of it.
-- Building from source requires Go 1.27.5.
+- Building from source requires Go 1.27.5 and the `sqlite_icu` build tag for filename sorting. The Docker image includes ICU.
 
 ## 1.19.0 (2026-12-03)
 
