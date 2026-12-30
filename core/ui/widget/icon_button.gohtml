@@ -4,6 +4,13 @@
 	 the script isn't executed on some morphed IconButton (no clear pattern on first loop) */}}
 	{{/* stopping clicks is necessary for stacked links, like in search or on list items */}}
 	<div id="{{ .GetID }}" class="-m-3" hx-on:click="event.stopPropagation()">
+		{{ if .SideSheetID }}
+			<style>
+				body:has(dialog.js-side-sheet-dialog#{{ .SideSheetID }}[open]:not(:modal)) #{{ .GetID }} {
+					display: none;
+				}
+			</style>
+		{{ end }}
 		{{ if .HTMXAttrs.IsPageLink }}<a{{ else }}<button{{ end }}
 				class="flex center-aligned size-12 rounded-full cursor-pointer"
 				data-tooltip="{{ render .GetContext .Tooltip }}"
@@ -28,7 +35,10 @@
 		>
 			{{/* Standard icon buttons use the same color role for the icon and its state layer. */}}
 			<div class="{{ if .IsSelected }}state-layer-primary text-primary{{ else }}state-layer-on-surface-variant text-on-surface-variant{{ end }} flex center-aligned size-10!">
-				<i aria-hidden="true" class="size-6 material-symbols-outlined {{ if .IsSelected }}fill{{ end }}">{{ .Icon }}</i>
+				<i aria-hidden="true" class="size-6 material-symbols-outlined {{ if .IsSelected }}fill{{ end }} {{ if .CompactIcon }}max-lg:hidden!{{ end }}">{{ .Icon }}</i>
+				{{ if .CompactIcon }}
+					<i aria-hidden="true" class="size-6 material-symbols-outlined lg:hidden! {{ if .IsSelected }}fill{{ end }}">{{ .CompactIcon }}</i>
+				{{ end }}
 			</div>
 
 			{{ render .GetContext .Children }}

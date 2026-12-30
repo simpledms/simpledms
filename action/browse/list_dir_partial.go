@@ -926,20 +926,14 @@ func (qq *ListDirPartial) filtersButton(
 				event.SideSheetToggled,
 			),
 		},
-		Child: &widget.IconButton{
-			Icon:       "filter_alt",
-			Tooltip:    widget.T("Filters"),
-			Label:      widget.T("Filters"),
-			IsSelected: listDirState.hasActiveFilter(),
-			HTMXAttrs: widget.HTMXAttrs{
-				Role:          "button",
-				HxTrigger:     hxTrigger,
-				HxPost:        hxPost,
-				HxVals:        util.JSON(qq.actions.FiltersDialog.Data(currentDirID)),
-				LoadInPopover: true,
-				HxOn:          hxOn,
-			},
-		},
+		Child: widget.NewFilterIconButton(qq.actions.FiltersDialog.ID(), widget.T("Filters"), listDirState.hasActiveFilter(), widget.HTMXAttrs{
+			Role:          "button",
+			HxTrigger:     hxTrigger,
+			HxPost:        hxPost,
+			HxVals:        util.JSON(qq.actions.FiltersDialog.Data(currentDirID)),
+			LoadInPopover: true,
+			HxOn:          hxOn,
+		}),
 	}
 }
 

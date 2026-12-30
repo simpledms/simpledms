@@ -39,8 +39,10 @@
 				data="{{ .FileURL }}"
 		>
 			{{- if .IsPDF }}
-				{{/* fallback for mobile where native pdf viewer cannot be loaded */}}
-				<div id="{{ .GetID }}pdfContainer" class="w-full h-full overflow-y-scroll flex flex-col gap-y-4"></div>
+				{{/* PDF.js renders the pages on touch screens and when the browser has no PDF viewer */}}
+				<div class="w-full h-full">
+					<div id="{{ .GetID }}pdfContainer" class="w-full h-full overflow-y-auto flex flex-col gap-y-4"></div>
+				</div>
 				<script defer type="module">
 					import * as pdfjsLib from '/assets/vendor/pdfjs-dist.js';
 
@@ -53,6 +55,16 @@
 					// Setup the container for PDF pages
 					const pdfContainer = document.getElementById('{{ .GetID }}pdfContainer');
 
+					// Chrome can keep its thumbnail pane open in touch mode even on a wide screen.
+					// Sibling viewers let CSS react to input changes without reloading the PDF.
+					const pages = pdfContainer.parentElement;
+					const viewer = pages.parentElement;
+					if (navigator.pdfViewerEnabled) {
+						viewer.classList.add('max-md:hidden', 'pointer-coarse:hidden');
+						pages.classList.add('md:not-pointer-coarse:hidden');
+						viewer.after(pages);
+					}
+
 					// Fetch the PDF
 					pdfjsLib.getDocument(pdfUrl).promise.then(function(pdf) {
 						//console.log('PDF loaded');
@@ -64,7 +76,7 @@
 						for (let pageNum = 1; pageNum <= numPages; pageNum++) {
 							// Create a canvas for each page
 							const canvas = document.createElement('canvas');
-							canvas.className = 'w-full';
+							canvas.className = 'w-full shrink-0';
 							canvas.id = `{{ .GetID }}canvas-${pageNum}`;
 							pdfContainer.appendChild(canvas);
 

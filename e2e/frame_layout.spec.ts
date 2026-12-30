@@ -46,11 +46,30 @@ test.describe("frame layout", () => {
 		expect(sheet.x + sheet.width).toBeCloseTo(1600 - 12);
 	});
 
+	for (const width of [390, 900]) {
+		test(`filter dialog controls at ${width}px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 900 });
+			await createSpaceAndSelect(page, `E2E Filters ${uniqueSuffix()}`);
+			const open = page.getByRole("button", { name: "Filters", exact: true });
+			await expect(open.locator("i:visible")).toHaveText("filter_list");
+			await open.click();
+			const dialog = page.locator("dialog#filtersDialog:modal");
+			const close = dialog.getByRole("button", { name: "Close dialog", exact: true });
+			await expect(close.locator("i:visible")).toHaveText("close");
+			const title = dialog.locator("h2").first();
+			expect((await close.boundingBox())!.x < (await title.boundingBox())!.x).toBe(width < 600);
+			await close.click();
+			await expect(dialog).toBeHidden();
+		});
+	}
+
 	test("animates side sheets that the user closes and opens", async ({ page }) => {
 		await recordViewTransitions(page);
 		await createSpaceAndSelect(page, `E2E Sheet ${uniqueSuffix()}`);
 		const filters = dockedSideSheet(page, "filtersDialog");
 		await expect(filters).toBeVisible();
+		await expect(page.getByRole("button", { name: "Filters", exact: true })).toBeHidden();
+		await expect(filters.locator(".js-dialog-close i:visible")).toHaveText("right_panel_close");
 		// it opened on its own, together with the page
 		expect(await takeViewTransitions(page)).toEqual([]);
 
@@ -58,7 +77,9 @@ test.describe("frame layout", () => {
 		await expect(filters).toBeHidden();
 		expect(await takeViewTransitions(page)).toEqual(["layout-transition"]);
 
-		await page.getByRole("button", { name: "Filters", exact: true }).click();
+		const open = page.getByRole("button", { name: "Filters", exact: true });
+		await expect(open.locator("i:visible")).toHaveText("right_panel_open");
+		await open.click();
 		await expect(filters).toBeVisible();
 		expect(await takeViewTransitions(page)).toEqual(["layout-transition"]);
 	});

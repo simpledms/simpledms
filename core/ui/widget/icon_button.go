@@ -7,6 +7,8 @@ type IconButton struct {
 	HTMXAttrs
 
 	Icon                string
+	CompactIcon         string
+	SideSheetID         string
 	PopoverTarget       string
 	PopoverTargetAction string
 	// HasPopupMenu marks PopoverTarget as a menu; the context menu runtime keeps aria-expanded
@@ -21,6 +23,14 @@ type IconButton struct {
 	IsSelected bool
 
 	Children IWidget // used for menu // TODO get rid of label and icon?
+}
+
+func NewSideSheetIconButton(id string, tooltip *Text) *IconButton {
+	return &IconButton{Icon: "right_panel_open", CompactIcon: "dialogs", SideSheetID: id, Tooltip: tooltip, HTMXAttrs: HTMXAttrs{DialogID: id}}
+}
+
+func NewFilterIconButton(id string, tooltip *Text, selected bool, attrs HTMXAttrs) *IconButton {
+	return &IconButton{Icon: "right_panel_open", CompactIcon: "filter_list", SideSheetID: id, Tooltip: tooltip, Label: tooltip, IsSelected: selected, HTMXAttrs: attrs}
 }
 
 // necessary to ship large script only if needed

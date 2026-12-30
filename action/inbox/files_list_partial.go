@@ -465,17 +465,11 @@ func (qq *FilesListPartial) sortMenuButton(
 // sourceFilterButton is selected while a source filter is active; the app bar is refreshed
 // together with the list on SourceFilterChanged
 func (qq *FilesListPartial) sourceFilterButton(state *FilesListPartialState) *widget.IconButton {
-	return &widget.IconButton{
-		Icon:       "filter_alt",
-		Tooltip:    widget.T("Filter by source"),
-		Label:      widget.T("Filter by source"),
-		IsSelected: len(state.SourceValues) > 0,
-		HTMXAttrs: widget.HTMXAttrs{
-			Role:          "button",
-			HxPost:        qq.actions.SourceFilterDialog.Endpoint(),
-			LoadInPopover: true,
-		},
-	}
+	return widget.NewFilterIconButton(qq.actions.SourceFilterDialog.ID(), widget.T("Filter by source"), len(state.SourceValues) > 0, widget.HTMXAttrs{
+		Role:          "button",
+		HxPost:        qq.actions.SourceFilterDialog.Endpoint(),
+		LoadInPopover: true,
+	})
 }
 
 func (qq *FilesListPartial) fileListViewButton(ctx ctxx.Context) *widget.IconButton {

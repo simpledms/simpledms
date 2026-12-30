@@ -465,16 +465,7 @@ func (qq *FilePreviewPartial) appBar(
 	filename string,
 	hasPreviewTabs bool,
 ) *widget.AppBar {
-	actions := []widget.IWidget{
-		&widget.IconButton{
-			// TODO other icon if already open or hide...
-			Icon:    "description", // right_panel_open, clarify, tune, description, info, ...?
-			Tooltip: widget.T("Show details"),
-			HTMXAttrs: widget.HTMXAttrs{
-				DialogID: qq.actions.FileDetailsSideSheetPartial.ID(),
-			},
-		},
-	}
+	var actions []widget.IWidget
 	if !hasPreviewTabs {
 		actions = append(actions, &widget.Link{
 			Href: route2.Download(
@@ -495,6 +486,7 @@ func (qq *FilePreviewPartial) appBar(
 		Children: NewFileContextMenuWidget(qq.actions).Widget(ctx, filex.Data),
 	})
 
+	actions = append(actions, widget.NewSideSheetIconButton(qq.actions.FileDetailsSideSheetPartial.ID(), widget.T("Show details")))
 	return &widget.AppBar{
 		Leading: &widget.IconButton{
 			Icon:    "close",

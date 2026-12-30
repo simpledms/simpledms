@@ -517,7 +517,7 @@ func assertWebDAVPageLayout(t *testing.T, page widget.IWidget) *widget.Container
 		t.Fatalf("expected filter icon in main app bar, got %#v", listDetail.AppBar.Actions)
 	}
 	filterButton := listDetail.AppBar.Actions[0].(*widget.Container).Child.(*widget.IconButton)
-	if filterButton.Icon != "filter_alt" || filterButton.IsSelected {
+	if filterButton.Icon != "right_panel_open" || filterButton.CompactIcon != "filter_list" || filterButton.IsSelected {
 		t.Fatalf("expected unselected filter icon for default filter, got %#v", filterButton)
 	}
 	if layout.SideSheet == nil || !layout.SideSheet.IsOpenOnLoadOnLargeScreens ||

@@ -131,15 +131,22 @@ export async function expandMenu(toggle: Locator) {
 	await expect(toggle).toHaveAttribute("aria-expanded", "true");
 }
 
-export async function uploadFileWithToolbar(page: Page, absoluteFilePath: string) {
+export async function uploadFileWithToolbar(
+	page: Page,
+	files: Parameters<Locator["setInputFiles"]>[0],
+) {
 	const menu = page.getByRole("button", { name: "Main menu", exact: true }).first();
 	await expandMenu(menu);
 	await page.getByRole("link", { name: /Upload file/ }).first().click();
 	const dialog = page.getByRole("dialog").filter({ hasText: "File upload" });
 	await expect(dialog).toBeVisible();
-	await dialog.locator("input[type=file]").first().setInputFiles(absoluteFilePath);
+	await dialog.locator("input[type=file]").first().setInputFiles(files);
 	await expect(dialog.getByText("Upload complete")).toBeVisible();
 	await dialog.getByRole("button", { name: "Close dialog", exact: true }).click();
+}
+
+export function textFile(name: string, content = name) {
+	return { name, mimeType: "text/plain", buffer: Buffer.from(content) };
 }
 
 export async function openSpaceMenu(page: Page) {

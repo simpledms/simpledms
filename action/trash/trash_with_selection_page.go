@@ -153,13 +153,6 @@ func (qq *TrashWithSelectionPage) previewAppBar(ctx ctxx.Context, title *widget.
 		},
 		Actions: []widget.IWidget{
 			&widget.IconButton{
-				Icon:    "description",
-				Tooltip: widget.T("Show details"),
-				HTMXAttrs: widget.HTMXAttrs{
-					DialogID: qq.actions.FileDetailsSideSheetPartial.ID(),
-				},
-			},
-			&widget.IconButton{
 				Icon:    "restore_from_trash",
 				Tooltip: widget.T("Restore"),
 				HTMXAttrs: widget.HTMXAttrs{
@@ -186,5 +179,6 @@ func (qq *TrashWithSelectionPage) previewAppBar(ctx ctxx.Context, title *widget.
 			HTMXAttrs: qq.actions.DeletePermanentlyCmd.HTMXAttrs(ctx, filex.Data),
 		})
 	}
+	appBar.Actions = append(appBar.Actions, widget.NewSideSheetIconButton(qq.actions.FileDetailsSideSheetPartial.ID(), widget.T("Show details")))
 	return appBar
 }

@@ -380,7 +380,13 @@
     padding-right: var(--detail-gutter);
     padding-bottom: var(--scroll-end-space);
     @media (width < 600px) {
-      &:not(:has(.js-scrollable-content-body)) > .h-full {
+      &:has(object) {
+        padding-bottom: 0;
+      }
+      &:has(object[type^="application/pdf"]) {
+        padding-inline: 0;
+      }
+      &:not(:has(.js-scrollable-content-body, object)) > .h-full {
         height: auto;
         min-height: 100%;
       }
@@ -1488,6 +1494,10 @@
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
   }
+  .tracking-\[0\.05em\] {
+    --tw-tracking: 0.05em;
+    letter-spacing: 0.05em;
+  }
   .text-nowrap {
     text-wrap: nowrap;
   }
@@ -2146,6 +2156,11 @@
   :is(.\*\*\:data-\[selected\=true\]\:bg-secondary-container *)[data-selected="true"] {
     background-color: rgb(var(--md-sys-color-secondary-container) / 1);
   }
+  @media (width < 1200px) {
+    .max-lg\:hidden\! {
+      display: none !important;
+    }
+  }
   @media (width < 600px) {
     .max-md\:inset-0 {
       inset: 0px;
@@ -2155,6 +2170,9 @@
     }
     .max-md\:z-\[1\] {
       z-index: 1;
+    }
+    .max-md\:hidden {
+      display: none;
     }
     .max-md\:pane-colors {
       --content-surface: var(--pane-surface);
@@ -2479,6 +2497,11 @@
     .md\:\[--detail-gutter\:1rem\] {
       --detail-gutter: 1rem;
     }
+    @media not (pointer: coarse) {
+      .md\:not-pointer-coarse\:hidden {
+        display: none;
+      }
+    }
     .md\:group-data-\[expanded\=true\]\/navigation-rail\:contents:is(:where(.group\/navigation-rail)[data-expanded="true"] *) {
       display: contents;
     }
@@ -2634,6 +2657,9 @@
     .lg\:block {
       display: block;
     }
+    .lg\:hidden\! {
+      display: none !important;
+    }
     .lg\:h-\[calc\(100svh-1\.5rem\)\] {
       height: calc(100svh - 1.5rem);
     }
@@ -2729,6 +2755,11 @@
   @container list-detail (width >= 75rem) {
     .group-has-\[\.js-detail-content\>div\]\/list-detail\:\@min-\[75rem\]\/list-detail\:max-w-md:is(:where(.group\/list-detail):has(:is(.js-detail-content > div)) *) {
       max-width: var(--container-md);
+    }
+  }
+  @media (pointer: coarse) {
+    .pointer-coarse\:hidden {
+      display: none;
     }
   }
   .\[\&_\[data-selected\=true\]_i\]\:text-on-secondary-container [data-selected=true] i {
@@ -3654,6 +3685,10 @@ body {
   syntax: "*";
   inherits: false;
 }
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-ordinal {
   syntax: "*";
   inherits: false;
@@ -3768,6 +3803,7 @@ body {
       --tw-border-style: solid;
       --tw-leading: initial;
       --tw-font-weight: initial;
+      --tw-tracking: initial;
       --tw-ordinal: initial;
       --tw-slashed-zero: initial;
       --tw-numeric-figure: initial;

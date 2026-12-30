@@ -129,7 +129,17 @@ body {
 
   /* Content of the pane's full height would overflow into the space at its end; it grows instead. */
   @media (width < 600px) {
-    &:not(:has(.js-scrollable-content-body)) > .h-full {
+    /* Embedded documents need a definite height or the browser gives them 150px.
+       The full-screen preview covers the floating buttons, so it needs no clearance. */
+    &:has(object) {
+      padding-bottom: 0;
+    }
+
+    &:has(object[type^="application/pdf"]) {
+      padding-inline: 0;
+    }
+
+    &:not(:has(.js-scrollable-content-body, object)) > .h-full {
       height: auto;
       min-height: 100%;
     }

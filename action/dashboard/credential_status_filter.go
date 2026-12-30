@@ -69,16 +69,10 @@ func newCredentialFilterButton(
 		HTMXAttrs: widget.HTMXAttrs{
 			HxSwapOOB: swapOOB,
 		},
-		Child: &widget.IconButton{
-			Icon:       "filter_alt",
-			Tooltip:    tooltip,
-			Label:      tooltip,
-			IsSelected: !isDefaultCredentialStatusFilter(statusValues),
-			HTMXAttrs: widget.HTMXAttrs{
-				Role:     "button",
-				DialogID: dialogID,
-			},
-		},
+		Child: widget.NewFilterIconButton(dialogID, tooltip, !isDefaultCredentialStatusFilter(statusValues), widget.HTMXAttrs{
+			Role:     "button",
+			DialogID: dialogID,
+		}),
 	}
 }
 

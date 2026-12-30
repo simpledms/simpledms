@@ -59,6 +59,10 @@ func (qq *Dialog) GetCloseIconButton() *IconButton {
 			// PopoverTarget:       qq.ID,
 			// PopoverTargetAction: "hide",
 		}
+		if qq.IsSideSheetLayout() {
+			qq.closeIconButton.Icon = "right_panel_close"
+			qq.closeIconButton.CompactIcon = "close"
+		}
 	}
 	return qq.closeIconButton
 }

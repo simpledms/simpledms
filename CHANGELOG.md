@@ -8,7 +8,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 - **Single sign-on (SSO).** Users can sign in with the identity provider that your organization already runs, such as Entra ID, Google Workspace, Okta or Keycloak. Owners connect it over OpenID Connect in the settings of the organization, register the redirect URI shown there at the provider, and test the connection. Each organization gets its own sign-in page. SSO becomes the only way to sign in for users who have used it once. Owners with a passkey can also require it for all accounts the organization owns. Users who can only use SSO lose access to the web app within an hour after you disable them at the provider, or within 12 hours if SimpleDMS cannot reach it. An SSO session ends after 12 hours. Users then sign in again. The MCP and WebDAV credentials of these users pause 7 days after the last SSO sign-in and work again after the next one. Owners can still sign in with a passkey, and their credentials do not pause. All owners get an email when the connection or the requirement changes. Users who leave must also be deleted in SimpleDMS.
 - **Automatic user creation.** Owners can list email domains whose users are created on their first SSO sign-in, so nobody has to create them by hand. Owners get an email about each new user and assign them to Spaces.
-- **New layout.** Navigation, lists, details and side sheets are separate rounded panes, in light and dark mode. Selected items have a muted cyan color. The panes animate when they open and close, unless your device is set to reduce motion.
+- **New layout.** Navigation, lists, details and side sheets are separate rounded panes, in light and dark mode. The expanded menu shows the SimpleDMS name beside the menu button. On phones, document previews fill the space below the toolbar. On touch screens, PDF pages fit the preview width. Selected items have a muted cyan color. The panes animate when they open and close, unless your device is set to reduce motion.
 - **Permanent deletion.** Files in the Trash can be deleted permanently, one by one or all at once with "Empty Trash". This frees storage and removes data you must not keep. Everyone who can open a Space can do this by default. Owners can turn it off for the whole organization with "Disable permanent deletion" in the settings.
 - **Editing users and the organization.** Owners can change the name and role of a user in the user's menu, and rename the organization in the settings. A new role no longer means deleting the user and creating them again.
 - **Keyboard use.** Files, Spaces, tables, menus, and the sort and view options can be reached with Tab and opened with Enter, so you can work without a mouse.
@@ -21,6 +21,8 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - You get an email when your password, your passkeys or your backup codes change.
 
 ### Improved
+
+- The new SimpleDMS favicon adapts to light and dark mode.
 
 - The file tables in Files and Inbox adapt to narrow windows and show the other values below the file name.
 - Tab rows fade out toward hidden tabs, keep the active tab in view and can be dragged with the mouse.
@@ -53,6 +55,8 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - German, French and Italian texts were completed and corrected.
 
 ### Works differently
+
+- Open filters or file details at the right end of the toolbar. When the panel is open, close it in its header. On smaller screens, use the filter or dialog icon and close the dialog with the X.
 
 - Deleting a document type, field or tag group in use is now possible. After you confirm, it is removed from all files that use it. A field is deleted with its values and a tag group with its tags. MCP clients can still delete only unused ones.
 - Menus offer only the actions that you may carry out, so some entries are missing for users who are not owners.
