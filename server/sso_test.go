@@ -1014,7 +1014,18 @@ func TestSSOLogsOnlyTheStartOfProviderErrors(t *testing.T) {
 	log.SetOutput(&logged)
 	defer log.SetOutput(output)
 	visitor.get(callback)
-	visitor.get(route.SSOCallback(organization.id) + "?error=" + strings.Repeat("x", 1<<19))
+	organization.provider.keysStatus = http.StatusBadRequest
+	visitor.signIn(organization, ssoClaims("a", "a@example.com"))
+	visitor.get(route.SSOCallback(organization.id) + "?error=private-callback-detail" + strings.Repeat("x", 1<<19))
+	if strings.Contains(logged.String(), "private-callback-detail") {
+		t.Error("the sign-in log contains the callback error parameter")
+	}
+	if !strings.Contains(logged.String(), "sso ID token rejected") {
+		t.Fatal("missing sign-in rejection in the log")
+	}
+	if strings.Contains(logged.String(), "not available") {
+		t.Error("the sign-in log contains the provider's response body")
+	}
 	if logged.Len() > 1<<16 {
 		t.Fatalf("expected short log entries, got %d bytes", logged.Len())
 	}

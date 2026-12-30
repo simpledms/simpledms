@@ -5,7 +5,7 @@ Status: partly implemented
 
 This catalog maps useful MCP operations to current code. The feature specification records all
 nine first-release slices as implemented and verified. Entries marked "Not implemented" have no
-registration in `server/mcp/handler.go` (checked 2026-11-22). Read operations are included
+registration in `server/mcp/handler.go`. Read operations are included
 because an agent needs to discover files and metadata before issuing commands.
 
 See the [architecture proposal](20260918_mcp_server.md) for shared execution, authentication,
@@ -29,9 +29,14 @@ Readiness describes required work, not implementation status:
 - **Adapt:** current semantics are browser-specific or wider than the proposed MCP scope.
 - **Public IDs:** requires the identifier work described in the architecture proposal.
 
-All tools initially operate in the credential's single authorized Space. Parameters ending in
-`_id` mean public identifiers, not the numeric IDs used by some existing forms. Inputs below omit
-common pagination fields where the architecture already defines them. Optional fields use `?`.
+A credential grants access to one Space. A writable credential can also transfer an Inbox
+file within the organization. Members can send it to their other Spaces and to Spaces that
+accept Inbox transfers. Owners can send it to any other Space in the organization.
+The credential cannot read the file after the transfer.
+
+Parameters ending in `_id` are public identifiers. Optional fields use `?`. Paginated tools
+accept `offset?` from 0 to 1,000,000 and `limit?` from 1 to 100. The default page size is 50.
+When `has_more` is true, pass `next_offset` as the next request's `offset`.
 
 ## First: find and understand documents
 
@@ -45,13 +50,21 @@ common pagination fields where the architecture already defines them. Optional f
 
 ### `search_files` — read; extract
 
-- Current basis: [`ListDirPartial`][browse-list] and [`ListDirFileQueryService`][browse-query].
-- Input: `query?`, `sort?`, `file_types?`, pagination. Initially search/list filed documents in the
-  bound Space; an empty query lists them. `list_file_types` returns the values for `file_types`. Result: file summaries with public IDs, names, and parent references.
-- Purpose: find documents by filename/content using existing FTS semantics. Browse currently
-  excludes Inbox files; use `list_inbox` for those. Preserve search sanitization and rank behavior.
-- Include public-ID Tag/document-type filters with the filing journey. Advanced property filters
-  are later query extensions; reuse the same extracted implementation.
+- [`FiledQuery`](../../model/tenant/file/filed_query.go) selects filed documents in the current Space.
+  Use `list_inbox` for Inbox files.
+- All inputs are optional. Use `query`, `sort`, `tag_ids`, `document_type_id`, `property_filters`,
+  `file_types` and pagination. The query accepts up to 300 characters. Each array accepts up
+  to 32 items. The [field search contract](../features/2026.09-mcp_server/spec.md#typed-field-search-contract)
+  lists the supported operators and values.
+- Each entry in `files` includes `file_id`, `url`, `name`, `is_directory`, `is_in_inbox`, `source`
+  and `ocr_available`. Request `get_file` for the parent ID.
+
+### `list_file_types`
+
+This read takes no arguments. It returns `file_types`, a sorted list of distinct lowercase
+extensions across live files in the Space, including Inbox files. Pass these values to
+`search_files`, including the leading dot, for example `.pdf`. Use `none` for files without
+an extension.
 
 ### `list_inbox` — read; extract
 
@@ -133,10 +146,8 @@ common pagination fields where the architecture already defines them. Optional f
 - Current commands: [`AssignTagCmd`][assign-tag], [`UnassignTagCmd`][unassign-tag].
 - Shared operations: `TagService.AssignToFile` and `UnassignFromFile`, strengthened as specified.
 - Input: `file_id`, `tag_id`. Result: the affected assignment/public identifiers.
-- Purpose: classify documents with known Tags. Prefer explicit assign/unassign operations to
-  `ToggleFileTagCmd`, whose result depends on previous state. Resolve both references within the
-  bound Space. The current repository can insert duplicates; add the feature's shared
-  desired-assignment behaviour rather than claiming the current method is already idempotent.
+- Both tools return `directly_assigned` and `resolved`. Repeating an assignment leaves it
+  unchanged. Removing a direct assignment can leave a Tag that a composed Tag still supplies.
 
 ### `set_file_property`, `remove_file_property` — write; extract, public IDs
 
@@ -156,28 +167,22 @@ common pagination fields where the architecture already defines them. Optional f
 - Current command: [`SelectDocumentTypeCmd`][select-document-type].
 - Input: `file_id`, plus `document_type_id` for set. Result: the resulting classification.
 - Purpose: classify a document without depending on its previous selection state.
-- Current behavior toggles off when the submitted type is already selected. Extract explicit
-  set/clear model methods for MCP. Preserve browser toggle behavior by making the UI adapter
-  select the appropriate operation; do not expose the toggle as a supposedly deterministic set.
+- Setting the current type keeps it selected. Clearing it returns only `file_id`.
 
 ### `mark_inbox_file_done` — write; extract
 
 - Current command: [`inbox.MarkAsDoneCmd`][mark-done].
 - Input: `file_id`. Result: file public ID, parent reference, and `is_in_inbox: false`.
-- Purpose: finish processing without moving the document. Current behavior requires the file
-  to be in Inbox and clears the flag; it does not require a document type or filled metadata.
-  Move that lifecycle rule out of the HTTP handler before exposing it.
+- `FilingService.CompleteInboxFile` removes a document from the Inbox without moving it.
+  A name collision returns `conflict`.
 
 ### `file_inbox_document` — write; extract
 
 - Current commands: [`inbox.MoveFileCmd`][inbox-move] and [`AssignFileCmd`][inbox-assign].
 - Input: `file_id`, `destination_directory_id`, `filename?`, `new_directory_name?`.
   Result: final name/parent and Inbox state.
-- Purpose: file an Inbox document, optionally rename it or create the destination child folder,
-  and mark it done in one transaction. Reuse filesystem `Move` and centralize the Inbox transition.
-- This is a folder-mode operation. Use one shared filing operation for the two existing UI entry
-  points; the current `MoveFileCmd` explicitly checks Inbox membership, while `AssignFileCmd`
-  does not perform the same explicit check. Define that precondition centrally during extraction.
+- `FilingService.FileInboxDocument` requires folder mode and an Inbox file. It can rename the
+  file and create a child folder at the destination in the same transaction.
 
 ### `create_directory` — write; reuse
 
@@ -249,10 +254,12 @@ common pagination fields where the architecture already defines them. Optional f
 ### `list_inbox_transfer_destinations`, `transfer_inbox_file` — write; reuse
 
 - Current command: [`TransferFileCmd`][transfer]. Shared operation: `InboxTransferService`.
-- Input: `file_id` and pagination for the destinations; `file_id`, `destination_space_id`, and
-  `message?` for the transfer. Result: IDs and names of the Spaces.
-- Purpose: hand a document to another Space. The destinations name other Spaces, so a read-only
-  credential cannot list them. The credential loses access to the transferred file.
+- Both tools require a writable credential. `list_inbox_transfer_destinations` reads `file_id`
+  and pagination. Each entry in `destinations` contains `space_id` and `name`.
+- `transfer_inbox_file` takes `file_id`, `destination_space_id` and an optional `message` of up
+  to 50,000 characters. It returns `file_id` and `destination` with the Space ID and name.
+  The file keeps its versions and notes. The message becomes a note. The transfer removes
+  the document type, Tags and field values.
 
 ### `list_file_versions` — read; extract
 

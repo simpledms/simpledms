@@ -26,8 +26,7 @@ These choices allow planning without blocking questions; they are not additional
   Use a bounded base64 argument, with a proposed 10 MiB decoded ceiling. Large-file streaming,
   URL import, batches, and uploading a new version have separate later contracts.
 - The first release includes the entire upload/classify/file journey, not just its first slice.
-  Notes and standalone rename are later tools. An optional filename during existing filing is
-  retained because it is part of that operation.
+  Extensions 08 and 09 added notes and standalone rename and move operations.
 
 ## First-release tools
 
@@ -259,8 +258,8 @@ Results report public ID, final name/parent, and Inbox state after commit; confl
    observe that it disappeared from Inbox. Failed filing leaves the original state intact.
 5. Each journey preserves relevant browser desktop/mobile behaviour, scoped authorization,
     bounded results, transactional error handling, and the linked durable rules.
-6. A writable client can manage the same Tag/field/document-type configuration as the browser,
-   including grouping, composition, attributes, and library import, without accessing another Space.
+6. A writable client can manage Tags, fields and document types in its Space, including grouping,
+   composition, attributes and library import. Only the browser can delete definitions in use.
 
 Later catalog candidates include moving files to the Trash, restoring them, version merges/uploads,
 duplicate discovery, archive extraction, URL imports, large-file streaming transfers, and

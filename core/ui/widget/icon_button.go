@@ -37,7 +37,7 @@ func NewFilterIconButton(id string, tooltip *Text, selected bool, attrs HTMXAttr
 }
 
 func (qq *IconButton) IsLink() bool {
-	return qq.DownloadURL != "" || qq.HTMXAttrs.IsPageLink()
+	return qq.DownloadURL != "" || qq.IsPageLink()
 }
 
 // necessary to ship large script only if needed

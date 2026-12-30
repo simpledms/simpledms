@@ -106,7 +106,7 @@ func (qq *OIDCClient) AuthCodeURL(
 	)
 	target, err := url.Parse(authCodeURL)
 	if err != nil {
-		log.Println(err)
+		log.Printf("sso authorization URL invalid connection_id=%d error=%T", connection.ID, err)
 		return "", ErrProviderUnavailable
 	}
 	if err := qq.validateURL(target); err != nil {
@@ -140,13 +140,12 @@ func (qq *OIDCClient) Exchange(
 		oauth2.VerifierOption(attempt.PKCEVerifier),
 	)
 	if err != nil {
-		// The error can contain the provider's response, so only the error code is logged.
+		// Even the error code comes from the provider. Keep response data out of logs.
+		log.Printf("sso token exchange failed connection_id=%d error=%T", connection.ID, err)
 		var retrieveErr *oauth2.RetrieveError
 		if errors.As(err, &retrieveErr) {
-			log.Printf("sso token exchange failed connection_id=%d code=%.200q", connection.ID, retrieveErr.ErrorCode)
 			return nil, ErrSignInRejected
 		}
-		log.Printf("sso token exchange failed connection_id=%d error=%T", connection.ID, err)
 		if isUnreachable(err) {
 			// Not ErrProviderUnreachable, which would let a disabled user postpone the session
 			// check with a code that makes the provider drop the connection.
@@ -163,7 +162,7 @@ func (qq *OIDCClient) Exchange(
 	idToken, err := provider.Verifier(&oidc.Config{ClientID: connection.ClientID}).Verify(ctx, rawIDToken)
 	if err != nil {
 		// The error can contain a whole response of the provider.
-		log.Printf("sso ID token rejected connection_id=%d error=%.200q", connection.ID, err)
+		log.Printf("sso ID token rejected connection_id=%d error=%T", connection.ID, err)
 		if recorder.hasOutage.Load() {
 			return nil, ErrProviderUnreachable
 		}

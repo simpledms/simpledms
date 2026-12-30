@@ -191,7 +191,7 @@ func (qq *ssoHandler) callback(rw http.ResponseWriter, req *http.Request) {
 
 	if !isOwnAttempt || query.Get("code") == "" {
 		// The provider reports for example a cancelled sign-in as error.
-		log.Printf("sso callback rejected connection_id=%d provider_error=%.200q", connection.ID, query.Get("error"))
+		log.Printf("sso callback rejected connection_id=%d", connection.ID)
 		if isSessionCheck {
 			qq.endSession(rw, req, nilableSession, auth.SSONoticeNotConfirmed)
 			return
