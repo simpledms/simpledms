@@ -13,11 +13,15 @@ type Form struct {
 	submitButton *Button
 }
 
-// GetSubmitAttrs names the trigger, because elements with a request and no trigger are links.
+// GetSubmitAttrs names the trigger, because elements with a request and no trigger are links. A
+// second submit while the first one is still running, such as with a double click, is dropped.
 func (qq *Form) GetSubmitAttrs() HTMXAttrs {
 	attrs := qq.HTMXAttrs
 	if attrs.HxTrigger == "" {
 		attrs.HxTrigger = "submit"
+	}
+	if attrs.HxTrigger == "submit" && attrs.HxSync == "" {
+		attrs.HxSync = "this:drop"
 	}
 	return attrs
 }

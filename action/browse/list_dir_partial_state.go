@@ -1,5 +1,16 @@
 package browse
 
+import (
+	"log"
+	"slices"
+
+	autil "github.com/simpledms/simpledms/action/util"
+	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant/documenttype"
+	"github.com/simpledms/simpledms/db/enttenant/tag"
+	"github.com/simpledms/simpledms/util/httpx"
+)
+
 type ListDirPartialState struct {
 	ListFilterTagsPartialState
 	DocumentTypeFilterPartialState
@@ -59,4 +70,50 @@ func (qq *ListDirPartialState) normalizeSortBy() {
 	if qq.SortBy == sortByRank && !qq.hasActiveSearch() {
 		qq.SortBy = ""
 	}
+}
+
+// listDirStateX returns the state in the URL without the filters on tags, document types and fields
+// that were deleted since. They would empty the list, and the filters could not show them.
+func listDirStateX(
+	rw httpx.ResponseWriter,
+	req *httpx.Request,
+	ctx ctxx.Context,
+) *ListDirPartialState {
+	state := autil.StateX[ListDirPartialState](rw, req)
+	if err := state.removeDeletedFilters(ctx); err != nil {
+		log.Println(err)
+	}
+	return state
+}
+
+func (qq *ListDirPartialState) removeDeletedFilters(ctx ctxx.Context) error {
+	spacex := ctx.SpaceCtx().Space
+	if len(qq.CheckedTagIDs) > 0 {
+		ids, err := spacex.QueryTags().Where(tag.IDIn(int64IDs(qq.CheckedTagIDs)...)).IDs(ctx)
+		if err != nil {
+			return err
+		}
+		qq.CheckedTagIDs = slices.DeleteFunc(qq.CheckedTagIDs, func(id int) bool {
+			return !slices.Contains(ids, int64(id))
+		})
+	}
+	if qq.DocumentTypeID != 0 {
+		exists, err := spacex.QueryDocumentTypes().Where(documenttype.ID(qq.DocumentTypeID)).Exist(ctx)
+		if err != nil {
+			return err
+		}
+		if !exists {
+			qq.DocumentTypeID = 0
+		}
+	}
+	if len(qq.PropertyValues) > 0 {
+		ids, err := spacex.QueryProperties().IDs(ctx)
+		if err != nil {
+			return err
+		}
+		qq.PropertyValues = slices.DeleteFunc(qq.PropertyValues, func(value PropertyFilterValue) bool {
+			return !slices.Contains(ids, value.PropertyID)
+		})
+	}
+	return nil
 }

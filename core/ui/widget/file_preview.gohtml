@@ -1,6 +1,6 @@
 {{- /* gotype: github.com/simpledms/simpledms/core/ui/widget.FilePreview */ -}}
 {{- define "downloadLink" }}
-	<a href="{{ .FileURL }}" hx-boost="false" download="{{ .GetFilename }}"><button>{{ tr .GetContext "Download" }} «{{ .GetFilename }}»</button></a>
+	<p class="py-2">{{ render .GetContext .GetDownloadLink }}</p>
 {{ end }}
 
 {{- define "FilePreview" }}
@@ -42,6 +42,10 @@
 				{{/* PDF.js renders the pages on touch screens and when the browser has no PDF viewer */}}
 				<div class="w-full h-full">
 					<div id="{{ .GetID }}pdfContainer" class="w-full h-full overflow-y-auto flex flex-col gap-y-4"></div>
+					<div id="{{ .GetID }}pdfError" hidden>
+						<p>{{ tr .GetContext "This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it." }}</p>
+						{{ if not .HideDownloadLink }}{{ template "downloadLink" . }}{{ end }}
+					</div>
 				</div>
 				<script defer type="module">
 					import * as pdfjsLib from '/assets/vendor/pdfjs-dist.js';
@@ -106,6 +110,8 @@
 						}
 					}).catch(function(error) {
 						console.error('Error loading PDF: ' + error);
+						pdfContainer.hidden = true;
+						document.getElementById('{{ .GetID }}pdfError').hidden = false;
 					});
 				</script>
 			{{- else }}

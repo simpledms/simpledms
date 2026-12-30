@@ -6,6 +6,8 @@ type PasskeyRegisterDialogContent struct {
 
 	DialogID           string
 	ConfirmationFields []IWidget
+	// HasBackupCodes warns that the registration replaces them.
+	HasBackupCodes bool
 }
 
 func (qq *PasskeyRegisterDialogContent) NameFieldName() string {
@@ -52,6 +54,9 @@ func (qq *PasskeyRegisterDialogContent) Description() *Text {
 }
 
 func (qq *PasskeyRegisterDialogContent) RecoveryCodesNotice() *Text {
+	if qq.HasBackupCodes {
+		return T("After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.")
+	}
 	return T("After registration, printable backup codes will be shown once. Save them before closing.")
 }
 

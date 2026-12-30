@@ -8,6 +8,7 @@ import (
 	"github.com/simpledms/simpledms/common"
 	wx "github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/db/enttenant/property"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
@@ -51,7 +52,21 @@ func (qq *UpdatePropertyFilterCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 		return err
 	}
 
-	state := autil.StateX[ListDirPartialState](rw, req)
+	propertyx, err := ctx.SpaceCtx().Space.QueryProperties().
+		Where(property.ID(data.PropertyID)).Only(ctx)
+	if err != nil {
+		return err
+	}
+	for _, raw := range []string{data.Value, data.ValueStart, data.ValueEnd} {
+		if raw == "" {
+			continue
+		}
+		if _, err := filePropertyValueFromInput(propertyx, raw); err != nil {
+			return err
+		}
+	}
+
+	state := listDirStateX(rw, req, ctx)
 
 	var valuex PropertyFilterValue
 	index := slices.IndexFunc(state.PropertyValues, func(valuex PropertyFilterValue) bool {

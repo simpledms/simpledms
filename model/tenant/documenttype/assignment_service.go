@@ -47,23 +47,6 @@ func (qq *AssignmentService) Clear(ctx ctxx.Context, fileID int64) (bool, error)
 	return true, filex.Update().ClearDocumentTypeID().Exec(ctx)
 }
 
-func (qq *AssignmentService) Toggle(
-	ctx ctxx.Context,
-	fileID int64,
-	documentTypeID int64,
-) (bool, *enttenant.DocumentType, error) {
-	filex, err := qq.file(ctx, fileID)
-	if err != nil {
-		return false, nil, err
-	}
-	if filex.DocumentTypeID == documentTypeID {
-		_, err := qq.Clear(ctx, fileID)
-		return false, nil, err
-	}
-	documentTypex, err := qq.Set(ctx, fileID, documentTypeID)
-	return err == nil, documentTypex, err
-}
-
 func (qq *AssignmentService) file(ctx ctxx.Context, fileID int64) (*enttenant.File, error) {
 	filex, err := ctx.SpaceCtx().Space.QueryFiles().Where(file.ID(fileID)).Only(ctx)
 	if err != nil {

@@ -15,6 +15,7 @@ import (
 	"github.com/simpledms/simpledms/model/tenant/library"
 	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 type DocumentType struct {
@@ -32,6 +33,10 @@ func Create(
 	spaceID int64,
 	name string,
 ) (*DocumentType, error) {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return nil, err
+	}
 	if err := requireUnusedName(ctx, spaceID, 0, name); err != nil {
 		return nil, err
 	}
@@ -93,6 +98,10 @@ func QueryByID(
 }
 
 func (qq *DocumentType) Rename(ctx ctxx.Context, newName string) error {
+	newName, err := namex.Normalize(newName)
+	if err != nil {
+		return err
+	}
 	if err := requireUnusedName(ctx, qq.Data.SpaceID, qq.Data.ID, newName); err != nil {
 		return err
 	}
@@ -161,6 +170,10 @@ func (qq *DocumentType) CreateTagAttribute(
 	tagID int64,
 	isNameGiving bool,
 ) (*enttenant.Attribute, error) {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return nil, err
+	}
 	tagx, err := ctx.SpaceCtx().Space.QueryTags().Where(tag.ID(tagID)).Only(ctx)
 	if err != nil {
 		return nil, err

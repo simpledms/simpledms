@@ -6,6 +6,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/simpledms/simpledms/util/e"
 )
@@ -32,12 +33,17 @@ func LimitMultipartBody(rw http.ResponseWriter, req *http.Request, nilableUpload
 	req.Body = http.MaxBytesReader(rw, req.Body, bodyLimitBytes)
 }
 
+// Filename returns the name of the file. Browsers send quotation marks in it as %22.
+func Filename(part *multipart.Part) string {
+	return strings.ReplaceAll(part.FileName(), "%22", `"`)
+}
+
 // NewMultipartFile wraps a multipart file part and validates its optional Content-Length.
 func NewMultipartFile(part *multipart.Part) (*MultipartFile, error) {
 	file := &MultipartFile{
 		Reader:   part,
 		Closer:   part,
-		Filename: part.FileName(),
+		Filename: Filename(part),
 	}
 	if rawSize := part.Header.Get("Content-Length"); rawSize != "" {
 		size, err := strconv.ParseInt(rawSize, 10, 64)

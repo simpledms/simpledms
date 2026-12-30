@@ -97,6 +97,10 @@ func (qq *SignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *httpx.Request, c
 			return nil, err
 		}
 		if !policy.IsPasswordSignInAllowed() {
+			// The account may have a passkey that it can no longer use.
+			if err := ensureSignInMethodAllowed(ctx, snapshot, SignInMethodPasskey, qq.infra.SystemConfig().IsSaaSModeEnabled()); err != nil {
+				return nil, err
+			}
 			return nil, e.NewHTTPErrorf(http.StatusUnauthorized, "Passkey sign-in is required for this account.")
 		}
 		if err := ensureSignInMethodAllowed(ctx, snapshot, SignInMethodPassword, qq.infra.SystemConfig().IsSaaSModeEnabled()); err != nil {
@@ -111,7 +115,7 @@ func (qq *SignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *httpx.Request, c
 	return func(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
 		accountx, err := lookup(ctx)
 		if entmain.IsNotFound(err) || (err == nil && accountx.ID != snapshot.ID) {
-			rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
+			rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again.").SetIsError(true))
 			return nil
 		}
 		if err != nil {
@@ -138,7 +142,7 @@ func (qq *SignInCmd) PrepareWrite(rw httpx.ResponseWriter, req *httpx.Request, c
 
 		isValid, err := accountm.AuthWithPasskeyPolicy(ctx, attempt, passkeyPolicy)
 		if !isValid {
-			rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again."))
+			rw.AddRenderables(widget.NewSnackbarf("Invalid credentials. Please try again.").SetIsError(true))
 			return err
 		}
 

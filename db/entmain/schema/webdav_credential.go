@@ -66,7 +66,9 @@ func (WebDAVCredential) Indexes() []ent.Index {
 	return []ent.Index{
 		index.Fields("account_id", "tenant_id", "space_public_id", "revoked_at"),
 		index.Fields("tenant_id", "account_id", "revoked_at"),
-		index.Fields("tenant_id", "space_public_id", "label").Unique(),
+		index.Fields("account_id", "tenant_id", "space_public_id", "label").
+			Annotations(entsql.IndexWhere("`revoked_at` is null")).
+			Unique(),
 	}
 }
 

@@ -8,6 +8,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 
@@ -39,6 +40,8 @@ const (
 
 	passkeyAuthenticationBeginLimit = 40
 	passkeyRegistrationBeginLimit   = 20
+
+	maxPasskeyNameLength = 100
 )
 
 type PasskeyService struct {
@@ -219,6 +222,8 @@ func (qq *PasskeyService) BeginRegistration(
 			ResidentKey:      protocol.ResidentKeyRequirementPreferred,
 			UserVerification: protocol.VerificationRequired,
 		}),
+		// An authenticator would silently overwrite the passkey it already has for the account.
+		webauthn.WithExclusions(webauthn.Credentials(user.WebAuthnCredentials()).CredentialDescriptors()),
 	)
 	if err != nil {
 		return nil, err
@@ -295,11 +300,15 @@ func (qq *PasskeyService) FinishRegistration(
 	}
 
 	credentialName = strings.TrimSpace(credentialName)
+	if name := []rune(credentialName); len(name) > maxPasskeyNameLength {
+		// The device has already stored the passkey, so refusing it now would leave it there.
+		credentialName = string(name[:maxPasskeyNameLength])
+	}
 	if credentialName == "" {
-		credentialsCount := ctx.VisitorCtx().MainTx.PasskeyCredential.Query().
-			Where(passkeycredential.AccountID(accountID)).
-			CountX(ctx)
-		credentialName = fmt.Sprintf("Passkey %d", credentialsCount+1)
+		credentialName, err = qq.defaultCredentialName(ctx, accountID)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	ctx.VisitorCtx().MainTx.PasskeyCredential.Create().
@@ -321,6 +330,26 @@ func (qq *PasskeyService) FinishRegistration(
 	log.Printf("passkey registered account_id=%d credential_id_len=%d", accountID, len(credential.ID))
 
 	return recoveryCodes, nil
+}
+
+// defaultCredentialName returns a name that no other passkey of the account has.
+func (qq *PasskeyService) defaultCredentialName(
+	ctx ctxx.Context, accountID int64,
+) (string, error) {
+	names, err := ctx.VisitorCtx().MainTx.PasskeyCredential.Query().
+		Where(passkeycredential.AccountID(accountID)).
+		Select(passkeycredential.FieldName).
+		Strings(ctx)
+	if err != nil {
+		log.Println(err)
+		return "", err
+	}
+	for number := len(names) + 1; ; number++ {
+		name := fmt.Sprintf("Passkey %d", number)
+		if !slices.Contains(names, name) {
+			return name, nil
+		}
+	}
 }
 
 func (qq *PasskeyService) RegenerateRecoveryCodes(

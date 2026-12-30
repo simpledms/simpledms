@@ -13,6 +13,31 @@ function countRequests(page: Page, path: RegExp) {
 	return requests;
 }
 
+test.describe("keyboard focus", () => {
+	test.use({ storageState: "e2e/.auth/admin.json" });
+
+	test("returns to the Actions button after a dialog of its menu closes", async ({ page }) => {
+		await createSpaceAndSelect(page, `E2E Focus ${uniqueSuffix()}`);
+		await uploadFileWithToolbar(page, fixturePath("upload-alpha.txt"));
+		await page.reload();
+		const actions = page.locator(".js-list-item").filter({ hasText: "upload-alpha.txt" })
+			.getByRole("button", { name: "Actions", exact: true });
+		await actions.focus();
+		await page.keyboard.press("Enter");
+		const rename = page.getByRole("menu").filter({ visible: true })
+			.locator("[data-menu-option]").filter({ hasText: "Rename" });
+		// The entries load when the menu opens, and react as soon as htmx has settled them.
+		await expect(rename).not.toHaveClass(/htmx-added/);
+		await rename.focus();
+		await page.keyboard.press("Enter");
+		const name = page.getByRole("textbox", { name: "New name" });
+		await expect(name).toBeFocused();
+		await page.keyboard.press("Escape");
+		await expect(name).toHaveCount(0);
+		await expect(actions).toBeFocused();
+	});
+});
+
 test.describe("keyboard access @state", () => {
 	test.use({ storageState: "e2e/.auth/admin.json", viewport: { width: 1600, height: 900 } });
 

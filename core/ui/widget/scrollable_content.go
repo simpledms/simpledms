@@ -13,6 +13,8 @@ type ScrollableContent struct {
 	GapY     bool
 	MarginY  bool
 	FlexCol  bool
+	// HasMinHeight keeps some rows visible in low windows; the content around it scrolls then.
+	HasMinHeight bool
 }
 
 func (qq *ScrollableContent) SetMarginY(marginY bool) *ScrollableContent {

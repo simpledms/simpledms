@@ -50,7 +50,7 @@ func TestTakenFilenameIsNamedBeforeUploadAndOnRename(t *testing.T) {
 	response := fixture.browserAt(
 		route.Browse(fixture.tenant.PublicID.String(), fixture.spaceID, fixture.rootID),
 		h.actions.Browse.RenameFileCmd.Endpoint(),
-		url.Values{"FileID": {otherFileID}, "NewFilename": {"contract.pdf"}},
+		url.Values{"FileID": {otherFileID}, "NewName": {"contract.pdf"}},
 	)
 	if response.Code != http.StatusConflict ||
 		!strings.Contains(response.Body.String(), "«contract.pdf» already exists.") {

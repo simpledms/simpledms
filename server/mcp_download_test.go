@@ -25,7 +25,7 @@ func TestMCPDownloadRoundTrip(t *testing.T) {
 
 		content := []byte{0, 1, 2, 3, 0xff, 0xfe, 0xfd, 0x80, 0x81, 0x00, 0x7f, 0x42, 0x43, 0x44, 0x45}
 		upload := callMCP(t, client, "upload_file", map[string]any{
-			"filename":       "download.bin",
+			"filename":       "download.bin ",
 			"content_base64": base64.StdEncoding.EncodeToString(content),
 		})
 		fileID := upload["file_id"].(string)

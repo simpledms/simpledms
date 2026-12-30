@@ -37,7 +37,9 @@ func CreateSignUpTemplate(ctx ctxx.Context, tmpPassword string, expiresAt, signI
 }
 
 // CreateResetPasswordTemplate creates a template for the password reset email
-func CreateResetPasswordTemplate(ctx ctxx.Context, tmpPassword string, expiresAt, signInURL string) EmailTemplate {
+func CreateResetPasswordTemplate(
+	ctx ctxx.Context, tmpPassword string, expiresAt, signInURL string, hasPassword bool,
+) EmailTemplate {
 	title := wx.T("SimpleDMS password reset").String(ctx)
 	heading := title
 	footer := wx.T("This is an automated message, please do not reply.").String(ctx)
@@ -46,10 +48,16 @@ func CreateResetPasswordTemplate(ctx ctxx.Context, tmpPassword string, expiresAt
 		TextBlock{Text: wx.T("A password reset has been requested for your account.").String(ctx)},
 		PasswordBlock{Password: tmpPassword},
 		ExpiryBlock{ExpiresAt: expiresAt},
-		NoteBlock{Text: wx.T("Your old password will still work until you change it.").String(ctx)},
+	}
+	if hasPassword {
+		content = append(content, NoteBlock{
+			Text: wx.T("Your old password will still work until you change it.").String(ctx),
+		})
+	}
+	content = append(content,
 		TextBlock{Text: wx.T(changePasswordReminder).String(ctx)},
 		TextBlock{Text: wx.T("If you did not request this, you can ignore this email.").String(ctx)},
-	}
+	)
 	if signInURL != "" {
 		content = append(content, ActionLinkBlock{
 			Label: wx.T("Open sign in page").String(ctx),
@@ -62,6 +70,34 @@ func CreateResetPasswordTemplate(ctx ctxx.Context, tmpPassword string, expiresAt
 		Heading: heading,
 		Content: content,
 		Footer:  footer,
+	}
+}
+
+// CreatePasskeyReminderTemplate tells an account without password sign-in how to sign in.
+func CreatePasskeyReminderTemplate(ctx ctxx.Context, signInURL string) EmailTemplate {
+	title := wx.T("SimpleDMS password reset").String(ctx)
+	content := []ContentBlock{
+		TextBlock{Text: wx.T("A password reset has been requested for your account.").String(ctx)},
+		TextBlock{Text: wx.T(
+			"Your account has a passkey, so it does not use a password. " +
+				"Sign in with your passkey or a backup code.",
+		).String(ctx)},
+		TextBlock{Text: wx.T(
+			"If you have neither, ask your administrator for new backup codes.",
+		).String(ctx)},
+		TextBlock{Text: wx.T("If you did not request this, you can ignore this email.").String(ctx)},
+	}
+	if signInURL != "" {
+		content = append(content, ActionLinkBlock{
+			Label: wx.T("Open sign in page").String(ctx),
+			URL:   signInURL,
+		})
+	}
+	return EmailTemplate{
+		Title:   title,
+		Heading: title,
+		Content: content,
+		Footer:  wx.T("This is an automated message, please do not reply.").String(ctx),
 	}
 }
 

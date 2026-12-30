@@ -98,6 +98,9 @@
 				return snackbarMessageElement.textContent.trim();
 			};
 
+			// null once the dialog was closed, which does not stop a running upload
+			const uploadElement = () => document.getElementById('{{ .GetID }}');
+
 			let uppy = new Uppy({
 				locale: locale,
 				autoProceed: true, // automatically start upload on selection
@@ -151,7 +154,7 @@
 					//htmx.process(xhr)
 					if (xhr.status === 200) {
 						// refresh list
-						htmx.trigger('#{{ .GetID }}', 'fileUploaded', {})
+						htmx.trigger(uploadElement() ?? document.body, 'fileUploaded', {})
 					}
 				},
 				shouldRetry: (xhr) => {
@@ -172,6 +175,11 @@
 				}
 
 				if (errorMessage === '') {
+					return;
+				}
+
+				if (uploadElement() === null) {
+					window.simpledmsShowClientSnackbar(errorMessage, { isError: true });
 					return;
 				}
 

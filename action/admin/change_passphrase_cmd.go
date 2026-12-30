@@ -52,7 +52,7 @@ func (qq *ChangePassphraseCmd) FormHandler(
 	var fields []widget.IWidget
 	if qq.infra.SystemConfig().IsIdentityEncryptedWithPassphrase() {
 		title = widget.T("Change passphrase")
-		fields = append(fields, widget.NewFormFields(ctx, qq.Data()))
+		fields = append(fields, widget.NewFormFields(ctx, &ChangePassphraseFormData{}))
 	} else {
 		confirmationFields, err := auth.IdentityConfirmationFields(req, ctx)
 		if err != nil {

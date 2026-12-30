@@ -35,12 +35,15 @@ func (qq *CreateSpaceCmd) TenantEndpoint(tenantID string) string {
 }
 
 func (qq *CreateSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	if err := autil.RequireTenantOwner(ctx); err != nil {
+		return err
+	}
 	data, err := autil.FormData[CreateSpaceCmdFormData](rw, req, ctx)
 	if err != nil {
 		return err
 	}
 
-	_, err = spacemodel.Create(
+	spacex, err := spacemodel.Create(
 		ctx,
 		data.Name,
 		data.Description,
@@ -52,7 +55,7 @@ func (qq *CreateSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 	}
 
 	rw.Header().Set("HX-Trigger", event.SpaceCreated.String())
-	rw.AddRenderables(wx.NewSnackbarf("Space «%s» created.", data.Name))
+	rw.AddRenderables(wx.NewSnackbarf("Space «%s» created.", spacex.Name))
 
 	return nil
 }

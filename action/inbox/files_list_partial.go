@@ -125,7 +125,7 @@ func (qq *FilesListPartial) Handler(
 			},
 		)
 	}
-	if req.Header.Get("Hx-Target") == "inboxLoadMore" {
+	if acommon.IsLoadMoreRow(req.Header.Get("Hx-Target"), "inbox") {
 		offset, err := offsetFromRequest(req)
 		if err != nil {
 			log.Println(err)
@@ -141,7 +141,7 @@ func (qq *FilesListPartial) Handler(
 			},
 		)
 	}
-	if req.Header.Get("Hx-Target") == "inboxLoadMoreTable" {
+	if acommon.IsLoadMoreRow(req.Header.Get("Hx-Target"), "inboxTable") {
 		offset, err := offsetFromRequest(req)
 		if err != nil {
 			log.Println(err)
@@ -258,7 +258,7 @@ func (qq *FilesListPartial) filesList(
 			Headline: widget.T("No files available yet."),
 			// Description: NewText("There are no directories or files available yet, you can create"),
 			Actions: []widget.IWidget{
-				&widget.Link{
+				&widget.Button{
 					HTMXAttrs: widget.HTMXAttrs{
 						HxPost: qq.actions.Browse.FileUploadDialogPartial.Endpoint(),
 						HxVals: util.JSON(qq.actions.Browse.FileUploadDialogPartial.Data(
@@ -267,10 +267,8 @@ func (qq *FilesListPartial) filesList(
 						)),
 						LoadInPopover: true,
 					},
-					Child: &widget.Button{
-						Icon:  widget.NewIcon("upload_file"),
-						Label: widget.T("Upload file"),
-					},
+					Icon:  widget.NewIcon("upload_file"),
+					Label: widget.T("Upload file"),
 				},
 			},
 		}
@@ -356,16 +354,17 @@ func (qq *FilesListPartial) filesListItemsFromFiles(
 	}
 
 	if hasMore {
+		rowID := acommon.NewLoadMoreRowID("inbox")
 		fileListItems = append(fileListItems, &widget.ListItem{
 			Widget: widget.Widget[widget.ListItem]{
-				ID: "inboxLoadMore",
+				ID: rowID,
 			},
 			Headline: widget.T("Loading more…"),
 			HTMXAttrs: widget.HTMXAttrs{
 				HxPost:    qq.Endpoint() + "?offset=" + strconv.Itoa(offset+qq.pageSize()),
 				HxVals:    util.JSON(data),
 				HxTrigger: "intersect once",
-				HxTarget:  "#inboxLoadMore",
+				HxTarget:  "#" + rowID,
 				HxSwap:    "outerHTML",
 				HxInclude: inboxListInputSelector,
 			},
@@ -691,16 +690,17 @@ func (qq *FilesListPartial) fileTableLoadMoreRow(
 		}
 		cells = append(cells, &widget.TableCell{Child: child})
 	}
+	rowID := acommon.NewLoadMoreRowID("inboxTable")
 	return &widget.TableRow{
 		Widget: widget.Widget[widget.TableRow]{
-			ID: "inboxLoadMoreTable",
+			ID: rowID,
 		},
 		Cells: cells,
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost:    qq.Endpoint() + "?offset=" + fmt.Sprintf("%d", offset+qq.pageSize()),
 			HxVals:    util.JSON(data),
 			HxTrigger: "intersect once",
-			HxTarget:  "#inboxLoadMoreTable",
+			HxTarget:  "#" + rowID,
 			HxSwap:    "outerHTML",
 			HxInclude: "#search,#sortBy",
 		},
@@ -737,6 +737,7 @@ func (qq *FilesListPartial) fileTableRowHTMXAttrs(ctx ctxx.Context, filex *entte
 	return widget.HTMXAttrs{
 		HxTarget: "#details",
 		HxSwap:   "outerHTML",
+		HxSync:   "#details:replace", // the last click wins
 		HxGet: route.Inbox(
 			ctx.TenantCtx().TenantID,
 			ctx.SpaceCtx().SpaceID,

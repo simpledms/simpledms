@@ -32,12 +32,5 @@ func (qq *Page) Render(
 	title string,
 	viewx renderable.Renderable,
 ) error {
-	renderFullPage := req.Header.Get("HX-Request") == ""
-
-	if renderFullPage {
-		titlex := wx.Tuf("%s | SimpleDMS", wx.T(title).String(ctx))
-		viewx = partial.NewBase(titlex, viewx)
-	}
-
-	return infra.Renderer().Render(rw, ctx, viewx)
+	return infra.Renderer().Render(rw, ctx, partial.NewPage(rw, req, ctx, wx.T(title), viewx))
 }

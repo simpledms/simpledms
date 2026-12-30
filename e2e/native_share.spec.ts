@@ -44,6 +44,7 @@ async function chooseSpaceAndVerifyInbox(page: Page, spaceName: string) {
 	await expect(page.getByText("Select Space", { exact: true })).toBeVisible();
 	await page.getByRole("heading", { name: spaceName, exact: true }).click();
 	await expect(page).toHaveURL(/\/space\/[^/]+\/inbox\/$/);
+	await expect(page.getByRole("status").filter({ hasText: "Files uploaded." })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "upload-alpha.txt", exact: true })).toBeVisible();
 }
 

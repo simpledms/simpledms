@@ -3,13 +3,13 @@ package mcp
 import (
 	"context"
 	"net/http"
-	"strings"
 	"unicode/utf8"
 
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/db/enttenant"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
+	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/util/e"
 )
 
@@ -134,7 +134,7 @@ func nilableNoteActorProjection(actor *enttenant.User) *NoteActorData {
 	}
 	return &NoteActorData{
 		UserID: actor.PublicID.String(),
-		Name:   strings.TrimSpace(actor.FirstName + " " + actor.LastName),
+		Name:   usermodel.NewUser(actor).Name(),
 	}
 }
 

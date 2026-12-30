@@ -7,6 +7,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/model/main/common/spacerole"
 	"github.com/simpledms/simpledms/model/tenant/library"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 func Create(
@@ -16,6 +17,10 @@ func Create(
 	addMeAsSpaceOwner bool,
 	libraryTemplateKeys []string,
 ) (*enttenant.Space, error) {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return nil, err
+	}
 	isDefault := false
 
 	spacex, err := ctx.TenantCtx().TTx.Space.Create().

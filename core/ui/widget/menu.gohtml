@@ -9,10 +9,12 @@
 			role="menu"
 			style="
 					position-anchor: --{{ .GetID }};
-					{{ if .MatchesAnchorWidth }}width: anchor-size(width);{{ end }}
+					{{ if .MatchesAnchorWidth }}width: anchor-size(width);
+					{{- else }}max-width: min(28rem, calc(100vw - 16px));{{ end }}
 					{{/*
-						with position-area, inset-x values should no longer be necessary
+						with position-area, inset-inline values should no longer be necessary
 						but they do not harm and are kept for backwards compatibility;
+						inset-block-start does harm, see GetInsetBlockStart;
 						the advantage of position-area, for example for PositionRight,
 						is, that the menu (tooltip) is slowly moved to the top if there is no
 						space left at the bottom; thus the intended position is preserved
@@ -24,7 +26,9 @@
 
 						TODO add position-area for bottom and top position
 					*/}}
-					inset-block-start: anchor(--{{ .GetID }} {{ .GetInsetBlockStart }});
+					{{- if ne .GetInsetBlockStart "" }}
+						inset-block-start: anchor(--{{ .GetID }} {{ .GetInsetBlockStart }});
+					{{- end }}
 					{{- if ne .GetInsetBlockEnd "" }}
 						inset-block-end: anchor(--{{ .GetID }} {{ .GetInsetBlockEnd }});
 					{{- end }}

@@ -16,7 +16,6 @@ import (
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type FileVersionsPartial struct {
@@ -96,7 +95,7 @@ func (qq *FileVersionsPartial) Widget(
 			}
 
 			listItem := &widget.ListItem{
-				Headline:       widget.Tu(timex.NewDateTime(versionm.Data.CreatedAt).String(ctx.MainCtx().LanguageBCP47)),
+				Headline:       widget.Tu(ctx.VisitorCtx().FormatDateTime(versionm.Data.CreatedAt)),
 				SupportingText: widget.Tu(strings.Join(supportingParts, " - ")),
 			}
 			if !isDeleted {

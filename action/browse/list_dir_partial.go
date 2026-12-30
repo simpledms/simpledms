@@ -31,7 +31,6 @@ import (
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 const (
@@ -91,7 +90,7 @@ func (qq *ListDirPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 			return err
 		}
 	*/
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 	if req.PostForm.Has("SearchQuery") {
 		state.SearchQuery = req.PostForm.Get("SearchQuery")
 	}
@@ -138,10 +137,10 @@ func (qq *ListDirPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 		)
 	}
 
-	if targetID == "listDirLoadMore" {
+	if acommon.IsLoadMoreRow(targetID, "listDir") {
 		// TODO not a good solution, should be more consistent...
 		//		both is not good, additional state loading and separate offset
-		state = autil.StateX[ListDirPartialState](rw, req)
+		state = listDirStateX(rw, req, ctx)
 		offset := 0
 		offsetStr := req.URL.Query().Get("offset")
 		if offsetStr != "" {
@@ -169,8 +168,8 @@ func (qq *ListDirPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 			},
 		)
 	}
-	if targetID == "listDirLoadMoreTable" {
-		state = autil.StateX[ListDirPartialState](rw, req)
+	if acommon.IsLoadMoreRow(targetID, "listDirTable") {
+		state = listDirStateX(rw, req, ctx)
 		offset := 0
 		offsetStr := req.URL.Query().Get("offset")
 		if offsetStr != "" {
@@ -238,7 +237,7 @@ func (qq *ListDirPartial) WidgetHandler(
 	fileID string,
 	selectedFileID string,
 ) *widget.ListDetailLayout {
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	return qq.Widget(
 		ctx,
@@ -425,31 +424,27 @@ func (qq *ListDirPartial) filesList(
 			headline = widget.T("No files or folders available yet.")
 			widgets = append(
 				widgets,
-				qq.actions.MakeDirCmd.ModalLink(
-					qq.actions.MakeDirCmd.Data(dir.Data.PublicID.String(), ""),
-					[]widget.IWidget{
-						&widget.Button{
-							Icon:  widget.NewIcon("create_new_folder"),
-							Label: widget.T("Create folder"),
-						},
-					},
-					"#"+qq.actions.ListDirPartial.WrapperID(),
-				),
+				&widget.Button{
+					HTMXAttrs: qq.actions.MakeDirCmd.ModalLinkAttrs(
+						qq.actions.MakeDirCmd.Data(dir.Data.PublicID.String(), ""),
+						"#"+qq.actions.ListDirPartial.WrapperID(),
+					),
+					Icon:  widget.NewIcon("create_new_folder"),
+					Label: widget.T("Create folder"),
+				},
 			)
 		}
 
 		widgets = append(
 			widgets,
-			&widget.Link{
+			&widget.Button{
 				HTMXAttrs: widget.HTMXAttrs{
 					HxPost:        qq.actions.FileUploadDialogPartial.Endpoint(),
 					HxVals:        util.JSON(qq.actions.FileUploadDialogPartial.Data(dir.Data.PublicID.String(), false)),
 					LoadInPopover: true,
 				},
-				Child: &widget.Button{
-					Icon:  widget.NewIcon("upload_file"),
-					Label: widget.T("Upload file"),
-				},
+				Icon:  widget.NewIcon("upload_file"),
+				Label: widget.T("Upload file"),
 			},
 		)
 
@@ -580,15 +575,16 @@ func (qq *ListDirPartial) filesListItemsFromQueryResult(
 	}
 
 	if hasMore {
+		rowID := acommon.NewLoadMoreRowID("listDir")
 		fileListItems = append(fileListItems, &widget.ListItem{
 			Widget: widget.Widget[widget.ListItem]{
-				ID: "listDirLoadMore",
+				ID: rowID,
 			},
 			Headline: widget.T("Loading more…"),
 			HTMXAttrs: widget.HTMXAttrs{
 				HxPost:    qq.Endpoint() + "?offset=" + strconv.Itoa(offset+qq.pageSize()), // FIXME
 				HxTrigger: "intersect once",
-				HxTarget:  "#listDirLoadMore",
+				HxTarget:  "#" + rowID,
 				HxSwap:    "outerHTML",
 			},
 		})
@@ -989,7 +985,7 @@ func (qq *ListDirPartial) applyPropertyFilter(ctx ctxx.Context, query *enttenant
 func (qq *ListDirPartial) applyTypedPropertyFilter(
 	query *enttenant.FileQuery, propertyx *enttenant.Property, operator, raw string,
 ) *enttenant.FileQuery {
-	value, err := browserPropertyFilterValue(propertyx.Type, raw)
+	value, err := filePropertyValueFromInput(propertyx, raw)
 	if err != nil {
 		log.Println(err)
 		return query
@@ -1000,41 +996,6 @@ func (qq *ListDirPartial) applyTypedPropertyFilter(
 		return query
 	}
 	return filter.Apply(query)
-}
-
-func browserPropertyFilterValue(
-	propertyType fieldtype.FieldType, raw string,
-) (propertymodel.FilePropertyValue, error) {
-	switch propertyType {
-	case fieldtype.Text:
-		return propertymodel.NewTextFilePropertyValue(raw), nil
-	case fieldtype.Number:
-		value, err := strconv.ParseInt(raw, 10, 64)
-		if err != nil {
-			return propertymodel.FilePropertyValue{}, err
-		}
-		return propertymodel.NewNumberFilePropertyValue(value)
-	case fieldtype.Money:
-		value, err := strconv.ParseFloat(raw, 64)
-		if err != nil {
-			return propertymodel.FilePropertyValue{}, err
-		}
-		return propertymodel.NewDecimalMoneyFilePropertyValue(value)
-	case fieldtype.Date:
-		value, err := timex.ParseDate(raw)
-		if err != nil {
-			return propertymodel.FilePropertyValue{}, err
-		}
-		return propertymodel.NewDateFilePropertyValue(value)
-	case fieldtype.Checkbox:
-		value, err := strconv.ParseBool(raw)
-		if err != nil {
-			return propertymodel.FilePropertyValue{}, err
-		}
-		return propertymodel.NewCheckboxFilePropertyValue(value), nil
-	default:
-		return propertymodel.FilePropertyValue{}, fmt.Errorf("unknown field filter type")
-	}
 }
 
 func (qq *ListDirPartial) fileTable(
@@ -1078,15 +1039,16 @@ func (qq *ListDirPartial) fileTableLoadMoreRow(offset int, columnCount int) *wid
 		}
 		cells = append(cells, &widget.TableCell{Child: child})
 	}
+	rowID := acommon.NewLoadMoreRowID("listDirTable")
 	return &widget.TableRow{
 		Widget: widget.Widget[widget.TableRow]{
-			ID: "listDirLoadMoreTable",
+			ID: rowID,
 		},
 		Cells: cells,
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost:    qq.Endpoint() + "?offset=" + fmt.Sprintf("%d", offset+qq.pageSize()),
 			HxTrigger: "intersect once",
-			HxTarget:  "#listDirLoadMoreTable",
+			HxTarget:  "#" + rowID,
 			HxSwap:    "outerHTML",
 		},
 	}
@@ -1171,6 +1133,7 @@ func (qq *ListDirPartial) fileTableRowHTMXAttrs(
 	return widget.HTMXAttrs{
 		HxTarget: "#details",
 		HxSwap:   "outerHTML",
+		HxSync:   "#details:replace", // the last click wins
 		HxGet: route.BrowseFile(
 			ctx.TenantCtx().TenantID,
 			ctx.SpaceCtx().SpaceID,

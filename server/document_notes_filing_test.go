@@ -75,7 +75,7 @@ func TestDocumentNotesHTTPInboxRootFilingPreservesHistory(t *testing.T) {
 	}
 	// Submit the rendered destination unchanged, as a user filing directly to root does.
 	rr = request(h.actions.Inbox.MoveFileCmd.Endpoint(), url.Values{
-		"FileID": {doc.PublicID.String()}, "CurrentDirID": {destination}, "Filename": {doc.Name},
+		"FileID": {doc.PublicID.String()}, "CurrentDirID": {destination}, "Name": {doc.Name},
 	})
 	if rr.Code != http.StatusOK || !strings.Contains(rr.Header().Get("HX-Trigger"),
 		event.FileMoved.String()) {

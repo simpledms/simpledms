@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"slices"
 	"strings"
 	"testing"
@@ -30,6 +31,66 @@ func TestWebDAVPutWithUsedNameCreatesNumberedFile(t *testing.T) {
 		}
 	}
 	assertWebDAVInboxNames(t, harness, tenantx.ID, "scan (2).pdf", "scan (3).pdf", "scan.pdf")
+}
+
+func TestWebDAVNumbersKeepNamesValid(t *testing.T) {
+	longName := strings.Repeat("ä", 125)
+
+	for name, tc := range map[string]struct{ filename, want string }{
+		// Its name would exceed the 255 bytes of a file name, so it could not be filed.
+		"long name": {longName + ".pdf", strings.Repeat("ä", 123) + " (2).pdf"},
+		"dot file":  {".DS_Store", ".DS_Store (2)"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			harness, tenantx, spacex, username, secret := newWebDAVS3ProtocolFixture(t)
+			putURL := webDAVTestURL(tenantx, spacex, "/Inbox/"+url.PathEscape(tc.filename))
+			for _, content := range []string{"first", "second"} {
+				response := webDAVRequest(
+					t, harness, username, secret, "PUT", putURL, strings.NewReader(content), nil,
+				)
+				if response.Code != http.StatusCreated {
+					t.Fatalf("%s: expected created, got %d: %s", content, response.Code, response.Body)
+				}
+			}
+			want := []string{tc.filename, tc.want}
+			slices.Sort(want)
+			assertWebDAVInboxNames(t, harness, tenantx.ID, want...)
+		})
+	}
+}
+
+// Names that differ only in spaces cannot be told apart in a list.
+func TestWebDAVStoresNamesWithoutSurroundingSpaces(t *testing.T) {
+	harness, tenantx, spacex, username, secret := newWebDAVS3ProtocolFixture(t)
+	for _, filename := range []string{"scan.pdf", "scan.pdf ", " bill.pdf"} {
+		putURL := webDAVTestURL(tenantx, spacex, "/Inbox/"+url.PathEscape(filename))
+		put := webDAVRequest(
+			t, harness, username, secret, "PUT", putURL, strings.NewReader(filename), nil,
+		)
+		if put.Code != http.StatusCreated {
+			t.Fatalf("%q: expected created, got %d: %s", filename, put.Code, put.Body)
+		}
+	}
+	assertWebDAVInboxNames(t, harness, tenantx.ID, "bill.pdf", "scan (2).pdf", "scan.pdf")
+}
+
+// After a repeated name, the path belongs to the numbered file.
+func TestWebDAVMoveToOwnNameKeepsIt(t *testing.T) {
+	harness, tenantx, spacex, username, secret := newWebDAVS3ProtocolFixture(t)
+	putURL := webDAVTestURL(tenantx, spacex, "/Inbox/scan.pdf")
+	for _, content := range []string{"first scan", "second scan"} {
+		webDAVRequest(t, harness, username, secret, "PUT", putURL, strings.NewReader(content), nil)
+	}
+
+	move := webDAVRequest(
+		t, harness, username, secret, "MOVE", putURL, nil, func(req *http.Request) {
+			req.Header.Set("Destination", webDAVTestURL(tenantx, spacex, "/Inbox/scan%20(2).pdf"))
+		},
+	)
+	if move.Code != http.StatusCreated {
+		t.Fatalf("expected MOVE created, got %d: %s", move.Code, move.Body)
+	}
+	assertWebDAVInboxNames(t, harness, tenantx.ID, "scan (2).pdf", "scan.pdf")
 }
 
 // A client that didn't get the response of a finished upload sends the same file again.

@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 import {
 	confirmIdentity,
+	createSpaceAndSelect,
+	expandMenu,
 	goToSpaces,
 	goToUsers,
 	loginEmail,
@@ -65,10 +67,28 @@ test.describe("users and spaces management", () => {
 	test("requires name in create-space form", async ({ page }) => {
 		await goToSpaces(page);
 		await openCreateSpaceDialog(page);
+		await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
 		await page.getByRole("button", { name: "Create", exact: true }).click();
 
 		await expect(page.getByRole("heading", { name: "Create Space" })).toBeVisible();
 		await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
+	});
+
+	test("a long word in a Space name stays inside the card and the menu", async ({ page }) => {
+		const spaceName = "Rechnungswesenabteilungsunterlagen".repeat(5) + uniqueSuffix().replace(/\W/g, "");
+		await createSpaceAndSelect(page, spaceName);
+
+		const menu = page.getByRole("menu").filter({ visible: true });
+		await expandMenu(page.getByRole("button", { name: "Main menu", exact: true }).first());
+		await page.getByRole("button", { name: "Switch section", exact: true }).first().click();
+		await expect(menu).toBeVisible();
+		const menuBox = (await menu.boundingBox())!;
+		expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+
+		await page.goto(page.url().replace(/\/space\/.*/, "/spaces/"));
+		const heading = page.getByRole("heading", { name: spaceName, exact: true });
+		await expect(heading).toBeVisible();
+		expect(await heading.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
 	});
 
 	test("creates a space with selected document types", async ({ page }) => {

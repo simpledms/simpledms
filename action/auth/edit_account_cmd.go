@@ -69,6 +69,7 @@ func (qq *EditAccountCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, c
 	}
 	query.SaveX(ctx)
 
+	ctx.VisitorCtx().UseLanguage(data.Language.Tag())
 	rw.AddRenderables(widget.NewSnackbarf("Account updated."))
 	rw.Header().Set("HX-Trigger", event.AccountUpdated.String())
 	if accountx.Language != data.Language {

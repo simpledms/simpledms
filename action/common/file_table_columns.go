@@ -11,7 +11,6 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/tag"
 	"github.com/simpledms/simpledms/model/main/filelistpreference"
 	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 // FileTableColumns holds the columns of the file table view that the account selected and their
@@ -200,7 +199,7 @@ func (qq *FileTableColumns) withNarrowTexts(
 }
 
 func fileTableDate(ctx ctxx.Context, filex *enttenant.File) string {
-	return timex.NewDateTime(filex.CreatedAt).String(ctx.MainCtx().LanguageBCP47)
+	return ctx.VisitorCtx().FormatDateTime(filex.CreatedAt)
 }
 
 func fileTablePropertyColumns(

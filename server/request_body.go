@@ -11,17 +11,17 @@ import (
 )
 
 const (
-	maxPublicRequestBodyBytes = 1024 * 1024
-	publicRequestBodyTimeout  = 20 * time.Second
+	maxRequestBodyBytes = 1024 * 1024
+	requestBodyTimeout  = 20 * time.Second
 )
 
-func bufferPublicRequestBody(rw http.ResponseWriter, req *http.Request) bool {
+func bufferRequestBody(rw http.ResponseWriter, req *http.Request) bool {
 	if req.Body == nil || req.Body == http.NoBody {
 		return true
 	}
 
 	controller := http.NewResponseController(rw)
-	err := controller.SetReadDeadline(time.Now().Add(publicRequestBodyTimeout))
+	err := controller.SetReadDeadline(time.Now().Add(requestBodyTimeout))
 	if err == nil {
 		defer func() {
 			if err := controller.SetReadDeadline(time.Time{}); err != nil {
@@ -35,10 +35,10 @@ func bufferPublicRequestBody(rw http.ResponseWriter, req *http.Request) bool {
 		return false
 	}
 
-	req.Body = http.MaxBytesReader(rw, req.Body, maxPublicRequestBodyBytes)
+	req.Body = http.MaxBytesReader(rw, req.Body, maxRequestBodyBytes)
 	body, err := io.ReadAll(req.Body)
 	if err != nil {
-		log.Printf("public request body rejected: %T", err)
+		log.Printf("request body rejected: %T", err)
 		status := http.StatusBadRequest
 		var maxBytesErr *http.MaxBytesError
 		var networkErr net.Error

@@ -20,7 +20,8 @@ func TestFilePreviewUsesFilenameWhenMimeTypeIsMissing(t *testing.T) {
 	}
 
 	tmpl := template.Must(template.New("").Funcs(template.FuncMap{
-		"tr": func(_ any, text string) string { return text },
+		"tr":     func(_ any, text string) string { return text },
+		"render": func(_ any, _ any) string { return "" },
 	}).ParseFiles("file_preview.gohtml"))
 	var output bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&output, "FilePreview", preview); err != nil {

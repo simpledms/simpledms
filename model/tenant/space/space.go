@@ -8,6 +8,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/model/main/common/spacerole"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 type Space struct {
@@ -25,6 +26,10 @@ func NewSpace(space *enttenant.Space) *Space {
 func (qq *Space) Edit(
 	ctx ctxx.Context, name, description string, acceptsInboxTransfers bool,
 ) error {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return err
+	}
 	spacex, err := qq.Data.Update().
 		SetName(name).
 		SetDescription(description).

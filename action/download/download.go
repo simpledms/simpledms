@@ -58,12 +58,16 @@ func (qq *Download) Handler(
 			return err
 		}
 		storedFile := version.Edges.StoredFile
-		return commonaction.StreamDownload(qq.infra, ctx, rw, req, filex, storedfilemodel.NewStoredFile(storedFile))
+		return commonaction.StreamDownload(
+			qq.infra, ctx, rw, req, filex, storedFile.Filename, storedfilemodel.NewStoredFile(storedFile),
+		)
 	}
 
 	currentVersion, err := filex.CurrentVersion(ctx)
 	if err != nil {
 		return err
 	}
-	return commonaction.StreamDownload(qq.infra, ctx, rw, req, filex, currentVersion)
+	return commonaction.StreamDownload(
+		qq.infra, ctx, rw, req, filex, filex.Data.Name, currentVersion,
+	)
 }

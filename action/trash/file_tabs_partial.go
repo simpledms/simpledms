@@ -98,7 +98,8 @@ func (qq *FileTabsPartial) Widget(
 		activeTabContent = qq.actions.FileMetadataPartial.Widget(ctx, qq.actions.FileMetadataPartial.Data(fileID))
 	}
 
-	tabsID := autil.GenerateID("trashFileTabs")
+	// always the same, because every tab targets the bar that an earlier answer rendered
+	tabsID := "trashFileTabs"
 	return &widget.TabBar{
 		Widget: widget.Widget[widget.TabBar]{
 			ID: tabsID,

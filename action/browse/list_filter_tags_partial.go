@@ -1,6 +1,7 @@
 package browse
 
 import (
+	"fmt"
 	"maps"
 	"slices"
 
@@ -71,6 +72,7 @@ func (qq *ListFilterTagsPartial) Widget(
 	checkedTagIDs []int,
 ) renderable.Renderable {
 	tagsInScope := ctx.SpaceCtx().Space.QueryTags().
+		Where(tag.TypeNEQ(tagtype.Group)). // files cannot have groups
 		WithGroup().
 		Order(tag.ByName()).
 		Unique(true).
@@ -103,6 +105,9 @@ func (qq *ListFilterTagsPartial) Widget(
 
 		// TODO indicate if a composed tag, by color?
 		chip := &widget.FilterChip{
+			Widget: widget.Widget[widget.FilterChip]{
+				ID: fmt.Sprintf("tagFilter-%d", tagx.ID),
+			},
 			Label:       widget.Tu(tagx.Name),
 			LeadingIcon: icon,
 			IsChecked:   slices.Contains(checkedTagIDs, int(tagx.ID)), // TODO cast okay?
@@ -110,6 +115,7 @@ func (qq *ListFilterTagsPartial) Widget(
 				HxPost: qq.actions.ToggleTagFilterCmd.Endpoint(),
 				HxVals: util.JSON(qq.actions.ToggleTagFilterCmd.Data(currentDirID, tagx.ID)),
 				HxSwap: "none",
+				HxSync: qq.actions.FiltersDialog.HxSync(),
 			},
 		}
 

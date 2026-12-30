@@ -27,6 +27,7 @@ func TestFormDataNamesTheInvalidField(t *testing.T) {
 		"TagID=1&FirstName=Anna&Email=a@b.ch&SecretLength=12":         "Form validation failed.",
 		"ID=1&FirstName=Anna&Email=a@b.ch&SecretLength=12":            "Please select a tag.",
 		"ID=1&TagID=1&Email=a@b.ch&SecretLength=12":                   "«First name» is required.",
+		"ID=1&TagID=1&FirstName=+%C2%A0&Email=a@b.ch&SecretLength=12": "«First name» is required.",
 		"ID=1&TagID=1&FirstName=Johanna&Email=a@b.ch&SecretLength=12": "«First name» can have at most 5 characters.",
 		"ID=1&TagID=1&FirstName=Anna&Email=nobody&SecretLength=12":    "Please enter a valid email address.",
 		"ID=1&TagID=1&FirstName=Anna&Email=a@b.ch&SecretLength=1":     "«Secret length» must be at least 12.",

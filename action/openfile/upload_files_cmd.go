@@ -21,6 +21,7 @@ import (
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
+	"github.com/simpledms/simpledms/util/namex"
 	"github.com/simpledms/simpledms/util/uploadx"
 )
 
@@ -153,7 +154,7 @@ func (qq *UploadFilesCmd) processSharedFiles(rw httpx.ResponseWriter, req *httpx
 			return qq.infra.FileSystem().PrepareTemporaryAccountUpload(
 				ctx,
 				writeTx,
-				part.FileName(),
+				namex.Clean(uploadx.Filename(part)),
 				uploadToken,
 				qi,
 				expiresAt,

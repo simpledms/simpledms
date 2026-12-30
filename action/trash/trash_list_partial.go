@@ -155,6 +155,7 @@ func (qq *TrashListPartial) listItem(
 		HTMXAttrs: widget.HTMXAttrs{
 			HxTarget: "#details",
 			HxSwap:   "outerHTML",
+			HxSync:   "#details:replace", // the last click wins
 			HxGet: route.TrashFile(
 				ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.PublicID.String(),
 			),
@@ -164,7 +165,7 @@ func (qq *TrashListPartial) listItem(
 }
 
 func (qq *TrashListPartial) deletedText(ctx ctxx.Context, filex *enttenant.File) *widget.Text {
-	deletedAtDate := timex.NewDate(filex.DeletedAt)
+	deletedAtDate := timex.NewDate(filex.DeletedAt.In(ctx.VisitorCtx().Location))
 	deletedAt := deletedAtDate.String(ctx.MainCtx().LanguageBCP47)
 	if filex.Edges.Deleter == nil {
 		return widget.Tf("Deleted: %s", deletedAt)

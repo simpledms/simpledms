@@ -16,7 +16,6 @@ import (
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type WebDAVCredentialListPartial struct {
@@ -351,5 +350,5 @@ func webDAVCredentialTabID(label string) string {
 }
 
 func formatCredentialTime(ctx ctxx.Context, value time.Time) string {
-	return timex.NewDateTime(value).String(ctx.MainCtx().LanguageBCP47)
+	return ctx.VisitorCtx().FormatDateTime(value)
 }

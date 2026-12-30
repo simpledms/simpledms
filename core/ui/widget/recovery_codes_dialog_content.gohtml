@@ -42,16 +42,14 @@
 			}
 
 			function buildContextInfo() {
-				const lines = [
-					backupCodesTitle,
-					'',
-				];
+				const lines = [];
 
 				if (accountName && accountName.trim().length > 0) {
 					lines.push(accountLabel + ': ' + accountName.trim());
 				}
 
-				lines.push(generatedLabel + ': ' + new Date().toLocaleString());
+				const generatedAt = new Date().toLocaleString(document.documentElement.lang);
+				lines.push(generatedLabel + ': ' + generatedAt);
 				lines.push(keepSecureNotice);
 				lines.push(shownOnceNotice);
 
@@ -59,18 +57,10 @@
 			}
 
 			function buildExportText() {
-				const details = [];
-				if (accountName && accountName.trim().length > 0) {
-					details.push(accountLabel + ': ' + accountName.trim());
-				}
-				details.push(generatedLabel + ': ' + new Date().toLocaleString());
-				details.push(keepSecureNotice);
-				details.push(shownOnceNotice);
-
 				return [
 					backupCodesTitle,
 					'',
-					...details,
+					buildContextInfo(),
 					'',
 					codesHeading + ':',
 					'',

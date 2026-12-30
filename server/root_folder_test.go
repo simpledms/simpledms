@@ -50,7 +50,7 @@ func TestRootFolderCannotBeDeletedOrRenamed(t *testing.T) {
 		{
 			name:        "rename",
 			endpoint:    h.actions.Browse.RenameFileCmd.Endpoint(),
-			form:        url.Values{"FileID": {rootID}, "NewFilename": {"Renamed"}},
+			form:        url.Values{"FileID": {rootID}, "NewName": {"Renamed"}},
 			wantMessage: "The root folder cannot be renamed.",
 		},
 		{

@@ -264,6 +264,9 @@ test.describe("maintenance screen unlock", () => {
 			}
 		});
 
+		const otherTab = await page.context().newPage();
+		await otherTab.goto("/?unlock");
+
 		await input.fill(correctPassphrase);
 		await input.press("Enter");
 		await expect(input).toHaveValue("");
@@ -276,6 +279,13 @@ test.describe("maintenance screen unlock", () => {
 		expect(transientPolls).toBe(3);
 		expect(navigationBeforeReady).toBe(false);
 		expect(appRequestSeen).toBe(true);
+
+		// The running app has no command to unlock it.
+		await otherTab.getByLabel("Application passphrase").fill(correctPassphrase);
+		await otherTab.getByRole("button", { name: "Unlock app" }).click();
+		await expect(otherTab).toHaveURL(new URL("/", cleanedURL).href);
+		await expect(otherTab.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+		await otherTab.close();
 
 		const finalContent = await page.content();
 		for (const sentinel of sentinels) {

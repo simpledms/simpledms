@@ -101,8 +101,8 @@ func (qq *AddFilePropertyValueDialog) Form(
 		valueField = &widget.TextField{
 			Label:      widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:       "MoneyValue",
-			Type:       "number",
-			Step:       "0.01",
+			Type:       amountFieldType,
+			InputMode:  "decimal",
 			IsRequired: true,
 		}
 	case fieldtype.Date:

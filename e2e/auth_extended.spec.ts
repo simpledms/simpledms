@@ -28,6 +28,25 @@ for (const name of ["Sign in with SSO", "Forgot password?", "Use backup code"]) 
 	});
 }
 
+test("starts typing into the email field of the sign in form", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();
+});
+
+test("shows the title and the button of a dialog on a phone", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/");
+	await page.getByRole("link", { name: "Use backup code" }).click();
+	const dialog = page.getByRole("dialog");
+	const title = dialog.getByRole("heading", { name: "Sign in with backup code" });
+	await expect(title).toBeVisible();
+	const isCut = (element: Element) =>
+		element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight;
+	expect(await title.evaluate(isCut)).toBe(false);
+	const submit = await dialog.getByRole("button", { name: "Sign in", exact: true }).boundingBox();
+	expect(submit?.height).toBeLessThanOrEqual(40);
+});
+
 test.describe("authenticated extended", () => {
 	test.use({ storageState: "e2e/.auth/admin.json" });
 

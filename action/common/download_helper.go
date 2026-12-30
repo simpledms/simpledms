@@ -6,6 +6,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"strings"
 
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/ctxx"
@@ -16,27 +17,31 @@ import (
 	"github.com/simpledms/simpledms/util/mimetypex"
 )
 
+// encodingSampleSize is how much of a text is read to detect its encoding.
+const encodingSampleSize = 64 << 10
+
 func StreamDownload(
 	infra *common.Infra,
 	ctx ctxx.Context,
 	rw httpx.ResponseWriter,
 	req *httpx.Request,
 	filex *filemodel.File,
-	currentVersion *storedfilemodel.StoredFile,
+	filename string,
+	version *storedfilemodel.StoredFile,
 ) error {
 	if filex.Data.IsDirectory {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Folders cannot be downloaded.")
 	}
 
-	return StreamStoredFile(infra, ctx, rw, currentVersion, func(header http.Header) {
+	return StreamStoredFile(infra, ctx, rw, version, func(header http.Header) {
 		isInline := req.URL.Query().Get("inline") == "1"
 		if isInline {
 			header.Set("Content-Disposition", "inline")
 		} else {
-			header.Set("Content-Disposition", httpx.AttachmentDisposition(filex.Data.Name))
+			header.Set("Content-Disposition", httpx.AttachmentDisposition(filename))
 		}
 
-		mimeType := mimetypex.Resolve(currentVersion.Data.MimeType, currentVersion.Data.Filename)
+		mimeType := mimetypex.Resolve(version.Data.MimeType, version.Data.Filename)
 		header.Set("Content-Type", mimeType)
 		httpx.SetDownloadSecurityHeaders(header, mimeType, isInline)
 	})
@@ -64,8 +69,9 @@ func StreamStoredFile(
 	}()
 
 	// Opening succeeds even if the object is missing; only reading shows it.
-	content := bufio.NewReader(openedFile)
-	if _, err := content.Peek(1); err != nil && !errors.Is(err, io.EOF) {
+	content := bufio.NewReaderSize(openedFile, encodingSampleSize)
+	sample, err := content.Peek(encodingSampleSize)
+	if err != nil && !errors.Is(err, io.EOF) {
 		log.Println(err)
 		return e.NewHTTPErrorf(http.StatusInternalServerError, "Could not read file.")
 	}
@@ -81,6 +87,12 @@ func StreamStoredFile(
 	}
 
 	setHeaders(rw.Header())
+	// http.DetectContentType calls every text without a byte order mark UTF-8. Older Windows
+	// programs write Windows-1252.
+	mimeType, isText := strings.CutSuffix(rw.Header().Get("Content-Type"), "; charset=utf-8")
+	if isText && !isUTF8(sample, len(sample) == encodingSampleSize) {
+		rw.Header().Set("Content-Type", mimeType+"; charset=windows-1252")
+	}
 	rw.WriteHeader(http.StatusOK)
 	if _, err := io.Copy(rw, content); err != nil {
 		log.Println(err)

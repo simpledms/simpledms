@@ -52,7 +52,7 @@ func (qq *ListFilterPropertiesPartial) Handler(rw httpx.ResponseWriter, req *htt
 		return err
 	}
 
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	return qq.infra.Renderer().Render(
 		rw,
@@ -114,6 +114,9 @@ func (qq *ListFilterPropertiesPartial) Widget(
 		})
 
 		chips = append(chips, &widget.FilterChip{
+			Widget: widget.Widget[widget.FilterChip]{
+				ID: fmt.Sprintf("propertyFilterChip-%d", propertyx.ID),
+			},
 			Label:     widget.Tu(propertyx.Name),
 			IsChecked: isChecked,
 			HTMXAttrs: widget.HTMXAttrs{
@@ -121,6 +124,7 @@ func (qq *ListFilterPropertiesPartial) Widget(
 				HxVals:    util.JSON(qq.actions.TogglePropertyFilterCmd.Data(data.CurrentDirID, propertyx.ID)),
 				HxTrigger: "click",
 				HxSwap:    "none",
+				HxSync:    qq.actions.FiltersDialog.HxSync(),
 			},
 		})
 
@@ -222,6 +226,7 @@ func (qq *ListFilterPropertiesPartial) renderTextFilter(propertyx *enttenant.Pro
 			HxPost:    qq.actions.UpdatePropertyFilterCmd.Endpoint(),
 			HxVals:    util.JSON(qq.actions.UpdatePropertyFilterCmd.Data(currentDirID, propertyx.ID)),
 			HxSwap:    "none",
+			HxSync:    qq.actions.FiltersDialog.HxSync(),
 			HxInclude: fmt.Sprintf("#%s input", containerID),
 			HxTrigger: trigger,
 		}
@@ -260,10 +265,9 @@ func (qq *ListFilterPropertiesPartial) renderTextFilter(propertyx *enttenant.Pro
 		Widget: widget.Widget[widget.TextField]{
 			ID: containerID + "-value",
 		},
-		// `change` more reliable in modal, triggers also on modal close, input doesn't trigger
-		// if modal gets closed before delay; input necessary for use as sidebar when change
-		// should get applied directly
-		HTMXAttrs:    attrsFn("change, input delay:1000ms"),
+		// see fieldByProperty for saveNow, which also triggers when the modal gets closed before the
+		// delay
+		HTMXAttrs:    attrsFn("input delay:1000ms, saveNow"),
 		Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 		Name:         "Value",
 		Type:         "text",
@@ -279,7 +283,7 @@ func (qq *ListFilterPropertiesPartial) renderTextFilter(propertyx *enttenant.Pro
 			field,
 			&widget.Container{
 				Gap:   true,
-				Child: operators,
+				Child: qq.withStableIDs(containerID, operators),
 			},
 		},
 	}
@@ -297,6 +301,7 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 			HxPost:    qq.actions.UpdatePropertyFilterCmd.Endpoint(),
 			HxVals:    util.JSON(qq.actions.UpdatePropertyFilterCmd.Data(currentDirID, propertyx.ID)),
 			HxSwap:    "none",
+			HxSync:    qq.actions.FiltersDialog.HxSync(),
 			HxInclude: fmt.Sprintf("#%s input", containerID),
 			HxTrigger: trigger,
 		}
@@ -306,14 +311,15 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 
 	fieldType := ""
 	fieldStep := ""
+	inputMode := ""
 
 	switch propertyx.Type {
 	case fieldtype.Number:
 		fieldType = "number"
 		fieldStep = "1"
 	case fieldtype.Money:
-		fieldType = "number"
-		fieldStep = "0.01"
+		fieldType = amountFieldType
+		inputMode = "decimal"
 	case fieldtype.Date:
 		fieldType = "date"
 	default:
@@ -332,6 +338,7 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 			}
 		}
 		field = &widget.Row{
+			Wrap: true,
 			Children: []widget.IWidget{
 				&widget.TextField{
 					Widget: widget.Widget[widget.TextField]{
@@ -360,11 +367,12 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 			Widget: widget.Widget[widget.TextField]{
 				ID: containerID + "-value",
 			},
-			HTMXAttrs:    attrsFn("change, input delay:1000ms"),
+			HTMXAttrs:    attrsFn("input delay:1000ms, saveNow"),
 			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "Value",
 			Type:         fieldType,
 			Step:         fieldStep,
+			InputMode:    inputMode,
 			DefaultValue: value.Value,
 		}
 	}
@@ -378,13 +386,25 @@ func (qq *ListFilterPropertiesPartial) renderNumberMoneyDateFilter(propertyx *en
 			field,
 			&widget.Container{
 				Gap:   true,
-				Child: operators,
+				Child: qq.withStableIDs(containerID, operators),
 			},
 		},
 	}
 }
 
-func (qq *ListFilterPropertiesPartial) operatorRadioGroup(value PropertyFilterValue, attrsFn func(string) widget.HTMXAttrs, isDate bool) widget.IWidget {
+// withStableIDs lets the options of a field survive the reload of the filters, see
+// FiltersDialog.HxSync.
+func (qq *ListFilterPropertiesPartial) withStableIDs(
+	containerID string,
+	options []*widget.FilterChip,
+) []*widget.FilterChip {
+	for _, option := range options {
+		option.ID = containerID + "-" + option.Name + "-" + option.Value
+	}
+	return options
+}
+
+func (qq *ListFilterPropertiesPartial) operatorRadioGroup(value PropertyFilterValue, attrsFn func(string) widget.HTMXAttrs, isDate bool) []*widget.FilterChip {
 	greaterLabel, lessLabel := widget.T("Greater than"), widget.T("Less than")
 	if isDate {
 		greaterLabel, lessLabel = widget.T("After"), widget.T("Before")
@@ -442,6 +462,7 @@ func (qq *ListFilterPropertiesPartial) renderCheckboxFilter(propertyx *enttenant
 			HxPost:    qq.actions.UpdatePropertyFilterCmd.Endpoint(),
 			HxVals:    util.JSON(qq.actions.UpdatePropertyFilterCmd.Data(currentDirID, propertyx.ID)),
 			HxSwap:    "none",
+			HxSync:    qq.actions.FiltersDialog.HxSync(),
 			HxInclude: fmt.Sprintf("#%s input", containerID),
 			HxTrigger: trigger,
 		}
@@ -488,7 +509,7 @@ func (qq *ListFilterPropertiesPartial) renderCheckboxFilter(propertyx *enttenant
 			// field,
 			&widget.Container{
 				Gap:   true,
-				Child: operators,
+				Child: qq.withStableIDs(containerID, operators),
 			},
 		},
 	}

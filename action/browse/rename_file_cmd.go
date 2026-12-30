@@ -41,13 +41,14 @@ func NewRenameFileCmd(infra *common.Infra, actions *Actions) *RenameFileCmd {
 
 func (qq *RenameFileCmd) Data(fileID, newFilename string) *RenameFileCmdData {
 	return &RenameFileCmdData{
-		FileID:      fileID,
-		NewFilename: newFilename,
+		FileID:  fileID,
+		NewName: newFilename,
 	}
 }
 
 func (qq *RenameFileCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	data, err := autil.FormData[RenameFileCmdData](rw, req, ctx)
+	// The current name may be one that is no longer accepted.
+	data, err := autil.FormDataX[RenameFileCmdData](rw, req, ctx, true)
 	if err != nil {
 		return err
 	}
@@ -78,7 +79,7 @@ func (qq *RenameFileCmd) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 			&widget.Container{
 				Child: []widget.IWidget{
 					widget.NewLabel(widget.LabelTypeMd, widget.T("Current name")),
-					widget.NewBody(widget.BodyTypeSm, widget.Tu(data.NewFilename)),
+					widget.NewBody(widget.BodyTypeSm, widget.Tu(data.NewName)),
 				},
 			},
 			form,
@@ -109,7 +110,7 @@ func (qq *RenameFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 	if err != nil {
 		return err
 	}
-	filex, err = qq.infra.FileSystem().Rename(ctx, filex, data.NewFilename)
+	filex, err = qq.infra.FileSystem().Rename(ctx, filex, data.NewName)
 	if err != nil {
 		log.Println(err)
 		return err

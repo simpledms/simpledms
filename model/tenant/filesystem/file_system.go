@@ -14,6 +14,7 @@ import (
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/filenamex"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 // Deprecated: use S3FileSystem instead
@@ -48,6 +49,8 @@ func (qq *FileSystem) MakeDirAllIfNotExists(ctx ctxx.Context, currentParentDir *
 	pathElems := strings.Split(pathToCreate, string(filepath.Separator))
 
 	for _, pathElem := range pathElems {
+		// MakeDir stores the name like this
+		pathElem = namex.Clean(pathElem)
 		if pathElem == "" || pathElem == "." {
 			continue
 		}
@@ -91,10 +94,11 @@ func (qq *FileSystem) MakeDir(ctx ctxx.Context, parentDirID string, newDirName s
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Folder mode is not enabled.")
 	}
 
+	newDirName = namex.Clean(newDirName)
 	if newDirName == "." || filepath.Clean(newDirName) != newDirName ||
 		!filenamex.IsAllowed(newDirName) {
 		log.Println("filename is not allowed", newDirName)
-		return nil, NewFilenameError()
+		return nil, NewFilenameError(newDirName)
 	}
 
 	parentDir, err := ctx.TenantCtx().TTx.File.Query().Where(
@@ -152,9 +156,16 @@ func (qq *FileSystem) Move(
 	if !destDir.Data.IsDirectory {
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Destination is not a folder.")
 	}
-	if newFilename != "" && (newFilename == "." ||
-		filepath.Clean(newFilename) != newFilename || !filenamex.IsAllowed(newFilename)) {
-		return nil, NewFilenameError()
+	if newFilename != "" {
+		var err error
+		newFilename, err = namex.Normalize(newFilename)
+		if err != nil {
+			return nil, err
+		}
+		if newFilename == "." || filepath.Clean(newFilename) != newFilename ||
+			!filenamex.IsAllowed(newFilename) {
+			return nil, NewFilenameError(newFilename)
+		}
 	}
 	if filex.Data.ID == destDir.Data.ID {
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Cannot move a folder into itself.")
@@ -220,12 +231,13 @@ func (qq *FileSystem) Rename(ctx ctxx.Context, filex *filemodel.File, newFilenam
 	if filex.Data.IsRootDir {
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "The root folder cannot be renamed.")
 	}
-	if newFilename == "" {
-		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Please enter a name.")
+	newFilename, err := namex.Normalize(newFilename)
+	if err != nil {
+		return nil, err
 	}
 	if newFilename == "." || filepath.Clean(newFilename) != newFilename ||
 		!filenamex.IsAllowed(newFilename) {
-		return nil, NewFilenameError()
+		return nil, NewFilenameError(newFilename)
 	}
 	if filex.Data.Name == newFilename {
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "The name has not changed.")

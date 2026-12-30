@@ -44,7 +44,7 @@ func (qq *FileTypeFilterPartial) Handler(
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 	content, err := qq.Widget(ctx, data.CurrentDirID, state)
 	if err != nil {
 		return err
@@ -76,7 +76,6 @@ func (qq *FileTypeFilterPartial) Widget(
 		}
 		children = append(children, &widget.FilterChip{
 			Widget: widget.Widget[widget.FilterChip]{
-				// Stable nodes keep queued changes alive across panel morphs.
 				ID: qq.ID() + "-" + base64.RawURLEncoding.EncodeToString([]byte(extension)),
 			},
 			Type:      widget.FilterChipTypeCheckbox,
@@ -89,8 +88,7 @@ func (qq *FileTypeFilterPartial) Widget(
 				HxVals:    util.JSON(qq.actions.ToggleFileTypeFilterCmd.Data(currentDirID, extension)),
 				HxTrigger: "change",
 				HxSwap:    "none",
-				// The app disables HTMX inheritance; chips must opt into the panel's queue.
-				HxSync: "#" + qq.ID() + ":queue all",
+				HxSync:    qq.actions.FiltersDialog.HxSync(),
 			},
 		})
 	}

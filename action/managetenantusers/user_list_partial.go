@@ -1,19 +1,22 @@
 package managetenantusers
 
 import (
+	"cmp"
 	"log"
+	"slices"
 
 	autil "github.com/simpledms/simpledms/action/util"
 	"github.com/simpledms/simpledms/common"
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
-	"github.com/simpledms/simpledms/db/enttenant/user"
+	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	"github.com/simpledms/simpledms/model/main/sso"
 	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/util/actionx"
+	"github.com/simpledms/simpledms/util/collatex"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -49,7 +52,11 @@ func (qq *UserListPartial) Widget(ctx ctxx.Context, state *UserListPartialState)
 	var listItems []*widget.ListItem
 
 	// TODO filtered by tenant?
-	users := ctx.TenantCtx().TTx.User.Query().Order(user.ByLastName(), user.ByFirstName()).AllX(ctx)
+	users := ctx.TenantCtx().TTx.User.Query().AllX(ctx)
+	compare := collatex.NewCompare(ctx.MainCtx().LanguageBCP47)
+	slices.SortStableFunc(users, func(a, b *enttenant.User) int {
+		return cmp.Or(compare(a.LastName, b.LastName), compare(a.FirstName, b.FirstName))
+	})
 
 	accountIDs := make([]int64, 0, len(users))
 	for _, userx := range users {

@@ -10,6 +10,7 @@ type TextField struct {
 	Label        *Text
 	Name         string
 	Type         string
+	InputMode    string // the keyboard on phones, such as "decimal"
 	Step         string
 	Min          string
 	Max          string

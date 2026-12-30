@@ -23,10 +23,11 @@ func NewEntTenantUserRepository() *EntTenantUserRepository {
 	return &EntTenantUserRepository{}
 }
 
+// AccountExistsByEmail includes accounts of other organizations, which the privacy policy hides.
 func (qq *EntTenantUserRepository) AccountExistsByEmail(ctx ctxx.Context, email string) (bool, error) {
 	return ctx.TenantCtx().MainTx.Account.Query().
 		Where(account.EmailEQ(entx.NewCIText(email))).
-		Exist(ctx)
+		Exist(privacy.DecisionContext(ctx, privacy.Allow))
 }
 
 // HasEverHadUser reports whether a user has or had one of the emails. It includes users that were

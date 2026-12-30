@@ -375,6 +375,16 @@ func TestSSOSessionCheckReturnsToTheSamePage(t *testing.T) {
 	requireSSOStatus(t, browser.get(path), http.StatusOK)
 }
 
+// Without the page to return to, the check of an owner would become a test of the connection.
+func TestSSOSessionCheckOfLongURLReturnsToThePageWithoutQuery(t *testing.T) {
+	organization, browser := newSSOCheckTest(t)
+	browser.setCheckDueSince(time.Second)
+	location := browser.get(route.Account() + "?q=" + strings.Repeat("a", 1500)).Header().Get("Location")
+	if want := route.SSOSessionCheck(organization.id, route.Account()); location != want {
+		t.Fatalf("expected the session check %q, got %q", want, location)
+	}
+}
+
 // Together with the first check after 45 minutes, a disabled user keeps access for an hour.
 func TestDisabledProviderUserLosesAccess(t *testing.T) {
 	organization, browser := newSSOCheckTest(t)
@@ -395,6 +405,9 @@ func TestDisabledProviderUserLosesAccess(t *testing.T) {
 
 	browser.setCheckDueSince(15 * time.Minute)
 	requireSSOStatus(t, command(), http.StatusUnauthorized)
+	// The upload would look finished if the page only reloaded.
+	upload := browser.post(actions.Browse.UploadFileCmd.Endpoint(), route.Dashboard(), nil)
+	requireSSOStatus(t, upload, http.StatusUnauthorized)
 	rr := browser.post(query, route.Account(), nil)
 	want := route.SSOSessionCheck(organization.id, route.Account())
 	if got := rr.Header().Get("HX-Redirect"); got != want || rr.Body.Len() != 0 {
@@ -1377,9 +1390,6 @@ func TestRequiredSSOBlocksOtherSignInMethodsExceptForOwners(t *testing.T) {
 	_, response = backupCodeSignIn("owner@example.com")
 	requireSSOStatus(t, response, http.StatusOK)
 
-	// Passwords, also of owners, no longer work. Passkey accounts cannot use them anyway.
-	harness.mainDB.ReadWriteConn.Account.Update().SetPasskeyLoginEnabled(false).ExecX(ctx)
-	organization.nilableOwnerDevice = nil
 	passwordSignIn := func(email string) (*ssoTestBrowser, *httptest.ResponseRecorder) {
 		browser := newSSOTestBrowser(t, harness)
 		return browser, browser.post("/-/auth/sign-in-cmd", "/", url.Values{
@@ -1387,6 +1397,20 @@ func TestRequiredSSOBlocksOtherSignInMethodsExceptForOwners(t *testing.T) {
 			"Password": {"supersecret"},
 		})
 	}
+	// Only owners are sent to their passkey, because nobody else can use one.
+	for email, hint := range map[string]string{
+		"owner@example.com": "Passkey sign-in is required for this account.",
+		"user@example.com":  "Please sign in with SSO.",
+	} {
+		_, response := passwordSignIn(email)
+		if !strings.Contains(response.Body.String(), hint) {
+			t.Errorf("%s does not get the hint %q: %s", email, hint, response.Body)
+		}
+	}
+
+	// Passwords, also of owners, no longer work. Passkey accounts cannot use them anyway.
+	harness.mainDB.ReadWriteConn.Account.Update().SetPasskeyLoginEnabled(false).ExecX(ctx)
+	organization.nilableOwnerDevice = nil
 	for _, email := range []string{"owner@example.com", "user@example.com"} {
 		browser, response := passwordSignIn(email)
 		requireSSOStatus(t, response, http.StatusForbidden)

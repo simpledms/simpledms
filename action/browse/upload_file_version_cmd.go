@@ -16,6 +16,7 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
+	"github.com/simpledms/simpledms/util/namex"
 	"github.com/simpledms/simpledms/util/uploadx"
 )
 
@@ -74,7 +75,7 @@ func (qq *UploadFileVersionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Requ
 		}
 	}()
 
-	filename := filepath.Clean(uploadedFile.Filename)
+	filename := filepath.Clean(namex.Clean(uploadedFile.Filename))
 
 	prepared, fileName, err := qq.prepareUpload(ctx, data.FileID, filename)
 	if err != nil {

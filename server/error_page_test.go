@@ -1,18 +1,48 @@
 package server
 
 import (
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
 	"github.com/simpledms/simpledms/ctxx"
+	"github.com/simpledms/simpledms/ui/uix/route"
+	"github.com/simpledms/simpledms/util"
 	"github.com/simpledms/simpledms/util/cookiex"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
-// A browser that opens a link directly has no page that could show a snackbar.
+func TestLinkOfDeletedFolderIsNotFoundWithoutPanic(t *testing.T) {
+	h := newActionTestHarness(t)
+	h.router.RegisterPage(route.BrowseRoute(true), h.actions.Browse.BrowsePage.Handler)
+	fixture := newMCPFixtureWithWrites(t, h, "deleted-folder")
+	var output strings.Builder
+	previous := log.Writer()
+	log.SetOutput(&output)
+	defer log.SetOutput(previous)
+
+	req := httptest.NewRequest(
+		http.MethodGet,
+		route.Browse(fixture.tenant.PublicID.String(), fixture.spaceID, util.NewPublicID()),
+		nil,
+	)
+	req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: fixture.session})
+	rr := httptest.NewRecorder()
+	h.router.ServeHTTP(rr, req)
+
+	if rr.Code != http.StatusNotFound {
+		t.Errorf("status = %d, want 404", rr.Code)
+	}
+	if strings.Contains(output.String(), "recovered panic") {
+		t.Error("the request panicked")
+	}
+}
+
+// A browser that opens a link directly has no page that could show a snackbar. The same applies
+// if another app shares files, which the browser sends as a form.
 func TestFailedPageVisitShowsErrorPage(t *testing.T) {
 	h := newActionTestHarness(t)
 	fixture := newMCPFixtureWithWrites(t, h, "error-page")
@@ -20,16 +50,21 @@ func TestFailedPageVisitShowsErrorPage(t *testing.T) {
 		return e.NewHTTPErrorf(http.StatusNotFound, "File not found.")
 	}
 
-	for name, wrapped := range map[string]http.HandlerFunc{
-		"tx":        h.router.wrapTx(handler, true),
-		"manual tx": h.router.wrapManualTx(handler),
+	for name, tc := range map[string]struct {
+		wrapped http.HandlerFunc
+		method  string
+	}{
+		"tx":        {h.router.wrapTx(handler, true), http.MethodGet},
+		"manual tx": {h.router.wrapManualTx(handler), http.MethodGet},
+		"share":     {h.router.wrapManualTx(handler), http.MethodPost},
 	} {
 		t.Run(name, func(t *testing.T) {
-			req := httptest.NewRequest(http.MethodGet, "/error-page-test", nil)
+			req := httptest.NewRequest(tc.method, "/error-page-test", nil)
 			req.Header.Set("Accept", "text/html,application/xhtml+xml,*/*;q=0.8")
+			req.Header.Set("Sec-Fetch-Dest", "document")
 			req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: fixture.session})
 			rr := httptest.NewRecorder()
-			wrapped(rr, req)
+			tc.wrapped(rr, req)
 
 			body := rr.Body.String()
 			if rr.Code != http.StatusNotFound {
@@ -43,7 +78,7 @@ func TestFailedPageVisitShowsErrorPage(t *testing.T) {
 					t.Errorf("error page does not contain %q", want)
 				}
 			}
-			if strings.Contains(body, "hx-swap-oob=\"beforeend:dialog") {
+			if strings.Contains(body, "hx-swap-oob=") {
 				t.Error("error page repeats the message in a snackbar")
 			}
 		})

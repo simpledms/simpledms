@@ -40,7 +40,7 @@ func (qq *FiltersDialog) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 	if req.Header.Get("HX-Target") == qq.resetButtonID() {
 		return qq.infra.Renderer().Render(rw, ctx, qq.resetButton(state, data.CurrentDirID))
 	}
@@ -95,6 +95,7 @@ func (qq *FiltersDialog) resetButton(
 				HxPost: qq.actions.ResetFiltersCmd.Endpoint(),
 				HxVals: util.JSON(qq.actions.ResetFiltersCmd.Data(currentDirID)),
 				HxSwap: "none",
+				HxSync: qq.HxSync(),
 			},
 		}
 	}
@@ -121,6 +122,13 @@ func (qq *FiltersDialog) resetButton(
 
 func (qq *FiltersDialog) ID() string {
 	return "filtersDialog"
+}
+
+// HxSync queues the commands of all filters. Each one changes the filter state in the current URL,
+// so parallel ones would overwrite each other. A queued command is only sent if its element still
+// exists, so the elements need stable IDs to survive the reload of the filters.
+func (qq *FiltersDialog) HxSync() string {
+	return "#" + qq.ID() + ":queue all"
 }
 
 func (qq *FiltersDialog) resetButtonID() string {

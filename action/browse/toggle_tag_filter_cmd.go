@@ -47,7 +47,7 @@ func (qq *ToggleTagFilterCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reques
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	if slices.Contains(state.CheckedTagIDs, int(data.TagID)) {
 		state.CheckedTagIDs = slices.DeleteFunc(state.CheckedTagIDs, func(id int) bool {

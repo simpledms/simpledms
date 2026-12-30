@@ -215,6 +215,10 @@ func (qq *FileAttributesPartial) documentTypeBadge(
 		if filex.Data.DocumentTypeID == documentType.ID {
 			trailingIcon = "close"
 		}
+		data := qq.actions.SelectDocumentTypePartial.Data(data.FileID, documentType.ID)
+		if filex.Data.DocumentTypeID == documentType.ID {
+			data.DocumentTypeID = 0
+		}
 		// TODO make it a InputChip instead of adding a `close` TrailingIcon?
 		//		or at least make Icon and IconButton?
 		documentTypeChips = append(documentTypeChips, &widget.FilterChip{
@@ -224,7 +228,7 @@ func (qq *FileAttributesPartial) documentTypeBadge(
 			TrailingIcon: trailingIcon,
 			HTMXAttrs: widget.HTMXAttrs{
 				HxPost: qq.actions.SelectDocumentTypePartial.Endpoint(),
-				HxVals: util.JSON(qq.actions.SelectDocumentTypePartial.Data(data.FileID, documentType.ID)),
+				HxVals: util.JSON(data),
 				HxSwap: "none",
 			},
 		})
@@ -405,15 +409,24 @@ func (qq *FileAttributesPartial) tagBadge(
 	if tagx.Type == tagtype.Super {
 		icon = "label_important"
 	}
+	isAssigned := tagAssignmentsMap[tagx.ID]
+	fileID := filex.Data.PublicID.String()
+	assignedTags := qq.actions.Tagging.AssignedTags
+	endpoint := assignedTags.AssignTagCmd.Endpoint()
+	hxVals := util.JSON(assignedTags.AssignTagCmd.Data(fileID, tagx.ID))
+	if isAssigned {
+		endpoint = assignedTags.UnassignTagCmd.Endpoint()
+		hxVals = util.JSON(assignedTags.UnassignTagCmd.Data(fileID, tagx.ID))
+	}
 	chips = append(chips, &widget.FilterChip{
 		Label:        widget.Tu(tagx.Name),
 		LeadingIcon:  icon,
 		Value:        fmt.Sprintf("%d", tagx.ID),
-		IsChecked:    tagAssignmentsMap[tagx.ID],
+		IsChecked:    isAssigned,
 		IsSuggestion: isSuggested,
 		HTMXAttrs: widget.HTMXAttrs{
-			HxPost: qq.actions.Tagging.ToggleFileTagCmd.Endpoint(),
-			HxVals: util.JSON(qq.actions.Tagging.ToggleFileTagCmd.Data(filex.Data.ID, tagx.ID)),
+			HxPost: endpoint,
+			HxVals: hxVals,
 			HxSwap: "none",
 		},
 	})

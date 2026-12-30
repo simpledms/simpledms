@@ -12,6 +12,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/file"
 	"github.com/simpledms/simpledms/db/entx"
 	filemodel "github.com/simpledms/simpledms/model/tenant/file"
+	filingmodel "github.com/simpledms/simpledms/model/tenant/filing"
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
@@ -55,10 +56,24 @@ func (qq *MoveFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx 
 	fileWithParentx := ctx.TenantCtx().TTx.File.Query().WithParent().Where(file.PublicID(entx.NewCIText(data.FileID))).OnlyX(ctx)
 	fileWithParent := filemodel.NewFile(fileWithParentx)
 
-	fileWithParent, err = qq.infra.FileSystem().Move(ctx, destDir, fileWithParent, data.Filename, data.NewFolderName)
-	if err != nil {
-		log.Println(err)
-		return err
+	if fileWithParentx.IsInInbox {
+		// Links can open an Inbox file here, but folders only show filed documents.
+		filedx, err := filingmodel.NewFilingService(qq.infra.FileSystem()).FileInboxDocument(
+			ctx, data.FileID, data.CurrentDirID, data.Name, data.NewFolderName,
+		)
+		if err != nil {
+			log.Println(err)
+			return err
+		}
+		fileWithParent = filemodel.NewFile(filedx)
+	} else {
+		fileWithParent, err = qq.infra.FileSystem().Move(
+			ctx, destDir, fileWithParent, data.Name, data.NewFolderName,
+		)
+		if err != nil {
+			log.Println(err)
+			return err
+		}
 	}
 
 	parent, err := fileWithParent.Parent(ctx)

@@ -1,6 +1,7 @@
 package spaces
 
 import (
+	"slices"
 	"strings"
 
 	autil "github.com/simpledms/simpledms/action/util"
@@ -15,6 +16,7 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/event"
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
+	"github.com/simpledms/simpledms/util/collatex"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -56,7 +58,9 @@ func (qq *SpaceCardsPartial) Widget(ctx ctxx.Context, state *SpaceCardsPartialSt
 	if searchQuery != "" {
 		query = query.Where(space.NameContainsFold(searchQuery))
 	}
-	spaces := query.Order(space.ByName()).AllX(ctx)
+	spaces := query.AllX(ctx)
+	compareNames := collatex.NewCompare(ctx.MainCtx().LanguageBCP47)
+	slices.SortFunc(spaces, func(a, b *enttenant.Space) int { return compareNames(a.Name, b.Name) })
 
 	var cards []*widget.Card
 	for _, spacex := range spaces {

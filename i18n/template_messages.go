@@ -46,4 +46,8 @@ func templateMessagesGotextHelper() {
 	pp.Sprintf("Trial")
 	pp.Sprintf("Pro")
 	pp.Sprintf("Unlimited [plan]")
+	pp.Sprintf(
+		"This PDF cannot be displayed. It may be damaged or need a password. " +
+			"Download the file to open it.",
+	)
 }

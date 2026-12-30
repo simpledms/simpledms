@@ -5,6 +5,9 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode/utf8"
+
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 // https://en.wikipedia.org/wiki/Filename
@@ -38,6 +41,20 @@ var (
 	}
 )
 
+// MaxLengthInBytes is the limit of common UNIX file systems.
+const MaxLengthInBytes = 255
+
+// IsTooLong reports whether the name exceeds the limit of common file systems, which count bytes.
+func IsTooLong(filename string) bool {
+	return len(filename) > MaxLengthInBytes
+}
+
+// IsReserved reports whether Windows uses the name itself.
+func IsReserved(filename string) bool {
+	return slices.Contains(windowsAndDOSReservedNames, strings.ToUpper(filename)) ||
+		slices.Contains(ntfsReservedNamesInRoot, strings.ToLower(filename))
+}
+
 // supported file systems are: VFAT, exFAT, NTFS, common UNIX systems
 // there are some names reserved in NTFS root directory, like $AttrDef,
 // but they are not checked currently
@@ -51,7 +68,7 @@ var (
 //
 // TODO UX: return error message?
 func IsAllowed(filename string) bool {
-	if !filepath.IsLocal(filename) {
+	if !filepath.IsLocal(filename) || !utf8.ValidString(filename) {
 		return false
 	}
 	if asciiControlChars.MatchString(filename) {
@@ -66,16 +83,10 @@ func IsAllowed(filename string) bool {
 	if unicodeWhitespaceBeginOrEnd.MatchString(filename) {
 		return false
 	}
-	if slices.Contains(windowsAndDOSReservedNames, strings.ToUpper(filename)) {
+	if IsReserved(filename) || IsTooLong(filename) {
 		return false
 	}
-	if slices.Contains(ntfsReservedNamesInRoot, strings.ToLower(filename)) {
-		return false
-	}
-	if len(filename) > 255 {
-		return false
-	}
-	if len(filename) < 1 {
+	if namex.Clean(filename) == "" {
 		return false
 	}
 	if dir, _ := filepath.Split(filename); dir != "" {

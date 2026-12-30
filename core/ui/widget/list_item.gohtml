@@ -77,7 +77,7 @@
 		<div
 				class="js-focus-surface @container/list-item rounded-[inherit] state-layer-on-surface
 					min-h-14 flex gap-x-4 flex-row items-center
-					{{ if .HasSupportingText }}h-[4.5rem]{{ end }}
+					{{ if and .HasSupportingText (not .SupportingText.Wrap) }}h-[4.5rem]{{ end }}
 					{{ if .HTMXAttrs.IsLink }}cursor-pointer{{ else if .ContextMenu }}cursor-context-menu{{ end }}"
 				{{ template "listItemTarget" . }}
 		>
@@ -102,7 +102,9 @@
                         {{ if .HTMXAttrs.IsPageLink }}
 					</a>
                     {{ end }}
-					<div class="body-sm text-left whitespace-nowrap overflow-hidden text-ellipsis max-w-full
+					<div class="body-sm text-left max-w-full
+						{{ if and .SupportingText .SupportingText.Wrap }}wrap-anywhere
+						{{- else }}whitespace-nowrap overflow-hidden text-ellipsis{{ end }}
 						{{ if .IsSelected }}text-on-secondary-container{{ else }}text-on-surface-variant{{ end }}">
                         {{ render .GetContext .SupportingText }}
 					</div>

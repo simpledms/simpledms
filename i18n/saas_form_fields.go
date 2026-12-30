@@ -134,7 +134,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("Sort organizations")
 	pp.Sprintf("Space «%s»", name)
 	pp.Sprintf("Spaces: %s", textPart)
-	pp.Sprintf("Storage available: %s", size)
+	pp.Sprintf("Storage quota: %s", size)
 	pp.Sprintf("Storage used: %s", size)
 	pp.Sprintf("Stored file %s", id)
 	pp.Sprintf("Stored file not found.")

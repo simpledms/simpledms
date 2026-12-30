@@ -50,6 +50,11 @@
 
 		document.addEventListener("closeAllSnackbars", closeSnackbar);
 
+		var initialTarget = snackbarTarget();
+		if (snackbarRoot.parentElement !== initialTarget) {
+			initialTarget.appendChild(snackbarRoot);
+		}
+
 		if (snackbar) {
 			snackbar.addEventListener("click", closeSnackbar);
 			if (typeof snackbar.showPopover === "function" && !snackbar.matches(":popover-open")) {
@@ -126,13 +131,25 @@
 		);
 	};
 
-	// A redirect or refresh replaces the page before the snackbar of the response can be shown,
-	// so the next page shows it instead.
+	// The error of an earlier attempt would look like the result of the one that succeeded.
+	document.addEventListener("htmx:beforeOnLoad", function(event) {
+		var triggeringEvent = event.detail.requestConfig.triggeringEvent;
+		if (event.detail.xhr.status >= 400 || !triggeringEvent || triggeringEvent.type !== "submit") {
+			return;
+		}
+		document.querySelectorAll(".js-snackbar[role=alert]").forEach(function(snackbar) {
+			snackbar.click();
+		});
+	});
+
+	// These headers replace the page before the snackbar of the response can be shown, so the next
+	// page shows it instead.
+	var navigationHeaders = ["HX-Redirect", "HX-Refresh", "HX-Location"];
 	var pendingSnackbarKey = "simpledms:pending-snackbar";
 
 	document.addEventListener("htmx:beforeOnLoad", function(event) {
 		var xhr = event.detail.xhr;
-		if (!xhr.getResponseHeader("HX-Redirect") && !xhr.getResponseHeader("HX-Refresh")) {
+		if (!navigationHeaders.some(function(name) { return xhr.getResponseHeader(name); })) {
 			return;
 		}
 		var snackbar = new DOMParser()
@@ -152,7 +169,7 @@
 		}
 	});
 
-	document.addEventListener("DOMContentLoaded", function() {
+	function showPendingSnackbar() {
 		try {
 			var pending = JSON.parse(sessionStorage.getItem(pendingSnackbarKey) || "null");
 			sessionStorage.removeItem(pendingSnackbarKey);
@@ -162,7 +179,21 @@
 		} catch (err) {
 			console.warn("could not show the message of the previous page", err);
 		}
-	});
+	}
+
+	// The result of an SSO sign-in is passed in the URL, see sso_notice.go. A reload must not repeat it.
+	function removeSSONoticeFromURL() {
+		var url = new URL(window.location.href);
+		if (url.searchParams.has("sso")) {
+			url.searchParams.delete("sso");
+			window.history.replaceState(window.history.state, "", url);
+		}
+	}
+
+	document.addEventListener("DOMContentLoaded", removeSSONoticeFromURL);
+	document.addEventListener("DOMContentLoaded", showPendingSnackbar);
+	// HX-Location loads the next page without leaving the document.
+	document.addEventListener("htmx:pushedIntoHistory", showPendingSnackbar);
 
 	async function copyTextToClipboard(value) {
 		if (navigator.clipboard && window.isSecureContext) {

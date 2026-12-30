@@ -62,7 +62,7 @@ func (qq *AddFilePropertyValueCmd) Handler(
 		return err
 	}
 
-	value, err := filePropertyValue(propertyx.Type, filePropertyValuesFromAdd(data))
+	value, err := data.value(propertyx)
 	if err != nil {
 		return err
 	}
@@ -102,7 +102,7 @@ func (qq *AddFilePropertyValueCmd) validateValue(
 			return e.NewHTTPErrorf(http.StatusBadRequest, "Value is required.")
 		}
 	case fieldtype.Date:
-		if !valueProvided("DateValue") || data.DateValue.IsZero() {
+		if !valueProvided("DateValue") {
 			return e.NewHTTPErrorf(http.StatusBadRequest, "Value is required.")
 		}
 	case fieldtype.Checkbox:

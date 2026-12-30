@@ -62,7 +62,7 @@ func (qq *SetFilePropertyCmd) Handler(
 		}
 		message = wx.NewSnackbarf("«%s» removed.", propertyx.Name)
 	} else {
-		value, err := filePropertyValue(propertyx.Type, filePropertyValuesFromSet(data))
+		value, err := data.value(propertyx)
 		if err != nil {
 			return err
 		}

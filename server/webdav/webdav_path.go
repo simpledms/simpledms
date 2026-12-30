@@ -10,6 +10,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/simpledms/simpledms/util/filenamex"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 const (
@@ -43,6 +44,7 @@ func parseWebDAVPath(req *http.Request, endpointPrefix string, filesFolderNames 
 	return parseWebDAVSuffix(strings.TrimPrefix(req.URL.Path, endpointPrefix), filesFolderNames)
 }
 
+// parseWebDAVSuffix returns the filename also if the path is only refused because of it.
 func parseWebDAVSuffix(suffix string, filesFolderNames []string) (webDAVPath, bool) {
 	if suffix == "" || suffix == "/" {
 		return webDAVPath{canonical: "/", isRoot: true}, true
@@ -70,8 +72,9 @@ func parseWebDAVSuffix(suffix string, filesFolderNames []string) (webDAVPath, bo
 	if filename == "" || strings.Contains(filename, "/") {
 		return webDAVPath{}, false
 	}
-	if path.Clean(filename) != filename || !filenamex.IsAllowed(filename) {
-		return webDAVPath{}, false
+	storedName := namex.Clean(filename) // see uniqueInboxFilename
+	if path.Clean(storedName) != storedName || !filenamex.IsAllowed(storedName) {
+		return webDAVPath{filename: filename}, false
 	}
 
 	return webDAVPath{

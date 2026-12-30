@@ -91,6 +91,50 @@ func TestSetInitialPasswordCmdOnlySetsMissingPassword(t *testing.T) {
 	}
 }
 
+// The form states the minimum length in characters, so letters that need several bytes count once.
+func TestSetInitialPasswordCmdCountsCharacters(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		password   string
+		wantStatus int
+	}{
+		{
+			name:       "eleven characters in more than twelve bytes",
+			password:   "äöüäöüäöüäö",
+			wantStatus: http.StatusBadRequest,
+		},
+		{
+			name:       "twelve characters",
+			password:   "äöüäöüäöüäöü",
+			wantStatus: http.StatusOK,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			harness := newActionTestHarness(t)
+			accountx, _ := signUpAccount(t, harness, "password-length@example.com")
+			sessionValue := createSessionForAccountForRulesTest(t, harness, accountx.ID)
+
+			form := url.Values{}
+			form.Set("NewPassword", tc.password)
+			form.Set("ConfirmPassword", tc.password)
+			req := httptest.NewRequest(
+				http.MethodPost,
+				harness.actions.Auth.SetInitialPasswordCmd.Endpoint(),
+				strings.NewReader(form.Encode()),
+			)
+			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+			req.Header.Set("HX-Request", "true")
+			req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: sessionValue})
+			rr := httptest.NewRecorder()
+			harness.router.ServeHTTP(rr, req)
+
+			if rr.Code != tc.wantStatus {
+				t.Fatalf("status = %d, want %d: %s", rr.Code, tc.wantStatus, rr.Body.String())
+			}
+		})
+	}
+}
+
 func assertInitialPasswordCommandOutcome(
 	t *testing.T,
 	harness *actionTestHarness,

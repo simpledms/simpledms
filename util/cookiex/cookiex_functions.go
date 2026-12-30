@@ -43,7 +43,7 @@ func setSessionCookie(rw httpx.ResponseWriter, req *httpx.Request, expires time.
 	if err == nil {
 		// only return if cookie is set and is valid
 		if errx := cookie.Valid(); errx == nil {
-			return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Auth cookie already set.")
+			return nil, e.NewHTTPErrorf(http.StatusBadRequest, "You are already signed in. Please reload the page.")
 		}
 	}
 

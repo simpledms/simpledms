@@ -2,6 +2,7 @@ package widget
 
 import (
 	"fmt"
+	"slices"
 
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
@@ -109,15 +110,16 @@ func (qq *Text) String(ctx ctxx.Context) string {
 		return fmt.Sprintf(qq.format, qq.args...)
 	}
 
-	// TODO does this make sense?
-	for qi, arg := range qq.args {
+	// in a copy, because a text can be shared by requests with different languages
+	args := slices.Clone(qq.args)
+	for qi, arg := range args {
 		argy, isText := arg.(*Text)
 		if isText {
-			qq.args[qi] = argy.String(ctx)
+			args[qi] = argy.String(ctx)
 		}
 	}
 
-	return ctx.VisitorCtx().Printer.Sprintf(qq.format, qq.args...)
+	return ctx.VisitorCtx().Printer.Sprintf(qq.format, args...)
 }
 
 func (qq *Text) GetString() string {

@@ -5077,7 +5077,7 @@
         {
             "id": "Remove",
             "message": "Remove",
-            "translation": "Supprimer",
+            "translation": "Retirer",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -14363,6 +14363,407 @@
             "id": "Use «Regenerate backup codes» on your account page for your own account.",
             "message": "Use «Regenerate backup codes» on your account page for your own account.",
             "translation": "Pour votre propre compte, utilisez «Régénérer les codes de secours» sur la page de votre compte.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete the passkey «{PasskeyName}»? It is your last one. You sign in with a password afterwards, and your backup codes stop working.",
+            "message": "Delete the passkey «{PasskeyName}»? It is your last one. You sign in with a password afterwards, and your backup codes stop working.",
+            "translation": "Supprimer le Passkey «{PasskeyName}» ? C'est votre dernier. Vous vous connecterez ensuite avec un mot de passe et vos codes de secours ne fonctionneront plus.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "PasskeyName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Delete the passkey «{PasskeyName}»?",
+            "message": "Delete the passkey «{PasskeyName}»?",
+            "translation": "Supprimer le Passkey «{PasskeyName}» ?",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "PasskeyName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "If an account with this email exists, an email with the next steps was sent.",
+            "message": "If an account with this email exists, an email with the next steps was sent.",
+            "translation": "Si un compte avec cet e-mail existe, un e-mail indiquant la marche à suivre a été envoyé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Created: {AuthoredAt}",
+            "message": "Created: {AuthoredAt}",
+            "translation": "Création : {AuthoredAt}",
+            "translatorComment": "Translated from English by Codex",
+            "placeholders": [
+                {
+                    "id": "AuthoredAt",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Edited by {Editor}: {EditedAt}",
+            "message": "Edited by {Editor}: {EditedAt}",
+            "translation": "Modifiée par {Editor} : {EditedAt}",
+            "translatorComment": "Translated from English by Codex",
+            "placeholders": [
+                {
+                    "id": "Editor",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                },
+                {
+                    "id": "EditedAt",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Deleted: {DeletedAt}",
+            "message": "Deleted: {DeletedAt}",
+            "translation": "Supprimé : {DeletedAt}",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "DeletedAt",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Uploaded {UploadedAt}",
+            "message": "Uploaded {UploadedAt}",
+            "translation": "Téléversé le {UploadedAt}",
+            "translatorComment": "Translated from English by Codex",
+            "placeholders": [
+                {
+                    "id": "UploadedAt",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Created {CreatedAt}",
+            "message": "Created {CreatedAt}",
+            "translation": "Créé le {CreatedAt}",
+            "translatorComment": "Translated from English by Codex",
+            "placeholders": [
+                {
+                    "id": "CreatedAt",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The file is renamed to the name of the Inbox file, unless another file in the folder has this name.",
+            "message": "The file is renamed to the name of the Inbox file, unless another file in the folder has this name.",
+            "translation": "Le fichier prend le nom du fichier de l’Inbox, sauf si un autre fichier du dossier porte déjà ce nom.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» must be a whole number.",
+            "message": "«{Name}» must be a whole number.",
+            "translation": "«{Name}» doit être un nombre entier.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» must be an amount with at most two decimals.",
+            "message": "«{Name}» must be an amount with at most two decimals.",
+            "translation": "«{Name}» doit être un montant avec deux décimales au maximum.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» must be a valid date.",
+            "message": "«{Name}» must be a valid date.",
+            "translation": "«{Name}» doit être une date valide.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» needs a year with four digits.",
+            "message": "«{Name}» needs a year with four digits.",
+            "translation": "«{Name}» doit comporter une année à quatre chiffres.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Archive unzipped. Empty files were left out.",
+            "message": "Archive unzipped. Empty files were left out.",
+            "translation": "Archive décompressée. Les fichiers vides ont été ignorés.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Last used: {LastUsedAt}",
+            "message": "Last used: {LastUsedAt}",
+            "translation": "Dernière utilisation : {LastUsedAt}",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "LastUsedAt",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Attribute «{Name}» updated.",
+            "message": "Attribute «{Name}» updated.",
+            "translation": "Attribut «{Name}» mis à jour.",
+            "translatorComment": "Translated from English by Codex",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Document type renamed to «{Name}».",
+            "message": "Document type renamed to «{Name}».",
+            "translation": "Type de document renommé en «{Name}».",
+            "translatorComment": "Translated from English by Codex",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Only organization owners can manage Spaces, users and settings.",
+            "message": "Only organization owners can manage Spaces, users and settings.",
+            "translation": "Seuls les propriétaires de l'organisation peuvent gérer les Spaces, les utilisateurs et les paramètres.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Download «{Filename}»",
+            "message": "Download «{Filename}»",
+            "translation": "Télécharger «{Filename}»",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Filename",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.",
+            "message": "After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.",
+            "translation": "Après l'enregistrement, de nouveaux codes de secours imprimables seront affichés une seule fois. Enregistrez-les avant de fermer. Vos codes de secours actuels ne fonctionneront plus.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Accepts Inbox transfers",
+            "message": "Accepts Inbox transfers",
+            "translation": "Accepter les transferts vers l’Inbox",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Add me as Space owner",
+            "message": "Add me as Space owner",
+            "translation": "M'ajouter comme propriétaire du Space",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Add to Inbox",
+            "message": "Add to Inbox",
+            "translation": "Ajouter à l'Inbox",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Can read Inbox",
+            "message": "Can read Inbox",
+            "translation": "Lire l’Inbox",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Can upload to Inbox",
+            "message": "Can upload to Inbox",
+            "translation": "Téléverser vers l’Inbox",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Storage quota: {Size}",
+            "message": "Storage quota: {Size}",
+            "translation": "Quota de stockage : {Size}",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.",
+            "message": "Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.",
+            "translation": "Votre compte a un Passkey et n'utilise donc pas de mot de passe. Connectez-vous avec votre Passkey ou un code de secours.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "If you have neither, ask your administrator for new backup codes.",
+            "message": "If you have neither, ask your administrator for new backup codes.",
+            "translation": "Si vous n'avez ni l'un ni l'autre, demandez de nouveaux codes de secours à votre administrateur.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "This name is too long. Characters such as ä, é and emojis count more than once.",
+            "message": "This name is too long. Characters such as ä, é and emojis count more than once.",
+            "translation": "Ce nom est trop long. Les caractères comme ä, é et les emojis comptent plusieurs fois.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "«{Filename}» is a reserved name on Windows. Please choose another one.",
+            "message": "«{Filename}» is a reserved name on Windows. Please choose another one.",
+            "translation": "«{Filename}» est un nom réservé sous Windows. Veuillez en choisir un autre.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Filename",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The folder was deleted during the upload. Please upload the file to another folder.",
+            "message": "The folder was deleted during the upload. Please upload the file to another folder.",
+            "translation": "Le dossier a été supprimé pendant le téléversement. Veuillez téléverser le fichier dans un autre dossier.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": [
+                "missingItemMessage",
+                "This item does not exist or was deleted."
+            ],
+            "message": "This item does not exist or was deleted.",
+            "translation": "Cet élément n'existe pas ou a été supprimé.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "You are already signed in. Please reload the page.",
+            "message": "You are already signed in. Please reload the page.",
+            "translation": "Vous êtes déjà connecté. Veuillez recharger la page.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.",
+            "message": "This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.",
+            "translation": "Ce PDF ne peut pas être affiché. Il est peut-être endommagé ou protégé par un mot de passe. Téléchargez le fichier pour l'ouvrir.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         }

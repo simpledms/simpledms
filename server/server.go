@@ -259,7 +259,7 @@ func newMaintenancePageHandler(
 			mainTx,
 			i18nx,
 			req.Header.Get("Accept-Language"),
-			req.Header.Get("X-Client-Timezone"),
+			clientTimeZone(req),
 			false,
 			// Maintenance mode does not execute app navigation/HTMX flows, so there is no
 			// meaningful TWA signal to propagate to this context.

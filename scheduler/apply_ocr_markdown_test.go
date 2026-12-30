@@ -27,7 +27,7 @@ func TestSaveOCRMarkdownResultKeepsTikaSearchContentIfTikaIsConfigured(t *testin
 	})
 	qq := &Scheduler{tikaClientNilable: tika.NewClient(nil, "http://tika.invalid")}
 
-	if !qq.saveOCRMarkdownResult(ctx, tenantDB, filex, testOCRMarkdown, nil) {
+	if !qq.saveOCRMarkdownResult(ctx, tenantDB, filex, 1, testOCRMarkdown, nil) {
 		t.Fatal("expected processing to continue")
 	}
 
@@ -50,8 +50,8 @@ func TestSaveOCRMarkdownResultFillsMissingSearchContentWithoutTika(t *testing.T)
 	)
 	qq := &Scheduler{}
 
-	qq.saveOCRMarkdownResult(ctx, tenantDB, withoutOCR, testOCRMarkdown, nil)
-	qq.saveOCRMarkdownResult(ctx, tenantDB, withTikaOCR, testOCRMarkdown, nil)
+	qq.saveOCRMarkdownResult(ctx, tenantDB, withoutOCR, 1, testOCRMarkdown, nil)
+	qq.saveOCRMarkdownResult(ctx, tenantDB, withTikaOCR, 1, testOCRMarkdown, nil)
 
 	withoutOCR = tenantDB.ReadOnlyConn.File.GetX(ctx, withoutOCR.ID)
 	wantContent := "# Products. | Product | Units | | --- | --- | | Basic | 1204 |"
@@ -75,7 +75,7 @@ func TestSaveOCRMarkdownResultMarksUnsupportedFormatsAsDone(t *testing.T) {
 	filex := createOCRMarkdownTestFile(t, ctx, tenantDB, 1, 128, nil)
 	unsupportedErr := fmt.Errorf("%w: chemical/x-xyz", xberg.ErrUnsupportedFormat)
 
-	if !(&Scheduler{}).saveOCRMarkdownResult(ctx, tenantDB, filex, "", unsupportedErr) {
+	if !(&Scheduler{}).saveOCRMarkdownResult(ctx, tenantDB, filex, 1, "", unsupportedErr) {
 		t.Fatal("expected processing to continue")
 	}
 
@@ -89,7 +89,7 @@ func TestSaveOCRMarkdownResultRetriesOtherFailures(t *testing.T) {
 	ctx, tenantDB := newOCRMarkdownTestDB(t)
 	filex := createOCRMarkdownTestFile(t, ctx, tenantDB, 1, 128, nil)
 
-	if (&Scheduler{}).saveOCRMarkdownResult(ctx, tenantDB, filex, "", errors.New("xberg down")) {
+	if (&Scheduler{}).saveOCRMarkdownResult(ctx, tenantDB, filex, 1, "", errors.New("xberg down")) {
 		t.Fatal("expected processing to stop after a failure")
 	}
 

@@ -19,6 +19,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	"github.com/simpledms/simpledms/model/main/mailer"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/namex"
 	"github.com/simpledms/simpledms/util/timex"
 )
 
@@ -42,6 +43,8 @@ func (qq *SignUpService) SignUp(
 ) (*account.Account, error) {
 	// The forms for signing in remove the spaces too.
 	email = strings.TrimSpace(email)
+	firstName = namex.Clean(firstName)
+	lastName = namex.Clean(lastName)
 
 	// Email uniqueness is global, including accounts hidden from the current admin.
 	// Scope the privacy bypass to this lookup and reject before creating a tenant.

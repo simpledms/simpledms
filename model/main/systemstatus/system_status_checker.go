@@ -24,7 +24,6 @@ import (
 	mailermodel "github.com/simpledms/simpledms/model/main/mailer"
 	systemconfigmodel "github.com/simpledms/simpledms/model/main/systemconfig"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 const (
@@ -582,7 +581,7 @@ func (qq *SystemStatusChecker) tlsStatus(ctx ctxx.Context) *ComponentStatus {
 		}
 	}
 
-	validUntil := timex.NewDateTime(leaf.NotAfter).String(ctx.MainCtx().LanguageBCP47)
+	validUntil := ctx.VisitorCtx().FormatDateTime(leaf.NotAfter)
 	status.AddSetting(widget.T("Certificate valid until"), widget.Tu(validUntil))
 
 	if time.Now().After(leaf.NotAfter) {

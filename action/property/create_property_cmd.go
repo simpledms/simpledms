@@ -50,7 +50,7 @@ func (qq *CreatePropertyCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request
 		return err
 	}
 
-	_, err = propertymodel.NewPropertyService().Create(
+	propertyx, err := propertymodel.NewPropertyService().Create(
 		ctx,
 		ctx.SpaceCtx().Space.ID,
 		data.Name,
@@ -66,6 +66,6 @@ func (qq *CreatePropertyCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request
 
 	return qq.infra.Renderer().Render(
 		rw, ctx,
-		widget.NewSnackbarf("Field «%s» created.", data.Name),
+		widget.NewSnackbarf("Field «%s» created.", propertyx.Name),
 	)
 }

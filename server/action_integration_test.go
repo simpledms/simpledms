@@ -707,6 +707,9 @@ func TestSignInCmdRejectsWrongPassword(t *testing.T) {
 	if !strings.Contains(rr.Body.String(), "Invalid credentials. Please try again.") {
 		t.Fatalf("expected invalid-credentials hint in response body, got: %s", rr.Body.String())
 	}
+	if !strings.Contains(rr.Body.String(), `role="alert"`) {
+		t.Fatalf("expected the hint to be shown as an error, got: %s", rr.Body.String())
+	}
 
 	sessionCount := harness.mainDB.ReadWriteConn.Session.Query().CountX(context.Background())
 	if sessionCount != 0 {
@@ -742,6 +745,9 @@ func TestSignInCmdDoesNotEnumerateMissingAccount(t *testing.T) {
 	body := rr.Body.String()
 	if !strings.Contains(body, "Invalid credentials. Please try again.") {
 		t.Fatalf("expected invalid-credentials hint in response body, got: %s", body)
+	}
+	if !strings.Contains(body, `role="alert"`) {
+		t.Fatalf("expected the hint to be shown as an error, got: %s", body)
 	}
 	if strings.Contains(body, "Found no account for this email address.") {
 		t.Fatal("response leaked account existence")
@@ -1844,6 +1850,12 @@ func TestOrganizationSettingsPageOffersPasskeyEnforcementWithConfirmation(t *tes
 	}
 	if !strings.Contains(bodyDisabled, "Download backup") {
 		t.Fatalf("expected download backup button, body was: %s", bodyDisabled)
+	}
+	// With the download attribute, browsers drop the page that explains why a backup failed.
+	backupLink := regexp.MustCompile(`(?s)<a\s+href="[^"]*download-backup.*?</a>`).FindString(bodyDisabled)
+	if backupLink == "" || strings.Contains(backupLink, `download="`) ||
+		!strings.Contains(backupLink, `hx-boost="false"`) {
+		t.Fatalf("expected a plain link to the backup, got: %s", backupLink)
 	}
 	if !strings.Contains(bodyDisabled, "Enable passkey enforcement") {
 		t.Fatalf("expected enable passkey enforcement button, body was: %s", bodyDisabled)

@@ -70,6 +70,7 @@
 						disabled:placeholder-on-surface/[0.38]
 						disabled:cursor-not-allowed"
 					placeholder=" " {{/* necessary for label positioning */}}
+					{{ if .InputMode }}inputmode="{{ .InputMode }}"{{ end }}
 					{{ if .Step }}step="{{ .Step }}"{{ end }}
 					{{ if .Min }}min="{{ .Min }}"{{ end }}
 					{{ if .Max }}max="{{ .Max }}"{{ end }}

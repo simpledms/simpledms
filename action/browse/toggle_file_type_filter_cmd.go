@@ -38,7 +38,7 @@ func (qq *ToggleFileTypeFilterCmd) Handler(
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 	if slices.Contains(state.FileTypes, data.FileType) {
 		state.FileTypes = slices.DeleteFunc(state.FileTypes, func(value string) bool {
 			return value == data.FileType

@@ -26,6 +26,9 @@ type NavigationRailItem struct {
 	IsExpandedOnly      bool
 	IsCollapsible       bool
 	IsExpandedByDefault bool
+
+	// variant tells the elements of an item apart, because the rail renders it for every width.
+	variant string
 }
 
 // NewNavigationRailLabel returns a non-clickable label for expanded rail sections.
@@ -101,8 +104,18 @@ func (qq *NavigationRailItem) GetKey() string {
 	return firstNonEmpty(qq.Key, qq.Value, qq.Href, qq.Label, qq.Icon, qq.GetID())
 }
 
+// InVariant returns the item for one of the forms of the rail.
+func (qq *NavigationRailItem) InVariant(variant string) *NavigationRailItem {
+	item := *qq
+	item.variant = variant
+	return &item
+}
+
 func (qq *NavigationRailItem) GetDOMID() string {
 	key := qq.GetKey()
+	if qq.variant != "" {
+		key = qq.variant + "-" + key
+	}
 	var builder strings.Builder
 	for _, r := range key {
 		if unicode.IsLetter(r) || unicode.IsDigit(r) || r == '-' || r == '_' {

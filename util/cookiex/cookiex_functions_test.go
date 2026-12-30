@@ -1,11 +1,13 @@
 package cookiex
 
 import (
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
 
+	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
 )
 
@@ -72,6 +74,19 @@ func TestSessionCookieSameSiteMatchesSecureMode(t *testing.T) {
 				}
 			})
 		})
+	}
+}
+
+// A tab can still show the sign-in page after the user signed in in another one.
+func TestSignedInUsersLearnThatTheyCannotSignInAgain(t *testing.T) {
+	req := httptest.NewRequest(http.MethodPost, "/", nil)
+	req.AddCookie(&http.Cookie{Name: SessionCookieName(), Value: "session"})
+	_, err := SetSessionCookie(
+		httpx.NewResponseWriter(httptest.NewRecorder()), httpx.NewRequest(req), false, false,
+	)
+	httpErr, isHTTPErr := errors.AsType[*e.HTTPError](err)
+	if !isHTTPErr || httpErr.Message() != "You are already signed in. Please reload the page." {
+		t.Errorf("unexpected error: %v", err)
 	}
 }
 

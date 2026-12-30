@@ -109,16 +109,6 @@ func (qq *FormHelper[T]) FormHandler(rw httpx.ResponseWriter, req *httpx.Request
 	return nil
 }
 
-// TODO is this the correct location? it's app specific?
-// TODO rename to PopoverLink or FullscreenLink?
-// TODO probably deprecated? ModalLinkAttrs would be better choice
-func (qq *FormHelper[T]) ModalLink(data *T, child widget.IWidget, hxTargetForm string) *widget.Link {
-	return &widget.Link{
-		HTMXAttrs: qq.ModalLinkAttrs(data, hxTargetForm),
-		Child:     child,
-	}
-}
-
 // The target parameter is retained for form-link compatibility; commands notify islands.
 func (qq *FormHelper[T]) ModalLinkAttrs(data *T, hxTargetForm string) widget.HTMXAttrs {
 	return widget.HTMXAttrs{

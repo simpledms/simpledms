@@ -73,6 +73,7 @@ func (qq *FileTree) PathFilesByFileIDX(ctx ctxx.Context, fileID int64) []*entten
 	return pathFiles
 }
 
+// FullPathByFileID returns an empty path for a file in a deleted folder, like FullPathsByFileID.
 func (qq *FileTree) FullPathByFileID(ctx ctxx.Context, fileID int64) (string, error) {
 	if fileID == 0 {
 		return "", nil
@@ -80,6 +81,9 @@ func (qq *FileTree) FullPathByFileID(ctx ctxx.Context, fileID int64) (string, er
 
 	pathFiles, err := qq.PathFilesByFileID(ctx, fileID)
 	if err != nil {
+		if enttenant.IsNotFound(err) {
+			return "", nil
+		}
 		return "", err
 	}
 
@@ -201,7 +205,10 @@ func (qq *FileTree) FullPathsByFileID(ctx ctxx.Context, fileIDs []int64) (map[in
 
 			currentFile, found := fileByID[currentFileID]
 			if !found {
-				return nil, e.NewHTTPErrorf(http.StatusNotFound, "Could not load path of file.")
+				// One file in a deleted folder must not break a list of many files.
+				log.Println("could not load path of file", fileID)
+				pathFiles = nil
+				break
 			}
 
 			pathFiles = append(pathFiles, currentFile)

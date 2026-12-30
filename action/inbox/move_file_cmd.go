@@ -46,7 +46,7 @@ func (qq *MoveFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx 
 	}
 
 	fileData, err := filingmodel.NewFilingService(qq.infra.FileSystem()).FileInboxDocument(
-		ctx, data.FileID, data.CurrentDirID, data.Filename, data.NewFolderName,
+		ctx, data.FileID, data.CurrentDirID, data.Name, data.NewFolderName,
 	)
 	if err != nil {
 		log.Println(err)
@@ -56,23 +56,20 @@ func (qq *MoveFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx 
 	if err != nil {
 		return err
 	}
-	destDir, err := qq.infra.FileRepo.Get(ctx, data.CurrentDirID)
-	if err != nil {
-		return err
-	}
+	destDir := filex.Parent(ctx).Data
 
 	action := &widget.Link{
 		Href: route.BrowseFile(
 			ctx.TenantCtx().TenantID,
 			ctx.SpaceCtx().SpaceID,
-			filex.Parent(ctx).Data.PublicID.String(),
+			destDir.PublicID.String(),
 			filex.Data.PublicID.String(),
 		),
 		Child: widget.T("Open file"),
 	}
 
 	rw.AddRenderables(
-		widget.NewSnackbarf("Moved to «%s».", destDir.Data.Name).WithAction(action),
+		widget.NewSnackbarf("Moved to «%s».", destDir.Name).WithAction(action),
 	)
 
 	rw.Header().Set("HX-Trigger", event.FileMoved.String())

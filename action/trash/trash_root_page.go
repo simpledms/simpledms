@@ -30,9 +30,7 @@ func (qq *TrashRootPage) Handler(
 ) error {
 	viewx := qq.widget(ctx)
 
-	if req.Header.Get("HX-Request") == "" {
-		viewx = partial.NewBase(widget.T("Trash"), viewx)
-	}
+	viewx = partial.NewPage(rw, req, ctx, widget.T("Trash"), viewx)
 
 	return qq.infra.Renderer().Render(rw, ctx, viewx)
 }

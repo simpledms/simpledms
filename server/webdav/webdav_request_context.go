@@ -291,7 +291,7 @@ func (qq *webDAVRequestContext) renameActiveResource(oldPath webDAVPath, newPath
 			return err
 		}
 	}
-	filename, err := uniqueInboxFilename(spaceCtx, newPath.filename)
+	filename, err := uniqueInboxFilename(spaceCtx, newPath.filename, filex.ID)
 	if err != nil {
 		return err
 	}

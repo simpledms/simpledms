@@ -12,7 +12,6 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type FileListItemPartial struct {
@@ -75,6 +74,7 @@ func (qq *FileListItemPartial) Widget(
 	htmxAttrs := widget.HTMXAttrs{
 		HxTarget: "#details",
 		HxSwap:   "outerHTML",
+		HxSync:   "#details:replace", // the last click wins
 		HxGet: hrefFn(
 			ctx.TenantCtx().TenantID,
 			ctx.SpaceCtx().SpaceID,
@@ -86,7 +86,7 @@ func (qq *FileListItemPartial) Widget(
 	if showUploadDate {
 		supportingText = widget.Tf(
 			"Uploaded %s",
-			timex.NewDateTime(fileWithChildren.CreatedAt).String(ctx.MainCtx().LanguageBCP47),
+			ctx.VisitorCtx().FormatDateTime(fileWithChildren.CreatedAt),
 		)
 	}
 

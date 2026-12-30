@@ -8,6 +8,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant"
 	"github.com/simpledms/simpledms/model/tenant/tagging/tagtype"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 type TagService struct {
@@ -27,6 +28,10 @@ func (qq *TagService) Create(
 	name string,
 	typex tagtype.TagType,
 ) (*enttenant.Tag, error) {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return nil, err
+	}
 	if groupTagID != 0 && typex == tagtype.Group {
 		return nil, e.NewHTTPErrorf(http.StatusBadRequest, "Cannot add a tag group as child.")
 	}
@@ -40,6 +45,10 @@ func (qq *TagService) Create(
 }
 
 func (qq *TagService) Edit(ctx ctxx.Context, tagID int64, name string) (*enttenant.Tag, error) {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return nil, err
+	}
 	return qq.repository.UpdateTagName(ctx, tagID, name)
 }
 
@@ -172,44 +181,6 @@ func (qq *TagService) UnassignFromFile(
 		return nil, err
 	}
 	return tagx, nil
-}
-
-func (qq *TagService) ToggleFileTag(
-	ctx ctxx.Context,
-	fileID int64,
-	tagID int64,
-	spaceID int64,
-) (bool, *enttenant.Tag, error) {
-	_, err := qq.repository.FileByID(ctx, fileID)
-	if err != nil {
-		return false, nil, err
-	}
-
-	tagx, err := qq.repository.TagByID(ctx, tagID)
-	if err != nil {
-		return false, nil, err
-	}
-
-	isSelected, err := qq.repository.FileHasTagAssignment(ctx, fileID, tagID)
-	if err != nil {
-		return false, nil, err
-	}
-
-	if isSelected {
-		err = qq.repository.UnassignTagFromFileInSpace(ctx, fileID, tagID, spaceID)
-		if err != nil {
-			return false, nil, err
-		}
-
-		return false, tagx, nil
-	}
-
-	err = qq.repository.AssignTagToFile(ctx, fileID, tagID, spaceID)
-	if err != nil {
-		return false, nil, err
-	}
-
-	return true, tagx, nil
 }
 
 func (qq *TagService) MoveToGroup(

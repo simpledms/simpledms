@@ -15,6 +15,9 @@ type IconButton struct {
 	// in sync.
 	HasPopupMenu bool
 	ReplaceURL   string
+	// DownloadURL makes the button a link that downloads the file as DownloadFilename.
+	DownloadURL      string
+	DownloadFilename string
 
 	Tooltip *Text
 	// Label is an accessible name, not visible button text.
@@ -31,6 +34,10 @@ func NewSideSheetIconButton(id string, tooltip *Text) *IconButton {
 
 func NewFilterIconButton(id string, tooltip *Text, selected bool, attrs HTMXAttrs) *IconButton {
 	return &IconButton{Icon: "right_panel_open", CompactIcon: "filter_list", SideSheetID: id, Tooltip: tooltip, Label: tooltip, IsSelected: selected, HTMXAttrs: attrs}
+}
+
+func (qq *IconButton) IsLink() bool {
+	return qq.DownloadURL != "" || qq.HTMXAttrs.IsPageLink()
 }
 
 // necessary to ship large script only if needed

@@ -26,6 +26,8 @@ import (
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
+	"github.com/simpledms/simpledms/util/filenamex"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 const (
@@ -128,7 +130,9 @@ func (qq *webDAVUploadFile) finalize(result *filesystem.PreparedUploadResult) (b
 				return qq.restorePreviousAlias(spaceCtx)
 			}
 
-			filename, err := uniqueInboxFilename(spaceCtx, qq.prepared.OriginalFilename)
+			filename, err := uniqueInboxFilename(
+				spaceCtx, qq.prepared.OriginalFilename, qq.prepared.FileID,
+			)
 			if err != nil {
 				return err
 			}
@@ -320,9 +324,19 @@ func (qq *webDAVUploadFile) refreshResourceHeartbeat(now time.Time) error {
 	return nil
 }
 
-func uniqueInboxFilename(ctx *ctxx.SpaceContext, desired string) (string, error) {
+// uniqueInboxFilename cleans the name and numbers it if a file other than fileID uses it.
+func uniqueInboxFilename(
+	ctx *ctxx.SpaceContext, desired string, fileID int64,
+) (string, error) {
+	desired = namex.Clean(desired)
 	names, err := ctx.TTx.File.Query().
-		Where(file.SpaceID(ctx.Space.ID), file.IsInInbox(true), file.IsDirectory(false), file.DeletedAtIsNil()).
+		Where(
+			file.SpaceID(ctx.Space.ID),
+			file.IsInInbox(true),
+			file.IsDirectory(false),
+			file.DeletedAtIsNil(),
+			file.IDNEQ(fileID),
+		).
 		Select(file.FieldName).
 		Strings(ctx)
 	if err != nil {
@@ -343,10 +357,20 @@ func uniqueInboxFilename(ctx *ctxx.SpaceContext, desired string) (string, error)
 	}
 }
 
-// numberedFilename adds the number before the extension: scan.pdf becomes scan (2).pdf.
+// numberedFilename adds the number before the extension: scan.pdf becomes scan (2).pdf. It shortens
+// names that would get too long.
 func numberedFilename(filename string, number int) string {
+	suffix := " (" + strconv.Itoa(number) + ")"
 	ext := filepath.Ext(filename)
-	return strings.TrimSuffix(filename, ext) + " (" + strconv.Itoa(number) + ")" + ext
+	isDotFile := ext == filename
+	if isDotFile || len(suffix)+len(ext) >= filenamex.MaxLengthInBytes {
+		ext = ""
+	}
+	suffix += ext
+	base := strings.TrimSuffix(filename, ext)
+	base = base[:min(len(base), filenamex.MaxLengthInBytes-len(suffix))]
+	// removes a character that was cut in half
+	return strings.ToValidUTF8(base, "") + suffix
 }
 
 var _ webdav.File = (*webDAVUploadFile)(nil)

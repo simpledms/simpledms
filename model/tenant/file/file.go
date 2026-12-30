@@ -113,7 +113,11 @@ func (qq *File) IdentifyingElements(ctx ctxx.Context) ([]string, error) {
 			continue
 		}
 
-		filenameElems = append(filenameElems, assignmentm.String(ctx, propertym))
+		value := assignmentm.String(ctx, propertym)
+		if strings.TrimSpace(value) == "" {
+			continue
+		}
+		filenameElems = append(filenameElems, value)
 	}
 
 	for _, tag := range qq.identifyingTagGroups(ctx) {

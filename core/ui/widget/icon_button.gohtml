@@ -11,7 +11,7 @@
 				}
 			</style>
 		{{ end }}
-		{{ if .HTMXAttrs.IsPageLink }}<a{{ else }}<button{{ end }}
+		{{ if .IsLink }}<a{{ else }}<button{{ end }}
 				class="flex center-aligned size-12 rounded-full cursor-pointer"
 				data-tooltip="{{ render .GetContext .Tooltip }}"
 				{{ with .GetAccessibleName }}aria-label="{{ render $.GetContext . }}"{{ end }}
@@ -21,6 +21,9 @@
 				{{ end }}
 				{{ if .HTMXAttrs.IsPageLink }}
 					href="{{ .HTMXAttrs.GetHxGet }}"
+				{{ end }}
+				{{ if ne .DownloadURL "" }}
+					href="{{ .DownloadURL }}" download="{{ .DownloadFilename }}" hx-boost="false"
 				{{ end }}
 				{{/* was moved outside of else on 11.12.2024 */}}
                 {{ template "HTMXAttrs" .HTMXAttrs }}
@@ -42,7 +45,7 @@
 			</div>
 
 			{{ render .GetContext .Children }}
-		{{ if .HTMXAttrs.IsPageLink }}</a>{{ else }}</button>{{ end }}
+		{{ if .IsLink }}</a>{{ else }}</button>{{ end }}
 		{{/* only emitted when needed: one script per list row is costly to send and execute */}}
 		{{ if or (ne .ReplaceURL "") .HasMenu }}
 		<script defer>
@@ -59,6 +62,8 @@
 						if (!menu.contains(e.target)) {
 							e.preventDefault();
 							e.stopImmediatePropagation() // necessary for left click
+						} else {
+							elem.querySelector('[popovertarget]').focus({ preventScroll: true });
 						}
 						// TODO not sure why this workaround is necessary
 						setTimeout(function () {

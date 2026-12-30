@@ -14,6 +14,26 @@
 		if (radio) radio.checked = true;
 	};
 
+	// A click marks its row at once. If the file cannot be opened, the mark returns to the row of the
+	// open file. The map holds the row that was marked before for each row that is being opened.
+	const markedBefore = new WeakMap();
+	document.addEventListener('click', event => {
+		const radio = event.target.closest?.('label')?.control;
+		if (radio?.type !== 'radio' || event.target === radio) return;
+		const marked = document.querySelector(`input[type=radio][name="${CSS.escape(radio.name)}"]:checked`);
+		if (marked === radio) return;
+		markedBefore.set(radio, markedBefore.has(marked) ? markedBefore.get(marked) : marked);
+	}, true);
+	document.addEventListener('htmx:afterRequest', event => {
+		const radio = event.detail.elt.closest?.('label')?.control;
+		if (!radio || !markedBefore.has(radio)) return;
+		const before = markedBefore.get(radio);
+		markedBefore.delete(radio);
+		if (event.detail.successful || !radio.checked) return;
+		radio.checked = false;
+		if (before?.isConnected) before.checked = true;
+	});
+
 	window.simpledmsActivateOnKey = event => {
 		if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
 		event.preventDefault();

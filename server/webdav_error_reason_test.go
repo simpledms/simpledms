@@ -28,6 +28,19 @@ func TestWebDAVErrorsNameTheirReason(t *testing.T) {
 			mutate:     func(req *http.Request) { req.ContentLength = 100 },
 			wantStatus: http.StatusBadRequest, wantReason: "incomplete",
 		},
+		"forbidden character": {
+			method: "PUT", path: "/Inbox/Scan%2009%3A15.pdf", body: "scan",
+			wantStatus: http.StatusConflict, wantReason: "This name is not allowed.",
+		},
+		"rename to a long name": {
+			method: "MOVE", path: "/Inbox/scan.pdf",
+			mutate: func(req *http.Request) {
+				req.Header.Set("Destination", webDAVTestURL(
+					tenantx, spacex, "/Inbox/"+strings.Repeat("a", 256),
+				))
+			},
+			wantStatus: http.StatusConflict, wantReason: "This name is too long.",
+		},
 		"rename of an unknown file": {
 			method: "MOVE", path: "/Inbox/unknown.pdf",
 			mutate: func(req *http.Request) {

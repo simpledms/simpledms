@@ -84,11 +84,7 @@ func (qq *ManageDocumentTypesPage) Handler(
 		Content:    qq.actions.DocumentTypePage.WidgetHandler(rw, req, ctx, id64),
 	}
 
-	renderFullPage := req.Header.Get("HX-Request") == ""
-
-	if renderFullPage {
-		viewx = partial2.NewBase(widget.T("Document types"), viewx)
-	}
+	viewx = partial2.NewPage(rw, req, ctx, widget.T("Document types"), viewx)
 
 	return qq.infra.Renderer().Render(rw, ctx, viewx)
 }

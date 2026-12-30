@@ -113,7 +113,7 @@ func (qq *ResetPasswordCmd) PrepareWrite(
 		if err := qq.sendTemporaryPassword(ctx, data.Email, password); err != nil {
 			return err
 		}
-		rw.AddRenderables(widget.NewSnackbarf("If an account with this email exists, a new temporary password was sent."))
+		rw.AddRenderables(widget.NewSnackbarf("If an account with this email exists, an email with the next steps was sent."))
 		return nil
 	}, nil
 }
@@ -137,6 +137,13 @@ func (qq *ResetPasswordCmd) sendTemporaryPassword(ctx ctxx.Context, email string
 		return nil
 	}
 
+	signInURL := qq.infra.SystemConfig().AbsoluteURL("/")
+	if accountx.PasskeyLoginEnabled {
+		// A password would not work as long as the account has a passkey.
+		mailer.NewMailer().ResetPasswordWithPasskey(ctx, accountx, signInURL)
+		return nil
+	}
+
 	accountm := account2.NewAccount(accountx)
 
 	newPassword, expiresAt, err := accountm.InstallTemporaryPassword(ctx, password)
@@ -150,7 +157,7 @@ func (qq *ResetPasswordCmd) sendTemporaryPassword(ctx ctxx.Context, email string
 		accountx,
 		newPassword,
 		expiresAt,
-		qq.infra.SystemConfig().AbsoluteURL("/"),
+		signInURL,
 	)
 	return nil
 }

@@ -73,6 +73,8 @@ var (
 
 const unexpectedErrorMessage = "Something went wrong. Please try again."
 
+const missingItemMessage = "This item does not exist or was deleted."
+
 // signOutPath works even if the identity provider does not confirm the session.
 const signOutPath = "/-/auth/sign-out-cmd"
 
@@ -328,10 +330,10 @@ func (qq *Router) wrapRequest(handler handlerFn, isReadOnly bool, prepare autil.
 			}
 		*/
 
-		if qq.publicPaths[req.URL.Path] || qq.isVisitorOnly(req) {
-			if !bufferPublicRequestBody(rw, req) {
-				return
-			}
+		// There is only one write transaction for all organizations. Waiting for a slow or broken
+		// connection while holding it would block everybody. Uploads manage their own transactions.
+		if !bufferRequestBody(rw, req) {
+			return
 		}
 
 		mainTx, err := qq.mainDB.Tx(req.Context(), readPhase)
@@ -399,7 +401,7 @@ func (qq *Router) wrapRequest(handler handlerFn, isReadOnly bool, prepare autil.
 
 		// Assigns the nilableTenantTx declared above (same scope), so the deferred rollback and
 		// panic handler see it.
-		ctx, nilableTenantTx, isRedirected, err := qq.context(rwx, reqx, mainTx, visitorCtx, readPhase)
+		ctx, nilableTenantTx, isRedirected, err := qq.context(rwx, reqx, mainTx, visitorCtx, readPhase, isReadOnly)
 		if prepare != nil && err == nil && !isRedirected {
 			write, prepareErr := prepare.PrepareWrite(rwx, reqx, ctx)
 			if prepareErr != nil {
@@ -421,7 +423,7 @@ func (qq *Router) wrapRequest(handler handlerFn, isReadOnly bool, prepare autil.
 			buffered = newTransactionResponse()
 			rwx = httpx.NewResponseWriter(buffered)
 			visitorCtx = qq.newVisitorContext(req, mainTx)
-			ctx, nilableTenantTx, isRedirected, err = qq.context(rwx, reqx, mainTx, visitorCtx, false)
+			ctx, nilableTenantTx, isRedirected, err = qq.context(rwx, reqx, mainTx, visitorCtx, false, false)
 			handlerFn = qq.wrapCommand(write)
 		}
 		if err != nil {
@@ -495,7 +497,7 @@ func (qq *Router) wrapManualTx(handlerFn handlerFn) http.HandlerFunc {
 		}()
 
 		// Assigns the nilableTenantTx declared above (same scope) for the deferred panic handler.
-		ctx, nilableTenantTx, isRedirected, err := qq.context(rwx, reqx, mainTx, visitorCtx, true)
+		ctx, nilableTenantTx, isRedirected, err := qq.context(rwx, reqx, mainTx, visitorCtx, true, false)
 		if err != nil {
 			log.Println(err)
 			qq.handleError(rwx, reqx, visitorCtx, err, mainTx, nilableTenantTx)
@@ -535,7 +537,7 @@ func (qq *Router) newVisitorContext(req *http.Request, mainTx *entmain.Tx) *ctxx
 		mainTx,
 		qq.i18n,
 		req.Header.Get("Accept-Language"),
-		req.Header.Get("X-Client-Timezone"), // set for all HTMX requests
+		clientTimeZone(req),
 		req.Header.Get("HX-Request") != "",
 		isTWARequest(req),
 		qq.infra.SystemConfig().CommercialLicenseEnabled(),
@@ -607,10 +609,18 @@ func (qq *Router) handleManualError(
 		qq.renderError(
 			rw, req, ctx, httpErr.StatusCode(), httpErr.MessageFormat(), httpErr.MessageArgs()...,
 		)
+	} else if isMissingItemError(err) {
+		qq.renderError(rw, req, ctx, http.StatusNotFound, missingItemMessage)
 	} else {
 		log.Printf("request failed: %T", err)
 		qq.renderError(rw, req, ctx, http.StatusInternalServerError, unexpectedErrorMessage)
 	}
+}
+
+// isMissingItemError reports whether a query found nothing, for example because somebody deleted
+// the item while a page with it was still open.
+func isMissingItemError(err error) bool {
+	return entmain.IsNotFound(err) || enttenant.IsNotFound(err)
 }
 
 // renderError shows the message as snackbar on the current page, or as a page of its own if the
@@ -643,9 +653,9 @@ func (qq *Router) renderError(
 
 func isPageVisit(req *http.Request) bool {
 	destination := req.Header.Get("Sec-Fetch-Dest")
-	return req.Method == http.MethodGet &&
+	// Files shared from another app arrive as a form that the browser sends without a page.
+	return (destination == "document" || (destination == "" && req.Method == http.MethodGet)) &&
 		req.Header.Get("HX-Request") == "" &&
-		(destination == "" || destination == "document") &&
 		strings.Contains(req.Header.Get("Accept"), "text/html")
 }
 
@@ -761,6 +771,9 @@ func (qq *Router) handleError(
 			// TODO error message?
 			entErr = e.NewHTTPErrorf(http.StatusBadRequest, "Data validation failed.")
 		}
+		if isMissingItemError(err) {
+			entErr = e.NewHTTPErrorf(http.StatusNotFound, missingItemMessage)
+		}
 		if entErr != nil {
 			isHTTPErr = true
 			httpErr = entErr
@@ -813,6 +826,7 @@ func (qq *Router) context(
 	mainTx *entmain.Tx,
 	visitorCtx *ctxx.VisitorContext,
 	isReadOnly bool,
+	isQuery bool,
 ) (ctxx.Context, *enttenant.Tx, bool, error) {
 	accountm, isAuthenticated, nilableSession, err := qq.authenticateAccount(rw, req, mainTx, isReadOnly)
 	visitorCtx.IsTemporarySession = nilableSession != nil && nilableSession.IsTemporarySession
@@ -824,6 +838,11 @@ func (qq *Router) context(
 				// The cookie is gone, so the bookmarked page opens now.
 				http.Redirect(rw, req.Request, req.URL.RequestURI(), http.StatusSeeOther)
 				return visitorCtx, nil, true, nil
+			}
+			if qq.publicPaths[req.URL.Path] {
+				// Signing in again from an older tab works like without a cookie.
+				removeSessionCookie(req)
+				return visitorCtx, nil, false, nil
 			}
 			isRedirected, err := redirectToSignIn(rw, req)
 			return visitorCtx, nil, isRedirected, err
@@ -848,7 +867,7 @@ func (qq *Router) context(
 	}
 
 	if nilableSession != nil && nilableSession.IsSSOSession && !qq.publicPaths[req.URL.Path] {
-		isRedirected, err := qq.redirectToSSOSessionCheck(rw, req, mainTx, nilableSession, isReadOnly)
+		isRedirected, err := qq.redirectToSSOSessionCheck(rw, req, mainTx, nilableSession, isQuery)
 		if err != nil || isRedirected {
 			return visitorCtx, nil, isRedirected, err
 		}
@@ -935,11 +954,22 @@ func (qq *Router) context(
 	return ctx, tenantTx, false, err
 }
 
-// redirectToSignIn handles a request without a valid Session. HTMX follows a redirect without
-// telling the user, so a form would close as if it had been saved; it gets an error instead,
-// which keeps what the user entered.
+func removeSessionCookie(req *httpx.Request) {
+	cookies := req.Cookies()
+	req.Header.Del("Cookie")
+	for _, cookie := range cookies {
+		if cookie.Name != cookiex.SessionCookieName() {
+			req.AddCookie(cookie)
+		}
+	}
+}
+
+// redirectToSignIn handles a request without a valid Session. HTMX and the scripts of the user
+// interface follow a redirect without telling the user, so a form would close as if it had been
+// saved; they get an error instead, which keeps what the user entered.
 func redirectToSignIn(rw httpx.ResponseWriter, req *httpx.Request) (bool, error) {
-	if req.Header.Get("HX-Request") == "" {
+	isScriptRequest := strings.Contains(req.Header.Get("Accept"), "application/json")
+	if req.Header.Get("HX-Request") == "" && !isScriptRequest {
 		http.Redirect(rw, req.Request, "/", http.StatusSeeOther)
 		return true, nil
 	}
@@ -961,7 +991,7 @@ func (qq *Router) redirectToSSOSessionCheck(
 	req *httpx.Request,
 	mainTx *entmain.Tx,
 	sessionx *entmain.Session,
-	isReadOnly bool,
+	isQuery bool,
 ) (bool, error) {
 	check := sso.NewSessionCheck(sessionx)
 	if !check.IsDue() || req.URL.Path == signOutPath {
@@ -990,7 +1020,7 @@ func (qq *Router) redirectToSSOSessionCheck(
 	if err != nil {
 		return false, err
 	}
-	if !isPageVisit && (!isHTMX || !isReadOnly) {
+	if !isPageVisit && (!isHTMX || !isQuery) {
 		// A redirect would discard what the user entered.
 		return false, e.NewHTTPErrorf(
 			http.StatusUnauthorized,
@@ -1004,6 +1034,10 @@ func (qq *Router) redirectToSSOSessionCheck(
 		if currentURL, err := url.Parse(req.Header.Get("HX-Current-URL")); err == nil {
 			returnPath = currentURL.RequestURI()
 		}
+	}
+	if sso.LocalPath(returnPath) == "" {
+		// A long query, such as many filters, does not fit into the sign-in attempt.
+		returnPath, _, _ = strings.Cut(returnPath, "?")
 	}
 	target := route2.SSOSessionCheck(organizationID, returnPath)
 	if isHTMX {

@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"reflect"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/go-playground/form"
@@ -27,6 +28,7 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
+	"github.com/simpledms/simpledms/util/namex"
 	"github.com/simpledms/simpledms/util/timex"
 )
 
@@ -181,6 +183,8 @@ func FormDataX[T any](
 	}
 
 	if !skipValidation {
+		clearBlankRequiredFields(data)
+
 		// withRequiredStructEnabled becomes default in v11
 		validatorx := validator.New(validator.WithRequiredStructEnabled())
 
@@ -217,6 +221,25 @@ func FormDataX[T any](
 	*/
 
 	return data, nil
+}
+
+// clearBlankRequiredFields lets the validation treat spaces like an empty field. Passwords may
+// consist of spaces.
+func clearBlankRequiredFields(data any) {
+	value := reflect.ValueOf(data).Elem()
+	if value.Kind() != reflect.Struct {
+		return
+	}
+	for fieldType, field := range value.Fields() {
+		isRequired := slices.Contains(strings.Split(fieldType.Tag.Get("validate"), ","), "required")
+		if field.Kind() != reflect.String || !field.CanSet() || !isRequired ||
+			fieldType.Tag.Get("form_attr_type") == "password" {
+			continue
+		}
+		if namex.Clean(field.String()) == "" {
+			field.SetString("")
+		}
+	}
 }
 
 func StateX[T any](rw httpx.ResponseWriter, req *httpx.Request) *T {
@@ -265,7 +288,12 @@ func State[T any](rw httpx.ResponseWriter, req *httpx.Request) (*T, error) {
 		}
 
 		if req.Method == http.MethodGet && preserveStateStr == "true" {
-			rw.Header().Set("HX-Replace-Url", req.URL.Path+"?"+values.Encode())
+			// Another path is another page, which the Back button must leave again.
+			header := "HX-Push-Url"
+			if currentURL.Path == req.URL.Path {
+				header = "HX-Replace-Url"
+			}
+			rw.Header().Set(header, req.URL.Path+"?"+values.Encode())
 		}
 
 		// for GET requests the params of the requested URL should be processed to, this is
@@ -360,7 +388,7 @@ func RequireTenantOwner(ctx ctxx.Context) error {
 	if !ctx.IsTenantCtx() || ctx.TenantCtx().User.Role != tenantrole.Owner {
 		return e.NewHTTPErrorf(
 			http.StatusForbidden,
-			"Only organization owners can manage users and settings.",
+			"Only organization owners can manage Spaces, users and settings.",
 		)
 	}
 	return nil

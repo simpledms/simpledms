@@ -1,9 +1,11 @@
 package browse
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 
 	autil "github.com/simpledms/simpledms/action/util"
@@ -15,6 +17,7 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
+	"github.com/simpledms/simpledms/util/timex"
 )
 
 // filteredBrowseLocation returns the URL of the file list with the changed state. It keeps an open
@@ -35,6 +38,12 @@ func filteredBrowseLocation(
 	return route.BrowseWithState(state)(tenantID, spaceID, currentDirID)
 }
 
+// amountFieldType is no number field, because browsers drop the separators that they don't expect in
+// numbers: 12,5 would become 125.
+const amountFieldType = "text"
+
+// fieldByProperty returns the field of a property. The event saveNow of navigation_rail.js skips
+// the delay when the user leaves the field.
 func fieldByProperty(
 	propertyx *enttenant.Property,
 	nilableAssignment *enttenant.FilePropertyAssignment,
@@ -56,7 +65,7 @@ func fieldByProperty(
 			Name:         "TextValue",
 			Type:         "text",
 			DefaultValue: defaultValue,
-			HTMXAttrs:    htmxAttrsFn("change, input delay:1000ms"),
+			HTMXAttrs:    htmxAttrsFn("input delay:1000ms, saveNow"),
 		}, true
 	case fieldtype.Number:
 		if nilableAssignment != nil {
@@ -71,7 +80,7 @@ func fieldByProperty(
 			Type:         "number",
 			DefaultValue: defaultValue,
 			// `change` event doesn't work because a change is triggered all the time a user uses arrow increase/decrease
-			HTMXAttrs: htmxAttrsFn("input delay:1000ms"),
+			HTMXAttrs: htmxAttrsFn("input delay:1000ms, saveNow"),
 		}, true
 	case fieldtype.Money:
 		if nilableAssignment != nil {
@@ -84,11 +93,10 @@ func fieldByProperty(
 			},
 			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "MoneyValue",
-			Type:         "number",
-			Step:         "0.01",
+			Type:         amountFieldType,
+			InputMode:    "decimal",
 			DefaultValue: defaultValue,
-			// `change` event doesn't work because a change is triggered all the time a user uses arrow increase/decrease
-			HTMXAttrs: htmxAttrsFn("input delay:1000ms"),
+			HTMXAttrs:    htmxAttrsFn("input delay:1000ms, saveNow"),
 		}, true
 	case fieldtype.Date:
 		if nilableAssignment != nil && !nilableAssignment.DateValue.IsZero() {
@@ -101,12 +109,13 @@ func fieldByProperty(
 			Label:        widget.Tu(autil.PropertyLabel(propertyx)),
 			Name:         "DateValue",
 			Type:         "date",
+			Max:          "9999-12-31", // otherwise, browsers offer six digits for the year
 			DefaultValue: defaultValue,
 			// short delay because going quickly up and down on day or month or
 			// year triggers change event;
 			// 30.01.2026: increased delay because 250ms was to short when
 			// year gets modified manually and focus is lost on update
-			HTMXAttrs: htmxAttrsFn("change delay:1000ms"),
+			HTMXAttrs: htmxAttrsFn("change delay:1000ms, saveNow"),
 		}, true
 	case fieldtype.Checkbox:
 		// TODO cannot handle nil value; is this okay?
@@ -139,41 +148,52 @@ func isFilePropertyCleared(propertyType fieldtype.FieldType, form url.Values) bo
 	}
 }
 
-func filePropertyValuesFromAdd(data *AddFilePropertyValueCmdFormData) filePropertyValues {
-	return filePropertyValues{
-		TextValue:     data.TextValue,
-		NumberValue:   data.NumberValue,
-		MoneyValue:    data.MoneyValue,
-		CheckboxValue: data.CheckboxValue,
-		DateValue:     data.DateValue,
-	}
-}
-
-func filePropertyValuesFromSet(data *SetFilePropertyCmdFormData) filePropertyValues {
-	return filePropertyValues{
-		TextValue:     data.TextValue,
-		NumberValue:   data.NumberValue,
-		MoneyValue:    data.MoneyValue,
-		CheckboxValue: data.CheckboxValue,
-		DateValue:     data.DateValue,
-	}
-}
-
-func filePropertyValue(
-	propertyType fieldtype.FieldType,
-	values filePropertyValues,
+// filePropertyValueFromInput reads a value as it was typed. The fields save themselves without the
+// browser's validation, so the message names the field.
+func filePropertyValueFromInput(
+	propertyx *enttenant.Property,
+	raw string,
 ) (propertymodel.FilePropertyValue, error) {
-	switch propertyType {
+	switch propertyx.Type {
 	case fieldtype.Text:
-		return propertymodel.NewTextFilePropertyValue(values.TextValue), nil
+		return propertymodel.NewTextFilePropertyValue(raw), nil
 	case fieldtype.Number:
-		return propertymodel.NewNumberFilePropertyValue(int64(values.NumberValue))
+		// A number that is out of range becomes the largest possible one, which the model refuses.
+		value, err := strconv.ParseInt(raw, 10, 64)
+		if err != nil && !errors.Is(err, strconv.ErrRange) {
+			return propertymodel.FilePropertyValue{}, e.NewHTTPErrorf(
+				http.StatusBadRequest, "«%s» must be a whole number.", propertyx.Name,
+			)
+		}
+		return propertymodel.NewNumberFilePropertyValue(value)
 	case fieldtype.Money:
-		return propertymodel.NewDecimalMoneyFilePropertyValue(values.MoneyValue)
+		hundredths, isAmount := propertymodel.ParseAmount(raw)
+		if !isAmount {
+			return propertymodel.FilePropertyValue{}, e.NewHTTPErrorf(
+				http.StatusBadRequest, "«%s» must be an amount with at most two decimals.", propertyx.Name,
+			)
+		}
+		return propertymodel.NewMoneyFilePropertyValue(hundredths)
 	case fieldtype.Date:
-		return propertymodel.NewDateFilePropertyValue(values.DateValue)
+		value, err := timex.ParseDate(raw)
+		if err != nil {
+			return propertymodel.FilePropertyValue{}, e.NewHTTPErrorf(
+				http.StatusBadRequest, "«%s» must be a valid date.", propertyx.Name,
+			)
+		}
+		// Browsers send the year 26 when somebody types only the last two digits of 2026.
+		if value.Year() < 1000 {
+			return propertymodel.FilePropertyValue{}, e.NewHTTPErrorf(
+				http.StatusBadRequest, "«%s» needs a year with four digits.", propertyx.Name,
+			)
+		}
+		return propertymodel.NewDateFilePropertyValue(value)
 	case fieldtype.Checkbox:
-		return propertymodel.NewCheckboxFilePropertyValue(values.CheckboxValue), nil
+		value, err := strconv.ParseBool(raw)
+		if err != nil {
+			return propertymodel.FilePropertyValue{}, err
+		}
+		return propertymodel.NewCheckboxFilePropertyValue(value), nil
 	default:
 		return propertymodel.FilePropertyValue{}, e.NewHTTPErrorf(
 			http.StatusBadRequest, "Unsupported field type.",

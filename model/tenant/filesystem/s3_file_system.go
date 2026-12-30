@@ -503,7 +503,7 @@ func (qq *S3FileSystem) PrepareFileVersionUpload(
 func (qq *S3FileSystem) prepareUploadMetadata(ctx ctxx.Context, originalFilename string) (*uploadMetadata, error) {
 	if filepath.Clean(originalFilename) != originalFilename || !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
-		return nil, NewFilenameError()
+		return nil, NewFilenameError(originalFilename)
 	}
 
 	tmpStoragePrefix := pathx.S3TemporaryStoragePrefix(ctx.TenantCtx().TenantID)
@@ -826,6 +826,24 @@ func (qq *S3FileSystem) finalizePreparedUploadAs(
 
 	var filex *enttenant.File
 	if prepared.FileID == 0 {
+		// Uploads take a while, and the folder may have been deleted in the meantime.
+		parentExists, err := ctx.TenantCtx().TTx.File.Query().
+			Where(
+				file.ID(prepared.ParentDirFileID),
+				file.SpaceID(ctx.SpaceCtx().Space.ID),
+				file.IsDirectory(true),
+			).
+			Exist(ctx)
+		if err != nil {
+			log.Println(err)
+			return err
+		}
+		if !parentExists {
+			return e.NewHTTPErrorf(
+				http.StatusConflict,
+				"The folder was deleted during the upload. Please upload the file to another folder.",
+			)
+		}
 		filex, err = ctx.TenantCtx().TTx.File.Create().
 			SetName(filename).
 			SetSource(prepared.Source).
@@ -836,6 +854,10 @@ func (qq *S3FileSystem) finalizePreparedUploadAs(
 			SetIsInInbox(prepared.IsInInbox).
 			Save(ctx)
 		if err != nil {
+			// Another upload can have used the name in the meantime.
+			if enttenant.IsConstraintError(err) {
+				return newNameTakenError(filename)
+			}
 			return err
 		}
 		prepared.FileID = filex.ID
@@ -1288,7 +1310,7 @@ func (qq *S3FileSystem) saveFile(
 	originalFilename = filepath.Clean(originalFilename)
 	if !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
-		return nil, "", savedFileResult{}, NewFilenameError()
+		return nil, "", savedFileResult{}, NewFilenameError(originalFilename)
 	}
 
 	fileExtension := filepath.Ext(originalFilename)
@@ -1550,7 +1572,7 @@ func (qq *S3FileSystem) PrepareTemporaryAccountUploadWithSource(
 	originalFilename = filepath.Clean(originalFilename)
 	if !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
-		return nil, NewFilenameError()
+		return nil, NewFilenameError(originalFilename)
 	}
 
 	storageFilenameWithoutExt := fmt.Sprintf("%s-%06d", uploadToken, fileIndex)

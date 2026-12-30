@@ -50,7 +50,7 @@ func (qq *DocumentTypeFilterPartial) Handler(rw httpx.ResponseWriter, req *httpx
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 	if req.Header.Get("HX-Target") == qq.ID() {
 		return qq.infra.Renderer().Render(rw, ctx, qq.Widget(ctx, data, state))
 	}
@@ -105,6 +105,9 @@ func (qq *DocumentTypeFilterPartial) Widget(
 			// TODO make it a InputChip instead of adding a `close` TrailingIcon?
 			//		or at least make Icon and IconButton?
 			documentTypeChips = append(documentTypeChips, &widget.FilterChip{
+				Widget: widget.Widget[widget.FilterChip]{
+					ID: fmt.Sprintf("documentTypeFilter-%d", documentType.ID),
+				},
 				Name:         "DocumentTypeID", // must match name in struct
 				Label:        widget.Tu(documentType.Name),
 				IsChecked:    documentType.ID == state.DocumentTypeID,
@@ -114,6 +117,7 @@ func (qq *DocumentTypeFilterPartial) Widget(
 					HxPost: qq.actions.ToggleDocumentTypeFilterCmd.Endpoint(),
 					HxVals: util.JSON(qq.actions.ToggleDocumentTypeFilterCmd.Data(data.CurrentDirID, documentType.ID)),
 					HxSwap: "none",
+					HxSync: qq.actions.FiltersDialog.HxSync(),
 				},
 			})
 		}
@@ -197,6 +201,9 @@ func (qq *DocumentTypeFilterPartial) attributeBlock(
 			icon = "label_important"
 		}
 		chips = append(chips, &widget.FilterChip{
+			Widget: widget.Widget[widget.FilterChip]{
+				ID: fmt.Sprintf("attributeTagFilter-%d-%d", attributex.ID, tagx.ID),
+			},
 			Label:       widget.Tu(tagx.Name),
 			LeadingIcon: icon,
 			IsChecked:   slices.Contains(state.CheckedTagIDs, int(tagx.ID)),
@@ -204,6 +211,7 @@ func (qq *DocumentTypeFilterPartial) attributeBlock(
 				HxPost: qq.actions.ToggleTagFilterCmd.Endpoint(),
 				HxVals: util.JSON(qq.actions.ToggleTagFilterCmd.Data(data.CurrentDirID, tagx.ID)),
 				HxSwap: "none",
+				HxSync: qq.actions.FiltersDialog.HxSync(),
 			},
 		})
 	}

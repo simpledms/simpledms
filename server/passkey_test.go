@@ -59,6 +59,9 @@ type passkeyTestCeremony struct {
 			User      struct {
 				ID protocol.URLEncodedBase64 `json:"id"`
 			} `json:"user"`
+			ExcludeCredentials []struct {
+				ID protocol.URLEncodedBase64 `json:"id"`
+			} `json:"excludeCredentials"`
 		} `json:"publicKey"`
 	} `json:"options"`
 }
@@ -148,7 +151,6 @@ func (qq *passkeyTestDevice) finishBody(
 	qq.t.Helper()
 	body, err := json.Marshal(map[string]any{
 		"challengeId": ceremony.ChallengeID,
-		"name":        "Test passkey",
 		"credential": map[string]any{
 			"id":       qq.credentialID,
 			"rawId":    qq.credentialID,
@@ -264,6 +266,38 @@ func TestPasskeyRegistrationIsBoundToItsSession(t *testing.T) {
 	if harness.mainDB.ReadWriteConn.PasskeyCredential.Query().ExistX(t.Context()) {
 		t.Fatal("another session registered a passkey")
 	}
+}
+
+// An authenticator keeps one passkey per account and overwrites it otherwise. The account would
+// then list a passkey that no longer works.
+func TestPasskeyRegistrationExcludesTheDevicesThatHaveOne(t *testing.T) {
+	harness := newPasskeyTestHarness(t)
+	accountx, _ := signUpAccount(t, harness, "passkey@example.com")
+	device := registeredPasskeyTestDevice(t, harness, accountx.ID)
+
+	excluded := device.beginRegistration(device.identityConfirmation()).
+		Options.PublicKey.ExcludeCredentials
+
+	if len(excluded) != 1 || !bytes.Equal(excluded[0].ID, device.credentialID) {
+		t.Fatalf("excluded credentials = %v, want the registered one", excluded)
+	}
+}
+
+// passkey.js would follow a redirect to the sign-in page and take it for an answer.
+func TestPasskeyScriptLearnsThatTheSessionExpired(t *testing.T) {
+	harness := newPasskeyTestHarness(t)
+	device := newPasskeyTestDevice(t, harness)
+	device.cookies[cookiex.SessionCookieName()] = "expired"
+	req := httptest.NewRequest(
+		http.MethodPost, harness.actions.Auth.PasskeyRegisterBeginCmd.Endpoint(), strings.NewReader("{}"),
+	)
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("Content-Type", "application/json")
+
+	rr := device.do(req)
+
+	requireSSOStatus(t, rr, http.StatusUnauthorized)
+	assertContains(t, rr.Body.String(), "Your session has expired.")
 }
 
 // A passkey proves who signs in, on which site, and that it happens now.
@@ -532,7 +566,7 @@ func TestResetPasswordKeepsTheTemporaryPasswordWithoutMails(t *testing.T) {
 				"Email": {"admin@example.com"},
 			},
 		)
-		wantStatus, wantMessage := http.StatusOK, "a new temporary password was sent"
+		wantStatus, wantMessage := http.StatusOK, "an email with the next steps was sent"
 		if !areMailsSent {
 			wantStatus, wantMessage = http.StatusBadRequest, "this server does not send emails"
 		}

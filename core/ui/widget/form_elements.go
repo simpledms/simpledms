@@ -514,7 +514,8 @@ func LabelFromIdentifier(identifier string) string {
 	// Delimited method because it doesn't accept space as delimiter;
 	labelRunes := []rune(strcase.ToDelimited(identifier, ' '))
 	labelRunes[0] = unicode.ToUpper(labelRunes[0])
-	return string(labelRunes)
+	// These terms are names, see docs/adrs/2026.10-ui_terminology_and_action_conventions.md.
+	return strings.NewReplacer(" inbox", " Inbox", " space", " Space").Replace(string(labelRunes))
 }
 
 func enum(ctx ctxx.Context, element *formElement, kind reflect.Kind, value interface{}, typex reflect.Type, isHidden bool, allowedValues []string) {

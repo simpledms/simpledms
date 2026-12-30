@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http/httptest"
 	"net/url"
-	"strconv"
 	"testing"
 
 	"entgo.io/ent/dialect/sql"
@@ -34,7 +33,6 @@ func TestMCPClassificationUsesDesiredStateAcrossTransports(t *testing.T) {
 	var simpleTagID, groupTagID, superTagID, childTagID string
 	var textID, numberID, moneyID, dateID, checkboxID string
 	var documentTypeID string
-	var documentTypeInternalID int64
 	if err := withTenantContext(t, h, fixture.account, fixture.tenant, fixture.db, func(
 		_ *entmain.Tx, _ *enttenant.Tx, tc *ctxx.TenantContext,
 	) error {
@@ -105,7 +103,6 @@ func TestMCPClassificationUsesDesiredStateAcrossTransports(t *testing.T) {
 			return err
 		}
 		documentTypeID = documentTypex.Data.PublicID.String()
-		documentTypeInternalID = documentTypex.Data.ID
 		return nil
 	}); err != nil {
 		t.Fatal(err)
@@ -209,17 +206,17 @@ func TestMCPClassificationUsesDesiredStateAcrossTransports(t *testing.T) {
 		}
 	}
 
-	toggled := fixture.browserAt(
+	deselected := fixture.browserAt(
 		route.Inbox(fixture.tenant.PublicID.String(), fixture.spaceID, fixture.fileID),
 		h.actions.Browse.SelectDocumentTypePartial.Endpoint(), url.Values{
-			"FileID": {fixture.fileID}, "DocumentTypeID": {strconv.FormatInt(documentTypeInternalID, 10)},
+			"FileID": {fixture.fileID}, "DocumentTypeID": {"0"},
 		})
-	if toggled.Code != 200 {
-		t.Fatalf("browser document-type toggle: %d %s", toggled.Code, toggled.Body.String())
+	if deselected.Code != 200 {
+		t.Fatalf("browser document-type deselection: %d %s", deselected.Code, deselected.Body.String())
 	}
 	fileData = callMCP(t, client, "get_file", map[string]any{"file_id": fixture.fileID})
 	if _, exists := fileData["document_type"]; exists {
-		t.Fatalf("browser toggle was not reflected through MCP: %v", fileData)
+		t.Fatalf("browser deselection was not reflected through MCP: %v", fileData)
 	}
 
 	assertMCPToolError(t, readClient, "assign_tag", map[string]any{

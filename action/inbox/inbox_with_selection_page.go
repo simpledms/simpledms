@@ -109,11 +109,7 @@ func (qq *InboxWithSelectionPage) render(
 		Content:    content, // TODO pass in filex?
 	}
 
-	renderFullPage := req.Header.Get("HX-Request") == ""
-
-	if renderFullPage {
-		viewx = partial2.NewBase(widget.T("Inbox"), viewx)
-	}
+	viewx = partial2.NewPage(rw, req, ctx, widget.T("Inbox"), viewx)
 
 	return qq.infra.Renderer().Render(
 		rw,

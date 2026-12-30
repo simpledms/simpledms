@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 import {
-	confirmIdentity, createSpaceAndSelect, goToUsers, openCreateUserDialog, selectOptionByLabel, uniqueSuffix,
+	confirmIdentity, createSpaceAndSelect, goToUsers, loginEmail, openCreateUserDialog, selectOptionByLabel,
+	uniqueSuffix,
 } from "./helpers";
 import { createMCPCredential, openCreateMCPCredential, openMCPCredentials, selectSpace } from "./mcp_helpers";
 
@@ -42,6 +44,8 @@ test.describe("identity confirmation", () => {
 
 		await createMCPCredential(form);
 		await expect(createdSecret(page)).toBeVisible();
+		// It would look as if the second attempt had failed too.
+		await expect(page.getByText("The password is wrong.")).toHaveCount(0, { timeout: 2000 });
 	});
 
 	test("editing a user needs the password only to make an owner", async ({ page }) => {
@@ -123,7 +127,32 @@ test.describe("identity confirmation", () => {
 		await page.getByRole("dialog").getByRole("button", { name: "Regenerate", exact: true }).click();
 		await expect(backupCodes).toBeVisible();
 		const backupCode = (await backupCodes.getByRole("textbox").inputValue()).split("\n")[0];
+
+		// The codes are shown only once and have to be saved, on a phone too.
+		await page.keyboard.press("Escape");
+		await page.keyboard.press("Escape");
+		await page.mouse.click(5, 5);
+		await expect(backupCodes).toBeVisible();
+		await page.setViewportSize({ width: 390, height: 844 });
+		const [download] = await Promise.all([
+			page.waitForEvent("download"),
+			backupCodes.getByRole("button", { name: "Download", exact: true }).click(),
+		]);
+		const savedCodes = readFileSync(await download.path(), "utf8");
+		expect(savedCodes).toContain(backupCode);
+		expect(savedCodes).toContain(loginEmail); // needed to sign in with a code
+		await page.evaluate(() => {
+			// The print dialog of the browser would block the test.
+			new MutationObserver(([change]) => {
+				const frame = change.addedNodes[0] as HTMLIFrameElement;
+				if (frame.contentWindow) frame.contentWindow.print = () => {};
+			}).observe(document.body, { childList: true });
+		});
+		await backupCodes.getByRole("button", { name: "Print codes", exact: true }).click();
+		await expect(page.locator("iframe").contentFrame().getByText("SimpleDMS backup codes")).toHaveCount(1);
+		await page.setViewportSize({ width: 1280, height: 720 });
 		await backupCodes.getByRole("button", { name: /Close/ }).last().click();
+		await expect(backupCodes).toBeHidden();
 
 		// Users who lost their device register a new one with a backup code.
 		await devTools.send("WebAuthn.removeVirtualAuthenticator", { authenticatorId });

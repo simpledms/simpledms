@@ -131,7 +131,7 @@ func (qq *SystemConfig) ChangePassphrase(
 	ctx ctxx.Context,
 	currentPassphrase, newPassphrase, confirmNewPassphrase string,
 ) error {
-	if newPassphrase == "" {
+	if strings.TrimSpace(newPassphrase) == "" {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "New passphrase is required.")
 	}
 	if newPassphrase != confirmNewPassphrase {

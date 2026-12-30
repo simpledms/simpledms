@@ -36,6 +36,10 @@ type Dialog struct {
 	FooterActions []IWidget
 	// CloseLabel  string
 
+	// IsClosedByButtonOnly protects content that cannot be shown again against Escape and clicks
+	// next to the dialog.
+	IsClosedByButtonOnly bool
+
 	IsOpenOnLoad bool
 	// IsOpenOnLoadOnLargeScreens opens the dialog on load only from the lg breakpoint (1200px),
 	// where side sheets are non-modal and fit beside the content.

@@ -38,7 +38,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Messages after too many attempts say how long to wait.
 - Confirmations name the affected object and the consequence.
 - The Trash shows who deleted a file, and the message after restoring names the folder and has a link to the file.
-- The current version of a file is marked, and the dialogs for a new version say that the file takes its name.
+- The current version of a file is marked, and the dialogs for a new version say which name the file gets.
 - The upload dialog shows the maximum file size, and the system settings show the upload limit.
 - The details of a file say why it has no recognized text.
 - Duplicates that are in the Inbox are marked and open there.
@@ -48,6 +48,13 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - User lists show the role as text.
 - Sign-in, Space, SSO, field and passphrase dialogs explain options that are easy to misunderstand.
 - Password fields state the minimum length.
+- The dialogs for registering and deleting a passkey name the passkey and say what happens to your backup codes and your password.
+- Downloaded and printed backup codes contain the email address you need to use them. On phones, you can copy, download and print them too.
+- "Forgot password?" tells accounts with a passkey how to sign in. Before, they got a temporary password that they could not use.
+- WAV and OGG recordings play in the preview.
+- If the browser cannot display a PDF, the preview says so and offers the download.
+- The title of the browser tab names the current page.
+- Outlined buttons and filter chips show when they have the keyboard focus.
 - Dialogs that have nothing to choose from say so and link to the page where you can add it.
 - Screen readers announce the names of icon buttons, dialogs and previews, and no longer announce forms as links.
 - WebDAV errors state the reason.
@@ -64,6 +71,9 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - German texts say "anmelden" instead of "einloggen" and "Eigentümer" instead of "Besitzer". French texts use "vous".
 - Two document types in a Space can no longer get the same name. Existing ones keep theirs.
 - First and last names can have at most 50 characters, and the name of an organization at most 80. Longer names stay until you edit them.
+- The Back button of the browser returns to the previous folder or closes the file you opened. Before, it left Files.
+- The backup codes close only with the button, not with Escape or a click next to the dialog, because they are shown only once.
+- Amounts can have at most two decimals, and dates need a year with four digits. Before, SimpleDMS rounded or changed such values without a message.
 - The operating system no longer offers SimpleDMS to open JavaScript and WOFF files. You can still upload them.
 - Registering or deleting a passkey and regenerating backup codes sign you out on your other devices, so that a stolen session does not stay signed in.
 - Sensitive actions ask for your password in their dialog, or for your passkey if you sign in with one. These are adding or deleting a passkey, regenerating backup codes, clearing a temporary password, setting the first app passphrase, creating a WebDAV or MCP credential, creating a user, making a user an owner, resetting the SSO link of a user, and changing SSO or passkey enforcement for the organization. Setting a first password asks only if you signed in more than 15 minutes ago. If you signed in with SSO, there is no question, but you must have signed in within the last 15 minutes.
@@ -77,23 +87,54 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Pages that fail to load show an error page instead of a blank one.
 - Clearing a number or money field removes the value instead of saving 0.
 - Filling in two date fields in a row saves both.
+- A value you just typed is saved if you leave the field, the file or the page right away, and the next click counts.
+- Amounts are saved as you typed them, with a dot or a comma. Before, 1.234 could become 1.23 and 12,50 could become 1250.
+- Values that cannot be saved, such as incomplete dates, get a message that names the field.
 - Field filters find files in subfolders.
 - Changing a filter keeps the open file open.
+- Filters on a deleted tag, field or document type no longer leave the list empty.
+- Searching or filtering after you scrolled down no longer shows files twice. This also applies to the folders in the "Move" dialog.
+- The title of an open file changes with its document type, tags and fields.
+- Clicking a tag or a document type sets what you chose, also after a double click or if somebody else changed it in the meantime.
+- A double click no longer creates an entry twice, and "Mark as done" no longer files the next document too.
+- Names can no longer consist of spaces, and spaces at the start and the end are removed. Before, a list could show several entries with the same name.
+- Two files in a folder can no longer have the same name if one comes from macOS and stores umlauts differently.
+- The message about a name that is too long says that umlauts and emojis count more than once.
+- Lists of users and Spaces are sorted regardless of capital letters and umlauts.
+- Dates and times use your time zone everywhere. Before, many were in the time zone of the server.
 - File, folder and tag names are no longer translated, and names with "%" are shown correctly.
 - The Fields and Versions tabs work in the Trash.
-- Unzipping reports a failure instead of ending without a message.
+- Unzipping an archive no longer fails. If a file in the archive cannot be saved, a message says why, and no empty folders are left. Umlauts in archives from Windows are kept.
+- A file uploaded to a folder that is deleted in the meantime is refused with a message. Before, the file was lost and searching the Space failed.
+- If you close the upload dialog during an upload, you still get its result.
+- "Move" on an Inbox file that is open in Files takes it out of the Inbox.
+- If sharing files with the app fails, you see the reason instead of HTML source.
+- The search finds the text of a new version, also if the text of the old one was still being recognized during the upload.
+- The preview shows the umlauts of text files that are not stored as UTF-8.
+- An older version is downloaded with its own name and file type.
 - Your browser or WebDAV client reports a download that breaks off. Before, the incomplete file could be saved as if it were complete.
-- Slow downloads no longer keep other users from loading pages.
+- Slow downloads no longer keep other users from loading pages, and unfinished requests no longer keep them from saving changes.
 - Downloaded files keep spaces and umlauts in their names.
 - Emails use the language of the recipient.
-- Messages of actions that load a new page are shown, for example after signing in with a backup code.
+- Messages of actions that load a new page are shown, for example after signing in with a backup code. Messages also appear while the details of a file are open.
+- Links to deleted files, folders and document types say that the item does not exist instead of "Something went wrong".
+- Dialogs no longer appear in the language of another user who opens one at the same moment.
 - The "Meeting notes" template keeps its "Participants" field.
 - Escape closes a menu right after it was opened.
+- The "Actions" menu of the last rows stays inside the window. Before, "Delete" could be out of reach in new versions of Chrome.
+- The "Move" dialog shows its folders in low windows, such as on a phone in landscape.
+- The first field of a page or dialog has the focus right away, and closing a dialog returns the focus to the button that opened it.
 - Dialogs no longer jump back to the first field if you go to the next one right after they open.
 - New organizations are set up in the order in which they registered.
 - Filter chips wrap instead of being cut off.
 - The root folder of a Space can no longer be deleted or renamed by a direct request. Deleting it made an empty Space unusable.
 - An expired temporary password no longer prevents you from changing your password.
+- The account page offers "Change password" and "Set password" when you need them.
+- Signing in works from a tab that still shows the sign-in page after you signed in or out in another one.
+- An unlock page that was opened before somebody unlocked the app continues to the app.
+- Registering a second passkey on the same device is refused. Before, it made the first one unusable, although the list still showed it.
+- Different users can use the same label for a WebDAV credential in a Space, and the label of a revoked credential can be used again.
+- Inviting somebody who has an account in another organization says so instead of "An entry with this name already exists."
 - If registering a passkey fails or you cancel it, the dialog stays open. A double click no longer starts the registration twice.
 - If your organization requires a passkey, the backup codes stay open after you register it. Before, the next page replaced them at once.
 - A database error no longer signs you out.
@@ -111,6 +152,8 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 - Limits on sign-in attempts count all addresses of an IPv6 network (/64) as one client. Before, a client could get around them by changing its address.
 - Requests from a few addresses can no longer keep everybody else from signing in, or an operator from unlocking the app.
 - Backup codes, the last step of a passkey sign-in and password changes have limits for each client or session.
+- The minimum length of a password counts characters. Before, umlauts and emojis counted more than once, so shorter passwords were accepted.
+- The app passphrase can no longer consist of spaces.
 - Supporters can no longer create backup codes for the accounts of admins and other supporters.
 - Go was updated to 1.27.5 and golang.org/x/net to 0.65.0, which fix known vulnerabilities.
 
@@ -124,10 +167,11 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 ### Upgrade notes
 
 - Database migrations run on startup. Back up your data before the upgrade.
-- The migrations of the main database add tables and columns for SSO, permanent deletion, the last use of MCP credentials and the organization of an email. They also tie passkey registrations to sessions, so restart any registration that was in progress during the update.
+- The migrations of the main database add tables and columns for SSO, permanent deletion, the last use of MCP credentials and the organization of an email, and allow the same WebDAV label for several users. They also tie passkey registrations to sessions, so restart any registration that was in progress during the update.
 - The migration of every organization database adds a list of files that still have to be removed from the storage.
 - If SimpleDMS serves HTTPS itself, it closes an HTTP/2 connection that accepts no data for ten minutes.
 - Existing MCP credentials with write access can now delete files in the Trash permanently and move Inbox files to other Spaces. Revoke credentials that must not do this. Owners can also disable permanent deletion for the whole organization.
+- The browser sends its time zone in the new cookie `simpledms_timezone`. If your privacy policy lists cookies, add it.
 - To use SSO, set `SIMPLEDMS_PUBLIC_ORIGIN`. The server must be able to reach the provider.
 - Behind a reverse proxy, check that `SIMPLEDMS_TRUSTED_PROXY_CIDRS` is set. Without it, all visitors count as one client for the limits on sign-in attempts.
 - SimpleDMS is now tested with Xberg 1.5.4 instead of 1.3.6. If you update your Xberg container, set `XBERG_ALLOW_UNAUTHENTICATED: "true"` for it, because SimpleDMS sends no token. Keep Xberg on a private network, because it then accepts requests from everyone who can reach it.

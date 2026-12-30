@@ -18,6 +18,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/tenantmembership"
 	usermodel "github.com/simpledms/simpledms/model/tenant/user"
 	"github.com/simpledms/simpledms/util/e"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 // maxNameLength is also the limit in the forms. Emails contain the names, so they must not have room
@@ -176,7 +177,9 @@ func createOwnedUser(
 	nilableCreatorID *int64,
 ) (*entmain.Account, error) {
 	repository := NewEntTenantUserRepository()
-	accountx, err := repository.CreateAccount(ctx, firstName, lastName, language, email)
+	accountx, err := repository.CreateAccount(
+		ctx, namex.Clean(firstName), namex.Clean(lastName), language, email,
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -228,6 +231,8 @@ func Edit(
 		}
 	}
 
+	firstName = namex.Clean(firstName)
+	lastName = namex.Clean(lastName)
 	err = userx.Update().SetFirstName(firstName).SetLastName(lastName).Exec(ctx)
 	if err != nil {
 		log.Println(err)

@@ -46,6 +46,9 @@ func (qq *EditSpaceCmd) Data(
 }
 
 func (qq *EditSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	if err := autil.RequireTenantOwner(ctx); err != nil {
+		return err
+	}
 	data, err := autil.FormData[EditSpaceCmdData](rw, req, ctx)
 	if err != nil {
 		return err

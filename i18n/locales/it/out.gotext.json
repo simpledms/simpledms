@@ -347,10 +347,37 @@
             "fuzzy": true
         },
         {
-            "id": "Delete this passkey?",
-            "message": "Delete this passkey?",
-            "translation": "Eliminare questo Passkey?",
+            "id": "Delete the passkey «{PasskeyName}»? It is your last one. You sign in with a password afterwards, and your backup codes stop working.",
+            "message": "Delete the passkey «{PasskeyName}»? It is your last one. You sign in with a password afterwards, and your backup codes stop working.",
+            "translation": "Eliminare il Passkey «{PasskeyName}»? È l'ultimo. In seguito accederai con una password e i tuoi codici di backup non funzioneranno più.",
             "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "PasskeyName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "data.PasskeyName"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Delete the passkey «{PasskeyName}»?",
+            "message": "Delete the passkey «{PasskeyName}»?",
+            "translation": "Eliminare il Passkey «{PasskeyName}»?",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "PasskeyName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "data.PasskeyName"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -717,10 +744,10 @@
             "fuzzy": true
         },
         {
-            "id": "If an account with this email exists, a new temporary password was sent.",
-            "message": "If an account with this email exists, a new temporary password was sent.",
-            "translation": "Se esiste un account con questa email, è stata inviata una nuova password temporanea.",
-            "translatorComment": "Translated from English by Codex",
+            "id": "If an account with this email exists, an email with the next steps was sent.",
+            "message": "If an account with this email exists, an email with the next steps was sent.",
+            "translation": "Se esiste un account con questa email, è stata inviata un'email con i prossimi passi.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -1227,18 +1254,18 @@
             "fuzzy": true
         },
         {
-            "id": "Created: {LanguageBCP47}",
-            "message": "Created: {LanguageBCP47}",
-            "translation": "Creazione: {LanguageBCP47}",
+            "id": "Created: {AuthoredAt}",
+            "message": "Created: {AuthoredAt}",
+            "translation": "Creazione: {AuthoredAt}",
             "translatorComment": "Translated from English by Codex",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "AuthoredAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(*note.AuthoredAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.AuthoredAt)"
                 }
             ],
             "fuzzy": true
@@ -1251,9 +1278,9 @@
             "fuzzy": true
         },
         {
-            "id": "Edited by {Editor}: {LanguageBCP47}",
-            "message": "Edited by {Editor}: {LanguageBCP47}",
-            "translation": "Modificata da {Editor}: {LanguageBCP47}",
+            "id": "Edited by {Editor}: {EditedAt}",
+            "message": "Edited by {Editor}: {EditedAt}",
+            "translation": "Modificata da {Editor}: {EditedAt}",
             "translatorComment": "Translated from English by Codex",
             "placeholders": [
                 {
@@ -1265,12 +1292,12 @@
                     "expr": "editor"
                 },
                 {
-                    "id": "LanguageBCP47",
+                    "id": "EditedAt",
                     "string": "%[2]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "timex.NewDateTime(*note.EditedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.EditedAt)"
                 }
             ],
             "fuzzy": true
@@ -1283,18 +1310,18 @@
             "fuzzy": true
         },
         {
-            "id": "Deleted: {LanguageBCP47}",
-            "message": "Deleted: {LanguageBCP47}",
-            "translation": "Eliminato: {LanguageBCP47}",
+            "id": "Deleted: {DeletedAt}",
+            "message": "Deleted: {DeletedAt}",
+            "translation": "Eliminato: {DeletedAt}",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "DeletedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(*note.DeletedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.DeletedAt)"
                 }
             ],
             "fuzzy": true
@@ -1466,18 +1493,18 @@
             "fuzzy": true
         },
         {
-            "id": "Uploaded {LanguageBCP47}",
-            "message": "Uploaded {LanguageBCP47}",
-            "translation": "Caricato il {LanguageBCP47}",
+            "id": "Uploaded {UploadedAt}",
+            "message": "Uploaded {UploadedAt}",
+            "translation": "Caricato il {UploadedAt}",
             "translatorComment": "Translated from English by Codex",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "UploadedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(match.UploadedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(match.UploadedAt)"
                 }
             ],
             "fuzzy": true
@@ -1725,18 +1752,18 @@
             "fuzzy": true
         },
         {
-            "id": "Created {LanguageBCP47}",
-            "message": "Created {LanguageBCP47}",
-            "translation": "Creato il {LanguageBCP47}",
+            "id": "Created {CreatedAt}",
+            "message": "Created {CreatedAt}",
+            "translation": "Creato il {CreatedAt}",
             "translatorComment": "Translated from English by Codex",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "CreatedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(filex.CreatedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(filex.CreatedAt)"
                 }
             ],
             "fuzzy": true
@@ -1944,9 +1971,9 @@
             "fuzzy": true
         },
         {
-            "id": "The file is renamed to the name of the Inbox file.",
-            "message": "The file is renamed to the name of the Inbox file.",
-            "translation": "Il file prende il nome del file dell'Inbox.",
+            "id": "The file is renamed to the name of the Inbox file, unless another file in the folder has this name.",
+            "message": "The file is renamed to the name of the Inbox file, unless another file in the folder has this name.",
+            "translation": "Il file prende il nome del file dell'Inbox, a meno che un altro file nella cartella abbia già questo nome.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -2098,6 +2125,74 @@
             "message": "Reset filters",
             "translation": "Reimposta filtri",
             "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» must be a whole number.",
+            "message": "«{Name}» must be a whole number.",
+            "translation": "«{Name}» deve essere un numero intero.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» must be an amount with at most two decimals.",
+            "message": "«{Name}» must be an amount with at most two decimals.",
+            "translation": "«{Name}» deve essere un importo con al massimo due decimali.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» must be a valid date.",
+            "message": "«{Name}» must be a valid date.",
+            "translation": "«{Name}» deve essere una data valida.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "«{Name}» needs a year with four digits.",
+            "message": "«{Name}» needs a year with four digits.",
+            "translation": "«{Name}» richiede un anno di quattro cifre.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -2528,16 +2623,16 @@
             "fuzzy": true
         },
         {
-            "id": "Document type deselected.",
-            "message": "Document type deselected.",
-            "translation": "Tipo documento deselezionato.",
+            "id": "Document type selected.",
+            "message": "Document type selected.",
+            "translation": "Tipo documento selezionato.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {
-            "id": "Document type selected.",
-            "message": "Document type selected.",
-            "translation": "Tipo documento selezionato.",
+            "id": "Document type deselected.",
+            "message": "Document type deselected.",
+            "translation": "Tipo documento deselezionato.",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -2577,13 +2672,6 @@
             "fuzzy": true
         },
         {
-            "id": "Could not create folder structure.",
-            "message": "Could not create folder structure.",
-            "translation": "Impossibile creare la struttura di cartelle.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "The archive could not be unzipped. No files were added.",
             "message": "The archive could not be unzipped. No files were added.",
             "translation": "Non è stato possibile estrarre l'archivio. Nessun file è stato aggiunto.",
@@ -2602,6 +2690,13 @@
             "message": "Archive unzipped.",
             "translation": "Archivio estratto.",
             "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "Archive unzipped. Empty files were left out.",
+            "message": "Archive unzipped. Empty files were left out.",
+            "translation": "Archivio estratto. I file vuoti sono stati tralasciati.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -3483,18 +3578,18 @@
             "fuzzy": true
         },
         {
-            "id": "Last used: {LanguageBCP47}",
-            "message": "Last used: {LanguageBCP47}",
-            "translation": "Ultimo utilizzo: {LanguageBCP47}",
+            "id": "Last used: {LastUsedAt}",
+            "message": "Last used: {LastUsedAt}",
+            "translation": "Ultimo utilizzo: {LastUsedAt}",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "LastUsedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(*credentialx.LastUsedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*credentialx.LastUsedAt)"
                 }
             ],
             "fuzzy": true
@@ -4884,18 +4979,18 @@
             "fuzzy": true
         },
         {
-            "id": "Attribute «{NewName}» updated.",
-            "message": "Attribute «{NewName}» updated.",
-            "translation": "Attributo «{NewName}» aggiornato.",
+            "id": "Attribute «{Name}» updated.",
+            "message": "Attribute «{Name}» updated.",
+            "translation": "Attributo «{Name}» aggiornato.",
             "translatorComment": "Translated from English by Codex",
             "placeholders": [
                 {
-                    "id": "NewName",
+                    "id": "Name",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.NewName"
+                    "expr": "attributex.Data.Name"
                 }
             ],
             "fuzzy": true
@@ -4950,18 +5045,18 @@
             "fuzzy": true
         },
         {
-            "id": "Document type renamed to «{NewName}».",
-            "message": "Document type renamed to «{NewName}».",
-            "translation": "Tipo documento rinominato in «{NewName}».",
+            "id": "Document type renamed to «{Name}».",
+            "message": "Document type renamed to «{Name}».",
+            "translation": "Tipo documento rinominato in «{Name}».",
             "translatorComment": "Translated from English by Codex",
             "placeholders": [
                 {
-                    "id": "NewName",
+                    "id": "Name",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.NewName"
+                    "expr": "documentTypex.Data.Name"
                 }
             ],
             "fuzzy": true
@@ -5816,7 +5911,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.Name"
+                    "expr": "propertyx.Name"
                 }
             ],
             "fuzzy": true
@@ -5896,7 +5991,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.Name"
+                    "expr": "spacex.Name"
                 }
             ],
             "fuzzy": true
@@ -6334,7 +6429,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "tagx.Name"
+                    "expr": "subTag.Name"
                 }
             ],
             "fuzzy": true
@@ -6773,10 +6868,10 @@
             "fuzzy": true
         },
         {
-            "id": "Only organization owners can manage users and settings.",
-            "message": "Only organization owners can manage users and settings.",
-            "translation": "Solo i proprietari dell'organizzazione possono gestire utenti e impostazioni.",
-            "translatorComment": "Translated from English by Claude.",
+            "id": "Only organization owners can manage Spaces, users and settings.",
+            "message": "Only organization owners can manage Spaces, users and settings.",
+            "translation": "Solo i proprietari dell'organizzazione possono gestire Space, utenti e impostazioni.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -6900,6 +6995,23 @@
             "message": "Close",
             "translation": "Chiudi",
             "translatorComment": "Translated from English by Junie",
+            "fuzzy": true
+        },
+        {
+            "id": "Download «{Filename}»",
+            "message": "Download «{Filename}»",
+            "translation": "Scarica «{Filename}»",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Filename",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "qq.GetFilename()"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -7039,6 +7151,13 @@
             "fuzzy": true
         },
         {
+            "id": "After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.",
+            "message": "After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.",
+            "translation": "Dopo la registrazione verranno mostrati una sola volta nuovi codici di backup stampabili. Salvali prima di chiudere. I tuoi codici di backup attuali non funzioneranno più.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "After registration, printable backup codes will be shown once. Save them before closing.",
             "message": "After registration, printable backup codes will be shown once. Save them before closing.",
             "translation": "Dopo la registrazione verranno mostrati una sola volta codici di backup stampabili. Salvali prima di chiudere.",
@@ -7165,8 +7284,8 @@
             "fuzzy": true
         },
         {
-            "id": "Accepts inbox transfers",
-            "message": "Accepts inbox transfers",
+            "id": "Accepts Inbox transfers",
+            "message": "Accepts Inbox transfers",
             "translation": "Accetta trasferimenti nell’Inbox",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
@@ -7179,15 +7298,15 @@
             "fuzzy": true
         },
         {
-            "id": "Add me as space owner",
-            "message": "Add me as space owner",
+            "id": "Add me as Space owner",
+            "message": "Add me as Space owner",
             "translation": "Aggiungimi come proprietario dello Space",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {
-            "id": "Add to inbox",
-            "message": "Add to inbox",
+            "id": "Add to Inbox",
+            "message": "Add to Inbox",
             "translation": "Aggiungi all'Inbox",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
@@ -7242,15 +7361,15 @@
             "fuzzy": true
         },
         {
-            "id": "Can read inbox",
-            "message": "Can read inbox",
+            "id": "Can read Inbox",
+            "message": "Can read Inbox",
             "translation": "Leggi l'Inbox",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
-            "id": "Can upload to inbox",
-            "message": "Can upload to inbox",
+            "id": "Can upload to Inbox",
+            "message": "Can upload to Inbox",
             "translation": "Carica nell'Inbox",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
@@ -7259,13 +7378,6 @@
             "id": "Checkbox",
             "message": "Checkbox",
             "translation": "Checkbox",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Checkbox value",
-            "message": "Checkbox value",
-            "translation": "Valore Checkbox",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -7350,13 +7462,6 @@
             "id": "Czech republic",
             "message": "Czech republic",
             "translation": "Repubblica Ceca",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Date value",
-            "message": "Date value",
-            "translation": "Valore data",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -7660,23 +7765,9 @@
             "fuzzy": true
         },
         {
-            "id": "Money value",
-            "message": "Money value",
-            "translation": "Valore monetario",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
             "id": "Netherlands",
             "message": "Netherlands",
             "translation": "Paesi Bassi",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "New filename",
-            "message": "New filename",
-            "translation": "Nuovo nome file",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -7719,13 +7810,6 @@
             "id": "Number",
             "message": "Number",
             "translation": "Numero",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Number value",
-            "message": "Number value",
-            "translation": "Valore numerico",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -7964,13 +8048,6 @@
             "id": "Text",
             "message": "Text",
             "translation": "Testo",
-            "translatorComment": "Translated from English by Codex",
-            "fuzzy": true
-        },
-        {
-            "id": "Text value",
-            "message": "Text value",
-            "translation": "Valore testo",
             "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
@@ -9089,9 +9166,9 @@
             "fuzzy": true
         },
         {
-            "id": "Storage available: {Size}",
-            "message": "Storage available: {Size}",
-            "translation": "Spazio disponibile: {Size}",
+            "id": "Storage quota: {Size}",
+            "message": "Storage quota: {Size}",
+            "translation": "Quota di archiviazione: {Size}",
             "translatorComment": "Translated from English by Claude",
             "placeholders": [
                 {
@@ -9812,6 +9889,13 @@
             "fuzzy": true
         },
         {
+            "id": "This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.",
+            "message": "This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.",
+            "translation": "Questo PDF non può essere visualizzato. Potrebbe essere danneggiato o protetto da una password. Scarica il file per aprirlo.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
             "id": "Verification failed. Please try again.",
             "message": "Verification failed. Please try again.",
             "translation": "La verifica non è riuscita. Riprova.",
@@ -10405,6 +10489,20 @@
             "id": "If you did not request this, you can ignore this email.",
             "message": "If you did not request this, you can ignore this email.",
             "translation": "Se non hai fatto questa richiesta, puoi ignorare questa e-mail.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.",
+            "message": "Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.",
+            "translation": "Il tuo account ha un Passkey e quindi non usa una password. Accedi con il tuo Passkey o con un codice di backup.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "If you have neither, ask your administrator for new backup codes.",
+            "message": "If you have neither, ask your administrator for new backup codes.",
+            "translation": "Se non hai né l'uno né l'altro, chiedi al tuo amministratore nuovi codici di backup.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -12113,10 +12211,27 @@
             "fuzzy": true
         },
         {
-            "id": "Could not load path of file.",
-            "message": "Could not load path of file.",
-            "translation": "Impossibile caricare il percorso del file.",
-            "translatorComment": "Translated from English by Codex",
+            "id": "This name is too long. Characters such as ä, é and emojis count more than once.",
+            "message": "This name is too long. Characters such as ä, é and emojis count more than once.",
+            "translation": "Questo nome è troppo lungo. I caratteri come ä, é e le emoji contano più di una volta.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "«{Filename}» is a reserved name on Windows. Please choose another one.",
+            "message": "«{Filename}» is a reserved name on Windows. Please choose another one.",
+            "translation": "«{Filename}» è un nome riservato in Windows. Scegline un altro.",
+            "translatorComment": "Translated from English by Claude",
+            "placeholders": [
+                {
+                    "id": "Filename",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filename"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -12200,6 +12315,13 @@
             "message": "Upload is no longer active.",
             "translation": "Il caricamento non è più attivo.",
             "translatorComment": "Translated from English by Codex.",
+            "fuzzy": true
+        },
+        {
+            "id": "The folder was deleted during the upload. Please upload the file to another folder.",
+            "message": "The folder was deleted during the upload. Please upload the file to another folder.",
+            "translation": "La cartella è stata eliminata durante il caricamento. Carica il file in un'altra cartella.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {
@@ -12906,13 +13028,6 @@
             "fuzzy": true
         },
         {
-            "id": "Money value is out of range.",
-            "message": "Money value is out of range.",
-            "translation": "Il valore monetario è fuori intervallo.",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Number value is out of range.",
             "message": "Number value is out of range.",
             "translation": "Il valore numerico è fuori intervallo.",
@@ -13000,6 +13115,16 @@
             "id": "Page not found.",
             "message": "Page not found.",
             "translation": "Pagina non trovata.",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": [
+                "missingItemMessage",
+                "This item does not exist or was deleted."
+            ],
+            "message": "This item does not exist or was deleted.",
+            "translation": "Questo elemento non esiste o è stato eliminato.",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -13447,10 +13572,10 @@
             "fuzzy": true
         },
         {
-            "id": "Auth cookie already set.",
-            "message": "Auth cookie already set.",
-            "translation": "Cookie di autenticazione già impostato.",
-            "translatorComment": "Translated from English by Junie",
+            "id": "You are already signed in. Please reload the page.",
+            "message": "You are already signed in. Please reload the page.",
+            "translation": "Hai già effettuato l'accesso. Ricarica la pagina.",
+            "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
         {

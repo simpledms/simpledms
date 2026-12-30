@@ -140,7 +140,7 @@ for (const device of devices) {
 			await page.goto(rootURL);
 			const filteredDialog = await openFiltersTab(page, "Fields");
 			await filteredDialog.getByText(renamed, { exact: true }).click();
-			const moneyInput = filteredDialog.getByRole("spinbutton", {
+			const moneyInput = filteredDialog.getByRole("textbox", {
 				name: `${renamed} (CHF)`, exact: true,
 			});
 			await expect(moneyInput).toBeVisible();

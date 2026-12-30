@@ -15,6 +15,7 @@ import (
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/filenamex"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 // FilingService owns the atomic transition from Inbox to filed state.
@@ -72,8 +73,12 @@ func (qq *FilingService) FileInboxDocument(
 	if filename == "" {
 		filename = filex.Name
 	}
+	filename, err = namex.Normalize(filename)
+	if err != nil {
+		return nil, err
+	}
 	if filename == "." || filepath.Clean(filename) != filename || !filenamex.IsAllowed(filename) {
-		return nil, filesystem.NewFilenameError()
+		return nil, filesystem.NewFilenameError(filename)
 	}
 	if newDirectoryName == "" {
 		conflict, err := ctx.TenantCtx().TTx.File.Query().Where(

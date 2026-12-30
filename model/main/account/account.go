@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	gonanoid "github.com/matoous/go-nanoid"
 
@@ -512,7 +513,7 @@ func (qq *Account) SignOutOtherSessions(ctx ctxx.Context, currentSessionValue st
 
 func (qq *Account) SetPassword(ctx ctxx.Context, password, confirmPassword string) error {
 	// TODO add additional password rules?
-	if len(password) < 12 {
+	if utf8.RuneCountInString(password) < 12 {
 		return e.NewHTTPErrorf(http.StatusBadRequest, "Password must be at least twelve characters long.")
 	}
 

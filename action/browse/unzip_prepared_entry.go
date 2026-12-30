@@ -7,7 +7,8 @@ import (
 )
 
 type unzipPreparedEntry struct {
-	zipFile  *zip.File
-	prepared *filesystem.PreparedUpload
-	result   *filesystem.PreparedUploadResult
+	zipFile    *zip.File
+	folderPath string
+	prepared   *filesystem.PreparedUpload
+	result     *filesystem.PreparedUploadResult
 }

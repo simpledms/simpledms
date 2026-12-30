@@ -9,6 +9,7 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/filepropertyassignment"
 	"github.com/simpledms/simpledms/db/enttenant/property"
 	"github.com/simpledms/simpledms/model/main/common/fieldtype"
+	"github.com/simpledms/simpledms/util/namex"
 )
 
 type PropertyService struct{}
@@ -24,6 +25,10 @@ func (qq *PropertyService) Create(
 	propertyType fieldtype.FieldType,
 	unit string,
 ) (*enttenant.Property, error) {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return nil, err
+	}
 	return ctx.SpaceCtx().TTx.Property.Create().
 		SetName(name).
 		SetType(propertyType).
@@ -39,6 +44,10 @@ func (qq *PropertyService) Edit(
 	name string,
 	unit string,
 ) (*enttenant.Property, error) {
+	name, err := namex.Normalize(name)
+	if err != nil {
+		return nil, err
+	}
 	propertyx, err := space.QueryProperties().Where(property.ID(propertyID)).Only(ctx)
 	if err != nil {
 		return nil, err

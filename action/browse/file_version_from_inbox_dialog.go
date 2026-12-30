@@ -64,7 +64,8 @@ func (qq *FileVersionFromInboxDialog) Widget(
 
 	formChildren = append(formChildren,
 		widget.NewBody(
-			widget.BodyTypeMd, widget.T("The file is renamed to the name of the Inbox file."),
+			widget.BodyTypeMd, widget.T("The file is renamed to the name of the Inbox file, unless "+
+				"another file in the folder has this name."),
 		),
 		&widget.Checkbox{
 			Name: "ConfirmWarning",

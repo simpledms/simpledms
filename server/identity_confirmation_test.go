@@ -501,8 +501,8 @@ func TestConfirmationDialogsSubmitTheirValues(t *testing.T) {
 		},
 		{
 			endpoint: actions.Auth.DeletePasskeyCmd.FormEndpoint(),
-			form:     url.Values{"PasskeyID": {"passkey-id"}},
-			wantText: "Delete this passkey?",
+			form:     url.Values{"PasskeyID": {"passkey-id"}, "PasskeyName": {"Laptop"}},
+			wantText: "Delete the passkey «Laptop»?",
 		},
 	} {
 		rr := organization.browser.post(

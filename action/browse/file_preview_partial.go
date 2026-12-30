@@ -134,14 +134,11 @@ func (qq *FilePreviewPartial) PreviewWidget(
 				Children: []widget.IWidget{
 					widget.NewToolbar(
 						widget.T("Preview").String(ctx),
-						&widget.Link{
-							Href:      qq.previewDownloadURL(ctx, filex, versionNumber),
-							Filename:  preview.Filename,
-							IsNoColor: true,
-							Child: &widget.IconButton{
-								Icon:    "download",
-								Tooltip: widget.T("Download PDF"),
-							},
+						&widget.IconButton{
+							Icon:             "download",
+							Tooltip:          widget.T("Download PDF"),
+							DownloadURL:      qq.previewDownloadURL(ctx, filex, versionNumber),
+							DownloadFilename: preview.Filename,
 						},
 					),
 					&widget.FilePreview{
@@ -176,14 +173,11 @@ func (qq *FilePreviewPartial) PreviewWidget(
 			Children: []widget.IWidget{
 				widget.NewToolbar(
 					widget.T("Original").String(ctx),
-					&widget.Link{
-						Href:      qq.originalDownloadURL(ctx, filex, versionNumber),
-						Filename:  source.Filename,
-						IsNoColor: true,
-						Child: &widget.IconButton{
-							Icon:    "download",
-							Tooltip: widget.T("Download"),
-						},
+					&widget.IconButton{
+						Icon:             "download",
+						Tooltip:          widget.T("Download"),
+						DownloadURL:      qq.originalDownloadURL(ctx, filex, versionNumber),
+						DownloadFilename: source.Filename,
 					},
 				),
 				&widget.FilePreview{
@@ -445,7 +439,7 @@ func (qq *FilePreviewPartial) Widget(
 		AppBar: qq.appBar(
 			ctx,
 			dirx.Data.PublicID.String(),
-			widget.Tu(filex.FilenameInApp(ctx, true)),
+			qq.title(ctx, dirx, filex),
 			filex,
 			filex.Filename(ctx),
 			hasPreviewTabs,
@@ -457,28 +451,62 @@ func (qq *FilePreviewPartial) Widget(
 	}, nil
 }
 
+// title follows the metadata that name the file. It reloads alone, because reloading the preview
+// would start a PDF at its first page again.
+func (qq *FilePreviewPartial) title(
+	ctx ctxx.Context,
+	dirx *filemodel.File,
+	filex *filemodel.File,
+) *widget.AppBarTitle {
+	const id = "filePreviewTitle"
+	events := []event.Event{
+		event.FileDocumentTypeUpdated,
+		event.FilePropertyUpdated,
+		event.TagCreated,
+		event.TagUpdated,
+		event.TagDeleted,
+	}
+	triggers := make([]string, 0, len(events))
+	for _, eventx := range events {
+		// see Widget for the condition
+		triggers = append(
+			triggers,
+			eventx.String()+"[window.location.pathname.includes('/browse/')] from:body",
+		)
+	}
+	return &widget.AppBarTitle{
+		Widget: widget.Widget[widget.AppBarTitle]{ID: id},
+		HTMXAttrs: widget.HTMXAttrs{
+			HxTrigger: strings.Join(triggers, ", "),
+			HxPost:    qq.Endpoint(),
+			HxVals:    util.JSON(qq.Data(dirx.Data.PublicID.String(), filex.Data.PublicID.String())),
+			HxTarget:  "#" + id,
+			HxSelect:  "#" + id,
+			HxSwap:    "outerHTML",
+		},
+		Text: widget.Tu(filex.FilenameInApp(ctx, true)),
+	}
+}
+
 func (qq *FilePreviewPartial) appBar(
 	ctx ctxx.Context,
 	dirID string,
-	title *widget.Text,
+	title *widget.AppBarTitle,
 	filex *filemodel.File,
 	filename string,
 	hasPreviewTabs bool,
 ) *widget.AppBar {
 	var actions []widget.IWidget
 	if !hasPreviewTabs {
-		actions = append(actions, &widget.Link{
-			Href: route2.Download(
+		actions = append(actions, &widget.IconButton{
+			Icon:    "download",
+			Tooltip: widget.T("Download"),
+			DownloadURL: route2.Download(
 				ctx.TenantCtx().TenantID,
 				ctx.SpaceCtx().SpaceID,
 				filex.Data.PublicID.String(),
 			),
-			IsNoColor: true,
-			Filename:  filename,
-			Child: &widget.IconButton{
-				Icon:    "download",
-				Tooltip: widget.T("Download"),
-			},
+			DownloadFilename: filename,
 		})
 	}
 	actions = append(actions, &widget.IconButton{
@@ -498,9 +526,7 @@ func (qq *FilePreviewPartial) appBar(
 				HxHeaders: autil.CloseDetailsHeader(),
 			},
 		},
-		Title: &widget.AppBarTitle{
-			Text: title,
-		},
+		Title:   title,
 		Actions: actions,
 	}
 }

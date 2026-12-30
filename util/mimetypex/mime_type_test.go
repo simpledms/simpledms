@@ -21,6 +21,24 @@ func TestResolve(t *testing.T) {
 			want:     "text/plain; charset=utf-8",
 		},
 		{
+			name:     "browsers do not know the WAV type of net/http",
+			mimeType: "audio/wave",
+			filename: "note.wav",
+			want:     "audio/wav",
+		},
+		{
+			name:     "OGG container with sound",
+			mimeType: "application/ogg",
+			filename: "note.ogg",
+			want:     "audio/ogg",
+		},
+		{
+			name:     "OGG container with video",
+			mimeType: "application/ogg",
+			filename: "clip.OGV",
+			want:     "video/ogg",
+		},
+		{
 			name:     "unknown extension",
 			filename: "file.unknown-extension",
 			want:     "application/octet-stream",

@@ -155,7 +155,10 @@ func (qq *FileMetadataPartial) markAsDoneButton(fileID string) *widget.Button {
 		HTMXAttrs: widget.HTMXAttrs{
 			HxPost: qq.actions.MarkAsDoneCmd.Endpoint(),
 			HxVals: util.JSON(qq.actions.MarkAsDoneCmd.Data(fileID)),
-			HxSwap: "none",
+			// The second click of a double click would file the next document, which opens in place.
+			// Without "event.", htmx would not find the 0 of a click with the keyboard.
+			HxTrigger: "click[event.detail<2]",
+			HxSwap:    "none",
 		},
 	}
 }

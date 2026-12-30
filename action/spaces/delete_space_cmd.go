@@ -39,6 +39,9 @@ func (qq *DeleteSpaceCmd) Data(spaceID string) *DeleteSpaceCmdData {
 }
 
 func (qq *DeleteSpaceCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
+	if err := autil.RequireTenantOwner(ctx); err != nil {
+		return err
+	}
 	data, err := autil.FormData[DeleteSpaceCmdData](rw, req, ctx)
 	if err != nil {
 		return err

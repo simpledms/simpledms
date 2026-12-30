@@ -15,7 +15,6 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type SystemStatusPartial struct {
@@ -91,7 +90,7 @@ func (qq *SystemStatusPartial) Widget(
 		},
 		Child: &partial.SystemStatusReport{
 			Status:    status,
-			CheckedAt: timex.NewDateTime(status.CheckedAt()).String(ctx.MainCtx().LanguageBCP47),
+			CheckedAt: ctx.VisitorCtx().FormatDateTime(status.CheckedAt()),
 		},
 	}, nil
 }

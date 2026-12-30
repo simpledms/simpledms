@@ -2,7 +2,6 @@ package dashboard
 
 import (
 	"github.com/simpledms/simpledms/core/ui/widget"
-	"github.com/simpledms/simpledms/ctxx"
 )
 
 type PasskeyContextMenuWidget struct {
@@ -15,7 +14,9 @@ func NewPasskeyContextMenuWidget(actions *Actions) *PasskeyContextMenuWidget {
 	}
 }
 
-func (qq *PasskeyContextMenuWidget) Widget(ctx ctxx.Context, passkeyID string, passkeyName string) *widget.Menu {
+func (qq *PasskeyContextMenuWidget) Widget(
+	passkeyID, passkeyName string, isLastPasskey bool,
+) *widget.Menu {
 	return &widget.Menu{
 		Items: []*widget.MenuItem{
 			{
@@ -33,7 +34,7 @@ func (qq *PasskeyContextMenuWidget) Widget(ctx ctxx.Context, passkeyID string, p
 				LeadingIcon: "delete",
 				Label:       widget.T("Delete"),
 				HTMXAttrs: qq.actions.AuthActions.DeletePasskeyCmd.ModalLinkAttrs(
-					qq.actions.AuthActions.DeletePasskeyCmd.Data(passkeyID),
+					qq.actions.AuthActions.DeletePasskeyCmd.Data(passkeyID, passkeyName, isLastPasskey),
 					"",
 				),
 			},

@@ -232,7 +232,7 @@ func main() {
 		label := strcase.ToDelimited(field, ' ')
 		labelRunes := []rune(label)
 		labelRunes[0] = unicode.ToUpper(labelRunes[0])
-		label = string(labelRunes)
+		label = strings.NewReplacer(" inbox", " Inbox", " space", " Space").Replace(string(labelRunes))
 		lines = append(lines, fmt.Sprintf("pp.Sprintf(%q)", label))
 	}
 

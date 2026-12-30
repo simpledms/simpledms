@@ -67,9 +67,7 @@ func (qq *TrashWithSelectionPage) render(
 	ctx ctxx.Context,
 	viewx renderable.Renderable,
 ) {
-	if req.Header.Get("HX-Request") == "" {
-		viewx = partial.NewBase(widget.T("Trash"), viewx)
-	}
+	viewx = partial.NewPage(rw, req, ctx, widget.T("Trash"), viewx)
 
 	qq.infra.Renderer().RenderX(rw, ctx, viewx)
 }
@@ -161,14 +159,13 @@ func (qq *TrashWithSelectionPage) previewAppBar(ctx ctxx.Context, title *widget.
 					HxVals: util.JSON(qq.actions.RestoreFileCmd.DataWithOptions(filex.Data.PublicID.String())),
 				},
 			},
-			&widget.Link{
-				Href:      route.TrashDownload(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.Data.PublicID.String()),
-				IsNoColor: true,
-				Filename:  filex.Filename(ctx),
-				Child: &widget.IconButton{
-					Icon:    "download",
-					Tooltip: widget.T("Download"),
-				},
+			&widget.IconButton{
+				Icon:    "download",
+				Tooltip: widget.T("Download"),
+				DownloadURL: route.TrashDownload(
+					ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, filex.Data.PublicID.String(),
+				),
+				DownloadFilename: filex.Filename(ctx),
 			},
 		},
 	}

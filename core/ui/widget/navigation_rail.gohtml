@@ -67,7 +67,7 @@
 			js-navigation-rail-collapsed
 			flex gap-x-2 justify-evenly grow group-data-[expanded=true]/navigation-rail:hidden md:hidden">
 			{{ range .CompactNavigationItems }}
-				{{ template "NavigationRailItemCollapsed" . }}
+				{{ template "NavigationRailItemCollapsed" (.InVariant "compact") }}
 			{{ end }}
 		</div>
 		<div class="
@@ -76,7 +76,7 @@
 			md:overflow-y-auto md:overflow-x-hidden md:[&>*]:shrink-0 md:[scrollbar-gutter:stable_both-edges]
 			md:mt-2 md:w-24 md:min-w-24 group-data-[expanded=true]/navigation-rail:hidden">
 			{{ range .CollapsedItems }}
-				{{ template "NavigationRailItemCollapsed" . }}
+				{{ template "NavigationRailItemCollapsed" (.InVariant "collapsed") }}
 			{{ end }}
 		</div>
 		<div class="

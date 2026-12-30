@@ -176,26 +176,22 @@ func (qq *EditAssignedTagsPartial) ListView(
 				Headline: widget.T("No tags available yet."),
 				// Description: NewText("There are no directories or files available yet, you can create"),
 				Actions: []widget.IWidget{
-					qq.actions.AssignedTags.CreateAndAssignTagCmd.ModalLink(
-						qq.actions.AssignedTags.CreateAndAssignTagCmd.Data(data.FileID, 0),
-						[]widget.IWidget{
-							&widget.Button{
-								Icon:  widget.NewIcon("folder_special"),
-								Label: widget.T("Create group"),
-							},
-						},
-						"#"+qq.hxTargetID(),
-					),
-					qq.actions.AssignedTags.CreateAndAssignTagCmd.ModalLink(
-						qq.actions.AssignedTags.CreateAndAssignTagCmd.Data(data.FileID, 0),
-						[]widget.IWidget{
-							&widget.Button{
-								Icon:  widget.NewIcon("new_label"),
-								Label: widget.T("Create tag"),
-							},
-						},
-						"#"+qq.hxTargetID(),
-					),
+					&widget.Button{
+						HTMXAttrs: qq.actions.AssignedTags.CreateAndAssignTagCmd.ModalLinkAttrs(
+							qq.actions.AssignedTags.CreateAndAssignTagCmd.Data(data.FileID, 0),
+							"#"+qq.hxTargetID(),
+						),
+						Icon:  widget.NewIcon("folder_special"),
+						Label: widget.T("Create group"),
+					},
+					&widget.Button{
+						HTMXAttrs: qq.actions.AssignedTags.CreateAndAssignTagCmd.ModalLinkAttrs(
+							qq.actions.AssignedTags.CreateAndAssignTagCmd.Data(data.FileID, 0),
+							"#"+qq.hxTargetID(),
+						),
+						Icon:  widget.NewIcon("new_label"),
+						Label: widget.T("Create tag"),
+					},
 				},
 			},
 		}

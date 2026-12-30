@@ -3,7 +3,7 @@
 	{{ $ctx := .GetContext }}
 	<div
 			id="{{ .GetID }}"
-			class="flex min-w-0 min-h-0 flex-col exp:flex-col-reverse grow max-h-full overflow-y-hidden
+			class="flex min-w-0 {{ if .HasMinHeight }}min-h-40{{ else }}min-h-0{{ end }} flex-col exp:flex-col-reverse grow max-h-full overflow-y-hidden
 				[.js-side-sheet-dialog_&]:overflow-y-clip"
             {{ template "HTMXAttrs" .HTMXAttrs }}
 	>

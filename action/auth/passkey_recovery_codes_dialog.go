@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -89,6 +90,8 @@ func (qq *PasskeyRecoveryCodesDialog) Widget(recoveryCodesText string, accountNa
 		},
 		Headline:     widget.T("Passkey backup codes"),
 		IsOpenOnLoad: true,
+		// the codes are shown only once
+		IsClosedByButtonOnly: true,
 		FooterActions: []widget.IWidget{
 			content.PrintButton(),
 			content.CopyButton(),
@@ -98,14 +101,15 @@ func (qq *PasskeyRecoveryCodesDialog) Widget(recoveryCodesText string, accountNa
 	}
 }
 
-// backupCodesAccountName is printed with the backup codes.
+// backupCodesAccountName is printed with the backup codes. The email is needed to sign in with one.
 func backupCodesAccountName(accountx *entmain.Account) string {
+	email := accountx.Email.String()
 	name := strings.TrimSpace(
 		strings.TrimSpace(accountx.FirstName) + " " + strings.TrimSpace(accountx.LastName),
 	)
 	if name != "" {
-		return name
+		return fmt.Sprintf("%s (%s)", name, email)
 	}
 
-	return accountx.Email.String()
+	return email
 }

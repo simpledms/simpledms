@@ -41,5 +41,7 @@ func (qq *Download) Handler(
 	if err != nil {
 		return err
 	}
-	return commonaction.StreamDownload(qq.infra, ctx, rw, req, filex, currentVersion)
+	return commonaction.StreamDownload(
+		qq.infra, ctx, rw, req, filex, filex.Data.Name, currentVersion,
+	)
 }

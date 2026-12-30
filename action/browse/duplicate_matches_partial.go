@@ -14,7 +14,6 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/fileutil"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type DuplicateMatchesPartial struct {
@@ -170,7 +169,7 @@ func (qq *DuplicateMatchesPartial) matchSupportingText(
 		qq.versionLabel(ctx, match),
 		widget.Tf(
 			"Uploaded %s",
-			timex.NewDateTime(match.UploadedAt).String(ctx.MainCtx().LanguageBCP47),
+			ctx.VisitorCtx().FormatDateTime(match.UploadedAt),
 		).String(ctx),
 		fileutil.FormatSize(match.Size),
 	)

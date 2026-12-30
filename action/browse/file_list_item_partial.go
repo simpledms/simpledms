@@ -16,7 +16,6 @@ import (
 	"github.com/simpledms/simpledms/ui/uix/route"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type FileListItemPartial struct {
@@ -53,7 +52,7 @@ func (qq *FileListItemPartial) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 		WithChildren().
 		Where(file.PublicID(entx.NewCIText(data.FileID))).
 		OnlyX(ctx)
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	qq.infra.Renderer().RenderX(
 		rw,
@@ -267,6 +266,7 @@ func (qq *FileListItemPartial) fileListItem(
 	htmxAttrs := widget.HTMXAttrs{
 		HxTarget: "#details",
 		HxSwap:   "outerHTML",
+		HxSync:   "#details:replace", // the last click wins
 		// dirID and not fileWithChildren.ID so that it works nicely with `recursive` filter
 		HxGet: route.BrowseFile(
 			ctx.TenantCtx().TenantID,
@@ -351,13 +351,13 @@ func (qq *FileListItemPartial) supportingTextFile(
 func (qq *FileListItemPartial) uploadDateText(ctx ctxx.Context, filexx *filemodel.File) string {
 	return widget.Tf(
 		"Uploaded %s",
-		timex.NewDateTime(filexx.Data.CreatedAt).String(ctx.MainCtx().LanguageBCP47),
+		ctx.VisitorCtx().FormatDateTime(filexx.Data.CreatedAt),
 	).String(ctx)
 }
 
 func (qq *FileListItemPartial) createdDateText(ctx ctxx.Context, filex *enttenant.File) string {
 	return widget.Tf(
 		"Created %s",
-		timex.NewDateTime(filex.CreatedAt).String(ctx.MainCtx().LanguageBCP47),
+		ctx.VisitorCtx().FormatDateTime(filex.CreatedAt),
 	).String(ctx)
 }

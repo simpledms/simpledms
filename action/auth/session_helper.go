@@ -89,6 +89,9 @@ func createAccountSession(
 		return err
 	}
 
+	// The message of the sign-in is shown on the next page, which is in the account's language.
+	ctx.VisitorCtx().UseLanguage(accountx.Language.Tag())
+
 	return account.NewAccount(accountx).NilableRecordSuccessfulLogin(ctx)
 }
 

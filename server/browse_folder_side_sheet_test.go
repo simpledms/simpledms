@@ -54,7 +54,7 @@ func TestBrowseFolderNavigationPreservesSheetAndUpdatesItsScope(t *testing.T) {
 
 	response := navigate(rootURL +
 		"?side_sheet=filtersDialog&filter_tab=file-types&sort_by=name&file_types=.zip")
-	location, err := url.Parse(response.Header().Get("HX-Replace-Url"))
+	location, err := url.Parse(response.Header().Get("HX-Push-Url"))
 	if err != nil {
 		t.Fatal(err)
 	}

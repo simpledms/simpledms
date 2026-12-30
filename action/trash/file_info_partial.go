@@ -11,7 +11,6 @@ import (
 	"github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type FileInfoPartial struct {
@@ -94,7 +93,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 
 	items = append(items, &widget.ListItem{
 		Headline:       widget.T("Uploaded at"),
-		SupportingText: widget.Tu(timex.NewDateTime(filem.Data.CreatedAt).String(ctx.MainCtx().LanguageBCP47)),
+		SupportingText: widget.Tu(ctx.VisitorCtx().FormatDateTime(filem.Data.CreatedAt)),
 	})
 	items = append(items, autil.OCRInfoListItem(
 		widget.T("Text recognition (OCR)"),
@@ -127,7 +126,7 @@ func (qq *FileInfoPartial) Widget(ctx ctxx.Context, data *FileInfoPartialData) *
 	if !filem.Data.DeletedAt.IsZero() {
 		items = append(items, &widget.ListItem{
 			Headline:       widget.T("Deleted at"),
-			SupportingText: widget.T(timex.NewDateTime(filem.Data.DeletedAt).String(ctx.MainCtx().LanguageBCP47)),
+			SupportingText: widget.T(ctx.VisitorCtx().FormatDateTime(filem.Data.DeletedAt)),
 		})
 	}
 

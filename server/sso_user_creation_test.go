@@ -114,6 +114,29 @@ func TestSSOCreatesUserOnlyAfterSuccessfulSignIn(t *testing.T) {
 	}
 }
 
+// Providers do not always send a first and a last name.
+func TestOwnersCanEditUsersWithoutLastName(t *testing.T) {
+	organization := newSSOUserCreationTest(t)
+	const email = "madonna@example.com"
+	claims := ssoClaims("madonna-subject", email)
+	claims["given_name"] = "Madonna"
+	visitor := newSSOTestBrowser(t, organization.harness)
+	requireSSODashboard(t, visitor.signIn(organization, claims))
+
+	edit := organization.browser.post(
+		organization.harness.actions.ManageTenantUsers.EditUserCmd.Endpoint(),
+		route.ManageUsersOfTenant(organization.id),
+		confirmedForm(url.Values{
+			"UserID": {organization.users(email)[0].PublicID.String()},
+			"Role":   {tenantrole.Owner.String()}, "FirstName": {"Madonna"}, "LastName": {""},
+		}),
+	)
+	requireSSOStatus(t, edit, http.StatusOK)
+	if userx := organization.users(email)[0]; userx.Role != tenantrole.Owner || userx.LastName != "" {
+		t.Errorf("role = %s, last name = %q", userx.Role, userx.LastName)
+	}
+}
+
 // The form for creating users limits names to 50 characters. A sign-in must not fail because of that.
 func TestSSOShortensLongNamesOfNewUsers(t *testing.T) {
 	organization := newSSOUserCreationTest(t)

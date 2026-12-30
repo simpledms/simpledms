@@ -11,8 +11,6 @@ type Actions struct {
 	DeleteTagCmd      *DeleteTagCmd
 	MoveTagToGroupCmd *MoveTagToGroupCmd
 
-	ToggleFileTagCmd *ToggleFileTagCmd
-
 	AssignedTags *AssignedTagActions `actions:"assigned-tags"`
 	SubTags      *SubTagActions      `actions:"sub-tags"`
 }
@@ -25,8 +23,6 @@ func NewActions(infra *common.Infra) *Actions {
 		EditTagCmd:        NewEditTagCmd(infra, actions),
 		DeleteTagCmd:      NewDeleteTagCmd(infra, actions),
 		MoveTagToGroupCmd: NewMoveTagToGroupCmd(infra, actions),
-
-		ToggleFileTagCmd: NewToggleFileTagCmd(infra, actions),
 
 		AssignedTags: &AssignedTagActions{
 			List:                  NewListAssignedTagsPartial(infra, actions),

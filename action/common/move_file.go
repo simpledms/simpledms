@@ -89,14 +89,15 @@ func (qq *MoveFile) FormHandler(rw httpx.ResponseWriter, req *httpx.Request, ctx
 		}
 	}
 
-	if data.Filename == "" {
-		data.Filename = filex.Data.Name
+	if data.Name == "" {
+		data.Name = filex.Data.Name
 	}
 
 	// state := autil.StateX[MoveDirSate](rw, req)
 
-	switch req.Header.Get("Hx-Target") {
-	case qq.filesListID(): // used in search
+	targetID := req.Header.Get("Hx-Target")
+	switch {
+	case targetID == qq.filesListID(): // used in search
 		return qq.infra.Renderer().Render(rw, ctx, qq.formFilesList(
 			ctx,
 			currentDir,
@@ -105,7 +106,7 @@ func (qq *MoveFile) FormHandler(rw httpx.ResponseWriter, req *httpx.Request, ctx
 			state.SearchQuery,
 			0,
 		))
-	case "moveFileLoadMore":
+	case IsLoadMoreRow(targetID, "moveFile"):
 		offset := 0
 		offsetStr := req.URL.Query().Get("offset")
 		if offsetStr != "" {
@@ -246,6 +247,7 @@ func (qq *MoveFile) formFilesList(
 		Widget: widget.Widget[widget.ScrollableContent]{
 			ID: qq.filesListID(),
 		},
+		HasMinHeight: true,
 		Children: &widget.List{
 			Children: fileListItems,
 		},
@@ -294,7 +296,7 @@ func (qq *MoveFile) formFilesListItems(
 	// not safe to do in condition above because data.CurrentDirID could be id of root
 	currentDirIsRoot := currentDir.Data.ParentID == 0
 
-	if !currentDirIsRoot {
+	if !currentDirIsRoot && offset == 0 {
 		parentDir, err := currentDir.Parent(ctx)
 		if err != nil {
 			log.Println(err)
@@ -378,16 +380,23 @@ func (qq *MoveFile) formFilesListItems(
 	}
 
 	if hasMore {
+		rowID := NewLoadMoreRowID("moveFile")
 		fileListItems = append(fileListItems, &widget.ListItem{
 			Widget: widget.Widget[widget.ListItem]{
-				ID: "moveFileLoadMore",
+				ID: rowID,
 			},
 			Headline: widget.T("Loading more…"),
 			HTMXAttrs: widget.HTMXAttrs{
-				HxPost:    qq.FormEndpoint() + "?offset=" + strconv.Itoa(offset+qq.pageSize()), // FIXME
-				HxVals:    util.JSON(qq.Data(filex.Data.PublicID.String(), currentDir.Data.PublicID.String())),
+				HxPost: qq.FormEndpoint() + "?offset=" + strconv.Itoa(offset+qq.pageSize()), // FIXME
+				HxVals: util.JSON(struct {
+					*MoveFileData
+					MoveFileState
+				}{
+					qq.Data(filex.Data.PublicID.String(), currentDir.Data.PublicID.String()),
+					MoveFileState{SearchQuery: searchQuery},
+				}),
 				HxTrigger: "intersect once",
-				HxTarget:  "#moveFileLoadMore",
+				HxTarget:  "#" + rowID,
 				HxSwap:    "outerHTML",
 			},
 		})

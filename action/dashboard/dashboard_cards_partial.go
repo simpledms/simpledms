@@ -21,7 +21,6 @@ import (
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type DashboardCardsPartial struct {
@@ -149,7 +148,7 @@ func (qq *DashboardCardsPartial) DashboardGrids(ctx ctxx.Context) ([]*widget.Gri
 func (qq *DashboardCardsPartial) OpenTaskCards(ctx ctxx.Context) []*widget.Card {
 	var cards []*widget.Card
 	accountm := account.NewAccount(ctx.MainCtx().Account)
-	if qq.signInRequirement(ctx).IsSSORequired {
+	if qq.signInRequirement(ctx).IsSSORequired || accountm.Data.PasskeyLoginEnabled {
 		// passwords do not work
 		return nil
 	}
@@ -177,7 +176,8 @@ func (qq *DashboardCardsPartial) signInRequirement(ctx ctxx.Context) sso.SignInR
 }
 
 func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid, error) {
-	var accountCards []*widget.Card
+	// Set a password, or replace a temporary one. The button below changes a password.
+	accountCards := qq.OpenTaskCards(ctx)
 	var accountCardsBtns []*widget.Button
 	accountm := account.NewAccount(ctx.MainCtx().Account)
 	passkeyCredentials := ctx.MainCtx().MainTx.PasskeyCredential.Query().
@@ -209,7 +209,9 @@ func (qq *DashboardCardsPartial) AccountGrids(ctx ctxx.Context) ([]*widget.Grid,
 		accountCards = append(accountCards, qq.recoveryCodesLeftCard(ctx, recoveryCodesCount))
 
 		for _, credentialx := range passkeyCredentials {
-			accountCards = append(accountCards, qq.passkeyCredentialCard(ctx, credentialx))
+			accountCards = append(accountCards, qq.passkeyCredentialCard(
+				ctx, credentialx, len(passkeyCredentials) == 1,
+			))
 		}
 
 		if len(passkeyCredentials) == 1 && canUsePasskey {
@@ -541,12 +543,13 @@ func (qq *DashboardCardsPartial) appStatusCard(ctx ctxx.Context) *widget.Card {
 func (qq *DashboardCardsPartial) passkeyCredentialCard(
 	ctx ctxx.Context,
 	credentialx *entmain.PasskeyCredential,
+	isLastPasskey bool,
 ) *widget.Card {
 	supportingText := widget.Tf("Created: %s",
-		timex.NewDateTime(credentialx.CreatedAt).String(ctx.MainCtx().LanguageBCP47))
+		ctx.VisitorCtx().FormatDateTime(credentialx.CreatedAt))
 	if credentialx.LastUsedAt != nil {
 		supportingText = widget.Tf("Last used: %s",
-			timex.NewDateTime(*credentialx.LastUsedAt).String(ctx.MainCtx().LanguageBCP47))
+			ctx.VisitorCtx().FormatDateTime(*credentialx.LastUsedAt))
 	}
 
 	credentialName := strings.TrimSpace(credentialx.Name)
@@ -559,7 +562,9 @@ func (qq *DashboardCardsPartial) passkeyCredentialCard(
 		Headline:       widget.H(widget.HeadingTypeTitleLg, widget.Tu(credentialName)),
 		Subhead:        widget.T("Passkey"),
 		SupportingText: supportingText,
-		ContextMenu:    NewPasskeyContextMenuWidget(qq.actions).Widget(ctx, credentialx.PublicID.String(), credentialName),
+		ContextMenu: NewPasskeyContextMenuWidget(qq.actions).Widget(
+			credentialx.PublicID.String(), credentialName, isLastPasskey,
+		),
 	}
 }
 

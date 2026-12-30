@@ -43,7 +43,7 @@ func (qq *ResetFiltersCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, 
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 	state.resetFilters()
 
 	rw.Header().Set(

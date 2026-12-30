@@ -320,14 +320,12 @@ func (qq *OrganizationSettingsPage) ssoGrid(ctx ctxx.Context) (*widget.Grid, boo
 	}
 
 	actions := []widget.IWidget{
-		&widget.Link{
+		&widget.Button{
 			Href: route2.SSOSignIn(tenantCtx.TenantID),
 			// The provider's page cannot be loaded by HTMX.
 			HTMXAttrs: widget.HTMXAttrs{HxBoost: "false"},
-			Child: &widget.Button{
-				Label:     widget.T("Test connection"),
-				StyleType: widget.ButtonStyleTypeOutlined,
-			},
+			Label:     widget.T("Test connection"),
+			StyleType: widget.ButtonStyleTypeOutlined,
 		},
 	}
 	if connection.IsRequired {
@@ -528,7 +526,7 @@ func (qq *OrganizationSettingsPage) deleteTenantBtn(
 func (qq *OrganizationSettingsPage) downloadTenantBackupLink(
 	ctx ctxx.Context,
 	tenantx *entmain.Tenant,
-) (*widget.Link, bool) {
+) (*widget.Button, bool) {
 	if !qq.infra.SystemConfig().IsSaaSModeEnabled() {
 		return nil, false
 	}
@@ -544,12 +542,11 @@ func (qq *OrganizationSettingsPage) downloadTenantBackupLink(
 		return nil, false
 	}
 
-	return &widget.Link{
-		Href:     endpoint + "?tenant_id=" + url.QueryEscape(tenantx.PublicID.String()),
-		Filename: "tenant-backup-" + tenantx.PublicID.String() + ".zip",
-		Child: &widget.Button{
-			Label:     widget.T("Download backup"),
-			StyleType: widget.ButtonStyleTypeOutlined,
-		},
+	return &widget.Button{
+		// Not a download link, because browsers then drop the page that explains a failure.
+		HTMXAttrs: widget.HTMXAttrs{HxBoost: "false"},
+		Href:      endpoint + "?tenant_id=" + url.QueryEscape(tenantx.PublicID.String()),
+		Label:     widget.T("Download backup"),
+		StyleType: widget.ButtonStyleTypeOutlined,
 	}, true
 }

@@ -257,9 +257,34 @@
             "translation": ""
         },
         {
-            "id": "Delete this passkey?",
-            "message": "Delete this passkey?",
-            "translation": ""
+            "id": "Delete the passkey «{PasskeyName}»? It is your last one. You sign in with a password afterwards, and your backup codes stop working.",
+            "message": "Delete the passkey «{PasskeyName}»? It is your last one. You sign in with a password afterwards, and your backup codes stop working.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "PasskeyName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "data.PasskeyName"
+                }
+            ]
+        },
+        {
+            "id": "Delete the passkey «{PasskeyName}»?",
+            "message": "Delete the passkey «{PasskeyName}»?",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "PasskeyName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "data.PasskeyName"
+                }
+            ]
         },
         {
             "id": "An organization requires passkey sign-in, so at least one passkey must remain.",
@@ -527,8 +552,8 @@
             "translation": ""
         },
         {
-            "id": "If an account with this email exists, a new temporary password was sent.",
-            "message": "If an account with this email exists, a new temporary password was sent.",
+            "id": "If an account with this email exists, an email with the next steps was sent.",
+            "message": "If an account with this email exists, an email with the next steps was sent.",
             "translation": ""
         },
         {
@@ -897,17 +922,17 @@
             ]
         },
         {
-            "id": "Created: {LanguageBCP47}",
-            "message": "Created: {LanguageBCP47}",
+            "id": "Created: {AuthoredAt}",
+            "message": "Created: {AuthoredAt}",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "AuthoredAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(*note.AuthoredAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.AuthoredAt)"
                 }
             ]
         },
@@ -917,8 +942,8 @@
             "translation": ""
         },
         {
-            "id": "Edited by {Editor}: {LanguageBCP47}",
-            "message": "Edited by {Editor}: {LanguageBCP47}",
+            "id": "Edited by {Editor}: {EditedAt}",
+            "message": "Edited by {Editor}: {EditedAt}",
             "translation": "",
             "placeholders": [
                 {
@@ -930,12 +955,12 @@
                     "expr": "editor"
                 },
                 {
-                    "id": "LanguageBCP47",
+                    "id": "EditedAt",
                     "string": "%[2]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 2,
-                    "expr": "timex.NewDateTime(*note.EditedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.EditedAt)"
                 }
             ]
         },
@@ -945,17 +970,17 @@
             "translation": ""
         },
         {
-            "id": "Deleted: {LanguageBCP47}",
-            "message": "Deleted: {LanguageBCP47}",
+            "id": "Deleted: {DeletedAt}",
+            "message": "Deleted: {DeletedAt}",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "DeletedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(*note.DeletedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*note.DeletedAt)"
                 }
             ]
         },
@@ -1090,17 +1115,17 @@
             ]
         },
         {
-            "id": "Uploaded {LanguageBCP47}",
-            "message": "Uploaded {LanguageBCP47}",
+            "id": "Uploaded {UploadedAt}",
+            "message": "Uploaded {UploadedAt}",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "UploadedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(match.UploadedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(match.UploadedAt)"
                 }
             ]
         },
@@ -1295,17 +1320,17 @@
             "translation": ""
         },
         {
-            "id": "Created {LanguageBCP47}",
-            "message": "Created {LanguageBCP47}",
+            "id": "Created {CreatedAt}",
+            "message": "Created {CreatedAt}",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "CreatedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(filex.CreatedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(filex.CreatedAt)"
                 }
             ]
         },
@@ -1464,8 +1489,8 @@
             ]
         },
         {
-            "id": "The file is renamed to the name of the Inbox file.",
-            "message": "The file is renamed to the name of the Inbox file.",
+            "id": "The file is renamed to the name of the Inbox file, unless another file in the folder has this name.",
+            "message": "The file is renamed to the name of the Inbox file, unless another file in the folder has this name.",
             "translation": ""
         },
         {
@@ -1579,6 +1604,66 @@
             "id": "Reset filters",
             "message": "Reset filters",
             "translation": ""
+        },
+        {
+            "id": "«{Name}» must be a whole number.",
+            "message": "«{Name}» must be a whole number.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ]
+        },
+        {
+            "id": "«{Name}» must be an amount with at most two decimals.",
+            "message": "«{Name}» must be an amount with at most two decimals.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ]
+        },
+        {
+            "id": "«{Name}» must be a valid date.",
+            "message": "«{Name}» must be a valid date.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ]
+        },
+        {
+            "id": "«{Name}» needs a year with four digits.",
+            "message": "«{Name}» needs a year with four digits.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "propertyx.Name"
+                }
+            ]
         },
         {
             "id": "Home",
@@ -1906,13 +1991,13 @@
             "translation": "PDF preview generation queued."
         },
         {
-            "id": "Document type deselected.",
-            "message": "Document type deselected.",
+            "id": "Document type selected.",
+            "message": "Document type selected.",
             "translation": ""
         },
         {
-            "id": "Document type selected.",
-            "message": "Document type selected.",
+            "id": "Document type deselected.",
+            "message": "Document type deselected.",
             "translation": ""
         },
         {
@@ -1941,11 +2026,6 @@
             "translation": ""
         },
         {
-            "id": "Could not create folder structure.",
-            "message": "Could not create folder structure.",
-            "translation": ""
-        },
-        {
             "id": "The archive could not be unzipped. No files were added.",
             "message": "The archive could not be unzipped. No files were added.",
             "translation": ""
@@ -1958,6 +2038,11 @@
         {
             "id": "Archive unzipped.",
             "message": "Archive unzipped.",
+            "translation": ""
+        },
+        {
+            "id": "Archive unzipped. Empty files were left out.",
+            "message": "Archive unzipped. Empty files were left out.",
             "translation": ""
         },
         {
@@ -2633,17 +2718,17 @@
             "translation": ""
         },
         {
-            "id": "Last used: {LanguageBCP47}",
-            "message": "Last used: {LanguageBCP47}",
+            "id": "Last used: {LastUsedAt}",
+            "message": "Last used: {LastUsedAt}",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "LanguageBCP47",
+                    "id": "LastUsedAt",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "timex.NewDateTime(*credentialx.LastUsedAt).String(ctx.MainCtx().LanguageBCP47)"
+                    "expr": "ctx.VisitorCtx().FormatDateTime(*credentialx.LastUsedAt)"
                 }
             ]
         },
@@ -3724,17 +3809,17 @@
             "translation": ""
         },
         {
-            "id": "Attribute «{NewName}» updated.",
-            "message": "Attribute «{NewName}» updated.",
+            "id": "Attribute «{Name}» updated.",
+            "message": "Attribute «{Name}» updated.",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "NewName",
+                    "id": "Name",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.NewName"
+                    "expr": "attributex.Data.Name"
                 }
             ]
         },
@@ -3774,17 +3859,17 @@
             "translation": ""
         },
         {
-            "id": "Document type renamed to «{NewName}».",
-            "message": "Document type renamed to «{NewName}».",
+            "id": "Document type renamed to «{Name}».",
+            "message": "Document type renamed to «{Name}».",
             "translation": "",
             "placeholders": [
                 {
-                    "id": "NewName",
+                    "id": "Name",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.NewName"
+                    "expr": "documentTypex.Data.Name"
                 }
             ]
         },
@@ -4443,7 +4528,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.Name"
+                    "expr": "propertyx.Name"
                 }
             ]
         },
@@ -4511,7 +4596,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "data.Name"
+                    "expr": "spacex.Name"
                 }
             ]
         },
@@ -4877,7 +4962,7 @@
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "tagx.Name"
+                    "expr": "subTag.Name"
                 }
             ]
         },
@@ -5237,8 +5322,8 @@
             "translation": ""
         },
         {
-            "id": "Only organization owners can manage users and settings.",
-            "message": "Only organization owners can manage users and settings.",
+            "id": "Only organization owners can manage Spaces, users and settings.",
+            "message": "Only organization owners can manage Spaces, users and settings.",
             "translation": ""
         },
         {
@@ -5331,6 +5416,21 @@
             "id": "Close",
             "message": "Close",
             "translation": ""
+        },
+        {
+            "id": "Download «{Filename}»",
+            "message": "Download «{Filename}»",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Filename",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "qq.GetFilename()"
+                }
+            ]
         },
         {
             "id": "Maximum file size: {MaxUploadSizeBytes}.",
@@ -5433,6 +5533,11 @@
             "translation": ""
         },
         {
+            "id": "After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.",
+            "message": "After registration, new printable backup codes will be shown once. Save them before closing. Your current backup codes stop working.",
+            "translation": ""
+        },
+        {
             "id": "After registration, printable backup codes will be shown once. Save them before closing.",
             "message": "After registration, printable backup codes will be shown once. Save them before closing.",
             "translation": ""
@@ -5523,8 +5628,8 @@
             "translation": ""
         },
         {
-            "id": "Accepts inbox transfers",
-            "message": "Accepts inbox transfers",
+            "id": "Accepts Inbox transfers",
+            "message": "Accepts Inbox transfers",
             "translation": ""
         },
         {
@@ -5533,13 +5638,13 @@
             "translation": ""
         },
         {
-            "id": "Add me as space owner",
-            "message": "Add me as space owner",
+            "id": "Add me as Space owner",
+            "message": "Add me as Space owner",
             "translation": ""
         },
         {
-            "id": "Add to inbox",
-            "message": "Add to inbox",
+            "id": "Add to Inbox",
+            "message": "Add to Inbox",
             "translation": ""
         },
         {
@@ -5578,23 +5683,18 @@
             "translation": ""
         },
         {
-            "id": "Can read inbox",
-            "message": "Can read inbox",
+            "id": "Can read Inbox",
+            "message": "Can read Inbox",
             "translation": ""
         },
         {
-            "id": "Can upload to inbox",
-            "message": "Can upload to inbox",
+            "id": "Can upload to Inbox",
+            "message": "Can upload to Inbox",
             "translation": ""
         },
         {
             "id": "Checkbox",
             "message": "Checkbox",
-            "translation": ""
-        },
-        {
-            "id": "Checkbox value",
-            "message": "Checkbox value",
             "translation": ""
         },
         {
@@ -5658,11 +5758,6 @@
             "translation": "Czech Republic",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
-        },
-        {
-            "id": "Date value",
-            "message": "Date value",
-            "translation": ""
         },
         {
             "id": "Delete on success",
@@ -5884,18 +5979,8 @@
             "translation": ""
         },
         {
-            "id": "Money value",
-            "message": "Money value",
-            "translation": ""
-        },
-        {
             "id": "Netherlands",
             "message": "Netherlands",
-            "translation": ""
-        },
-        {
-            "id": "New filename",
-            "message": "New filename",
             "translation": ""
         },
         {
@@ -5926,11 +6011,6 @@
         {
             "id": "Number",
             "message": "Number",
-            "translation": ""
-        },
-        {
-            "id": "Number value",
-            "message": "Number value",
             "translation": ""
         },
         {
@@ -6101,11 +6181,6 @@
         {
             "id": "Text",
             "message": "Text",
-            "translation": ""
-        },
-        {
-            "id": "Text value",
-            "message": "Text value",
             "translation": ""
         },
         {
@@ -6991,8 +7066,8 @@
             ]
         },
         {
-            "id": "Storage available: {Size}",
-            "message": "Storage available: {Size}",
+            "id": "Storage quota: {Size}",
+            "message": "Storage quota: {Size}",
             "translation": "",
             "placeholders": [
                 {
@@ -7552,6 +7627,11 @@
             "fuzzy": true
         },
         {
+            "id": "This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.",
+            "message": "This PDF cannot be displayed. It may be damaged or need a password. Download the file to open it.",
+            "translation": ""
+        },
+        {
             "id": "Verification failed. Please try again.",
             "message": "Verification failed. Please try again.",
             "translation": ""
@@ -8014,6 +8094,16 @@
         {
             "id": "If you did not request this, you can ignore this email.",
             "message": "If you did not request this, you can ignore this email.",
+            "translation": ""
+        },
+        {
+            "id": "Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.",
+            "message": "Your account has a passkey, so it does not use a password. Sign in with your passkey or a backup code.",
+            "translation": ""
+        },
+        {
+            "id": "If you have neither, ask your administrator for new backup codes.",
+            "message": "If you have neither, ask your administrator for new backup codes.",
             "translation": ""
         },
         {
@@ -9287,9 +9377,24 @@
             "translation": ""
         },
         {
-            "id": "Could not load path of file.",
-            "message": "Could not load path of file.",
+            "id": "This name is too long. Characters such as ä, é and emojis count more than once.",
+            "message": "This name is too long. Characters such as ä, é and emojis count more than once.",
             "translation": ""
+        },
+        {
+            "id": "«{Filename}» is a reserved name on Windows. Please choose another one.",
+            "message": "«{Filename}» is a reserved name on Windows. Please choose another one.",
+            "translation": "",
+            "placeholders": [
+                {
+                    "id": "Filename",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filename"
+                }
+            ]
         },
         {
             "id": "This name is not allowed. Use up to 255 characters, without / \\ : * ? \" \u003c \u003e |.",
@@ -9352,6 +9457,11 @@
         {
             "id": "Upload is no longer active.",
             "message": "Upload is no longer active.",
+            "translation": ""
+        },
+        {
+            "id": "The folder was deleted during the upload. Please upload the file to another folder.",
+            "message": "The folder was deleted during the upload. Please upload the file to another folder.",
             "translation": ""
         },
         {
@@ -9866,11 +9976,6 @@
             "translation": ""
         },
         {
-            "id": "Money value is out of range.",
-            "message": "Money value is out of range.",
-            "translation": ""
-        },
-        {
             "id": "Number value is out of range.",
             "message": "Number value is out of range.",
             "translation": ""
@@ -9933,6 +10038,14 @@
         {
             "id": "Page not found.",
             "message": "Page not found.",
+            "translation": ""
+        },
+        {
+            "id": [
+                "missingItemMessage",
+                "This item does not exist or was deleted."
+            ],
+            "message": "This item does not exist or was deleted.",
             "translation": ""
         },
         {
@@ -10261,8 +10374,8 @@
             "translation": ""
         },
         {
-            "id": "Auth cookie already set.",
-            "message": "Auth cookie already set.",
+            "id": "You are already signed in. Please reload the page.",
+            "message": "You are already signed in. Please reload the page.",
             "translation": ""
         },
         {

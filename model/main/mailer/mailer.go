@@ -8,7 +8,6 @@ import (
 	"github.com/simpledms/simpledms/db/entmain"
 	"github.com/simpledms/simpledms/i18n"
 	"github.com/simpledms/simpledms/model/main/common/plan"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 // TODO good location?
@@ -79,8 +78,18 @@ func (qq *Mailer) ResetPassword(
 		tmpPassword,
 		qq.formatExpiresAt(ctx, expiresAt),
 		signInURL,
+		accountx.PasswordHash != "",
 	)
 	qq.queueMail(ctx, accountx, subject, template)
+}
+
+// ResetPasswordWithPasskey answers a reset request for an account that signs in with a passkey.
+func (qq *Mailer) ResetPasswordWithPasskey(
+	ctx ctxx.Context, accountx *entmain.Account, signInURL string,
+) {
+	ctx = qq.recipientLanguageCtx(ctx, accountx)
+	subject := wx.T("SimpleDMS password reset").String(ctx)
+	qq.queueMail(ctx, accountx, subject, CreatePasskeyReminderTemplate(ctx, signInURL))
 }
 
 func (qq *Mailer) CreateUser(
@@ -335,7 +344,7 @@ func (qq *Mailer) recipientLanguageCtx(ctx ctxx.Context, accountx *entmain.Accou
 func (qq *Mailer) formatExpiresAt(ctx ctxx.Context, expiresAt time.Time) string {
 	expiresAt = expiresAt.In(ctx.VisitorCtx().Location)
 	// The recipient can be in another time zone than the person who triggered the mail.
-	return timex.NewDateTime(expiresAt).String(ctx.VisitorCtx().LanguageBCP47) +
+	return i18n.FormatDateTime(expiresAt, ctx.VisitorCtx().LanguageBCP47) +
 		" (" + expiresAt.Format("MST") + ")"
 }
 

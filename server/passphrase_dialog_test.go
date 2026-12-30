@@ -54,7 +54,8 @@ func TestPassphraseDialogMatchesWhetherPassphraseIsSet(t *testing.T) {
 	}
 
 	dialog = post(dialogEndpoint, nil)
-	if !strings.Contains(dialog, "Change passphrase") || !strings.Contains(dialog, "CurrentPassphrase") {
+	if !strings.Contains(dialog, "Change passphrase") || !strings.Contains(dialog, "CurrentPassphrase") ||
+		strings.Contains(dialog, "optional") {
 		t.Fatalf("unexpected dialog with a passphrase: %s", dialog)
 	}
 }
@@ -82,6 +83,11 @@ func TestSettingTheFirstPassphraseNeedsProofOfIdentity(t *testing.T) {
 		t.Error("the dialog for the first passphrase does not ask for the password")
 	}
 	requireSSOStatus(t, browser.post(cmd.Endpoint(), "/", form), http.StatusForbidden)
+	// Nobody would find out which key unlocks the app again.
+	blank := url.Values{"NewPassphrase": {"   "}, "ConfirmNewPassphrase": {"   "}}
+	requireSSOStatus(
+		t, browser.post(cmd.Endpoint(), "/", confirmedForm(blank)), http.StatusBadRequest,
+	)
 	requireSSOStatus(t, browser.post(cmd.Endpoint(), "/", confirmedForm(form)), http.StatusOK)
 
 	// From now on, the current passphrase protects it.

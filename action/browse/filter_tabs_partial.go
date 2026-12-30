@@ -52,7 +52,7 @@ func (qq *FilterTabsPartial) Handler(rw httpx.ResponseWriter, req *httpx.Request
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	if tabID, isBadge := strings.CutPrefix(req.Header.Get("HX-Target"), qq.badgeIDPrefix()); isBadge {
 		return qq.infra.Renderer().Render(rw, ctx, qq.badge(state, data.CurrentDirID, tabID))

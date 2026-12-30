@@ -215,7 +215,7 @@ func (qq *Handler) prepareWebDAVRequest(
 	permissions := requestCtx.credential.Permissions
 	pathx, ok := parseWebDAVPath(req, endpointPrefix, qq.filesFolderNames)
 	if !ok {
-		writeWebDAVError(rw, webDAVInvalidPathError(req.Method))
+		writeWebDAVError(rw, webDAVInvalidPathError(req.Method, pathx.filename))
 		return false
 	}
 	if req.Method == http.MethodOptions {
@@ -750,7 +750,7 @@ func (qq *Handler) preflightWebDAVRequest(
 		}
 		destinationPath, ok := parseWebDAVDestination(req, endpointPrefix, qq.filesFolderNames)
 		if !ok || !destinationPath.isFile {
-			return webDAVStatusError{status: http.StatusConflict, msg: webDAVRenamePathRule}
+			return webDAVInvalidPathError("MOVE", destinationPath.filename)
 		}
 	}
 	return nil
@@ -925,15 +925,22 @@ func webDAVHTTPStatus(err error) int {
 	return http.StatusInternalServerError
 }
 
-func webDAVInvalidPathError(method string) error {
+// webDAVInvalidPathError states the rule for paths, or what is wrong with the name if the path is
+// only refused because of it.
+func webDAVInvalidPathError(method, refusedFilename string) error {
+	var msg string
 	switch method {
 	case "PUT", "LOCK", "UNLOCK":
-		return webDAVStatusError{status: http.StatusConflict, msg: webDAVUploadPathRule}
+		msg = webDAVUploadPathRule
 	case "MOVE":
-		return webDAVStatusError{status: http.StatusConflict, msg: webDAVRenamePathRule}
+		msg = webDAVRenamePathRule
 	default:
 		return webDAVStatusError{status: http.StatusNotFound, msg: "Not found"}
 	}
+	if refusedFilename != "" {
+		msg = filesystem.NewFilenameError(refusedFilename).Message()
+	}
+	return webDAVStatusError{status: http.StatusConflict, msg: msg}
 }
 
 func webDAVMethodAllowed(method string, permissions credentialmodel.Permissions) bool {

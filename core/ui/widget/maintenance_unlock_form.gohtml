@@ -132,7 +132,8 @@
 						window.location.reload();
 						return;
 					}
-					if (response.status === 200) {
+					// The running app does not know the command: somebody else has unlocked it.
+					if (response.status === 200 || response.status === 404) {
 						form.setAttribute("aria-busy", "false");
 						status.textContent = form.dataset.startupMessage;
 						const target = new URL(window.location.href);

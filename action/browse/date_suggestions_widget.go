@@ -57,7 +57,9 @@ func (qq *DateSuggestionsWidget) suggestionChips(ctx ctxx.Context, suggestions [
 				HxOn: &widget.HxOn{
 					Event: "click",
 					Handler: template.JS(fmt.Sprintf(
-						"const el = document.getElementById('%s'); if (el) { el.value='%s'; el.dispatchEvent(new Event('change', { bubbles:true })); }",
+						"const el = document.getElementById('%s'); if (el) { el.value='%s'; "+
+							"el.dispatchEvent(new Event('input', { bubbles:true })); "+
+							"el.dispatchEvent(new Event('saveNow')); }",
 						// safe, not user input:
 						qq.fieldID,
 						// safe, strictly formatted user input:

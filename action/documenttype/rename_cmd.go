@@ -64,7 +64,7 @@ func (qq *RenameCmd) Handler(
 	}
 
 	rw.Header().Set("HX-Trigger", event.DocumentTypeUpdated.String())
-	rw.AddRenderables(widget.NewSnackbarf("Document type renamed to «%s».", data.NewName))
+	rw.AddRenderables(widget.NewSnackbarf("Document type renamed to «%s».", documentTypex.Data.Name))
 
 	return nil
 }

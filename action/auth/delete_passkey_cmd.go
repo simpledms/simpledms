@@ -41,15 +41,26 @@ func NewDeletePasskeyCmd(
 			config,
 			wx.T("Delete passkey"),
 			wx.T("Delete"),
-		).SetDescription(func(*DeletePasskeyCmdData) *wx.Text {
-			return wx.T("Delete this passkey?")
+		).SetDescription(func(data *DeletePasskeyCmdData) *wx.Text {
+			if data.IsLastPasskey {
+				return wx.Tf(
+					"Delete the passkey «%s»? It is your last one. You sign in with a password afterwards, "+
+						"and your backup codes stop working.",
+					data.PasskeyName,
+				)
+			}
+			return wx.Tf("Delete the passkey «%s»?", data.PasskeyName)
 		}).SetExtraFields(IdentityConfirmationFields),
 	}
 }
 
-func (qq *DeletePasskeyCmd) Data(passkeyID string) *DeletePasskeyCmdData {
+func (qq *DeletePasskeyCmd) Data(
+	passkeyID, passkeyName string, isLastPasskey bool,
+) *DeletePasskeyCmdData {
 	return &DeletePasskeyCmdData{
-		PasskeyID: passkeyID,
+		PasskeyID:     passkeyID,
+		PasskeyName:   passkeyName,
+		IsLastPasskey: isLastPasskey,
 	}
 }
 

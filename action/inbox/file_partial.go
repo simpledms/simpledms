@@ -95,18 +95,15 @@ func (qq *FilePartial) Widget(
 	}
 	var appBarActions []widget.IWidget
 	if !hasPreviewTabs {
-		appBarActions = append(appBarActions, &widget.Link{
-			Href: route2.Download(
+		appBarActions = append(appBarActions, &widget.IconButton{
+			Icon:    "download",
+			Tooltip: widget.T("Download"),
+			DownloadURL: route2.Download(
 				ctx.TenantCtx().TenantID,
 				ctx.SpaceCtx().SpaceID,
 				filex.Data.PublicID.String(),
 			),
-			IsNoColor: true,
-			Filename:  filex.Filename(ctx),
-			Child: &widget.IconButton{
-				Icon:    "download",
-				Tooltip: widget.T("Download"),
-			},
+			DownloadFilename: filex.Filename(ctx),
 		})
 	}
 	appBarActions = append(appBarActions, &widget.IconButton{
@@ -141,6 +138,7 @@ func (qq *FilePartial) Widget(
 			IsOpenOnLoadOnLargeScreens: true,
 			// allows for quick back and forth on mobile devices
 			KeepInDOMOnClose: true,
+			IsOpenOnLoad:     state.ActiveSideSheet == qq.SideSheetID(),
 			Layout:           widget.DialogLayoutSideSheet,
 			Child:            fileTabsPartial,
 		},

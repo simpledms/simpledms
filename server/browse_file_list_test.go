@@ -100,20 +100,27 @@ func TestFileListShowsNamesUnchangedAndCountsTranslated(t *testing.T) {
 
 func TestMoveMessageNamesNewlyCreatedFolder(t *testing.T) {
 	h := newActionTestHarness(t)
-	fixture := newBrowseFileListFixture(t, h, "move-message")
 
-	rr := fixture.browserAt(
-		route.Browse(fixture.tenant.PublicID.String(), fixture.spaceID, fixture.rootID),
-		h.actions.Browse.MoveFileCmd.Endpoint(),
-		url.Values{
-			"FileID":        {fixture.fileID},
-			"CurrentDirID":  {fixture.invoicesID},
-			"NewFolderName": {"October"},
-			"Filename":      {"moved.txt"},
-		},
-	)
-	if rr.Code != http.StatusOK {
-		t.Fatalf("status = %d: %s", rr.Code, rr.Body.String())
+	for name, endpoint := range map[string]string{
+		"files": h.actions.Browse.MoveFileCmd.Endpoint(),
+		"inbox": h.actions.Inbox.MoveFileCmd.Endpoint(),
+	} {
+		t.Run(name, func(t *testing.T) {
+			fixture := newBrowseFileListFixture(t, h, "move-message-"+name)
+			rr := fixture.browserAt(
+				route.Browse(fixture.tenant.PublicID.String(), fixture.spaceID, fixture.rootID),
+				endpoint,
+				url.Values{
+					"FileID":        {fixture.fileID},
+					"CurrentDirID":  {fixture.invoicesID},
+					"NewFolderName": {"October"},
+					"Name":          {"moved.txt"},
+				},
+			)
+			if rr.Code != http.StatusOK {
+				t.Fatalf("status = %d: %s", rr.Code, rr.Body.String())
+			}
+			assertContains(t, rr.Body.String(), "Moved to «October».")
+		})
 	}
-	assertContains(t, rr.Body.String(), "Moved to «October».")
 }

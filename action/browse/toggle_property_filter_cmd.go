@@ -41,7 +41,7 @@ func (qq *TogglePropertyFilterCmd) Handler(rw httpx.ResponseWriter, req *httpx.R
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	if slices.ContainsFunc(state.PropertyValues, func(value PropertyFilterValue) bool {
 		return value.PropertyID == data.PropertyID

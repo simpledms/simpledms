@@ -40,6 +40,8 @@
 	};
 
 	const listenersFor = (menu, owner) => {
+		const focusTrigger = () => ownerArea(owner)
+			.querySelector(`[popovertarget="${menu.id}"]`)?.focus({ preventScroll: true });
 		// duplicate in icon_button.gohtml
 		const closePopover = e => {
 			if (!menu.contains(e.target)) {
@@ -55,6 +57,8 @@
 				// editing tag groups; not sure if it has side effects
 				e.preventDefault();
 			}
+			// A dialog returns the focus to the element that had it, which must be visible then.
+			if (menu.contains(e.target)) focusTrigger();
 
 			// also on click inside the menu, otherwise menu stays open in
 			// the background and first click in popover does nothing but
@@ -66,7 +70,7 @@
 			e.preventDefault();
 			e.stopPropagation();
 			menu.hidePopover();
-			ownerArea(owner).querySelector(`[popovertarget="${menu.id}"]`)?.focus();
+			focusTrigger();
 		};
 		return { closePopover, closeOnEscape };
 	};

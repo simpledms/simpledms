@@ -6,7 +6,6 @@ import (
 	"github.com/simpledms/simpledms/core/ui/widget"
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/util/ocrutil"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 // OCRStatus says when the text of a file was extracted, or why there is no text yet.
@@ -21,7 +20,7 @@ func OCRStatus(
 	switch ocrutil.NewStatus(isConfigured, isDone, attemptCount, fileSize) {
 	case ocrutil.StatusDone:
 		return widget.Tu(
-			timex.NewDateTime(*nilableSucceededAt).String(ctx.MainCtx().LanguageBCP47),
+			ctx.VisitorCtx().FormatDateTime(*nilableSucceededAt),
 		)
 	case ocrutil.StatusNotSetUp:
 		return widget.T("Not set up")

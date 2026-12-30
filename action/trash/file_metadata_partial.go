@@ -9,7 +9,6 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 type FileMetadataPartial struct {
@@ -74,7 +73,7 @@ func (qq *FileMetadataPartial) Widget(ctx ctxx.Context, data *FileMetadataPartia
 		}
 		items = append(items, &widget.ListItem{
 			Headline:       widget.T(label),
-			SupportingText: widget.Tu(timex.NewDateTime(timeValue).String(ctx.MainCtx().LanguageBCP47)),
+			SupportingText: widget.Tu(ctx.VisitorCtx().FormatDateTime(timeValue)),
 		})
 	}
 

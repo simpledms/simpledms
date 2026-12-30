@@ -39,7 +39,7 @@ func (qq *ToggleDocumentTypeFilterCmd) Handler(rw httpx.ResponseWriter, req *htt
 	if err != nil {
 		return err
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	if state.DocumentTypeID == data.DocumentTypeID {
 		state.DocumentTypeID = 0

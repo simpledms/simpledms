@@ -66,10 +66,15 @@ func NewVisitorContext(
 	langTagBase, _ := langTag.Base() // TODO evaluate confidence?
 	printer := i18nx.Printer(langTag)
 
-	location, err := time.LoadLocation(clientTimezone)
-	if err != nil {
-		log.Println("failed to load location", clientTimezone, err)
-		location = time.Local
+	location := time.Local
+	// LoadLocation would return UTC for an empty name
+	if clientTimezone != "" {
+		clientLocation, err := time.LoadLocation(clientTimezone)
+		if err != nil {
+			log.Println("failed to load location", clientTimezone, err)
+		} else {
+			location = clientLocation
+		}
 	}
 
 	visitorCtx := &VisitorContext{
@@ -84,6 +89,19 @@ func NewVisitorContext(
 	}
 	visitorCtx.Context = context.WithValue(ctx, visitorCtxKey, visitorCtx)
 	return visitorCtx
+}
+
+// UseLanguage switches the remaining texts of the response, for example after a sign-in.
+func (qq *VisitorContext) UseLanguage(tag language.Tag) {
+	langTagBase, _ := tag.Base()
+	qq.Printer = i18n.NewI18n().Printer(tag)
+	qq.LanguageBCP47 = langTagBase.String()
+}
+
+// FormatDateTime returns the time in the language and time zone of the visitor. The server can run in
+// another time zone.
+func (qq *VisitorContext) FormatDateTime(value time.Time) string {
+	return i18n.FormatDateTime(value.In(qq.Location), qq.LanguageBCP47)
 }
 
 func (qq *VisitorContext) VisitorCtx() *VisitorContext {

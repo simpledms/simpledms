@@ -47,16 +47,20 @@ func (qq *PasskeyRegisterDialog) Handler(
 		}
 	}
 
-	return qq.infra.Renderer().Render(rw, ctx, qq.widget(confirmationFields))
+	hasBackupCodes := len(mainCtx.Account.PasskeyRecoveryCodeHashes) > 0
+	return qq.infra.Renderer().Render(rw, ctx, qq.widget(confirmationFields, hasBackupCodes))
 }
 
-func (qq *PasskeyRegisterDialog) widget(confirmationFields []widget.IWidget) *widget.Dialog {
+func (qq *PasskeyRegisterDialog) widget(
+	confirmationFields []widget.IWidget, hasBackupCodes bool,
+) *widget.Dialog {
 	content := &widget.PasskeyRegisterDialogContent{
 		Widget: widget.Widget[widget.PasskeyRegisterDialogContent]{
 			ID: passkeyRegisterDialogContentID,
 		},
 		DialogID:           passkeyRegisterDialogID,
 		ConfirmationFields: confirmationFields,
+		HasBackupCodes:     hasBackupCodes,
 	}
 
 	return &widget.Dialog{

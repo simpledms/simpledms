@@ -46,17 +46,18 @@ func (qq *SelectDocumentTypeCmd) Handler(rw httpx.ResponseWriter, req *httpx.Req
 	if err != nil {
 		return err
 	}
-	isSelected, _, err := documenttypemodel.NewAssignmentService().Toggle(
-		ctx, filex.Data.ID, data.DocumentTypeID,
-	)
+	service := documenttypemodel.NewAssignmentService()
+	snackbar := wx.NewSnackbarf("Document type selected.")
+	if data.DocumentTypeID == 0 {
+		snackbar = wx.NewSnackbarf("Document type deselected.")
+		_, err = service.Clear(ctx, filex.Data.ID)
+	} else {
+		_, err = service.Set(ctx, filex.Data.ID, data.DocumentTypeID)
+	}
 	if err != nil {
 		return err
 	}
-	if !isSelected {
-		rw.AddRenderables(wx.NewSnackbarf("Document type deselected."))
-	} else {
-		rw.AddRenderables(wx.NewSnackbarf("Document type selected."))
-	}
+	rw.AddRenderables(snackbar)
 
 	rw.Header().Set("HX-Trigger", event.FileDocumentTypeUpdated.String())
 	return nil

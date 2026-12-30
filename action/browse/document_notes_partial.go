@@ -14,7 +14,6 @@ import (
 	"github.com/simpledms/simpledms/ui/util"
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/httpx"
-	"github.com/simpledms/simpledms/util/timex"
 )
 
 const documentNotesChanged = "documentNotesChanged"
@@ -181,7 +180,7 @@ func (qq *DocumentNotesPartial) noteContent(
 		}
 		if note.AuthoredAt != nil {
 			entry.Metadata[1] = widget.Tf("Created: %s",
-				timex.NewDateTime(*note.AuthoredAt).String(ctx.MainCtx().LanguageBCP47))
+				ctx.VisitorCtx().FormatDateTime(*note.AuthoredAt))
 		}
 		if note.EditedAt != nil {
 			editor := widget.T("Unknown").String(ctx)
@@ -189,13 +188,13 @@ func (qq *DocumentNotesPartial) noteContent(
 				editor = user.NewUser(note.Edges.Editor).Name()
 			}
 			entry.Tooltip = widget.Tf("Edited by %s: %s", editor,
-				timex.NewDateTime(*note.EditedAt).String(ctx.MainCtx().LanguageBCP47))
+				ctx.VisitorCtx().FormatDateTime(*note.EditedAt))
 			entry.Metadata = append(entry.Metadata, entry.Tooltip)
 		}
 		if note.DeletedAt != nil {
 			entry.Status = widget.T("Deleted")
 			entry.Metadata = append(entry.Metadata, widget.Tf("Deleted: %s",
-				timex.NewDateTime(*note.DeletedAt).String(ctx.MainCtx().LanguageBCP47)))
+				ctx.VisitorCtx().FormatDateTime(*note.DeletedAt)))
 		}
 		if note.ReplacedByID != 0 {
 			entry.Status = widget.T("Replaced")

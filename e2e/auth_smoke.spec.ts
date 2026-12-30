@@ -64,6 +64,7 @@ test.describe("authenticated smoke", () => {
 		await selectNavigationSection(page, "Organization");
 		await expect(page).toHaveURL(/\/org\/[^/]+\/spaces\/$/);
 		await expect(page.getByRole("heading", { name: /Spaces/ })).toBeVisible();
-		await expect(page.getByRole("link", { name: "Create Space", exact: true })).toBeVisible();
+		// also part of the empty state
+		await expect(page.getByRole("link", { name: "Create Space", exact: true }).first()).toBeVisible();
 	});
 });

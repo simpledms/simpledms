@@ -91,15 +91,13 @@ func (qq *FileVersionPreviewDialog) Handler(rw httpx.ResponseWriter, req *httpx.
 			filename = filex.Data.Name
 		}
 		headerActions = []widget.IWidget{
-			&widget.Link{
-				Href:      qq.actions.FilePreviewPartial.originalDownloadURL(ctx, filex, data.VersionNumber),
-				IsNoColor: true,
-				Filename:  filename,
-				Child: &widget.Button{
-					Icon:      widget.NewIcon("download"),
-					Label:     widget.T("Download"),
-					StyleType: widget.ButtonStyleTypeText,
-				},
+			&widget.Button{
+				Href: qq.actions.FilePreviewPartial.originalDownloadURL(
+					ctx, filex, data.VersionNumber,
+				),
+				Filename: filename,
+				Icon:     widget.NewIcon("download"),
+				Label:    widget.T("Download"),
 			},
 		}
 	}

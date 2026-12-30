@@ -35,6 +35,10 @@ type Button struct {
 	PopoverTarget       string
 	PopoverTargetAction string
 	ReplaceURL          string
+
+	// Href makes the button a link. With Filename, the link downloads its target under this name.
+	Href     string
+	Filename string
 }
 
 func (qq *Button) GetType() string {

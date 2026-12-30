@@ -45,7 +45,6 @@ import (
 	mailermodel "github.com/simpledms/simpledms/model/main/mailer"
 	temporaryfilemodel "github.com/simpledms/simpledms/model/main/temporaryfile"
 	tenant2 "github.com/simpledms/simpledms/model/main/tenant"
-	filemodel "github.com/simpledms/simpledms/model/tenant/file"
 	"github.com/simpledms/simpledms/model/tenant/filesystem"
 	previewmodel "github.com/simpledms/simpledms/model/tenant/previewconversion"
 	storedfilemodel "github.com/simpledms/simpledms/model/tenant/storedfile"
@@ -280,7 +279,7 @@ func (qq *Scheduler) applyOCRPendingFile(
 	tenantIdentity *age.X25519Identity,
 	fileToProcess *enttenant.File,
 ) bool {
-	currentVersion, err := filemodel.NewFile(fileToProcess).CurrentVersion(ctx)
+	currentVersion, versionNumber, err := qq.versionToRecognize(ctx, fileToProcess)
 	if err != nil {
 		log.Println(err)
 		return true
@@ -288,14 +287,9 @@ func (qq *Scheduler) applyOCRPendingFile(
 	content, fileNotReady, fileTooLarge, err := qq.applyOCROneFile(ctx, tenantIdentity, currentVersion)
 	if err != nil {
 		log.Println(err)
-		err = tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
-			SetOcrRetryCount(fileToProcess.OcrRetryCount + 1).
-			SetOcrLastTriedAt(time.Now()).
-			Exec(ctx)
-		if err != nil {
-			log.Println(err)
-			// TODO continue or not
-		}
+		execOCRUpdate(ctx, ocrUpdate(tenantDB, fileToProcess, versionNumber).
+			SetOcrRetryCount(fileToProcess.OcrRetryCount+1).
+			SetOcrLastTriedAt(time.Now()))
 		return false
 	}
 	if fileNotReady {
@@ -304,29 +298,62 @@ func (qq *Scheduler) applyOCRPendingFile(
 	if fileTooLarge {
 		// TODO find a more expressive solution to store in database
 		//		that file is to large
-		err = tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
+		execOCRUpdate(ctx, ocrUpdate(tenantDB, fileToProcess, versionNumber).
 			SetOcrContent("").
 			SetOcrRetryCount(ocrutil.MaxAttempts).
-			SetOcrLastTriedAt(time.Now()).
-			Exec(ctx)
-		if err != nil {
-			log.Println(err)
-		}
+			SetOcrLastTriedAt(time.Now()))
 		return true
 	}
+	return qq.saveOCRResult(ctx, tenantDB, fileToProcess, versionNumber, content)
+}
 
-	// FIXME start transaction?
-	err = tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
+// The result indicates whether processing can continue with the next pending file.
+func (qq *Scheduler) saveOCRResult(
+	ctx context.Context,
+	tenantDB *sqlx.TenantDB,
+	fileToProcess *enttenant.File,
+	versionNumber int,
+	content string,
+) bool {
+	execOCRUpdate(ctx, ocrUpdate(tenantDB, fileToProcess, versionNumber).
 		SetOcrRetryCount(0).
 		SetOcrLastTriedAt(time.Time{}).
 		SetOcrSuccessAt(time.Now()).
 		SetOcrContent(content).
-		SetIsOcrContentFromMarkdown(false).
-		Exec(ctx)
+		SetIsOcrContentFromMarkdown(false))
+	return true
+}
+
+// versionToRecognize returns the current version of the file with its number.
+func (qq *Scheduler) versionToRecognize(
+	ctx context.Context,
+	filex *enttenant.File,
+) (*storedfilemodel.StoredFile, int, error) {
+	version, err := filex.QueryFileVersions().
+		Order(fileversion.ByVersionNumber(entsql.OrderDesc())).
+		WithStoredFile().
+		First(ctx)
 	if err != nil {
+		return nil, 0, err
+	}
+	return storedfilemodel.NewStoredFile(version.Edges.StoredFile), version.VersionNumber, nil
+}
+
+// ocrUpdate updates the file only while the version whose text was read is the current one. The
+// recognition can take minutes, and a version uploaded meanwhile waits for its own.
+func ocrUpdate(
+	tenantDB *sqlx.TenantDB,
+	filex *enttenant.File,
+	versionNumber int,
+) *enttenant.FileUpdateOne {
+	return tenantDB.ReadWriteConn.File.UpdateOneID(filex.ID).
+		Where(file.Not(file.HasFileVersionsWith(fileversion.VersionNumberGT(versionNumber))))
+}
+
+func execOCRUpdate(ctx context.Context, update *enttenant.FileUpdateOne) {
+	if err := update.Exec(ctx); err != nil && !enttenant.IsNotFound(err) {
 		log.Println(err)
 	}
-	return true
 }
 
 // bool return values indicate if file is not ready, for example not moved to final destination
@@ -398,13 +425,13 @@ func (qq *Scheduler) applyOCRMarkdownPendingFile(
 	tenantIdentity *age.X25519Identity,
 	fileToProcess *enttenant.File,
 ) bool {
-	currentVersion, err := filemodel.NewFile(fileToProcess).CurrentVersion(ctx)
+	currentVersion, versionNumber, err := qq.versionToRecognize(ctx, fileToProcess)
 	if err != nil {
 		log.Println(err)
 		return true
 	}
 	if ocrutil.IsFileTooLarge(currentVersion.Data.Size) {
-		qq.saveOCRMarkdownTooLarge(ctx, tenantDB, fileToProcess)
+		qq.saveOCRMarkdownTooLarge(ctx, tenantDB, fileToProcess, versionNumber)
 		return true
 	}
 	if !currentVersion.IsMovedToFinalDestination() {
@@ -412,7 +439,7 @@ func (qq *Scheduler) applyOCRMarkdownPendingFile(
 	}
 
 	markdown, err := qq.extractOCRMarkdown(ctx, tenantIdentity, currentVersion)
-	return qq.saveOCRMarkdownResult(ctx, tenantDB, fileToProcess, markdown, err)
+	return qq.saveOCRMarkdownResult(ctx, tenantDB, fileToProcess, versionNumber, markdown, err)
 }
 
 func (qq *Scheduler) extractOCRMarkdown(
@@ -452,22 +479,19 @@ func (qq *Scheduler) saveOCRMarkdownResult(
 	ctx context.Context,
 	tenantDB *sqlx.TenantDB,
 	fileToProcess *enttenant.File,
+	versionNumber int,
 	markdown string,
 	extractErr error,
 ) bool {
 	if extractErr != nil && !errors.Is(extractErr, xberg.ErrUnsupportedFormat) {
-		err := tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
-			SetOcrMarkdownRetryCount(fileToProcess.OcrMarkdownRetryCount + 1).
-			SetOcrMarkdownLastTriedAt(time.Now()).
-			Exec(ctx)
-		if err != nil {
-			log.Println(err)
-		}
+		execOCRUpdate(ctx, ocrUpdate(tenantDB, fileToProcess, versionNumber).
+			SetOcrMarkdownRetryCount(fileToProcess.OcrMarkdownRetryCount+1).
+			SetOcrMarkdownLastTriedAt(time.Now()))
 		return false
 	}
 
 	now := time.Now()
-	update := tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
+	update := ocrUpdate(tenantDB, fileToProcess, versionNumber).
 		SetOcrMarkdown(markdown).
 		SetOcrMarkdownSuccessAt(now).
 		SetOcrMarkdownRetryCount(0).
@@ -480,10 +504,7 @@ func (qq *Scheduler) saveOCRMarkdownResult(
 			SetOcrRetryCount(0).
 			SetOcrLastTriedAt(time.Time{})
 	}
-	err := update.Exec(ctx)
-	if err != nil {
-		log.Println(err)
-	}
+	execOCRUpdate(ctx, update)
 	return true
 }
 
@@ -491,10 +512,11 @@ func (qq *Scheduler) saveOCRMarkdownTooLarge(
 	ctx context.Context,
 	tenantDB *sqlx.TenantDB,
 	fileToProcess *enttenant.File,
+	versionNumber int,
 ) {
 	now := time.Now()
 	// retry count 3 marks the file as done, like applyOCRPendingFile does
-	update := tenantDB.ReadWriteConn.File.UpdateOneID(fileToProcess.ID).
+	update := ocrUpdate(tenantDB, fileToProcess, versionNumber).
 		SetOcrMarkdown("").
 		SetOcrMarkdownRetryCount(ocrutil.MaxAttempts).
 		SetOcrMarkdownLastTriedAt(now)
@@ -504,10 +526,7 @@ func (qq *Scheduler) saveOCRMarkdownTooLarge(
 			SetOcrRetryCount(ocrutil.MaxAttempts).
 			SetOcrLastTriedAt(now)
 	}
-	err := update.Exec(ctx)
-	if err != nil {
-		log.Println(err)
-	}
+	execOCRUpdate(ctx, update)
 }
 
 // cleanupSessions runs once per start and is retried until it succeeds once.

@@ -48,11 +48,9 @@ func (qq *Menu) ContextMenuButton() *IconButton {
 	}
 }
 
-// top
+// GetInsetBlockStart is empty beside the anchor, where position-area places the menu. With an
+// inset as well, the browser cannot move up a menu that has no space left at the bottom.
 func (qq *Menu) GetInsetBlockStart() string {
-	if qq.Position == PositionRight || qq.Position == PositionLeft {
-		return "top"
-	}
 	if qq.Position == PositionBottom {
 		return "bottom"
 	}

@@ -18,6 +18,7 @@ import (
 	"github.com/simpledms/simpledms/util/actionx"
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/httpx"
+	"github.com/simpledms/simpledms/util/namex"
 	"github.com/simpledms/simpledms/util/uploadx"
 )
 
@@ -73,7 +74,7 @@ func (qq *UploadFileCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ct
 		}
 	}()
 
-	filename := uploadedFile.Filename
+	filename := namex.Clean(uploadedFile.Filename)
 	rootID, err := txx.WithTenantReadSpaceTx(ctx.SpaceCtx(),
 		func(readCtx *ctxx.SpaceContext) (int64, error) {
 			return readCtx.SpaceRootDir().ID, nil

@@ -29,6 +29,11 @@ func TestMCPListsTrashOfItsSpace(t *testing.T) {
 		}
 	})
 
+	// The first administrator has no name; the web interface shows the email address then.
+	f.inSpace(func(sc *ctxx.SpaceContext) {
+		sc.User.Update().SetFirstName("").SetLastName("").ExecX(sc)
+	})
+
 	page := callMCP(t, client, "list_trash", map[string]any{"limit": 1})
 	files := page["files"].([]any)
 	if len(files) != 1 || page["has_more"] != true || page["next_offset"] != float64(1) ||

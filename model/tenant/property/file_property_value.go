@@ -44,14 +44,6 @@ func NewCheckboxFilePropertyValue(value bool) FilePropertyValue {
 	return FilePropertyValue{typex: fieldtype.Checkbox, checkbox: value}
 }
 
-func NewDecimalMoneyFilePropertyValue(value float64) (FilePropertyValue, error) {
-	if math.IsNaN(value) || math.IsInf(value, 0) || value > float64(maxJSONSafeInteger)/100 ||
-		value < -float64(maxJSONSafeInteger)/100 {
-		return FilePropertyValue{}, e.NewHTTPErrorf(http.StatusBadRequest, "Money value is out of range.")
-	}
-	return NewMoneyFilePropertyValue(int64(math.Round(value * 100)))
-}
-
 func checkedInteger(value int64) (int, error) {
 	if value < -maxJSONSafeInteger || value > maxJSONSafeInteger ||
 		value < math.MinInt || value > math.MaxInt {

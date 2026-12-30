@@ -20,7 +20,11 @@
 		disabled globalViewTransactions because they seemed the cause for dramatic random slow downs of
 		the ui after some time of using; at least they made this situation occur more often..
 		*/}}
-		<meta name="htmx-config" content='{"disableInheritance":true, "globalViewTransitions":false, "timeout":30000}'>
+		{{/* Without the cache, htmx loads the page again when the user goes back. The cached copy would
+			show old data and an open side sheet that is no longer modal.
+			htmx reacts to clicks on new content only after the settle delay; until then, a click on a
+			chip would select it without saving. */}}
+		<meta name="htmx-config" content='{"disableInheritance":true, "globalViewTransitions":false, "historyCacheSize":0, "defaultSettleDelay":0, "timeout":30000}'>
 
 		{{- if .ShouldRefreshEvery60Seconds }}
 			<meta http-equiv="refresh" content="60" />
@@ -132,12 +136,9 @@
 			let _isUserLoadingSideSheet = false;
 
 			function _updateURL(searchParams) {
-				if (searchParams.toString() === '') {
-					// setting empty string instead does nothing
-					window.history.replaceState(null, null, '?');
-				} else {
-					window.history.replaceState(null, null, '?' + searchParams.toString());
-				}
+				// htmx marks its entries in the state and restores no others when the user goes back;
+				// an empty string instead of '?' does nothing
+				window.history.replaceState(window.history.state, '', '?' + searchParams.toString());
 			}
 		</script>
 
@@ -564,6 +565,11 @@
 				}, 100)
 			});
 
+			// for full page loads, which cannot send the header below
+			document.cookie = 'simpledms_timezone=' + Intl.DateTimeFormat().resolvedOptions().timeZone
+				+ '; Path=/; Max-Age=31536000; SameSite=Lax'
+				+ (window.location.protocol === 'https:' ? '; Secure' : '');
+
 			document.addEventListener('htmx:configRequest', function(e) {
 				e.detail.headers['X-Client-Timezone'] = Intl.DateTimeFormat().resolvedOptions().timeZone;
 				if (updateTWAState()) {
@@ -739,6 +745,10 @@
 
 	<script type="module" defer>
 		document.querySelector("body").style.display = 'block';
+		// Browsers don't focus the field on their own, because the body was hidden while loading.
+		if (document.activeElement === document.body) {
+			document.querySelector('[autofocus]')?.focus();
+		}
 
 		/*
 		import ui from "/assets/beer.min.js";

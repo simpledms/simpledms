@@ -44,7 +44,13 @@ func (qq *BrowsePage) Handler(
 		// set root
 		dirx = ctx.SpaceCtx().SpaceRootDir()
 	} else {
-		dirx = ctx.SpaceCtx().Space.QueryFiles().Where(file.PublicID(entx.NewCIText(dirIDStr))).OnlyX(ctx)
+		var err error
+		dirx, err = ctx.SpaceCtx().Space.QueryFiles().
+			Where(file.PublicID(entx.NewCIText(dirIDStr))).
+			Only(ctx)
+		if err != nil {
+			return err
+		}
 	}
 
 	if !dirx.IsDirectory {
@@ -62,7 +68,7 @@ func (qq *BrowsePage) Handler(
 	if isFolderNavigation {
 		req.Header.Set("Preserve-State", "true")
 	}
-	state := autil.StateX[ListDirPartialState](rw, req)
+	state := listDirStateX(rw, req, ctx)
 
 	// commented on 28.01.2026; if reactivated, should be Replace
 	// rw.Header().Set("HX-Push-Url", route.BrowseWithState(state)(ctx.TenantCtx().TenantID, ctx.SpaceCtx().SpaceID, dirx.PublicID.String()))
@@ -96,11 +102,7 @@ func (qq *BrowsePage) render(
 	ctx ctxx.Context,
 	viewx renderable.Renderable,
 ) {
-	renderFullPage := req.Header.Get("HX-Request") == ""
-
-	if renderFullPage {
-		viewx = partial2.NewBase(widget.T("Files"), viewx)
-	}
+	viewx = partial2.NewPage(rw, req, ctx, widget.T("Files"), viewx)
 
 	qq.infra.Renderer().RenderX(rw, ctx, viewx)
 }

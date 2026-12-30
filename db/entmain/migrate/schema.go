@@ -724,9 +724,12 @@ var (
 				Columns: []*schema.Column{WebDavCredentialsColumns[17], WebDavCredentialsColumns[16], WebDavCredentialsColumns[13]},
 			},
 			{
-				Name:    "webdavcredential_tenant_id_space_public_id_label",
+				Name:    "webdavcredential_account_id_tenant_id_space_public_id_label",
 				Unique:  true,
-				Columns: []*schema.Column{WebDavCredentialsColumns[17], WebDavCredentialsColumns[4], WebDavCredentialsColumns[5]},
+				Columns: []*schema.Column{WebDavCredentialsColumns[16], WebDavCredentialsColumns[17], WebDavCredentialsColumns[4], WebDavCredentialsColumns[5]},
+				Annotation: &entsql.IndexAnnotation{
+					Where: "`revoked_at` is null",
+				},
 			},
 		},
 	}

@@ -1,11 +1,14 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import {
+	createSpaceAndSelect,
 	expandMenu,
 	fixturePath,
 	goToSpaces,
 	rememberSpaceToCreate,
+	textFile,
 	uniqueSuffix,
+	uploadFileWithToolbar,
 } from "./helpers";
 
 async function expandNavigation(page: Page) {
@@ -66,6 +69,30 @@ async function checkMenu(page: Page, owner: Locator, touch: boolean) {
 	await page.keyboard.press("Escape");
 	await expect(trigger).toHaveAttribute("aria-expanded", "false");
 }
+
+test.describe("menu at the bottom of the window", () => {
+	test.use({ storageState: "e2e/.auth/admin.json", viewport: { width: 1440, height: 900 } });
+
+	test("is fully visible", async ({ page }) => {
+		await createSpaceAndSelect(page, `E2E Bottom ${uniqueSuffix()}`);
+		await uploadFileWithToolbar(
+			page, Array.from({ length: 16 }, (_, index) => textFile(`file-${index + 10}.txt`)),
+		);
+		const height = page.viewportSize()!.height;
+		const triggers = page.locator("#fileList, #innerContent").first()
+			.getByRole("button", { name: "Actions", exact: true });
+		await expect(triggers).toHaveCount(16);
+		const boxes = await triggers.evaluateAll(
+			(buttons) => buttons.map((button) => button.getBoundingClientRect().bottom),
+		);
+		const last = boxes.findLastIndex((bottom) => bottom < height);
+		await triggers.nth(last).click();
+		const menu = page.getByRole("menu").filter({ visible: true }).first();
+		await expect(menu.getByText("Delete", { exact: true })).toBeVisible();
+		const rect = (await menu.boundingBox())!;
+		expect(rect.y + rect.height).toBeLessThanOrEqual(height);
+	});
+});
 
 for (const touch of [false, true]) {
 	test.describe(touch ? "mobile overflow" : "desktop overflow", () => {

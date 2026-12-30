@@ -130,6 +130,13 @@ func nilableExecuteWidgetTemplate(
 	ctx ctxx.Context,
 	widget any,
 ) error {
+	// The titles and buttons of forms are created once and shared by all requests. Without the copy,
+	// parallel requests would overwrite each other's context, which holds the language.
+	if text, isText := widget.(*wx.Text); isText {
+		textCopy := *text
+		widget = &textCopy
+	}
+
 	// TODO is this correct?
 	if widgetx, isRenderable := widget.(renderable.Renderable); isRenderable {
 		widgetx.SetContext(ctx)

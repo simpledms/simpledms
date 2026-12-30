@@ -11,15 +11,26 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/simpledms/simpledms/ui/uix/route"
+	"github.com/simpledms/simpledms/util/cookiex"
 )
 
-func TestPublicActionSlowBodyDoesNotHoldMainWriteConnection(t *testing.T) {
+func TestSlowBodyDoesNotHoldMainWriteConnection(t *testing.T) {
 	for _, tc := range []struct {
 		name        string
 		endpoint    string
 		contentType string
 		prefix      string
+		isSignedIn  bool
 	}{
+		{
+			name:        "command of a signed-in user",
+			endpoint:    "/-/browse/document-note-cmd",
+			contentType: "application/x-www-form-urlencoded",
+			prefix:      "Title=",
+			isSignedIn:  true,
+		},
 		{
 			name:        "sign-in form",
 			endpoint:    "/-/auth/sign-in-cmd",
@@ -44,6 +55,14 @@ func TestPublicActionSlowBodyDoesNotHoldMainWriteConnection(t *testing.T) {
 			body, writer := io.Pipe()
 			req := httptest.NewRequest(http.MethodPost, tc.endpoint, body)
 			req.Header.Set("Content-Type", tc.contentType)
+			if tc.isSignedIn {
+				fixture := newMCPFixtureWithWrites(t, harness, "slow-body")
+				req.Header.Set("HX-Request", "true")
+				req.Header.Set("HX-Current-URL", route.Browse(
+					fixture.tenant.PublicID.String(), fixture.spaceID, fixture.rootID,
+				))
+				req.AddCookie(&http.Cookie{Name: cookiex.SessionCookieName(), Value: fixture.session})
+			}
 			done := make(chan struct{})
 			go func() {
 				defer close(done)

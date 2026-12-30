@@ -23,6 +23,7 @@
 	*/}}
 	<dialog id="{{ .GetID }}"
 		aria-labelledby="{{ .GetID }}-headline"
+		{{ if .IsClosedByButtonOnly }}closedby="none"{{ end }}
 		{{ template "HTMXAttrs" .HTMXAttrs }}
 		 class="
 		 	js-dialog {{ if .IsSideSheetLayout }}js-side-sheet-dialog{{ end }}
@@ -87,7 +88,8 @@
 						{{ if .IsSideSheetLayout }}md:order-last{{ end }}">
 						{{ render .GetContext .GetCloseIconButton }}
 					</div>
-					<h2 id="{{ .GetID }}-headline" class="min-w-0 grow md:headline-sm title-lg truncate {{ if .IsSideSheetLayout }}lg:title-lg{{ end }}">
+					<h2 id="{{ .GetID }}-headline" class="min-w-0 grow md:headline-sm title-lg
+						{{ if .IsSideSheetLayout }}truncate lg:title-lg{{ else }}max-md:line-clamp-2 md:truncate{{ end }}">
 						{{ render .GetContext .Headline }}
 					</h2>
 					{{ if .HeaderActions }}
@@ -99,7 +101,7 @@
 					{{ end }}
 					{{/* without a button, the empty element would double the gap before the close button */}}
 					{{ with .GetSubmitButton }}
-						<div class="{{ if $.IsDefaultLayout }}md:hidden{{ end }}">
+						<div class="shrink-0 whitespace-nowrap {{ if $.IsDefaultLayout }}md:hidden{{ end }}">
 							{{ render $.GetContext . }}
 						</div>
 					{{ end }}
@@ -112,8 +114,10 @@
                     {{ render .GetContext .Child }}
 				</div>
 
-				<div class="hidden shrink-0 pt-6 px-6 md:px-8 justify-end items-center {{ if .IsDefaultLayout }}md:flex{{ end }} flex-row gap-x-2">
-					<div class="js-dialog-close">
+				{{/* On compact screens, the header has the close button. Footer actions are only there. */}}
+				<div class="{{ if .FooterActions }}flex flex-wrap max-md:pb-6{{ else }}hidden{{ end }}
+					shrink-0 pt-6 px-6 md:px-8 justify-end items-center {{ if .IsDefaultLayout }}md:flex{{ end }} flex-row gap-2">
+					<div class="js-dialog-close max-md:hidden">
 						{{ render .GetContext .GetCloseButton }}
 					</div>
 					{{ render .GetContext .FooterActions }}
@@ -162,12 +166,17 @@
 					}
 				})
 
-				// close on backdrop click
-				dialog.addEventListener('click', (e) => {
-					if (e.target === dialog) {
-						closeByUser();
-					}
-				})
+				{{ if .IsClosedByButtonOnly }}
+					// for browsers that don't know closedby
+					dialog.addEventListener('cancel', (e) => e.preventDefault());
+				{{ else }}
+					// close on backdrop click
+					dialog.addEventListener('click', (e) => {
+						if (e.target === dialog) {
+							closeByUser();
+						}
+					})
+				{{ end }}
 
 				function closeSideSheet() {
     				{{ if .IsSideSheetLayout }}

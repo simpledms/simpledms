@@ -34,6 +34,14 @@ func (qq *FilePreview) GetFilename() string {
 	// return filepath.Base(qq.FileURL)
 }
 
+func (qq *FilePreview) GetDownloadLink() *Link {
+	return &Link{
+		Href:     qq.FileURL,
+		Filename: qq.GetFilename(),
+		Child:    Tf("Download «%s»", qq.GetFilename()),
+	}
+}
+
 func (qq *FilePreview) IsImage() bool {
 	return strings.HasPrefix(qq.GetMimeType(), "image/")
 }

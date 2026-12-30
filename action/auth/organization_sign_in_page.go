@@ -72,14 +72,12 @@ func (qq *OrganizationSignInPage) Widget(ctx ctxx.Context, organizationID string
 			NoOverflowHidden: true,
 			Children: []widget.IWidget{
 				widget.Hf(widget.HeadingTypeHeadlineMd, "Sign in to «%s»", tenantx.Name),
-				&widget.Link{
+				&widget.Button{
 					Href: route.SSOSignIn(organizationID),
 					// The provider's page cannot be loaded by HTMX.
 					HTMXAttrs: widget.HTMXAttrs{HxBoost: "false"},
-					Child: &widget.Button{
-						Label:     widget.T("Sign in with SSO"),
-						StyleType: widget.ButtonStyleTypeTonal,
-					},
+					Label:     widget.T("Sign in with SSO"),
+					StyleType: widget.ButtonStyleTypeTonal,
 				},
 				&widget.Link{
 					Href:  "/",

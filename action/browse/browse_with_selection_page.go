@@ -71,11 +71,7 @@ func (qq *BrowseWithSelectionPage) render(
 	ctx ctxx.Context,
 	viewx renderable.Renderable,
 ) {
-	renderFullPage := req.Header.Get("HX-Request") == ""
-
-	if renderFullPage {
-		viewx = partial2.NewBase(widget.T("Files"), viewx)
-	}
+	viewx = partial2.NewPage(rw, req, ctx, widget.T("Files"), viewx)
 
 	qq.infra.Renderer().RenderX(rw, ctx, viewx)
 }

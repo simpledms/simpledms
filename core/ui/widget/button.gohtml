@@ -1,6 +1,11 @@
 {{/* gotype:github.com/simpledms/simpledms/core/ui/widget.Button */}}
 {{- define "Button" }}
-	<button
+	{{ if .Href }}<a
+			href="{{ .Href }}"
+			{{ with .Filename }}download="{{ . }}" hx-boost="false"{{ end }}
+	{{ else }}<button
+			type="{{ .GetType }}"
+	{{ end }}
 			id="{{ .GetID }}"
             {{ if ne .PopoverTarget "" }}
 				style="anchor-name: --{{ .PopoverTarget }}"
@@ -9,11 +14,12 @@
 			{{ end }}
             {{ if ne .PopoverTargetAction "" }}popovertargetaction="{{ .PopoverTargetAction }}"{{ end }}
             {{ if ne .ReplaceURL "" }}onclick="history.replaceState({}, '', '{{ .ReplaceURL }}');"{{ end }}
-			type="{{ .GetType }}"
             {{ with .FormID }}form="{{ . }}"{{ end }}
-			class="h-fit min-h-10 rounded-full {{ .GetClass }}
+			class="{{ if .Href }}inline-block {{ end }}h-fit min-h-10 rounded-full {{ .GetClass }}
 				{{ if .IsTonal }}bg-secondary-container drop-shadow{{ end }}
-				{{ if .IsOutlined }}outline-1 outline outline-outline-variant -outline-offset-1{{ end }}
+				{{/* the border is an outline and would hide the one of the keyboard focus */}}
+				{{ if .IsOutlined }}outline-1 outline outline-outline-variant -outline-offset-1
+					focus-visible:outline-3 focus-visible:outline-secondary{{ end }}
 				{{/*
 					removed drop-shadow for IsElevated on 03.09.2025 because it did not work on
 					dashboard in light mode (got cut off at bottom) and also looked incosistent
@@ -33,5 +39,5 @@
 			<span class="label-lg text-center
 				{{ if .IsTonal }}text-on-secondary-container{{ else }}text-primary{{ end }}">{{ render .GetContext .Label }}</span>
 		</div>
-	</button>
+	{{ if .Href }}</a>{{ else }}</button>{{ end }}
 {{ end }}

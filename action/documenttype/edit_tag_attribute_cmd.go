@@ -56,7 +56,7 @@ func (qq *EditTagAttributeCmd) Handler(rw httpx.ResponseWriter, req *httpx.Reque
 	}
 
 	rw.Header().Set("HX-Trigger", event.DocumentTypeAttributeUpdated.String())
-	rw.AddRenderables(widget.NewSnackbarf("Attribute «%s» updated.", data.NewName))
+	rw.AddRenderables(widget.NewSnackbarf("Attribute «%s» updated.", attributex.Data.Name))
 
 	return nil
 }

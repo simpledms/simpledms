@@ -30,6 +30,7 @@ import (
 	"github.com/simpledms/simpledms/util/e"
 	"github.com/simpledms/simpledms/util/filenamex"
 	"github.com/simpledms/simpledms/util/fileutil"
+	"github.com/simpledms/simpledms/util/namex"
 	"github.com/simpledms/simpledms/util/ocrutil"
 )
 
@@ -333,9 +334,6 @@ func (qq *documentTools) createDirectory(
 	if err := nilableReferenceError(input.ParentDirectoryID, "Parent directory ID"); err != nil {
 		return DirectoryMutationData{}, err
 	}
-	if input.Name == "" || utf8.RuneCountInString(input.Name) > 255 {
-		return DirectoryMutationData{}, filesystem.NewFilenameError()
-	}
 	directory, err := filingmodel.NewFilingService(qq.infra.FileSystem()).CreateDirectory(
 		ctx, input.ParentDirectoryID, input.Name,
 	)
@@ -362,10 +360,6 @@ func (qq *documentTools) fileInboxDocument(
 		input.DestinationDirectoryID, "Destination directory ID",
 	); err != nil {
 		return FilingData{}, err
-	}
-	if utf8.RuneCountInString(input.Filename) > 255 ||
-		utf8.RuneCountInString(input.NewDirectoryName) > 255 {
-		return FilingData{}, filesystem.NewFilenameError()
 	}
 	filex, err := filingmodel.NewFilingService(qq.infra.FileSystem()).FileInboxDocument(
 		ctx,
@@ -602,9 +596,10 @@ func (qq *documentTools) uploadFile(
 	input UploadFileInput,
 ) (UploadFileData, error) {
 	var result UploadFileData
+	input.Filename = namex.Clean(input.Filename)
 	if input.Filename == "." || filepath.Clean(input.Filename) != input.Filename ||
 		!filenamex.IsAllowed(input.Filename) {
-		return result, filesystem.NewFilenameError()
+		return result, filesystem.NewFilenameError(input.Filename)
 	}
 	if input.ContentBase64 == "" {
 		return result, e.NewHTTPErrorf(http.StatusBadRequest, "Upload is empty.")
