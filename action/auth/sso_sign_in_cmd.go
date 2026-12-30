@@ -33,7 +33,7 @@ func NewSSOSignInCmd(
 	requestRateLimiter *account2.RequestRateLimiter,
 ) *SSOSignInCmd {
 	config := actionx.NewConfig(actions.Route("sso-sign-in-cmd"), false).EnablePublicAccess()
-	return &SSOSignInCmd{
+	cmd := &SSOSignInCmd{
 		infra:              infra,
 		actions:            actions,
 		connectionService:  connectionService,
@@ -46,7 +46,16 @@ func NewSSOSignInCmd(
 			widget.T("Continue"),
 		),
 	}
+	if infra.SystemConfig().IsSaaSModeEnabled() {
+		cmd.SetDescription(func(*SSOSignInCmdData) *widget.Text {
+			return widget.T(SSOPlanText)
+		})
+	}
+	return cmd
 }
+
+// SSOPlanText explains eligibility without disclosing the plan of an email address.
+const SSOPlanText = "SSO is available on Pro and Unlimited. The free trial does not include SSO."
 
 func (qq *SSOSignInCmd) Data(email string) *SSOSignInCmdData {
 	return &SSOSignInCmdData{Email: email}
@@ -65,7 +74,9 @@ func (qq *SSOSignInCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx
 		return e.NewHTTPErrorf(http.StatusTooManyRequests, "Too many sign-in attempts. Please try again in a minute.")
 	}
 
-	organizationID, err := qq.connectionService.OrganizationIDByEmail(ctx, ctx.VisitorCtx().MainTx, normalizeEmail(data.Email))
+	organizationID, err := qq.connectionService.OrganizationIDByEmail(
+		ctx, ctx.VisitorCtx().MainTx, normalizeEmail(data.Email), qq.infra.SystemConfig().IsSaaSModeEnabled(),
+	)
 	if err != nil {
 		if errors.Is(err, sso.ErrNotConfigured) {
 			return e.NewHTTPErrorf(http.StatusBadRequest, "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.")

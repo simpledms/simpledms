@@ -52,7 +52,7 @@ func (qq *SetSSOUserCreationCmd) Data(emailDomains []string) *SetSSOUserCreation
 }
 
 func (qq *SetSSOUserCreationCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	if err := autil.RequireTenantOwner(ctx); err != nil {
+	if err := requireSSOPlanAndOwner(qq.infra, ctx); err != nil {
 		return err
 	}
 	// Only the form requires an email domain. "Turn off" sends none.

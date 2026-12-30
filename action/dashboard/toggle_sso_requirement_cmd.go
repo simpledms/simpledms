@@ -58,7 +58,7 @@ func (qq *ToggleSSORequirementCmd) Data(isRequired bool) *ToggleSSORequirementCm
 }
 
 func (qq *ToggleSSORequirementCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	if err := autil.RequireTenantOwner(ctx); err != nil {
+	if err := requireSSOPlanAndOwner(qq.infra, ctx); err != nil {
 		return err
 	}
 	data, err := autil.FormData[ToggleSSORequirementCmdData](rw, req, ctx)

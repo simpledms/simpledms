@@ -13,6 +13,7 @@ import (
 	"github.com/simpledms/simpledms/ctxx"
 	"github.com/simpledms/simpledms/db/entmain/account"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
 	"github.com/simpledms/simpledms/ui/uix/route"
@@ -155,6 +156,7 @@ func TestEnforcingPasskeysSignsOutMembers(t *testing.T) {
 func TestOwnersNeedAPasskeyToEnforcePasskeys(t *testing.T) {
 	harness := newActionTestHarness(t)
 	owner, tenantx := signUpAccount(t, harness, "owner@example.com")
+	tenantx.Update().SetPlan(plan.Pro).ExecX(t.Context())
 	setAccountPasswordForTest(t, harness, owner.ID, identityTestPassword)
 
 	for _, tc := range []struct {

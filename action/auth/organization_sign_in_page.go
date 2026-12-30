@@ -2,7 +2,6 @@ package auth
 
 import (
 	"errors"
-	"log"
 	"net/http"
 
 	acommon "github.com/simpledms/simpledms/action/common"
@@ -53,18 +52,16 @@ func (qq *OrganizationSignInPage) HandleError(rw httpx.ResponseWriter, req *http
 
 // Widget returns sso.ErrNotConfigured if visitors cannot use the organization's connection.
 func (qq *OrganizationSignInPage) Widget(ctx ctxx.Context, organizationID string) (*widget.NarrowLayout, error) {
-	connection, err := qq.connectionService.ByOrganizationID(ctx, ctx.VisitorCtx().MainTx, organizationID)
+	connection, err := qq.connectionService.ByOrganizationID(
+		ctx, ctx.VisitorCtx().MainTx, organizationID, qq.infra.SystemConfig().IsSaaSModeEnabled(),
+	)
 	if err != nil {
 		return nil, err
 	}
 	if connection.VerifiedAt == nil {
 		return nil, sso.ErrNotConfigured
 	}
-	tenantx, err := connection.QueryTenant().Only(ctx)
-	if err != nil {
-		log.Println(err)
-		return nil, err
-	}
+	tenantx := connection.Edges.Tenant
 
 	return &widget.NarrowLayout{
 		Content: &widget.Column{

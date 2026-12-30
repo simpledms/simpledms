@@ -692,6 +692,14 @@
             "translation": ""
         },
         {
+            "id": [
+                "SSOPlanText",
+                "SSO is available on Pro and Unlimited. The free trial does not include SSO."
+            ],
+            "message": "SSO is available on Pro and Unlimited. The free trial does not include SSO.",
+            "translation": ""
+        },
+        {
             "id": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
             "message": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
             "translation": ""
@@ -3050,11 +3058,6 @@
             "translation": ""
         },
         {
-            "id": "Redirect URI",
-            "message": "Redirect URI",
-            "translation": ""
-        },
-        {
             "id": "Single sign-on (SSO)",
             "message": "Single sign-on (SSO)",
             "translation": ""
@@ -3062,6 +3065,11 @@
         {
             "id": "OpenID Connect",
             "message": "OpenID Connect",
+            "translation": ""
+        },
+        {
+            "id": "Redirect URI",
+            "message": "Redirect URI",
             "translation": ""
         },
         {
@@ -6417,6 +6425,11 @@
         {
             "id": "All organizations",
             "message": "All organizations",
+            "translation": ""
+        },
+        {
+            "id": "An owner must remove the SSO connection before you can switch this organization to Trial.",
+            "message": "An owner must remove the SSO connection before you can switch this organization to Trial.",
             "translation": ""
         },
         {

@@ -28,6 +28,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/mail"
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
+	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
 	systemconfigmodel "github.com/simpledms/simpledms/model/main/systemconfig"
@@ -520,7 +521,10 @@ func TestInitialPasswordNeedsNoProofIfNothingElseWorks(t *testing.T) {
 			if tc.areMailsSent {
 				enableMailsForTest(t, harness)
 			}
-			accountx, _ := signUpAccount(t, harness, "admin@example.com")
+			accountx, tenantx := signUpAccount(t, harness, "admin@example.com")
+			if tc.isSSOSession {
+				tenantx.Update().SetPlan(plan.Pro).ExecX(t.Context())
+			}
 			update := harness.mainDB.ReadWriteConn.Account.UpdateOneID(accountx.ID).
 				SetPasskeyLoginEnabled(tc.hasPasskey)
 			if !tc.hasValidPassword {

@@ -10070,6 +10070,20 @@
             "fuzzy": true
         },
         {
+            "id": "An owner must remove the SSO connection before you can switch this organization to Trial.",
+            "message": "An owner must remove the SSO connection before you can switch this organization to Trial.",
+            "translation": "Un proprietario deve rimuovere la connessione SSO prima che tu possa riportare questa organizzazione al periodo di prova.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
+            "id": "SSO is available on Pro and Unlimited. The free trial does not include SSO.",
+            "message": "SSO is available on Pro and Unlimited. The free trial does not include SSO.",
+            "translation": "L’SSO è incluso nei piani Pro e Unlimited. Non è disponibile durante la prova gratuita.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
             "message": "SSO requires a public origin. Please ask your administrator to set SIMPLEDMS_PUBLIC_ORIGIN.",
             "translation": "L'SSO richiede un'origine pubblica. Chiedi al tuo amministratore di impostare SIMPLEDMS_PUBLIC_ORIGIN.",

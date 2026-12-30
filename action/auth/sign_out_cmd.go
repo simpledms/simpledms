@@ -75,6 +75,7 @@ func (qq *SignOutCmd) signInPath(ctx ctxx.Context) (string, error) {
 		ctx,
 		ctx.MainCtx().MainTx,
 		ctx.MainCtx().Account.ID,
+		qq.infra.SystemConfig().IsSaaSModeEnabled(),
 	)
 	if errors.Is(err, sso.ErrNotConfigured) {
 		return "/", nil

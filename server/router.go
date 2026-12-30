@@ -1012,6 +1012,7 @@ func (qq *Router) redirectToSSOSessionCheck(
 		req.Context(),
 		mainTx,
 		sessionx.AccountID,
+		qq.infra.SystemConfig().IsSaaSModeEnabled(),
 	)
 	if errors.Is(err, sso.ErrNotConfigured) {
 		// An owner who is changing the connection stays signed in.
@@ -1163,7 +1164,8 @@ func (qq *Router) authenticateAccount(
 
 	// TODO is this efficient enough to do on every request? or is there a better way to invalidate sessions
 	//		on tenant deletion?
-	if qq.infra.SystemConfig().IsSaaSModeEnabled() && accountx.Role == mainrole.User {
+	isSaaS := qq.infra.SystemConfig().IsSaaSModeEnabled()
+	if isSaaS && accountx.Role == mainrole.User && !sessionx.IsSSOSession {
 		hasActiveTenantAssignment, err := tenantaccessmodel.NewTenantAccessService().HasActiveTenantAssignment(
 			req.Context(),
 			mainTx,
@@ -1186,15 +1188,19 @@ func (qq *Router) authenticateAccount(
 		}
 	}
 
-	if sessionx.IsSSOSession && !auth.CanUseSSO(accountx, qq.infra.SystemConfig().IsSaaSModeEnabled()) {
-		// The account got its role during the session.
-		cookiex.InvalidateSessionCookie(rw, qq.infra.SystemConfig().AllowInsecureCookies())
-		qq.writableSessionClient(mainTx, isReadOnly).Delete().
-			Where(session.ID(sessionx.ID)).
-			ExecX(req.Context())
-		return nil, false, nil, ErrSessionNotFound
-	}
 	if sessionx.IsSSOSession {
+		allowed, err := sso.NewConnectionService().AllowsSession(req.Context(), mainTx, accountx.ID, isSaaS)
+		if err != nil {
+			return nil, false, nil, err
+		}
+		if !allowed || !auth.CanUseSSO(accountx, isSaaS) {
+			// The plan or account role may have changed since sign-in.
+			cookiex.InvalidateSessionCookie(rw, qq.infra.SystemConfig().AllowInsecureCookies())
+			if _, err := qq.writableSessionClient(mainTx, isReadOnly).Delete().Where(session.ID(sessionx.ID)).Exec(req.Context()); err != nil {
+				return nil, false, nil, err
+			}
+			return nil, false, nil, ErrSessionNotFound
+		}
 		// Not renewed, so that the identity provider is asked again after it expires.
 		cookiex.RefreshSessionCookie(
 			rw,

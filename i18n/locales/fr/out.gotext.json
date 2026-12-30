@@ -940,6 +940,16 @@
             "fuzzy": true
         },
         {
+            "id": [
+                "SSOPlanText",
+                "SSO is available on Pro and Unlimited. The free trial does not include SSO."
+            ],
+            "message": "SSO is available on Pro and Unlimited. The free trial does not include SSO.",
+            "translation": "Le SSO est inclus dans les offres Pro et Unlimited. Il n’est pas disponible pendant l’essai gratuit.",
+            "translatorComment": "Translated from English by Codex",
+            "fuzzy": true
+        },
+        {
             "id": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
             "message": "SSO is not set up for this email address. If you are new, use the sign-in page of your organization.",
             "translation": "Le SSO n'est pas configuré pour cette adresse e-mail. Si vous êtes nouveau, utilisez la page de connexion de votre organisation.",
@@ -4006,13 +4016,6 @@
             "fuzzy": true
         },
         {
-            "id": "Redirect URI",
-            "message": "Redirect URI",
-            "translation": "URI de redirection",
-            "translatorComment": "Translated from English by Claude",
-            "fuzzy": true
-        },
-        {
             "id": "Single sign-on (SSO)",
             "message": "Single sign-on (SSO)",
             "translation": "Authentification unique (SSO)",
@@ -4023,6 +4026,13 @@
             "id": "OpenID Connect",
             "message": "OpenID Connect",
             "translation": "OpenID Connect",
+            "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "Redirect URI",
+            "message": "Redirect URI",
+            "translation": "URI de redirection",
             "translatorComment": "Translated from English by Claude",
             "fuzzy": true
         },
@@ -8361,6 +8371,13 @@
             "message": "All organizations",
             "translation": "Toutes les organisations",
             "translatorComment": "Translated from English by Claude",
+            "fuzzy": true
+        },
+        {
+            "id": "An owner must remove the SSO connection before you can switch this organization to Trial.",
+            "message": "An owner must remove the SSO connection before you can switch this organization to Trial.",
+            "translation": "Un propriétaire doit supprimer la connexion SSO avant que vous puissiez rétablir la période d’essai pour cette organisation.",
+            "translatorComment": "Translated from English by Codex",
             "fuzzy": true
         },
         {

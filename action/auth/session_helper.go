@@ -146,6 +146,13 @@ func ensureSignInMethodAllowed(
 		return nil
 	}
 	if method == SignInMethodSSO {
+		allowed, err := sso.NewConnectionService().AllowsSession(ctx, ctx.VisitorCtx().MainTx, accountx.ID, isSaaSModeEnabled)
+		if err != nil {
+			return err
+		}
+		if !allowed {
+			return sso.ErrNotConfigured
+		}
 		return nil
 	}
 	requirement, err := sso.NewConnectionService().Requirement(ctx, ctx.VisitorCtx().MainTx, accountx.ID)

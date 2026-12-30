@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/ui/uix/route"
 )
 
@@ -17,6 +18,7 @@ func TestSSOSetupIsNotOfferedWithoutPublicOrigin(t *testing.T) {
 		t.Fatalf("expected no public origin, got %q", origin)
 	}
 	ownerAccount, tenantx := signUpAccount(t, harness, "sso-origin@example.com")
+	tenantx.Update().SetPlan(plan.Pro).ExecX(t.Context())
 	initTenantDB(t, harness, tenantx)
 	harness.router.RegisterPage(
 		route.OrganizationSettingsRoute(),

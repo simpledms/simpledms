@@ -57,6 +57,16 @@ func publicOriginRequiredText() *widget.Text {
 	)
 }
 
+func requireSSOPlanAndOwner(infra *common.Infra, ctx ctxx.Context) error {
+	if err := autil.RequireTenantOwner(ctx); err != nil {
+		return err
+	}
+	if !sso.PlanAllowsSSO(infra.SystemConfig().IsSaaSModeEnabled(), ctx.TenantCtx().Tenant.Plan) {
+		return e.NewHTTPErrorf(http.StatusForbidden, auth.SSOPlanText)
+	}
+	return nil
+}
+
 func ssoLicenseRequiredText() *widget.Text {
 	return widget.T("To set up SSO or change the issuer or client ID, ask your administrator to set SIMPLEDMS_SSO_LICENSE to a valid license key.")
 }
@@ -69,7 +79,7 @@ func (qq *SaveSSOConnectionCmd) Data(issuer, clientID string) *SaveSSOConnection
 }
 
 func (qq *SaveSSOConnectionCmd) Handler(rw httpx.ResponseWriter, req *httpx.Request, ctx ctxx.Context) error {
-	if err := autil.RequireTenantOwner(ctx); err != nil {
+	if err := requireSSOPlanAndOwner(qq.infra, ctx); err != nil {
 		return err
 	}
 	data, err := autil.FormData[SaveSSOConnectionCmdData](rw, req, ctx)

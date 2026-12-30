@@ -14,6 +14,7 @@ import (
 	"github.com/simpledms/simpledms/db/entmain/tenant"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
 	"github.com/simpledms/simpledms/db/entx"
+	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	"github.com/simpledms/simpledms/model/main/tenantaccess"
 )
@@ -37,18 +38,33 @@ func (qq *ConnectionService) ByTenantID(
 	return qq.connection(ctx, mainTx.SSOConnection.Query().Where(ssoconnection.TenantID(tenantID)))
 }
 
-// ByOrganizationID returns the connection for an organization's public ID.
+// PlanAllowsSSO limits hosted SSO to paid organizations. Self-hosted installations
+// use a separate license for setup and do not have a subscription plan.
+func PlanAllowsSSO(isSaaSModeEnabled bool, organizationPlan plan.Plan) bool {
+	return !isSaaSModeEnabled || organizationPlan == plan.Pro || organizationPlan == plan.Unlimited
+}
+
+// ByOrganizationID returns the connection and organization for public sign-in.
+// Treat an unavailable plan like a missing connection to keep plan details private.
 func (qq *ConnectionService) ByOrganizationID(
 	ctx context.Context,
 	mainTx *entmain.Tx,
 	organizationID string,
+	isSaaSModeEnabled bool,
 ) (*entmain.SSOConnection, error) {
-	return qq.connection(ctx, mainTx.SSOConnection.Query().Where(
+	connection, err := qq.connection(ctx, mainTx.SSOConnection.Query().WithTenant().Where(
 		ssoconnection.HasTenantWith(
 			tenant.PublicID(entx.NewCIText(organizationID)),
 			tenant.DeletedAtIsNil(),
 		),
 	))
+	if err != nil {
+		return nil, err
+	}
+	if connection.Edges.Tenant == nil || !PlanAllowsSSO(isSaaSModeEnabled, connection.Edges.Tenant.Plan) {
+		return nil, ErrNotConfigured
+	}
+	return connection, nil
 }
 
 func (qq *ConnectionService) connection(
@@ -66,12 +82,29 @@ func (qq *ConnectionService) connection(
 	return connection, nil
 }
 
+// AllowsSession checks the owning organization's plan both at sign-in and on
+// later requests. Membership in another paid organization does not qualify.
+func (qq *ConnectionService) AllowsSession(ctx context.Context, mainTx *entmain.Tx, accountID int64, isSaaSModeEnabled bool) (bool, error) {
+	if !isSaaSModeEnabled {
+		return true, nil
+	}
+	owner, err := qq.access.ActiveOwningTenant(ctx, mainTx, accountID)
+	if entmain.IsNotFound(err) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return PlanAllowsSSO(isSaaSModeEnabled, owner.Plan), nil
+}
+
 // OrganizationIDByEmail returns the public ID of the organization whose provider signs in the
 // account with this email, or ErrNotConfigured.
 func (qq *ConnectionService) OrganizationIDByEmail(
 	ctx context.Context,
 	mainTx *entmain.Tx,
 	email string,
+	isSaaSModeEnabled bool,
 ) (string, error) {
 	accountx, err := mainTx.Account.Query().
 		Where(account.Email(entx.NewCIText(email)), account.DeletedAtIsNil()).
@@ -83,7 +116,7 @@ func (qq *ConnectionService) OrganizationIDByEmail(
 		log.Println(err)
 		return "", err
 	}
-	return qq.OrganizationIDByAccount(ctx, mainTx, accountx.ID)
+	return qq.OrganizationIDByAccount(ctx, mainTx, accountx.ID, isSaaSModeEnabled)
 }
 
 // OrganizationIDByAccount returns the public ID of the organization whose provider signs in the
@@ -92,6 +125,7 @@ func (qq *ConnectionService) OrganizationIDByAccount(
 	ctx context.Context,
 	mainTx *entmain.Tx,
 	accountID int64,
+	isSaaSModeEnabled bool,
 ) (string, error) {
 	tenantx, err := qq.access.ActiveOwningTenant(ctx, mainTx, accountID)
 	if err != nil {
@@ -100,6 +134,9 @@ func (qq *ConnectionService) OrganizationIDByAccount(
 		}
 		log.Println(err)
 		return "", err
+	}
+	if !PlanAllowsSSO(isSaaSModeEnabled, tenantx.Plan) {
+		return "", ErrNotConfigured
 	}
 	connection, err := qq.ByTenantID(ctx, mainTx, tenantx.ID)
 	if err != nil {

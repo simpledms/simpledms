@@ -41,6 +41,7 @@ func saasTextsGotextHelper() {
 	pp.Sprintf("A backup, file check or permanent deletion of this organization is in progress. Please try again later.")
 	pp.Sprintf("Actual size %s", size)
 	pp.Sprintf("All organizations")
+	pp.Sprintf("An owner must remove the SSO connection before you can switch this organization to Trial.")
 	pp.Sprintf("An organization can only be deleted permanently 30 days after it was deleted.")
 	pp.Sprintf("An account with email %s already exists.", textPart)
 	pp.Sprintf("Automatic recovery requires a temporary object in this organization's storage.")

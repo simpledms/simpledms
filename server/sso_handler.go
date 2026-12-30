@@ -422,6 +422,7 @@ func (qq *ssoHandler) isSessionCheck(
 		req.Context(),
 		mainTx,
 		nilableSession.AccountID,
+		qq.router.infra.SystemConfig().IsSaaSModeEnabled(),
 	)
 	if errors.Is(err, sso.ErrNotConfigured) {
 		return false, nil
@@ -548,7 +549,9 @@ func (qq *ssoHandler) load(
 	if err != nil && !errors.Is(err, ErrSessionNotFound) {
 		return nil, nil, nil, err
 	}
-	connection, err := qq.connectionService.ByOrganizationID(req.Context(), mainTx, organizationID)
+	connection, err := qq.connectionService.ByOrganizationID(
+		req.Context(), mainTx, organizationID, qq.router.infra.SystemConfig().IsSaaSModeEnabled(),
+	)
 	if err != nil {
 		return nil, nil, nil, err
 	}

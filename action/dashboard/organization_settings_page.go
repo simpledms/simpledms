@@ -217,16 +217,17 @@ func (qq *OrganizationSettingsPage) subscriptionGrid(tenantx *entmain.Tenant) (*
 			Style:    widget.CardStyleFilled,
 			Headline: widget.H(widget.HeadingTypeTitleLg, widget.T(tenantx.Plan.FormLabel())),
 			Subhead:  widget.T("Plan"),
-			Actions: []*widget.Button{{
-				Label:     widget.T("Change plan"),
-				StyleType: widget.ButtonStyleTypeOutlined,
-				HTMXAttrs: qq.actions.ChangeOrganizationPlanDialog.ModalLinkAttrs(
-					tenantx.PublicID.String(),
-					tenantx.Plan,
-				),
-			}},
+			Actions:  []*widget.Button{qq.changePlanBtn(tenantx)},
 		}},
 	}, true
+}
+
+func (qq *OrganizationSettingsPage) changePlanBtn(tenantx *entmain.Tenant) *widget.Button {
+	return &widget.Button{
+		Label:     widget.T("Change plan"),
+		StyleType: widget.ButtonStyleTypeOutlined,
+		HTMXAttrs: qq.actions.ChangeOrganizationPlanDialog.ModalLinkAttrs(tenantx.PublicID.String(), tenantx.Plan),
+	}
 }
 
 func (qq *OrganizationSettingsPage) passkeyEnforcementBtn(
@@ -267,17 +268,6 @@ func (qq *OrganizationSettingsPage) ssoGrid(ctx ctxx.Context) (*widget.Grid, boo
 	if !tenantmodel.NewTenant(tenantCtx.Tenant).IsInitialized() {
 		return nil, false
 	}
-	connection, err := sso.NewConnectionService().ByTenantID(ctx, ctx.MainCtx().MainTx, tenantCtx.Tenant.ID)
-	isConfigured := err == nil
-	if err != nil && !errors.Is(err, sso.ErrNotConfigured) {
-		log.Println(err)
-		return nil, false
-	}
-
-	systemConfig := qq.infra.SystemConfig()
-	values := []widget.IWidget{
-		credentialValue(ctx, "Redirect URI", systemConfig.AbsoluteURL(route2.SSOCallback(tenantCtx.TenantID))),
-	}
 	grid := &widget.Grid{
 		Heading: widget.H(widget.HeadingTypeTitleMd, widget.T("Single sign-on (SSO)")),
 	}
@@ -286,8 +276,22 @@ func (qq *OrganizationSettingsPage) ssoGrid(ctx ctxx.Context) (*widget.Grid, boo
 		Subhead: widget.T("OpenID Connect"),
 	}
 	cards := []*widget.Card{card}
-
-	if !isConfigured {
+	systemConfig := qq.infra.SystemConfig()
+	if !sso.PlanAllowsSSO(systemConfig.IsSaaSModeEnabled(), tenantCtx.Tenant.Plan) {
+		card.SupportingText = widget.T(auth.SSOPlanText)
+		card.Actions = []*widget.Button{qq.changePlanBtn(tenantCtx.Tenant)}
+		grid.Children = cards
+		return grid, true
+	}
+	connection, err := sso.NewConnectionService().ByTenantID(ctx, ctx.MainCtx().MainTx, tenantCtx.Tenant.ID)
+	if err != nil && !errors.Is(err, sso.ErrNotConfigured) {
+		log.Println(err)
+		return nil, false
+	}
+	values := []widget.IWidget{
+		credentialValue(ctx, "Redirect URI", systemConfig.AbsoluteURL(route2.SSOCallback(tenantCtx.TenantID))),
+	}
+	if errors.Is(err, sso.ErrNotConfigured) {
 		grid.Children = cards
 		card.Headline = widget.H(widget.HeadingTypeTitleLg, widget.T("Not set up"))
 		if systemConfig.PublicOrigin() == "" {

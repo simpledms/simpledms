@@ -24,6 +24,7 @@ import (
 	"github.com/simpledms/simpledms/db/entx"
 	"github.com/simpledms/simpledms/model/main/common/language"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
+	"github.com/simpledms/simpledms/model/main/common/plan"
 	"github.com/simpledms/simpledms/model/main/common/tenantrole"
 	sessionmodel "github.com/simpledms/simpledms/model/main/session"
 	"github.com/simpledms/simpledms/model/main/sso"
@@ -79,6 +80,9 @@ func newSSOTestBrowser(t *testing.T, harness *actionTestHarness) *ssoTestBrowser
 func newSSOTestOrganization(t *testing.T, harness *actionTestHarness, ownerEmail string) *ssoTestOrganization {
 	t.Helper()
 	owner, tenantx := signUpAccount(t, harness, ownerEmail)
+	if harness.infra.SystemConfig().IsSaaSModeEnabled() {
+		tenantx = tenantx.Update().SetPlan(plan.Pro).SaveX(t.Context())
+	}
 	initTenantDB(t, harness, tenantx)
 	setAccountPasswordForTest(t, harness, owner.ID, identityTestPassword)
 	browser := newSSOTestBrowser(t, harness)
@@ -714,23 +718,28 @@ func TestVisitorsCannotBlockSSOSessionChecks(t *testing.T) {
 	}
 }
 
-// Admins manage all organizations of the hosted service, so the provider of one of them must not
-// be able to sign them in.
-func TestSaaSModeRefusesSSOSessionsOfAdmins(t *testing.T) {
+// Only the provider of a paid organization can sign in a hosted user. Admins
+// and supporters have access beyond that organization.
+func TestSSOSessionRequiresEligiblePlanAndRole(t *testing.T) {
 	harness := newSSOTestHarness(t)
 	for _, test := range []struct {
 		role              mainrole.MainRole
+		plan              plan.Plan
 		isSaaSModeEnabled bool
 		isAllowed         bool
 	}{
-		{role: mainrole.User, isSaaSModeEnabled: true, isAllowed: true},
-		{role: mainrole.Supporter, isSaaSModeEnabled: true},
-		{role: mainrole.Admin, isSaaSModeEnabled: true},
-		{role: mainrole.Admin, isAllowed: true},
+		{mainrole.User, plan.Trial, true, false},
+		{mainrole.User, plan.Unknown, true, false},
+		{mainrole.User, plan.Pro, true, true},
+		{mainrole.User, plan.Unlimited, true, true},
+		{mainrole.Supporter, plan.Pro, true, false},
+		{mainrole.Admin, plan.Pro, true, false},
+		{mainrole.Admin, plan.Trial, false, true},
 	} {
-		t.Run(fmt.Sprintf("%s saas=%t", test.role, test.isSaaSModeEnabled), func(t *testing.T) {
-			email := fmt.Sprintf("%s-%t@example.com", strings.ToLower(test.role.String()), test.isSaaSModeEnabled)
-			accountx, _ := signUpAccount(t, harness, email)
+		t.Run(fmt.Sprintf("%s %s saas=%t", test.role, test.plan, test.isSaaSModeEnabled), func(t *testing.T) {
+			email := fmt.Sprintf("%s-%d-%t@example.com", strings.ToLower(test.role.String()), test.plan, test.isSaaSModeEnabled)
+			accountx, tenantx := signUpAccount(t, harness, email)
+			tenantx.Update().SetPlan(test.plan).ExecX(t.Context())
 			accountx = accountx.Update().SetRole(test.role).SaveX(context.Background())
 			mainTx, err := harness.mainDB.Tx(context.Background(), false)
 			if err != nil {
@@ -764,7 +773,8 @@ func TestSaaSModeEndsSSOSessionsOfNewAdmins(t *testing.T) {
 	harness := newActionTestHarnessWithSaaS(t, true)
 	harness.router.RegisterPage(route.AccountRoute(), harness.actions.Dashboard.AccountPage.Handler)
 	for _, isSSOSession := range []bool{true, false} {
-		accountx, _ := signUpAccount(t, harness, fmt.Sprintf("sso-%t@example.com", isSSOSession))
+		accountx, tenantx := signUpAccount(t, harness, fmt.Sprintf("sso-%t@example.com", isSSOSession))
+		tenantx.Update().SetPlan(plan.Pro).ExecX(t.Context())
 		browser := newSSOTestBrowser(t, harness)
 		browser.cookies[cookiex.SessionCookieName()] = accountx.Email.String()
 		harness.mainDB.ReadWriteConn.Session.Create().
