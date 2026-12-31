@@ -54,3 +54,28 @@ func TestSSOLicenseLossPreservesRequiredSignInAndSecretRotation(t *testing.T) {
 		t.Fatal("license loss changed the SSO requirement or verification")
 	}
 }
+
+func TestBusinessLicenseHidesPoweredByOnSignInPages(t *testing.T) {
+	harness := newSSOTestHarness(t)
+	org := newSSOTestOrganization(t, harness, "owner@example.com")
+	org.connect()
+	org.test()
+	visitor := newSSOTestBrowser(t, harness)
+	for _, tc := range []struct {
+		key      string
+		wantLink bool
+	}{
+		{businessTestLicense, false},
+		{"", true},
+		{"invalid", true},
+	} {
+		t.Setenv("SIMPLEDMS_LICENSE_KEY", tc.key)
+		for _, page := range []string{"/", route.OrganizationSignInPage(org.id)} {
+			response := visitor.get(page)
+			requireSSOStatus(t, response, http.StatusOK)
+			if strings.Contains(response.Body.String(), "Powered by SimpleDMS") != tc.wantLink {
+				t.Errorf("%s: want Powered by link visible = %t", page, tc.wantLink)
+			}
+		}
+	}
+}

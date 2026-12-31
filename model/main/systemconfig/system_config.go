@@ -217,6 +217,10 @@ func (qq *SystemConfig) CanConfigureSSO() bool {
 	return qq.isSaaSModeEnabled || qq.HasBusinessLicense()
 }
 
+func (qq *SystemConfig) ShowPoweredBy() bool {
+	return !qq.CommercialLicenseEnabled() && !qq.HasBusinessLicense()
+}
+
 func (qq *SystemConfig) CommercialLicenseEnabled() bool {
 	return qq.commercialLicenseEnabled
 }

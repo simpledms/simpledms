@@ -84,6 +84,6 @@ func (qq *OrganizationSignInPage) Widget(ctx ctxx.Context, organizationID string
 		},
 		AppBar:        signInAppBar(),
 		Navigation:    partial2.NewNavigationRail(ctx, qq.infra, "sign-in", nil),
-		WithPoweredBy: !qq.infra.SystemConfig().CommercialLicenseEnabled(),
+		WithPoweredBy: qq.infra.SystemConfig().ShowPoweredBy(),
 	}, nil
 }

@@ -4,6 +4,10 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ## Unreleased
 
+### Fixed
+
+- A valid SimpleDMS Business key now hides the "Powered by SimpleDMS" link on both the shared and organization sign-in pages.
+
 ### Upgrade notes
 
 - The Docker image is smaller because it no longer includes the APT package lists. No action is required.

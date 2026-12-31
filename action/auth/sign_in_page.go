@@ -116,7 +116,7 @@ func (qq *SignInPage) Widget(ctx ctxx.Context) *widget.NarrowLayout {
 			"sign-in",
 			nil,
 		),
-		WithPoweredBy: !qq.infra.SystemConfig().CommercialLicenseEnabled(),
+		WithPoweredBy: qq.infra.SystemConfig().ShowPoweredBy(),
 	}
 }
 
