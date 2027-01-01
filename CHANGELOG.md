@@ -8,6 +8,8 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 - A valid SimpleDMS Business key now hides the "Powered by SimpleDMS" link on both the shared and organization sign-in pages.
 - An empty session cookie or a session for a deleted account now takes you back to sign-in.
+- Downloads now report an error if the file encryption key is unavailable. Previously, they could hang.
+- Uploads now report a failed read even when storage rejects the upload at the same time.
 - A failed deletion in storage no longer blocks later files in the queue.
 - SimpleDMS opens the intended database even if its folder name contains `#`, `?` or a sequence such as `%20`.
 

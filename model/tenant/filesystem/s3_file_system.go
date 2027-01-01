@@ -66,6 +66,7 @@ const (
 )
 
 var errUploadTooLarge = errors.New("upload is too large")
+var errMissingFileIdentity = errors.New("file encryption identity is not available")
 
 func NewS3FileSystem(
 	client *minio.Client,
@@ -135,6 +136,9 @@ func (qq *S3FileSystem) OpenFile(ctx ctxx.Context, file *storedfilemodel.StoredF
 // Unsafe because it should never be used directly, but is done in Scheduler because otherwise
 // ctxx.TenantContext needs to be constructed
 func (qq *S3FileSystem) UnsafeOpenFile(ctx context.Context, x25519Identity *age.X25519Identity, file *storedfilemodel.StoredFile) (io.ReadCloser, error) {
+	if !qq.disableFileEncryption && x25519Identity == nil {
+		return nil, errMissingFileIdentity
+	}
 	objectName, err := file.ObjectNameWithPrefix()
 	if err != nil {
 		log.Println(err)
@@ -157,7 +161,12 @@ func (qq *S3FileSystem) UnsafeOpenFile(ctx context.Context, x25519Identity *age.
 	// caller has to close pipeReader
 	pipeReader, pipeWriter := io.Pipe()
 	go func() {
-		defer recoverx.Recover("openFile")
+		defer func() {
+			if r := recover(); r != nil {
+				recoverx.LogPanic("open file", r)
+				_ = pipeWriter.CloseWithError(errors.New("could not read stored file"))
+			}
+		}()
 		var err error
 
 		// FIXME when to close obj?
@@ -168,32 +177,8 @@ func (qq *S3FileSystem) UnsafeOpenFile(ctx context.Context, x25519Identity *age.
 			}
 		}()
 
-		var gzipReaderInput io.Reader
-		gzipReaderInput = obj
-
-		if !qq.disableFileEncryption {
-			decryptor, err := age.Decrypt(obj, x25519Identity)
-			if err != nil {
-				// if the file doesn't exist, an error like the following is returned, whereby `the specified key does not exist.` comes
-				// from the minio client and is just wrapped:
-				// `failed to read header: parsing age header: failed to read intro: The specified key does not exist.`
-				// minio errors cannot be checked easily because they are just strings, like `minio.NoSuchKey` and
-				// minio.ToErrorResponse(err) probably doesn't work with wrapped errors too...
-
-				log.Println(err)
-
-				erry := pipeWriter.CloseWithError(err)
-				if erry != nil {
-					log.Println(erry)
-				}
-
-				return
-			}
-
-			gzipReaderInput = decryptor
-		}
-
-		gzipReader, err := gzip.NewReader(gzipReaderInput)
+		// A missing S3 object can first surface as an age header read error.
+		gzipReader, err := qq.openStoredContent(obj, x25519Identity)
 		if err != nil {
 			log.Println(err)
 
@@ -306,22 +291,29 @@ func (qq *S3FileSystem) UnsafeVerifyStoredObject(
 	return verified, nil
 }
 
-func (qq *S3FileSystem) verifyStoredContent(
+func (qq *S3FileSystem) openStoredContent(
 	stored io.Reader,
 	identity *age.X25519Identity,
-) (int64, string, error) {
+) (*gzip.Reader, error) {
 	compressed := stored
 	if !qq.disableFileEncryption {
 		if identity == nil {
-			return 0, "", errors.New("file encryption identity is not available")
+			return nil, errMissingFileIdentity
 		}
 		var err error
 		compressed, err = age.Decrypt(stored, identity)
 		if err != nil {
-			return 0, "", err
+			return nil, err
 		}
 	}
-	content, err := gzip.NewReader(compressed)
+	return gzip.NewReader(compressed)
+}
+
+func (qq *S3FileSystem) verifyStoredContent(
+	stored io.Reader,
+	identity *age.X25519Identity,
+) (int64, string, error) {
+	content, err := qq.openStoredContent(stored, identity)
 	if err != nil {
 		return 0, "", err
 	}
@@ -1307,6 +1299,9 @@ func (qq *S3FileSystem) saveFile(
 	storagePrefix string,
 	onRawProgress func(time.Time),
 ) (*minio.UploadInfo, string, savedFileResult, error) {
+	if !qq.disableFileEncryption && x25519Identity == nil {
+		return nil, "", savedFileResult{}, errMissingFileIdentity
+	}
 	originalFilename = filepath.Clean(originalFilename)
 	if !filenamex.IsAllowed(originalFilename) {
 		log.Println("invalid filename")
@@ -1357,11 +1352,13 @@ func (qq *S3FileSystem) saveFile(
 	pipeReader, pipeWriter := io.Pipe()
 	resultCh := make(chan savedFileResult, 1)
 	go func() {
+		// PutObject can return while this goroutine is still reading the upload.
+		var err error
 		result := savedFileResult{}
 		defer func() {
 			if r := recover(); r != nil {
-				result.err = fmt.Errorf("save file transform panic: %v", r)
-				log.Println(result.err)
+				recoverx.LogPanic("save file transform", r)
+				result.err = errors.New("save file transform failed")
 				_ = pipeWriter.CloseWithError(result.err)
 			}
 			resultCh <- result

@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"maps"
 	"net/http"
 	"net/http/httptest"
@@ -36,6 +37,7 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/language"
 	"github.com/simpledms/simpledms/model/main/common/mainrole"
 	"github.com/simpledms/simpledms/model/main/common/storagetype"
+	storedfilemodel "github.com/simpledms/simpledms/model/tenant/storedfile"
 	"github.com/simpledms/simpledms/util/e"
 )
 
@@ -147,6 +149,67 @@ func TestFinalizePreparedTemporaryAccountUploadStoresMimeType(t *testing.T) {
 	temporaryFile = mainCtx.MainTx.TemporaryFile.GetX(mainCtx, temporaryFile.ID)
 	if temporaryFile.MimeType != result.MimeType {
 		t.Fatalf("MIME type = %q, want %q", temporaryFile.MimeType, result.MimeType)
+	}
+}
+
+func TestEncryptedStorageRejectsMissingIdentity(t *testing.T) {
+	identity, err := age.GenerateX25519Identity()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var object bytes.Buffer
+	writer, err := age.Encrypt(&object, identity.Recipient())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	var requests atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+		requests.Add(1)
+		if req.Method != http.MethodGet {
+			rw.WriteHeader(http.StatusNotFound)
+			return
+		}
+		rw.Header().Set("Last-Modified", "Mon, 02 Jan 2006 15:04:05 GMT")
+		rw.Header().Set("Content-Length", strconv.Itoa(object.Len()))
+		_, _ = rw.Write(object.Bytes())
+	}))
+	defer server.Close()
+	client, err := minio.New(strings.TrimPrefix(server.URL, "http://"), &minio.Options{
+		Creds:  credentials.NewStaticV4("access-key", "secret-key", ""),
+		Region: "us-east-1",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fs := &S3FileSystem{client: client, bucketName: "bucket"}
+	file := storedfilemodel.NewStoredFile(&enttenant.StoredFile{
+		TemporaryStoragePath:     "tenants/test/tmp",
+		TemporaryStorageFilename: "object.txt.gz.age",
+	})
+	reader, err := fs.UnsafeOpenFile(t.Context(), nil, file)
+	if err == nil {
+		defer reader.Close()
+		done := make(chan error, 1)
+		go func() {
+			_, err := io.ReadAll(reader)
+			done <- err
+		}()
+		select {
+		case err := <-done:
+			if err == nil {
+				t.Error("encrypted read succeeded without an identity")
+			}
+		case <-time.After(2 * time.Second):
+			t.Error("read blocked after the decryptor stopped")
+		}
+	}
+	err = fs.UnsafeUploadBlobToStorageLocation(t.Context(), nil, strings.NewReader("data"),
+		"test.txt", "tenants/test/files", "object.txt.gz.age")
+	if err == nil || requests.Load() != 0 {
+		t.Errorf("missing identity must fail before storage I/O, got %d requests", requests.Load())
 	}
 }
 
@@ -507,6 +570,67 @@ func TestS3FileSystemCopyFallsBackToStreamedPut(t *testing.T) {
 	objectsMu.RUnlock()
 	if destinationContents != contents {
 		t.Fatalf("unexpected destination contents: %q", destinationContents)
+	}
+}
+
+type panickingUploadReader struct{}
+
+func (panickingUploadReader) Read([]byte) (int, error) {
+	panic("private upload contents")
+}
+
+func newFileSystemRejectingUploads(t *testing.T, onUpload func()) *S3FileSystem {
+	t.Helper()
+	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+		if req.Method == http.MethodPost {
+			if onUpload != nil {
+				onUpload()
+			}
+			rw.WriteHeader(http.StatusForbidden)
+			return
+		}
+		rw.WriteHeader(http.StatusNotFound)
+	}))
+	t.Cleanup(server.Close)
+	client, err := minio.New(strings.TrimPrefix(server.URL, "http://"), &minio.Options{
+		Creds:  credentials.NewStaticV4("access-key", "secret-key", ""),
+		Region: "us-east-1",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return &S3FileSystem{client: client, bucketName: "bucket", disableFileEncryption: true}
+}
+
+func TestUploadRetainsReadErrorWhenStorageAlsoFails(t *testing.T) {
+	reader, writer := io.Pipe()
+	defer reader.Close()
+	// Fail the input as the server rejects the multipart upload.
+	fs := newFileSystemRejectingUploads(t, func() {
+		if err := writer.CloseWithError(io.ErrUnexpectedEOF); err != nil {
+			t.Error(err)
+		}
+	})
+	err := fs.UnsafeUploadBlobToStorageLocation(t.Context(), nil, reader,
+		"test.txt", "tenants/test/files", "object.txt.gz.age")
+	requireHTTPErrorStatus(t, err, http.StatusBadRequest)
+}
+
+func TestUploadKeepsPanicValuesOutOfLogsAndErrors(t *testing.T) {
+	fs := newFileSystemRejectingUploads(t, nil)
+	var output strings.Builder
+	previous := log.Writer()
+	log.SetOutput(&output)
+	defer log.SetOutput(previous)
+
+	err := fs.UnsafeUploadBlobToStorageLocation(t.Context(), nil, panickingUploadReader{},
+		"test.txt", "tenants/test/files", "object.txt.gz.age")
+	if err == nil || strings.Contains(err.Error(), "private upload contents") ||
+		strings.Contains(output.String(), "private upload contents") {
+		t.Error("failed upload must not expose the panic value")
+	}
+	if !strings.Contains(output.String(), "panic_type=string") {
+		t.Error("missing upload panic type")
 	}
 }
 
