@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -19,7 +20,8 @@ import (
 func TestUnsafeRestoreUploadUsesValidatedNameAndRebasedPrefix(t *testing.T) {
 	var key string
 	var object []byte
-	var deleteCount int
+	var deletedVersions []string
+	const unconfirmed = "tenants/fresh/files/unconfirmed.pdf.gz.age"
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		key = strings.TrimPrefix(r.URL.Path, "/bucket/")
 		switch r.Method {
@@ -49,13 +51,25 @@ func TestUnsafeRestoreUploadUsesValidatedNameAndRebasedPrefix(t *testing.T) {
 			w.Header().Set("ETag", `"etag"`)
 			w.WriteHeader(http.StatusOK)
 		case http.MethodGet:
+			if r.URL.Query().Has("versions") {
+				_, _ = io.WriteString(w, `<ListVersionsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+					<Name>bucket</Name><IsTruncated>false</IsTruncated>
+					<Version><Key>`+unconfirmed+`</Key><VersionId>previous</VersionId></Version>
+					<Version><Key>`+unconfirmed+`</Key><VersionId>latest</VersionId></Version>
+				</ListVersionsResult>`)
+				return
+			}
+			if key == unconfirmed {
+				w.WriteHeader(http.StatusForbidden)
+				return
+			}
 			w.Header().Set("ETag", `"etag"`)
 			w.Header().Set("Last-Modified", time.Now().UTC().Format(http.TimeFormat))
 			w.Header().Set("Content-Type", "application/octet-stream")
 			w.Header().Set("Content-Length", strconv.Itoa(len(object)))
 			_, _ = w.Write(object)
 		case http.MethodDelete:
-			deleteCount++
+			deletedVersions = append(deletedVersions, r.URL.Query().Get("versionId"))
 			w.WriteHeader(http.StatusNoContent)
 		case http.MethodPost:
 			if r.URL.Query().Has("uploads") {
@@ -64,6 +78,7 @@ func TestUnsafeRestoreUploadUsesValidatedNameAndRebasedPrefix(t *testing.T) {
 				return
 			}
 			if r.URL.Query().Has("uploadId") {
+				w.Header().Set("X-Amz-Version-Id", "latest")
 				w.Header().Set("Content-Type", "application/xml")
 				_, _ = io.WriteString(w, `<CompleteMultipartUploadResult><Location>http://localhost/bucket/`+key+`</Location><Bucket>bucket</Bucket><Key>`+key+`</Key><ETag>"etag"</ETag></CompleteMultipartUploadResult>`)
 				return
@@ -104,10 +119,16 @@ func TestUnsafeRestoreUploadUsesValidatedNameAndRebasedPrefix(t *testing.T) {
 	if err := reader.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if deleteCount != 0 {
-		t.Fatalf("successful restore upload triggered %d cleanup deletes", deleteCount)
+	if len(deletedVersions) != 0 {
+		t.Fatalf("successful restore upload triggered %d cleanup deletes", len(deletedVersions))
 	}
 	if err := fs.UnsafeUploadBlobToStorageLocation(context.Background(), nil, strings.NewReader(content), "report.pdf", "tenants/fresh", "../escape.pdf.gz.age"); err == nil {
 		t.Fatal("accepted traversal storage filename")
+	}
+	// An earlier version can belong to a previous recovery attempt.
+	err = fs.UnsafeUploadBlobToStorageLocation(t.Context(), nil, strings.NewReader(content),
+		"report.pdf", "tenants/fresh/files", "unconfirmed.pdf.gz.age")
+	if err == nil || !slices.Equal(deletedVersions, []string{"latest"}) {
+		t.Fatalf("failed verification should only remove its own write, got %q, %v", deletedVersions, err)
 	}
 }

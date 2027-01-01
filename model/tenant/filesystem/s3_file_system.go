@@ -1489,11 +1489,18 @@ func (qq *S3FileSystem) saveFile(
 	}
 	_ = pipeReader.Close()
 
-	// log.Println("debug: 002b")
+	// A failed write only owns the version it just created. An earlier
+	// version can still be needed to recover the file.
+	removeFailedWrite := func() {
+		options := minio.RemoveObjectOptions{VersionID: fileInfo.VersionID}
+		if err := qq.client.RemoveObject(ctx, qq.bucketName, objectName, options); err != nil {
+			log.Println(err)
+		}
+	}
 
 	result := <-resultCh
 	if result.err != nil {
-		_ = qq.RemoveTemporaryObject(ctx, storagePrefix, storageFilename)
+		removeFailedWrite()
 		if errors.Is(result.err, errUploadTooLarge) {
 			return nil, "", result, result.err
 		}
@@ -1510,9 +1517,7 @@ func (qq *S3FileSystem) saveFile(
 
 	if err := qq.verifyObject(ctx, objectName, result.storageSize, result.storageSHA256); err != nil {
 		log.Println(err)
-		if cleanupErr := qq.RemoveTemporaryObject(ctx, storagePrefix, storageFilename); cleanupErr != nil {
-			log.Println(cleanupErr)
-		}
+		removeFailedWrite()
 		return nil, "", result, e.NewHTTPErrorf(http.StatusInternalServerError, "Could not verify stored file.")
 	}
 
