@@ -573,6 +573,69 @@ func TestS3FileSystemCopyFallsBackToStreamedPut(t *testing.T) {
 	}
 }
 
+func TestPersistTemporaryTenantFilePreservesDestinationOnVerificationFailure(t *testing.T) {
+	checksum := sha256.Sum256([]byte("data"))
+	for _, tc := range []struct {
+		name        string
+		firstStatus int
+		wantCopies  int32
+	}{
+		{"destination unreadable", http.StatusForbidden, 0},
+		{"copy cannot be read back", http.StatusNotFound, 1},
+		{"destination corrupt and source unreadable", http.StatusOK, 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var copies, otherWrites atomic.Int32
+			server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+				switch {
+				case req.Method == http.MethodPut && req.Header.Get("X-Amz-Copy-Source") != "":
+					copies.Add(1)
+					_, _ = io.WriteString(rw, `<CopyObjectResult><LastModified>2006-01-02T15:04:05Z</LastModified><ETag>"etag"</ETag></CopyObjectResult>`)
+					return
+				case req.Method != http.MethodGet && req.Method != http.MethodHead:
+					otherWrites.Add(1)
+				case req.URL.Path == "/bucket/tenants/final/object" && copies.Load() == 0:
+					switch tc.firstStatus {
+					case http.StatusNotFound:
+						rw.WriteHeader(http.StatusNotFound)
+						_, _ = io.WriteString(rw, `<Error><Code>NoSuchKey</Code></Error>`)
+						return
+					case http.StatusOK:
+						rw.Header().Set("Content-Length", "4")
+						rw.Header().Set("Last-Modified", "Mon, 02 Jan 2006 15:04:05 GMT")
+						_, _ = io.WriteString(rw, "oops")
+						return
+					}
+				}
+				rw.WriteHeader(http.StatusForbidden)
+				_, _ = io.WriteString(rw, `<Error><Code>AccessDenied</Code></Error>`)
+			}))
+			defer server.Close()
+
+			client, err := minio.New(strings.TrimPrefix(server.URL, "http://"), &minio.Options{
+				Creds:  credentials.NewStaticV4("access-key", "secret-key", ""),
+				Region: "us-east-1",
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			fs := &S3FileSystem{client: client, bucketName: "bucket"}
+			storedFile := &enttenant.StoredFile{
+				SizeInStorage: 4, Sha256: hex.EncodeToString(checksum[:]),
+				StoragePath: "tenants/final", StorageFilename: "object",
+				TemporaryStoragePath: "tenants/tmp", TemporaryStorageFilename: "object",
+			}
+			if err := fs.PersistTemporaryTenantFile(context.Background(), nil, storedFile); err == nil {
+				t.Fatal("expected a retryable verification error")
+			}
+			if copies.Load() != tc.wantCopies || otherWrites.Load() != 0 {
+				t.Fatalf("copy attempts = %d, want %d, other writes or deletions = %d, want 0",
+					copies.Load(), tc.wantCopies, otherWrites.Load())
+			}
+		})
+	}
+}
+
 type panickingUploadReader struct{}
 
 func (panickingUploadReader) Read([]byte) (int, error) {

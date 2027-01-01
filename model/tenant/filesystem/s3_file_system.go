@@ -66,6 +66,7 @@ const (
 )
 
 var errUploadTooLarge = errors.New("upload is too large")
+var errStoredObjectMismatch = errors.New("stored object mismatch")
 var errMissingFileIdentity = errors.New("file encryption identity is not available")
 
 func NewS3FileSystem(
@@ -366,6 +367,16 @@ func (qq *S3FileSystem) UnsafeRecoverVerifiedTenantObject(
 	return storageFilename, nil
 }
 
+// saveFile appends the original extension. Check that it will write to the
+// recorded object before restoring a backup or moving an account upload.
+func storageFilenameStem(originalFilename, storageFilename string) (string, error) {
+	stem, ok := strings.CutSuffix(storageFilename, filepath.Ext(originalFilename)+".gz.age")
+	if !ok || stem == "" || !filenamex.IsAllowed(storageFilename) {
+		return "", e.NewHTTPErrorf(http.StatusBadRequest, "Invalid storage filename.")
+	}
+	return stem, nil
+}
+
 // used for restore of backup
 func (qq *S3FileSystem) UnsafeUploadBlobToStorageLocation(
 	ctx context.Context,
@@ -375,15 +386,11 @@ func (qq *S3FileSystem) UnsafeUploadBlobToStorageLocation(
 	storagePath string,
 	storageFilename string,
 ) error {
-	suffix := filepath.Ext(originalFilename) + ".gz.age"
-	if !filenamex.IsAllowed(storageFilename) || !strings.HasSuffix(storageFilename, suffix) {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid storage filename.")
+	storageFilenameWithoutExt, err := storageFilenameStem(originalFilename, storageFilename)
+	if err != nil {
+		return err
 	}
-	storageFilenameWithoutExt := strings.TrimSuffix(storageFilename, suffix)
-	if storageFilenameWithoutExt == "" {
-		return e.NewHTTPErrorf(http.StatusBadRequest, "Invalid storage filename.")
-	}
-	_, _, _, err := qq.saveFile(
+	_, _, _, err = qq.saveFile(
 		ctx,
 		x25519Identity,
 		fileToSave,
@@ -1163,10 +1170,10 @@ func (qq *S3FileSystem) verifyObject(
 		return err
 	}
 	if size != expectedSize {
-		return fmt.Errorf("stored object size mismatch: got %d, want %d", size, expectedSize)
+		return fmt.Errorf("%w: size %d, want %d", errStoredObjectMismatch, size, expectedSize)
 	}
 	if actualSHA256 != expectedSHA256 {
-		return fmt.Errorf("stored object sha256 mismatch")
+		return fmt.Errorf("%w: sha256", errStoredObjectMismatch)
 	}
 	return nil
 }
@@ -1224,38 +1231,25 @@ func (qq *S3FileSystem) copyVerifiedTemporaryTenantObject(
 		Bucket: qq.bucketName,
 		Object: tmpObjectName,
 	})
-	if err != nil {
-		return qq.putVerifiedTransformedObject(
-			ctx,
-			tmpObjectName,
-			destObjectName,
-			filex.SizeInStorage,
-			expectedSHA256,
-		)
+	if err == nil {
+		err = qq.verifyObject(ctx, destObjectName, filex.SizeInStorage, expectedSHA256)
+		if !errors.Is(err, errStoredObjectMismatch) {
+			return err
+		}
 	}
 
-	verificationErr := qq.verifyObject(ctx, destObjectName, filex.SizeInStorage, expectedSHA256)
-	if verificationErr == nil {
-		return nil
+	// A failed copy response can still mean the server wrote the destination.
+	// Check the source before replacing it and leave retained versions alone.
+	if err := qq.verifyObject(ctx, tmpObjectName, filex.SizeInStorage, expectedSHA256); err != nil {
+		return err
 	}
-	if err := qq.removeObjectIfExists(ctx, destObjectName); err != nil {
-		return errors.Join(verificationErr, err)
-	}
-	err = qq.putVerifiedTransformedObject(
+	return qq.putVerifiedTransformedObject(
 		ctx,
 		tmpObjectName,
 		destObjectName,
 		filex.SizeInStorage,
 		expectedSHA256,
 	)
-	if err == nil {
-		return nil
-	}
-	return errors.Join(err, qq.removeObjectIfExists(ctx, destObjectName))
-}
-
-func (qq *S3FileSystem) removeObjectIfExists(ctx context.Context, objectName string) error {
-	return qq.RemoveObjectCompletely(ctx, objectName)
 }
 
 func (qq *S3FileSystem) putVerifiedTransformedObject(
@@ -1763,84 +1757,131 @@ func (qq *S3FileSystem) PersistTemporaryTenantFile(
 		return err
 	}
 
-	if err = qq.verifyObject(ctx, destObjectName, filex.SizeInStorage, filex.Sha256); err == nil {
-		log.Printf("dest file already exists and is verified, marking stored file as copied, tmpObjectName: %s, destObjectName: %s", tmpObjectName, destObjectName)
+	fromAccount := strings.HasPrefix(tmpObjectName, pathx.S3AccountPrefix()+"/")
+	err = qq.verifyObject(ctx, destObjectName, filex.SizeInStorage, filex.Sha256)
+	if err == nil && fromAccount && !qq.disableFileEncryption {
+		// The old worker could save the new checksum before marking the copy
+		// complete. A matching object may still use the account key instead.
+		destination, verifyErr := qq.UnsafeVerifyStoredObject(ctx, tenantX25519Identity, destObjectName)
+		if errors.Is(verifyErr, age.ErrIncorrectIdentity) {
+			err = errStoredObjectMismatch
+		} else if verifyErr != nil {
+			return verifyErr
+		} else if err := destination.Close(); err != nil {
+			return err
+		}
+	}
+	if err == nil {
 		return filex.Update().SetCopiedToFinalDestinationAt(time.Now()).Exec(ctx)
 	}
-	minioErr := minio.ToErrorResponse(err)
-	if minioErr.Code != "NoSuchKey" {
-		log.Println(err)
-		if cleanupErr := qq.removeObjectIfExists(ctx, destObjectName); cleanupErr != nil {
-			log.Println(cleanupErr)
-			return errors.Join(err, cleanupErr)
-		}
-	}
-
-	if strings.HasPrefix(destObjectName, pathx.S3TenantPrefix()) && strings.HasPrefix(tmpObjectName, pathx.S3TenantPrefix()) {
-		if err := qq.copyVerifiedTemporaryTenantObject(ctx, filex, tmpObjectName, destObjectName); err != nil {
-			log.Println(err)
-			return err
-		}
-	} else if strings.HasPrefix(destObjectName, pathx.S3TenantPrefix()) && strings.HasPrefix(tmpObjectName, pathx.S3AccountPrefix()) {
-		mainX25519Identity := encryptor.NilableX25519MainIdentity
-		if mainX25519Identity == nil {
-			log.Println("App not unlocked yet.")
-			return e.NewHTTPErrorf(http.StatusInternalServerError, "App not unlocked yet.")
-		}
-
-		// reencrypt with tenant key
-		tmpFile, err := qq.UnsafeOpenFile(ctx, mainX25519Identity, filem)
-		if err != nil {
-			log.Println(err)
-			return err
-		}
-		defer func() {
-			err = tmpFile.Close()
-			if err != nil {
-				log.Println(err)
-			}
-		}()
-
-		storageFilenameWithoutExt := strings.TrimSuffix(filem.Data.StorageFilename, ".gz.age")
-		// remove file extension of original file, for example pdf
-		storageFilenameWithoutExt = strings.TrimSuffix(storageFilenameWithoutExt, filepath.Ext(storageFilenameWithoutExt))
-
-		fileInfo, _, result, err := qq.saveFile(
-			ctx,
-			tenantX25519Identity,
-			tmpFile,
-			filem.Data.Filename,
-			storageFilenameWithoutExt,
-			filem.Data.StoragePath,
-			nil,
-		)
-		if err != nil {
-			log.Println(err)
-			return err
-		}
-
-		filex, err = filex.Update().
-			SetSizeInStorage(fileInfo.Size).
-			SetSha256(fileInfo.ChecksumSHA256).
-			SetContentSha256(result.contentSHA256).
-			SetStorageCrc32c(result.storageCRC32C).
-			Save(ctx)
-		if err != nil {
-			return err
-		}
-	} else {
-		err = e.NewHTTPErrorf(http.StatusInternalServerError, "Could not copy temporary file.")
-		log.Println(err, "may need manual cleanup or missing configuration")
+	destinationMismatch := errors.Is(err, errStoredObjectMismatch)
+	// Only a complete read can establish a mismatch. Retry other errors
+	// without modifying what may be the only remaining good copy.
+	if !destinationMismatch && minio.ToErrorResponse(err).Code != "NoSuchKey" {
 		return err
 	}
 
-	err = filex.Update().SetCopiedToFinalDestinationAt(time.Now()).Exec(ctx)
+	tenantPrefix := pathx.S3TenantPrefix()
+	if !strings.HasPrefix(destObjectName, tenantPrefix) ||
+		(!fromAccount && !strings.HasPrefix(tmpObjectName, tenantPrefix)) {
+		return e.NewHTTPErrorf(http.StatusInternalServerError, "Could not copy temporary file.")
+	}
+	if fromAccount {
+		return qq.persistAccountUpload(
+			ctx, tenantX25519Identity, filex, tmpObjectName, destObjectName, destinationMismatch,
+		)
+	}
+	if destinationMismatch {
+		if err := qq.verifyObject(ctx, tmpObjectName, filex.SizeInStorage, filex.Sha256); err != nil {
+			return err
+		}
+	}
+	if err := qq.copyVerifiedTemporaryTenantObject(ctx, filex, tmpObjectName, destObjectName); err != nil {
+		return err
+	}
+	return filex.Update().SetCopiedToFinalDestinationAt(time.Now()).Exec(ctx)
+}
+
+// Older uploads can still have a temporary object encrypted with the account key.
+func (qq *S3FileSystem) persistAccountUpload(
+	ctx context.Context,
+	tenantX25519Identity *age.X25519Identity,
+	filex *enttenant.StoredFile,
+	tmpObjectName, destObjectName string,
+	destinationMismatch bool,
+) error {
+	storageFilenameWithoutExt, err := storageFilenameStem(filex.Filename, filex.StorageFilename)
+	if err != nil {
+		return err
+	}
+	if !qq.disableFileEncryption && tenantX25519Identity == nil {
+		return errMissingFileIdentity
+	}
+	mainX25519Identity := encryptor.NilableX25519MainIdentity
+	if mainX25519Identity == nil {
+		log.Println("App not unlocked yet.")
+		return e.NewHTTPErrorf(http.StatusInternalServerError, "App not unlocked yet.")
+	}
+
+	// Re-encrypt the exact snapshot that passed verification. A second
+	// download could return different bytes under the same object name.
+	source, err := qq.UnsafeVerifyStoredObject(ctx, mainX25519Identity, tmpObjectName)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if err := source.Close(); err != nil {
+			log.Println(err)
+		}
+	}()
+	if source.StorageSHA256() != filex.Sha256 || source.StorageSize() != filex.SizeInStorage ||
+		(filex.ContentSha256 != "" && source.ContentSHA256() != filex.ContentSha256) ||
+		(filex.Size != 0 && source.ContentSize() != filex.Size) {
+		return errStoredObjectMismatch
+	}
+	tmpFile, err := qq.openStoredContent(
+		io.NewSectionReader(source.file, 0, source.StorageSize()), mainX25519Identity,
+	)
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+	defer func() {
+		if err := tmpFile.Close(); err != nil {
+			log.Println(err)
+		}
+	}()
+
+	// Re-encryption uses saveFile, which only writes to an absent key.
+	// The source was verified above. Do not purge retained versions.
+	if destinationMismatch {
+		if err := qq.client.RemoveObject(ctx, qq.bucketName, destObjectName, minio.RemoveObjectOptions{}); err != nil {
+			return err
+		}
+	}
+	fileInfo, _, result, err := qq.saveFile(
+		ctx,
+		tenantX25519Identity,
+		tmpFile,
+		filex.Filename,
+		storageFilenameWithoutExt,
+		filex.StoragePath,
+		nil,
+	)
 	if err != nil {
 		log.Println(err)
 		return err
 	}
 
-	return nil
+	// Re-encryption changes the stored bytes. Switch readers and their
+	// checksums together so a failed update keeps the temporary copy usable.
+	return filex.Update().
+		SetSizeInStorage(fileInfo.Size).
+		SetSha256(fileInfo.ChecksumSHA256).
+		SetContentSha256(result.contentSHA256).
+		SetStorageCrc32c(result.storageCRC32C).
+		SetCopiedToFinalDestinationAt(time.Now()).
+		Exec(ctx)
 }
 
 func (qq *S3FileSystem) addFileVersion(ctx ctxx.Context, filex *enttenant.File, storedFilex *enttenant.StoredFile) error {
