@@ -6,7 +6,6 @@ import (
 	"io"
 	"io/fs"
 	"log"
-	"runtime/debug"
 	"slices"
 	"sync"
 	"time"
@@ -52,6 +51,7 @@ import (
 	webdavresourcemodel "github.com/simpledms/simpledms/model/tenant/webdavresource"
 	"github.com/simpledms/simpledms/pathx"
 	"github.com/simpledms/simpledms/util/ocrutil"
+	"github.com/simpledms/simpledms/util/recoverx"
 )
 
 const defaultSchedulerBatchSize = 100
@@ -187,8 +187,7 @@ func (qq *Scheduler) tenantByID(ctx context.Context, tenantID int64) (*entmain.T
 func runUntilPanic(name string, job func()) (hasPanicked bool) {
 	defer func() {
 		if r := recover(); r != nil {
-			log.Printf("%v: %s", r, debug.Stack())
-			log.Println("trying to recover scheduler job:", name)
+			recoverx.LogPanic(name, r)
 			hasPanicked = true
 		}
 	}()

@@ -2,8 +2,10 @@ package server
 
 import (
 	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -96,14 +98,26 @@ func TestDownloadsCanLimitHowLongTheyWaitForTheClient(t *testing.T) {
 }
 
 func TestNewPublicHandlerRecoversOtherPanicsWithInternalServerError(t *testing.T) {
+	var output strings.Builder
+	previous := log.Writer()
+	log.SetOutput(&output)
+	defer log.SetOutput(previous)
+
+	const privateValue = "private-request-data"
 	handler := newPublicHandler(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
-		panic("unexpected")
+		panic(privateValue)
 	}))
 	rr := httptest.NewRecorder()
 	handler.ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/", nil))
 
 	if rr.Code != http.StatusInternalServerError {
 		t.Fatalf("expected status %d, got %d", http.StatusInternalServerError, rr.Code)
+	}
+	if strings.Contains(output.String(), privateValue) || strings.Contains(rr.Body.String(), privateValue) {
+		t.Error("recovery exposed the panic value")
+	}
+	if !strings.Contains(output.String(), "panic_type=string") {
+		t.Error("missing panic type in the server log")
 	}
 }
 

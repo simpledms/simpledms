@@ -8,6 +8,10 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 - A valid SimpleDMS Business key now hides the "Powered by SimpleDMS" link on both the shared and organization sign-in pages.
 
+### Security
+
+- Development logs omit SQL parameter values. Error logs and service status checks no longer display the contents of a panic.
+
 ### Upgrade notes
 
 - The Docker image is smaller because it no longer includes the APT package lists. No action is required.

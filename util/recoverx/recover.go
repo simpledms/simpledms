@@ -7,7 +7,11 @@ import (
 
 func Recover(name string) {
 	if r := recover(); r != nil {
-		log.Printf("%v: %s", r, debug.Stack())
-		log.Println("trying to recover go routine named:", name)
+		LogPanic(name, r)
 	}
+}
+
+// LogPanic omits the panic value because it can include credentials or document contents.
+func LogPanic(operation string, recovered any) {
+	log.Printf("recovered operation=%q panic_type=%T stack=%s", operation, recovered, debug.Stack())
 }

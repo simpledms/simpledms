@@ -29,8 +29,9 @@ func (qq *QueryTimingLogger) NextQueryLogID() uint64 {
 	return qq.queryLogIDCounter.Add(1)
 }
 
-func (qq *QueryTimingLogger) LogQuery(operation string, queryID uint64, query string, args any) {
-	// TODO log.Printf("ent query: id=%d op=%s query=%v args=%v", queryID, operation, query, args)
+// LogQuery records the SQL with its placeholders, omitting all parameter values.
+func (qq *QueryTimingLogger) LogQuery(operation string, queryID uint64, query string, _ any) {
+	log.Printf("ent query: id=%d op=%s query=%s", queryID, operation, query)
 }
 
 func (qq *QueryTimingLogger) LogOperation(operation string, queryID uint64) {

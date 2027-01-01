@@ -775,7 +775,7 @@ func (qq *Server) startAutocertIfRequired(systemConfigx *entmain.SystemConfig) (
 	}
 
 	go func() {
-		recoverx.Recover("autocert server")
+		defer recoverx.Recover("autocert server")
 
 		err := newHTTPServer(":http", manager.HTTPHandler(nil)).ListenAndServe()
 		if err != nil {

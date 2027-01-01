@@ -1,12 +1,12 @@
 package server
 
 import (
-	"log"
 	"net/http"
-	"runtime/debug"
 	"time"
 
 	"github.com/gorilla/handlers"
+
+	"github.com/simpledms/simpledms/util/recoverx"
 )
 
 const (
@@ -55,7 +55,7 @@ func recoveryHandler(next http.Handler) http.Handler {
 			if recovered == http.ErrAbortHandler {
 				panic(recovered)
 			}
-			log.Printf("recovered panic: %v\n%s", recovered, debug.Stack())
+			recoverx.LogPanic("HTTP request", recovered)
 			rw.WriteHeader(http.StatusInternalServerError)
 		}()
 

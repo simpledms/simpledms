@@ -2,9 +2,10 @@ package systemstatus
 
 import (
 	"context"
-	"fmt"
+	"errors"
 	"log"
-	"runtime/debug"
+
+	"github.com/simpledms/simpledms/util/recoverx"
 )
 
 // probe runs a connection check in the background, so that all services are checked in
@@ -26,8 +27,8 @@ func startProbe(ctx context.Context, check func(context.Context) (string, error)
 		// must not crash the server
 		defer func() {
 			if r := recover(); r != nil {
-				log.Printf("%v: %s", r, debug.Stack())
-				probex.err = fmt.Errorf("check failed: %v", r)
+				recoverx.LogPanic("service check", r)
+				probex.err = errors.New("unexpected service error")
 			}
 		}()
 
