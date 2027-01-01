@@ -149,6 +149,9 @@ func NewRouter(
 }
 
 func (qq *Router) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
+	// Pages, redirects and downloads can depend on the session. AssetHandler sets its
+	// own cache policy for public files.
+	rw.Header().Set("Cache-Control", "no-store")
 	isHTTPS := req.TLS != nil
 	if strings.EqualFold(req.Header.Get("X-Forwarded-Proto"), "https") &&
 		qq.isTrustedProxy(req.RemoteAddr) {
@@ -1114,17 +1117,9 @@ func (qq *Router) authenticateAccount(
 		return nil, false, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Could not read cookie.")
 	}
 
-	// doesn't do much because we only read the value...
-	if err = cookie.Valid(); err != nil {
+	if cookie.Value == "" || cookie.Valid() != nil {
 		cookiex.InvalidateSessionCookie(rw, qq.infra.SystemConfig().AllowInsecureCookies())
-		qq.writableSessionClient(mainTx, isReadOnly).Delete().
-			Where(session.Value(sessionmodel.HashValue(cookie.Value))).
-			ExecX(req.Context())
-		return nil, false, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Cookie set but not valid.")
-	}
-	if cookie.Value == "" {
-		// not sure if also checked with cookie.Valid()
-		return nil, false, nil, e.NewHTTPErrorf(http.StatusBadRequest, "Cookie set but empty.")
+		return nil, false, nil, ErrSessionNotFound
 	}
 
 	sessionx, err := mainTx.Session.
@@ -1142,23 +1137,19 @@ func (qq *Router) authenticateAccount(
 				),
 			),
 		).
+		WithAccount().
 		Only(req.Context())
-	if err != nil {
+	if err != nil && !entmain.IsNotFound(err) {
 		log.Println(err)
-		if !entmain.IsNotFound(err) {
-			return nil, false, nil, err
-		}
-		cookiex.InvalidateSessionCookie(
-			rw,
-			qq.infra.SystemConfig().AllowInsecureCookies(),
-		)
-		// no need to delete in db, because wasn't found...
-
-		// TODO show message to user
+		return nil, false, nil, err
+	}
+	// A session can outlive its account. The account query excludes deleted accounts.
+	if err != nil || sessionx.Edges.Account == nil {
+		cookiex.InvalidateSessionCookie(rw, qq.infra.SystemConfig().AllowInsecureCookies())
 		return nil, false, nil, ErrSessionNotFound
 	}
 
-	accountx := sessionx.QueryAccount().OnlyX(req.Context())
+	accountx := sessionx.Edges.Account
 	accountm := account.NewAccount(accountx)
 
 	// TODO is this efficient enough to do on every request? or is there a better way to invalidate sessions

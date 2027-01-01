@@ -7,10 +7,12 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 ### Fixed
 
 - A valid SimpleDMS Business key now hides the "Powered by SimpleDMS" link on both the shared and organization sign-in pages.
+- An empty session cookie or a session for a deleted account now takes you back to sign-in.
 
 ### Security
 
 - Deleting an account now clears its old two-factor authentication secrets and pending passkey challenges.
+- SimpleDMS asks browsers and proxies not to store pages and downloads that depend on the signed-in account.
 - Development logs omit SQL parameter values. Error logs and service status checks no longer display the contents of a panic.
 
 ### Upgrade notes

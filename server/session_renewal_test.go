@@ -58,6 +58,29 @@ func TestWriteCommandRenewsDueSessionWithinItsTransaction(t *testing.T) {
 	}
 }
 
+func TestUnusableSessionReturnsToSignInAndClearsCookie(t *testing.T) {
+	h := newActionTestHarness(t)
+	h.router.RegisterPage(route.DashboardRoute(), h.actions.Dashboard.DashboardPage.Handler)
+	account, _ := signUpAccount(t, h, "removed@example.com")
+	stale := createSessionForAccountForRulesTest(t, h, account.ID)
+	h.mainDB.ReadWriteConn.Account.UpdateOneID(account.ID).SetDeletedAt(time.Now()).ExecX(t.Context())
+
+	for name, value := range map[string]string{"empty cookie": "", "deleted account": stale} {
+		t.Run(name, func(t *testing.T) {
+			browser := newSSOTestBrowser(t, h)
+			browser.cookies[cookiex.SessionCookieName()] = value
+			response := browser.get(route.Dashboard())
+			if response.Code != http.StatusSeeOther || response.Header().Get("Location") != "/" {
+				t.Errorf("expected a redirect to sign-in, got status %d", response.Code)
+			}
+			if _, exists := browser.cookies[cookiex.SessionCookieName()]; exists {
+				t.Error("the browser kept the unusable session cookie")
+			}
+			requireSSOStatus(t, browser.get("/"), http.StatusOK)
+		})
+	}
+}
+
 // A database error says nothing about the session, so it must not sign out users.
 func TestDatabaseErrorKeepsSession(t *testing.T) {
 	harness := newActionTestHarness(t)

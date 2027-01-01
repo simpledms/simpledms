@@ -55,6 +55,10 @@ func TestRouterPublicAndVisitorOnlyPagesAreDeclaredAtRegistration(t *testing.T) 
 			if rr.Code != tc.wantStatus {
 				t.Fatalf("status = %d, want %d", rr.Code, tc.wantStatus)
 			}
+			// Even a public page can redirect or render differently for a signed-in visitor.
+			if got := rr.Result().Header.Get("Cache-Control"); got != "no-store" {
+				t.Errorf("Cache-Control = %q, want no-store", got)
+			}
 			if location := rr.Header().Get("Location"); location != tc.wantLocation {
 				t.Fatalf("location = %q, want %q", location, tc.wantLocation)
 			}
