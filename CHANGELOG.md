@@ -10,6 +10,7 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 ### Security
 
+- Deleting an account now clears its old two-factor authentication secrets and pending passkey challenges.
 - Development logs omit SQL parameter values. Error logs and service status checks no longer display the contents of a panic.
 
 ### Upgrade notes

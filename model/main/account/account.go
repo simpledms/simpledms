@@ -356,22 +356,37 @@ func (qq *Account) ClearTemporaryPassword(ctx context.Context) {
 //
 // ctx is a plain context because removing the accounts of a deleted tenant runs with a privacy
 // bypass that must not become a request context; see tenantmembership.
-func (qq *Account) UnsafeDelete(ctx context.Context, mainTx *entmain.Tx, deletedBy int64, deletedAt time.Time) {
-	qq.ClearTemporaryPassword(ctx)
-
-	qq.Data = qq.Data.Update().
+func (qq *Account) UnsafeDelete(ctx context.Context, mainTx *entmain.Tx, deletedBy int64, deletedAt time.Time) error {
+	updated, err := qq.Data.Update().
 		SetPasswordSalt("").
 		SetPasswordHash("").
+		SetTemporaryPasswordSalt("").
+		SetTemporaryPasswordHash("").
+		SetTemporaryPasswordExpiresAt(time.Time{}).
+		SetTemporaryTwoFactorAuthKeyEncrypted("").
+		SetTwoFactoryAuthKeyEncrypted("").
+		SetTwoFactorAuthRecoveryCodeSalt("").
+		SetTwoFactorAuthRecoveryCodeHashes([]string{}).
 		SetPasskeyLoginEnabled(false).
 		SetPasskeyRecoveryCodeSalt("").
 		SetPasskeyRecoveryCodeHashes([]string{}).
 		SetDeletedAt(deletedAt).
 		SetDeletedBy(deletedBy). // TODO SetDeleter
-		SaveX(ctx)
+		Save(ctx)
+	if err != nil {
+		return err
+	}
+	qq.Data = updated
 
-	mainTx.Session.Delete().Where(session.AccountID(qq.Data.ID)).ExecX(ctx)
-	mainTx.PasskeyCredential.Delete().Where(passkeycredential.AccountID(qq.Data.ID)).ExecX(ctx)
+	if _, err := mainTx.Session.Delete().Where(session.AccountID(qq.Data.ID)).Exec(ctx); err != nil {
+		return err
+	}
+	if _, err := mainTx.PasskeyCredential.Delete().Where(passkeycredential.AccountID(qq.Data.ID)).Exec(ctx); err != nil {
+		return err
+	}
 	// SSO identities stay, so that the provider's user is not created again; see sso.ResolveAccount.
+	_, err = mainTx.WebAuthnChallenge.Delete().Where(webauthnchallenge.AccountID(qq.Data.ID)).Exec(ctx)
+	return err
 }
 
 func (qq *Account) RemoveAllTenantAssignments(ctx ctxx.Context) error {

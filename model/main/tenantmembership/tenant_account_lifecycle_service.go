@@ -113,7 +113,9 @@ func softDeleteOwningAccount(
 	}
 
 	accountm := account2.NewAccount(accountx)
-	accountm.UnsafeDelete(accountCtx, ctx.MainCtx().MainTx, ctx.MainCtx().Account.ID, deletedAt)
+	if err := accountm.UnsafeDelete(accountCtx, ctx.MainCtx().MainTx, ctx.MainCtx().Account.ID, deletedAt); err != nil {
+		return err
+	}
 
 	err = accountm.RemoveAllTenantAssignments(ctx)
 	if err != nil {

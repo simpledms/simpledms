@@ -16,6 +16,7 @@ import (
 	entmainschema "github.com/simpledms/simpledms/db/entmain/schema"
 	"github.com/simpledms/simpledms/db/entmain/session"
 	"github.com/simpledms/simpledms/db/entmain/tenantaccountassignment"
+	"github.com/simpledms/simpledms/db/entmain/webauthnchallenge"
 	enttenantschema "github.com/simpledms/simpledms/db/enttenant/schema"
 	"github.com/simpledms/simpledms/db/enttenant/user"
 	"github.com/simpledms/simpledms/db/entx"
@@ -203,6 +204,21 @@ func TestDeleteUserCmdOwningTenantDeletesAccountGlobally(t *testing.T) {
 	memberAccount := harness.mainDB.ReadWriteConn.Account.Query().
 		Where(account.EmailEQ(entx.NewCIText(memberEmail))).
 		OnlyX(context.Background())
+	memberAccount.Update().
+		SetTemporaryTwoFactorAuthKeyEncrypted("pending").
+		SetTwoFactoryAuthKeyEncrypted("configured").
+		SetTwoFactorAuthRecoveryCodeSalt("salt").
+		SetTwoFactorAuthRecoveryCodeHashes([]string{"hash"}).
+		ExecX(t.Context())
+	for _, id := range []int64{memberAccount.ID, ownerAccount.ID} {
+		harness.mainDB.ReadWriteConn.WebAuthnChallenge.Create().
+			SetAccountID(id).
+			SetChallengeID(fmt.Sprintf("registration-%d", id)).
+			SetCeremony("registration").
+			SetSessionDataJSON([]byte("{}")).
+			SetExpiresAt(time.Now().Add(time.Minute)).
+			ExecX(t.Context())
+	}
 
 	harness.mainDB.ReadWriteConn.TenantAccountAssignment.Create().
 		SetTenantID(tenantx.ID).
@@ -250,6 +266,19 @@ func TestDeleteUserCmdOwningTenantDeletesAccountGlobally(t *testing.T) {
 		OnlyX(entmainschema.SkipSoftDelete(context.Background()))
 	if memberAccountAfter.DeletedAt.IsZero() {
 		t.Fatal("expected member account to be soft deleted")
+	}
+	if memberAccountAfter.TemporaryTwoFactorAuthKeyEncrypted != "" ||
+		memberAccountAfter.TwoFactoryAuthKeyEncrypted != "" ||
+		memberAccountAfter.TwoFactorAuthRecoveryCodeSalt != "" ||
+		len(memberAccountAfter.TwoFactorAuthRecoveryCodeHashes) != 0 {
+		t.Error("deleted account retained two-factor secrets")
+	}
+	challenges := harness.mainDB.ReadOnlyConn.WebAuthnChallenge
+	if challenges.Query().Where(webauthnchallenge.AccountID(memberAccount.ID)).ExistX(t.Context()) {
+		t.Error("deleted account retained a passkey challenge")
+	}
+	if !challenges.Query().Where(webauthnchallenge.AccountID(ownerAccount.ID)).ExistX(t.Context()) {
+		t.Error("the owner's passkey challenge was removed")
 	}
 
 	memberTenantUserAfter := tenantDB.ReadWriteConn.User.Query().
