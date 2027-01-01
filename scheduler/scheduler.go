@@ -67,6 +67,7 @@ type Scheduler struct {
 	xbergClientNilable     *xberg.XbergClient
 	gotenbergClientNilable *gotenberg.GotenbergClient
 	previewDiscoveryCursor map[*sqlx.TenantDB]int64
+	objectRemovalCursor    map[int64]int64
 	lastOrphanObjectScan   time.Time
 	// tenant ID -> stored file ID -> earliest retry of a failed copy to the final destination;
 	// kept in memory, so a restart retries all files once
@@ -100,6 +101,7 @@ func NewScheduler(
 		xbergClientNilable:     xbergClient,
 		gotenbergClientNilable: gotenbergClient,
 		previewDiscoveryCursor: make(map[*sqlx.TenantDB]int64),
+		objectRemovalCursor:    make(map[int64]int64),
 	}
 }
 
@@ -1904,7 +1906,14 @@ func (qq *Scheduler) copyRetryDelayedIDs(tenantID int64, now time.Time) []int64 
 
 func (qq *Scheduler) removeObjectsOfDeletedFiles(ctx context.Context) {
 	qq.rangeDueTenants(func(tenantID int64, tenantDB *sqlx.TenantDB) bool {
-		err := qq.infra.FileSystem().PermanentFileDeletion().RemoveQueuedObjects(ctx, tenantDB)
+		nextID, err := qq.infra.FileSystem().PermanentFileDeletion().RemoveQueuedObjectsAfter(
+			ctx, tenantDB, qq.objectRemovalCursor[tenantID],
+		)
+		if nextID == 0 {
+			delete(qq.objectRemovalCursor, tenantID)
+		} else {
+			qq.objectRemovalCursor[tenantID] = nextID
+		}
 		if err != nil {
 			log.Println(err)
 		}

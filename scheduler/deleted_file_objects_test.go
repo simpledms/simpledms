@@ -2,6 +2,7 @@ package scheduler
 
 import (
 	"context"
+	"fmt"
 	"path"
 	"slices"
 	"testing"
@@ -12,6 +13,33 @@ import (
 	"github.com/simpledms/simpledms/model/main/common/storagetype"
 	"github.com/simpledms/simpledms/pathx"
 )
+
+func TestFailedObjectRemovalsDoNotBlockLaterFiles(t *testing.T) {
+	ctx := privacy.DecisionContext(t.Context(), privacy.Allow)
+	tenantDB := newTestTenantDB(t)
+	store, client := newTestObjectStore(t)
+	scheduler := NewScheduler(newTestInfra(t, client), nil, newTestTenantDBs(tenantDB), client, "bucket", nil, nil, nil)
+
+	const later = "tenants/test/files/later"
+	queue := tenantDB.ReadWriteConn.ObjectRemoval
+	for i := range 100 {
+		queue.Create().SetObjectName(fmt.Sprintf("tenants/test/files/blocked-%d", i)).ExecX(ctx)
+	}
+	store.put(later, time.Now())
+	queue.Create().SetObjectName(later).ExecX(ctx)
+	store.failDelete = func(key string) bool { return key != later }
+
+	scheduler.removeObjectsOfDeletedFiles(ctx)
+	scheduler.removeObjectsOfDeletedFiles(ctx)
+	if !slices.Contains(store.deleted(), later) || queue.Query().CountX(ctx) != 100 {
+		t.Fatal("a full batch of failed removals blocked a later object")
+	}
+	store.failDelete = nil
+	scheduler.removeObjectsOfDeletedFiles(ctx)
+	if count := queue.Query().CountX(ctx); count != 0 {
+		t.Fatalf("%d objects were not retried after storage recovered", count)
+	}
+}
 
 // The objects of permanently deleted files are removed after the deletion was committed. A failed
 // request to the storage is repeated, and an object that another stored file uses is kept.

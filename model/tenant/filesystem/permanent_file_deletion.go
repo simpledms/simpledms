@@ -347,21 +347,39 @@ func (qq *PermanentFileDeletion) RemoveQueuedObjects(
 	ctx context.Context,
 	tenantDB *sqlx.TenantDB,
 ) error {
+	_, err := qq.RemoveQueuedObjectsAfter(ctx, tenantDB, 0)
+	return err
+}
+
+// RemoveQueuedObjectsAfter processes one batch and returns the cursor for the
+// next pass. Advance past failed removals too, then retry them on the next
+// traversal. A zero cursor starts at the beginning of the queue.
+func (qq *PermanentFileDeletion) RemoveQueuedObjectsAfter(
+	ctx context.Context,
+	tenantDB *sqlx.TenantDB,
+	afterID int64,
+) (int64, error) {
 	ctxWithPrivacyBypass := privacy.DecisionContext(ctx, privacy.Allow)
 	removals, err := tenantDB.ReadOnlyConn.ObjectRemoval.Query().
+		Where(objectremoval.IDGT(afterID)).
 		Order(objectremoval.ByID()).
-		Limit(objectRemovalBatchSize).
+		Limit(objectRemovalBatchSize + 1).
 		All(ctxWithPrivacyBypass)
 	if err != nil {
 		log.Println(err)
-		return err
+		return afterID, err
 	}
 	if len(removals) == 0 {
-		return nil
+		return 0, nil
+	}
+	var nextID int64
+	if len(removals) > objectRemovalBatchSize {
+		removals = removals[:objectRemovalBatchSize]
+		nextID = removals[len(removals)-1].ID
 	}
 	usedObjectNames, err := qq.usedObjectNames(ctxWithPrivacyBypass, tenantDB, removals)
 	if err != nil {
-		return err
+		return afterID, err
 	}
 
 	var resultErr error
@@ -381,7 +399,7 @@ func (qq *PermanentFileDeletion) RemoveQueuedObjects(
 			resultErr = errors.Join(resultErr, err)
 		}
 	}
-	return resultErr
+	return nextID, resultErr
 }
 
 // usedObjectNames returns the names of the queued objects that stored files refer to.
