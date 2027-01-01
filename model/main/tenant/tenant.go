@@ -127,8 +127,8 @@ func (qq *Tenant) tenantDataSourceURL(metaPath string, shouldCreateDirs bool) (s
 		return "", "", err
 	}
 
-	return fmt.Sprintf("file:%s?%s", tenantDBPath, sqlx.SQLiteQueryParamsReadOnly),
-		fmt.Sprintf("file:%s?%s", tenantDBPath, sqlx.SQLiteQueryParamsReadWrite),
+	return sqlx.SQLiteDataSourceURL(tenantDBPath, sqlx.SQLiteQueryParamsReadOnly),
+		sqlx.SQLiteDataSourceURL(tenantDBPath, sqlx.SQLiteQueryParamsReadWrite),
 		nil
 }
 
@@ -155,7 +155,7 @@ func (qq *Tenant) dbPath(metaPath string, shouldCreateDirs bool) (string, error)
 		return "", err
 	}
 	if shouldCreateDirs {
-		err = os.MkdirAll(tenantDBPath, 0777)
+		err = os.MkdirAll(tenantDBPath, 0o700)
 		if err != nil {
 			log.Println(err)
 			return "", err
@@ -165,6 +165,11 @@ func (qq *Tenant) dbPath(metaPath string, shouldCreateDirs bool) (string, error)
 	if err != nil {
 		log.Println(err)
 		return "", err
+	}
+	if shouldCreateDirs {
+		if err := sqlx.CreateDatabaseFileIfMissing(tenantDBPath); err != nil {
+			return "", err
+		}
 	}
 	return tenantDBPath, nil
 }
@@ -293,28 +298,17 @@ func (qq *Tenant) migrateTenant(
 		return err
 	}
 
-	// TODO shouldCreateDirs okay? should already exists...
-	_, readWriteTenantDataSourceURL, err := qq.tenantDataSourceURL(metaPath, false)
+	tenantDBPath, err := qq.dbPath(metaPath, false)
 	if err != nil {
 		log.Println(err)
 		return errors.Join(err, drv.Close())
 	}
-	// necessary because `PRAGMA foreign_keys = off` doesn't work in many
-	// circumstances
-	readWriteTenantDataSourceURL = strings.Replace(
-		readWriteTenantDataSourceURL,
-		"_foreign_keys=1",
-		"_foreign_keys=0",
-		1,
-	)
-
 	// sqlite is pure go driver; sqlite3 is with cgo
 	// TODO can it lead to conflicts if db is opened a second time?
-	// TODO disable foreign keys?
 	migx, err := migratex.NewWithSourceInstance(
 		"migrationsTenantFS",
 		drv,
-		dialect.SQLite+"://"+readWriteTenantDataSourceURL,
+		dialect.SQLite+"://"+sqlx.SQLiteMigrationURL(tenantDBPath),
 	)
 	if err != nil {
 		log.Printf("failed loading migration instance: %v", err)

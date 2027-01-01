@@ -8,16 +8,20 @@ The [GitHub releases](https://github.com/simpledms/simpledms/releases) also have
 
 - A valid SimpleDMS Business key now hides the "Powered by SimpleDMS" link on both the shared and organization sign-in pages.
 - An empty session cookie or a session for a deleted account now takes you back to sign-in.
+- SimpleDMS opens the intended database even if its folder name contains `#`, `?` or a sequence such as `%20`.
 
 ### Security
 
 - Deleting an account now clears its old two-factor authentication secrets and pending passkey challenges.
 - SimpleDMS asks browsers and proxies not to store pages and downloads that depend on the signed-in account.
 - Development logs omit SQL parameter values. Error logs and service status checks no longer display the contents of a panic.
+- Only the service account has access to newly created database files and data directories by default.
 
 ### Upgrade notes
 
 - The Docker image is smaller because it no longer includes the APT package lists. No action is required.
+- Existing permissions stay unchanged. Check access to the data directory, databases and journal files. Allow only the service account and authorized backup operators.
+- If startup reports a database at an old path, stop SimpleDMS and back up both locations. Check which database holds your data before moving it and its journal files to the configured path.
 
 ## 1.20.0 (2026-12-31)
 

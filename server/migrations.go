@@ -5,7 +5,6 @@ import (
 	"errors"
 	"io/fs"
 	"log"
-	"strings"
 
 	"entgo.io/ent/dialect"
 	securejoin "github.com/cyphar/filepath-securejoin"
@@ -24,6 +23,9 @@ import (
 func dbMigrationsMainDB(isDevMode bool, metaPath string, migrationsMainFS fs.FS) *sqlx.MainDB {
 	mainDBPath, err := securejoin.SecureJoin(metaPath, "main.sqlite3")
 	if err != nil {
+		log.Fatalln(err)
+	}
+	if err := sqlx.CreateDatabaseFileIfMissing(mainDBPath); err != nil {
 		log.Fatalln(err)
 	}
 	mainDB := sqlx.NewMainDB(mainDBPath)
@@ -61,20 +63,10 @@ func dbMigrationsMainDB(isDevMode bool, metaPath string, migrationsMainFS fs.FS)
 			}
 		}()
 
-		readWriteDataSourceURL := mainDB.ReadWriteDataSourceURL()
-		// necessary because `PRAGMA foreign_keys = off` doesn't work in many
-		// circumstances
-		readWriteDataSourceURL = strings.Replace(
-			readWriteDataSourceURL,
-			"_foreign_keys=1",
-			"_foreign_keys=0",
-			1,
-		)
-
 		mainMigx, err := migratex.NewWithSourceInstance(
 			"migrationsMainFS",
 			mainDrv,
-			dialect.SQLite+"://"+readWriteDataSourceURL,
+			dialect.SQLite+"://"+sqlx.SQLiteMigrationURL(mainDBPath),
 		)
 		if err != nil {
 			log.Fatalf("failed loading migration instance: %v", err)

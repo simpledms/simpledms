@@ -341,7 +341,7 @@ func NewServer(
 	if err != nil {
 		log.Fatalln(err)
 	}
-	err = os.MkdirAll(metaPath, 0777)
+	err = os.MkdirAll(metaPath, 0o700)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -374,22 +374,41 @@ func NewServer(
 // Earlier versions joined absolute paths to the working directory too. To not start with an
 // empty data directory after an upgrade, it fails if the data is still at that old location.
 func resolveMetaPath(workingDir, metaPath string) (string, error) {
-	if !filepath.IsAbs(metaPath) {
-		return securejoin.SecureJoin(workingDir, metaPath)
-	}
-	metaPath = filepath.Clean(metaPath)
-
 	oldMetaPath, err := securejoin.SecureJoin(workingDir, metaPath)
-	if err != nil || oldMetaPath == metaPath {
+	if !filepath.IsAbs(metaPath) {
+		if err != nil {
+			return "", err
+		}
+		metaPath = oldMetaPath
+	} else {
+		metaPath = filepath.Clean(metaPath)
+	}
+	if hasMainDB(metaPath) {
 		return metaPath, nil
 	}
-	if hasMainDB(oldMetaPath) && !hasMainDB(metaPath) {
+	if err == nil && oldMetaPath != metaPath && hasMainDB(oldMetaPath) {
 		return "", fmt.Errorf(
 			"the data directory %s has no data, but %s has; earlier versions stored the data "+
 				"of an absolute -meta path within the working directory; move the data to %s or "+
 				"pass -meta %s",
 			metaPath, oldMetaPath, metaPath, oldMetaPath,
 		)
+	}
+	// Previously the database path was appended to file: without escaping it.
+	// SQLite stopped at ? or # and decoded percent escapes in the remaining path.
+	dbPath := filepath.Join(metaPath, "main.sqlite3")
+	legacyPath := dbPath
+	if i := strings.IndexAny(legacyPath, "?#"); i >= 0 {
+		legacyPath = legacyPath[:i]
+	}
+	if decoded, err := url.PathUnescape(legacyPath); err == nil {
+		legacyPath = decoded
+	}
+	if legacyPath != dbPath {
+		if info, err := os.Stat(legacyPath); err == nil && info.Mode().IsRegular() && info.Size() > 0 {
+			return "", fmt.Errorf("earlier versions may have stored the database at %s, check it before starting with %s",
+				legacyPath, metaPath)
+		}
 	}
 	return metaPath, nil
 }

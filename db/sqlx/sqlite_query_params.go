@@ -1,5 +1,25 @@
 package sqlx
 
+import (
+	"net/url"
+	"path/filepath"
+	"strings"
+)
+
+// SQLiteDataSourceURL keeps characters such as #, ? and % in the filename
+// separate from SQLite's URI parameters.
+func SQLiteDataSourceURL(dbPath, params string) string {
+	path := url.URL{Path: filepath.ToSlash(dbPath)}
+	return "file:" + path.EscapedPath() + "?" + params
+}
+
+// SQLiteMigrationURL turns off foreign keys before the migration transaction starts.
+// Replace the option in the parameters alone, since it can also occur in a path.
+func SQLiteMigrationURL(dbPath string) string {
+	params := strings.Replace(SQLiteQueryParamsReadWrite, "_foreign_keys=1", "_foreign_keys=0", 1)
+	return SQLiteDataSourceURL(dbPath, params)
+}
+
 // all are driver specific for mattn
 // shared cache is obsolete with wal enabled, see https://www.sqlite.org/sharedcache.html
 //
@@ -10,9 +30,6 @@ package sqlx
 // TODO set timezone (_loc?)
 // TODO set cache_size and Temp_store?
 // https://kerkour.com/sqlite-for-servers
-//
-// _foreign_keys=1 gets replaced dynamically in server.dbMigrationsMainDB and
-// model.Tenant.ExecuteDBMigrations
 var sqliteQueryParams = "cache=private&_foreign_keys=1&_journal_mode=wal" +
 	"&_synchronous=normal&_busy_timeout=5000&_stmt_cache_size=32"
 

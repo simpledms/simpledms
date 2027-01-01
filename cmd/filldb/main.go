@@ -233,7 +233,7 @@ func openTenantSQLDB(metaPath, tenantPublicID string) *sql.DB {
 		log.Fatalln(err)
 	}
 
-	dataSourceURL := fmt.Sprintf("file:%s?%s", tenantDBPath, sqlx.SQLiteQueryParamsReadWrite)
+	dataSourceURL := sqlx.SQLiteDataSourceURL(tenantDBPath, sqlx.SQLiteQueryParamsReadWrite)
 	sqlDB, err := sql.Open("sqlite3", dataSourceURL)
 	if err != nil {
 		log.Fatalln(err)
